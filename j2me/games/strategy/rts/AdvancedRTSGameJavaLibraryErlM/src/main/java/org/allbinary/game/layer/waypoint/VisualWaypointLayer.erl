@@ -34,7 +34,7 @@ init_fields(This) ->
 new(RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y),
     This.
 
@@ -44,8 +44,8 @@ new(RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceF
 
 createHudPaintable(This) ->
         RtsLayerHudPaintable = 'WaypointInfoHudPaintableSingleton':getInstance(),
-        (get({RtsLayerHudPaintable, '$class'})):setBasicColorP(RtsLayerHudPaintable, (get({get({This, allBinaryGameLayerManagerP}), '$class'})):getForegroundBasicColor(get({This, allBinaryGameLayerManagerP}))),
-        (get({RtsLayerHudPaintable, '$class'})):setRtsLayer(RtsLayerHudPaintable, This),
+        (erlang:get({RtsLayerHudPaintable, '$class'})):setBasicColorP(RtsLayerHudPaintable, (fun(Target_N66233) -> (erlang:get({Target_N66233, '$class'})):getForegroundBasicColor(Target_N66233) end)(erlang:get({This, allBinaryGameLayerManagerP}))),
+        (erlang:get({RtsLayerHudPaintable, '$class'})):setRtsLayer(RtsLayerHudPaintable, This),
         RtsLayerHudPaintable.
 
 getHudPaintable(This) ->

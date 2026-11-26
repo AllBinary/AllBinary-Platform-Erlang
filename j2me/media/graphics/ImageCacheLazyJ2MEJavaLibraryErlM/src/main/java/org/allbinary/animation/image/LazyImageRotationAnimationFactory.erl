@@ -28,23 +28,23 @@
 init_fields(This) ->
     allbinary_java:init_field(This, layoutIndex, 0),
     allbinary_java:init_field(This, animationInterfaceFactoryInterface, undefined),
-    put({This, scaleProperties}, get(allbinary_java:static_key('ScaleProperties', instance))),
+    erlang:put({This, scaleProperties}, erlang:get(allbinary_java:static_key('ScaleProperties', instance))),
     ok.
 
 
 new(LayoutIndex, AssociatedLazyAnimationId, AnimationInterfaceFactoryInterface) when is_integer(LayoutIndex), is_integer(AssociatedLazyAnimationId) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayoutIndex, AssociatedLazyAnimationId, AnimationInterfaceFactoryInterface),
     This.
 
 '$init'(This, LayoutIndex, AssociatedLazyAnimationId, AnimationInterfaceFactoryInterface) when is_integer(LayoutIndex), is_integer(AssociatedLazyAnimationId) ->
     init_fields(This),
-        put({This, layoutIndex}, LayoutIndex),
-        put({This, animationInterfaceFactoryInterface}, AnimationInterfaceFactoryInterface),
-        put({'ImageCacheFactory':getInstance(), hasAnyLazyAnimationFactories}, true),
-        case (get({get({This, animationInterfaceFactoryInterface}), animationBehaviorFactory}) =:= 'AnimationBehaviorFactory':getInstance()) of
+        erlang:put({This, layoutIndex}, LayoutIndex),
+        erlang:put({This, animationInterfaceFactoryInterface}, AnimationInterfaceFactoryInterface),
+        erlang:put({'ImageCacheFactory':getInstance(), hasAnyLazyAnimationFactories}, true),
+        case (erlang:get({erlang:get({This, animationInterfaceFactoryInterface}), animationBehaviorFactory}) =:= 'AnimationBehaviorFactory':getInstance()) of
             true ->
             'ForcedLogUtil':log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", This);
             false -> ok
@@ -53,15 +53,15 @@ new(LayoutIndex, AssociatedLazyAnimationId, AnimationInterfaceFactoryInterface) 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         try
-        case (fun(Target_N66146) -> (get({Target_N66146, '$class'})):isReady(Target_N66146) end)((get({get({This, animationInterfaceFactoryInterface}), '$class'})):getImage(get({This, animationInterfaceFactoryInterface}))) of
+        case (fun(Target_N66146) -> (erlang:get({Target_N66146, '$class'})):isReady(Target_N66146) end)((fun(Target_N66153) -> (erlang:get({Target_N66153, '$class'})):getImage(Target_N66153) end)(erlang:get({This, animationInterfaceFactoryInterface}))) of
             true ->
-            (get({get({This, animationInterfaceFactoryInterface}), '$class'})):setInitialScale(get({This, animationInterfaceFactoryInterface}), get({This, scaleProperties})),
-            throw({'$return', (get({get({This, animationInterfaceFactoryInterface}), '$class'})):getInstance(get({This, animationInterfaceFactoryInterface}), InstanceId)});
+            (fun(Target_N66275) -> (erlang:get({Target_N66275, '$class'})):setInitialScale(Target_N66275, erlang:get({This, scaleProperties})) end)(erlang:get({This, animationInterfaceFactoryInterface})),
+            throw({'$return', (fun(Target_N66312) -> (erlang:get({Target_N66312, '$class'})):getInstance(Target_N66312, InstanceId) end)(erlang:get({This, animationInterfaceFactoryInterface}))});
             false ->
-            throw({'$return', 'LazyImageRotationAnimation':new(get({This, layoutIndex}), InstanceId, get({This, scaleProperties}), get({This, animationInterfaceFactoryInterface}), (get({get({get({This, animationInterfaceFactoryInterface}), animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({get({This, animationInterfaceFactoryInterface}), animationBehaviorFactory})))})
+            throw({'$return', 'LazyImageRotationAnimation':new(erlang:get({This, layoutIndex}), InstanceId, erlang:get({This, scaleProperties}), erlang:get({This, animationInterfaceFactoryInterface}), (fun(Target_N66235) -> (erlang:get({Target_N66235, '$class'})):getOrCreateInstance(Target_N66235) end)(erlang:get({erlang:get({This, animationInterfaceFactoryInterface}), animationBehaviorFactory})))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setInitialScale(This, ScaleProperties) ->
-        put({This, scaleProperties}, ScaleProperties).
+        erlang:put({This, scaleProperties}, ScaleProperties).
 

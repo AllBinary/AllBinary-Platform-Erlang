@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -34,11 +34,11 @@ new() ->
         ok.
 
 getTotalMoney(This) ->
-        get({This, value}).
+        erlang:get({This, value}).
 
 removeMoney(This, Points) when is_integer(Points) ->
-        put({This, value}, (get({This, value}) - Points)).
+        erlang:put({This, value}, (erlang:get({This, value}) - Points)).
 
 addMoney(This, Points) when is_integer(Points) ->
-        put({This, value}, (get({This, value}) + Points)).
+        erlang:put({This, value}, (erlang:get({This, value}) + Points)).
 

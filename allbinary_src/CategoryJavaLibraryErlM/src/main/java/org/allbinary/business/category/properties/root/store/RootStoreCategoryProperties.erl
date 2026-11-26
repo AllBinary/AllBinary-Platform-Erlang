@@ -46,8 +46,8 @@
 -allbinary_implements(['RootCategoryPropertiesInterface', 'CategoryPropertiesInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, pathData}, 'AbPathData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, pathData}, 'AbPathData':getInstance()),
     allbinary_java:init_field(This, fileAbPath, undefined),
     allbinary_java:init_field(This, abPath, undefined),
     allbinary_java:init_field(This, category, undefined),
@@ -60,39 +60,39 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
     init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, abPath}, 'AbPath':createAbPath()),
-        put({This, category}, get({'CategoryData':getInstance(), 'ROOTCATEGORY'})),
-        put({This, isRealRoot}, true),
-        (get({This, '$class'})):initPath(This),
-        (get({This, '$class'})):log(This).
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
+        erlang:put({This, abPath}, 'AbPath':createAbPath()),
+        erlang:put({This, category}, erlang:get({'CategoryData':getInstance(), 'ROOTCATEGORY'})),
+        erlang:put({This, isRealRoot}, true),
+        (erlang:get({This, '$class'})):initPath(This),
+        (erlang:get({This, '$class'})):log(This).
 
 new(TransformInfoInterface, CategoryAbPath) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, CategoryAbPath),
     This.
 
 '$init'(This, TransformInfoInterface, CategoryAbPath) ->
     init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, abPath}, CategoryAbPath),
-        put({This, category}, (get({get({This, pathData}), '$class'})):getNameFromPath(get({This, pathData}), (get({CategoryAbPath, '$class'})):toString(CategoryAbPath))),
-        case (fun(Target_N67058) -> (get({Target_N67058, '$class'})):isEmpty(Target_N67058, get({This, category})) end)('StringValidationUtil':getInstance()) of
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
+        erlang:put({This, abPath}, CategoryAbPath),
+        erlang:put({This, category}, (fun(Target_N67015) -> (erlang:get({Target_N67015, '$class'})):getNameFromPath(Target_N67015, (erlang:get({CategoryAbPath, '$class'})):toString(CategoryAbPath)) end)(erlang:get({This, pathData}))),
+        case (fun(Target_N67058) -> (erlang:get({Target_N67058, '$class'})):isEmpty(Target_N67058, erlang:get({This, category})) end)('StringValidationUtil':getInstance()) of
             true ->
-            put({This, isRealRoot}, true),
-            put({This, category}, get({'CategoryData':getInstance(), 'ROOTCATEGORY'}));
+            erlang:put({This, isRealRoot}, true),
+            erlang:put({This, category}, erlang:get({'CategoryData':getInstance(), 'ROOTCATEGORY'}));
             false -> ok
         end,
-        (get({This, '$class'})):initPath(This),
-        (get({This, '$class'})):log(This)
+        (erlang:get({This, '$class'})):initPath(This),
+        (erlang:get({This, '$class'})):log(This)
 % unreachable Java constructor overload with the same guards as an earlier clause
 
 % unreachable Java constructor overload with the same guards as an earlier clause
@@ -102,58 +102,58 @@ new(TransformInfoInterface, CategoryAbPath) ->
 
 % throws Exception
 initPath(This) ->
-        TransformInfoHttpStoreInterface = get({This, transformInfoInterface}),
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((get({TransformInfoHttpStoreInterface, '$class'})):getStoreName(TransformInfoHttpStoreInterface)),
-        PostPath = ((get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface) + (get({StoreFrontInterface, '$class'})):getCategoryPath(StoreFrontInterface)),
-        HttpServletRequest = (fun(Target_N68425) -> (get({Target_N68425, '$class'})):getRequest(Target_N68425) end)((get({TransformInfoHttpStoreInterface, '$class'})):getPageContext(TransformInfoHttpStoreInterface)),
-        put({This, webAppAbPath}, 'AbPath':new(allbinary_java:string_concat([(get({HttpServletRequest, '$class'})):getContextPath(HttpServletRequest), PostPath]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        (get({This, '$class'})):setRootFilePath(This, 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getMainPath(), PostPath]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        TransformInfoHttpStoreInterface = erlang:get({This, transformInfoInterface}),
+        StoreFrontInterface = 'StoreFrontFactory':getInstance((erlang:get({TransformInfoHttpStoreInterface, '$class'})):getStoreName(TransformInfoHttpStoreInterface)),
+        PostPath = ((erlang:get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface) + (erlang:get({StoreFrontInterface, '$class'})):getCategoryPath(StoreFrontInterface)),
+        HttpServletRequest = (fun(Target_N68425) -> (erlang:get({Target_N68425, '$class'})):getRequest(Target_N68425) end)((erlang:get({TransformInfoHttpStoreInterface, '$class'})):getPageContext(TransformInfoHttpStoreInterface)),
+        erlang:put({This, webAppAbPath}, 'AbPath':new(allbinary_java:string_concat([(erlang:get({HttpServletRequest, '$class'})):getContextPath(HttpServletRequest), PostPath]), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+        (erlang:get({This, '$class'})):setRootFilePath(This, 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getMainPath(), PostPath]), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 isRealRoot(This) ->
-        get({This, isRealRoot}).
+        erlang:get({This, isRealRoot}).
 
 isRoot(This) ->
         true.
 
 getKey(This) ->
-        (get({This, '$class'})):getValue(This).
+        (erlang:get({This, '$class'})):getValue(This).
 
 setPath(This, Path) ->
-        put({This, abPath}, Path).
+        erlang:put({This, abPath}, Path).
 
 setRootFilePath(This, Value) ->
-        put({This, fileAbPath}, Value).
+        erlang:put({This, fileAbPath}, Value).
 
 getRootFilePath(This) ->
-        get({This, fileAbPath}).
+        erlang:get({This, fileAbPath}).
 
 getValue(This) ->
-        get({This, category}).
+        erlang:get({This, category}).
 
 % throws Exception
 getWebAppPath(This) ->
-        get({This, webAppAbPath}).
+        erlang:get({This, webAppAbPath}).
 
 getPath(This, CategoryHierarchyInterface) ->
-        get({This, abPath}).
+        erlang:get({This, abPath}).
 
 getFileName(This) ->
-        (((get({This, '$class'})):getValue(This) + get({'AbPathData':getInstance(), 'EXTENSION_SEP'})) + get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})).
+        (((erlang:get({This, '$class'})):getValue(This) + erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'})) + erlang:get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})).
 
 setValue(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, category}, Value).
+        erlang:put({This, category}, Value).
 
 isValid(This) ->
         true.
 
 toHashMap(This) ->
-        CategoryHashMap = (fun(Target_N69428) -> (get({Target_N69428, '$class'})):createHashMap(Target_N69428) end)('StdUtil':getInstance()),
-        (get({CategoryHashMap, '$class'})):put(CategoryHashMap, get({'CategoryData':getInstance(), 'NAME'}), (get({This, '$class'})):getValue(This)),
+        CategoryHashMap = (fun(Target_N69428) -> (erlang:get({Target_N69428, '$class'})):createHashMap(Target_N69428) end)('StdUtil':getInstance()),
+        (erlang:get({CategoryHashMap, '$class'})):put(CategoryHashMap, erlang:get({'CategoryData':getInstance(), 'NAME'}), (erlang:get({This, '$class'})):getValue(This)),
         CategoryHashMap.
 
 toVector(This) ->
         CategoryVector = 'BasicArrayListD':new(),
-        (get({CategoryVector, '$class'})):add(CategoryVector, (get({This, '$class'})):getValue(This)),
+        (erlang:get({CategoryVector, '$class'})):add(CategoryVector, (erlang:get({This, '$class'})):getValue(This)),
         CategoryVector.
 
 % throws Exception
@@ -169,9 +169,9 @@ validationInfo(This) ->
         undefined.
 
 log(This) ->
-        case (fun(Target_N69858) -> (get({Target_N69858, '$class'})):contains(Target_N69858, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N69858) -> (erlang:get({Target_N69858, '$class'})):contains(Target_N69858, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69937) -> (get({Target_N69937, '$class'})):toString(Target_N69937) end)((fun(Target_N69944) -> (get({Target_N69944, '$class'})):append(Target_N69944, get({This, category})) end)((fun(Target_N69951) -> (get({Target_N69951, '$class'})):append(Target_N69951, "\ncategory = ") end)((fun(Target_N69958) -> (get({Target_N69958, '$class'})):append(Target_N69958, (get({get({This, abPath}), '$class'})):toString(get({This, abPath}))) end)((fun(Target_N69965) -> (get({Target_N69965, '$class'})):append(Target_N69965, "\npath = ") end)((fun(Target_N69972) -> (get({Target_N69972, '$class'})):append(Target_N69972, (get({get({This, fileAbPath}), '$class'})):toString(get({This, fileAbPath}))) end)((fun(Target_N69979) -> (get({Target_N69979, '$class'})):append(Target_N69979, "filePath = ") end)('StringMaker':new()))))))), This, "log()");
+            (fun(Target_N69917) -> (erlang:get({Target_N69917, '$class'})):putF(Target_N69917, (fun(Target_N69937) -> (erlang:get({Target_N69937, '$class'})):toString(Target_N69937) end)((fun(Target_N69944) -> (erlang:get({Target_N69944, '$class'})):append(Target_N69944, erlang:get({This, category})) end)((fun(Target_N69951) -> (erlang:get({Target_N69951, '$class'})):append(Target_N69951, "\ncategory = ") end)((fun(Target_N69958) -> (erlang:get({Target_N69958, '$class'})):append(Target_N69958, (fun(Target_N70039) -> (erlang:get({Target_N70039, '$class'})):toString(Target_N70039) end)(erlang:get({This, abPath}))) end)((fun(Target_N69965) -> (erlang:get({Target_N69965, '$class'})):append(Target_N69965, "\npath = ") end)((fun(Target_N69972) -> (erlang:get({Target_N69972, '$class'})):append(Target_N69972, (fun(Target_N70008) -> (erlang:get({Target_N70008, '$class'})):toString(Target_N70008) end)(erlang:get({This, fileAbPath}))) end)((fun(Target_N69979) -> (erlang:get({Target_N69979, '$class'})):append(Target_N69979, "filePath = ") end)('StringMaker':new()))))))), This, "log()") end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 

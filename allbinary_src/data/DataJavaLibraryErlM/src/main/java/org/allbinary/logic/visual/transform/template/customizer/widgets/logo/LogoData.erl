@@ -18,24 +18,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LogoData':new()),
+    erlang:put({?MODULE, instance}, 'LogoData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "LOGO_NAME"),
-    put({This, 'IMAGEPATH'}, "LOGO_IMAGE_PATH"),
-    put({This, 'IMAGEFILENAME'}, "LOGO_IMAGE_FILE_NAME"),
-    put({This, 'IMAGE'}, "LOGO_IMAGE"),
+    erlang:put({This, 'NAME'}, "LOGO_NAME"),
+    erlang:put({This, 'IMAGEPATH'}, "LOGO_IMAGE_PATH"),
+    erlang:put({This, 'IMAGEFILENAME'}, "LOGO_IMAGE_FILE_NAME"),
+    erlang:put({This, 'IMAGE'}, "LOGO_IMAGE"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LogoData', instance)).
+        erlang:get(allbinary_java:static_key('LogoData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

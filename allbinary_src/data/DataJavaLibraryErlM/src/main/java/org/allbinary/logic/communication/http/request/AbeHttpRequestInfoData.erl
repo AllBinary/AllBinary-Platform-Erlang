@@ -18,26 +18,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbeHttpRequestInfoData':new()),
+    erlang:put({?MODULE, instance}, 'AbeHttpRequestInfoData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'HTTP_USER_AGENT'}, "HTTP_USER_AGENT"),
-    put({This, 'REMOTE_ADDRESS'}, "REMOTE_ADDRESS"),
-    put({This, 'REMOTE_HOST'}, "REMOTE_HOST"),
-    put({This, 'REMOTE_HOST_BY_ADDRESS'}, "REMOTE_HOST_BY_ADDRESS"),
-    put({This, 'REMOTE_PORT'}, "REMOTE_PORT"),
-    put({This, 'REQUEST_FILE_PATH'}, "REQUEST_FILE_PATH"),
+    erlang:put({This, 'HTTP_USER_AGENT'}, "HTTP_USER_AGENT"),
+    erlang:put({This, 'REMOTE_ADDRESS'}, "REMOTE_ADDRESS"),
+    erlang:put({This, 'REMOTE_HOST'}, "REMOTE_HOST"),
+    erlang:put({This, 'REMOTE_HOST_BY_ADDRESS'}, "REMOTE_HOST_BY_ADDRESS"),
+    erlang:put({This, 'REMOTE_PORT'}, "REMOTE_PORT"),
+    erlang:put({This, 'REQUEST_FILE_PATH'}, "REQUEST_FILE_PATH"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbeHttpRequestInfoData', instance)).
+        erlang:get(allbinary_java:static_key('AbeHttpRequestInfoData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

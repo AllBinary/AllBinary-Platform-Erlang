@@ -70,8 +70,8 @@ init_fields(This) ->
     allbinary_java:init_field(This, shakeListener, undefined),
     allbinary_java:init_field(This, vibration, undefined),
     allbinary_java:init_field(This, duration, 0),
-    put({This, parentLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
-    put({This, waypointBehaviorBase}, 'NullTickable':getInstance()),
+    erlang:put({This, parentLayer}, erlang:get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
+    erlang:put({This, waypointBehaviorBase}, 'NullTickable':getInstance()),
     ok.
 
 
@@ -79,86 +79,86 @@ init_fields(This) ->
 createSimulated() ->
         NullAnimationInterfaceFactoryInterface = 'NullAnimationFactory':getFactoryInstance(),
         NullIndexedAnimationInterfaceFactoryInterface = 'NullIndexedAnimationFactory':getFactoryInstance(),
-        'AdvancedRTSGameLayer':new(get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')), 'AdvancedRTSProperties':createPropertiesSimulated(), get({'GroupFactory':getInstance(), 'NULL_GROUP_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Health', 'NULL_HEALTH')), 'NullRTSFormInputFactory':getInstance(), NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, 'NullIndexedAnimationFactory':getFactoryInstance(), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), 0, 0, 'TileLayerPositionIntoViewPosition':new()).
+        'AdvancedRTSGameLayer':new(erlang:get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), erlang:get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')), 'AdvancedRTSProperties':createPropertiesSimulated(), erlang:get({'GroupFactory':getInstance(), 'NULL_GROUP_ARRAY'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Health', 'NULL_HEALTH')), 'NullRTSFormInputFactory':getInstance(), NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, 'NullIndexedAnimationFactory':getFactoryInstance(), erlang:get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), 0, 0, 'TileLayerPositionIntoViewPosition':new()).
 
 new(RemoteInfo, ParentLayer, AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo, ParentLayer, AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition),
     This.
 
 '$init'(This, RemoteInfo, ParentLayer, AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
         'RTSLayer':'$init'(This, RemoteInfo, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition),
         init_fields(This),
-        (get({This, '$class'})):setVisible(This, false),
-        (get({This, '$class'})):setWaypointBehavior(This, 'WaypointBehaviorBase':new()),
-        put({This, shakeListener}, get({AdvancedRTSProperties, shakeListener})),
-        put({This, vibration}, get({AdvancedRTSProperties, vibration})),
-        put({This, duration}, get({AdvancedRTSProperties, duration})),
-        (get({This, '$class'})):setParentLayer(This, ParentLayer).
+        (erlang:get({This, '$class'})):setVisible(This, false),
+        (erlang:get({This, '$class'})):setWaypointBehavior(This, 'WaypointBehaviorBase':new()),
+        erlang:put({This, shakeListener}, erlang:get({AdvancedRTSProperties, shakeListener})),
+        erlang:put({This, vibration}, erlang:get({AdvancedRTSProperties, vibration})),
+        erlang:put({This, duration}, erlang:get({AdvancedRTSProperties, duration})),
+        (erlang:get({This, '$class'})):setParentLayer(This, ParentLayer).
 
 % throws Exception
 updateWaypointBehavior(This, GeographicMapInterface) ->
         'RTSLayer':updateWaypointBehavior(This, GeographicMapInterface),
-        (fun(Target_N68395) -> (get({Target_N68395, '$class'})):setAllBinaryGameLayerManager(Target_N68395, get({This, allBinaryGameLayerManagerP})) end)((fun(Target_N68402) -> (get({Target_N68402, '$class'})):getWaypoint(Target_N68402) end)((get({This, '$class'})):getWaypointBehavior(This))).
+        (fun(Target_N68395) -> (erlang:get({Target_N68395, '$class'})):setAllBinaryGameLayerManager(Target_N68395, erlang:get({This, allBinaryGameLayerManagerP})) end)((fun(Target_N68402) -> (erlang:get({Target_N68402, '$class'})):getWaypoint(Target_N68402) end)((erlang:get({This, '$class'})):getWaypointBehavior(This))).
 
 initVisibility(This, RtsPlayerLayerInterface) ->
         AdvancedRTSPlayerLayerInterface = RtsPlayerLayerInterface,
-        case ((get({AdvancedRTSPlayerLayerInterface, '$class'})):isLocalPlayer(AdvancedRTSPlayerLayerInterface) orelse ((get({AdvancedRTSPlayerLayerInterface, '$class'})):getGameType(AdvancedRTSPlayerLayerInterface) =:= get({'GameTypeFactory':getInstance(), 'BOT'}))) of
+        case ((erlang:get({AdvancedRTSPlayerLayerInterface, '$class'})):isLocalPlayer(AdvancedRTSPlayerLayerInterface) orelse ((erlang:get({AdvancedRTSPlayerLayerInterface, '$class'})):getGameType(AdvancedRTSPlayerLayerInterface) =:= erlang:get({'GameTypeFactory':getInstance(), 'BOT'}))) of
             true ->
-            (get({This, '$class'})):setVisible(This, true);
+            (erlang:get({This, '$class'})):setVisible(This, true);
             false ->
-            (get({This, '$class'})):setVisible(This, false)
+            (erlang:get({This, '$class'})):setVisible(This, false)
         end.
 
 % throws Exception
 construct(This, RtsPlayerLayerInterface) ->
         'RTSLayer':construct(This, RtsPlayerLayerInterface),
-        (get({This, '$class'})):initVisibility(This, RtsPlayerLayerInterface),
-        (fun(Target_N68790) -> (get({Target_N68790, '$class'})):addListenerInterface(Target_N68790, (fun(Target_N68815) -> (get({Target_N68815, '$class'})):getWaypoint(Target_N68815) end)((get({This, '$class'})):getWaypointBehavior(This))) end)('BuildingEventHandler':getInstance()).
+        (erlang:get({This, '$class'})):initVisibility(This, RtsPlayerLayerInterface),
+        (fun(Target_N68790) -> (erlang:get({Target_N68790, '$class'})):addListenerInterface(Target_N68790, (fun(Target_N68815) -> (erlang:get({Target_N68815, '$class'})):getWaypoint(Target_N68815) end)((erlang:get({This, '$class'})):getWaypointBehavior(This))) end)('BuildingEventHandler':getInstance()).
 
 % throws Exception
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         'RTSLayer':setDestroyed(This, Destroyed),
-        case (get({This, '$class'})):isDestroyed(This) of
+        case (erlang:get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N68952) -> (get({Target_N68952, '$class'})):removeListener(Target_N68952, (fun(Target_N68977) -> (get({Target_N68977, '$class'})):getWaypoint(Target_N68977) end)((get({This, '$class'})):getWaypointBehavior(This))) end)('BuildingEventHandler':getInstance()),
-            (fun(Target_N69002) -> (get({Target_N69002, '$class'})):removeListener(Target_N69002, This) end)('BuildingEventHandler':getInstance()),
-            (fun(Target_N69036) -> (get({Target_N69036, '$class'})):addListener(Target_N69036, This) end)('DestroyedEventHandler':getInstance()),
-            (fun(Target_N69070) -> (get({Target_N69070, '$class'})):destroyAndClear(Target_N69070, (fun(Target_N69095) -> (get({Target_N69095, '$class'})):getOwnedWaypointList(Target_N69095) end)((get({This, '$class'})):getWaypointBehavior(This))) end)('RTSLayerUtil':getInstance());
+            (fun(Target_N68952) -> (erlang:get({Target_N68952, '$class'})):removeListener(Target_N68952, (fun(Target_N68977) -> (erlang:get({Target_N68977, '$class'})):getWaypoint(Target_N68977) end)((erlang:get({This, '$class'})):getWaypointBehavior(This))) end)('BuildingEventHandler':getInstance()),
+            (fun(Target_N69002) -> (erlang:get({Target_N69002, '$class'})):removeListener(Target_N69002, This) end)('BuildingEventHandler':getInstance()),
+            (fun(Target_N69036) -> (erlang:get({Target_N69036, '$class'})):addListener(Target_N69036, This) end)('DestroyedEventHandler':getInstance()),
+            (fun(Target_N69070) -> (erlang:get({Target_N69070, '$class'})):destroyAndClear(Target_N69070, (fun(Target_N69095) -> (erlang:get({Target_N69095, '$class'})):getOwnedWaypointList(Target_N69095) end)((erlang:get({This, '$class'})):getWaypointBehavior(This))) end)('RTSLayerUtil':getInstance());
             false -> ok
         end;
 setDestroyed(This, Argument1) ->
     'RTSLayer':setDestroyed(This, Argument1).
 
 getParentLayer(This) ->
-        get({This, parentLayer}).
+        erlang:get({This, parentLayer}).
 
 setParentLayer(This, ParentLayer) ->
-        put({This, parentLayer}, ParentLayer).
+        erlang:put({This, parentLayer}, ParentLayer).
 
 getWaypointBehavior(This) ->
-        get({This, waypointBehaviorBase}).
+        erlang:get({This, waypointBehaviorBase}).
 
 setWaypointBehavior(This, UnitWaypointHelper) ->
-        put({This, waypointBehaviorBase}, UnitWaypointHelper).
+        erlang:put({This, waypointBehaviorBase}, UnitWaypointHelper).
 
 getWaypointLogHelper(This) ->
-        get({This, waypointLogHelperP}).
+        erlang:get({This, waypointLogHelperP}).
 
 getWaypoint2LogHelper(This) ->
-        get({This, waypoint2LogHelperP}).
+        erlang:get({This, waypoint2LogHelperP}).
 
 getWaypointRunnableLogHelper(This) ->
-        get({This, waypointRunnableLogHelperP}).
+        erlang:get({This, waypointRunnableLogHelperP}).
 
 shouldAddWaypointFromBuilding(This) ->
         try
-        case (get({This, parentLayer}) =/= get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))) of
+        case (erlang:get({This, parentLayer}) =/= erlang:get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))) of
             true ->
-            ParentAdvancedRTSGameLayer = get({This, parentLayer}),
-            case ((get({ParentAdvancedRTSGameLayer, '$class'})):getType(ParentAdvancedRTSGameLayer) =/= 1) of
+            ParentAdvancedRTSGameLayer = erlang:get({This, parentLayer}),
+            case ((erlang:get({ParentAdvancedRTSGameLayer, '$class'})):getType(ParentAdvancedRTSGameLayer) =/= 1) of
                 true ->
                 throw({'$return', true});
                 false -> ok
@@ -170,7 +170,7 @@ shouldAddWaypointFromBuilding(This) ->
 
 isWaypointListEmptyOrOnlyTargets(This) ->
         try
-        case ((get({This, '$class'})):getType(This) =/= 1) of
+        case ((erlang:get({This, '$class'})):getType(This) =/= 1) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -181,26 +181,26 @@ isWaypointListEmptyOrOnlyTargets(This) ->
 % throws Exception
 buildingChase(This, AllbinaryLayer, CellPosition) ->
         try
-        GeographicMapCellPosition = (get({This, '$class'})):getCurrentGeographicMapCellPosition(This),
-        BuildingDirection = (fun(Target_N69965) -> (get({Target_N69965, '$class'})):getDirectionFromCellPositionToAdjacentCellPosition(Target_N69965, GeographicMapCellPosition, CellPosition) end)('GeographicMapDirectionUtil':getInstance()),
-        AngleInfo = (fun(Target_N70046) -> (get({Target_N70046, '$class'})):getAngleInfoP(Target_N70046) end)((get({This, '$class'})):getRotationAnimationInterface(This)),
-        Angle = (fun(Target_N70099) -> (get({Target_N70099, '$class'})):adjustAngleToFrameAngle(Target_N70099, ((get({AngleInfo, '$class'})):getAngle(AngleInfo) + 90)) end)('FrameUtil':getInstance()),
+        GeographicMapCellPosition = (erlang:get({This, '$class'})):getCurrentGeographicMapCellPosition(This),
+        BuildingDirection = (fun(Target_N69965) -> (erlang:get({Target_N69965, '$class'})):getDirectionFromCellPositionToAdjacentCellPosition(Target_N69965, GeographicMapCellPosition, CellPosition) end)('GeographicMapDirectionUtil':getInstance()),
+        AngleInfo = (fun(Target_N70046) -> (erlang:get({Target_N70046, '$class'})):getAngleInfoP(Target_N70046) end)((erlang:get({This, '$class'})):getRotationAnimationInterface(This)),
+        Angle = (fun(Target_N70099) -> (erlang:get({Target_N70099, '$class'})):adjustAngleToFrameAngle(Target_N70099, ((erlang:get({AngleInfo, '$class'})):getAngle(AngleInfo) + 90)) end)('FrameUtil':getInstance()),
         GameKeyEventFactory = 'GameKeyEventFactory':getInstance(),
-        case (BuildingDirection =:= get({'DirectionFactory':getInstance(), 'UP'})) of
+        case (BuildingDirection =:= erlang:get({'DirectionFactory':getInstance(), 'UP'})) of
             true ->
-            (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingAbove(get({This, rtsLayer2LogHelper}), This),
+            (fun(Target_N71554) -> (erlang:get({Target_N71554, '$class'})):buildingAbove(Target_N71554, This) end)(erlang:get({This, rtsLayer2LogHelper})),
             case ((Angle > 180) andalso (Angle < 360)) of
                 true ->
-                (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseLeft(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N71819) -> (get({Target_N71819, '$class'})):add(Target_N71819, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N71782) -> (erlang:get({Target_N71782, '$class'})):buildingChaseLeft(Target_N71782, This, Angle) end)(erlang:get({This, rtsLayer2LogHelper})),
+                (fun(Target_N71819) -> (erlang:get({Target_N71819, '$class'})):add(Target_N71819, (erlang:get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, erlang:get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((erlang:get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle =< 190) of
                     true ->
                     throw({'$return', true});
                     false -> ok
                 end;
                 false ->
-                (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseRight(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N71671) -> (get({Target_N71671, '$class'})):add(Target_N71671, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N71634) -> (erlang:get({Target_N71634, '$class'})):buildingChaseRight(Target_N71634, This, Angle) end)(erlang:get({This, rtsLayer2LogHelper})),
+                (fun(Target_N71671) -> (erlang:get({Target_N71671, '$class'})):add(Target_N71671, (erlang:get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((erlang:get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle >= 170) of
                     true ->
                     throw({'$return', true});
@@ -208,21 +208,21 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
                 end
             end;
             false ->
-            case (BuildingDirection =:= get({'DirectionFactory':getInstance(), 'DOWN'})) of
+            case (BuildingDirection =:= erlang:get({'DirectionFactory':getInstance(), 'DOWN'})) of
             true ->
-            (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingDown(get({This, rtsLayer2LogHelper}), This),
+            (fun(Target_N71174) -> (erlang:get({Target_N71174, '$class'})):buildingDown(Target_N71174, This) end)(erlang:get({This, rtsLayer2LogHelper})),
             case ((Angle > 180) andalso (Angle < 360)) of
                 true ->
-                (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseLeft(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N71435) -> (get({Target_N71435, '$class'})):add(Target_N71435, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N71398) -> (erlang:get({Target_N71398, '$class'})):buildingChaseLeft(Target_N71398, This, Angle) end)(erlang:get({This, rtsLayer2LogHelper})),
+                (fun(Target_N71435) -> (erlang:get({Target_N71435, '$class'})):add(Target_N71435, (erlang:get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((erlang:get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle > 315) of
                     true ->
                     throw({'$return', true});
                     false -> ok
                 end;
                 false ->
-                (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseRight(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N71287) -> (get({Target_N71287, '$class'})):add(Target_N71287, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N71250) -> (erlang:get({Target_N71250, '$class'})):buildingChaseRight(Target_N71250, This, Angle) end)(erlang:get({This, rtsLayer2LogHelper})),
+                (fun(Target_N71287) -> (erlang:get({Target_N71287, '$class'})):add(Target_N71287, (erlang:get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, erlang:get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((erlang:get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle < 45) of
                     true ->
                     throw({'$return', true});
@@ -230,21 +230,21 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
                 end
             end;
             false ->
-            case (BuildingDirection =:= get({'DirectionFactory':getInstance(), 'LEFT'})) of
+            case (BuildingDirection =:= erlang:get({'DirectionFactory':getInstance(), 'LEFT'})) of
             true ->
-            (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingLeft(get({This, rtsLayer2LogHelper})),
+            (fun(Target_N70796) -> (erlang:get({Target_N70796, '$class'})):buildingLeft(Target_N70796) end)(erlang:get({This, rtsLayer2LogHelper})),
             case ((Angle > 90) andalso (Angle < 270)) of
                 true ->
-                (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseDown(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N71055) -> (get({Target_N71055, '$class'})):add(Target_N71055, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N71018) -> (erlang:get({Target_N71018, '$class'})):buildingChaseDown(Target_N71018, This, Angle) end)(erlang:get({This, rtsLayer2LogHelper})),
+                (fun(Target_N71055) -> (erlang:get({Target_N71055, '$class'})):add(Target_N71055, (erlang:get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, erlang:get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((erlang:get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle < 135) of
                     true ->
                     throw({'$return', true});
                     false -> ok
                 end;
                 false ->
-                (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseUp(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N70907) -> (get({Target_N70907, '$class'})):add(Target_N70907, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N70870) -> (erlang:get({Target_N70870, '$class'})):buildingChaseUp(Target_N70870, This, Angle) end)(erlang:get({This, rtsLayer2LogHelper})),
+                (fun(Target_N70907) -> (erlang:get({Target_N70907, '$class'})):add(Target_N70907, (erlang:get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((erlang:get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle > 45) of
                     true ->
                     throw({'$return', true});
@@ -252,21 +252,21 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
                 end
             end;
             false ->
-            case (BuildingDirection =:= get({'DirectionFactory':getInstance(), 'RIGHT'})) of
+            case (BuildingDirection =:= erlang:get({'DirectionFactory':getInstance(), 'RIGHT'})) of
             true ->
-            (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingRight(get({This, rtsLayer2LogHelper})),
+            (fun(Target_N70396) -> (erlang:get({Target_N70396, '$class'})):buildingRight(Target_N70396) end)(erlang:get({This, rtsLayer2LogHelper})),
             case ((Angle > 90) andalso (Angle < 270)) of
                 true ->
-                (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseDown(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N70677) -> (get({Target_N70677, '$class'})):add(Target_N70677, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N70640) -> (erlang:get({Target_N70640, '$class'})):buildingChaseDown(Target_N70640, This, Angle) end)(erlang:get({This, rtsLayer2LogHelper})),
+                (fun(Target_N70677) -> (erlang:get({Target_N70677, '$class'})):add(Target_N70677, (erlang:get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')))) end)((erlang:get({This, '$class'})):getGameKeyEventList(This)),
                 case (Angle > 225) of
                     true ->
                     throw({'$return', true});
                     false -> ok
                 end;
                 false ->
-                (get({get({This, rtsLayer2LogHelper}), '$class'})):buildingChaseUp(get({This, rtsLayer2LogHelper}), This, Angle),
-                (fun(Target_N70507) -> (get({Target_N70507, '$class'})):add(Target_N70507, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((get({This, '$class'})):getGameKeyEventList(This)),
+                (fun(Target_N70470) -> (erlang:get({Target_N70470, '$class'})):buildingChaseUp(Target_N70470, This, Angle) end)(erlang:get({This, rtsLayer2LogHelper})),
+                (fun(Target_N70507) -> (erlang:get({Target_N70507, '$class'})):add(Target_N70507, (erlang:get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, erlang:get(allbinary_java:static_key('Canvas', 'LEFT')))) end)((erlang:get({This, '$class'})):getGameKeyEventList(This)),
                 case ((Angle < 315) andalso (Angle > 180)) of
                     true ->
                     throw({'$return', true});
@@ -284,24 +284,24 @@ buildingChase(This, AllbinaryLayer, CellPosition) ->
 
 % throws Exception
 getSurroundingGeographicMapCellPositionList(This) ->
-        GeographicMapCompositeInterface = get({This, allBinaryGameLayerManagerP}),
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        (get({get({This, geographicMapCellPositionAreaBase}), '$class'})):update(get({This, geographicMapCellPositionAreaBase}), GeographicMapInterface),
-        (get({get({This, geographicMapCellPositionAreaBase}), '$class'})):getSurroundingGeographicMapCellPositionList(get({This, geographicMapCellPositionAreaBase})).
+        GeographicMapCompositeInterface = erlang:get({This, allBinaryGameLayerManagerP}),
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        (fun(Target_N72155) -> (erlang:get({Target_N72155, '$class'})):update(Target_N72155, GeographicMapInterface) end)(erlang:get({This, geographicMapCellPositionAreaBase})),
+        (fun(Target_N72189) -> (erlang:get({Target_N72189, '$class'})):getSurroundingGeographicMapCellPositionList(Target_N72189) end)(erlang:get({This, geographicMapCellPositionAreaBase})).
 
 setSelected(This, Selected) when is_boolean(Selected) ->
         'RTSLayer':setSelected(This, Selected),
-        case get({This, debug}) of
+        case erlang:get({This, debug}) of
             true ->
             case Selected of
                 true ->
-                put({This, waypointLogHelperP}, 'WaypointSelectedLogHelper':getInstance()),
-                put({This, waypoint2LogHelperP}, 'Waypoint2SelectedLogHelper':getInstance()),
-                put({This, waypointRunnableLogHelperP}, 'WaypointRunnableSelectedLogHelper':getInstance());
+                erlang:put({This, waypointLogHelperP}, 'WaypointSelectedLogHelper':getInstance()),
+                erlang:put({This, waypoint2LogHelperP}, 'Waypoint2SelectedLogHelper':getInstance()),
+                erlang:put({This, waypointRunnableLogHelperP}, 'WaypointRunnableSelectedLogHelper':getInstance());
                 false ->
-                put({This, waypointLogHelperP}, 'WaypointLogHelper':getInstance()),
-                put({This, waypoint2LogHelperP}, 'Waypoint2LogHelper':getInstance()),
-                put({This, waypointRunnableLogHelperP}, 'WaypointRunnableLogHelper':getInstance())
+                erlang:put({This, waypointLogHelperP}, 'WaypointLogHelper':getInstance()),
+                erlang:put({This, waypoint2LogHelperP}, 'Waypoint2LogHelper':getInstance()),
+                erlang:put({This, waypointRunnableLogHelperP}, 'WaypointRunnableLogHelper':getInstance())
             end;
             false -> ok
         end;
@@ -310,15 +310,15 @@ setSelected(This, Argument1) ->
 
 onDestroyed(This, DestroyedEvent) ->
         try
-            LayerInterface = (get({DestroyedEvent, '$class'})):getLayerInterface(DestroyedEvent),
+            LayerInterface = (erlang:get({DestroyedEvent, '$class'})):getLayerInterface(DestroyedEvent),
             case (LayerInterface =:= This) of
                 true ->
-                (fun(Target_N72681) -> (get({Target_N72681, '$class'})):removeListener(Target_N72681, This) end)('DestroyedEventHandler':getInstance()),
-                Waypoint = (fun(Target_N72726) -> (get({Target_N72726, '$class'})):getWaypoint(Target_N72726) end)((get({This, '$class'})):getWaypointBehavior(This)),
-                (get({Waypoint, '$class'})):reset(Waypoint);
+                (fun(Target_N72681) -> (erlang:get({Target_N72681, '$class'})):removeListener(Target_N72681, This) end)('DestroyedEventHandler':getInstance()),
+                Waypoint = (fun(Target_N72726) -> (erlang:get({Target_N72726, '$class'})):getWaypoint(Target_N72726) end)((erlang:get({This, '$class'})):getWaypointBehavior(This)),
+                (erlang:get({Waypoint, '$class'})):reset(Waypoint);
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onDestroyed", E)
+            (fun(Target_N72808) -> (erlang:get({Target_N72808, '$class'})):put(Target_N72808, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "onDestroyed", E) end)(erlang:get({This, logUtil}))
         end.
 

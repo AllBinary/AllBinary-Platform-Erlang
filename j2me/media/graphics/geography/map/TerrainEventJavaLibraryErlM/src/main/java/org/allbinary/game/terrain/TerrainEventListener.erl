@@ -13,13 +13,13 @@
 -allbinary_implements(['TerrainEventListenerInterface']).
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -28,12 +28,12 @@ new() ->
 
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onTerrainEvent(This, TerrainEvent) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})),
-        (get({get({This, list}), '$class'})):add(get({This, list}), TerrainEvent).
+        (fun(Target_N65912) -> (erlang:get({Target_N65912, '$class'})):clear(Target_N65912) end)(erlang:get({This, list})),
+        (fun(Target_N65939) -> (erlang:get({Target_N65939, '$class'})):add(Target_N65939, TerrainEvent) end)(erlang:get({This, list})).
 
 getList(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 

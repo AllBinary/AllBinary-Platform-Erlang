@@ -22,16 +22,16 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, tileSetImage}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
-    put({This, miniTileSetImage}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
-    put({This, cellWidth}, 0),
-    put({This, cellHeight}, 0),
-    put({This, miniCellWidth}, 0),
-    put({This, miniCellHeight}, 0),
-    put({This, mapArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'})),
-    put({This, cellTypeIdToGeographicMapCellTypeArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
-    put({This, 'NO_OVER_PASSES_ARRAY'}, array:new(0, {default, undefined})),
-    put({This, overPassGeographicMapCellPositionArray}, get({This, 'NO_OVER_PASSES_ARRAY'})),
+    erlang:put({This, tileSetImage}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    erlang:put({This, miniTileSetImage}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    erlang:put({This, cellWidth}, 0),
+    erlang:put({This, cellHeight}, 0),
+    erlang:put({This, miniCellWidth}, 0),
+    erlang:put({This, miniCellHeight}, 0),
+    erlang:put({This, mapArray}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'})),
+    erlang:put({This, cellTypeIdToGeographicMapCellTypeArray}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
+    erlang:put({This, 'NO_OVER_PASSES_ARRAY'}, array:new(0, {default, undefined})),
+    erlang:put({This, overPassGeographicMapCellPositionArray}, erlang:get({This, 'NO_OVER_PASSES_ARRAY'})),
     allbinary_java:init_field(This, id, undefined),
     ok.
 
@@ -39,77 +39,77 @@ init_fields(This) ->
 new(Id, CellWidth, CellHeight, MiniCellWidth, MiniCellHeight, CellTypeIdToGeographicMapCellTypeArray, MapArray) when is_integer(CellWidth), is_integer(CellHeight), is_integer(MiniCellWidth), is_integer(MiniCellHeight), (is_tuple(CellTypeIdToGeographicMapCellTypeArray) orelse CellTypeIdToGeographicMapCellTypeArray =:= undefined), (is_tuple(MapArray) orelse MapArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Id, CellWidth, CellHeight, MiniCellWidth, MiniCellHeight, CellTypeIdToGeographicMapCellTypeArray, MapArray),
     This.
 
 '$init'(This, Id, CellWidth, CellHeight, MiniCellWidth, MiniCellHeight, CellTypeIdToGeographicMapCellTypeArray, MapArray) when is_integer(CellWidth), is_integer(CellHeight), is_integer(MiniCellWidth), is_integer(MiniCellHeight), (is_tuple(CellTypeIdToGeographicMapCellTypeArray) orelse CellTypeIdToGeographicMapCellTypeArray =:= undefined), (is_tuple(MapArray) orelse MapArray =:= undefined) ->
     init_fields(This),
-        put({This, id}, Id),
-        put({This, cellWidth}, CellWidth),
-        put({This, cellHeight}, CellHeight),
-        put({This, miniCellWidth}, MiniCellWidth),
-        put({This, miniCellHeight}, MiniCellHeight),
-        put({This, mapArray}, MapArray),
-        put({This, cellTypeIdToGeographicMapCellTypeArray}, CellTypeIdToGeographicMapCellTypeArray).
+        erlang:put({This, id}, Id),
+        erlang:put({This, cellWidth}, CellWidth),
+        erlang:put({This, cellHeight}, CellHeight),
+        erlang:put({This, miniCellWidth}, MiniCellWidth),
+        erlang:put({This, miniCellHeight}, MiniCellHeight),
+        erlang:put({This, mapArray}, MapArray),
+        erlang:put({This, cellTypeIdToGeographicMapCellTypeArray}, CellTypeIdToGeographicMapCellTypeArray).
 
 setMapArray(This, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
-        put({This, mapArray}, MapArray).
+        erlang:put({This, mapArray}, MapArray).
 
 getMapArray(This) ->
-        get({This, mapArray}).
+        erlang:get({This, mapArray}).
 
 setCellTypeIdToGeographicMapCellTypeArray(This, CellTypeIdToGeographicMapCellTypeArray) when (is_tuple(CellTypeIdToGeographicMapCellTypeArray) orelse CellTypeIdToGeographicMapCellTypeArray =:= undefined) ->
-        put({This, cellTypeIdToGeographicMapCellTypeArray}, CellTypeIdToGeographicMapCellTypeArray).
+        erlang:put({This, cellTypeIdToGeographicMapCellTypeArray}, CellTypeIdToGeographicMapCellTypeArray).
 
 getCellTypeIdToGeographicMapCellTypeArray(This) ->
-        get({This, cellTypeIdToGeographicMapCellTypeArray}).
+        erlang:get({This, cellTypeIdToGeographicMapCellTypeArray}).
 
 setCellWidth(This, CellWidth) when is_integer(CellWidth) ->
-        put({This, cellWidth}, CellWidth).
+        erlang:put({This, cellWidth}, CellWidth).
 
 getCellWidth(This) ->
-        get({This, cellWidth}).
+        erlang:get({This, cellWidth}).
 
 setCellHeight(This, CellHeight) when is_integer(CellHeight) ->
-        put({This, cellHeight}, CellHeight).
+        erlang:put({This, cellHeight}, CellHeight).
 
 getCellHeight(This) ->
-        get({This, cellHeight}).
+        erlang:get({This, cellHeight}).
 
 getOverPassGeographicMapCellPositionArray(This) ->
-        get({This, overPassGeographicMapCellPositionArray}).
+        erlang:get({This, overPassGeographicMapCellPositionArray}).
 
 setOverPassGeographicMapCellPositionArray(This, OverPassGeographicMapCellPositionArray) when (is_tuple(OverPassGeographicMapCellPositionArray) orelse OverPassGeographicMapCellPositionArray =:= undefined) ->
-        put({This, overPassGeographicMapCellPositionArray}, OverPassGeographicMapCellPositionArray).
+        erlang:put({This, overPassGeographicMapCellPositionArray}, OverPassGeographicMapCellPositionArray).
 
 getTileSetImage(This) ->
-        get({This, tileSetImage}).
+        erlang:get({This, tileSetImage}).
 
 setTileSetImage(This, TileSetImage) ->
-        put({This, tileSetImage}, TileSetImage).
+        erlang:put({This, tileSetImage}, TileSetImage).
 
 getMiniTileSetImage(This) ->
-        get({This, miniTileSetImage}).
+        erlang:get({This, miniTileSetImage}).
 
 setMiniTileSetImage(This, MiniTileSetImage) ->
-        put({This, miniTileSetImage}, MiniTileSetImage).
+        erlang:put({This, miniTileSetImage}, MiniTileSetImage).
 
 getMiniCellWidth(This) ->
-        get({This, miniCellWidth}).
+        erlang:get({This, miniCellWidth}).
 
 setMiniCellWidth(This, MiniCellWidth) when is_integer(MiniCellWidth) ->
-        put({This, miniCellWidth}, MiniCellWidth).
+        erlang:put({This, miniCellWidth}, MiniCellWidth).
 
 getMiniCellHeight(This) ->
-        get({This, miniCellHeight}).
+        erlang:get({This, miniCellHeight}).
 
 setMiniCellHeight(This, MiniCellHeight) when is_integer(MiniCellHeight) ->
-        put({This, miniCellHeight}, MiniCellHeight).
+        erlang:put({This, miniCellHeight}, MiniCellHeight).
 
 setId(This, Id) ->
-        put({This, id}, Id).
+        erlang:put({This, id}, Id).
 
 getId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 

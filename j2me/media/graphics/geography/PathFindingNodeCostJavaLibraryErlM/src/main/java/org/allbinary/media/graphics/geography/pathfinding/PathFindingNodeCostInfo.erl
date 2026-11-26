@@ -22,7 +22,7 @@
 -allbinary_implements(['Comparable']).
 
 init_fields(This) ->
-    put({This, pathFindingNodeCostInfoData}, 'PathFindingNodeCostInfoData':getInstance()),
+    erlang:put({This, pathFindingNodeCostInfoData}, 'PathFindingNodeCostInfoData':getInstance()),
     allbinary_java:init_field(This, costFromStartP, 0),
     allbinary_java:init_field(This, costToEndP, 0),
     allbinary_java:init_field(This, totalCostP, 0),
@@ -32,44 +32,44 @@ init_fields(This) ->
 new(CostFromStart, CostToGoal) when is_integer(CostFromStart), is_integer(CostToGoal) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CostFromStart, CostToGoal),
     This.
 
 '$init'(This, CostFromStart, CostToGoal) when is_integer(CostFromStart), is_integer(CostToGoal) ->
     init_fields(This),
-        put({This, costFromStartP}, CostFromStart),
-        put({This, costToEndP}, CostToGoal),
-        (get({This, '$class'})):setCalculatedTotalCost(This).
+        erlang:put({This, costFromStartP}, CostFromStart),
+        erlang:put({This, costToEndP}, CostToGoal),
+        (erlang:get({This, '$class'})):setCalculatedTotalCost(This).
 
 setCostToEnd(This, CostToEnd) when is_integer(CostToEnd) ->
-        put({This, costToEndP}, CostToEnd).
+        erlang:put({This, costToEndP}, CostToEnd).
 
 setTotalCost(This, TotalCost) when is_integer(TotalCost) ->
-        put({This, totalCostP}, TotalCost).
+        erlang:put({This, totalCostP}, TotalCost).
 
 % throws Exception
 setCalculatedTotalCost(This) ->
-        put({This, totalCostP}, (get({This, costFromStartP}) + get({This, costToEndP}))),
-        case (get({This, totalCostP}) > get({get({This, pathFindingNodeCostInfoData}), 'MAX_NODE_COST'})) of
+        erlang:put({This, totalCostP}, (erlang:get({This, costFromStartP}) + erlang:get({This, costToEndP}))),
+        case (erlang:get({This, totalCostP}) > erlang:get({erlang:get({This, pathFindingNodeCostInfoData}), 'MAX_NODE_COST'})) of
             true ->
             erlang:error({'Exception', "Max Cost Exceeded"});
             false -> ok
         end.
 
 setCostFromStart(This, Cost) when is_integer(Cost) ->
-        put({This, costFromStartP}, Cost).
+        erlang:put({This, costFromStartP}, Cost).
 
 addCostFromStart(This, Cost) when is_integer(Cost) ->
-        put({This, costFromStartP}, (get({This, costFromStartP}) + Cost)).
+        erlang:put({This, costFromStartP}, (erlang:get({This, costFromStartP}) + Cost)).
 
 compareTo(This, PathFindingNodeCostInfo) ->
         try
-        case (get({This, totalCostP}) < get({PathFindingNodeCostInfo, totalCostP})) of
+        case (erlang:get({This, totalCostP}) < erlang:get({PathFindingNodeCostInfo, totalCostP})) of
             true ->
             throw({'$return', (-1)});
             false ->
-            case (get({This, totalCostP}) > get({PathFindingNodeCostInfo, totalCostP})) of
+            case (erlang:get({This, totalCostP}) > erlang:get({PathFindingNodeCostInfo, totalCostP})) of
             true ->
             throw({'$return', 1});
             false -> ok
@@ -80,13 +80,13 @@ compareTo(This, PathFindingNodeCostInfo) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({This, '$class'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'COLON_SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "CostFromStart: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, get({This, costFromStartP})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " CostToEnd: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, get({This, costToEndP})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " TotalCost: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, get({This, totalCostP})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonLabels':getInstance(), 'COLON_SEP'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "CostFromStart: "),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, erlang:get({This, costFromStartP})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " CostToEnd: "),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, erlang:get({This, costToEndP})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " TotalCost: "),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, erlang:get({This, totalCostP})),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

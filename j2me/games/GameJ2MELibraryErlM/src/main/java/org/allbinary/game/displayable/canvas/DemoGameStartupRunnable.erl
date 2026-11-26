@@ -25,11 +25,11 @@
     apply('ABRunnable', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'TYPE'}, 4),
+    erlang:put({?MODULE, 'TYPE'}, 4),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, demoCanvas, undefined),
     ok.
 
@@ -37,28 +37,28 @@ init_fields(This) ->
 new(DemoCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DemoCanvas),
     This.
 
 '$init'(This, DemoCanvas) ->
     'ABRunnable':'$init'(This),
     init_fields(This),
-        put({This, demoCanvas}, DemoCanvas).
+        erlang:put({This, demoCanvas}, DemoCanvas).
 
 run(This) ->
         try
-            (get({This, '$class'})):setRunning(This, true),
-            (get({get({This, demoCanvas}), '$class'})):stopGameDemo(get({This, demoCanvas})),
-            (get({get({This, demoCanvas}), '$class'})):create(get({This, demoCanvas})),
-            (get({get({This, demoCanvas}), '$class'})):start(get({This, demoCanvas})),
-            (get({This, '$class'})):setRunning(This, false)
+            (erlang:get({This, '$class'})):setRunning(This, true),
+            (fun(Target_N65879) -> (erlang:get({Target_N65879, '$class'})):stopGameDemo(Target_N65879) end)(erlang:get({This, demoCanvas})),
+            (fun(Target_N65906) -> (erlang:get({Target_N65906, '$class'})):create(Target_N65906) end)(erlang:get({This, demoCanvas})),
+            (fun(Target_N65929) -> (erlang:get({Target_N65929, '$class'})):start(Target_N65929) end)(erlang:get({This, demoCanvas})),
+            (erlang:get({This, '$class'})):setRunning(This, false)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({This, '$class'})):setRunning(This, false),
+            (erlang:get({This, '$class'})):setRunning(This, false),
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
+            (fun(Target_N66058) -> (erlang:get({Target_N66058, '$class'})):put(Target_N66058, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getType(This) ->
-        get(allbinary_java:static_key('DemoGameStartupRunnable', 'TYPE')).
+        erlang:get(allbinary_java:static_key('DemoGameStartupRunnable', 'TYPE')).
 

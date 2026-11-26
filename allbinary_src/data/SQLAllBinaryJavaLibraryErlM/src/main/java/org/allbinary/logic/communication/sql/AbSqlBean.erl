@@ -31,16 +31,16 @@
     apply('AbSqlRow', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'METHOD_GET_FIELD'}, "getField"),
-    put({This, 'METHOD_IS_SUBSET_OF_ENTRY'}, "isSubsetOfEntry"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'METHOD_GET_FIELD'}, "getField"),
+    erlang:put({This, 'METHOD_IS_SUBSET_OF_ENTRY'}, "isSubsetOfEntry"),
     ok.
 
 
 new(DatabaseConnectionInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DatabaseConnectionInfoInterface),
     This.
 
@@ -51,42 +51,42 @@ new(DatabaseConnectionInfoInterface) ->
 getField(This, Key, Value, RequestedField) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(RequestedField) orelse RequestedField =:= undefined) ->
         try
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SELECT'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, RequestedField),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'FROM'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getTableName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'WHERE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'EQUAL_QUOTE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Value),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CLOSE_QUOTE'})),
-        SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'SELECT'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, RequestedField),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'FROM'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getTableName(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'WHERE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Key),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'EQUAL_QUOTE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Value),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'CLOSE_QUOTE'})),
+        SqlStatement = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
         try
-            put({local, field}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-            Rset = (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            (fun Loop() -> case (get({Rset, '$class'})):next(Rset) of true ->
-                put({local, field}, (get({Rset, '$class'})):getString(Rset, RequestedField)),
-                case (fun(Target_N66668) -> (get({Target_N66668, '$class'})):contains(Target_N66668, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({local, ?MODULE, 'N66065', field}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+            Rset = (erlang:get({This, '$class'})):executeSQLStatement(This, SqlStatement),
+            (fun Loop() -> case (erlang:get({Rset, '$class'})):next(Rset) of true ->
+                erlang:put({local, ?MODULE, 'N66065', field}, (erlang:get({Rset, '$class'})):getString(Rset, RequestedField)),
+                case (fun(Target_N66668) -> (erlang:get({Target_N66668, '$class'})):contains(Target_N66668, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'})),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, SqlStatement),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'FIELD_VALUE'})),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({local, field})),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'METHOD_GET_FIELD'}));
+                    (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'})),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, SqlStatement),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'FIELD_VALUE'})),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({local, ?MODULE, 'N66065', field})),
+                    (fun(Target_N66916) -> (erlang:get({Target_N66916, '$class'})):putF(Target_N66916, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({This, 'METHOD_GET_FIELD'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                throw({'$return', get({local, field})}),
+                throw({'$return', erlang:get({local, ?MODULE, 'N66065', field})}),
                 Loop();
             false -> ok end end)(),
             throw({'$return', undefined})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67025) -> (get({Target_N67025, '$class'})):contains(Target_N67025, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67025) -> (erlang:get({Target_N67025, '$class'})):contains(Target_N67025, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_GET_FIELD'}), E);
+                (fun(Target_N67084) -> (erlang:get({Target_N67084, '$class'})):put(Target_N67084, allbinary_java:string_concat([erlang:get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, erlang:get({This, 'METHOD_GET_FIELD'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement])})
+            throw({'$return', allbinary_java:string_concat([erlang:get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement])})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getField(This, Argument1, Argument2, Argument3) ->
@@ -95,57 +95,57 @@ getField(This, Argument1, Argument2, Argument3) ->
 getField(This, KeysAndValues, RequestedField) when (is_list(RequestedField) orelse RequestedField =:= undefined) ->
         try
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SELECT'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, RequestedField),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'FROM'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getTableName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'WHERE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'SELECT'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, RequestedField),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'FROM'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getTableName(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'WHERE'})),
         try
-            put({local, field}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-            Set = (get({KeysAndValues, '$class'})):keySet(KeysAndValues),
-            KeyArray = (get({Set, '$class'})):toArray(Set),
+            erlang:put({local, ?MODULE, 'N67300', field}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+            Set = (erlang:get({KeysAndValues, '$class'})):keySet(KeysAndValues),
+            KeyArray = (erlang:get({Set, '$class'})):toArray(Set),
             Size = array:size(KeyArray),
-            put({local, key}, undefined),
-            put({local, value}, undefined),
+            erlang:put({local, ?MODULE, 'N67300', key}, undefined),
+            erlang:put({local, ?MODULE, 'N67300', value}, undefined),
             lists:foreach(fun(I) ->
-                put({local, key}, array:get(I, KeyArray)),
-                put({local, value}, allbinary_java:to_string((get({KeysAndValues, '$class'})):get(KeysAndValues, get({local, key})))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({local, key})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'EQUAL_QUOTE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({local, value})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CLOSE_QUOTE'})),
+                erlang:put({local, ?MODULE, 'N67300', key}, array:get(I, KeyArray)),
+                erlang:put({local, ?MODULE, 'N67300', value}, allbinary_java:to_string((erlang:get({KeysAndValues, '$class'})):get(KeysAndValues, erlang:get({local, ?MODULE, 'N67300', key})))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({local, ?MODULE, 'N67300', key})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'EQUAL_QUOTE'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({local, ?MODULE, 'N67300', value})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'CLOSE_QUOTE'})),
                 case (I < (Size - 1)) of
                     true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'AND'}));
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'AND'}));
                     false -> ok
                 end
             end, lists:seq(0, Size - 1)),
-            put({local, sqlStatement}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-            Rset = (get({This, '$class'})):executeSQLStatement(This, get({local, sqlStatement})),
-            (fun Loop() -> case (get({Rset, '$class'})):next(Rset) of true ->
-                put({local, field}, (get({Rset, '$class'})):getString(Rset, RequestedField)),
-                case (fun(Target_N68385) -> (get({Target_N68385, '$class'})):contains(Target_N68385, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({local, ?MODULE, 'N67300', sqlStatement}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+            Rset = (erlang:get({This, '$class'})):executeSQLStatement(This, erlang:get({local, ?MODULE, 'N67300', sqlStatement})),
+            (fun Loop() -> case (erlang:get({Rset, '$class'})):next(Rset) of true ->
+                erlang:put({local, ?MODULE, 'N67300', field}, (erlang:get({Rset, '$class'})):getString(Rset, RequestedField)),
+                case (fun(Target_N68385) -> (erlang:get({Target_N68385, '$class'})):contains(Target_N68385, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'})),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({local, sqlStatement})),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'FIELD_VALUE'})),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({local, field})),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'METHOD_GET_FIELD'}));
+                    (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'})),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({local, ?MODULE, 'N67300', sqlStatement})),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'FIELD_VALUE'})),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({local, ?MODULE, 'N67300', field})),
+                    (fun(Target_N68633) -> (erlang:get({Target_N68633, '$class'})):putF(Target_N68633, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({This, 'METHOD_GET_FIELD'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                throw({'$return', get({local, field})}),
+                throw({'$return', erlang:get({local, ?MODULE, 'N67300', field})}),
                 Loop();
             false -> ok end end)(),
             throw({'$return', undefined})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, sqlStatement}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-            case (fun(Target_N68792) -> (get({Target_N68792, '$class'})):contains(Target_N68792, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({local, ?MODULE, 'N67300', sqlStatement}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+            case (fun(Target_N68792) -> (erlang:get({Target_N68792, '$class'})):contains(Target_N68792, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), get({local, sqlStatement})]), This, get({This, 'METHOD_GET_FIELD'}), E);
+                (fun(Target_N68851) -> (erlang:get({Target_N68851, '$class'})):put(Target_N68851, allbinary_java:string_concat([erlang:get({This, 'FAILED_SQL_STATEMENT'}), erlang:get({local, ?MODULE, 'N67300', sqlStatement})]), This, erlang:get({This, 'METHOD_GET_FIELD'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), get({local, sqlStatement})])})
+            throw({'$return', allbinary_java:string_concat([erlang:get({This, 'FAILED_SQL_STATEMENT'}), erlang:get({local, ?MODULE, 'N67300', sqlStatement})])})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getField(This, Argument1, Argument2) ->
@@ -154,55 +154,55 @@ getField(This, Argument1, Argument2) ->
 isSubsetOfEntry(This, Key, Value, ColumnsAndValues) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
         try
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SELECT'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'SELECT'})),
         try
-            KeyArray = (fun(Target_N69165) -> (get({Target_N69165, '$class'})):toArray(Target_N69165) end)((get({ColumnsAndValues, '$class'})):keySet(ColumnsAndValues)),
+            KeyArray = (fun(Target_N69165) -> (erlang:get({Target_N69165, '$class'})):toArray(Target_N69165) end)((erlang:get({ColumnsAndValues, '$class'})):keySet(ColumnsAndValues)),
             Size = array:size(KeyArray),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Key),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Key),
             lists:foreach(fun(I) ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69399) -> (get({Target_N69399, '$class'})):toString(Target_N69399) end)(array:get(I, KeyArray)))
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69399) -> (erlang:get({Target_N69399, '$class'})):toString(Target_N69399) end)(array:get(I, KeyArray)))
             end, lists:seq(0, Size - 1)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'FROM'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getTableName(This)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'WHERE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'EQUAL_QUOTE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Value),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CLOSE_QUOTE'})),
-            put({local, sqlStatement}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-            Rset = (get({This, '$class'})):executeSQLStatement(This, get({local, sqlStatement})),
-            put({local, columnName}, undefined),
-            put({local, field}, undefined),
-            (fun Loop() -> case (get({Rset, '$class'})):next(Rset) of true ->
-                KeyArray2 = (fun(Target_N69936) -> (get({Target_N69936, '$class'})):toArray(Target_N69936) end)((get({ColumnsAndValues, '$class'})):keySet(ColumnsAndValues)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'FROM'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getTableName(This)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'WHERE'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Key),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'EQUAL_QUOTE'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Value),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'CLOSE_QUOTE'})),
+            erlang:put({local, ?MODULE, 'N69043', sqlStatement}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+            Rset = (erlang:get({This, '$class'})):executeSQLStatement(This, erlang:get({local, ?MODULE, 'N69043', sqlStatement})),
+            erlang:put({local, ?MODULE, 'N69043', columnName}, undefined),
+            erlang:put({local, ?MODULE, 'N69043', field}, undefined),
+            (fun Loop() -> case (erlang:get({Rset, '$class'})):next(Rset) of true ->
+                KeyArray2 = (fun(Target_N69936) -> (erlang:get({Target_N69936, '$class'})):toArray(Target_N69936) end)((erlang:get({ColumnsAndValues, '$class'})):keySet(ColumnsAndValues)),
                 Size2 = array:size(KeyArray2),
                 lists:foreach(fun(I) ->
-                    put({local, columnName}, (fun(Target_N70043) -> (get({Target_N70043, '$class'})):toString(Target_N70043) end)(array:get(I, KeyArray2))),
-                    put({local, field}, (fun(Target_N70088) -> (get({Target_N70088, '$class'})):toString(Target_N70088) end)((get({Rset, '$class'})):getObject(Rset, get({local, columnName})))),
-                    case ((get({get({local, field}), '$class'})):compareTo(get({local, field}), (get({ColumnsAndValues, '$class'})):get(ColumnsAndValues, get({local, columnName}))) =/= 0) of
+                    erlang:put({local, ?MODULE, 'N69043', columnName}, (fun(Target_N70043) -> (erlang:get({Target_N70043, '$class'})):toString(Target_N70043) end)(array:get(I, KeyArray2))),
+                    erlang:put({local, ?MODULE, 'N69043', field}, (fun(Target_N70088) -> (erlang:get({Target_N70088, '$class'})):toString(Target_N70088) end)((erlang:get({Rset, '$class'})):getObject(Rset, erlang:get({local, ?MODULE, 'N69043', columnName})))),
+                    case ((fun(Target_N70132) -> (erlang:get({Target_N70132, '$class'})):compareTo(Target_N70132, (erlang:get({ColumnsAndValues, '$class'})):get(ColumnsAndValues, erlang:get({local, ?MODULE, 'N69043', columnName}))) end)(erlang:get({local, ?MODULE, 'N69043', field})) =/= 0) of
                         true ->
-                        throw({'$return', get(allbinary_java:static_key('GLOBALS2', 'NOTASUBSET'))});
+                        throw({'$return', erlang:get(allbinary_java:static_key('GLOBALS2', 'NOTASUBSET'))});
                         false -> ok
                     end
                 end, lists:seq(0, Size2 - 1)),
                 Loop();
             false -> ok end end)(),
-            case ((get({Rset, '$class'})):getRow(Rset) =/= 1) of
+            case ((erlang:get({Rset, '$class'})):getRow(Rset) =/= 1) of
                 true ->
-                throw({'$return', get(allbinary_java:static_key('GLOBALS2', 'NOTASUBSET'))});
+                throw({'$return', erlang:get(allbinary_java:static_key('GLOBALS2', 'NOTASUBSET'))});
                 false ->
-                throw({'$return', get(allbinary_java:static_key('GLOBALS2', 'ISASUBSET'))})
+                throw({'$return', erlang:get(allbinary_java:static_key('GLOBALS2', 'ISASUBSET'))})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, sqlStatement}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-            case (fun(Target_N70456) -> (get({Target_N70456, '$class'})):contains(Target_N70456, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({local, ?MODULE, 'N69043', sqlStatement}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+            case (fun(Target_N70456) -> (erlang:get({Target_N70456, '$class'})):contains(Target_N70456, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), get({local, sqlStatement})]), This, get({This, 'METHOD_IS_SUBSET_OF_ENTRY'}), E);
+                (fun(Target_N70515) -> (erlang:get({Target_N70515, '$class'})):put(Target_N70515, allbinary_java:string_concat([erlang:get({This, 'FAILED_SQL_STATEMENT'}), erlang:get({local, ?MODULE, 'N69043', sqlStatement})]), This, erlang:get({This, 'METHOD_IS_SUBSET_OF_ENTRY'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), get({local, sqlStatement})])})
+            throw({'$return', allbinary_java:string_concat([erlang:get({This, 'FAILED_SQL_STATEMENT'}), erlang:get({local, ?MODULE, 'N69043', sqlStatement})])})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 isSubsetOfEntry(This, Argument1, Argument2, Argument3) ->

@@ -37,21 +37,21 @@
     apply('PaintableForm', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_SCROLL_SELECTION_FORM'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({?MODULE, 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({?MODULE, 'INSIDE_FORM'}, " inside form"),
-    put({?MODULE, 'IS_IN_FORM'}, "isInForm"),
-    put({?MODULE, 'GET_SELECTED_INDEX'}, "getSelectedIndexForPoint"),
+    erlang:put({?MODULE, 'NULL_SCROLL_SELECTION_FORM'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'INSIDE_FORM'}, " inside form"),
+    erlang:put({?MODULE, 'IS_IN_FORM'}, "isInForm"),
+    erlang:put({?MODULE, 'GET_SELECTED_INDEX'}, "getSelectedIndexForPoint"),
     ok.
 
 init_fields(This) ->
-    put({This, rectangleCollisionUtil}, 'RectangleCollisionUtil':getInstance()),
+    erlang:put({This, rectangleCollisionUtil}, 'RectangleCollisionUtil':getInstance()),
     allbinary_java:init_field(This, border, 0),
     allbinary_java:init_field(This, halfBorder, 0),
     allbinary_java:init_field(This, buttonBasicColor, undefined),
-    put({This, scrollSelectionFormFormTypeItemIndexPaintable}, 'ItemIndexPaintable':getInstance()),
-    put({This, formTypeItemIndexDx}, 'ItemIndexDx':getInstance()),
-    put({This, paintable}, 'ItemPaintableFactory':getInstance()),
+    erlang:put({This, scrollSelectionFormFormTypeItemIndexPaintable}, 'ItemIndexPaintable':getInstance()),
+    erlang:put({This, formTypeItemIndexDx}, 'ItemIndexDx':getInstance()),
+    erlang:put({This, paintable}, 'ItemPaintableFactory':getInstance()),
     allbinary_java:init_field(This, adjustedExtraBorder, 0),
     ok.
 
@@ -63,15 +63,15 @@ createForm(Title, Items, FormPaintableFactory, Border, BackgroundBasicColor, For
                 true ->
                 throw({'$return', 'ScrollSelectionForm':new(Title, Items, FormPaintableFactory, Border, (-3), BackgroundBasicColor, ForegroundBasicColor)});
                 false ->
-                put({local, commonStrings}, 'CommonStrings':getInstance()),
-                put({local, logUtil}, 'LogUtil':getInstance()),
-                (get({get({local, logUtil}), '$class'})):putF(get({local, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), get({local, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'})),
+                erlang:put({local, ?MODULE, 'N66009', commonStrings}, 'CommonStrings':getInstance()),
+                erlang:put({local, ?MODULE, 'N66009', logUtil}, 'LogUtil':getInstance()),
+                (fun(Target_N66169) -> (erlang:get({Target_N66169, '$class'})):putF(Target_N66169, erlang:get({erlang:get({local, ?MODULE, 'N66009', commonStrings}), 'EXCEPTION'}), erlang:get({local, ?MODULE, 'N66009', logUtil}), erlang:get({erlang:get({local, ?MODULE, 'N66009', commonStrings}), 'EXCEPTION'})) end)(erlang:get({local, ?MODULE, 'N66009', logUtil})),
                 throw({'$return', 'PaintableForm':getNullPaintableForm()})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            put({local, logUtil}, 'LogUtil':getInstance()),
-            (get({get({local, logUtil}), '$class'})):put(get({local, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), get({local, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), E),
+            erlang:put({local, ?MODULE, 'N66009', commonStrings}, 'CommonStrings':getInstance()),
+            erlang:put({local, ?MODULE, 'N66009', logUtil}, 'LogUtil':getInstance()),
+            (fun(Target_N66454) -> (erlang:get({Target_N66454, '$class'})):put(Target_N66454, erlang:get({erlang:get({local, ?MODULE, 'N66009', commonStrings}), 'EXCEPTION'}), erlang:get({local, ?MODULE, 'N66009', logUtil}), erlang:get({erlang:get({local, ?MODULE, 'N66009', commonStrings}), 'EXCEPTION'}), E) end)(erlang:get({local, ?MODULE, 'N66009', logUtil})),
             throw({'$return', 'PaintableForm':getNullPaintableForm()})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
@@ -79,75 +79,75 @@ createForm(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
     'PaintableForm':createForm(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 getNullScrollSelectionForm() ->
-        case (get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM'), 'ScrollSelectionForm':createForm(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), 'ItemPaintableFactory':getInstance(), 0, get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
+            erlang:put(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM'), 'ScrollSelectionForm':createForm(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), 'ItemPaintableFactory':getInstance(), 0, erlang:get({'BasicColorFactory':getInstance(), 'BLACK'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})));
             false -> ok
         end,
-        get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM')).
+        erlang:get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_FORM')).
 
 getNullScrollSelectionFormHorizontal() ->
-        case (get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM'), 'ScrollSelectionForm':createForm(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), 'ItemPaintableFactory':getInstance(), 0, get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
+            erlang:put(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM'), 'ScrollSelectionForm':createForm(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), 'ItemPaintableFactory':getInstance(), 0, erlang:get({'BasicColorFactory':getInstance(), 'BLACK'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})));
             false -> ok
         end,
-        get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM')).
+        erlang:get(allbinary_java:static_key('ScrollSelectionForm', 'NULL_SCROLL_SELECTION_HORIZONTAL_FORM')).
 
 new(Title, Items, FormPaintableFactory, Border, AdjustedExtraBorder, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined), is_integer(Border), is_integer(AdjustedExtraBorder) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Title, Items, FormPaintableFactory, Border, AdjustedExtraBorder, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, Title, Items, FormPaintableFactory, Border, AdjustedExtraBorder, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined), is_integer(Border), is_integer(AdjustedExtraBorder) ->
         'PaintableForm':'$init'(This, Title, Items, BackgroundBasicColor, ForegroundBasicColor),
         init_fields(This),
-        put({This, adjustedExtraBorder}, AdjustedExtraBorder),
-        put({This, buttonBasicColor}, ForegroundBasicColor),
-        put({This, border}, Border),
-        put({This, halfBorder}, ((Border bsr 1))),
-        put({This, paintable}, (get({FormPaintableFactory, '$class'})):getInstanceItemPaintable(FormPaintableFactory, This)).
+        erlang:put({This, adjustedExtraBorder}, AdjustedExtraBorder),
+        erlang:put({This, buttonBasicColor}, ForegroundBasicColor),
+        erlang:put({This, border}, Border),
+        erlang:put({This, halfBorder}, ((Border bsr 1))),
+        erlang:put({This, paintable}, (erlang:get({FormPaintableFactory, '$class'})):getInstanceItemPaintable(FormPaintableFactory, This)).
 
 % throws Exception
 init(This, Rectangle, FormType) ->
         'PaintableForm':init(This, Rectangle, FormType),
         FormTypeFactory = 'FormTypeFactory':getInstance(),
-        case (FormType =:= get({FormTypeFactory, 'HORIZONTAL_FORM'})) of
+        case (FormType =:= erlang:get({FormTypeFactory, 'HORIZONTAL_FORM'})) of
             true ->
-            put({This, scrollSelectionFormFormTypeItemIndexPaintable}, 'ScrollSelectionFormHorizontalPaintable':new(This)),
-            put({This, formTypeItemIndexDx}, 'ScrollSelectionFormHorizontalDx':new(This));
+            erlang:put({This, scrollSelectionFormFormTypeItemIndexPaintable}, 'ScrollSelectionFormHorizontalPaintable':new(This)),
+            erlang:put({This, formTypeItemIndexDx}, 'ScrollSelectionFormHorizontalDx':new(This));
             false ->
-            case (FormType =:= get({FormTypeFactory, 'VERTICAL_CENTER_FORM'})) of
+            case (FormType =:= erlang:get({FormTypeFactory, 'VERTICAL_CENTER_FORM'})) of
             true ->
-            put({This, scrollSelectionFormFormTypeItemIndexPaintable}, 'ScrollSelectionFormVerticalPaintable':new(This)),
-            put({This, formTypeItemIndexDx}, 'ScrollSelectionFormVericalDx':new(This));
+            erlang:put({This, scrollSelectionFormFormTypeItemIndexPaintable}, 'ScrollSelectionFormVerticalPaintable':new(This)),
+            erlang:put({This, formTypeItemIndexDx}, 'ScrollSelectionFormVericalDx':new(This));
             false ->
-            case (FormType =:= get({FormTypeFactory, 'TEMP_HORIZONTAL_FORM'})) of
+            case (FormType =:= erlang:get({FormTypeFactory, 'TEMP_HORIZONTAL_FORM'})) of
             true ->
-            put({This, scrollSelectionFormFormTypeItemIndexPaintable}, 'ScrollSelectionFormTempHorizontalPaintable':new(This)),
-            put({This, formTypeItemIndexDx}, 'ScrollSelectionFormTempHorizontalDx':new(This));
+            erlang:put({This, scrollSelectionFormFormTypeItemIndexPaintable}, 'ScrollSelectionFormTempHorizontalPaintable':new(This)),
+            erlang:put({This, formTypeItemIndexDx}, 'ScrollSelectionFormTempHorizontalDx':new(This));
             false ->
-            case (FormType =:= get({FormTypeFactory, 'NULL_FORM_TYPE'})) of
+            case (FormType =:= erlang:get({FormTypeFactory, 'NULL_FORM_TYPE'})) of
             true ->
             ok;
             false ->
-            erlang:error({'Exception', get({FormTypeFactory, 'UNK'})})
+            erlang:error({'Exception', erlang:get({FormTypeFactory, 'UNK'})})
         end
         end
         end
         end.
 
 paintItemHorizontal(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(X), is_integer(Y) ->
-        Width = (get({Item, '$class'})):getMinimumWidth(Item),
-        ((X + Width) + get({This, border}));
+        Width = (erlang:get({Item, '$class'})):getMinimumWidth(Item),
+        ((X + Width) + erlang:get({This, border}));
 paintItemHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'PaintableForm':paintItemHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 paintItemVertical(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(X), is_integer(Y) ->
-        Height = (get({Item, '$class'})):getMinimumHeight(Item),
-        ((Y + Height) + get({This, border}));
+        Height = (erlang:get({Item, '$class'})):getMinimumHeight(Item),
+        ((Y + Height) + erlang:get({This, border}));
 paintItemVertical(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'PaintableForm':paintItemVertical(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
@@ -157,17 +157,17 @@ paintItemTempHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argume
     'PaintableForm':paintItemTempHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 getSelectedIndexForPointHorizontalDx(This, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        (Dx - get({This, halfBorder}));
+        (Dx - erlang:get({This, halfBorder}));
 getSelectedIndexForPointHorizontalDx(This, Argument1, Argument2, Argument3, Argument4) ->
     'PaintableForm':getSelectedIndexForPointHorizontalDx(This, Argument1, Argument2, Argument3, Argument4).
 
 getSelectedIndexForPointVerticalDx(This, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        (Dx + (get({This, '$class'})):getDiffX(This, Item));
+        (Dx + (erlang:get({This, '$class'})):getDiffX(This, Item));
 getSelectedIndexForPointVerticalDx(This, Argument1, Argument2, Argument3, Argument4) ->
     'PaintableForm':getSelectedIndexForPointVerticalDx(This, Argument1, Argument2, Argument3, Argument4).
 
 getSelectedIndexForPointTempHorizontalDx(This, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        (Dx + (get({This, '$class'})):getDiffX(This, Item));
+        (Dx + (erlang:get({This, '$class'})):getDiffX(This, Item));
 getSelectedIndexForPointTempHorizontalDx(This, Argument1, Argument2, Argument3, Argument4) ->
     'PaintableForm':getSelectedIndexForPointTempHorizontalDx(This, Argument1, Argument2, Argument3, Argument4).
 
@@ -177,10 +177,10 @@ append(This, Item) ->
 % throws Exception
 getSelectedItem(This, Point) ->
         try
-        Index = (get({This, '$class'})):getSelectedIndexForPoint(This, Point),
+        Index = (erlang:get({This, '$class'})):getSelectedIndexForPoint(This, Point),
         case (Index =/= (-1)) of
             true ->
-            throw({'$return', (get({This, '$class'})):get(This, Index)});
+            throw({'$return', (erlang:get({This, '$class'})):get(This, Index)});
             false ->
             throw({'$return', 'ABCustomItem':getNullInstance()})
         end
@@ -189,11 +189,11 @@ getSelectedItem(This, Point) ->
 % throws Exception
 getItemIndex(This, Item) ->
         try
-        put({local, nextItem}, undefined),
-        Size = (get({This, '$class'})):size(This),
+        erlang:put({local, ?MODULE, 'N70146', nextItem}, undefined),
+        Size = (erlang:get({This, '$class'})):size(This),
         lists:foreach(fun(Index) ->
-            put({local, nextItem}, (get({This, '$class'})):get(This, Index)),
-            case (get({local, nextItem}) =:= Item) of
+            erlang:put({local, ?MODULE, 'N70146', nextItem}, (erlang:get({This, '$class'})):get(This, Index)),
+            case (erlang:get({local, ?MODULE, 'N70146', nextItem}) =:= Item) of
                 true ->
                 throw({'$return', Index});
                 false -> ok
@@ -208,63 +208,63 @@ getStartIndex(This) ->
 % throws Exception
 getSelectedIndexForPoint(This, Point) ->
         try
-        Start = (get({This, '$class'})):getStartIndex(This),
-        Size = (get({This, '$class'})):size(This),
-        put({local, dx}, (get({This, '$class'})):getDx(This)),
-        put({local, dy}, (get({This, '$class'})):getDy(This)),
+        Start = (erlang:get({This, '$class'})):getStartIndex(This),
+        Size = (erlang:get({This, '$class'})):size(This),
+        erlang:put({local, ?MODULE, 'N70536', dx}, (erlang:get({This, '$class'})):getDx(This)),
+        erlang:put({local, ?MODULE, 'N70536', dy}, (erlang:get({This, '$class'})):getDy(This)),
         FormTypeFactory = 'FormTypeFactory':getInstance(),
         CommonLabels = 'CommonLabels':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'START_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Start),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'TOTAL_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Size),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get(allbinary_java:static_key('ScrollSelectionForm', 'GET_SELECTED_INDEX'))),
-        put({local, item}, undefined),
-        put({local, width}, 0),
-        put({local, height}, 0),
-        put({local, diffX}, 0),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'START_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Start),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'TOTAL_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Size),
+        (fun(Target_N71030) -> (erlang:get({Target_N71030, '$class'})):putF(Target_N71030, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get(allbinary_java:static_key('ScrollSelectionForm', 'GET_SELECTED_INDEX'))) end)(erlang:get({This, logUtil})),
+        erlang:put({local, ?MODULE, 'N70536', item}, undefined),
+        erlang:put({local, ?MODULE, 'N70536', width}, 0),
+        erlang:put({local, ?MODULE, 'N70536', height}, 0),
+        erlang:put({local, ?MODULE, 'N70536', diffX}, 0),
         try lists:foreach(fun(Index) ->
-            put({local, item}, (get({This, '$class'})):get(This, Index)),
-            put({local, width}, (get({get({local, item}), '$class'})):getMinimumWidth(get({local, item}))),
-            put({local, height}, (get({get({local, item}), '$class'})):getMinimumHeight(get({local, item}))),
-            put({local, diffX}, (get({get({This, formTypeItemIndexDx}), '$class'})):getDx(get({This, formTypeItemIndexDx}), Index, get({local, item}), get({local, dx}), get({local, dy}))),
-            case (get({get({This, rectangleCollisionUtil}), '$class'})):isInside(get({This, rectangleCollisionUtil}), get({local, diffX}), (get({local, dy}) - get({This, halfBorder})), ((get({local, diffX}) + get({local, width})) + get({This, border})), (((get({local, dy}) + get({local, height})) + get({This, halfBorder})) + 1), (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) of
+            erlang:put({local, ?MODULE, 'N70536', item}, (erlang:get({This, '$class'})):get(This, Index)),
+            erlang:put({local, ?MODULE, 'N70536', width}, (fun(Target_N71246) -> (erlang:get({Target_N71246, '$class'})):getMinimumWidth(Target_N71246) end)(erlang:get({local, ?MODULE, 'N70536', item}))),
+            erlang:put({local, ?MODULE, 'N70536', height}, (fun(Target_N71279) -> (erlang:get({Target_N71279, '$class'})):getMinimumHeight(Target_N71279) end)(erlang:get({local, ?MODULE, 'N70536', item}))),
+            erlang:put({local, ?MODULE, 'N70536', diffX}, (fun(Target_N71312) -> (erlang:get({Target_N71312, '$class'})):getDx(Target_N71312, Index, erlang:get({local, ?MODULE, 'N70536', item}), erlang:get({local, ?MODULE, 'N70536', dx}), erlang:get({local, ?MODULE, 'N70536', dy})) end)(erlang:get({This, formTypeItemIndexDx}))),
+            case (fun(Target_N71375) -> (erlang:get({Target_N71375, '$class'})):isInside(Target_N71375, erlang:get({local, ?MODULE, 'N70536', diffX}), (erlang:get({local, ?MODULE, 'N70536', dy}) - erlang:get({This, halfBorder})), ((erlang:get({local, ?MODULE, 'N70536', diffX}) + erlang:get({local, ?MODULE, 'N70536', width})) + erlang:get({This, border})), (((erlang:get({local, ?MODULE, 'N70536', dy}) + erlang:get({local, ?MODULE, 'N70536', height})) + erlang:get({This, halfBorder})) + 1), (erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point)) end)(erlang:get({This, rectangleCollisionUtil})) of
                 true ->
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'ITEM_LABEL'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({local, item}), '$class'})):getLabel(get({local, item}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'INDEX_LABEL'})),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, Index),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get(allbinary_java:static_key('ScrollSelectionForm', 'GET_SELECTED_INDEX'))),
+                (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'ITEM_LABEL'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71651) -> (erlang:get({Target_N71651, '$class'})):getLabel(Target_N71651) end)(erlang:get({local, ?MODULE, 'N70536', item}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'INDEX_LABEL'})),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Index),
+                (fun(Target_N71790) -> (erlang:get({Target_N71790, '$class'})):putF(Target_N71790, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get(allbinary_java:static_key('ScrollSelectionForm', 'GET_SELECTED_INDEX'))) end)(erlang:get({This, logUtil})),
                 throw({'$return', Index});
                 false -> ok
             end,
-            case (get({This, formType}) =:= get({FormTypeFactory, 'HORIZONTAL_FORM'})) of
+            case (erlang:get({This, formType}) =:= erlang:get({FormTypeFactory, 'HORIZONTAL_FORM'})) of
                 true ->
-                put({local, dx}, ((get({local, dx}) + get({local, width})) + get({This, border}))),
-                case (get({local, dx}) > (get({get({This, rectangle}), '$class'})):getMaxX(get({This, rectangle}))) of
+                erlang:put({local, ?MODULE, 'N70536', dx}, ((erlang:get({local, ?MODULE, 'N70536', dx}) + erlang:get({local, ?MODULE, 'N70536', width})) + erlang:get({This, border}))),
+                case (erlang:get({local, ?MODULE, 'N70536', dx}) > (fun(Target_N72200) -> (erlang:get({Target_N72200, '$class'})):getMaxX(Target_N72200) end)(erlang:get({This, rectangle}))) of
                     true ->
                     throw('$break');
                     false -> ok
                 end;
                 false ->
-                case (get({This, formType}) =:= get({FormTypeFactory, 'VERTICAL_CENTER_FORM'})) of
+                case (erlang:get({This, formType}) =:= erlang:get({FormTypeFactory, 'VERTICAL_CENTER_FORM'})) of
                 true ->
-                put({local, dy}, ((get({local, dy}) + get({local, height})) + get({This, border}))),
-                case (get({local, dy}) > (get({get({This, rectangle}), '$class'})):getMaxY(get({This, rectangle}))) of
+                erlang:put({local, ?MODULE, 'N70536', dy}, ((erlang:get({local, ?MODULE, 'N70536', dy}) + erlang:get({local, ?MODULE, 'N70536', height})) + erlang:get({This, border}))),
+                case (erlang:get({local, ?MODULE, 'N70536', dy}) > (fun(Target_N72092) -> (erlang:get({Target_N72092, '$class'})):getMaxY(Target_N72092) end)(erlang:get({This, rectangle}))) of
                     true ->
                     throw('$break');
                     false -> ok
                 end;
                 false ->
-                case (get({This, formType}) =:= get({FormTypeFactory, 'NULL_FORM_TYPE'})) of
+                case (erlang:get({This, formType}) =:= erlang:get({FormTypeFactory, 'NULL_FORM_TYPE'})) of
                 true ->
                 ok;
                 false ->
-                erlang:error({'Exception', get({FormTypeFactory, 'UNK'})})
+                erlang:error({'Exception', erlang:get({FormTypeFactory, 'UNK'})})
             end
             end
             end
@@ -276,56 +276,56 @@ getSelectedIndexForPoint(This, Point) ->
 processInputKey(This, GameKeyCode) when is_integer(GameKeyCode) ->
         try
         FormTypeFactory = 'FormTypeFactory':getInstance(),
-        case ((get({This, '$class'})):size(This) =:= 0) of
+        case ((erlang:get({This, '$class'})):size(This) =:= 0) of
             true ->
             throw({'$return', (-1)});
             false -> ok
         end,
-        put({local, index}, (get({This, '$class'})):getSelectedIndex(This)),
-        case ((get({This, formType}) =:= get({FormTypeFactory, 'HORIZONTAL_FORM'})) orelse (get({This, formType}) =:= get({FormTypeFactory, 'TEMP_HORIZONTAL_FORM'}))) of
+        erlang:put({local, ?MODULE, 'N72377', index}, (erlang:get({This, '$class'})):getSelectedIndex(This)),
+        case ((erlang:get({This, formType}) =:= erlang:get({FormTypeFactory, 'HORIZONTAL_FORM'})) orelse (erlang:get({This, formType}) =:= erlang:get({FormTypeFactory, 'TEMP_HORIZONTAL_FORM'}))) of
             true ->
-            case (GameKeyCode =:= get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
+            case (GameKeyCode =:= erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
                 true ->
-                put({local, index}, get({local, index}) + 1);
+                erlang:put({local, ?MODULE, 'N72377', index}, erlang:get({local, ?MODULE, 'N72377', index}) + 1);
                 false ->
-                case (GameKeyCode =:= get(allbinary_java:static_key('Canvas', 'LEFT'))) of
+                case (GameKeyCode =:= erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))) of
                 true ->
-                put({local, index}, get({local, index}) - 1);
+                erlang:put({local, ?MODULE, 'N72377', index}, erlang:get({local, ?MODULE, 'N72377', index}) - 1);
                 false -> ok
             end
             end;
             false ->
-            case (get({This, formType}) =:= get({FormTypeFactory, 'VERTICAL_CENTER_FORM'})) of
+            case (erlang:get({This, formType}) =:= erlang:get({FormTypeFactory, 'VERTICAL_CENTER_FORM'})) of
             true ->
-            case (GameKeyCode =:= get(allbinary_java:static_key('Canvas', 'DOWN'))) of
+            case (GameKeyCode =:= erlang:get(allbinary_java:static_key('Canvas', 'DOWN'))) of
                 true ->
-                put({local, index}, get({local, index}) + 1);
+                erlang:put({local, ?MODULE, 'N72377', index}, erlang:get({local, ?MODULE, 'N72377', index}) + 1);
                 false ->
-                case (GameKeyCode =:= get(allbinary_java:static_key('Canvas', 'UP'))) of
+                case (GameKeyCode =:= erlang:get(allbinary_java:static_key('Canvas', 'UP'))) of
                 true ->
-                put({local, index}, get({local, index}) - 1);
+                erlang:put({local, ?MODULE, 'N72377', index}, erlang:get({local, ?MODULE, 'N72377', index}) - 1);
                 false -> ok
             end
             end;
             false ->
-            case (get({This, formType}) =:= get({FormTypeFactory, 'NULL_FORM_TYPE'})) of
+            case (erlang:get({This, formType}) =:= erlang:get({FormTypeFactory, 'NULL_FORM_TYPE'})) of
             true ->
             ok;
             false ->
-            erlang:error({'Exception', get({FormTypeFactory, 'UNK'})})
+            erlang:error({'Exception', erlang:get({FormTypeFactory, 'UNK'})})
         end
         end
         end,
-        Max = ((get({This, '$class'})):size(This) - 1),
-        case (get({local, index}) < 0) of
+        Max = ((erlang:get({This, '$class'})):size(This) - 1),
+        case (erlang:get({local, ?MODULE, 'N72377', index}) < 0) of
             true ->
-            (get({This, '$class'})):setSelectedIndex(This, 0);
+            (erlang:get({This, '$class'})):setSelectedIndex(This, 0);
             false ->
-            case (get({local, index}) > Max) of
+            case (erlang:get({local, ?MODULE, 'N72377', index}) > Max) of
             true ->
-            (get({This, '$class'})):setSelectedIndex(This, Max);
+            (erlang:get({This, '$class'})):setSelectedIndex(This, Max);
             false ->
-            (get({This, '$class'})):setSelectedIndex(This, get({local, index}))
+            (erlang:get({This, '$class'})):setSelectedIndex(This, erlang:get({local, ?MODULE, 'N72377', index}))
         end
         end,
         (-1)
@@ -335,9 +335,9 @@ processInputKey(This, Argument1) ->
 
 isInForm(This, Point) ->
         try
-        case (get({get({This, rectangleCollisionUtil}), '$class'})):isInside(get({This, rectangleCollisionUtil}), get({This, x}), (get({This, y}) - get({This, halfBorder})), ((get({get({This, rectangle}), '$class'})):getMaxX(get({This, rectangle})) + get({This, border})), ((get({get({This, rectangle}), '$class'})):getMaxY(get({This, rectangle})) + get({This, border})), (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) of
+        case (fun(Target_N73220) -> (erlang:get({Target_N73220, '$class'})):isInside(Target_N73220, erlang:get({This, x}), (erlang:get({This, y}) - erlang:get({This, halfBorder})), ((fun(Target_N73282) -> (erlang:get({Target_N73282, '$class'})):getMaxX(Target_N73282) end)(erlang:get({This, rectangle})) + erlang:get({This, border})), ((fun(Target_N73317) -> (erlang:get({Target_N73317, '$class'})):getMaxY(Target_N73317) end)(erlang:get({This, rectangle})) + erlang:get({This, border})), (erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point)) end)(erlang:get({This, rectangleCollisionUtil})) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N73410) -> (get({Target_N73410, '$class'})):toString(Target_N73410) end)((fun(Target_N73417) -> (get({Target_N73417, '$class'})):append(Target_N73417, get(allbinary_java:static_key('ScrollSelectionForm', 'INSIDE_FORM'))) end)((fun(Target_N73424) -> (get({Target_N73424, '$class'})):append(Target_N73424, (fun(Target_N73445) -> (get({Target_N73445, '$class'})):toString(Target_N73445, Point) end)('StringUtil':getInstance())) end)('StringMaker':new()))), This, get(allbinary_java:static_key('ScrollSelectionForm', 'IS_IN_FORM'))),
+            (fun(Target_N73390) -> (erlang:get({Target_N73390, '$class'})):putF(Target_N73390, (fun(Target_N73410) -> (erlang:get({Target_N73410, '$class'})):toString(Target_N73410) end)((fun(Target_N73417) -> (erlang:get({Target_N73417, '$class'})):append(Target_N73417, erlang:get(allbinary_java:static_key('ScrollSelectionForm', 'INSIDE_FORM'))) end)((fun(Target_N73424) -> (erlang:get({Target_N73424, '$class'})):append(Target_N73424, (fun(Target_N73445) -> (erlang:get({Target_N73445, '$class'})):toString(Target_N73445, Point) end)('StringUtil':getInstance())) end)('StringMaker':new()))), This, erlang:get(allbinary_java:static_key('ScrollSelectionForm', 'IS_IN_FORM'))) end)(erlang:get({This, logUtil})),
             throw({'$return', true});
             false -> ok
         end,
@@ -346,21 +346,21 @@ isInForm(This, Point) ->
 
 % throws Exception
 paintItem(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(X), is_integer(Y) ->
-        (get({Item, '$class'})):paintXY(Item, Graphics, X, Y),
-        Width = (get({Item, '$class'})):getMinimumWidth(Item),
-        Height = (get({Item, '$class'})):getMinimumHeight(Item),
-        (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N73760) -> (get({Target_N73760, '$class'})):intValue(Target_N73760) end)((get({This, '$class'})):getButtonBasicColor(This))),
+        (erlang:get({Item, '$class'})):paintXY(Item, Graphics, X, Y),
+        Width = (erlang:get({Item, '$class'})):getMinimumWidth(Item),
+        Height = (erlang:get({Item, '$class'})):getMinimumHeight(Item),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N73760) -> (erlang:get({Target_N73760, '$class'})):intValue(Target_N73760) end)((erlang:get({This, '$class'})):getButtonBasicColor(This))),
         AdjustedBorder = 3,
-        (get({Graphics, '$class'})):drawRect(Graphics, ((X - get({This, halfBorder})) - AdjustedBorder), ((Y - get({This, halfBorder})) - AdjustedBorder), ((Width + get({This, border})) + get({This, adjustedExtraBorder})), ((Height + get({This, border})) + get({This, adjustedExtraBorder}))),
-        (get({get({This, scrollSelectionFormFormTypeItemIndexPaintable}), '$class'})):paint(get({This, scrollSelectionFormFormTypeItemIndexPaintable}), Graphics, Index, Item, X, Y);
+        (erlang:get({Graphics, '$class'})):drawRect(Graphics, ((X - erlang:get({This, halfBorder})) - AdjustedBorder), ((Y - erlang:get({This, halfBorder})) - AdjustedBorder), ((Width + erlang:get({This, border})) + erlang:get({This, adjustedExtraBorder})), ((Height + erlang:get({This, border})) + erlang:get({This, adjustedExtraBorder}))),
+        (fun(Target_N74004) -> (erlang:get({Target_N74004, '$class'})):paint(Target_N74004, Graphics, Index, Item, X, Y) end)(erlang:get({This, scrollSelectionFormFormTypeItemIndexPaintable}));
 paintItem(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'PaintableForm':paintItem(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 paintUnselectedItem(This, Graphics, Index, Item, X, Y) when is_integer(Index), is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N74235) -> (get({Target_N74235, '$class'})):intValue(Target_N74235) end)((get({This, '$class'})):getButtonBasicColor(This))),
-        (get({Item, '$class'})):paintUnselected(Item, Graphics, X, Y),
-        (get({get({This, scrollSelectionFormFormTypeItemIndexPaintable}), '$class'})):paint(get({This, scrollSelectionFormFormTypeItemIndexPaintable}), Graphics, Index, Item, X, Y);
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N74235) -> (erlang:get({Target_N74235, '$class'})):intValue(Target_N74235) end)((erlang:get({This, '$class'})):getButtonBasicColor(This))),
+        (erlang:get({Item, '$class'})):paintUnselected(Item, Graphics, X, Y),
+        (fun(Target_N74311) -> (erlang:get({Target_N74311, '$class'})):paint(Target_N74311, Graphics, Index, Item, X, Y) end)(erlang:get({This, scrollSelectionFormFormTypeItemIndexPaintable}));
 paintUnselectedItem(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'PaintableForm':paintUnselectedItem(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
@@ -368,14 +368,14 @@ getDiffX(This, Item) ->
         0.
 
 getDx(This) ->
-        get({This, x}).
+        erlang:get({This, x}).
 
 getDy(This) ->
-        get({This, y}).
+        erlang:get({This, y}).
 
 setButtonBasicColor(This, ButtonBasicColor) ->
-        put({This, buttonBasicColor}, ButtonBasicColor).
+        erlang:put({This, buttonBasicColor}, ButtonBasicColor).
 
 getButtonBasicColor(This) ->
-        get({This, buttonBasicColor}).
+        erlang:get({This, buttonBasicColor}).
 

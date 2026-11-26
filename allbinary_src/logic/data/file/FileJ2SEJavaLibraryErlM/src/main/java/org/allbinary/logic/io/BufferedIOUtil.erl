@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,14 +40,14 @@ new() ->
 
 % throws Exception
 copy(BackupFile, BackupFileBak) ->
-        put({local, line}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        erlang:put({local, ?MODULE, 'N65767', line}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         TmpOut = 'BufferedWriter':new('FileWriter':new('AbFileNativeUtil':get(BackupFileBak))),
         TmpIn = 'BufferedReader':new('FileReader':new('AbFileNativeUtil':get(BackupFile))),
-        (fun Loop() -> case (get({TmpIn, '$class'})):ready(TmpIn) of true ->
-            put({local, line}, (get({TmpIn, '$class'})):readLine(TmpIn)),
-            (get({TmpOut, '$class'})):write(TmpOut, get({local, line}), 0, string:length(get({local, line}))),
-            (get({TmpOut, '$class'})):newLine(TmpOut),
+        (fun Loop() -> case (erlang:get({TmpIn, '$class'})):ready(TmpIn) of true ->
+            erlang:put({local, ?MODULE, 'N65767', line}, (erlang:get({TmpIn, '$class'})):readLine(TmpIn)),
+            (erlang:get({TmpOut, '$class'})):write(TmpOut, erlang:get({local, ?MODULE, 'N65767', line}), 0, string:length(erlang:get({local, ?MODULE, 'N65767', line}))),
+            (erlang:get({TmpOut, '$class'})):newLine(TmpOut),
             Loop();
         false -> ok end end)(),
-        (get({TmpOut, '$class'})):flush(TmpOut).
+        (erlang:get({TmpOut, '$class'})):flush(TmpOut).
 

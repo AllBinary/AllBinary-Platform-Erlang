@@ -49,12 +49,12 @@
 -allbinary_implements(['HardwareInterface']).
 
 static_init() ->
-    put({?MODULE, 'PCIFILE'}, "/proc/pci"),
+    erlang:put({?MODULE, 'PCIFILE'}, "/proc/pci"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, componentInterfaceVector, undefined),
     allbinary_java:init_field(This, videoInterfaceVector, undefined),
     allbinary_java:init_field(This, hardDriveControllerInterfaceVector, undefined),
@@ -67,33 +67,33 @@ init_fields(This) ->
     allbinary_java:init_field(This, hardDriveInterfaceVector, undefined),
     allbinary_java:init_field(This, macInterfaceVector, undefined),
     allbinary_java:init_field(This, monitorInterfaceVector, undefined),
-    put({This, 'NAME'}, "Linux Hardware Profile"),
-    put({This, 'MINHARDWARE'}, 5),
+    erlang:put({This, 'NAME'}, "Linux Hardware Profile"),
+    erlang:put({This, 'MINHARDWARE'}, 5),
     ok.
 
 
 new(Path) when (is_list(Path) orelse Path =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Path),
     This.
 
 '$init'(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):init(This, Path).
+        (erlang:get({This, '$class'})):init(This, Path).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({This, '$class'})):init(This, get(allbinary_java:static_key('LinuxHardware', 'PCIFILE'))),
-        case ((get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})) < get({This, 'MINHARDWARE'})) of
+        (erlang:get({This, '$class'})):init(This, erlang:get(allbinary_java:static_key('LinuxHardware', 'PCIFILE'))),
+        case ((fun(Target_N67377) -> (erlang:get({Target_N67377, '$class'})):size(Target_N67377) end)(erlang:get({This, componentInterfaceVector})) < erlang:get({This, 'MINHARDWARE'})) of
             true ->
             erlang:error({'Exception', "Not Enough Data For A Valid License On Linux"});
             false -> ok
@@ -101,13 +101,13 @@ new() ->
         Cpu = 'Cpu':new(),
         case (Cpu =/= undefined) of
             true ->
-            (get({get({This, cpuInterfaceVector}), '$class'})):add(get({This, cpuInterfaceVector}), Cpu),
-            (get({get({This, componentInterfaceVector}), '$class'})):add(get({This, componentInterfaceVector}), Cpu);
+            (fun(Target_N67505) -> (erlang:get({Target_N67505, '$class'})):add(Target_N67505, Cpu) end)(erlang:get({This, cpuInterfaceVector})),
+            (fun(Target_N67539) -> (erlang:get({Target_N67539, '$class'})):add(Target_N67539, Cpu) end)(erlang:get({This, componentInterfaceVector}));
             false -> ok
         end,
-        case (fun(Target_N67576) -> (get({Target_N67576, '$class'})):contains(Target_N67576, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N67576) -> (erlang:get({Target_N67576, '$class'})):contains(Target_N67576, erlang:get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N67635) -> (erlang:get({Target_N67635, '$class'})):putF(Target_N67635, allbinary_java:string_concat(["Hardware Data: ", (erlang:get({This, '$class'})):toString(This)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
@@ -115,11 +115,11 @@ new() ->
 init(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         LineNumberReader = undefined,
         try
-            (get({This, '$class'})):init(This, LineNumberReader, FilePath)
+            (erlang:get({This, '$class'})):init(This, LineNumberReader, FilePath)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67823) -> (get({Target_N67823, '$class'})):contains(Target_N67823, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67823) -> (erlang:get({Target_N67823, '$class'})):contains(Target_N67823, erlang:get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
+                (fun(Target_N67882) -> (erlang:get({Target_N67882, '$class'})):put(Target_N67882, allbinary_java:string_concat(["Hardware Data: ", (erlang:get({This, '$class'})):toString(This)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -127,155 +127,155 @@ init(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
 
 % throws Exception
 init(This, LineNumberReader, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        put({local, lineNumberReader}, LineNumberReader),
+        erlang:put({local, ?MODULE, 'N68040', lineNumberReader}, LineNumberReader),
         try
-            put({This, componentInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, videoInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, hardDriveControllerInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, cpuInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, usbInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, ethernetInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, multimediaInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, fireWireInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, bridgeInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, hardDriveInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, macInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, monitorInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, componentInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, videoInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, hardDriveControllerInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, cpuInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, usbInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, ethernetInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, multimediaInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, fireWireInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, bridgeInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, hardDriveInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, macInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, monitorInterfaceVector}, 'BasicArrayListD':new()),
             PciFile = 'FileReader':new(FilePath),
-            put({local, lineNumberReader}, 'LineNumberReader':new(PciFile)),
-            case (get({local, lineNumberReader}) =:= undefined) of
+            erlang:put({local, ?MODULE, 'N68040', lineNumberReader}, 'LineNumberReader':new(PciFile)),
+            case (erlang:get({local, ?MODULE, 'N68040', lineNumberReader}) =:= undefined) of
                 true ->
-                FileVector = (fun(Target_N68619) -> (get({Target_N68619, '$class'})):search(Target_N68619, FilePath, 'AbFile':createAbFile(get({'FilePathData':getInstance(), 'PATH_START'}))) end)('SubDirectory':getInstance()),
-                case (not (get({FileVector, '$class'})):isEmpty(FileVector)) of
+                FileVector = (fun(Target_N68619) -> (erlang:get({Target_N68619, '$class'})):search(Target_N68619, FilePath, 'AbFile':createAbFile(erlang:get({'FilePathData':getInstance(), 'PATH_START'}))) end)('SubDirectory':getInstance()),
+                case (not (erlang:get({FileVector, '$class'})):isEmpty(FileVector)) of
                     true ->
-                    File = (get({FileVector, '$class'})):get(FileVector, 0),
-                    put({local, lineNumberReader}, 'LineNumberReader':new('FileReader':new((get({File, '$class'})):getPath(File))));
+                    File = (erlang:get({FileVector, '$class'})):get(FileVector, 0),
+                    erlang:put({local, ?MODULE, 'N68040', lineNumberReader}, 'LineNumberReader':new('FileReader':new((erlang:get({File, '$class'})):getPath(File))));
                     false -> ok
                 end,
-                case (get({local, lineNumberReader}) =:= undefined) of
+                case (erlang:get({local, ?MODULE, 'N68040', lineNumberReader}) =:= undefined) of
                     true ->
                     erlang:error({'Exception', "No Linux File Data"});
                     false -> ok
                 end;
                 false -> ok
             end,
-            case (get({local, lineNumberReader}) =/= undefined) of
+            case (erlang:get({local, ?MODULE, 'N68040', lineNumberReader}) =/= undefined) of
                 true ->
-                case (fun(Target_N69086) -> (get({Target_N69086, '$class'})):contains(Target_N69086, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N69086) -> (erlang:get({Target_N69086, '$class'})):contains(Target_N69086, erlang:get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "PCI File Found", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+                    (fun(Target_N69145) -> (erlang:get({Target_N69145, '$class'})):putF(Target_N69145, "PCI File Found", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
-                try (fun Loop() -> case (get({local, nextLine}) =/= undefined) of true ->
-                    case (get({This, '$class'})):isNextHardware(This, get({local, nextLine})) of
+                erlang:put({local, ?MODULE, 'N68040', nextLine}, (fun(Target_N69208) -> (erlang:get({Target_N69208, '$class'})):readLine(Target_N69208) end)(erlang:get({local, ?MODULE, 'N68040', lineNumberReader}))),
+                try (fun Loop() -> case (erlang:get({local, ?MODULE, 'N68040', nextLine}) =/= undefined) of true ->
+                    case (erlang:get({This, '$class'})):isNextHardware(This, erlang:get({local, ?MODULE, 'N68040', nextLine})) of
                         true ->
                         throw('$break');
                         false -> ok
                     end,
-                    put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
+                    erlang:put({local, ?MODULE, 'N68040', nextLine}, (fun(Target_N69303) -> (erlang:get({Target_N69303, '$class'})):readLine(Target_N69303) end)(erlang:get({local, ?MODULE, 'N68040', lineNumberReader}))),
                     Loop();
                 false -> ok end end)() catch throw:'$break' -> ok end,
-                (fun Loop() -> case (get({This, '$class'})):isNextHardware(This, get({local, nextLine})) of true ->
+                (fun Loop() -> case (erlang:get({This, '$class'})):isNextHardware(This, erlang:get({local, ?MODULE, 'N68040', nextLine})) of true ->
                     ComponentData = 'StringMaker':new(),
-                    case (fun(Target_N69394) -> (get({Target_N69394, '$class'})):contains(Target_N69394, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    case (fun(Target_N69394) -> (erlang:get({Target_N69394, '$class'})):contains(Target_N69394, erlang:get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Found Hardware Device: ", (get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector}))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+                        (fun(Target_N69453) -> (erlang:get({Target_N69453, '$class'})):putF(Target_N69453, allbinary_java:string_concat(["Found Hardware Device: ", (fun(Target_N69481) -> (erlang:get({Target_N69481, '$class'})):size(Target_N69481) end)(erlang:get({This, componentInterfaceVector}))]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
                         false -> ok
                     end,
-                    (get({ComponentData, '$class'})):append(ComponentData, get({local, nextLine})),
-                    (get({ComponentData, '$class'})):append(ComponentData, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-                    put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
-                    ComponentType = (fun(Target_N69655) -> (get({Target_N69655, '$class'})):getComponentType(Target_N69655, get({local, nextLine})) end)('PCComponentFactory':getInstance()),
+                    (erlang:get({ComponentData, '$class'})):append(ComponentData, erlang:get({local, ?MODULE, 'N68040', nextLine})),
+                    (erlang:get({ComponentData, '$class'})):append(ComponentData, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+                    erlang:put({local, ?MODULE, 'N68040', nextLine}, (fun(Target_N69622) -> (erlang:get({Target_N69622, '$class'})):readLine(Target_N69622) end)(erlang:get({local, ?MODULE, 'N68040', lineNumberReader}))),
+                    ComponentType = (fun(Target_N69655) -> (erlang:get({Target_N69655, '$class'})):getComponentType(Target_N69655, erlang:get({local, ?MODULE, 'N68040', nextLine})) end)('PCComponentFactory':getInstance()),
                     try (fun Loop() -> case true of true ->
-                        (get({ComponentData, '$class'})):append(ComponentData, get({local, nextLine})),
-                        (get({ComponentData, '$class'})):append(ComponentData, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-                        put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
-                        case ((get({local, nextLine}) =:= undefined) orelse (get({This, '$class'})):isNextHardware(This, get({local, nextLine}))) of
+                        (erlang:get({ComponentData, '$class'})):append(ComponentData, erlang:get({local, ?MODULE, 'N68040', nextLine})),
+                        (erlang:get({ComponentData, '$class'})):append(ComponentData, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+                        erlang:put({local, ?MODULE, 'N68040', nextLine}, (fun(Target_N69807) -> (erlang:get({Target_N69807, '$class'})):readLine(Target_N69807) end)(erlang:get({local, ?MODULE, 'N68040', lineNumberReader}))),
+                        case ((erlang:get({local, ?MODULE, 'N68040', nextLine}) =:= undefined) orelse (erlang:get({This, '$class'})):isNextHardware(This, erlang:get({local, ?MODULE, 'N68040', nextLine}))) of
                             true ->
                             throw('$break');
                             false -> ok
                         end,
                         Loop();
                     false -> ok end end)() catch throw:'$break' -> ok end,
-                    ComponentInterface = (fun(Target_N69904) -> (get({Target_N69904, '$class'})):getInstance(Target_N69904, ComponentType, (get({ComponentData, '$class'})):toString(ComponentData)) end)('PCComponentFactory':getInstance()),
+                    ComponentInterface = (fun(Target_N69904) -> (erlang:get({Target_N69904, '$class'})):getInstance(Target_N69904, ComponentType, (erlang:get({ComponentData, '$class'})):toString(ComponentData)) end)('PCComponentFactory':getInstance()),
                     case (ComponentInterface =/= undefined) of
                         true ->
-                        (get({get({This, componentInterfaceVector}), '$class'})):add(get({This, componentInterfaceVector}), ComponentInterface);
+                        (fun(Target_N70002) -> (erlang:get({Target_N70002, '$class'})):add(Target_N70002, ComponentInterface) end)(erlang:get({This, componentInterfaceVector}));
                         false -> ok
                     end,
                     Loop();
                 false -> ok end end)();
                 false ->
-                case (fun(Target_N68965) -> (get({Target_N68965, '$class'})):contains(Target_N68965, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N68965) -> (erlang:get({Target_N68965, '$class'})):contains(Target_N68965, erlang:get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Could not load PCI File", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+                    (fun(Target_N69024) -> (erlang:get({Target_N69024, '$class'})):putF(Target_N69024, "Could not load PCI File", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end
             end,
-            (get({get({local, lineNumberReader}), '$class'})):close(get({local, lineNumberReader}))
+            (fun(Target_N70067) -> (erlang:get({Target_N70067, '$class'})):close(Target_N70067) end)(erlang:get({local, ?MODULE, 'N68040', lineNumberReader}))
         after
-            case (get({local, lineNumberReader}) =/= undefined) of
+            case (erlang:get({local, ?MODULE, 'N68040', lineNumberReader}) =/= undefined) of
                 true ->
-                (get({get({local, lineNumberReader}), '$class'})):close(get({local, lineNumberReader}));
+                (fun(Target_N68078) -> (erlang:get({Target_N68078, '$class'})):close(Target_N68078) end)(erlang:get({local, ?MODULE, 'N68040', lineNumberReader}));
                 false -> ok
             end
         end.
 
 getMultimedia(This, Index) when is_integer(Index) ->
-        (get({get({This, multimediaInterfaceVector}), '$class'})):get(get({This, multimediaInterfaceVector}), Index).
+        (fun(Target_N70166) -> (erlang:get({Target_N70166, '$class'})):get(Target_N70166, Index) end)(erlang:get({This, multimediaInterfaceVector})).
 
 getBridge(This, Index) when is_integer(Index) ->
-        (get({get({This, bridgeInterfaceVector}), '$class'})):get(get({This, bridgeInterfaceVector}), Index).
+        (fun(Target_N70258) -> (erlang:get({Target_N70258, '$class'})):get(Target_N70258, Index) end)(erlang:get({This, bridgeInterfaceVector})).
 
 getCpu(This, Index) when is_integer(Index) ->
-        (get({get({This, cpuInterfaceVector}), '$class'})):get(get({This, cpuInterfaceVector}), Index).
+        (fun(Target_N70350) -> (erlang:get({Target_N70350, '$class'})):get(Target_N70350, Index) end)(erlang:get({This, cpuInterfaceVector})).
 
 getEthernet(This, Index) when is_integer(Index) ->
-        (get({get({This, ethernetInterfaceVector}), '$class'})):get(get({This, ethernetInterfaceVector}), Index).
+        (fun(Target_N70442) -> (erlang:get({Target_N70442, '$class'})):get(Target_N70442, Index) end)(erlang:get({This, ethernetInterfaceVector})).
 
 getFireWire(This, Index) when is_integer(Index) ->
-        (get({get({This, fireWireInterfaceVector}), '$class'})):get(get({This, fireWireInterfaceVector}), Index).
+        (fun(Target_N70534) -> (erlang:get({Target_N70534, '$class'})):get(Target_N70534, Index) end)(erlang:get({This, fireWireInterfaceVector})).
 
 getHardDriveController(This, Index) when is_integer(Index) ->
-        (get({get({This, hardDriveControllerInterfaceVector}), '$class'})):get(get({This, hardDriveControllerInterfaceVector}), Index).
+        (fun(Target_N70626) -> (erlang:get({Target_N70626, '$class'})):get(Target_N70626, Index) end)(erlang:get({This, hardDriveControllerInterfaceVector})).
 
 getHardDrive(This, Index) when is_integer(Index) ->
-        (get({get({This, hardDriveInterfaceVector}), '$class'})):get(get({This, hardDriveInterfaceVector}), Index).
+        (fun(Target_N70718) -> (erlang:get({Target_N70718, '$class'})):get(Target_N70718, Index) end)(erlang:get({This, hardDriveInterfaceVector})).
 
 getMachineAccessControlAddress(This, Index) when is_integer(Index) ->
-        (get({get({This, macInterfaceVector}), '$class'})):get(get({This, macInterfaceVector}), Index).
+        (fun(Target_N70810) -> (erlang:get({Target_N70810, '$class'})):get(Target_N70810, Index) end)(erlang:get({This, macInterfaceVector})).
 
 getMonitor(This, Index) when is_integer(Index) ->
-        (get({get({This, monitorInterfaceVector}), '$class'})):get(get({This, monitorInterfaceVector}), Index).
+        (fun(Target_N70902) -> (erlang:get({Target_N70902, '$class'})):get(Target_N70902, Index) end)(erlang:get({This, monitorInterfaceVector})).
 
 getUsb(This, Index) when is_integer(Index) ->
-        (get({get({This, usbInterfaceVector}), '$class'})):get(get({This, usbInterfaceVector}), Index).
+        (fun(Target_N70994) -> (erlang:get({Target_N70994, '$class'})):get(Target_N70994, Index) end)(erlang:get({This, usbInterfaceVector})).
 
 getVideo(This, Index) when is_integer(Index) ->
-        (get({get({This, videoInterfaceVector}), '$class'})):get(get({This, videoInterfaceVector}), Index).
+        (fun(Target_N71086) -> (erlang:get({Target_N71086, '$class'})):get(Target_N71086, Index) end)(erlang:get({This, videoInterfaceVector})).
 
 getComponent(This, Index) when is_integer(Index) ->
-        (get({get({This, componentInterfaceVector}), '$class'})):get(get({This, componentInterfaceVector}), Index).
+        (fun(Target_N71178) -> (erlang:get({Target_N71178, '$class'})):get(Target_N71178, Index) end)(erlang:get({This, componentInterfaceVector})).
 
 toString(This) ->
         HardwareBuffer = 'StringMaker':new(),
-        Size = (get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})),
+        Size = (fun(Target_N71339) -> (erlang:get({Target_N71339, '$class'})):size(Target_N71339) end)(erlang:get({This, componentInterfaceVector})),
         lists:foreach(fun(Index) ->
-            ComponentInterface = (get({get({This, componentInterfaceVector}), '$class'})):get(get({This, componentInterfaceVector}), Index),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, "Component "),
-            (get({HardwareBuffer, '$class'})):appendint(HardwareBuffer, Index),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, ": \n"),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, (get({ComponentInterface, '$class'})):toString(ComponentInterface)),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'}))
+            ComponentInterface = (fun(Target_N71392) -> (erlang:get({Target_N71392, '$class'})):get(Target_N71392, Index) end)(erlang:get({This, componentInterfaceVector})),
+            (erlang:get({HardwareBuffer, '$class'})):append(HardwareBuffer, "Component "),
+            (erlang:get({HardwareBuffer, '$class'})):appendint(HardwareBuffer, Index),
+            (erlang:get({HardwareBuffer, '$class'})):append(HardwareBuffer, ": \n"),
+            (erlang:get({HardwareBuffer, '$class'})):append(HardwareBuffer, (erlang:get({ComponentInterface, '$class'})):toString(ComponentInterface)),
+            (erlang:get({HardwareBuffer, '$class'})):append(HardwareBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'}))
         end, lists:seq(0, Size - 1)),
-        (get({HardwareBuffer, '$class'})):toString(HardwareBuffer).
+        (erlang:get({HardwareBuffer, '$class'})):toString(HardwareBuffer).
 
 compareTo(This, HardwareInterface) ->
         true.
 
 difference(This, HardwareInterface) ->
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
+        erlang:get({'StdUtil':getInstance(), 'NULL_TABLE'}).
 
 isNextHardware(This, NextLine) when (is_list(NextLine) orelse NextLine =:= undefined) ->
         try

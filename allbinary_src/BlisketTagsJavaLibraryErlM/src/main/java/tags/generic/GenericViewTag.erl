@@ -27,7 +27,7 @@
     apply('TransformTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, output, undefined),
     allbinary_java:init_field(This, file, undefined),
     ok.
@@ -36,28 +36,28 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'TransformTag':'$init'(This),
     init_fields(This),
-        case (fun(Target_N65879) -> (get({Target_N65879, '$class'})):contains(Target_N65879, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N65879) -> (erlang:get({Target_N65879, '$class'})):contains(Target_N65879, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N65938) -> (erlang:get({Target_N65938, '$class'})):putF(Target_N65938, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 setOutput(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, output}, Value),
-        (fun(Target_N66058) -> (get({Target_N66058, '$class'})):put(Target_N66058, get({'InputOutputTypeData':getInstance(), 'NAME'}), get({This, output})) end)((get({This, '$class'})):getPropertiesHashMap(This));
+        erlang:put({This, output}, Value),
+        (fun(Target_N66058) -> (erlang:get({Target_N66058, '$class'})):put(Target_N66058, erlang:get({'InputOutputTypeData':getInstance(), 'NAME'}), erlang:get({This, output})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This));
 setOutput(This, Argument1) ->
     'TransformTag':setOutput(This, Argument1).
 
 setFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, file}, Value),
-        (fun(Target_N66192) -> (get({Target_N66192, '$class'})):put(Target_N66192, get({'InputOutputTypeData':getInstance(), 'FILE'}), get({This, file})) end)((get({This, '$class'})):getPropertiesHashMap(This));
+        erlang:put({This, file}, Value),
+        (fun(Target_N66192) -> (erlang:get({Target_N66192, '$class'})):put(Target_N66192, erlang:get({'InputOutputTypeData':getInstance(), 'FILE'}), erlang:get({This, file})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This));
 setFile(This, Argument1) ->
     'TransformTag':setFile(This, Argument1).
 

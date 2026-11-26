@@ -27,7 +27,7 @@
     apply('IndexedAnimation', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_SPECIAL_ANIMATION'}, 'SpecialAnimation':new('IndexedAnimationBehavior':new(1, 250))),
+    erlang:put({?MODULE, 'NULL_SPECIAL_ANIMATION'}, 'SpecialAnimation':new('IndexedAnimationBehavior':new(1, 250))),
     ok.
 
 init_fields(This) ->
@@ -35,12 +35,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SpecialAnimation', 'NULL_SPECIAL_ANIMATION')).
+        erlang:get(allbinary_java:static_key('SpecialAnimation', 'NULL_SPECIAL_ANIMATION')).
 
 new(AnimationBehavior) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationBehavior),
     This.
 
@@ -49,8 +49,8 @@ new(AnimationBehavior) ->
         init_fields(This).
 
 nextFrame(This) ->
-        IndexedAnimationBehavior = (get({This, animationBehaviorP})),
-        put({IndexedAnimationBehavior, loopIndex}, get({IndexedAnimationBehavior, loopIndex}) + 1).
+        IndexedAnimationBehavior = (erlang:get({This, animationBehaviorP})),
+        erlang:put({IndexedAnimationBehavior, loopIndex}, erlang:get({IndexedAnimationBehavior, loopIndex}) + 1).
 
 setLastFrame(This) ->
         ok.

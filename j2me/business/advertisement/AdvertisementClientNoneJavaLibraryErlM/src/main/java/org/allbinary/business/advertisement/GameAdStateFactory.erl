@@ -10,18 +10,18 @@
 -allbinary_implements(['GameAdStateFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'GameAdStateFactory':new()),
+    erlang:put({?MODULE, instance}, 'GameAdStateFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, gameAdStateArray}, array:from_list(['GameAdState':new('AppNameLicensingAdConfiguration':new())])),
-    put({This, gameAdState}, array:get(0, get({This, gameAdStateArray}))),
+    erlang:put({This, gameAdStateArray}, array:from_list(['GameAdState':new('AppNameLicensingAdConfiguration':new())])),
+    erlang:put({This, gameAdState}, array:get(0, erlang:get({This, gameAdStateArray}))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -30,15 +30,15 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GameAdStateFactory', instance)).
+        erlang:get(allbinary_java:static_key('GameAdStateFactory', instance)).
 
 getCurrentInstance(This) ->
-        get({This, gameAdState}).
+        erlang:get({This, gameAdState}).
 
 % throws Exception
 getInstanceForApp(This, SoftwareInformation) ->
-        put({This, gameAdState}, array:get(0, get({This, gameAdStateArray}))),
-        array:get(0, get({This, gameAdStateArray})).
+        erlang:put({This, gameAdState}, array:get(0, erlang:get({This, gameAdStateArray}))),
+        array:get(0, erlang:get({This, gameAdStateArray})).
 
 isEnabled(This) ->
         false.

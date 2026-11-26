@@ -18,26 +18,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StoreFrontOrdersHistoryStatisticsData':new()),
+    erlang:put({?MODULE, instance}, 'StoreFrontOrdersHistoryStatisticsData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_NAME"),
-    put({This, 'NUMBEROFORDERS'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_NUMBER_OF_ORDERS"),
-    put({This, 'SUBTOTAL'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_SUBTOTAL"),
-    put({This, 'SHIPPINGCOST'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_SHIPPINGCOST"),
-    put({This, 'TAXES'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_TAXES"),
-    put({This, 'TOTAL'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_TOTAL"),
+    erlang:put({This, 'NAME'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_NAME"),
+    erlang:put({This, 'NUMBEROFORDERS'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_NUMBER_OF_ORDERS"),
+    erlang:put({This, 'SUBTOTAL'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_SUBTOTAL"),
+    erlang:put({This, 'SHIPPINGCOST'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_SHIPPINGCOST"),
+    erlang:put({This, 'TAXES'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_TAXES"),
+    erlang:put({This, 'TOTAL'}, "STOREFRONT_ORDERS_HISTORY_STATISTICS_TOTAL"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StoreFrontOrdersHistoryStatisticsData', instance)).
+        erlang:get(allbinary_java:static_key('StoreFrontOrdersHistoryStatisticsData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

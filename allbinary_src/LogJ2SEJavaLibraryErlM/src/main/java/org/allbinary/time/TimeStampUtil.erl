@@ -21,21 +21,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TimeStampUtil':new()),
+    erlang:put({?MODULE, instance}, 'TimeStampUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, simpleDataFormat}, 'SimpleDateFormat':new("yyyy-MM-dd HH:mm:ss.SSS")),
+    erlang:put({This, simpleDataFormat}, 'SimpleDateFormat':new("yyyy-MM-dd HH:mm:ss.SSS")),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TimeStampUtil', instance)).
+        erlang:get(allbinary_java:static_key('TimeStampUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,6 +45,6 @@ new() ->
 
 getAsString(This) ->
         Calendar = 'JavaCalendar':getInstance(),
-        Date = (get({Calendar, '$class'})):getTime(Calendar),
-        (get({get({This, simpleDataFormat}), '$class'})):format(get({This, simpleDataFormat}), Date).
+        Date = (erlang:get({Calendar, '$class'})):getTime(Calendar),
+        (fun(Target_N65932) -> (erlang:get({Target_N65932, '$class'})):format(Target_N65932, Date) end)(erlang:get({This, simpleDataFormat})).
 

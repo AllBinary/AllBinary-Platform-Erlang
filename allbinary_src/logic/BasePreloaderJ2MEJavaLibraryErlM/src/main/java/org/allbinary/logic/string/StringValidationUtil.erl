@@ -19,22 +19,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StringValidationUtil':new()),
+    erlang:put({?MODULE, instance}, 'StringValidationUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, tsUtil}, 'TsUtil':getInstance()),
+    erlang:put({This, stringUtil}, 'StringUtil':getInstance()),
+    erlang:put({This, tsUtil}, 'TsUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StringValidationUtil', instance)).
+        erlang:get(allbinary_java:static_key('StringValidationUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,18 +54,18 @@ containsSpaces(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
 
 isNumber(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         try
-        put({local, numberOfDecimalPoints}, 0),
+        erlang:put({local, ?MODULE, 'N65930', numberOfDecimalPoints}, 0),
         lists:foreach(fun(Index) ->
             Digit = lists:nth((Index) + 1, Value),
-            case ((not (get({This, '$class'})):isNumberFromChar(This, Digit)) andalso (Digit =/= $.)) of
+            case ((not (erlang:get({This, '$class'})):isNumberFromChar(This, Digit)) andalso (Digit =/= $.)) of
                 true ->
                 throw({'$return', false});
                 false -> ok
             end,
             case (Digit =:= $.) of
                 true ->
-                put({local, numberOfDecimalPoints}, get({local, numberOfDecimalPoints}) + 1),
-                case (get({local, numberOfDecimalPoints}) > 1) of
+                erlang:put({local, ?MODULE, 'N65930', numberOfDecimalPoints}, erlang:get({local, ?MODULE, 'N65930', numberOfDecimalPoints}) + 1),
+                case (erlang:get({local, ?MODULE, 'N65930', numberOfDecimalPoints}) > 1) of
                     true ->
                     throw({'$return', false});
                     false -> ok
@@ -98,12 +98,12 @@ isValidRequired(This, Value, Min, Max) when (is_list(Value) orelse Value =:= und
 
 isValidRequiredNumber(This, Value, Min, Max) when (is_list(Value) orelse Value =:= undefined), is_integer(Min), is_integer(Max) ->
         try
-        case (((get({This, '$class'})):isEmpty(This, Value) orelse (string:length(Value) < Min)) orelse (string:length(Value) > Max)) of
+        case (((erlang:get({This, '$class'})):isEmpty(This, Value) orelse (string:length(Value) < Min)) orelse (string:length(Value) > Max)) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        case (not (get({This, '$class'})):isNumber(This, Value)) of
+        case (not (erlang:get({This, '$class'})):isNumber(This, Value)) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -129,12 +129,12 @@ isValidNotRequiredNumber(This, Value, Min, Max) when (is_list(Value) orelse Valu
         try
         case (string:length(Value) > 0) of
             true ->
-            case ((((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), Value, get({get({This, stringUtil}), 'NULL_STRING'})) =:= 0) orelse (string:length(Value) < Min)) orelse (string:length(Value) > Max)) of
+            case ((((fun(Target_N67247) -> (erlang:get({Target_N67247, '$class'})):compareTo(Target_N67247, Value, erlang:get({erlang:get({This, stringUtil}), 'NULL_STRING'})) end)(erlang:get({This, tsUtil})) =:= 0) orelse (string:length(Value) < Min)) orelse (string:length(Value) > Max)) of
                 true ->
                 throw({'$return', false});
                 false -> ok
             end,
-            case (not (get({This, '$class'})):isNumber(This, Value)) of
+            case (not (erlang:get({This, '$class'})):isNumber(This, Value)) of
                 true ->
                 throw({'$return', false});
                 false -> ok
@@ -146,7 +146,7 @@ isValidNotRequiredNumber(This, Value, Min, Max) when (is_list(Value) orelse Valu
 
 isEmpty(This, String) when (is_list(String) orelse String =:= undefined) ->
         try
-        case (((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), String, get({get({This, stringUtil}), 'NULL_STRING'})) =/= 0) andalso ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), String, get({get({This, stringUtil}), 'EMPTY_STRING'})) =/= 0)) of
+        case (((fun(Target_N67517) -> (erlang:get({Target_N67517, '$class'})):compareTo(Target_N67517, String, erlang:get({erlang:get({This, stringUtil}), 'NULL_STRING'})) end)(erlang:get({This, tsUtil})) =/= 0) andalso ((fun(Target_N67575) -> (erlang:get({Target_N67575, '$class'})):compareTo(Target_N67575, String, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})) end)(erlang:get({This, tsUtil})) =/= 0)) of
             true ->
             throw({'$return', false});
             false ->

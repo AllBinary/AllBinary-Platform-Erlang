@@ -18,50 +18,50 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StoreFrontData':new()),
+    erlang:put({?MODULE, instance}, 'StoreFrontData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'CANCEL'}, "Cancel Store Front"),
-    put({This, 'SELECT'}, "Select Store Front"),
-    put({This, 'INSTALL'}, "Install Store Front"),
-    put({This, 'INSTALL_COMPLETE'}, "Install Store Front Complete"),
-    put({This, 'NAME'}, "STOREFRONT_NAME"),
-    put({This, 'CURRENTHOSTNAME'}, "STOREFRONT_CURRENTHOSTNAME"),
-    put({This, 'CURRENTHOSTNAMEPATH'}, "STOREFRONT_CURRENTHOSTNAMEPATH"),
-    put({This, 'CURRENTHOMEHOSTNAME'}, "STOREFRONT_CURRENTHOMEHOSTNAME"),
-    put({This, 'CURRENTHOMEHOSTNAMEPATH'}, "STOREFRONT_CURRENTHOMEHOSTNAMEPATH"),
-    put({This, 'HOMEHOSTNAME'}, "STOREFRONT_HOMEHOSTNAME"),
-    put({This, 'HOMEHOSTNAMEPATH'}, "STOREFRONT_HOMEHOSTNAMEPATH"),
-    put({This, 'HOSTNAME'}, "STOREFRONT_HOSTNAME"),
-    put({This, 'HOSTNAMEPATH'}, "STOREFRONT_HOSTNAMEPATH"),
-    put({This, 'TESTHOMEHOSTNAME'}, "STOREFRONT_TESTHOMEHOSTNAME"),
-    put({This, 'TESTHOMEHOSTNAMEPATH'}, "STOREFRONT_TESTHOMEHOSTNAMEPATH"),
-    put({This, 'TESTHOSTNAME'}, "STOREFRONT_TESTHOSTNAME"),
-    put({This, 'TESTHOSTNAMEPATH'}, "STOREFRONT_TESTHOSTNAMEPATH"),
-    put({This, 'IMAGEPATH'}, "STOREFRONT_IMAGEPATH"),
-    put({This, 'STATICPATH'}, "STOREFRONT_STATICPATH"),
-    put({This, 'CATEGORYPATH'}, "STOREFRONT_CATEGORYPATH"),
-    put({This, 'INVENTORYCONTROL'}, "STOREFRONT_INVENTORYCONTROL"),
-    put({This, 'CONFIGURATION'}, "STOREFRONT_CONFIGURATION"),
-    put({This, 'SUBSTORES'}, "STOREFRONT_SUBSTORES"),
-    put({This, 'TAGLOCATION'}, "STOREFRONT_TAGLOCATION"),
-    put({This, 'PACKAGELOCATION'}, "STOREFRONT_PACKAGELOCATION"),
-    put({This, 'FTP'}, "STOREFRONT_FTP"),
-    put({This, 'FTPPATH'}, "STOREFRONT_FTPPATH"),
-    put({This, 'FTPUSERNAME'}, "STOREFRONT_FTPUSERNAME"),
-    put({This, 'FTPPASSWORD'}, "STOREFRONT_FTPPASSWORD"),
-    put({This, 'TESTFTP'}, "STOREFRONT_TESTFTP"),
-    put({This, 'TESTFTPPATH'}, "STOREFRONT_TESTFTPPATH"),
-    put({This, 'TESTFTPUSERNAME'}, "STOREFRONT_TESTFTPUSERNAME"),
-    put({This, 'TESTFTPPASSWORD'}, "STOREFRONT_TESTFTPPASSWORD"),
-    put({This, 'SELECTSTORENAME'}, "STOREFRONT_SELECTSTORENAME"),
+    erlang:put({This, 'CANCEL'}, "Cancel Store Front"),
+    erlang:put({This, 'SELECT'}, "Select Store Front"),
+    erlang:put({This, 'INSTALL'}, "Install Store Front"),
+    erlang:put({This, 'INSTALL_COMPLETE'}, "Install Store Front Complete"),
+    erlang:put({This, 'NAME'}, "STOREFRONT_NAME"),
+    erlang:put({This, 'CURRENTHOSTNAME'}, "STOREFRONT_CURRENTHOSTNAME"),
+    erlang:put({This, 'CURRENTHOSTNAMEPATH'}, "STOREFRONT_CURRENTHOSTNAMEPATH"),
+    erlang:put({This, 'CURRENTHOMEHOSTNAME'}, "STOREFRONT_CURRENTHOMEHOSTNAME"),
+    erlang:put({This, 'CURRENTHOMEHOSTNAMEPATH'}, "STOREFRONT_CURRENTHOMEHOSTNAMEPATH"),
+    erlang:put({This, 'HOMEHOSTNAME'}, "STOREFRONT_HOMEHOSTNAME"),
+    erlang:put({This, 'HOMEHOSTNAMEPATH'}, "STOREFRONT_HOMEHOSTNAMEPATH"),
+    erlang:put({This, 'HOSTNAME'}, "STOREFRONT_HOSTNAME"),
+    erlang:put({This, 'HOSTNAMEPATH'}, "STOREFRONT_HOSTNAMEPATH"),
+    erlang:put({This, 'TESTHOMEHOSTNAME'}, "STOREFRONT_TESTHOMEHOSTNAME"),
+    erlang:put({This, 'TESTHOMEHOSTNAMEPATH'}, "STOREFRONT_TESTHOMEHOSTNAMEPATH"),
+    erlang:put({This, 'TESTHOSTNAME'}, "STOREFRONT_TESTHOSTNAME"),
+    erlang:put({This, 'TESTHOSTNAMEPATH'}, "STOREFRONT_TESTHOSTNAMEPATH"),
+    erlang:put({This, 'IMAGEPATH'}, "STOREFRONT_IMAGEPATH"),
+    erlang:put({This, 'STATICPATH'}, "STOREFRONT_STATICPATH"),
+    erlang:put({This, 'CATEGORYPATH'}, "STOREFRONT_CATEGORYPATH"),
+    erlang:put({This, 'INVENTORYCONTROL'}, "STOREFRONT_INVENTORYCONTROL"),
+    erlang:put({This, 'CONFIGURATION'}, "STOREFRONT_CONFIGURATION"),
+    erlang:put({This, 'SUBSTORES'}, "STOREFRONT_SUBSTORES"),
+    erlang:put({This, 'TAGLOCATION'}, "STOREFRONT_TAGLOCATION"),
+    erlang:put({This, 'PACKAGELOCATION'}, "STOREFRONT_PACKAGELOCATION"),
+    erlang:put({This, 'FTP'}, "STOREFRONT_FTP"),
+    erlang:put({This, 'FTPPATH'}, "STOREFRONT_FTPPATH"),
+    erlang:put({This, 'FTPUSERNAME'}, "STOREFRONT_FTPUSERNAME"),
+    erlang:put({This, 'FTPPASSWORD'}, "STOREFRONT_FTPPASSWORD"),
+    erlang:put({This, 'TESTFTP'}, "STOREFRONT_TESTFTP"),
+    erlang:put({This, 'TESTFTPPATH'}, "STOREFRONT_TESTFTPPATH"),
+    erlang:put({This, 'TESTFTPUSERNAME'}, "STOREFRONT_TESTFTPUSERNAME"),
+    erlang:put({This, 'TESTFTPPASSWORD'}, "STOREFRONT_TESTFTPPASSWORD"),
+    erlang:put({This, 'SELECTSTORENAME'}, "STOREFRONT_SELECTSTORENAME"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -70,5 +70,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StoreFrontData', instance)).
+        erlang:get(allbinary_java:static_key('StoreFrontData', instance)).
 

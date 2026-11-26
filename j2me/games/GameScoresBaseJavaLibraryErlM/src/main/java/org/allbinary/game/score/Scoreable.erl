@@ -21,7 +21,7 @@
 -allbinary_implements(['ScoreableInterface']).
 
 static_init() ->
-    put({?MODULE, 'ID'}, (fun(Target_N65643) -> (get({Target_N65643, '$class'})):getAt(Target_N65643, 3) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'ID'}, (fun(Target_N65643) -> (erlang:get({Target_N65643, '$class'})):getAt(Target_N65643, 3) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
@@ -32,23 +32,23 @@ init_fields(This) ->
 new(Points) when is_integer(Points) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Points),
     This.
 
 '$init'(This, Points) when is_integer(Points) ->
     init_fields(This),
-        put({This, points}, Points).
+        erlang:put({This, points}, Points).
 
 addPoints(This, Points) when is_integer(Points) ->
-        put({This, points}, (get({This, points}) + Points)).
+        erlang:put({This, points}, (erlang:get({This, points}) + Points)).
 
 removePoints(This, Points) when is_integer(Points) ->
-        put({This, points}, (get({This, points}) - Points)).
+        erlang:put({This, points}, (erlang:get({This, points}) - Points)).
 
 setPoints(This, Points) when is_integer(Points) ->
-        put({This, points}, Points).
+        erlang:put({This, points}, Points).
 
 getPoints(This) ->
-        get({This, points}).
+        erlang:get({This, points}).
 

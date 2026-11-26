@@ -34,79 +34,79 @@ init_fields(This) ->
 new(BasicPaymentType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicPaymentType),
     This.
 
 '$init'(This, BasicPaymentType) ->
     init_fields(This),
-        put({This, basicPaymentType}, BasicPaymentType),
-        put({This, paymentTransactionInterfaceFactoryInterface}, undefined),
-        put({This, paymentProcessorInterfaceFactoryInterface}, undefined),
-        (fun(Target_N66050) -> (get({Target_N66050, '$class'})):add(Target_N66050, This) end)('PaymentTypeUtil':getInstance()).
+        erlang:put({This, basicPaymentType}, BasicPaymentType),
+        erlang:put({This, paymentTransactionInterfaceFactoryInterface}, undefined),
+        erlang:put({This, paymentProcessorInterfaceFactoryInterface}, undefined),
+        (fun(Target_N66050) -> (erlang:get({Target_N66050, '$class'})):add(Target_N66050, This) end)('PaymentTypeUtil':getInstance()).
 
 new(BasicPaymentType, PaymentTransactionInterfaceFactoryInterface, PaymentProcessorInterfaceFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicPaymentType, PaymentTransactionInterfaceFactoryInterface, PaymentProcessorInterfaceFactoryInterface),
     This.
 
 '$init'(This, BasicPaymentType, PaymentTransactionInterfaceFactoryInterface, PaymentProcessorInterfaceFactoryInterface) ->
     init_fields(This),
-        put({This, basicPaymentType}, BasicPaymentType),
-        put({This, paymentTransactionInterfaceFactoryInterface}, PaymentTransactionInterfaceFactoryInterface),
-        put({This, paymentProcessorInterfaceFactoryInterface}, PaymentProcessorInterfaceFactoryInterface),
-        (fun(Target_N66210) -> (get({Target_N66210, '$class'})):add(Target_N66210, This) end)('PaymentTypeUtil':getInstance()).
+        erlang:put({This, basicPaymentType}, BasicPaymentType),
+        erlang:put({This, paymentTransactionInterfaceFactoryInterface}, PaymentTransactionInterfaceFactoryInterface),
+        erlang:put({This, paymentProcessorInterfaceFactoryInterface}, PaymentProcessorInterfaceFactoryInterface),
+        (fun(Target_N66210) -> (erlang:get({Target_N66210, '$class'})):add(Target_N66210, This) end)('PaymentTypeUtil':getInstance()).
 
 % throws Exception
 getPaymentTransactionInterfaceFactoryInterface(This) ->
-        case (get({This, paymentTransactionInterfaceFactoryInterface}) =:= undefined) of
+        case (erlang:get({This, paymentTransactionInterfaceFactoryInterface}) =:= undefined) of
             true ->
             erlang:error({'Exception', "PaymentTransactionInterfaceFactoryInterface is Null"});
             false -> ok
         end,
-        get({This, paymentTransactionInterfaceFactoryInterface}).
+        erlang:get({This, paymentTransactionInterfaceFactoryInterface}).
 
 % throws Exception
 getPaymentProcessorInterfaceFactoryInterface(This) ->
-        case (get({This, paymentProcessorInterfaceFactoryInterface}) =:= undefined) of
+        case (erlang:get({This, paymentProcessorInterfaceFactoryInterface}) =:= undefined) of
             true ->
             erlang:error({'Exception', "PaymentProcessorInterfaceFactoryInterface is Null"});
             false -> ok
         end,
-        get({This, paymentProcessorInterfaceFactoryInterface}).
+        erlang:get({This, paymentProcessorInterfaceFactoryInterface}).
 
 toVector(This) ->
         Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):addAllList(Vector, (fun(Target_N66594) -> (get({Target_N66594, '$class'})):toVector(Target_N66594) end)((get({This, '$class'})):getBasicPaymentType(This))),
-        case (get({This, paymentTransactionInterfaceFactoryInterface}) =/= undefined) of
+        (erlang:get({Vector, '$class'})):addAllList(Vector, (fun(Target_N66594) -> (erlang:get({Target_N66594, '$class'})):toVector(Target_N66594) end)((erlang:get({This, '$class'})):getBasicPaymentType(This))),
+        case (erlang:get({This, paymentTransactionInterfaceFactoryInterface}) =/= undefined) of
             true ->
-            (get({Vector, '$class'})):add(Vector, atom_to_list(get({get({This, paymentTransactionInterfaceFactoryInterface}), '$class'})));
+            (erlang:get({Vector, '$class'})):add(Vector, atom_to_list(erlang:get({erlang:get({This, paymentTransactionInterfaceFactoryInterface}), '$class'})));
             false -> ok
         end,
-        case (get({This, paymentProcessorInterfaceFactoryInterface}) =/= undefined) of
+        case (erlang:get({This, paymentProcessorInterfaceFactoryInterface}) =/= undefined) of
             true ->
-            (get({Vector, '$class'})):add(Vector, atom_to_list(get({get({This, paymentProcessorInterfaceFactoryInterface}), '$class'})));
+            (erlang:get({Vector, '$class'})):add(Vector, atom_to_list(erlang:get({erlang:get({This, paymentProcessorInterfaceFactoryInterface}), '$class'})));
             false -> ok
         end,
         Vector.
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N66829) -> (get({Target_N66829, '$class'})):createHashMap(Target_N66829) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):putAll(HashMap, (fun(Target_N66889) -> (get({Target_N66889, '$class'})):toHashMap(Target_N66889) end)((get({This, '$class'})):getBasicPaymentType(This))),
-        case (get({This, paymentTransactionInterfaceFactoryInterface}) =/= undefined) of
+        HashMap = (fun(Target_N66829) -> (erlang:get({Target_N66829, '$class'})):createHashMap(Target_N66829) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):putAll(HashMap, (fun(Target_N66889) -> (erlang:get({Target_N66889, '$class'})):toHashMap(Target_N66889) end)((erlang:get({This, '$class'})):getBasicPaymentType(This))),
+        case (erlang:get({This, paymentTransactionInterfaceFactoryInterface}) =/= undefined) of
             true ->
-            (get({HashMap, '$class'})):put(HashMap, (fun(Target_N66958) -> (get({Target_N66958, '$class'})):toString(Target_N66958) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'))), atom_to_list(get({get({This, paymentTransactionInterfaceFactoryInterface}), '$class'})));
+            (erlang:get({HashMap, '$class'})):put(HashMap, (fun(Target_N66958) -> (erlang:get({Target_N66958, '$class'})):toString(Target_N66958) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'))), atom_to_list(erlang:get({erlang:get({This, paymentTransactionInterfaceFactoryInterface}), '$class'})));
             false -> ok
         end,
-        case (get({This, paymentProcessorInterfaceFactoryInterface}) =/= undefined) of
+        case (erlang:get({This, paymentProcessorInterfaceFactoryInterface}) =/= undefined) of
             true ->
-            (get({HashMap, '$class'})):put(HashMap, (fun(Target_N67062) -> (get({Target_N67062, '$class'})):toString(Target_N67062) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PAYMENTPROCESSORINTERFACEFACTORYINTERFACE'))), atom_to_list(get({get({This, paymentProcessorInterfaceFactoryInterface}), '$class'})));
+            (erlang:get({HashMap, '$class'})):put(HashMap, (fun(Target_N67062) -> (erlang:get({Target_N67062, '$class'})):toString(Target_N67062) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PAYMENTPROCESSORINTERFACEFACTORYINTERFACE'))), atom_to_list(erlang:get({erlang:get({This, paymentProcessorInterfaceFactoryInterface}), '$class'})));
             false -> ok
         end,
         HashMap.
 
 getBasicPaymentType(This) ->
-        get({This, basicPaymentType}).
+        erlang:get({This, basicPaymentType}).
 

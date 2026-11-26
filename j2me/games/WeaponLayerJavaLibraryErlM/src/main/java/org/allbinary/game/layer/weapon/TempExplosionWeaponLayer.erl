@@ -19,29 +19,29 @@
     apply('SimpleWeaponLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, weaponProperties}, 'WeaponProperties':new((-1), (-1), 0, 1000, 0)),
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(0)),
+    erlang:put({This, weaponProperties}, 'WeaponProperties':new((-1), (-1), 0, 1000, 0)),
+    erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(0)),
     ok.
 
 
 new(Name, Movement, AnimationInterface, Rectangle, ViewPosition, TimeDelay) when (is_list(Name) orelse Name =:= undefined), is_integer(TimeDelay) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Movement, AnimationInterface, Rectangle, ViewPosition, TimeDelay),
     This.
 
 '$init'(This, Name, Movement, AnimationInterface, Rectangle, ViewPosition, TimeDelay) when (is_list(Name) orelse Name =:= undefined), is_integer(TimeDelay) ->
-        'SimpleWeaponLayer':'$init'(This, Name, get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), (-1), Movement, AnimationInterface, 'SimpleWeaponLayer':createDestroyed(), Rectangle, ViewPosition),
+        'SimpleWeaponLayer':'$init'(This, Name, erlang:get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), (-1), Movement, AnimationInterface, 'SimpleWeaponLayer':createDestroyed(), Rectangle, ViewPosition),
         init_fields(This),
-        put({get({This, timeDelayHelper}), delay}, TimeDelay).
+        erlang:put({erlang:get({This, timeDelayHelper}), delay}, TimeDelay).
 
 % throws Exception
 processTick(This, AllBinaryLayerManager) ->
-        case (get({get({This, timeDelayHelper}), '$class'})):isTime(get({This, timeDelayHelper}), get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) of
+        case (fun(Target_N66301) -> (erlang:get({Target_N66301, '$class'})):isTime(Target_N66301, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, timeDelayHelper})) of
             true ->
-            (fun(Target_N66355) -> (get({Target_N66355, '$class'})):collide(Target_N66355, This, This) end)((get({This, '$class'})):getCollidableInferface(This)),
-            put({This, totalDamage}, ((get({This, '$class'})):getInitDamage(This) + 1));
+            (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):collide(Target_N66355, This, This) end)((erlang:get({This, '$class'})):getCollidableInferface(This)),
+            erlang:put({This, totalDamage}, ((erlang:get({This, '$class'})):getInitDamage(This) + 1));
             false -> ok
         end,
         'SimpleWeaponLayer':processTick(This, AllBinaryLayerManager).

@@ -23,7 +23,7 @@
 -allbinary_implements(['PathGeneratorInterface']).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'PathGenerator':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'PathGenerator':new()),
     ok.
 
 init_fields(This) ->
@@ -31,12 +31,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PathGenerator', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('PathGenerator', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,7 +50,7 @@ init(This, GeographicMapInterface, TotalPaths) when is_integer(TotalPaths) ->
 
 % throws Exception
 getInstanceNoCache(This, GeographicMapInterface, PathFindingInfo, TotalPaths) when is_integer(TotalPaths) ->
-        GeographicMapCellPositionBasicArrayList = (get({This, '$class'})):create(This, GeographicMapInterface, PathFindingInfo, TotalPaths),
+        GeographicMapCellPositionBasicArrayList = (erlang:get({This, '$class'})):create(This, GeographicMapInterface, PathFindingInfo, TotalPaths),
         GeographicMapCellPositionBasicArrayList.
 
 % throws Exception
@@ -59,18 +59,18 @@ createList(This, GeographicMapInterface, GeographicMapCellHistory, PathFindingIn
 
 % throws Exception
 create(This, GeographicMapInterface, PathFindingInfo, TotalPaths) when is_integer(TotalPaths) ->
-        StartPathFindingNodeList = (get({PathFindingInfo, '$class'})):getStartPathFindingNodeList(PathFindingInfo),
-        EndPathFindingNodeList = (get({PathFindingInfo, '$class'})):getEndPathFindingNodeList(PathFindingInfo),
-        GeographicPathFinderInterface = (get({PathFindingInfo, '$class'})):getPathFinder(PathFindingInfo),
-        GeographicMapCellPositionBasicArrayList = (get({GeographicPathFinderInterface, '$class'})):searchTotalPath(GeographicPathFinderInterface, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths),
+        StartPathFindingNodeList = (erlang:get({PathFindingInfo, '$class'})):getStartPathFindingNodeList(PathFindingInfo),
+        EndPathFindingNodeList = (erlang:get({PathFindingInfo, '$class'})):getEndPathFindingNodeList(PathFindingInfo),
+        GeographicPathFinderInterface = (erlang:get({PathFindingInfo, '$class'})):getPathFinder(PathFindingInfo),
+        GeographicMapCellPositionBasicArrayList = (erlang:get({GeographicPathFinderInterface, '$class'})):searchTotalPath(GeographicPathFinderInterface, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths),
         GeographicMapCellPositionBasicArrayList.
 
 % throws Exception
 createN(This, GeographicMapInterface, PathFindingInfo, TotalPaths, MultipassState) when is_integer(TotalPaths) ->
-        StartPathFindingNodeList = (get({PathFindingInfo, '$class'})):getStartPathFindingNodeList(PathFindingInfo),
-        EndPathFindingNodeList = (get({PathFindingInfo, '$class'})):getEndPathFindingNodeList(PathFindingInfo),
-        GeographicPathFinderInterface = (get({PathFindingInfo, '$class'})):getPathFinder(PathFindingInfo),
-        GeographicMapCellPositionBasicArrayList = (get({GeographicPathFinderInterface, '$class'})):searchTotalPathN(GeographicPathFinderInterface, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths, MultipassState),
+        StartPathFindingNodeList = (erlang:get({PathFindingInfo, '$class'})):getStartPathFindingNodeList(PathFindingInfo),
+        EndPathFindingNodeList = (erlang:get({PathFindingInfo, '$class'})):getEndPathFindingNodeList(PathFindingInfo),
+        GeographicPathFinderInterface = (erlang:get({PathFindingInfo, '$class'})):getPathFinder(PathFindingInfo),
+        GeographicMapCellPositionBasicArrayList = (erlang:get({GeographicPathFinderInterface, '$class'})):searchTotalPathN(GeographicPathFinderInterface, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths, MultipassState),
         GeographicMapCellPositionBasicArrayList.
 
 % throws Exception

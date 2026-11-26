@@ -40,35 +40,35 @@
     apply('Canvas', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, canvasStrings}, 'CanvasStrings':getInstance()),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, canvasStrings}, 'CanvasStrings':getInstance()),
+    erlang:put({This, stringUtil}, 'StringUtil':getInstance()),
+    erlang:put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, childNameList, undefined),
     allbinary_java:init_field(This, commandStack, undefined),
-    put({This, commandListener}, get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER'))),
+    erlang:put({This, commandListener}, erlang:get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER'))),
     allbinary_java:init_field(This, paused, false),
-    put({This, touchME}, 'TouchJ2ME':new()),
+    erlang:put({This, touchME}, 'TouchJ2ME':new()),
     ok.
 
 
 new(Name, ChildNameList) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, ChildNameList),
     This.
 
 '$init'(This, Name, ChildNameList) when (is_list(Name) orelse Name =:= undefined) ->
     'Canvas':'$init'(This),
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({get({This, displayInfo}), '$class'})):update(get({This, displayInfo}), This, get({get({This, canvasStrings}), 'CONSTRUCTOR'})),
-        put({This, name}, Name),
-        put({This, childNameList}, ChildNameList),
-        put({This, commandStack}, (fun(Target_N66668) -> (get({Target_N66668, '$class'})):createStack(Target_N66668) end)('StdUtil':getInstance())).
+        (fun(Target_N66478) -> (erlang:get({Target_N66478, '$class'})):putF(Target_N66478, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N66545) -> (erlang:get({Target_N66545, '$class'})):update(Target_N66545, This, erlang:get({erlang:get({This, canvasStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, displayInfo})),
+        erlang:put({This, name}, Name),
+        erlang:put({This, childNameList}, ChildNameList),
+        erlang:put({This, commandStack}, (fun(Target_N66668) -> (erlang:get({Target_N66668, '$class'})):createStack(Target_N66668) end)('StdUtil':getInstance())).
 
 getWidth(This) ->
         'Canvas':getWidth(This).
@@ -78,67 +78,67 @@ getHeight(This) ->
 
 setFullScreenMode(This, Mode) when is_boolean(Mode) ->
         'Canvas':setFullScreenMode(This, Mode),
-        (get({get({This, displayInfo}), '$class'})):update(get({This, displayInfo}), This, get({get({This, canvasStrings}), 'SET_FULL_SCREEN_MODE'}));
+        (fun(Target_N66916) -> (erlang:get({Target_N66916, '$class'})):update(Target_N66916, This, erlang:get({erlang:get({This, canvasStrings}), 'SET_FULL_SCREEN_MODE'})) end)(erlang:get({This, displayInfo}));
 setFullScreenMode(This, Argument1) ->
     'Canvas':setFullScreenMode(This, Argument1).
 
 sizeChanged(This, W, H) when is_integer(W), is_integer(H) ->
-        (get({get({This, displayInfo}), '$class'})):update(get({This, displayInfo}), This, get({get({This, canvasStrings}), 'SIZE_CHANGED'}));
+        (fun(Target_N67020) -> (erlang:get({Target_N67020, '$class'})):update(Target_N67020, This, erlang:get({erlang:get({This, canvasStrings}), 'SIZE_CHANGED'})) end)(erlang:get({This, displayInfo}));
 sizeChanged(This, Argument1, Argument2) ->
     'Canvas':sizeChanged(This, Argument1, Argument2).
 
 getCommandStack(This) ->
-        get({This, commandStack}).
+        erlang:get({This, commandStack}).
 
 isCommand(This, Command) ->
-        (get({get({This, commandStack}), '$class'})):contains(get({This, commandStack}), Command).
+        (fun(Target_N67189) -> (erlang:get({Target_N67189, '$class'})):contains(Target_N67189, Command) end)(erlang:get({This, commandStack})).
 
 addCommand(This, Command) ->
-        case (not (get({get({This, commandStack}), '$class'})):contains(get({This, commandStack}), Command)) of
+        case (not (fun(Target_N67277) -> (erlang:get({Target_N67277, '$class'})):contains(Target_N67277, Command) end)(erlang:get({This, commandStack}))) of
             true ->
-            (get({get({This, commandStack}), '$class'})):push(get({This, commandStack}), Command),
+            (fun(Target_N67316) -> (erlang:get({Target_N67316, '$class'})):push(Target_N67316, Command) end)(erlang:get({This, commandStack})),
             'Canvas':addCommand(This, Command);
             false -> ok
         end.
 
 removeCommand(This, Command) ->
-        (get({get({This, commandStack}), '$class'})):removeElement(get({This, commandStack}), Command),
+        (fun(Target_N67439) -> (erlang:get({Target_N67439, '$class'})):removeElement(Target_N67439, Command) end)(erlang:get({This, commandStack})),
         'Canvas':removeCommand(This, Command).
 
 removeAllCommands(This) ->
-        Size = (get({get({This, commandStack}), '$class'})):size(get({This, commandStack})),
+        Size = (fun(Target_N67571) -> (erlang:get({Target_N67571, '$class'})):size(Target_N67571) end)(erlang:get({This, commandStack})),
         lists:foreach(fun(Index) ->
-            'Canvas':removeCommand(This, (get({get({This, commandStack}), '$class'})):pop(get({This, commandStack})))
+            'Canvas':removeCommand(This, (fun(Target_N67628) -> (erlang:get({Target_N67628, '$class'})):pop(Target_N67628) end)(erlang:get({This, commandStack})))
         end, lists:seq(0, Size - 1)).
 
 setCommandListener(This, L) ->
         'Canvas':setCommandListener(This, L),
-        put({This, commandListener}, L).
+        erlang:put({This, commandListener}, L).
 
 getCustomCommandListener(This) ->
-        get({This, commandListener}).
+        erlang:get({This, commandListener}).
 
 isPaused(This) ->
-        get({This, paused}).
+        erlang:get({This, paused}).
 
 removePauseCommand(This) ->
-        (get({This, '$class'})):removeCommand(This, get({'MyCommandsFactory':getInstance(), 'PAUSE_COMMAND'})).
+        (erlang:get({This, '$class'})):removeCommand(This, erlang:get({'MyCommandsFactory':getInstance(), 'PAUSE_COMMAND'})).
 
 pause(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, canvasStrings}), 'PAUSE'})),
-        (get({This, '$class'})):removePauseCommand(This),
-        (get({This, '$class'})):addCommand(This, get({'MyCommandsFactory':getInstance(), 'RESUME_COMMAND'})),
-        (get({This, '$class'})):setPaused(This, true).
+        (fun(Target_N68035) -> (erlang:get({Target_N68035, '$class'})):putF(Target_N68035, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, canvasStrings}), 'PAUSE'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):removePauseCommand(This),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({'MyCommandsFactory':getInstance(), 'RESUME_COMMAND'})),
+        (erlang:get({This, '$class'})):setPaused(This, true).
 
 unPause(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, canvasStrings}), 'UN_PAUSE'})),
-        (get({This, '$class'})):removeCommand(This, get({'MyCommandsFactory':getInstance(), 'RESUME_COMMAND'})),
-        (get({This, '$class'})):addCommand(This, get({'MyCommandsFactory':getInstance(), 'PAUSE_COMMAND'})),
-        (get({This, '$class'})):setPaused(This, false).
+        (fun(Target_N68210) -> (erlang:get({Target_N68210, '$class'})):putF(Target_N68210, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, canvasStrings}), 'UN_PAUSE'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):removeCommand(This, erlang:get({'MyCommandsFactory':getInstance(), 'RESUME_COMMAND'})),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({'MyCommandsFactory':getInstance(), 'PAUSE_COMMAND'})),
+        (erlang:get({This, '$class'})):setPaused(This, false).
 
 % throws Exception
 process(This) ->
-        (get({get({This, displayInfo}), '$class'})):process(get({This, displayInfo})).
+        (fun(Target_N68412) -> (erlang:get({Target_N68412, '$class'})):process(Target_N68412) end)(erlang:get({This, displayInfo})).
 
 paint(This, Graphics) ->
         ok.
@@ -147,13 +147,13 @@ draw(This, Graphics) ->
         ok.
 
 hasChild(This, Displayable) ->
-        (get({get({This, childNameList}), '$class'})):contains(get({This, childNameList}), get({Displayable, name})).
+        (fun(Target_N68568) -> (erlang:get({Target_N68568, '$class'})):contains(Target_N68568, erlang:get({Displayable, name})) end)(erlang:get({This, childNameList})).
 
 destroy(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Destroyed MyCanvas", This, "destroy").
+        (fun(Target_N68656) -> (erlang:get({Target_N68656, '$class'})):putF(Target_N68656, "Destroyed MyCanvas", This, "destroy") end)(erlang:get({This, logUtil})).
 
 setPaused(This, IsPaused) when is_boolean(IsPaused) ->
-        put({This, paused}, IsPaused);
+        erlang:put({This, paused}, IsPaused);
 setPaused(This, Argument1) ->
     'Canvas':setPaused(This, Argument1).
 
@@ -173,17 +173,17 @@ keyReleasedByDevice(This, Argument1, Argument2) ->
     'Canvas':keyReleasedByDevice(This, Argument1, Argument2).
 
 pointerDragged(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, touchME}), '$class'})):pointerDragged(get({This, touchME}), X, Y);
+        (fun(Target_N68987) -> (erlang:get({Target_N68987, '$class'})):pointerDragged(Target_N68987, X, Y) end)(erlang:get({This, touchME}));
 pointerDragged(This, Argument1, Argument2) ->
     'Canvas':pointerDragged(This, Argument1, Argument2).
 
 pointerPressed(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, touchME}), '$class'})):pointerPressed(get({This, touchME}), X, Y);
+        (fun(Target_N69098) -> (erlang:get({Target_N69098, '$class'})):pointerPressed(Target_N69098, X, Y) end)(erlang:get({This, touchME}));
 pointerPressed(This, Argument1, Argument2) ->
     'Canvas':pointerPressed(This, Argument1, Argument2).
 
 pointerReleased(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, touchME}), '$class'})):pointerReleased(get({This, touchME}), X, Y);
+        (fun(Target_N69209) -> (erlang:get({Target_N69209, '$class'})):pointerReleased(Target_N69209, X, Y) end)(erlang:get({This, touchME}));
 pointerReleased(This, Argument1, Argument2) ->
     'Canvas':pointerReleased(This, Argument1, Argument2).
 

@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TsUtil':new()),
+    erlang:put({?MODULE, instance}, 'TsUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,7 +36,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TsUtil', instance)).
+        erlang:get(allbinary_java:static_key('TsUtil', instance)).
 
 longBitsToDouble(This, Bits) when is_integer(Bits) ->
         'Double':longBitsToDouble(Bits).
@@ -45,13 +45,13 @@ intBitsToFloat(This, Bits) when is_integer(Bits) ->
         'Float':intBitsToFloat(Bits).
 
 hashCode(This, AnyType) ->
-        (get({AnyType, '$class'})):hashCode(AnyType).
+        (erlang:get({AnyType, '$class'})):hashCode(AnyType).
 
 % throws InterruptedException
 waitFor(This, Any, TimeoutMillis) when is_integer(TimeoutMillis) ->
         AnyType = Any,
-        (get({AnyType, '$class'})):wait(AnyType, TimeoutMillis).
+        (erlang:get({AnyType, '$class'})):wait(AnyType, TimeoutMillis).
 
 compareTo(This, A, B) when (is_list(A) orelse A =:= undefined), (is_list(B) orelse B =:= undefined) ->
-        (get({A, '$class'})):compareTo(A, B).
+        (erlang:get({A, '$class'})):compareTo(A, B).
 

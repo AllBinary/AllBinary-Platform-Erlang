@@ -30,38 +30,38 @@
     apply('GameKeyCompleteMotionGestureInputEvent', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, 'NONE'}, get({'GameKeyFactory':getInstance(), 'NONE'})),
+    erlang:put({This, 'NONE'}, erlang:get({'GameKeyFactory':getInstance(), 'NONE'})),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('ReleaseTouchInputToGameKeyEventAction', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('ReleaseTouchInputToGameKeyEventAction', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('ReleaseTouchInputToGameKeyEventAction', instance), 'ReleaseTouchInputToGameKeyEventAction':new());
+            erlang:put(allbinary_java:static_key('ReleaseTouchInputToGameKeyEventAction', instance), 'ReleaseTouchInputToGameKeyEventAction':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('ReleaseTouchInputToGameKeyEventAction', instance)).
+        erlang:get(allbinary_java:static_key('ReleaseTouchInputToGameKeyEventAction', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'GameKeyCompleteMotionGestureInputEvent':'$init'(This, "Release Action", get({'TouchMotionGestureFactory':getInstance(), 'RELEASED'}), (fun(Target_N66171) -> (get({Target_N66171, '$class'})):getInputMapping(Target_N66171) end)((fun(Target_N66178) -> (get({Target_N66178, '$class'})):getPersistentInputMappingInstance(Target_N66178) end)('PlatformInputMappingFactory':getInstance()))),
+        'GameKeyCompleteMotionGestureInputEvent':'$init'(This, "Release Action", erlang:get({'TouchMotionGestureFactory':getInstance(), 'RELEASED'}), (fun(Target_N66171) -> (erlang:get({Target_N66171, '$class'})):getInputMapping(Target_N66171) end)((fun(Target_N66178) -> (erlang:get({Target_N66178, '$class'})):getPersistentInputMappingInstance(Target_N66178) end)('PlatformInputMappingFactory':getInstance()))),
         init_fields(This),
         try
-            (get({This, '$class'})):setGameKey(This, get({This, 'NONE'})),
-            (get({This, '$class'})):setGameKeyEvent(This, (fun(Target_N66257) -> (get({Target_N66257, '$class'})):getInstanceForInput(Target_N66257, This, get({This, 'NONE'})) end)('GameKeyEventFactory':getInstance()))
+            (erlang:get({This, '$class'})):setGameKey(This, erlang:get({This, 'NONE'})),
+            (erlang:get({This, '$class'})):setGameKeyEvent(This, (fun(Target_N66257) -> (erlang:get({Target_N66257, '$class'})):getInstanceForInput(Target_N66257, This, erlang:get({This, 'NONE'})) end)('GameKeyEventFactory':getInstance()))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'CONSTRUCTOR'}), E)
+            (fun(Target_N66366) -> (erlang:get({Target_N66366, '$class'})):put(Target_N66366, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 update(This) ->

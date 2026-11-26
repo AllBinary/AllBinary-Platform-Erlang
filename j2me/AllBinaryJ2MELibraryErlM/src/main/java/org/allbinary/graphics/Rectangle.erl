@@ -30,52 +30,52 @@ init_fields(This) ->
 new(Point, Width, Height) when is_integer(Width), is_integer(Height) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Point, Width, Height),
     This.
 
 '$init'(This, Point, Width, Height) when is_integer(Width), is_integer(Height) ->
     init_fields(This),
-        put({This, point}, Point),
-        put({This, width}, Width),
-        put({This, height}, Height).
+        erlang:put({This, point}, Point),
+        erlang:put({This, width}, Width),
+        erlang:put({This, height}, Height).
 
 getPoint(This) ->
-        get({This, point}).
+        erlang:get({This, point}).
 
 setPoint(This, Point) ->
-        put({This, point}, Point).
+        erlang:put({This, point}, Point).
 
 getMaxX(This) ->
-        ((get({get({This, point}), '$class'})):getX(get({This, point})) + get({This, width})).
+        ((fun(Target_N66040) -> (erlang:get({Target_N66040, '$class'})):getX(Target_N66040) end)(erlang:get({This, point})) + erlang:get({This, width})).
 
 getMaxY(This) ->
-        ((get({get({This, point}), '$class'})):getY(get({This, point})) + get({This, height})).
+        ((fun(Target_N66105) -> (erlang:get({Target_N66105, '$class'})):getY(Target_N66105) end)(erlang:get({This, point})) + erlang:get({This, height})).
 
 getWidth(This) ->
-        get({This, width}).
+        erlang:get({This, width}).
 
 setWidth(This, Width) when is_integer(Width) ->
-        put({This, width}, Width).
+        erlang:put({This, width}, Width).
 
 getHeight(This) ->
-        get({This, height}).
+        erlang:get({This, height}).
 
 setHeight(This, Height) when is_integer(Height) ->
-        put({This, height}, Height).
+        erlang:put({This, height}, Height).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66449) -> (get({Target_N66449, '$class'})):toString(Target_N66449) end)((get({This, '$class'})):getPoint(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'WIDTH_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getWidth(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'HEIGHT_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getHeight(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " MaxX: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getMaxX(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " MaxY: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getMaxY(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66449) -> (erlang:get({Target_N66449, '$class'})):toString(Target_N66449) end)((erlang:get({This, '$class'})):getPoint(This))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonLabels':getInstance(), 'WIDTH_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getWidth(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonLabels':getInstance(), 'HEIGHT_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getHeight(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " MaxX: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getMaxX(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " MaxY: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getMaxY(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

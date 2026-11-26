@@ -25,29 +25,29 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, resource, undefined),
-    put({This, player}, get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))),
+    erlang:put({This, player}, erlang:get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))),
     ok.
 
 
 new(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Resource),
     This.
 
 '$init'(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
     init_fields(This),
-        put({This, resource}, Resource).
+        erlang:put({This, resource}, Resource).
 
 getResource(This) ->
-        get({This, resource}).
+        erlang:get({This, resource}).
 
 getPlayerP(This) ->
-        get({This, player}).
+        erlang:get({This, player}).
 
 setPlayerP(This, Player) ->
-        put({This, player}, Player).
+        erlang:put({This, player}, Player).
 
 % throws Exception
 init(This) ->
@@ -58,9 +58,9 @@ getDuration(This) ->
 
 run(This) ->
         try
-            (get({get({This, player}), '$class'})):start(get({This, player}))
+            (fun(Target_N66130) -> (erlang:get({Target_N66130, '$class'})):start(Target_N66130) end)(erlang:get({This, player}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':put(get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}))
+            'PreLogUtil':put(erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}))
         end.
 

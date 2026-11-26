@@ -20,12 +20,12 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY'}, array:new(0, {default, undefined})),
-    put({?MODULE, 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'}, 'GeographicMapCellType':new('Integer':'MIN_VALUE'(), 0)),
+    erlang:put({?MODULE, 'NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY'}, array:new(0, {default, undefined})),
+    erlang:put({?MODULE, 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'}, 'GeographicMapCellType':new('Integer':'MIN_VALUE'(), 0)),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, type, 0),
     ok.
 
@@ -33,20 +33,20 @@ init_fields(This) ->
 new(Type, Reset) when is_integer(Type), is_integer(Reset) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Type, Reset),
     This.
 
 '$init'(This, Type, Reset) when is_integer(Type), is_integer(Reset) ->
     init_fields(This),
-        put({This, type}, Type),
+        erlang:put({This, type}, Type),
         case (Type =/= 'Integer':'MIN_VALUE'()) of
             true ->
             GeographicMapCellTypeFactory = 'GeographicMapCellTypeFactory':getInstance(),
-            GeographicMapCellTypeArray = (get({GeographicMapCellTypeFactory, '$class'})):getGeographicMapCellTypeArray(GeographicMapCellTypeFactory),
-            case ((array:get(Type, GeographicMapCellTypeArray) =:= undefined) orelse (Reset =:= 1)) of
+            erlang:put({local, ?MODULE, 'N65877', geographicMapCellTypeArray}, (erlang:get({GeographicMapCellTypeFactory, '$class'})):getGeographicMapCellTypeArray(GeographicMapCellTypeFactory)),
+            case ((array:get(Type, erlang:get({local, ?MODULE, 'N65877', geographicMapCellTypeArray})) =:= undefined) orelse (Reset =:= 1)) of
                 true ->
-                array:set(Type, This, GeographicMapCellTypeArray);
+                erlang:put({local, ?MODULE, 'N65877', geographicMapCellTypeArray}, array:set(Type, This, erlang:get({local, ?MODULE, 'N65877', geographicMapCellTypeArray})));
                 false ->
                 case (Reset =/= (-1)) of
                     true ->
@@ -58,8 +58,8 @@ new(Type, Reset) when is_integer(Type), is_integer(Reset) ->
         end.
 
 getType(This) ->
-        get({This, type}).
+        erlang:get({This, type}).
 
 toString(This) ->
-        (fun(Target_N66328) -> (get({Target_N66328, '$class'})):toString(Target_N66328) end)((fun(Target_N66335) -> (get({Target_N66335, '$class'})):getAt(Target_N66335, get({This, type})) end)('SmallIntegerSingletonFactory':getInstance())).
+        (fun(Target_N66328) -> (erlang:get({Target_N66328, '$class'})):toString(Target_N66328) end)((fun(Target_N66335) -> (erlang:get({Target_N66335, '$class'})):getAt(Target_N66335, erlang:get({This, type})) end)('SmallIntegerSingletonFactory':getInstance())).
 

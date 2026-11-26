@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LicenseLoadingTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'LicenseLoadingTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'INITIAL_LOADING'}, 'LicenseLoadingType':new("Initial Loading")),
-    put({This, 'GAME_START'}, 'LicenseLoadingType':new("Game Start")),
-    put({This, 'LOGIN'}, 'LicenseLoadingType':new("Login")),
-    put({This, 'OTHER'}, 'LicenseLoadingType':new("Other/Usually The First Non Demo Level")),
+    erlang:put({This, 'INITIAL_LOADING'}, 'LicenseLoadingType':new("Initial Loading")),
+    erlang:put({This, 'GAME_START'}, 'LicenseLoadingType':new("Game Start")),
+    erlang:put({This, 'LOGIN'}, 'LicenseLoadingType':new("Login")),
+    erlang:put({This, 'OTHER'}, 'LicenseLoadingType':new("Other/Usually The First Non Demo Level")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,5 +40,5 @@ new() ->
 
 
 getIntance() ->
-        get(allbinary_java:static_key('LicenseLoadingTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('LicenseLoadingTypeFactory', instance)).
 

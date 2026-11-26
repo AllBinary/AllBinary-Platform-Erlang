@@ -18,21 +18,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GameTickDisplayInfoSingleton':new()),
+    erlang:put({?MODULE, instance}, 'GameTickDisplayInfoSingleton':new()),
     ok.
 
 init_fields(This) ->
-    put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
-    put({This, lastWidth}, (get({get({This, displayInfoSingleton}), '$class'})):getLastWidth(get({This, displayInfoSingleton}))),
-    put({This, lastHeight}, (get({get({This, displayInfoSingleton}), '$class'})):getLastHeight(get({This, displayInfoSingleton}))),
-    put({This, lastHalfWidth}, (get({get({This, displayInfoSingleton}), '$class'})):getLastHalfWidth(get({This, displayInfoSingleton}))),
-    put({This, lastHalfHeight}, (get({get({This, displayInfoSingleton}), '$class'})):getLastHalfHeight(get({This, displayInfoSingleton}))),
+    erlang:put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, lastWidth}, (fun(Target_N65757) -> (erlang:get({Target_N65757, '$class'})):getLastWidth(Target_N65757) end)(erlang:get({This, displayInfoSingleton}))),
+    erlang:put({This, lastHeight}, (fun(Target_N65802) -> (erlang:get({Target_N65802, '$class'})):getLastHeight(Target_N65802) end)(erlang:get({This, displayInfoSingleton}))),
+    erlang:put({This, lastHalfWidth}, (fun(Target_N65847) -> (erlang:get({Target_N65847, '$class'})):getLastHalfWidth(Target_N65847) end)(erlang:get({This, displayInfoSingleton}))),
+    erlang:put({This, lastHalfHeight}, (fun(Target_N65892) -> (erlang:get({Target_N65892, '$class'})):getLastHalfHeight(Target_N65892) end)(erlang:get({This, displayInfoSingleton}))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,23 +41,23 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GameTickDisplayInfoSingleton', instance)).
+        erlang:get(allbinary_java:static_key('GameTickDisplayInfoSingleton', instance)).
 
 update(This) ->
-        put({This, lastWidth}, (get({get({This, displayInfoSingleton}), '$class'})):getLastWidth(get({This, displayInfoSingleton}))),
-        put({This, lastHeight}, (get({get({This, displayInfoSingleton}), '$class'})):getLastHeight(get({This, displayInfoSingleton}))),
-        put({This, lastHalfWidth}, (get({get({This, displayInfoSingleton}), '$class'})):getLastHalfWidth(get({This, displayInfoSingleton}))),
-        put({This, lastHalfHeight}, (get({get({This, displayInfoSingleton}), '$class'})):getLastHalfHeight(get({This, displayInfoSingleton}))).
+        erlang:put({This, lastWidth}, (fun(Target_N65948) -> (erlang:get({Target_N65948, '$class'})):getLastWidth(Target_N65948) end)(erlang:get({This, displayInfoSingleton}))),
+        erlang:put({This, lastHeight}, (fun(Target_N65987) -> (erlang:get({Target_N65987, '$class'})):getLastHeight(Target_N65987) end)(erlang:get({This, displayInfoSingleton}))),
+        erlang:put({This, lastHalfWidth}, (fun(Target_N66026) -> (erlang:get({Target_N66026, '$class'})):getLastHalfWidth(Target_N66026) end)(erlang:get({This, displayInfoSingleton}))),
+        erlang:put({This, lastHalfHeight}, (fun(Target_N66065) -> (erlang:get({Target_N66065, '$class'})):getLastHalfHeight(Target_N66065) end)(erlang:get({This, displayInfoSingleton}))).
 
 getLastWidth(This) ->
-        get({This, lastWidth}).
+        erlang:get({This, lastWidth}).
 
 getLastHeight(This) ->
-        get({This, lastHeight}).
+        erlang:get({This, lastHeight}).
 
 getLastHalfWidth(This) ->
-        get({This, lastHalfWidth}).
+        erlang:get({This, lastHalfWidth}).
 
 getLastHalfHeight(This) ->
-        get({This, lastHalfHeight}).
+        erlang:get({This, lastHalfHeight}).
 

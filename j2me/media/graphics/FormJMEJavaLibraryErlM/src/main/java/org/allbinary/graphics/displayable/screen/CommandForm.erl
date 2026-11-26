@@ -40,66 +40,66 @@
     apply('Form', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_COMMAND_FORM'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'NULL_COMMAND_FORM'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, repaintProcessor}, (fun(Target_N66465) -> (get({Target_N66465, '$class'})):create(Target_N66465, This) end)('ScreenRepaintProcessorFactory':getInstance())),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, repaintProcessor}, (fun(Target_N66465) -> (erlang:get({Target_N66465, '$class'})):create(Target_N66465, This) end)('ScreenRepaintProcessorFactory':getInstance())),
     allbinary_java:init_field(This, commandStack, undefined),
     ok.
 
 
 getNullCommandForm() ->
-        case (get(allbinary_java:static_key('CommandForm', 'NULL_COMMAND_FORM')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('CommandForm', 'NULL_COMMAND_FORM')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('CommandForm', 'NULL_COMMAND_FORM'), 'CommandForm':new(get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER')), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
+            erlang:put(allbinary_java:static_key('CommandForm', 'NULL_COMMAND_FORM'), 'CommandForm':new(erlang:get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER')), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'BasicColorFactory':getInstance(), 'BLACK'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})));
             false -> ok
         end,
-        get(allbinary_java:static_key('CommandForm', 'NULL_COMMAND_FORM')).
+        erlang:get(allbinary_java:static_key('CommandForm', 'NULL_COMMAND_FORM')).
 
 new(CommandListener, FormTitle, BackgrounBasicColor, ForegroundBasicColor) when (is_list(FormTitle) orelse FormTitle =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, FormTitle, BackgrounBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, CommandListener, FormTitle, BackgrounBasicColor, ForegroundBasicColor) when (is_list(FormTitle) orelse FormTitle =:= undefined) ->
         'Form':'$init'(This, FormTitle),
         init_fields(This),
-        put({This, commandStack}, (fun(Target_N66593) -> (get({Target_N66593, '$class'})):createStack(Target_N66593) end)('StdUtil':getInstance())),
+        erlang:put({This, commandStack}, (fun(Target_N66593) -> (erlang:get({Target_N66593, '$class'})):createStack(Target_N66593) end)('StdUtil':getInstance())),
         try
-            (get({get({This, repaintProcessor}), '$class'})):process(get({This, repaintProcessor}))
+            (fun(Target_N66630) -> (erlang:get({Target_N66630, '$class'})):process(Target_N66630) end)(erlang:get({This, repaintProcessor}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
+            (fun(Target_N66665) -> (erlang:get({Target_N66665, '$class'})):put(Target_N66665, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 initCommands(This, CmdListener) ->
         ok.
 
 open(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "open").
+        (fun(Target_N66903) -> (erlang:get({Target_N66903, '$class'})):putF(Target_N66903, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "open") end)(erlang:get({This, logUtil})).
 
 % throws Exception
 close(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CLOSE'})).
+        (fun(Target_N66991) -> (erlang:get({Target_N66991, '$class'})):putF(Target_N66991, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CLOSE'})) end)(erlang:get({This, logUtil})).
 
 % throws Exception
 update(This) ->
-        (get({get({This, repaintProcessor}), '$class'})):process(get({This, repaintProcessor})).
+        (fun(Target_N67105) -> (erlang:get({Target_N67105, '$class'})):process(Target_N67105) end)(erlang:get({This, repaintProcessor})).
 
 getSourceId(This) ->
         0.
 
 addCommand(This, Command) ->
-        (get({get({This, commandStack}), '$class'})):push(get({This, commandStack}), Command),
+        (fun(Target_N67209) -> (erlang:get({Target_N67209, '$class'})):push(Target_N67209, Command) end)(erlang:get({This, commandStack})),
         'Form':addCommand(This, Command).
 
 removeAllCommands(This) ->
-        Size = (get({get({This, commandStack}), '$class'})):size(get({This, commandStack})),
+        Size = (fun(Target_N67340) -> (erlang:get({Target_N67340, '$class'})):size(Target_N67340) end)(erlang:get({This, commandStack})),
         lists:foreach(fun(Index) ->
-            'Form':removeCommand(This, (get({get({This, commandStack}), '$class'})):pop(get({This, commandStack})))
+            'Form':removeCommand(This, (fun(Target_N67397) -> (erlang:get({Target_N67397, '$class'})):pop(Target_N67397) end)(erlang:get({This, commandStack})))
         end, lists:seq(0, Size - 1)).
 

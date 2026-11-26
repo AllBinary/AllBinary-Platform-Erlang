@@ -28,7 +28,7 @@ init_fields(This) ->
 new(CacheableInterfaceFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CacheableInterfaceFactoryInterface),
     This.
 
@@ -42,12 +42,12 @@ clear(This) ->
 % throws Exception
 remove(This, Key) ->
         try
-        Size = (get({get({This, buffers}), '$class'})):size(get({This, buffers})),
+        Size = (fun(Target_N65705) -> (erlang:get({Target_N65705, '$class'})):size(Target_N65705) end)(erlang:get({This, buffers})),
         case (Size > 0) of
             true ->
-            throw({'$return', (get({get({This, buffers}), '$class'})):removeAt(get({This, buffers}), (Size - 1))});
+            throw({'$return', (fun(Target_N65808) -> (erlang:get({Target_N65808, '$class'})):removeAt(Target_N65808, (Size - 1)) end)(erlang:get({This, buffers}))});
             false ->
-            throw({'$return', (get({get({This, cacheableInterfaceFactoryInterface}), '$class'})):getInstance(get({This, cacheableInterfaceFactoryInterface}), Key)})
+            throw({'$return', (fun(Target_N65764) -> (erlang:get({Target_N65764, '$class'})):getInstance(Target_N65764, Key) end)(erlang:get({This, cacheableInterfaceFactoryInterface}))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

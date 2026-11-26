@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -34,6 +34,6 @@ new() ->
 
 
 removeAllListeners() ->
-        (fun(Target_N65673) -> (get({Target_N65673, '$class'})):removeAllListeners(Target_N65673) end)('UpGameKeyEventHandler':getInstance()),
-        (fun(Target_N65701) -> (get({Target_N65701, '$class'})):removeAllListeners(Target_N65701) end)('DownGameKeyEventHandler':getInstance()).
+        (fun(Target_N65673) -> (erlang:get({Target_N65673, '$class'})):removeAllListeners(Target_N65673) end)('UpGameKeyEventHandler':getInstance()),
+        (fun(Target_N65701) -> (erlang:get({Target_N65701, '$class'})):removeAllListeners(Target_N65701) end)('DownGameKeyEventHandler':getInstance()).
 

@@ -19,46 +19,46 @@
     apply('ABCustomForm', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_PAINTABLE_FORM'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'NULL_PAINTABLE_FORM'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, canvasStrings}, 'CanvasStrings':getInstance()),
-    put({This, rectangle}, get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
+    erlang:put({This, canvasStrings}, 'CanvasStrings':getInstance()),
+    erlang:put({This, rectangle}, erlang:get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
     allbinary_java:init_field(This, x, 0),
     allbinary_java:init_field(This, y, 0),
-    put({This, formType}, get({'FormTypeFactory':getInstance(), 'NULL_FORM_TYPE'})),
+    erlang:put({This, formType}, erlang:get({'FormTypeFactory':getInstance(), 'NULL_FORM_TYPE'})),
     ok.
 
 
 getNullPaintableForm() ->
-        case (get(allbinary_java:static_key('PaintableForm', 'NULL_PAINTABLE_FORM')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('PaintableForm', 'NULL_PAINTABLE_FORM')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('PaintableForm', 'NULL_PAINTABLE_FORM'), 'PaintableForm':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
+            erlang:put(allbinary_java:static_key('PaintableForm', 'NULL_PAINTABLE_FORM'), 'PaintableForm':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), array:new(0, {default, undefined}), erlang:get({'BasicColorFactory':getInstance(), 'BLACK'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})));
             false -> ok
         end,
-        get(allbinary_java:static_key('PaintableForm', 'NULL_PAINTABLE_FORM')).
+        erlang:get(allbinary_java:static_key('PaintableForm', 'NULL_PAINTABLE_FORM')).
 
 new(Title, Items, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Title, Items, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, Title, Items, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined) ->
         'ABCustomForm':'$init'(This, Title, Items, BackgroundBasicColor, ForegroundBasicColor),
         init_fields(This),
-        (get({This, '$class'})):setSelectedIndex(This, 0).
+        (erlang:get({This, '$class'})):setSelectedIndex(This, 0).
 
 % throws Exception
 init(This, Rectangle, FormType) ->
-        put({This, rectangle}, Rectangle),
-        Point = (get({get({This, rectangle}), '$class'})):getPoint(get({This, rectangle})),
-        put({This, x}, (get({Point, '$class'})):getX(Point)),
-        put({This, y}, (get({Point, '$class'})):getY(Point)),
-        put({This, formType}, FormType).
+        erlang:put({This, rectangle}, Rectangle),
+        Point = (fun(Target_N66608) -> (erlang:get({Target_N66608, '$class'})):getPoint(Target_N66608) end)(erlang:get({This, rectangle})),
+        erlang:put({This, x}, (erlang:get({Point, '$class'})):getX(Point)),
+        erlang:put({This, y}, (erlang:get({Point, '$class'})):getY(Point)),
+        erlang:put({This, formType}, FormType).
 
 getWidth(This) ->
-        (get({get({This, rectangle}), '$class'})):getWidth(get({This, rectangle})).
+        (fun(Target_N66833) -> (erlang:get({Target_N66833, '$class'})):getWidth(Target_N66833) end)(erlang:get({This, rectangle})).
 

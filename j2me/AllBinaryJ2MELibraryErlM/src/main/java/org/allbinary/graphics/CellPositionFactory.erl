@@ -21,25 +21,25 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'CellPositionFactory':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'CellPositionFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'NONE'}, 'CellPosition':new((-1), (-1), (-1), (-1))),
-    put({This, cellPositionArray}, array:new(0, {default, array:new(0, {default, undefined})})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'NONE'}, 'CellPosition':new((-1), (-1), (-1), (-1))),
+    erlang:put({This, cellPositionArray}, array:new(0, {default, array:new(0, {default, undefined})})),
     allbinary_java:init_field(This, columns, 0),
     allbinary_java:init_field(This, rows, 0),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CellPositionFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('CellPositionFactory', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,44 +50,44 @@ new() ->
 init(This, Columns, Rows) when is_integer(Columns), is_integer(Rows) ->
         CommonStrings = 'CommonStrings':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Init: columns: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Columns),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " rows: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Rows),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({CommonStrings, 'INIT'})),
-        put({This, cellPositionArray}, array:new(Columns, {default, array:new(Rows, {default, undefined})})),
-        put({This, columns}, Columns),
-        put({This, rows}, Rows),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Init: columns: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Columns),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " rows: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Rows),
+        (fun(Target_N66267) -> (erlang:get({Target_N66267, '$class'})):putF(Target_N66267, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({CommonStrings, 'INIT'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, cellPositionArray}, array:new(Columns, {default, array:new(Rows, {default, undefined})})),
+        erlang:put({This, columns}, Columns),
+        erlang:put({This, rows}, Rows),
         lists:foreach(fun(Column) ->
             lists:foreach(fun(Row) ->
-                (get({This, '$class'})):createInstance(This, Column, Row)
+                (erlang:get({This, '$class'})):createInstance(This, Column, Row)
             end, lists:seq(0, Rows - 1))
         end, lists:seq(0, Columns - 1)).
 
 getInstanceColRow(This, I_column, I_row) when is_integer(I_column), is_integer(I_row) ->
         try
         try
-            throw({'$return', array:get(I_row, array:get(I_column, get({This, cellPositionArray})))})
+            throw({'$return', array:get(I_row, array:get(I_column, erlang:get({This, cellPositionArray})))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (fun(Target_N66816) -> (get({Target_N66816, '$class'})):toString(Target_N66816) end)((fun(Target_N66823) -> (get({Target_N66823, '$class'})):appendint(Target_N66823, I_row) end)((fun(Target_N66830) -> (get({Target_N66830, '$class'})):append(Target_N66830, " row: ") end)((fun(Target_N66837) -> (get({Target_N66837, '$class'})):appendint(Target_N66837, I_column) end)((fun(Target_N66844) -> (get({Target_N66844, '$class'})):append(Target_N66844, " col: ") end)((fun(Target_N66851) -> (get({Target_N66851, '$class'})):appendint(Target_N66851, (get({This, '$class'})):getRows(This)) end)((fun(Target_N66858) -> (get({Target_N66858, '$class'})):append(Target_N66858, " rows: ") end)((fun(Target_N66865) -> (get({Target_N66865, '$class'})):appendint(Target_N66865, (get({This, '$class'})):getColumns(This)) end)((fun(Target_N66872) -> (get({Target_N66872, '$class'})):append(Target_N66872, "columns: ") end)('StringMaker':new()))))))))), This, get({CommonStrings, 'GET_INSTANCE'}), E),
-            throw({'$return', get({This, 'NONE'})})
+            (fun(Target_N66796) -> (erlang:get({Target_N66796, '$class'})):put(Target_N66796, (fun(Target_N66816) -> (erlang:get({Target_N66816, '$class'})):toString(Target_N66816) end)((fun(Target_N66823) -> (erlang:get({Target_N66823, '$class'})):appendint(Target_N66823, I_row) end)((fun(Target_N66830) -> (erlang:get({Target_N66830, '$class'})):append(Target_N66830, " row: ") end)((fun(Target_N66837) -> (erlang:get({Target_N66837, '$class'})):appendint(Target_N66837, I_column) end)((fun(Target_N66844) -> (erlang:get({Target_N66844, '$class'})):append(Target_N66844, " col: ") end)((fun(Target_N66851) -> (erlang:get({Target_N66851, '$class'})):appendint(Target_N66851, (erlang:get({This, '$class'})):getRows(This)) end)((fun(Target_N66858) -> (erlang:get({Target_N66858, '$class'})):append(Target_N66858, " rows: ") end)((fun(Target_N66865) -> (erlang:get({Target_N66865, '$class'})):appendint(Target_N66865, (erlang:get({This, '$class'})):getColumns(This)) end)((fun(Target_N66872) -> (erlang:get({Target_N66872, '$class'})):append(Target_N66872, "columns: ") end)('StringMaker':new()))))))))), This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil})),
+            throw({'$return', erlang:get({This, 'NONE'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 createInstance(This, I_column, I_row) when is_integer(I_column), is_integer(I_row) ->
-        put({local, cellPositionCanBeNull}, array:get(I_row, array:get(I_column, get({This, cellPositionArray})))),
-        case (get({local, cellPositionCanBeNull}) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N67096', cellPositionCanBeNull}, array:get(I_row, array:get(I_column, erlang:get({This, cellPositionArray})))),
+        case (erlang:get({local, ?MODULE, 'N67096', cellPositionCanBeNull}) =:= undefined) of
             true ->
-            put({local, cellPositionCanBeNull}, 'CellPosition':new(I_column, I_row, get({This, columns}), get({This, rows}))),
-            put({This, cellPositionArray}, array:set(I_column, array:set(I_row, get({local, cellPositionCanBeNull}), array:get(I_column, get({This, cellPositionArray}))), get({This, cellPositionArray})));
+            erlang:put({local, ?MODULE, 'N67096', cellPositionCanBeNull}, 'CellPosition':new(I_column, I_row, erlang:get({This, columns}), erlang:get({This, rows}))),
+            erlang:put({This, cellPositionArray}, array:set(I_column, array:set(I_row, erlang:get({local, ?MODULE, 'N67096', cellPositionCanBeNull}), array:get(I_column, erlang:get({This, cellPositionArray}))), erlang:get({This, cellPositionArray})));
             false -> ok
         end,
-        get({local, cellPositionCanBeNull}).
+        erlang:get({local, ?MODULE, 'N67096', cellPositionCanBeNull}).
 
 getColumns(This) ->
-        get({This, columns}).
+        erlang:get({This, columns}).
 
 getRows(This) ->
-        get({This, rows}).
+        erlang:get({This, rows}).
 

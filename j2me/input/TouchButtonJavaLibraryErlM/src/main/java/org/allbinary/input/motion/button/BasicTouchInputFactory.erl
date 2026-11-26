@@ -26,11 +26,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, 'SPECIAL_BUTTON_SEVEN_TESTING_ONLY', undefined),
     allbinary_java:init_field(This, 'SPECIAL_BUTTON_EIGHT_TESTING_ONLY', undefined),
     allbinary_java:init_field(This, 'SPECIAL_BUTTON_SIX', undefined),
@@ -44,75 +44,75 @@ init_fields(This) ->
     allbinary_java:init_field(This, 'RIGHT', undefined),
     allbinary_java:init_field(This, 'DOWN', undefined),
     allbinary_java:init_field(This, 'NONE', undefined),
-    put({This, initialized}, false),
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, initialized}, false),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('BasicTouchInputFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('BasicTouchInputFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('BasicTouchInputFactory', instance), 'BasicTouchInputFactory':new());
+            erlang:put(allbinary_java:static_key('BasicTouchInputFactory', instance), 'BasicTouchInputFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('BasicTouchInputFactory', instance)).
+        erlang:get(allbinary_java:static_key('BasicTouchInputFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        MAX = get({'InputFactory':getInstance(), 'MAX'}),
-        put({This, 'SPECIAL_BUTTON_SEVEN_TESTING_ONLY'}, 'TouchButtonInput':new((MAX - 41), "Button 7 - Testing Only May Cross Over Key Values")),
-        put({This, 'SPECIAL_BUTTON_EIGHT_TESTING_ONLY'}, 'TouchButtonInput':new((MAX - 42), "Button 8 - Testing Only May Cross Over Key Values")),
-        put({This, 'SPECIAL_BUTTON_SIX'}, 'TouchButtonInput':new((MAX - 30), "Button 6")),
-        put({This, 'SPECIAL_BUTTON_FIVE'}, 'TouchButtonInput':new((MAX - 31), "Button 5")),
-        put({This, 'SPECIAL_BUTTON_FOUR'}, 'TouchButtonInput':new((MAX - 32), "Button 4")),
-        put({This, 'SPECIAL_BUTTON_THREE'}, 'TouchButtonInput':new((MAX - 33), "Button 3")),
-        put({This, 'SPECIAL_BUTTON_TWO'}, 'TouchButtonInput':new((MAX - 34), "Button 2")),
-        put({This, 'SPECIAL_BUTTON_ONE'}, 'TouchButtonInput':new((MAX - 35), "Button 1")),
-        put({This, 'UP'}, 'TouchButtonInput':new((MAX - 36), "Up Button")),
-        put({This, 'LEFT'}, 'TouchButtonInput':new((MAX - 37), "Left Button")),
-        put({This, 'RIGHT'}, 'TouchButtonInput':new((MAX - 38), "Right Button")),
-        put({This, 'DOWN'}, 'TouchButtonInput':new((MAX - 39), "Down Button")),
-        put({This, 'NONE'}, 'TouchButtonInput':new((MAX - 40), "No Button")).
+        MAX = erlang:get({'InputFactory':getInstance(), 'MAX'}),
+        erlang:put({This, 'SPECIAL_BUTTON_SEVEN_TESTING_ONLY'}, 'TouchButtonInput':new((MAX - 41), "Button 7 - Testing Only May Cross Over Key Values")),
+        erlang:put({This, 'SPECIAL_BUTTON_EIGHT_TESTING_ONLY'}, 'TouchButtonInput':new((MAX - 42), "Button 8 - Testing Only May Cross Over Key Values")),
+        erlang:put({This, 'SPECIAL_BUTTON_SIX'}, 'TouchButtonInput':new((MAX - 30), "Button 6")),
+        erlang:put({This, 'SPECIAL_BUTTON_FIVE'}, 'TouchButtonInput':new((MAX - 31), "Button 5")),
+        erlang:put({This, 'SPECIAL_BUTTON_FOUR'}, 'TouchButtonInput':new((MAX - 32), "Button 4")),
+        erlang:put({This, 'SPECIAL_BUTTON_THREE'}, 'TouchButtonInput':new((MAX - 33), "Button 3")),
+        erlang:put({This, 'SPECIAL_BUTTON_TWO'}, 'TouchButtonInput':new((MAX - 34), "Button 2")),
+        erlang:put({This, 'SPECIAL_BUTTON_ONE'}, 'TouchButtonInput':new((MAX - 35), "Button 1")),
+        erlang:put({This, 'UP'}, 'TouchButtonInput':new((MAX - 36), "Up Button")),
+        erlang:put({This, 'LEFT'}, 'TouchButtonInput':new((MAX - 37), "Left Button")),
+        erlang:put({This, 'RIGHT'}, 'TouchButtonInput':new((MAX - 38), "Right Button")),
+        erlang:put({This, 'DOWN'}, 'TouchButtonInput':new((MAX - 39), "Down Button")),
+        erlang:put({This, 'NONE'}, 'TouchButtonInput':new((MAX - 40), "No Button")).
 
 init(This, InputToGameKeyMapping) ->
-        case (not get({This, initialized})) of
+        case (not erlang:get({This, initialized})) of
             true ->
-            put({This, initialized}, true),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'UP'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'LEFT'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'RIGHT'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'DOWN'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'SPECIAL_BUTTON_TWO'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'SPECIAL_BUTTON_FOUR'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'SPECIAL_BUTTON_THREE'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'SPECIAL_BUTTON_ONE'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'SPECIAL_BUTTON_FIVE'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'SPECIAL_BUTTON_SIX'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'SPECIAL_BUTTON_SIX'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'SPECIAL_BUTTON_SEVEN_TESTING_ONLY'})),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'SPECIAL_BUTTON_EIGHT_TESTING_ONLY'})),
-            (get({This, '$class'})):updateAllFromList(This, get({This, list}), InputToGameKeyMapping);
+            erlang:put({This, initialized}, true),
+            (fun(Target_N67463) -> (erlang:get({Target_N67463, '$class'})):add(Target_N67463, erlang:get({This, 'UP'})) end)(erlang:get({This, list})),
+            (fun(Target_N67500) -> (erlang:get({Target_N67500, '$class'})):add(Target_N67500, erlang:get({This, 'LEFT'})) end)(erlang:get({This, list})),
+            (fun(Target_N67537) -> (erlang:get({Target_N67537, '$class'})):add(Target_N67537, erlang:get({This, 'RIGHT'})) end)(erlang:get({This, list})),
+            (fun(Target_N67574) -> (erlang:get({Target_N67574, '$class'})):add(Target_N67574, erlang:get({This, 'DOWN'})) end)(erlang:get({This, list})),
+            (fun(Target_N67611) -> (erlang:get({Target_N67611, '$class'})):add(Target_N67611, erlang:get({This, 'SPECIAL_BUTTON_TWO'})) end)(erlang:get({This, list})),
+            (fun(Target_N67648) -> (erlang:get({Target_N67648, '$class'})):add(Target_N67648, erlang:get({This, 'SPECIAL_BUTTON_FOUR'})) end)(erlang:get({This, list})),
+            (fun(Target_N67685) -> (erlang:get({Target_N67685, '$class'})):add(Target_N67685, erlang:get({This, 'SPECIAL_BUTTON_THREE'})) end)(erlang:get({This, list})),
+            (fun(Target_N67722) -> (erlang:get({Target_N67722, '$class'})):add(Target_N67722, erlang:get({This, 'SPECIAL_BUTTON_ONE'})) end)(erlang:get({This, list})),
+            (fun(Target_N67759) -> (erlang:get({Target_N67759, '$class'})):add(Target_N67759, erlang:get({This, 'SPECIAL_BUTTON_FIVE'})) end)(erlang:get({This, list})),
+            (fun(Target_N67796) -> (erlang:get({Target_N67796, '$class'})):add(Target_N67796, erlang:get({This, 'SPECIAL_BUTTON_SIX'})) end)(erlang:get({This, list})),
+            (fun(Target_N67833) -> (erlang:get({Target_N67833, '$class'})):add(Target_N67833, erlang:get({This, 'SPECIAL_BUTTON_SIX'})) end)(erlang:get({This, list})),
+            (fun(Target_N67870) -> (erlang:get({Target_N67870, '$class'})):add(Target_N67870, erlang:get({This, 'SPECIAL_BUTTON_SEVEN_TESTING_ONLY'})) end)(erlang:get({This, list})),
+            (fun(Target_N67907) -> (erlang:get({Target_N67907, '$class'})):add(Target_N67907, erlang:get({This, 'SPECIAL_BUTTON_EIGHT_TESTING_ONLY'})) end)(erlang:get({This, list})),
+            (erlang:get({This, '$class'})):updateAllFromList(This, erlang:get({This, list}), InputToGameKeyMapping);
             false -> ok
         end.
 
 updateAll(This, InputToGameKeyMapping) ->
-        (get({This, '$class'})):updateAllFromList(This, get({This, list}), InputToGameKeyMapping).
+        (erlang:get({This, '$class'})):updateAllFromList(This, erlang:get({This, list}), InputToGameKeyMapping).
 
 updateAllFromList(This, List, InputToGameKeyMapping) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68149) -> (get({Target_N68149, '$class'})):toString(Target_N68149) end)((fun(Target_N68156) -> (get({Target_N68156, '$class'})):appendint(Target_N68156, (get({List, '$class'})):size(List)) end)((fun(Target_N68163) -> (get({Target_N68163, '$class'})):append(Target_N68163, get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, "updateAll"),
-        put({local, touchButtonInput}, undefined),
+        (fun(Target_N68129) -> (erlang:get({Target_N68129, '$class'})):putF(Target_N68129, (fun(Target_N68149) -> (erlang:get({Target_N68149, '$class'})):toString(Target_N68149) end)((fun(Target_N68156) -> (erlang:get({Target_N68156, '$class'})):appendint(Target_N68156, (erlang:get({List, '$class'})):size(List)) end)((fun(Target_N68163) -> (erlang:get({Target_N68163, '$class'})):append(Target_N68163, erlang:get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, "updateAll") end)(erlang:get({This, logUtil})),
+        erlang:put({local, ?MODULE, 'N68118', touchButtonInput}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, touchButtonInput}, array:get(Index, get({List, objectArray}))),
-            (get({get({local, touchButtonInput}), '$class'})):update(get({local, touchButtonInput}), InputToGameKeyMapping)
-        end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)).
+            erlang:put({local, ?MODULE, 'N68118', touchButtonInput}, array:get(Index, erlang:get({List, objectArray}))),
+            (fun(Target_N68336) -> (erlang:get({Target_N68336, '$class'})):update(Target_N68336, InputToGameKeyMapping) end)(erlang:get({local, ?MODULE, 'N68118', touchButtonInput}))
+        end, lists:seq(((erlang:get({List, '$class'})):size(List) - 1), 0, -1)).
 
 getList(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 

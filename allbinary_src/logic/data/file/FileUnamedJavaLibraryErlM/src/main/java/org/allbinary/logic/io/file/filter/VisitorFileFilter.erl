@@ -32,28 +32,28 @@ init_fields(This) ->
 new(BooleanVisitorInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BooleanVisitorInterface),
     This.
 
 '$init'(This, BooleanVisitorInterface) ->
     init_fields(This),
-        put({This, booleanVisitorInterface}, BooleanVisitorInterface).
+        erlang:put({This, booleanVisitorInterface}, BooleanVisitorInterface).
 
 accept(This, File) ->
         AbFile = 'FileWrapperUtil':wrapFile(File),
-        IsFileAcceptable = (fun(Target_N65926) -> (get({Target_N65926, '$class'})):booleanValue(Target_N65926) end)(((get({get({This, booleanVisitorInterface}), '$class'})):visit(get({This, booleanVisitorInterface}), AbFile))),
-        (IsFileAcceptable orelse (get({File, '$class'})):isDirectory(File))
+        IsFileAcceptable = (fun(Target_N65926) -> (erlang:get({Target_N65926, '$class'})):booleanValue(Target_N65926) end)(((fun(Target_N65939) -> (erlang:get({Target_N65939, '$class'})):visit(Target_N65939, AbFile) end)(erlang:get({This, booleanVisitorInterface})))),
+        (IsFileAcceptable orelse (erlang:get({File, '$class'})):isDirectory(File))
 % unreachable Java overload accept(AbFile file) has the same guards as an earlier clause
 .
 
 accept__LFile_2(This, File) ->
         AbFile = 'FileWrapperUtil':wrapFile(File),
-        IsFileAcceptable = (fun(Target_N65926) -> (get({Target_N65926, '$class'})):booleanValue(Target_N65926) end)(((get({get({This, booleanVisitorInterface}), '$class'})):visit(get({This, booleanVisitorInterface}), AbFile))),
-        (IsFileAcceptable orelse (get({File, '$class'})):isDirectory(File)).
+        IsFileAcceptable = (fun(Target_N65926) -> (erlang:get({Target_N65926, '$class'})):booleanValue(Target_N65926) end)(((fun(Target_N65939) -> (erlang:get({Target_N65939, '$class'})):visit(Target_N65939, AbFile) end)(erlang:get({This, booleanVisitorInterface})))),
+        (IsFileAcceptable orelse (erlang:get({File, '$class'})):isDirectory(File)).
 
 accept__LAbFile_2(This, File) ->
-        IsFileAcceptable = (fun(Target_N66086) -> (get({Target_N66086, '$class'})):booleanValue(Target_N66086) end)(((get({get({This, booleanVisitorInterface}), '$class'})):visit(get({This, booleanVisitorInterface}), File))),
-        (IsFileAcceptable orelse (get({File, '$class'})):isDirectory(File)).
+        IsFileAcceptable = (fun(Target_N66086) -> (erlang:get({Target_N66086, '$class'})):booleanValue(Target_N66086) end)(((fun(Target_N66099) -> (erlang:get({Target_N66099, '$class'})):visit(Target_N66099, File) end)(erlang:get({This, booleanVisitorInterface})))),
+        (IsFileAcceptable orelse (erlang:get({File, '$class'})):isDirectory(File)).
 
 

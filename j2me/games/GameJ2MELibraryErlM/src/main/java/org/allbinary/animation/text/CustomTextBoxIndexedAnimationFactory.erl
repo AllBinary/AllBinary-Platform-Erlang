@@ -31,7 +31,7 @@
 -allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, scaleProperties, undefined),
     allbinary_java:init_field(This, maxLength, 0),
     ok.
@@ -40,30 +40,30 @@ init_fields(This) ->
 new(FontSize, MaxLength) when is_integer(FontSize), is_integer(MaxLength) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FontSize, MaxLength),
     This.
 
 '$init'(This, FontSize, MaxLength) when is_integer(FontSize), is_integer(MaxLength) ->
     init_fields(This),
-        put({This, scaleProperties}, 'ScaleProperties':new()),
-        put({get({This, scaleProperties}), scaleHeight}, FontSize),
-        put({This, maxLength}, MaxLength).
+        erlang:put({This, scaleProperties}, 'ScaleProperties':new()),
+        erlang:put({erlang:get({This, scaleProperties}), scaleHeight}, FontSize),
+        erlang:put({This, maxLength}, MaxLength).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         AbToGBUtil = 'ABToGBUtil':getInstance(),
-        AbCanvas = get({AbToGBUtil, abCanvas}),
-        Font = 'Font':getFont(get(allbinary_java:static_key('Font', 'FACE_SYSTEM')), get(allbinary_java:static_key('Font', 'STYLE_PLAIN')), get({get({This, scaleProperties}), scaleHeight})),
-        CustomTextBox = 'CustomTextBox2':new((get({AbCanvas, '$class'})):getCustomCommandListener(AbCanvas), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({This, maxLength}), get(allbinary_java:static_key('TextField', 'ANY')), Font, (fun(Target_N66550) -> (get({Target_N66550, '$class'})):getBackgroundBasicColor(Target_N66550) end)((get({AbCanvas, '$class'})):getLayerManager(AbCanvas)), (fun(Target_N66574) -> (get({Target_N66574, '$class'})):getForegroundBasicColor(Target_N66574) end)((get({AbCanvas, '$class'})):getLayerManager(AbCanvas))),
+        AbCanvas = erlang:get({AbToGBUtil, abCanvas}),
+        Font = 'Font':getFont(erlang:get(allbinary_java:static_key('Font', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('Font', 'STYLE_PLAIN')), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})),
+        CustomTextBox = 'CustomTextBox2':new((erlang:get({AbCanvas, '$class'})):getCustomCommandListener(AbCanvas), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({This, maxLength}), erlang:get(allbinary_java:static_key('TextField', 'ANY')), Font, (fun(Target_N66550) -> (erlang:get({Target_N66550, '$class'})):getBackgroundBasicColor(Target_N66550) end)((erlang:get({AbCanvas, '$class'})):getLayerManager(AbCanvas)), (fun(Target_N66574) -> (erlang:get({Target_N66574, '$class'})):getForegroundBasicColor(Target_N66574) end)((erlang:get({AbCanvas, '$class'})):getLayerManager(AbCanvas))),
         'CustomTextBoxIndexedAnimation':new(CustomTextBox).
 
 setInitialScale(This, ScaleProperties) ->
-        FontSize = get({get({This, scaleProperties}), scaleHeight}),
-        put({This, scaleProperties}, ScaleProperties),
-        case (get({get({This, scaleProperties}), scaleHeight}) < 6) of
+        FontSize = erlang:get({erlang:get({This, scaleProperties}), scaleHeight}),
+        erlang:put({This, scaleProperties}, ScaleProperties),
+        case (erlang:get({erlang:get({This, scaleProperties}), scaleHeight}) < 6) of
             true ->
-            put({get({This, scaleProperties}), scaleHeight}, FontSize);
+            erlang:put({erlang:get({This, scaleProperties}), scaleHeight}, FontSize);
             false -> ok
         end.
 

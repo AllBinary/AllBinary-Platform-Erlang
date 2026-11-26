@@ -19,34 +19,34 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'UnitWaypointStrings':new()),
+    erlang:put({?MODULE, instance}, 'UnitWaypointStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'PATHING'}, "Pathing"),
-    put({This, 'WANDERING'}, "Order?"),
-    put({This, 'THINKING'}, "Thinking"),
-    put({This, 'THINKING_ABOUT_TARGET'}, "Hmmm"),
-    put({This, 'TARGET'}, "Target"),
-    put({This, 'KILL'}, "Kill!"),
-    put({This, 'STOP'}, "Stop"),
-    put({This, 'WAYPOINT_DESTROYED_SHORT'}, "Uh Oh"),
-    put({This, 'WAYPOINT_DESTROYED'}, "Waypoint Destroyed"),
-    put({This, 'ALL_VISITED_SHORT'}, "Arrived"),
-    put({This, 'ALL_VISITED'}, "All Visited"),
-    put({This, 'ALREADY_THERE_SHORT'}, "Again?"),
-    put({This, 'ALREADY_THERE'}, "Already There"),
-    put({This, 'NEXT_PATH_NODE'}, allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'NEXT'}), " Path Node"])),
-    put({This, '_ALL_VISITED_SHORT'}, " Arrived"),
-    put({This, '_ALREADY_THERE_SHORT'}, " Again?"),
-    put({This, 'VISITED_MOST_OF_THE_PATH'}, " visited most of the path"),
-    put({This, 'RETURNING_AS_WAYPOINT_PATH_LIST'}, " returning as waypointPathsList was runningWaypointPathList"),
+    erlang:put({This, 'PATHING'}, "Pathing"),
+    erlang:put({This, 'WANDERING'}, "Order?"),
+    erlang:put({This, 'THINKING'}, "Thinking"),
+    erlang:put({This, 'THINKING_ABOUT_TARGET'}, "Hmmm"),
+    erlang:put({This, 'TARGET'}, "Target"),
+    erlang:put({This, 'KILL'}, "Kill!"),
+    erlang:put({This, 'STOP'}, "Stop"),
+    erlang:put({This, 'WAYPOINT_DESTROYED_SHORT'}, "Uh Oh"),
+    erlang:put({This, 'WAYPOINT_DESTROYED'}, "Waypoint Destroyed"),
+    erlang:put({This, 'ALL_VISITED_SHORT'}, "Arrived"),
+    erlang:put({This, 'ALL_VISITED'}, "All Visited"),
+    erlang:put({This, 'ALREADY_THERE_SHORT'}, "Again?"),
+    erlang:put({This, 'ALREADY_THERE'}, "Already There"),
+    erlang:put({This, 'NEXT_PATH_NODE'}, allbinary_java:string_concat([erlang:get({'CommonLabels':getInstance(), 'NEXT'}), " Path Node"])),
+    erlang:put({This, '_ALL_VISITED_SHORT'}, " Arrived"),
+    erlang:put({This, '_ALREADY_THERE_SHORT'}, " Again?"),
+    erlang:put({This, 'VISITED_MOST_OF_THE_PATH'}, " visited most of the path"),
+    erlang:put({This, 'RETURNING_AS_WAYPOINT_PATH_LIST'}, " returning as waypointPathsList was runningWaypointPathList"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -55,5 +55,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('UnitWaypointStrings', instance)).
+        erlang:get(allbinary_java:static_key('UnitWaypointStrings', instance)).
 

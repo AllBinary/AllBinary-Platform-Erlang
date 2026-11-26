@@ -32,20 +32,20 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):initComponents(This).
+        (erlang:get({This, '$class'})):initComponents(This).
 
 initComponents(This) ->
-        put({This, jLabel1}, 'JLabel':new()),
-        (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "No Configuration Available"),
+        erlang:put({This, jLabel1}, 'JLabel':new()),
+        (fun(Target_N65744) -> (erlang:get({Target_N65744, '$class'})):setText(Target_N65744, "No Configuration Available") end)(erlang:get({This, jLabel1})),
         Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N65862) -> (get({Target_N65862, '$class'})):addGroup(Target_N65862, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'TRAILING'}), (fun(Target_N65938) -> (get({Target_N65938, '$class'})):addGap(Target_N65938, 225, 225, 225) end)((fun(Target_N65945) -> (get({Target_N65945, '$class'})):addComponent(Target_N65945, get({This, jLabel1})) end)((fun(Target_N65952) -> (get({Target_N65952, '$class'})):addContainerGap(Target_N65952, 231, 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66052) -> (get({Target_N66052, '$class'})):addGroup(Target_N66052, (fun(Target_N66104) -> (get({Target_N66104, '$class'})):addContainerGap(Target_N66104, 362, 'Short':'MAX_VALUE'()) end)((fun(Target_N66111) -> (get({Target_N66111, '$class'})):addComponent(Target_N66111, get({This, jLabel1})) end)((fun(Target_N66118) -> (get({Target_N66118, '$class'})):addContainerGap(Target_N66118) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
+        (erlang:get({This, '$class'})):setLayout(This, Layout),
+        (erlang:get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N65862) -> (erlang:get({Target_N65862, '$class'})):addGroup(Target_N65862, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'TRAILING'}), (fun(Target_N65938) -> (erlang:get({Target_N65938, '$class'})):addGap(Target_N65938, 225, 225, 225) end)((fun(Target_N65945) -> (erlang:get({Target_N65945, '$class'})):addComponent(Target_N65945, erlang:get({This, jLabel1})) end)((fun(Target_N65952) -> (erlang:get({Target_N65952, '$class'})):addContainerGap(Target_N65952, 231, 'Short':'MAX_VALUE'()) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (erlang:get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66052) -> (erlang:get({Target_N66052, '$class'})):addGroup(Target_N66052, (fun(Target_N66104) -> (erlang:get({Target_N66104, '$class'})):addContainerGap(Target_N66104, 362, 'Short':'MAX_VALUE'()) end)((fun(Target_N66111) -> (erlang:get({Target_N66111, '$class'})):addComponent(Target_N66111, erlang:get({This, jLabel1})) end)((fun(Target_N66118) -> (erlang:get({Target_N66118, '$class'})):addContainerGap(Target_N66118) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
 

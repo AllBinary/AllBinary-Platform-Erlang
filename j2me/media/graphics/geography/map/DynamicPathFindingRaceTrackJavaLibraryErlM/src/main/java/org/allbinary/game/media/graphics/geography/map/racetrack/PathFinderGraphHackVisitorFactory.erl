@@ -34,17 +34,17 @@ init_fields(This) ->
 new(EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, EdgeMinimum, MinPathWeight, MaxPathWeight),
     This.
 
 '$init'(This, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
     'PathFinderGraphVisitorFactoryBase':'$init'(This),
     init_fields(This),
-        put({This, edgeMinimum}, EdgeMinimum),
-        put({This, minPathWeight}, MinPathWeight),
-        put({This, maxPathWeight}, MaxPathWeight).
+        erlang:put({This, edgeMinimum}, EdgeMinimum),
+        erlang:put({This, minPathWeight}, MinPathWeight),
+        erlang:put({This, maxPathWeight}, MaxPathWeight).
 
 getInstance(This, GeographicMapInterface) ->
-        'PathFinderGraphHackVisitor':new(GeographicMapInterface, get({This, edgeMinimum}), get({This, minPathWeight}), get({This, maxPathWeight})).
+        'PathFinderGraphHackVisitor':new(GeographicMapInterface, erlang:get({This, edgeMinimum}), erlang:get({This, minPathWeight}), erlang:get({This, maxPathWeight})).
 

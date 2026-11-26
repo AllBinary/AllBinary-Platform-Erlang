@@ -27,10 +27,10 @@
 -allbinary_implements(['AnimationInterface', 'OpenGLSurfaceChangedInterface']).
 
 init_fields(This) ->
-    put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
+    erlang:put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
     allbinary_java:init_field(This, colorP, 0),
-    put({This, changeBasicColorP}, get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
+    erlang:put({This, changeBasicColorP}, erlang:get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
     allbinary_java:init_field(This, changeColorP, 0),
     allbinary_java:init_field(This, alphaP, 0),
     ok.
@@ -39,7 +39,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,14 +48,14 @@ new() ->
         ok.
 
 setAlpha(This, Alpha) when is_integer(Alpha) ->
-        put({This, alphaP}, Alpha).
+        erlang:put({This, alphaP}, Alpha).
 
 % throws Exception
 nextFrame(This) ->
         ok.
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This)).
+        (fun(Target_N66164) -> (erlang:get({Target_N66164, '$class'})):setBasicColorP3(Target_N66164, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This), (erlang:get({This, '$class'})):getColor(This)) end)(erlang:get({This, basicSetColorUtil})).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         ok.
@@ -64,27 +64,27 @@ isThreed(This) ->
         false.
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor),
-        put({This, colorP}, (get({get({This, basicColor}), '$class'})):intValue(get({This, basicColor}))).
+        erlang:put({This, basicColor}, BasicColor),
+        erlang:put({This, colorP}, (fun(Target_N66568) -> (erlang:get({Target_N66568, '$class'})):intValue(Target_N66568) end)(erlang:get({This, basicColor}))).
 
 setBackgroundBasicColorP(This, BasicColor) ->
         ok.
 
 getChangeBasicColor(This) ->
-        get({This, changeBasicColorP}).
+        erlang:get({This, changeBasicColorP}).
 
 changeBasicColor(This, BasicColor) ->
-        put({This, changeBasicColorP}, BasicColor),
-        put({This, changeColorP}, (get({get({This, changeBasicColorP}), '$class'})):intValue(get({This, changeBasicColorP}))).
+        erlang:put({This, changeBasicColorP}, BasicColor),
+        erlang:put({This, changeColorP}, (fun(Target_N66784) -> (erlang:get({Target_N66784, '$class'})):intValue(Target_N66784) end)(erlang:get({This, changeBasicColorP}))).
 
 getChangeColor(This) ->
-        get({This, changeColorP}).
+        erlang:get({This, changeColorP}).
 
 getColor(This) ->
-        get({This, colorP}).
+        erlang:get({This, colorP}).
 
 setScale(This, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
         ok.

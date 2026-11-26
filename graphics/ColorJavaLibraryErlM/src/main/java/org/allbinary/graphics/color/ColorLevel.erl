@@ -18,11 +18,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'COLOR_MASK'}, 16#00FFFFFF),
-    put({?MODULE, 'MIN'}, 16#44),
-    put({?MODULE, 'AVG'}, 16#77),
-    put({?MODULE, 'LIGHT'}, 16#AA),
-    put({?MODULE, 'HIGH'}, 16#EE),
+    erlang:put({?MODULE, 'COLOR_MASK'}, 16#00FFFFFF),
+    erlang:put({?MODULE, 'MIN'}, 16#44),
+    erlang:put({?MODULE, 'AVG'}, 16#77),
+    erlang:put({?MODULE, 'LIGHT'}, 16#AA),
+    erlang:put({?MODULE, 'HIGH'}, 16#EE),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

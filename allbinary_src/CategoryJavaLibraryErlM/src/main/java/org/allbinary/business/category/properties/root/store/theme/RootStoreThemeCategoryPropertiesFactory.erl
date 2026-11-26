@@ -30,7 +30,7 @@
 -allbinary_implements(['CategoryPropertiesFactoryInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, categoryPropertiesInterface, undefined),
     ok.
 
@@ -38,24 +38,24 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
     init_fields(This),
-        put({This, categoryPropertiesInterface}, 'RootStoreThemeCategoryProperties':new(TransformInfoInterface)).
+        erlang:put({This, categoryPropertiesInterface}, 'RootStoreThemeCategoryProperties':new(TransformInfoInterface)).
 
 new(TransformInfoInterface, AbPath) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, AbPath),
     This.
 
 '$init'(This, TransformInfoInterface, AbPath) ->
     init_fields(This),
-        put({This, categoryPropertiesInterface}, 'RootStoreThemeCategoryProperties':new(TransformInfoInterface, AbPath))
+        erlang:put({This, categoryPropertiesInterface}, 'RootStoreThemeCategoryProperties':new(TransformInfoInterface, AbPath))
 % unreachable Java constructor overload with the same guards as an earlier clause
 
 % unreachable Java constructor overload with the same guards as an earlier clause
@@ -66,12 +66,12 @@ new(TransformInfoInterface, AbPath) ->
 getInstance(This) ->
         try
         try
-            throw({'$return', get({This, categoryPropertiesInterface})})
+            throw({'$return', erlang:get({This, categoryPropertiesInterface})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (fun(Target_N66649) -> (get({Target_N66649, '$class'})):contains(Target_N66649, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66649) -> (erlang:get({Target_N66649, '$class'})):contains(Target_N66649, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E);
+                (fun(Target_N66708) -> (erlang:get({Target_N66708, '$class'})):put(Target_N66708, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})

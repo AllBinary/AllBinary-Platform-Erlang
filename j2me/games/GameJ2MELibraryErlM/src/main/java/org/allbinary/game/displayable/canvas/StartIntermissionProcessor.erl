@@ -25,31 +25,31 @@
     apply('Processor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, gameCanvas, undefined),
-    put({This, 'WAIT'}, 5000),
+    erlang:put({This, 'WAIT'}, 5000),
     ok.
 
 
 new(GameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas),
     This.
 
 '$init'(This, GameCanvas) ->
     'Processor':'$init'(This),
     init_fields(This),
-        put({This, gameCanvas}, GameCanvas).
+        erlang:put({This, gameCanvas}, GameCanvas).
 
 % throws Exception
 process(This) ->
-        case (fun(Target_N65929) -> (get({Target_N65929, '$class'})):isElapsedTNT(Target_N65929, get({This, 'WAIT'})) end)((fun(Target_N65936) -> (get({Target_N65936, '$class'})):getTimeDelayHelper(Target_N65936) end)((get({get({This, gameCanvas}), '$class'})):getStartIntermissionInterface(get({This, gameCanvas})))) of
+        case (fun(Target_N65929) -> (erlang:get({Target_N65929, '$class'})):isElapsedTNT(Target_N65929, erlang:get({This, 'WAIT'})) end)((fun(Target_N65936) -> (erlang:get({Target_N65936, '$class'})):getTimeDelayHelper(Target_N65936) end)((fun(Target_N65943) -> (erlang:get({Target_N65943, '$class'})):getStartIntermissionInterface(Target_N65943) end)(erlang:get({This, gameCanvas})))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Intermission End", This, get({get({This, commonStrings}), 'PROCESS'})),
-            (fun(Target_N66038) -> (get({Target_N66038, '$class'})):setEnabled(Target_N66038, false) end)((get({get({This, gameCanvas}), '$class'})):getStartIntermissionInterface(get({This, gameCanvas})));
+            (fun(Target_N65986) -> (erlang:get({Target_N65986, '$class'})):putF(Target_N65986, "Intermission End", This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N66038) -> (erlang:get({Target_N66038, '$class'})):setEnabled(Target_N66038, false) end)((fun(Target_N66045) -> (erlang:get({Target_N66045, '$class'})):getStartIntermissionInterface(Target_N66045) end)(erlang:get({This, gameCanvas})));
             false -> ok
         end.
 

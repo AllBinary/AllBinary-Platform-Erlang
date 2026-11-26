@@ -27,20 +27,20 @@ init_fields(This) ->
 new(SourceLayerInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SourceLayerInterface),
     This.
 
 '$init'(This, SourceLayerInterface) ->
     init_fields(This),
-        put({This, sourceLayerInterface}, SourceLayerInterface).
+        erlang:put({This, sourceLayerInterface}, SourceLayerInterface).
 
 isCollidable(This, LayerInterface) ->
         true.
 
 getOwnerLayerInterface(This) ->
-        get({This, sourceLayerInterface}).
+        erlang:get({This, sourceLayerInterface}).
 
 setOwnerLayerInterface(This, SourceLayerInterface) ->
-        put({This, sourceLayerInterface}, SourceLayerInterface).
+        erlang:put({This, sourceLayerInterface}, SourceLayerInterface).
 

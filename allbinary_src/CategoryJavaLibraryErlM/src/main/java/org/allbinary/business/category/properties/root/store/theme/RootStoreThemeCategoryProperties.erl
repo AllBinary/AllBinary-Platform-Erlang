@@ -42,7 +42,7 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -53,7 +53,7 @@ new(TransformInfoInterface) ->
 new(TransformInfoInterface, AbPath) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, AbPath),
     This.
 
@@ -69,16 +69,16 @@ new(TransformInfoInterface, AbPath) ->
 
 % throws Exception
 initPath(This) ->
-        TransformInfoHttpStoreInterface = get({This, transformInfoInterface}),
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((get({TransformInfoHttpStoreInterface, '$class'})):getStoreName(TransformInfoHttpStoreInterface)),
+        TransformInfoHttpStoreInterface = erlang:get({This, transformInfoInterface}),
+        StoreFrontInterface = 'StoreFrontFactory':getInstance((erlang:get({TransformInfoHttpStoreInterface, '$class'})):getStoreName(TransformInfoHttpStoreInterface)),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'THEMEPATH'})),
-        AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        HttpServletRequest = (fun(Target_N66906) -> (get({Target_N66906, '$class'})):getRequest(Target_N66906) end)((get({TransformInfoHttpStoreInterface, '$class'})):getPageContext(TransformInfoHttpStoreInterface)),
-        put({This, webAppAbPath}, 'AbPath':new(allbinary_java:string_concat([(get({HttpServletRequest, '$class'})):getContextPath(HttpServletRequest), (get({AbPath, '$class'})):toString(AbPath)]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        (get({This, '$class'})):setRootFilePath(This, 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getMainPath(), (get({AbPath, '$class'})):toString(AbPath)]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'THEMEPATH'})),
+        AbPath = 'AbPath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        HttpServletRequest = (fun(Target_N66906) -> (erlang:get({Target_N66906, '$class'})):getRequest(Target_N66906) end)((erlang:get({TransformInfoHttpStoreInterface, '$class'})):getPageContext(TransformInfoHttpStoreInterface)),
+        erlang:put({This, webAppAbPath}, 'AbPath':new(allbinary_java:string_concat([(erlang:get({HttpServletRequest, '$class'})):getContextPath(HttpServletRequest), (erlang:get({AbPath, '$class'})):toString(AbPath)]), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+        (erlang:get({This, '$class'})):setRootFilePath(This, 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getMainPath(), (erlang:get({AbPath, '$class'})):toString(AbPath)]), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 

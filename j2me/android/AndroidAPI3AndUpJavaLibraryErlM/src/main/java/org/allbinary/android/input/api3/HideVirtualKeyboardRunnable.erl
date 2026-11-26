@@ -29,7 +29,7 @@
 -allbinary_implements(['Runnable']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, activity, undefined),
     ok.
 
@@ -37,36 +37,36 @@ init_fields(This) ->
 new(Activity) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Activity),
     This.
 
 '$init'(This, Activity) ->
     init_fields(This),
-        put({This, activity}, Activity).
+        erlang:put({This, activity}, Activity).
 
 run(This) ->
         try
         CommonStrings = 'CommonStrings':getInstance(),
         try
-            InputMethodManager = (get({get({This, activity}), '$class'})):getSystemService(get({This, activity}), get(allbinary_java:static_key('Context', 'INPUT_METHOD_SERVICE'))),
-            ViewCompositeInterface = get({This, activity}),
+            InputMethodManager = (fun(Target_N66077) -> (erlang:get({Target_N66077, '$class'})):getSystemService(Target_N66077, erlang:get(allbinary_java:static_key('Context', 'INPUT_METHOD_SERVICE'))) end)(erlang:get({This, activity})),
+            ViewCompositeInterface = erlang:get({This, activity}),
             case (ViewCompositeInterface =:= undefined) of
                 true ->
                 'ForcedLogUtil':log("Activity Null", This);
                 false -> ok
             end,
-            View = (get({ViewCompositeInterface, '$class'})):getView(ViewCompositeInterface),
-            case ((get({View, '$class'})):getWindowToken(View) =:= undefined) of
+            View = (erlang:get({ViewCompositeInterface, '$class'})):getView(ViewCompositeInterface),
+            case ((erlang:get({View, '$class'})):getWindowToken(View) =:= undefined) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", This, get({CommonStrings, 'RUN'})),
+                (fun(Target_N66347) -> (erlang:get({Target_N66347, '$class'})):putF(Target_N66347, "Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window", This, erlang:get({CommonStrings, 'RUN'})) end)(erlang:get({This, logUtil})),
                 throw({'$return', ok});
                 false -> ok
             end,
-            Token = (get({View, '$class'})):getWindowToken(View),
-            (get({InputMethodManager, '$class'})):hideSoftInputFromWindow(InputMethodManager, Token, 0)
+            Token = (erlang:get({View, '$class'})):getWindowToken(View),
+            (erlang:get({InputMethodManager, '$class'})):hideSoftInputFromWindow(InputMethodManager, Token, 0)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
+            (fun(Target_N66503) -> (erlang:get({Target_N66503, '$class'})):put(Target_N66503, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

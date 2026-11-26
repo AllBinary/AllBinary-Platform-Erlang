@@ -41,7 +41,7 @@
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, weblisketSession, undefined),
     allbinary_java:init_field(This, storeFrontInterface, undefined),
     allbinary_java:init_field(This, propertiesHashMap, undefined),
@@ -58,78 +58,78 @@ init_fields(This) ->
 new(PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
     This.
 
 '$init'(This, PropertiesHashMap, PageContext) ->
     'TagHelper':'$init'(This),
     init_fields(This),
-        put({This, propertiesHashMap}, PropertiesHashMap),
-        put({This, pageContext}, PageContext),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        StoreName = (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'StoreFrontData':getInstance(), 'NAME'})),
-        put({This, newStatus}, (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get(allbinary_java:static_key('OrderHistoryData', 'STATUS')))),
+        erlang:put({This, propertiesHashMap}, PropertiesHashMap),
+        erlang:put({This, pageContext}, PageContext),
+        erlang:put({This, request}, (erlang:get({PageContext, '$class'})):getRequest(PageContext)),
+        StoreName = (erlang:get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'})),
+        erlang:put({This, newStatus}, (erlang:get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'STATUS')))),
         case (StoreName =/= undefined) of
             true ->
-            put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName));
+            erlang:put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName));
             false -> ok
         end,
-        (get({This, '$class'})):getFormData(This).
+        (erlang:get({This, '$class'})):getFormData(This).
 
 getFormData(This) ->
-        put({This, id}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('OrderData', 'ID')))),
-        put({This, groupId}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('ShippingMethodData', 'GROUP')))),
-        case (get({This, newStatus}) =:= undefined) of
+        erlang:put({This, id}, (fun(Target_N67114) -> (erlang:get({Target_N67114, '$class'})):getParameter(Target_N67114, erlang:get(allbinary_java:static_key('OrderData', 'ID'))) end)(erlang:get({This, request}))),
+        erlang:put({This, groupId}, (fun(Target_N67172) -> (erlang:get({Target_N67172, '$class'})):getParameter(Target_N67172, erlang:get(allbinary_java:static_key('ShippingMethodData', 'GROUP'))) end)(erlang:get({This, request}))),
+        case (erlang:get({This, newStatus}) =:= undefined) of
             true ->
-            put({This, newStatus}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('OrderHistoryData', 'STATUS'))));
+            erlang:put({This, newStatus}, (fun(Target_N67257) -> (erlang:get({Target_N67257, '$class'})):getParameter(Target_N67257, erlang:get(allbinary_java:static_key('OrderHistoryData', 'STATUS'))) end)(erlang:get({This, request})));
             false -> ok
         end.
 
 setOrderStatus(This) ->
         try
         try
-            Success = allbinary_java:string_concat(["Status successfully set to: ", get({This, status})]),
-            OrderReviewInterface = 'OrderHistoryFactory':getInstance(get({This, id})),
-            Status = (get({OrderReviewInterface, '$class'})):getStatus(OrderReviewInterface),
-            case ((get({Status, '$class'})):compareTo(Status, get(allbinary_java:static_key('OrderHistoryData', 'CANCELLED'))) =:= 0) of
+            Success = allbinary_java:string_concat(["Status successfully set to: ", erlang:get({This, status})]),
+            OrderReviewInterface = 'OrderHistoryFactory':getInstance(erlang:get({This, id})),
+            Status = (erlang:get({OrderReviewInterface, '$class'})):getStatus(OrderReviewInterface),
+            case ((erlang:get({Status, '$class'})):compareTo(Status, erlang:get(allbinary_java:static_key('OrderHistoryData', 'CANCELLED'))) =:= 0) of
                 true ->
-                throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Order ", get({This, id})]), " Already Cancelled<br/>"])});
+                throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Order ", erlang:get({This, id})]), " Already Cancelled<br/>"])});
                 false ->
-                case ((get({Status, '$class'})):compareTo(Status, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPED'))) =:= 0) of
+                case ((erlang:get({Status, '$class'})):compareTo(Status, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SHIPPED'))) =:= 0) of
                 true ->
-                throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Order ", get({This, id})]), " Already Shipped. You can't cancel a shipped order.<br/>"])});
+                throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Order ", erlang:get({This, id})]), " Already Shipped. You can't cancel a shipped order.<br/>"])});
                 false ->
-                case ((get({Status, '$class'})):compareTo(Status, get(allbinary_java:static_key('OrderHistoryData', 'PREPROCESSING'))) =:= 0) of
+                case ((erlang:get({Status, '$class'})):compareTo(Status, erlang:get(allbinary_java:static_key('OrderHistoryData', 'PREPROCESSING'))) =:= 0) of
                 true ->
-                throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Order ", get({This, id})]), " has been cancelled.<br/>"])});
+                throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Order ", erlang:get({This, id})]), " has been cancelled.<br/>"])});
                 false ->
-                case ((get({Status, '$class'})):compareTo(Status, get(allbinary_java:static_key('OrderHistoryData', 'PARTIALLYSHIPPED'))) =:= 0) of
+                case ((erlang:get({Status, '$class'})):compareTo(Status, erlang:get(allbinary_java:static_key('OrderHistoryData', 'PARTIALLYSHIPPED'))) =:= 0) of
                 true ->
-                throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Order ", get({This, id})]), " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"])});
+                throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Order ", erlang:get({This, id})]), " Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"])});
                 false ->
-                case ((get({Status, '$class'})):compareTo(Status, get(allbinary_java:static_key('OrderHistoryData', 'PROCESSING'))) =:= 0) of
+                case ((erlang:get({Status, '$class'})):compareTo(Status, erlang:get(allbinary_java:static_key('OrderHistoryData', 'PROCESSING'))) =:= 0) of
                 true ->
                 OrderHistoryEntityInterface = 'OrderHistoryEntityFactory':getInstance(),
-                (get({OrderHistoryEntityInterface, '$class'})):setStatus(OrderHistoryEntityInterface, get({This, id}), get({This, newStatus})),
-                throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Order ", get({This, id})]), " has been cancelled.<br/>"])});
+                (erlang:get({OrderHistoryEntityInterface, '$class'})):setStatus(OrderHistoryEntityInterface, erlang:get({This, id}), erlang:get({This, newStatus})),
+                throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Order ", erlang:get({This, id})]), " has been cancelled.<br/>"])});
                 false -> ok
             end
             end
             end
             end
             end,
-            case (fun(Target_N68011) -> (get({Target_N68011, '$class'})):contains(Target_N68011, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68011) -> (erlang:get({Target_N68011, '$class'})):contains(Target_N68011, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "setOrderStatus()");
+                (fun(Target_N68070) -> (erlang:get({Target_N68070, '$class'})):putF(Target_N68070, Success, This, "setOrderStatus()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Setting Order Status"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to set order status",
-            case (fun(Target_N68165) -> (get({Target_N68165, '$class'})):contains(Target_N68165, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68165) -> (erlang:get({Target_N68165, '$class'})):contains(Target_N68165, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setOrderStatus()", E);
+                (fun(Target_N68224) -> (erlang:get({Target_N68224, '$class'})):put(Target_N68224, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "setOrderStatus()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([Error, "<br/>"]), "Exception: "]), E]), "<br/>"])})

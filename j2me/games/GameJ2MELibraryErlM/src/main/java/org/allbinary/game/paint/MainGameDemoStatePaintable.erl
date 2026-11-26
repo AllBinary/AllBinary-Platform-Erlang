@@ -32,23 +32,23 @@ init_fields(This) ->
 new(OwnershipPaintableInterface, MenuPaintableInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OwnershipPaintableInterface, MenuPaintableInterface),
     This.
 
 '$init'(This, OwnershipPaintableInterface, MenuPaintableInterface) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, ownershipPaintableInterface}, OwnershipPaintableInterface),
-        put({This, menuPaintableInterface}, MenuPaintableInterface).
+        erlang:put({This, ownershipPaintableInterface}, OwnershipPaintableInterface),
+        erlang:put({This, menuPaintableInterface}, MenuPaintableInterface).
 
 paint(This, Graphics) ->
-        (get({get({This, menuPaintableInterface}), '$class'})):paint(get({This, menuPaintableInterface}), Graphics),
-        (get({get({This, ownershipPaintableInterface}), '$class'})):paint(get({This, ownershipPaintableInterface}), Graphics).
+        (fun(Target_N65847) -> (erlang:get({Target_N65847, '$class'})):paint(Target_N65847, Graphics) end)(erlang:get({This, menuPaintableInterface})),
+        (fun(Target_N65881) -> (erlang:get({Target_N65881, '$class'})):paint(Target_N65881, Graphics) end)(erlang:get({This, ownershipPaintableInterface})).
 
 getOwnershipPaintableInterface(This) ->
-        get({This, ownershipPaintableInterface}).
+        erlang:get({This, ownershipPaintableInterface}).
 
 getMenuPaintableInterface(This) ->
-        get({This, menuPaintableInterface}).
+        erlang:get({This, menuPaintableInterface}).
 

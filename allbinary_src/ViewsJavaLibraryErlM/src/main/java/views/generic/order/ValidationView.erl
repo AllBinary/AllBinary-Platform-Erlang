@@ -34,14 +34,14 @@
     apply('OrderView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -53,19 +53,19 @@ isValid(This) ->
         try
         try
             Valid = true,
-            case ((get({get({This, order}), '$class'})):isIdValid(get({This, order})) =:= false) of
+            case ((fun(Target_N66160) -> (erlang:get({Target_N66160, '$class'})):isIdValid(Target_N66160) end)(erlang:get({This, order})) =:= false) of
                 true ->
                 throw({'$return', false});
                 false ->
-                put({This, orderHistory}, 'OrderHistoryFactory':getInstance((get({get({This, order}), '$class'})):getId(get({This, order})))),
-                case ((get({This, orderHistory}) =:= undefined) orelse ((get({get({This, orderHistory}), '$class'})):isValid(get({This, orderHistory})) =:= false)) of
+                erlang:put({This, orderHistory}, 'OrderHistoryFactory':getInstance((fun(Target_N66236) -> (erlang:get({Target_N66236, '$class'})):getId(Target_N66236) end)(erlang:get({This, order})))),
+                case ((erlang:get({This, orderHistory}) =:= undefined) orelse ((fun(Target_N66289) -> (erlang:get({Target_N66289, '$class'})):isValid(Target_N66289) end)(erlang:get({This, orderHistory})) =:= false)) of
                     true ->
                     throw({'$return', false});
                     false -> ok
                 end,
                 OrderItems = 'OrderItemsEntity':new(),
-                put({This, basketReview}, (get({OrderItems, '$class'})):getBasketReview(OrderItems, (get({get({This, order}), '$class'})):getId(get({This, order})))),
-                case ((get({This, basketReview}) =:= undefined) orelse ((get({get({This, basketReview}), '$class'})):isValid(get({This, basketReview})) =:= false)) of
+                erlang:put({This, basketReview}, (erlang:get({OrderItems, '$class'})):getBasketReview(OrderItems, (fun(Target_N66428) -> (erlang:get({Target_N66428, '$class'})):getId(Target_N66428) end)(erlang:get({This, order})))),
+                case ((erlang:get({This, basketReview}) =:= undefined) orelse ((fun(Target_N66481) -> (erlang:get({Target_N66481, '$class'})):isValid(Target_N66481) end)(erlang:get({This, basketReview})) =:= false)) of
                     true ->
                     throw({'$return', false});
                     false -> ok
@@ -73,9 +73,9 @@ isValid(This) ->
             end,
             throw({'$return', Valid})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66603) -> (get({Target_N66603, '$class'})):contains(Target_N66603, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66603) -> (erlang:get({Target_N66603, '$class'})):contains(Target_N66603, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N66662) -> (erlang:get({Target_N66662, '$class'})):put(Target_N66662, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -86,40 +86,40 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            case ((get({get({This, order}), '$class'})):isIdValid(get({This, order})) =:= false) of
+            case ((fun(Target_N66848) -> (erlang:get({Target_N66848, '$class'})):isIdValid(Target_N66848) end)(erlang:get({This, order})) =:= false) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, order}), '$class'})):getIdValidationInfo(get({This, order})));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67515) -> (erlang:get({Target_N67515, '$class'})):getIdValidationInfo(Target_N67515) end)(erlang:get({This, order})));
                 false ->
-                put({This, orderHistory}, 'OrderHistoryFactory':getInstance((get({get({This, order}), '$class'})):getId(get({This, order})))),
-                case ((get({This, orderHistory}) =:= undefined) orelse ((get({get({This, orderHistory}), '$class'})):isValid(get({This, orderHistory})) =:= false)) of
+                erlang:put({This, orderHistory}, 'OrderHistoryFactory':getInstance((fun(Target_N66924) -> (erlang:get({Target_N66924, '$class'})):getId(Target_N66924) end)(erlang:get({This, order})))),
+                case ((erlang:get({This, orderHistory}) =:= undefined) orelse ((fun(Target_N66977) -> (erlang:get({Target_N66977, '$class'})):isValid(Target_N66977) end)(erlang:get({This, orderHistory})) =:= false)) of
                     true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Order History data error for: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, order}), '$class'})):getId(get({This, order}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Order History data error for: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67066) -> (erlang:get({Target_N67066, '$class'})):getId(Target_N67066) end)(erlang:get({This, order}))),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
                     false -> ok
                 end,
                 OrderItems = 'OrderItemsEntity':new(),
-                put({This, basketReview}, (get({OrderItems, '$class'})):getBasketReview(OrderItems, (get({get({This, order}), '$class'})):getId(get({This, order})))),
-                case (get({This, basketReview}) =:= undefined) of
+                erlang:put({This, basketReview}, (erlang:get({OrderItems, '$class'})):getBasketReview(OrderItems, (fun(Target_N67192) -> (erlang:get({Target_N67192, '$class'})):getId(Target_N67192) end)(erlang:get({This, order})))),
+                case (erlang:get({This, basketReview}) =:= undefined) of
                     true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Order Items data error - does not exist for: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, order}), '$class'})):getId(get({This, order}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Order Items data error - does not exist for: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67436) -> (erlang:get({Target_N67436, '$class'})):getId(Target_N67436) end)(erlang:get({This, order}))),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
                     false ->
-                    case ((get({get({This, basketReview}), '$class'})):isValid(get({This, basketReview})) =:= false) of
+                    case ((fun(Target_N67244) -> (erlang:get({Target_N67244, '$class'})):isValid(Target_N67244) end)(erlang:get({This, basketReview})) =:= false) of
                     true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Order Items data error - not valid for: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, order}), '$class'})):getId(get({This, order}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Order Items data error - not valid for: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67332) -> (erlang:get({Target_N67332, '$class'})):getId(Target_N67332) end)(erlang:get({This, order}))),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
                     false -> ok
                 end
                 end
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67575) -> (get({Target_N67575, '$class'})):contains(Target_N67575, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67575) -> (erlang:get({Target_N67575, '$class'})):contains(Target_N67575, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N67634) -> (erlang:get({Target_N67634, '$class'})):put(Target_N67634, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})

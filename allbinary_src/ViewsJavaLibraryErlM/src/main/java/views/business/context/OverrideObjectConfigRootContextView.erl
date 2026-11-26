@@ -39,23 +39,23 @@
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        case (fun(Target_N66306) -> (get({Target_N66306, '$class'})):contains(Target_N66306, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66306) -> (erlang:get({Target_N66306, '$class'})):contains(Target_N66306, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "OverrideObjectRootContextView()");
+            (fun(Target_N66365) -> (erlang:get({Target_N66365, '$class'})):putF(Target_N66365, allbinary_java:string_concat(["View Name: ", (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "OverrideObjectRootContextView()") end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
@@ -63,49 +63,49 @@ new(TransformInfoInterface) ->
 view(This) ->
         try
         try
-            case (fun(Target_N66487) -> (get({Target_N66487, '$class'})):contains(Target_N66487, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66487) -> (erlang:get({Target_N66487, '$class'})):contains(Target_N66487, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (fun(Target_N66574) -> (get({Target_N66574, '$class'})):getName(Target_N66574) end)((get({This, '$class'})):getTransformInfoInterface(This))]), This, "view()");
+                (fun(Target_N66546) -> (erlang:get({Target_N66546, '$class'})):putF(Target_N66546, allbinary_java:string_concat(["View Name: ", (fun(Target_N66574) -> (erlang:get({Target_N66574, '$class'})):getName(Target_N66574) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This))]), This, "view()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            RootTransformInfoInterface = 'TransformInfoHttp':new((get({This, '$class'})):getTransformInfoInterface(This)),
+            RootTransformInfoInterface = 'TransformInfoHttp':new((erlang:get({This, '$class'})):getTransformInfoInterface(This)),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66743) -> (get({Target_N66743, '$class'})):getStoreName(Target_N66743) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-            NameStart = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            case ((fun(Target_N66862) -> (get({Target_N66862, '$class'})):indexOf(Target_N66862, get(allbinary_java:static_key('GeneratorTransformInfoData', 'NAME'))) end)((fun(Target_N66869) -> (get({Target_N66869, '$class'})):getName(Target_N66869) end)((get({This, '$class'})):getTransformInfoInterface(This))) > 0) of
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66743) -> (erlang:get({Target_N66743, '$class'})):getStoreName(Target_N66743) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+            NameStart = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
+            case ((fun(Target_N66862) -> (erlang:get({Target_N66862, '$class'})):indexOf(Target_N66862, erlang:get(allbinary_java:static_key('GeneratorTransformInfoData', 'NAME'))) end)((fun(Target_N66869) -> (erlang:get({Target_N66869, '$class'})):getName(Target_N66869) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This))) > 0) of
                 true ->
-                (get({RootTransformInfoInterface, '$class'})):setName(RootTransformInfoInterface, allbinary_java:string_concat([NameStart, get(allbinary_java:static_key('GeneratorTransformInfoData', 'NAME'))]));
+                (erlang:get({RootTransformInfoInterface, '$class'})):setName(RootTransformInfoInterface, allbinary_java:string_concat([NameStart, erlang:get(allbinary_java:static_key('GeneratorTransformInfoData', 'NAME'))]));
                 false ->
-                case ((fun(Target_N66920) -> (get({Target_N66920, '$class'})):indexOf(Target_N66920, get(allbinary_java:static_key('RootTransformInfoData', 'NAME'))) end)((fun(Target_N66927) -> (get({Target_N66927, '$class'})):getName(Target_N66927) end)((get({This, '$class'})):getTransformInfoInterface(This))) > 0) of
+                case ((fun(Target_N66920) -> (erlang:get({Target_N66920, '$class'})):indexOf(Target_N66920, erlang:get(allbinary_java:static_key('RootTransformInfoData', 'NAME'))) end)((fun(Target_N66927) -> (erlang:get({Target_N66927, '$class'})):getName(Target_N66927) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This))) > 0) of
                 true ->
-                (get({RootTransformInfoInterface, '$class'})):setName(RootTransformInfoInterface, allbinary_java:string_concat([NameStart, get(allbinary_java:static_key('RootTransformInfoData', 'NAME'))]));
+                (erlang:get({RootTransformInfoInterface, '$class'})):setName(RootTransformInfoInterface, allbinary_java:string_concat([NameStart, erlang:get(allbinary_java:static_key('RootTransformInfoData', 'NAME'))]));
                 false ->
                 erlang:error({'Exception', "Override Currently Not Supported"})
             end
             end,
-            OverrideObjectConfigDocument = (fun(Target_N67136) -> (get({Target_N67136, '$class'})):toXmlDoc(Target_N67136) end)((fun(Target_N67143) -> (get({Target_N67143, '$class'})):getObjectConfigInterface(Target_N67143) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-            case (fun(Target_N67182) -> (get({Target_N67182, '$class'})):contains(Target_N67182, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            OverrideObjectConfigDocument = (fun(Target_N67136) -> (erlang:get({Target_N67136, '$class'})):toXmlDoc(Target_N67136) end)((fun(Target_N67143) -> (erlang:get({Target_N67143, '$class'})):getObjectConfigInterface(Target_N67143) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This))),
+            case (fun(Target_N67182) -> (erlang:get({Target_N67182, '$class'})):contains(Target_N67182, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Retrieved OverrideObjectConfig: ", 'XmlDocumentHelper':toString(OverrideObjectConfigDocument)]), This, "view()");
+                (fun(Target_N67241) -> (erlang:get({Target_N67241, '$class'})):putF(Target_N67241, allbinary_java:string_concat(["Retrieved OverrideObjectConfig: ", 'XmlDocumentHelper':toString(OverrideObjectConfigDocument)]), This, "view()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             TransformFactory = 'TransformFactory':getInstance(),
-            RootComponentInterface = (get({TransformFactory, '$class'})):getInstance(TransformFactory, get({This, abeClientInformation}), (get({RootTransformInfoInterface, '$class'})):getName(RootTransformInfoInterface), RootTransformInfoInterface),
+            RootComponentInterface = (erlang:get({TransformFactory, '$class'})):getInstance(TransformFactory, erlang:get({This, abeClientInformation}), (erlang:get({RootTransformInfoInterface, '$class'})):getName(RootTransformInfoInterface), RootTransformInfoInterface),
             TransformTemplateInterface = RootComponentInterface,
-            ComponentInterface = (get({TransformFactory, '$class'})):getInstance(TransformFactory, get({This, abeClientInformation}), (get({TransformTemplateInterface, '$class'})):getName(TransformTemplateInterface), (get({RootComponentInterface, '$class'})):getTransformInfoInterface(RootComponentInterface)),
-            TransformInfoObjectConfigInterface = (fun(Target_N67592) -> (get({Target_N67592, '$class'})):getInstance(Target_N67592, get({This, abeClientInformation}), (get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface), OverrideObjectConfigDocument) end)('TransformInfoObjectConfigAndManipulatorFactory':getInstance()),
-            (fun(Target_N67673) -> (get({Target_N67673, '$class'})):setObjectConfigInterface(Target_N67673, TransformInfoObjectConfigInterface) end)((get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface)),
-            case (fun(Target_N67712) -> (get({Target_N67712, '$class'})):contains(Target_N67712, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            ComponentInterface = (erlang:get({TransformFactory, '$class'})):getInstance(TransformFactory, erlang:get({This, abeClientInformation}), (erlang:get({TransformTemplateInterface, '$class'})):getName(TransformTemplateInterface), (erlang:get({RootComponentInterface, '$class'})):getTransformInfoInterface(RootComponentInterface)),
+            TransformInfoObjectConfigInterface = (fun(Target_N67592) -> (erlang:get({Target_N67592, '$class'})):getInstance(Target_N67592, erlang:get({This, abeClientInformation}), (erlang:get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface), OverrideObjectConfigDocument) end)('TransformInfoObjectConfigAndManipulatorFactory':getInstance()),
+            (fun(Target_N67673) -> (erlang:get({Target_N67673, '$class'})):setObjectConfigInterface(Target_N67673, TransformInfoObjectConfigInterface) end)((erlang:get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface)),
+            case (fun(Target_N67712) -> (erlang:get({Target_N67712, '$class'})):contains(Target_N67712, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Set OverrideObjectConfig: ", (fun(Target_N67799) -> (get({Target_N67799, '$class'})):toString(Target_N67799) end)((fun(Target_N67806) -> (get({Target_N67806, '$class'})):getObjectConfigInterface(Target_N67806) end)((get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface)))]), This, "view()");
+                (fun(Target_N67771) -> (erlang:get({Target_N67771, '$class'})):putF(Target_N67771, allbinary_java:string_concat(["Set OverrideObjectConfig: ", (fun(Target_N67799) -> (erlang:get({Target_N67799, '$class'})):toString(Target_N67799) end)((fun(Target_N67806) -> (erlang:get({Target_N67806, '$class'})):getObjectConfigInterface(Target_N67806) end)((erlang:get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface)))]), This, "view()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', (get({ComponentInterface, '$class'})):view(ComponentInterface)})
+            throw({'$return', (erlang:get({ComponentInterface, '$class'})):view(ComponentInterface)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67880) -> (get({Target_N67880, '$class'})):contains(Target_N67880, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67880) -> (erlang:get({Target_N67880, '$class'})):contains(Target_N67880, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N67939) -> (erlang:get({Target_N67939, '$class'})):put(Target_N67939, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

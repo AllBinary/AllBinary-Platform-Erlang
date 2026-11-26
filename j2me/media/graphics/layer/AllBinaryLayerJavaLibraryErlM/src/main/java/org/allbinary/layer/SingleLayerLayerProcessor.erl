@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,6 +38,6 @@ new() ->
 
 % throws Exception
 process(This, AllBinaryLayerManager) ->
-        LayerManager = (get({This, '$class'})):getLayerManager(This),
-        (get({This, '$class'})):processAt(This, AllBinaryLayerManager, (get({LayerManager, '$class'})):getLayerAt(LayerManager, 0), 0).
+        LayerManager = (erlang:get({This, '$class'})):getLayerManager(This),
+        (erlang:get({This, '$class'})):processAt(This, AllBinaryLayerManager, (erlang:get({LayerManager, '$class'})):getLayerAt(LayerManager, 0), 0).
 

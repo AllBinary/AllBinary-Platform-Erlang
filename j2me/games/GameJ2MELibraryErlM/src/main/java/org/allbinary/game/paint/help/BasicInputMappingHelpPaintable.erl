@@ -34,66 +34,66 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, gameInputMappingArray, undefined),
-    put({This, 'NONE'}, get({'GameKeyFactory':getInstance(), 'NONE'})),
+    erlang:put({This, 'NONE'}, erlang:get({'GameKeyFactory':getInstance(), 'NONE'})),
     ok.
 
 
 new(GameInputMappingArray, BasicColor) when (is_tuple(GameInputMappingArray) orelse GameInputMappingArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameInputMappingArray, BasicColor),
     This.
 
 '$init'(This, GameInputMappingArray, BasicColor) when (is_tuple(GameInputMappingArray) orelse GameInputMappingArray =:= undefined) ->
-        'HelpPaintable':'$init'(This, "Help Screen", get({'BasicColorFactory':getInstance(), 'BLACK'}), BasicColor),
+        'HelpPaintable':'$init'(This, "Help Screen", erlang:get({'BasicColorFactory':getInstance(), 'BLACK'}), BasicColor),
         init_fields(This),
-        put({This, gameInputMappingArray}, GameInputMappingArray),
-        (get({This, '$class'})):update(This, get({This, 'NONE'}), get({This, 'NONE'})).
+        erlang:put({This, gameInputMappingArray}, GameInputMappingArray),
+        (erlang:get({This, '$class'})):update(This, erlang:get({This, 'NONE'}), erlang:get({This, 'NONE'})).
 
 update(This, SelectedGameKey, SelectedInput) ->
-        GameKeyMapping = (fun(Target_N66238) -> (get({Target_N66238, '$class'})):getPersistentInputMappingInstance(Target_N66238) end)('PlatformInputMappingFactory':getInstance()),
+        GameKeyMapping = (fun(Target_N66238) -> (erlang:get({Target_N66238, '$class'})):getPersistentInputMappingInstance(Target_N66238) end)('PlatformInputMappingFactory':getInstance()),
         EQUAL = " = ",
         StringMaker = 'StringMaker':new(),
-        Size = array:size(get({This, gameInputMappingArray})),
-        KeyInfo = array:new(Size, {default, undefined}),
-        put({local, gameInputMapping}, undefined),
-        put({local, gameKey}, undefined),
-        put({local, list}, undefined),
+        Size = array:size(erlang:get({This, gameInputMappingArray})),
+        erlang:put({local, ?MODULE, 'N66212', keyInfo}, array:new(Size, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N66212', gameInputMapping}, undefined),
+        erlang:put({local, ?MODULE, 'N66212', gameKey}, undefined),
+        erlang:put({local, ?MODULE, 'N66212', list}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, gameInputMapping}, array:get(Index, get({This, gameInputMappingArray}))),
-            put({local, gameKey}, (get({get({local, gameInputMapping}), '$class'})):getGameKey(get({local, gameInputMapping}))),
-            put({local, list}, (fun(Target_N66654) -> (get({Target_N66654, '$class'})):getMappedInput(Target_N66654, get({local, gameKey})) end)((get({GameKeyMapping, '$class'})):getInputMapping(GameKeyMapping))),
-            (get({StringMaker, '$class'})):delete(StringMaker, 0, (get({StringMaker, '$class'})):length(StringMaker)),
-            array:set(Index, (fun(Target_N66761) -> (get({Target_N66761, '$class'})):toString(Target_N66761) end)((fun(Target_N66768) -> (get({Target_N66768, '$class'})):append(Target_N66768, (get({This, '$class'})):get(This, get({local, list}))) end)((fun(Target_N66775) -> (get({Target_N66775, '$class'})):append(Target_N66775, EQUAL) end)((get({StringMaker, '$class'})):append(StringMaker, (get({get({local, gameInputMapping}), '$class'})):getName(get({local, gameInputMapping})))))), KeyInfo)
+            erlang:put({local, ?MODULE, 'N66212', gameInputMapping}, array:get(Index, erlang:get({This, gameInputMappingArray}))),
+            erlang:put({local, ?MODULE, 'N66212', gameKey}, (fun(Target_N66621) -> (erlang:get({Target_N66621, '$class'})):getGameKey(Target_N66621) end)(erlang:get({local, ?MODULE, 'N66212', gameInputMapping}))),
+            erlang:put({local, ?MODULE, 'N66212', list}, (fun(Target_N66654) -> (erlang:get({Target_N66654, '$class'})):getMappedInput(Target_N66654, erlang:get({local, ?MODULE, 'N66212', gameKey})) end)((erlang:get({GameKeyMapping, '$class'})):getInputMapping(GameKeyMapping))),
+            (erlang:get({StringMaker, '$class'})):delete(StringMaker, 0, (erlang:get({StringMaker, '$class'})):length(StringMaker)),
+            erlang:put({local, ?MODULE, 'N66212', keyInfo}, array:set(Index, (fun(Target_N66761) -> (erlang:get({Target_N66761, '$class'})):toString(Target_N66761) end)((fun(Target_N66768) -> (erlang:get({Target_N66768, '$class'})):append(Target_N66768, (erlang:get({This, '$class'})):get(This, erlang:get({local, ?MODULE, 'N66212', list}))) end)((fun(Target_N66775) -> (erlang:get({Target_N66775, '$class'})):append(Target_N66775, EQUAL) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N66799) -> (erlang:get({Target_N66799, '$class'})):getName(Target_N66799) end)(erlang:get({local, ?MODULE, 'N66212', gameInputMapping})))))), erlang:get({local, ?MODULE, 'N66212', keyInfo})))
         end, lists:seq(0, Size - 1)),
-        'HelpPaintable':setInputInfoP(This, KeyInfo).
+        'HelpPaintable':setInputInfoP(This, erlang:get({local, ?MODULE, 'N66212', keyInfo})).
 
 get(This, KeyList) ->
         CommonSeps = 'CommonSeps':getInstance(),
         StringBuffer = 'StringMaker':new(),
         AND = "and ",
-        put({local, key}, undefined),
-        Size = (get({KeyList, '$class'})):size(KeyList),
+        erlang:put({local, ?MODULE, 'N67018', key}, undefined),
+        Size = (erlang:get({KeyList, '$class'})):size(KeyList),
         lists:foreach(fun(Index) ->
-            put({local, key}, array:get(Index, get({KeyList, objectArray}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({local, key}), '$class'})):getName(get({local, key}))),
-            case ((Index + 1) < (get({KeyList, '$class'})):size(KeyList)) of
+            erlang:put({local, ?MODULE, 'N67018', key}, array:get(Index, erlang:get({KeyList, objectArray}))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67318) -> (erlang:get({Target_N67318, '$class'})):getName(Target_N67318) end)(erlang:get({local, ?MODULE, 'N67018', key}))),
+            case ((Index + 1) < (erlang:get({KeyList, '$class'})):size(KeyList)) of
                 true ->
-                case ((get({KeyList, '$class'})):size(KeyList) =:= 2) of
+                case ((erlang:get({KeyList, '$class'})):size(KeyList) =:= 2) of
                     true ->
-                    (fun(Target_N67595) -> (get({Target_N67595, '$class'})):append(Target_N67595, AND) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})));
+                    (fun(Target_N67595) -> (erlang:get({Target_N67595, '$class'})):append(Target_N67595, AND) end)((erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'SPACE'})));
                     false ->
-                    case ((Index + 2) =:= (get({KeyList, '$class'})):size(KeyList)) of
+                    case ((Index + 2) =:= (erlang:get({KeyList, '$class'})):size(KeyList)) of
                         true ->
-                        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'COMMA_SEP'})),
-                        (get({StringBuffer, '$class'})):append(StringBuffer, AND);
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'COMMA_SEP'})),
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, AND);
                         false ->
-                        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'COMMA_SEP'}))
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'COMMA_SEP'}))
                     end
                 end;
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -23,30 +23,30 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'TOUCH_BUTTON_SOURCE_ID'}, 2),
-    put({This, 'MOTION_GESTURE_SOURCE_ID'}, 3),
-    put({This, 'MAX_SOURCES'}, 4),
-    put({This, 'ARRAY'}, array:new(get({This, 'MAX_SOURCES'}), {default, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'TOUCH_BUTTON_SOURCE_ID'}, 2),
+    erlang:put({This, 'MOTION_GESTURE_SOURCE_ID'}, 3),
+    erlang:put({This, 'MAX_SOURCES'}, 4),
+    erlang:put({This, 'ARRAY'}, array:new(erlang:get({This, 'MAX_SOURCES'}), {default, array:new(erlang:get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})})),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('GameKeyEventFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('GameKeyEventFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('GameKeyEventFactory', instance), 'GameKeyEventFactory':new());
+            erlang:put(allbinary_java:static_key('GameKeyEventFactory', instance), 'GameKeyEventFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('GameKeyEventFactory', instance)).
+        erlang:get(allbinary_java:static_key('GameKeyEventFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -56,12 +56,12 @@ new() ->
 
 init(This) ->
         NullUtil = 'NullUtil':getInstance(),
-        Size = get({'InputFactory':getInstance(), 'MAX'}),
-        put({local, index}, get({This, 'MAX_SOURCES'})),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, index2}, Size),
-            (fun Loop() -> case (begin put({local, index2}, get({local, index2}) - 1), get({local, index2}) end >= 0) of true ->
-                put({This, 'ARRAY'}, array:set(get({local, index}), array:set(get({local, index2}), 'GameKeyEvent':createEvent(get({NullUtil, 'NULL_OBJECT'}), get({local, index}), get({local, index2})), array:get(get({local, index}), get({This, 'ARRAY'}))), get({This, 'ARRAY'}))),
+        Size = erlang:get({'InputFactory':getInstance(), 'MAX'}),
+        erlang:put({local, ?MODULE, 'N66231', index}, erlang:get({This, 'MAX_SOURCES'})),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66231', index}, erlang:get({local, ?MODULE, 'N66231', index}) - 1), erlang:get({local, ?MODULE, 'N66231', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N66231', index2}, Size),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66231', index2}, erlang:get({local, ?MODULE, 'N66231', index2}) - 1), erlang:get({local, ?MODULE, 'N66231', index2}) end >= 0) of true ->
+                erlang:put({This, 'ARRAY'}, array:set(erlang:get({local, ?MODULE, 'N66231', index}), array:set(erlang:get({local, ?MODULE, 'N66231', index2}), 'GameKeyEvent':createEvent(erlang:get({NullUtil, 'NULL_OBJECT'}), erlang:get({local, ?MODULE, 'N66231', index}), erlang:get({local, ?MODULE, 'N66231', index2})), array:get(erlang:get({local, ?MODULE, 'N66231', index}), erlang:get({This, 'ARRAY'}))), erlang:get({This, 'ARRAY'}))),
                 Loop();
             false -> ok end end)(),
             Loop();
@@ -69,11 +69,11 @@ init(This) ->
 
 % throws Exception
 getInstanceForKey(This, AnyType, Key) when is_integer(Key) ->
-        GameKeyEvent = array:get(Key, array:get((get({AnyType, '$class'})):getSourceId(AnyType), get({This, 'ARRAY'}))),
+        GameKeyEvent = array:get(Key, array:get((erlang:get({AnyType, '$class'})):getSourceId(AnyType), erlang:get({This, 'ARRAY'}))),
         GameKeyEvent.
 
 % throws Exception
 getInstanceForInput(This, AnyType, Input) ->
-        GameKeyEvent = array:get((get({Input, '$class'})):getId(Input), array:get((get({AnyType, '$class'})):getSourceId(AnyType), get({This, 'ARRAY'}))),
+        GameKeyEvent = array:get((erlang:get({Input, '$class'})):getId(Input), array:get((erlang:get({AnyType, '$class'})):getSourceId(AnyType), erlang:get({This, 'ARRAY'}))),
         GameKeyEvent.
 

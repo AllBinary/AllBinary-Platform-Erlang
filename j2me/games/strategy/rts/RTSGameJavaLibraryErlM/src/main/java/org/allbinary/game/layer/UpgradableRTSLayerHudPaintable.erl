@@ -29,12 +29,12 @@
     apply('SelectionHudPaintable', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'UpgradableRTSLayerHudPaintable':new()),
+    erlang:put({?MODULE, instance}, 'UpgradableRTSLayerHudPaintable':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'PERCENT'}, "%"),
-    put({This, rtsLayer}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
+    erlang:put({This, 'PERCENT'}, "%"),
+    erlang:put({This, rtsLayer}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
     allbinary_java:init_field(This, costY, 0),
     allbinary_java:init_field(This, costY1, 0),
     allbinary_java:init_field(This, percentCompleteX2, 0),
@@ -43,18 +43,18 @@ init_fields(This) ->
     allbinary_java:init_field(This, charWidth, 0),
     allbinary_java:init_field(This, percentComplete, 0),
     allbinary_java:init_field(This, percentCompleteX, 0),
-    put({This, percentCompleteArray}, (fun(Target_N67141) -> (get({Target_N67141, '$class'})):getZeroCharArray(Target_N67141) end)('CharArrayFactory':getInstance())),
+    erlang:put({This, percentCompleteArray}, (fun(Target_N67141) -> (erlang:get({Target_N67141, '$class'})):getZeroCharArray(Target_N67141) end)('CharArrayFactory':getInstance())),
     allbinary_java:init_field(This, currentTotalDigits, 0),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('UpgradableRTSLayerHudPaintable', instance)).
+        erlang:get(allbinary_java:static_key('UpgradableRTSLayerHudPaintable', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -65,57 +65,57 @@ new() ->
 
 updateMeasurement(This, Graphics) ->
         'SelectionHudPaintable':updateMeasurement(This, Graphics),
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, charHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, charWidth}, 'MyFontProcessor':defaultCharWidth(Font)).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, charHeight}, (erlang:get({Font, '$class'})):getHeight(Font)),
+        erlang:put({This, charWidth}, 'MyFontProcessor':defaultCharWidth(Font)).
 
 update(This) ->
         'SelectionHudPaintable':update(This),
         CommonButtons = 'CommonButtons':getInstance(),
-        put({This, costY}, ((get({This, y}) + get({CommonButtons, 'STANDARD_BUTTON_SIZE'})))),
-        put({This, costY1}, (((get({This, y}) + get({CommonButtons, 'STANDARD_BUTTON_SIZE'})) - get({This, charHeight})))),
-        put({This, percentCompleteX2}, ((get({This, imageX}) + get({CommonButtons, 'STANDARD_BUTTON_SIZE'})) - get({This, charWidth}))),
+        erlang:put({This, costY}, ((erlang:get({This, y}) + erlang:get({CommonButtons, 'STANDARD_BUTTON_SIZE'})))),
+        erlang:put({This, costY1}, (((erlang:get({This, y}) + erlang:get({CommonButtons, 'STANDARD_BUTTON_SIZE'})) - erlang:get({This, charHeight})))),
+        erlang:put({This, percentCompleteX2}, ((erlang:get({This, imageX}) + erlang:get({CommonButtons, 'STANDARD_BUTTON_SIZE'})) - erlang:get({This, charWidth}))),
         DisplayInfoSingleton = 'DisplayInfoSingleton':getInstance(),
-        case ((get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton) > 320) of
+        case ((erlang:get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton) > 320) of
             true ->
-            put({This, rtsLayerCompositePaintableLateInit}, 'UpgradableWideRTSLayerPaintable':new(This));
+            erlang:put({This, rtsLayerCompositePaintableLateInit}, 'UpgradableWideRTSLayerPaintable':new(This));
             false ->
-            put({This, rtsLayerCompositePaintableLateInit}, 'RTSLayerCompositePaintable':new(This))
+            erlang:put({This, rtsLayerCompositePaintableLateInit}, 'RTSLayerCompositePaintable':new(This))
         end.
 
 updateSelectionInfo(This) ->
-        RtsLayer = (get({This, '$class'})):getRtsLayer(This),
-        (get({get({This, rtsLayerCompositePaintableLateInit}), '$class'})):update(get({This, rtsLayerCompositePaintableLateInit}), RtsLayer),
-        (get({This, '$class'})):setAnimationInterface(This, (get({RtsLayer, '$class'})):getVerticleBuildAnimationInterface(RtsLayer)),
-        (get({This, '$class'})):setName(This, (get({RtsLayer, '$class'})):getName(RtsLayer)).
+        RtsLayer = (erlang:get({This, '$class'})):getRtsLayer(This),
+        (fun(Target_N66943) -> (erlang:get({Target_N66943, '$class'})):update(Target_N66943, RtsLayer) end)(erlang:get({This, rtsLayerCompositePaintableLateInit})),
+        (erlang:get({This, '$class'})):setAnimationInterface(This, (erlang:get({RtsLayer, '$class'})):getVerticleBuildAnimationInterface(RtsLayer)),
+        (erlang:get({This, '$class'})):setName(This, (erlang:get({RtsLayer, '$class'})):getName(RtsLayer)).
 
 updateInfo(This) ->
-        RtsLayer = (get({This, '$class'})):getRtsLayer(This),
-        put({This, percentComplete}, (get({RtsLayer, '$class'})):getPercentComplete(RtsLayer)),
-        case (get({This, percentComplete}) < 10) of
+        RtsLayer = (erlang:get({This, '$class'})):getRtsLayer(This),
+        erlang:put({This, percentComplete}, (erlang:get({RtsLayer, '$class'})):getPercentComplete(RtsLayer)),
+        case (erlang:get({This, percentComplete}) < 10) of
             true ->
-            put({This, percentCompleteX}, 32);
+            erlang:put({This, percentCompleteX}, 32);
             false ->
-            case (get({This, percentComplete}) < 100) of
+            case (erlang:get({This, percentComplete}) < 100) of
             true ->
-            put({This, percentCompleteX}, 24);
+            erlang:put({This, percentCompleteX}, 24);
             false ->
-            put({This, percentCompleteX}, 16)
+            erlang:put({This, percentCompleteX}, 16)
         end
         end,
-        put({This, percentCompleteArray}, (fun(Target_N67467) -> (get({Target_N67467, '$class'})):getCharArray(Target_N67467, get({This, percentComplete})) end)((get({This, '$class'})):getPrimitiveLongUtil(This))),
-        put({This, currentTotalDigits}, (fun(Target_N67520) -> (get({Target_N67520, '$class'})):getCurrentTotalDigits(Target_N67520) end)((get({This, '$class'})):getPrimitiveLongUtil(This))).
+        erlang:put({This, percentCompleteArray}, (fun(Target_N67467) -> (erlang:get({Target_N67467, '$class'})):getCharArray(Target_N67467, erlang:get({This, percentComplete})) end)((erlang:get({This, '$class'})):getPrimitiveLongUtil(This))),
+        erlang:put({This, currentTotalDigits}, (fun(Target_N67520) -> (erlang:get({Target_N67520, '$class'})):getCurrentTotalDigits(Target_N67520) end)((erlang:get({This, '$class'})):getPrimitiveLongUtil(This))).
 
 paint(This, Graphics) ->
         'SelectionHudPaintable':paint(This, Graphics),
-        (get({get({This, rtsLayerCompositePaintableLateInit}), '$class'})):paint(get({This, rtsLayerCompositePaintableLateInit}), Graphics),
-        (get({Graphics, '$class'})):drawChars(Graphics, get({This, percentCompleteArray}), 0, get({This, currentTotalDigits}), (get({This, imageX}) + get({This, percentCompleteX})), get({This, costY}), 0),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'PERCENT'}), get({This, percentCompleteX2}), get({This, costY}), 0),
-        (fun(Target_N67799) -> (get({Target_N67799, '$class'})):paintXY(Target_N67799, Graphics, get({This, imageX}), get({This, y})) end)((get({This, '$class'})):getAnimationInterface(This)).
+        (fun(Target_N67610) -> (erlang:get({Target_N67610, '$class'})):paint(Target_N67610, Graphics) end)(erlang:get({This, rtsLayerCompositePaintableLateInit})),
+        (erlang:get({Graphics, '$class'})):drawChars(Graphics, erlang:get({This, percentCompleteArray}), 0, erlang:get({This, currentTotalDigits}), (erlang:get({This, imageX}) + erlang:get({This, percentCompleteX})), erlang:get({This, costY}), 0),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'PERCENT'}), erlang:get({This, percentCompleteX2}), erlang:get({This, costY}), 0),
+        (fun(Target_N67799) -> (erlang:get({Target_N67799, '$class'})):paintXY(Target_N67799, Graphics, erlang:get({This, imageX}), erlang:get({This, y})) end)((erlang:get({This, '$class'})):getAnimationInterface(This)).
 
 setRtsLayer(This, RtsLayer) ->
-        put({This, rtsLayer}, RtsLayer).
+        erlang:put({This, rtsLayer}, RtsLayer).
 
 getRtsLayer(This) ->
-        get({This, rtsLayer}).
+        erlang:get({This, rtsLayer}).
 

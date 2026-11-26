@@ -18,24 +18,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'PROCESSOR'}, 'CpuInfo':new("processor")),
-    put({?MODULE, 'VENDORID'}, 'CpuInfo':new("vendor_id")),
-    put({?MODULE, 'CPUFAMILY'}, 'CpuInfo':new("cpu family")),
-    put({?MODULE, 'MODEL'}, 'CpuInfo':new("model")),
-    put({?MODULE, 'MODELNAME'}, 'CpuInfo':new("model name")),
-    put({?MODULE, 'STEPPING'}, 'CpuInfo':new("stepping")),
-    put({?MODULE, 'CPUMHZ'}, 'CpuInfo':new("cpu MHz")),
-    put({?MODULE, 'CACHESIZE'}, 'CpuInfo':new("cache size")),
-    put({?MODULE, 'FDIVBUG'}, 'CpuInfo':new("fdiv_bug")),
-    put({?MODULE, 'HLTBUG'}, 'CpuInfo':new("hlt_bug")),
-    put({?MODULE, 'F00FBUG'}, 'CpuInfo':new("f00f_bug")),
-    put({?MODULE, 'COMABUG'}, 'CpuInfo':new("coma_bug")),
-    put({?MODULE, 'FPU'}, 'CpuInfo':new("fpu")),
-    put({?MODULE, 'FPUEXCEPTION'}, 'CpuInfo':new("fpu_exception")),
-    put({?MODULE, 'CPUIDLEVEL'}, 'CpuInfo':new("cache size")),
-    put({?MODULE, 'WP'}, 'CpuInfo':new("yes")),
-    put({?MODULE, 'FLAGS'}, 'CpuInfo':new("flags")),
-    put({?MODULE, 'BOGOMIPS'}, 'CpuInfo':new("bogomips")),
+    erlang:put({?MODULE, 'PROCESSOR'}, 'CpuInfo':new("processor")),
+    erlang:put({?MODULE, 'VENDORID'}, 'CpuInfo':new("vendor_id")),
+    erlang:put({?MODULE, 'CPUFAMILY'}, 'CpuInfo':new("cpu family")),
+    erlang:put({?MODULE, 'MODEL'}, 'CpuInfo':new("model")),
+    erlang:put({?MODULE, 'MODELNAME'}, 'CpuInfo':new("model name")),
+    erlang:put({?MODULE, 'STEPPING'}, 'CpuInfo':new("stepping")),
+    erlang:put({?MODULE, 'CPUMHZ'}, 'CpuInfo':new("cpu MHz")),
+    erlang:put({?MODULE, 'CACHESIZE'}, 'CpuInfo':new("cache size")),
+    erlang:put({?MODULE, 'FDIVBUG'}, 'CpuInfo':new("fdiv_bug")),
+    erlang:put({?MODULE, 'HLTBUG'}, 'CpuInfo':new("hlt_bug")),
+    erlang:put({?MODULE, 'F00FBUG'}, 'CpuInfo':new("f00f_bug")),
+    erlang:put({?MODULE, 'COMABUG'}, 'CpuInfo':new("coma_bug")),
+    erlang:put({?MODULE, 'FPU'}, 'CpuInfo':new("fpu")),
+    erlang:put({?MODULE, 'FPUEXCEPTION'}, 'CpuInfo':new("fpu_exception")),
+    erlang:put({?MODULE, 'CPUIDLEVEL'}, 'CpuInfo':new("cache size")),
+    erlang:put({?MODULE, 'WP'}, 'CpuInfo':new("yes")),
+    erlang:put({?MODULE, 'FLAGS'}, 'CpuInfo':new("flags")),
+    erlang:put({?MODULE, 'BOGOMIPS'}, 'CpuInfo':new("bogomips")),
     ok.
 
 init_fields(This) ->
@@ -46,14 +46,14 @@ init_fields(This) ->
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name).
+        erlang:put({This, name}, Name).
 
 toString(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

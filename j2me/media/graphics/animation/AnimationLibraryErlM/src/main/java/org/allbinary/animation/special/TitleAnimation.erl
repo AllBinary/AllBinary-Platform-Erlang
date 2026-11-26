@@ -31,7 +31,7 @@
     apply('SpecialAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, systemWrapper}, 'ABSystemWrapper':getInstance()),
+    erlang:put({This, systemWrapper}, 'ABSystemWrapper':getInstance()),
     allbinary_java:init_field(This, deltaX, 0.0),
     allbinary_java:init_field(This, deltaY, 0.0),
     allbinary_java:init_field(This, deltaZ, 0.0),
@@ -43,8 +43,8 @@ init_fields(This) ->
     allbinary_java:init_field(This, sizeP, 0),
     allbinary_java:init_field(This, y, 0),
     allbinary_java:init_field(This, lastFrameStartTime, 0),
-    put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
-    put({This, 'CLEAR_COLOR'}, get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'})),
+    erlang:put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, 'CLEAR_COLOR'}, erlang:get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'})),
     ok.
 
 
@@ -56,43 +56,43 @@ createAnimation(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6
 new(AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width, AnimationBehavior) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined), (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), (is_tuple(DxArray) orelse DxArray =:= undefined), (is_tuple(DyArray) orelse DyArray =:= undefined), is_integer(Y), is_integer(Width) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width, AnimationBehavior),
     This.
 
 '$init'(This, AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width, AnimationBehavior) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined), (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), (is_tuple(DxArray) orelse DxArray =:= undefined), (is_tuple(DyArray) orelse DyArray =:= undefined), is_integer(Y), is_integer(Width) ->
         'SpecialAnimation':'$init'(This, AnimationBehavior),
         init_fields(This),
-        put({This, lastFrameStartTime}, (get({get({This, systemWrapper}), '$class'})):currentTimeMillis(get({This, systemWrapper}))),
-        put({This, animationInterfaceArray}, AnimationInterfaceArray),
-        put({This, sizeP}, array:size(get({This, animationInterfaceArray}))),
-        put({This, basicColorArray}, BasicColorArray),
-        put({This, dxArray}, DxArray),
-        put({This, dyArray}, DyArray),
-        put({This, y}, Y),
-        put({This, widthP}, Width),
-        (get({This, '$class'})):reset(This).
+        erlang:put({This, lastFrameStartTime}, (fun(Target_N66606) -> (erlang:get({Target_N66606, '$class'})):currentTimeMillis(Target_N66606) end)(erlang:get({This, systemWrapper}))),
+        erlang:put({This, animationInterfaceArray}, AnimationInterfaceArray),
+        erlang:put({This, sizeP}, array:size(erlang:get({This, animationInterfaceArray}))),
+        erlang:put({This, basicColorArray}, BasicColorArray),
+        erlang:put({This, dxArray}, DxArray),
+        erlang:put({This, dyArray}, DyArray),
+        erlang:put({This, y}, Y),
+        erlang:put({This, widthP}, Width),
+        (erlang:get({This, '$class'})):reset(This).
 
 nextFrame(This) ->
-        CurrentTime = (get({get({This, systemWrapper}), '$class'})):currentTimeMillis(get({This, systemWrapper})),
-        TotalTimeElapsed = (CurrentTime - get({This, lastFrameStartTime})),
-        IndexedAnimationBehavior = (get({This, '$class'})):getAnimationBehavior(This),
-        case (TotalTimeElapsed > get({IndexedAnimationBehavior, frameDelayTime})) of
+        CurrentTime = (fun(Target_N67064) -> (erlang:get({Target_N67064, '$class'})):currentTimeMillis(Target_N67064) end)(erlang:get({This, systemWrapper})),
+        TotalTimeElapsed = (CurrentTime - erlang:get({This, lastFrameStartTime})),
+        IndexedAnimationBehavior = (erlang:get({This, '$class'})):getAnimationBehavior(This),
+        case (TotalTimeElapsed > erlang:get({IndexedAnimationBehavior, frameDelayTime})) of
             true ->
-            (get({This, '$class'})):previousFrame(This),
-            put({This, lastFrameStartTime}, CurrentTime);
+            (erlang:get({This, '$class'})):previousFrame(This),
+            erlang:put({This, lastFrameStartTime}, CurrentTime);
             false -> ok
         end,
-        case ((fun(Target_N67300) -> (get({Target_N67300, '$class'})):getFrame(Target_N67300) end)(array:get(0, get({This, animationInterfaceArray}))) =:= 0) of
+        case ((fun(Target_N67300) -> (erlang:get({Target_N67300, '$class'})):getFrame(Target_N67300) end)(array:get(0, erlang:get({This, animationInterfaceArray}))) =:= 0) of
             true ->
-            put({IndexedAnimationBehavior, loopIndex}, get({IndexedAnimationBehavior, loopIndex}) + 1);
+            erlang:put({IndexedAnimationBehavior, loopIndex}, erlang:get({IndexedAnimationBehavior, loopIndex}) + 1);
             false -> ok
         end.
 
 isComplete(This) ->
         try
-        IndexedAnimationBehavior = (get({This, '$class'})):getAnimationBehavior(This),
-        case (((get({IndexedAnimationBehavior, loopTotal}) =:= (-1)) orelse (get({IndexedAnimationBehavior, loopIndex}) < get({IndexedAnimationBehavior, loopTotal}))) orelse ((get({This, '$class'})):getFrame(This) =/= 0)) of
+        IndexedAnimationBehavior = (erlang:get({This, '$class'})):getAnimationBehavior(This),
+        case (((erlang:get({IndexedAnimationBehavior, loopTotal}) =:= (-1)) orelse (erlang:get({IndexedAnimationBehavior, loopIndex}) < erlang:get({IndexedAnimationBehavior, loopTotal}))) orelse ((erlang:get({This, '$class'})):getFrame(This) =/= 0)) of
             true ->
             throw({'$return', false});
             false ->
@@ -109,56 +109,56 @@ getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 getSize(This) ->
-        (fun(Target_N67751) -> (get({Target_N67751, '$class'})):getSize(Target_N67751) end)(array:get(0, get({This, animationInterfaceArray}))).
+        (fun(Target_N67751) -> (erlang:get({Target_N67751, '$class'})):getSize(Target_N67751) end)(array:get(0, erlang:get({This, animationInterfaceArray}))).
 
 getFrame(This) ->
-        (fun(Target_N67819) -> (get({Target_N67819, '$class'})):getFrame(Target_N67819) end)(array:get(0, get({This, animationInterfaceArray}))).
+        (fun(Target_N67819) -> (erlang:get({Target_N67819, '$class'})):getFrame(Target_N67819) end)(array:get(0, erlang:get({This, animationInterfaceArray}))).
 
 setFrame(This, Frame) when is_integer(Frame) ->
         lists:foreach(fun(Index) ->
-            (fun(Target_N67895) -> (get({Target_N67895, '$class'})):setFrame(Target_N67895, Frame) end)(array:get(Index, get({This, animationInterfaceArray})))
-        end, lists:seq(0, get({This, sizeP}) - 1));
+            (fun(Target_N67895) -> (erlang:get({Target_N67895, '$class'})):setFrame(Target_N67895, Frame) end)(array:get(Index, erlang:get({This, animationInterfaceArray})))
+        end, lists:seq(0, erlang:get({This, sizeP}) - 1));
 setFrame(This, Argument1) ->
     'SpecialAnimation':setFrame(This, Argument1).
 
 setLastFrame(This) ->
-        (get({This, '$class'})):setFrame(This, ((get({This, '$class'})):getSize(This) - 1)).
+        (erlang:get({This, '$class'})):setFrame(This, ((erlang:get({This, '$class'})):getSize(This) - 1)).
 
 reset(This) ->
-        (get({This, '$class'})):setLastFrame(This),
-        IndexedAnimationBehavior = ((get({This, '$class'})):getAnimationBehavior(This)),
-        (get({IndexedAnimationBehavior, '$class'})):reset(IndexedAnimationBehavior).
+        (erlang:get({This, '$class'})):setLastFrame(This),
+        IndexedAnimationBehavior = ((erlang:get({This, '$class'})):getAnimationBehavior(This)),
+        (erlang:get({IndexedAnimationBehavior, '$class'})):reset(IndexedAnimationBehavior).
 
 previousFrame(This) ->
         lists:foreach(fun(Index) ->
-            (fun(Target_N68287) -> (get({Target_N68287, '$class'})):previousFrame(Target_N68287) end)(array:get(Index, get({This, animationInterfaceArray})))
-        end, lists:seq(0, get({This, sizeP}) - 1)).
+            (fun(Target_N68287) -> (erlang:get({Target_N68287, '$class'})):previousFrame(Target_N68287) end)(array:get(Index, erlang:get({This, animationInterfaceArray})))
+        end, lists:seq(0, erlang:get({This, sizeP}) - 1)).
 
 paintFrameXY(This, Graphics, Frame, X, Y) when is_integer(Frame), is_integer(X), is_integer(Y) ->
-        (get({This, '$class'})):setFrame(This, Frame),
-        (get({This, '$class'})):paintXY(This, Graphics, X, Y);
+        (erlang:get({This, '$class'})):setFrame(This, Frame),
+        (erlang:get({This, '$class'})):paintXY(This, Graphics, X, Y);
 paintFrameXY(This, Argument1, Argument2, Argument3, Argument4) ->
     'SpecialAnimation':paintFrameXY(This, Argument1, Argument2, Argument3, Argument4).
 
 paintXY(This, Graphics, Ax, Ay) when is_integer(Ax), is_integer(Ay) ->
-        put({local, x}, 0),
-        case (get({This, widthP}) =/= 'Integer':'MIN_VALUE'()) of
+        erlang:put({local, ?MODULE, 'N68662', x}, 0),
+        case (erlang:get({This, widthP}) =/= 'Integer':'MIN_VALUE'()) of
             true ->
-            put({local, x}, (((((get({get({This, displayInfoSingleton}), '$class'})):getLastWidth(get({This, displayInfoSingleton})) - get({This, widthP}))) / 2)));
+            erlang:put({local, ?MODULE, 'N68662', x}, (allbinary_java:divide((((fun(Target_N68766) -> (erlang:get({Target_N68766, '$class'})):getLastWidth(Target_N68766) end)(erlang:get({This, displayInfoSingleton})) - erlang:get({This, widthP}))), 2)));
             false -> ok
         end,
-        put({local, deltaX}, 0),
-        put({local, deltaY}, 0),
+        erlang:put({local, ?MODULE, 'N68662', deltaX}, 0),
+        erlang:put({local, ?MODULE, 'N68662', deltaY}, 0),
         lists:foreach(fun(Index) ->
-            put({local, deltaX}, (array:get(Index, get({This, dxArray})) + get({local, x}))),
-            put({local, deltaY}, (array:get(Index, get({This, dyArray})) + get({This, y}))),
-            case (array:get(Index, get({This, basicColorArray})) =/= get({This, 'CLEAR_COLOR'})) of
+            erlang:put({local, ?MODULE, 'N68662', deltaX}, (array:get(Index, erlang:get({This, dxArray})) + erlang:get({local, ?MODULE, 'N68662', x}))),
+            erlang:put({local, ?MODULE, 'N68662', deltaY}, (array:get(Index, erlang:get({This, dyArray})) + erlang:get({This, y}))),
+            case (array:get(Index, erlang:get({This, basicColorArray})) =/= erlang:get({This, 'CLEAR_COLOR'})) of
                 true ->
-                (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, array:get(Index, get({This, basicColorArray})));
+                (fun(Target_N69026) -> (erlang:get({Target_N69026, '$class'})):setBasicColorP(Target_N69026, Graphics, array:get(Index, erlang:get({This, basicColorArray}))) end)(erlang:get({This, basicSetColorUtil}));
                 false -> ok
             end,
-            (fun(Target_N69086) -> (get({Target_N69086, '$class'})):paintXY(Target_N69086, Graphics, get({local, deltaX}), get({local, deltaY})) end)(array:get(Index, get({This, animationInterfaceArray})))
-        end, lists:seq(0, get({This, sizeP}) - 1));
+            (fun(Target_N69086) -> (erlang:get({Target_N69086, '$class'})):paintXY(Target_N69086, Graphics, erlang:get({local, ?MODULE, 'N68662', deltaX}), erlang:get({local, ?MODULE, 'N68662', deltaY})) end)(array:get(Index, erlang:get({This, animationInterfaceArray})))
+        end, lists:seq(0, erlang:get({This, sizeP}) - 1));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'SpecialAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

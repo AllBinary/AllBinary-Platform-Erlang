@@ -31,22 +31,22 @@ init_fields(This) ->
 new(PaymentGatewayInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PaymentGatewayInterface),
     This.
 
 '$init'(This, PaymentGatewayInterface) ->
     init_fields(This),
-        put({This, paymentGatewayInterface}, PaymentGatewayInterface).
+        erlang:put({This, paymentGatewayInterface}, PaymentGatewayInterface).
 
 % throws Exception
 toHashMap(This) ->
-        (get({get({This, paymentGatewayInterface}), '$class'})):toHashMap(get({This, paymentGatewayInterface}), false).
+        (fun(Target_N65825) -> (erlang:get({Target_N65825, '$class'})):toHashMap(Target_N65825, false) end)(erlang:get({This, paymentGatewayInterface})).
 
 toVector(This) ->
-        (get({get({This, paymentGatewayInterface}), '$class'})):toVector(get({This, paymentGatewayInterface}), false).
+        (fun(Target_N65900) -> (erlang:get({Target_N65900, '$class'})):toVector(Target_N65900, false) end)(erlang:get({This, paymentGatewayInterface})).
 
 % throws Exception
 getKey(This) ->
-        (get({get({This, paymentGatewayInterface}), '$class'})):getKey(get({This, paymentGatewayInterface})).
+        (fun(Target_N65967) -> (erlang:get({Target_N65967, '$class'})):getKey(Target_N65967) end)(erlang:get({This, paymentGatewayInterface})).
 

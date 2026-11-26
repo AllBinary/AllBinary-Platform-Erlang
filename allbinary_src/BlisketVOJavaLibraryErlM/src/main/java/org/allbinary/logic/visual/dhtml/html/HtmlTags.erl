@@ -28,20 +28,20 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, htmlTagVector}, 'BasicArrayListD':new()).
+        erlang:put({This, htmlTagVector}, 'BasicArrayListD':new()).
 
 get(This, Index) when is_integer(Index) ->
-        (get({get({This, htmlTagVector}), '$class'})):get(get({This, htmlTagVector}), Index).
+        (fun(Target_N65766) -> (erlang:get({Target_N65766, '$class'})):get(Target_N65766, Index) end)(erlang:get({This, htmlTagVector})).
 
 add(This, HtmlTag) ->
-        (get({get({This, htmlTagVector}), '$class'})):add(get({This, htmlTagVector}), HtmlTag).
+        (fun(Target_N65855) -> (erlang:get({Target_N65855, '$class'})):add(Target_N65855, HtmlTag) end)(erlang:get({This, htmlTagVector})).
 
 size(This) ->
-        (get({get({This, htmlTagVector}), '$class'})):size(get({This, htmlTagVector})).
+        (fun(Target_N65934) -> (erlang:get({Target_N65934, '$class'})):size(Target_N65934) end)(erlang:get({This, htmlTagVector})).
 

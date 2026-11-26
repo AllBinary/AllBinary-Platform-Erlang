@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'RaceTrackGeographicMapCellTypes':new()),
+    erlang:put({?MODULE, instance}, 'RaceTrackGeographicMapCellTypes':new()),
     ok.
 
 init_fields(This) ->
@@ -34,23 +34,23 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RaceTrackGeographicMapCellTypes', instance)).
+        erlang:get(allbinary_java:static_key('RaceTrackGeographicMapCellTypes', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Bottom Left Turn", 1, 1, 0)),
-        put({This, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Bottom Right Turn", 2, 1, 0)),
-        put({This, 'TOP_LEFT_TURN_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Top Left Turn", 3, 1, 0)),
-        put({This, 'TOP_RIGHT_TURN_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Top Right Turne", 4, 1, 0)),
-        put({This, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Horizontal Straight", 5, 1, 0)),
-        put({This, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Vertical Straight", 6, 1, 0)),
-        put({This, 'START_LINE_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Start Line", 7, 1, 0)),
-        put({This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Finish Line", 8, 1, 0)).
+        erlang:put({This, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Bottom Left Turn", 1, 1, 0)),
+        erlang:put({This, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Bottom Right Turn", 2, 1, 0)),
+        erlang:put({This, 'TOP_LEFT_TURN_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Top Left Turn", 3, 1, 0)),
+        erlang:put({This, 'TOP_RIGHT_TURN_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Top Right Turne", 4, 1, 0)),
+        erlang:put({This, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Horizontal Straight", 5, 1, 0)),
+        erlang:put({This, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Vertical Straight", 6, 1, 0)),
+        erlang:put({This, 'START_LINE_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Start Line", 7, 1, 0)),
+        erlang:put({This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE'}, 'RaceTrackGeographicMapCellType':new("Finish Line", 8, 1, 0)).
 

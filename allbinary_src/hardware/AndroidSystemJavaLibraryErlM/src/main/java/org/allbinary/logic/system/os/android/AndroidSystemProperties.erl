@@ -23,21 +23,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'AndroidSystemProperties':new((fun(Target_N65762) -> (get({Target_N65762, '$class'})):getContext(Target_N65762) end)('ResourceUtil':getInstance()))),
+    erlang:put({?MODULE, 'SINGLETON'}, 'AndroidSystemProperties':new((fun(Target_N65762) -> (erlang:get({Target_N65762, '$class'})):getContext(Target_N65762) end)('ResourceUtil':getInstance()))),
     ok.
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AndroidSystemProperties', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('AndroidSystemProperties', 'SINGLETON')).
 
 new(Context) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Context),
     This.
 
@@ -46,43 +46,43 @@ new(Context) ->
         ok.
 
 getDeviceId(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 getDeviceSoftwareVersion(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getLine1Number(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getNetworkCountryIso(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getNetworkOperator(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getNetworkOperatorName(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getSimCountryIso(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getSimOperator(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getSimOperatorName(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getSimSerialNumber(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getSubscriberId(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getVoiceMailAlphaTag(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getVoiceMailNumber(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+        erlang:get({erlang:get({This, commonStrings}), 'DISABLE'}).
 
 getNetworkType(This) ->
         (-1).
@@ -91,38 +91,38 @@ getPhoneType(This) ->
         (-1).
 
 getBoard(This) ->
-        get(allbinary_java:static_key('Build', 'BOARD')).
+        erlang:get(allbinary_java:static_key('Build', 'BOARD')).
 
 getBrand(This) ->
-        get(allbinary_java:static_key('Build', 'BRAND')).
+        erlang:get(allbinary_java:static_key('Build', 'BRAND')).
 
 getDevice(This) ->
-        get(allbinary_java:static_key('Build', 'DEVICE')).
+        erlang:get(allbinary_java:static_key('Build', 'DEVICE')).
 
 getFingerprint(This) ->
-        get(allbinary_java:static_key('Build', 'FINGERPRINT')).
+        erlang:get(allbinary_java:static_key('Build', 'FINGERPRINT')).
 
 getHost(This) ->
-        get(allbinary_java:static_key('Build', 'HOST')).
+        erlang:get(allbinary_java:static_key('Build', 'HOST')).
 
 getId(This) ->
-        get(allbinary_java:static_key('Build', 'ID')).
+        erlang:get(allbinary_java:static_key('Build', 'ID')).
 
 getModel(This) ->
-        get(allbinary_java:static_key('Build', 'MODEL')).
+        erlang:get(allbinary_java:static_key('Build', 'MODEL')).
 
 getProduct(This) ->
-        get(allbinary_java:static_key('Build', 'PRODUCT')).
+        erlang:get(allbinary_java:static_key('Build', 'PRODUCT')).
 
 getTags(This) ->
-        get(allbinary_java:static_key('Build', 'TAGS')).
+        erlang:get(allbinary_java:static_key('Build', 'TAGS')).
 
 getTime(This) ->
-        get(allbinary_java:static_key('Build', 'TIME')).
+        erlang:get(allbinary_java:static_key('Build', 'TIME')).
 
 getType(This) ->
-        get(allbinary_java:static_key('Build', 'TYPE')).
+        erlang:get(allbinary_java:static_key('Build', 'TYPE')).
 
 getUser(This) ->
-        get(allbinary_java:static_key('Build', 'USER')).
+        erlang:get(allbinary_java:static_key('Build', 'USER')).
 

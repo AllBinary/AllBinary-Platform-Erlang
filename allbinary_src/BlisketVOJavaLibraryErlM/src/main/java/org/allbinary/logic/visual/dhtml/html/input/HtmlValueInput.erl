@@ -24,14 +24,14 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, value, undefined),
-    put({This, 'VALUE'}, "VALUE"),
+    erlang:put({This, 'VALUE'}, "VALUE"),
     ok.
 
 
 new(Before, Type, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Type) orelse Type =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Before, Type, Name, Value, After),
     This.
 
@@ -39,6 +39,6 @@ new(Before, Type, Name, Value, After) when (is_list(Before) orelse Before =:= un
         'HtmlInput':'$init'(This, Before, Type, Name, After),
         init_fields(This),
         StringUtil = 'StringUtil':getInstance(),
-        put({This, value}, get({StringUtil, 'EMPTY_STRING'})),
-        (get({This, '$class'})):addAttribute(This, get({This, 'VALUE'}), Value).
+        erlang:put({This, value}, erlang:get({StringUtil, 'EMPTY_STRING'})),
+        (erlang:get({This, '$class'})):addAttribute(This, erlang:get({This, 'VALUE'}), Value).
 

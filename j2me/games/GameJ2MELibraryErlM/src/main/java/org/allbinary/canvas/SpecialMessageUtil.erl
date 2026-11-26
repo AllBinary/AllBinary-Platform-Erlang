@@ -23,7 +23,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'SpecialMessageUtil':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'SpecialMessageUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,20 +41,20 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SpecialMessageUtil', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('SpecialMessageUtil', 'SINGLETON')).
 
 get(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'Memory':getInfo()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65995) -> (get({Target_N65995, '$class'})):toString(Target_N65995) end)('GameStatisticsFactory':getInstance())),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Option: "),
-        case (fun(Target_N66107) -> (get({Target_N66107, '$class'})):isDefault(Target_N66107, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AUTO_SELECT'})) end)('Features':getInstance()) of
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Memory':getInfo()),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65995) -> (erlang:get({Target_N65995, '$class'})):toString(Target_N65995) end)('GameStatisticsFactory':getInstance())),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Option: "),
+        case (fun(Target_N66107) -> (erlang:get({Target_N66107, '$class'})):isDefault(Target_N66107, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AUTO_SELECT'})) end)('Features':getInstance()) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66245) -> (get({Target_N66245, '$class'})):getName(Target_N66245) end)(get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AUTO_SELECT'})));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66245) -> (erlang:get({Target_N66245, '$class'})):getName(Target_N66245) end)(erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AUTO_SELECT'})));
             false ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66183) -> (get({Target_N66183, '$class'})):getName(Target_N66183) end)(get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_MINIMUM'})))
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66183) -> (erlang:get({Target_N66183, '$class'})):getName(Target_N66183) end)(erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_MINIMUM'})))
         end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

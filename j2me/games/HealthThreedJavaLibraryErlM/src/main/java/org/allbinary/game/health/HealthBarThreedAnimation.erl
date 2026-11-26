@@ -35,72 +35,72 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, rectangle, undefined),
-    put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
-    put({This, object3dProcessor}, (fun(Target_N67382) -> (get({Target_N67382, '$class'})):getInstanceObject3dProcessor(Target_N67382) end)('Object3dProcessorUtil':getInstance())),
+    erlang:put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
+    erlang:put({This, object3dProcessor}, (fun(Target_N67382) -> (erlang:get({Target_N67382, '$class'})):getInstanceObject3dProcessor(Target_N67382) end)('Object3dProcessorUtil':getInstance())),
     ok.
 
 
 new(LayerInterface, Location) when is_integer(Location) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface, Location),
     This.
 
 '$init'(This, LayerInterface, Location) when is_integer(Location) ->
         'HealthBarAnimation':'$init'(This, LayerInterface, Location),
         init_fields(This),
-        put({This, basicColor}, get({get({This, basicColorFactory}), 'GREEN'})),
-        put({This, colorP}, (get({get({This, basicColor}), '$class'})):intValue(get({This, basicColor}))),
-        put({This, rectangle}, 'Rectangle':new(0, 0, 1, 1, get({This, basicColor}))),
-        (get({get({This, rectangle}), '$class'})):setDoubleSidedEnabled(get({This, rectangle}), true),
-        (get({get({This, rectangle}), '$class'})):setNormalsEnabled(get({This, rectangle}), false),
-        (get({get({This, rectangle}), '$class'})):setTexturesEnabled(get({This, rectangle}), false).
+        erlang:put({This, basicColor}, erlang:get({erlang:get({This, basicColorFactory}), 'GREEN'})),
+        erlang:put({This, colorP}, (fun(Target_N66087) -> (erlang:get({Target_N66087, '$class'})):intValue(Target_N66087) end)(erlang:get({This, basicColor}))),
+        erlang:put({This, rectangle}, 'Rectangle':new(0, 0, 1, 1, erlang:get({This, basicColor}))),
+        (fun(Target_N66173) -> (erlang:get({Target_N66173, '$class'})):setDoubleSidedEnabled(Target_N66173, true) end)(erlang:get({This, rectangle})),
+        (fun(Target_N66203) -> (erlang:get({Target_N66203, '$class'})):setNormalsEnabled(Target_N66203, false) end)(erlang:get({This, rectangle})),
+        (fun(Target_N66233) -> (erlang:get({Target_N66233, '$class'})):setTexturesEnabled(Target_N66233, false) end)(erlang:get({This, rectangle})).
 
 updateColor(This) ->
-        ColorBufferList = (fun(Target_N66337) -> (get({Target_N66337, '$class'})):getColor4BufferList(Target_N66337) end)((get({get({This, rectangle}), '$class'})):getVertices(get({This, rectangle}))),
-        Size = (get({ColorBufferList, '$class'})):size(ColorBufferList),
-        put({local, index}, Size),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (get({ColorBufferList, '$class'})):set(ColorBufferList, get({local, index}), get({This, basicColor})),
+        ColorBufferList = (fun(Target_N66337) -> (erlang:get({Target_N66337, '$class'})):getColor4BufferList(Target_N66337) end)((fun(Target_N66344) -> (erlang:get({Target_N66344, '$class'})):getVertices(Target_N66344) end)(erlang:get({This, rectangle}))),
+        Size = (erlang:get({ColorBufferList, '$class'})):size(ColorBufferList),
+        erlang:put({local, ?MODULE, 'N66318', index}, Size),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66318', index}, erlang:get({local, ?MODULE, 'N66318', index}) - 1), erlang:get({local, ?MODULE, 'N66318', index}) end >= 0) of true ->
+            (erlang:get({ColorBufferList, '$class'})):set(ColorBufferList, erlang:get({local, ?MODULE, 'N66318', index}), erlang:get({This, basicColor})),
             Loop();
         false -> ok end end)().
 
 updateSize(This) ->
-        Number3dBufferList = (fun(Target_N66567) -> (get({Target_N66567, '$class'})):getPointsOnFacesNumber3dBufferList(Target_N66567) end)((get({get({This, rectangle}), '$class'})):getVertices(get({This, rectangle}))),
-        Width = get({This, x2}),
-        Height = (get({This, thickness}) * 2),
+        Number3dBufferList = (fun(Target_N66567) -> (erlang:get({Target_N66567, '$class'})):getPointsOnFacesNumber3dBufferList(Target_N66567) end)((fun(Target_N66574) -> (erlang:get({Target_N66574, '$class'})):getVertices(Target_N66574) end)(erlang:get({This, rectangle}))),
+        Width = erlang:get({This, x2}),
+        Height = (erlang:get({This, thickness}) * 2),
         SegsH = 1,
         SegsW = 1,
-        put({local, row}, 0),
-        put({local, col}, 0),
+        erlang:put({local, ?MODULE, 'N66541', row}, 0),
+        erlang:put({local, ?MODULE, 'N66541', col}, 0),
         W = float((Width div SegsW)),
         H = float((Height div SegsH)),
         Width5 = (float(Width) / 2.0),
         Height5 = (float(Height) / 2.0),
-        put({local, index}, 0),
+        erlang:put({local, ?MODULE, 'N66541', index}, 0),
         lists:foreach(fun(Row) ->
             lists:foreach(fun(Col) ->
-                (get({Number3dBufferList, '$class'})):set(Number3dBufferList, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1)), ((float(get({local, col})) * W) - Width5), ((float(get({local, row})) * H) - Height5), 0.0)
+                (erlang:get({Number3dBufferList, '$class'})):set(Number3dBufferList, allbinary_java:first(erlang:get({local, ?MODULE, 'N66541', index}), erlang:put({local, ?MODULE, 'N66541', index}, erlang:get({local, ?MODULE, 'N66541', index}) + 1)), ((float(erlang:get({local, ?MODULE, 'N66541', col})) * W) - Width5), ((float(erlang:get({local, ?MODULE, 'N66541', row})) * H) - Height5), 0.0)
             end, lists:seq(0, SegsW))
         end, lists:seq(0, SegsH)).
 
 onHealthChange(This, NewX2) when is_integer(NewX2) ->
         'HealthBarAnimation':onHealthChange(This, NewX2),
-        (get({This, '$class'})):updateColor(This),
-        (get({This, '$class'})):updateSize(This);
+        (erlang:get({This, '$class'})):updateColor(This),
+        (erlang:get({This, '$class'})):updateSize(This);
 onHealthChange(This, Argument1) ->
     'HealthBarAnimation':onHealthChange(This, Argument1).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         OpenGLESGraphics = Graphics,
-        Gl = (get({OpenGLESGraphics, '$class'})):getGl10(OpenGLESGraphics),
-        ViewPosition = (get({get({This, allbinaryLayer}), '$class'})):getViewPosition(get({This, allbinaryLayer})),
-        PositionNumber3d = (get({get({This, rectangle}), '$class'})):getPosition(get({This, rectangle})),
-        put({PositionNumber3d, x}, (-float((get({ViewPosition, '$class'})):getX(ViewPosition)))),
-        put({PositionNumber3d, z}, (-float((get({ViewPosition, '$class'})):getY(ViewPosition)))),
-        put({PositionNumber3d, y}, ((get({ViewPosition, '$class'})):getZ(ViewPosition) + (get({get({This, allbinaryLayer}), '$class'})):getHeight(get({This, allbinaryLayer})))),
-        (get({get({This, object3dProcessor}), '$class'})):drawObject(get({This, object3dProcessor}), Gl, get({This, rectangle}));
+        Gl = (erlang:get({OpenGLESGraphics, '$class'})):getGl10(OpenGLESGraphics),
+        ViewPosition = (fun(Target_N67551) -> (erlang:get({Target_N67551, '$class'})):getViewPosition(Target_N67551) end)(erlang:get({This, allbinaryLayer})),
+        PositionNumber3d = (fun(Target_N67604) -> (erlang:get({Target_N67604, '$class'})):getPosition(Target_N67604) end)(erlang:get({This, rectangle})),
+        erlang:put({PositionNumber3d, x}, (-float((erlang:get({ViewPosition, '$class'})):getX(ViewPosition)))),
+        erlang:put({PositionNumber3d, z}, (-float((erlang:get({ViewPosition, '$class'})):getY(ViewPosition)))),
+        erlang:put({PositionNumber3d, y}, ((erlang:get({ViewPosition, '$class'})):getZ(ViewPosition) + (fun(Target_N67802) -> (erlang:get({Target_N67802, '$class'})):getHeight(Target_N67802) end)(erlang:get({This, allbinaryLayer})))),
+        (fun(Target_N67827) -> (erlang:get({Target_N67827, '$class'})):drawObject(Target_N67827, Gl, erlang:get({This, rectangle})) end)(erlang:get({This, object3dProcessor}));
 paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
     'HealthBarAnimation':paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4).
 

@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ByteUtil':new()),
+    erlang:put({?MODULE, instance}, 'ByteUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -26,12 +26,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ByteUtil', instance)).
+        erlang:get(allbinary_java:static_key('ByteUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,72 +40,72 @@ new() ->
         ok.
 
 'xor'(This, Array, Mask) when (is_tuple(Array) orelse Array =:= undefined), is_integer(Mask) ->
-        Bytes = array:new(array:size(Array), {default, 0}),
+        erlang:put({local, ?MODULE, 'N65711', bytes}, array:new(array:size(Array), {default, 0})),
         Size = array:size(Array),
-        put({local, index}, 0),
-        put({local, currentByte}, 0),
-        (fun Loop() -> case (get({local, index}) < Size) of true ->
-            put({local, currentByte}, array:get(get({local, index}), Array)),
-            array:set(get({local, index}), ((get({local, currentByte}) bxor Mask)), Bytes),
-            put({local, index}, get({local, index}) + 1),
+        erlang:put({local, ?MODULE, 'N65711', index}, 0),
+        erlang:put({local, ?MODULE, 'N65711', currentByte}, 0),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N65711', index}) < Size) of true ->
+            erlang:put({local, ?MODULE, 'N65711', currentByte}, array:get(erlang:get({local, ?MODULE, 'N65711', index}), Array)),
+            erlang:put({local, ?MODULE, 'N65711', bytes}, array:set(erlang:get({local, ?MODULE, 'N65711', index}), ((erlang:get({local, ?MODULE, 'N65711', currentByte}) bxor Mask)), erlang:get({local, ?MODULE, 'N65711', bytes}))),
+            erlang:put({local, ?MODULE, 'N65711', index}, erlang:get({local, ?MODULE, 'N65711', index}) + 1),
             Loop();
         false -> ok end end)(),
-        Bytes.
+        erlang:get({local, ?MODULE, 'N65711', bytes}).
 
 'not'(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
-        Bytes = array:new(array:size(Array), {default, 0}),
+        erlang:put({local, ?MODULE, 'N66120', bytes}, array:new(array:size(Array), {default, 0})),
         Size = array:size(Array),
-        put({local, index}, 0),
-        (fun Loop() -> case (get({local, index}) < Size) of true ->
-            array:set(get({local, index}), (bnot array:get(get({local, index}), Array)), Bytes),
-            put({local, index}, get({local, index}) + 1),
+        erlang:put({local, ?MODULE, 'N66120', index}, 0),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66120', index}) < Size) of true ->
+            erlang:put({local, ?MODULE, 'N66120', bytes}, array:set(erlang:get({local, ?MODULE, 'N66120', index}), (bnot array:get(erlang:get({local, ?MODULE, 'N66120', index}), Array)), erlang:get({local, ?MODULE, 'N66120', bytes}))),
+            erlang:put({local, ?MODULE, 'N66120', index}, erlang:get({local, ?MODULE, 'N66120', index}) + 1),
             Loop();
         false -> ok end end)(),
-        Bytes.
+        erlang:get({local, ?MODULE, 'N66120', bytes}).
 
 xorByte(This, Array, Index) when (is_tuple(Array) orelse Array =:= undefined), is_integer(Index) ->
-        put({local, mask}, 0),
+        erlang:put({local, ?MODULE, 'N66441', mask}, 0),
         case (Index =:= 0) of
             true ->
-            put({local, mask}, 1);
+            erlang:put({local, ?MODULE, 'N66441', mask}, 1);
             false -> ok
         end,
         case (Index =:= 1) of
             true ->
-            put({local, mask}, 2);
+            erlang:put({local, ?MODULE, 'N66441', mask}, 2);
             false -> ok
         end,
         case (Index =:= 2) of
             true ->
-            put({local, mask}, 4);
+            erlang:put({local, ?MODULE, 'N66441', mask}, 4);
             false -> ok
         end,
         case (Index =:= 3) of
             true ->
-            put({local, mask}, 8);
+            erlang:put({local, ?MODULE, 'N66441', mask}, 8);
             false -> ok
         end,
         case (Index =:= 4) of
             true ->
-            put({local, mask}, 16);
+            erlang:put({local, ?MODULE, 'N66441', mask}, 16);
             false -> ok
         end,
         case (Index =:= 5) of
             true ->
-            put({local, mask}, 32);
+            erlang:put({local, ?MODULE, 'N66441', mask}, 32);
             false -> ok
         end,
         case (Index =:= 6) of
             true ->
-            put({local, mask}, 64);
+            erlang:put({local, ?MODULE, 'N66441', mask}, 64);
             false -> ok
         end,
         case (Index =:= 7) of
             true ->
-            put({local, mask}, (-127));
+            erlang:put({local, ?MODULE, 'N66441', mask}, (-127));
             false -> ok
         end,
-        (get({This, '$class'})):'xor'(This, Array, get({local, mask})).
+        (erlang:get({This, '$class'})):'xor'(This, Array, erlang:get({local, ?MODULE, 'N66441', mask})).
 
 compare(This, NewByteArray, OldByteArray) when (is_tuple(NewByteArray) orelse NewByteArray =:= undefined), (is_tuple(OldByteArray) orelse OldByteArray =:= undefined) ->
         try
@@ -127,17 +127,18 @@ compare(This, NewByteArray, OldByteArray) when (is_tuple(NewByteArray) orelse Ne
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 compareWithStats(This, NewByteArray, NewSize, OldByteArray, Stats) when (is_tuple(NewByteArray) orelse NewByteArray =:= undefined), is_integer(NewSize), (is_tuple(OldByteArray) orelse OldByteArray =:= undefined), (is_tuple(Stats) orelse Stats =:= undefined) ->
+        erlang:put({local, ?MODULE, 'N67252', stats}, Stats),
         try
         case (NewSize =/= array:size(OldByteArray)) of
             true ->
-            array:set(0, (-1), Stats),
-            array:set(2, NewSize, Stats),
-            array:set(3, array:size(OldByteArray), Stats),
+            erlang:put({local, ?MODULE, 'N67252', stats}, array:set(0, (-1), erlang:get({local, ?MODULE, 'N67252', stats}))),
+            erlang:put({local, ?MODULE, 'N67252', stats}, array:set(2, NewSize, erlang:get({local, ?MODULE, 'N67252', stats}))),
+            erlang:put({local, ?MODULE, 'N67252', stats}, array:set(3, array:size(OldByteArray), erlang:get({local, ?MODULE, 'N67252', stats}))),
             throw({'$return', false});
             false ->
-            array:set(0, NewSize, Stats)
+            erlang:put({local, ?MODULE, 'N67252', stats}, array:set(0, NewSize, erlang:get({local, ?MODULE, 'N67252', stats})))
         end,
-        array:set(1, 0, Stats),
+        erlang:put({local, ?MODULE, 'N67252', stats}, array:set(1, 0, erlang:get({local, ?MODULE, 'N67252', stats}))),
         Size = NewSize,
         lists:foreach(fun(Index) ->
             case (array:get(Index, NewByteArray) =/= array:get(Index, OldByteArray)) of
@@ -145,7 +146,7 @@ compareWithStats(This, NewByteArray, NewSize, OldByteArray, Stats) when (is_tupl
                 throw({'$return', false});
                 false -> ok
             end,
-            array:set(1, array:get(1, Stats) + 1, Stats)
+            erlang:put({local, ?MODULE, 'N67252', stats}, array:set(1, array:get(1, erlang:get({local, ?MODULE, 'N67252', stats})) + 1, erlang:get({local, ?MODULE, 'N67252', stats})))
         end, lists:seq(0, Size - 1)),
         true
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

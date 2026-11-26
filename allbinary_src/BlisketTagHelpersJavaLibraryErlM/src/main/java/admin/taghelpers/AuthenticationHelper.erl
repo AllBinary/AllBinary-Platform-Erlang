@@ -44,7 +44,7 @@
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, weblisketSession, undefined),
     allbinary_java:init_field(This, authenticated, undefined),
     allbinary_java:init_field(This, sessionUserName, undefined),
@@ -57,34 +57,34 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
-        '$init'(This, HashMap, (get({PageContext, '$class'})):getRequest(PageContext))
+        '$init'(This, HashMap, (erlang:get({PageContext, '$class'})):getRequest(PageContext))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 % throws Exception
 getFormData(This) ->
-        put({This, authenticated}, (get({get({This, weblisketSession}), '$class'})):getAuthentication(get({This, weblisketSession}))),
-        put({This, sessionUserName}, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))),
-        put({This, role}, (get({get({This, weblisketSession}), '$class'})):getRole(get({This, weblisketSession}))),
-        put({This, attemptsInteger}, (get({get({This, weblisketSession}), '$class'})):getAttempts(get({This, weblisketSession}))),
-        put({This, timeout}, (get({get({This, weblisketSession}), '$class'})):getTimeout(get({This, weblisketSession}))).
+        erlang:put({This, authenticated}, (fun(Target_N66915) -> (erlang:get({Target_N66915, '$class'})):getAuthentication(Target_N66915) end)(erlang:get({This, weblisketSession}))),
+        erlang:put({This, sessionUserName}, (fun(Target_N66954) -> (erlang:get({Target_N66954, '$class'})):getUserName(Target_N66954) end)(erlang:get({This, weblisketSession}))),
+        erlang:put({This, role}, (fun(Target_N66993) -> (erlang:get({Target_N66993, '$class'})):getRole(Target_N66993) end)(erlang:get({This, weblisketSession}))),
+        erlang:put({This, attemptsInteger}, (fun(Target_N67032) -> (erlang:get({Target_N67032, '$class'})):getAttempts(Target_N67032) end)(erlang:get({This, weblisketSession}))),
+        erlang:put({This, timeout}, (fun(Target_N67071) -> (erlang:get({Target_N67071, '$class'})):getTimeout(Target_N67071) end)(erlang:get({This, weblisketSession}))).
 
 % throws Exception
 invalidateSession(This) ->
         try
         try
-            (get({get({This, weblisketSession}), '$class'})):clear(get({This, weblisketSession})),
-            throw({'$return', get(allbinary_java:static_key('TagSupport', 'EVAL_BODY_INCLUDE'))})
+            (fun(Target_N67139) -> (erlang:get({Target_N67139, '$class'})):clear(Target_N67139) end)(erlang:get({This, weblisketSession})),
+            throw({'$return', erlang:get(allbinary_java:static_key('TagSupport', 'EVAL_BODY_INCLUDE'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67213) -> (get({Target_N67213, '$class'})):contains(Target_N67213, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67213) -> (erlang:get({Target_N67213, '$class'})):contains(Target_N67213, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "invalidateSession()", E);
+                (fun(Target_N67272) -> (erlang:get({Target_N67272, '$class'})):put(Target_N67272, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "invalidateSession()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -93,63 +93,63 @@ invalidateSession(This) ->
 
 isSessionOld(This) ->
         try
-        case (get({This, role}) =/= undefined) of
+        case (erlang:get({This, role}) =/= undefined) of
             true ->
-            TimeCreated = (get({get({This, weblisketSession}), '$class'})):getCreationTime(get({This, weblisketSession})),
-            SessionTimout = (get({get({This, role}), '$class'})):getSessionTimeout(get({This, role})),
+            TimeCreated = (fun(Target_N67546) -> (erlang:get({Target_N67546, '$class'})):getCreationTime(Target_N67546) end)(erlang:get({This, weblisketSession})),
+            SessionTimout = (fun(Target_N67588) -> (erlang:get({Target_N67588, '$class'})):getSessionTimeout(Target_N67588) end)(erlang:get({This, role})),
             Calendar = 'JavaCalendar':getInstance(),
-            TimeFirst = ((get({Calendar, '$class'})):getTimeInMillis(Calendar) - SessionTimout),
+            TimeFirst = ((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar) - SessionTimout),
             case (TimeFirst > TimeCreated) of
                 true ->
-                case (fun(Target_N67746) -> (get({Target_N67746, '$class'})):contains(Target_N67746, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67746) -> (erlang:get({Target_N67746, '$class'})):contains(Target_N67746, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     StringBuffer = 'StringMaker':new(),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Session Is Old - Timeout: "),
-                    (get({StringBuffer, '$class'})):appendlong(StringBuffer, SessionTimout),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " Eval: "),
-                    (get({StringBuffer, '$class'})):appendlong(StringBuffer, TimeFirst),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " > "),
-                    (get({StringBuffer, '$class'})):appendlong(StringBuffer, TimeCreated),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "isSessionOld()");
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Session Is Old - Timeout: "),
+                    (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, SessionTimout),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Eval: "),
+                    (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, TimeFirst),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " > "),
+                    (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, TimeCreated),
+                    (fun(Target_N68018) -> (erlang:get({Target_N68018, '$class'})):putF(Target_N68018, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "isSessionOld()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', true});
                 false -> ok
             end;
             false ->
-            case (fun(Target_N67432) -> (get({Target_N67432, '$class'})):contains(Target_N67432, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67432) -> (erlang:get({Target_N67432, '$class'})):contains(Target_N67432, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Role Is Not In Session", This, "isSessionOld()");
+                (fun(Target_N67491) -> (erlang:get({Target_N67491, '$class'})):putF(Target_N67491, "Role Is Not In Session", This, "isSessionOld()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end,
-        (get({This, '$class'})):isRarelyUsedSession(This)
+        (erlang:get({This, '$class'})):isRarelyUsedSession(This)
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isRarelyUsedSession(This) ->
-        case (get({This, role}) =/= undefined) of
+        case (erlang:get({This, role}) =/= undefined) of
             true ->
-            TimeCreated = (get({get({This, weblisketSession}), '$class'})):getCreationTime(get({This, weblisketSession})),
-            LastAccess = (get({get({This, weblisketSession}), '$class'})):getLastAccessedTime(get({This, weblisketSession})),
-            InactivityAllowed = (get({get({This, role}), '$class'})):getSessionInactivityTimeout(get({This, role})),
+            TimeCreated = (fun(Target_N68282) -> (erlang:get({Target_N68282, '$class'})):getCreationTime(Target_N68282) end)(erlang:get({This, weblisketSession})),
+            LastAccess = (fun(Target_N68324) -> (erlang:get({Target_N68324, '$class'})):getLastAccessedTime(Target_N68324) end)(erlang:get({This, weblisketSession})),
+            InactivityAllowed = (fun(Target_N68366) -> (erlang:get({Target_N68366, '$class'})):getSessionInactivityTimeout(Target_N68366) end)(erlang:get({This, role})),
             Calendar = 'JavaCalendar':getInstance(),
-            TimeFirst = ((get({Calendar, '$class'})):getTimeInMillis(Calendar) - LastAccess),
-            case (fun(Target_N68495) -> (get({Target_N68495, '$class'})):contains(Target_N68495, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            TimeFirst = ((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar) - LastAccess),
+            case (fun(Target_N68495) -> (erlang:get({Target_N68495, '$class'})):contains(Target_N68495, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Session Is Rarely Used - Timeout: "),
-                (get({StringBuffer, '$class'})):appendlong(StringBuffer, LastAccess),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Eval: "),
-                (get({StringBuffer, '$class'})):appendlong(StringBuffer, TimeFirst),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " > "),
-                (get({StringBuffer, '$class'})):appendlong(StringBuffer, InactivityAllowed),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "isRarelyUsedSession()");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Session Is Rarely Used - Timeout: "),
+                (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, LastAccess),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Eval: "),
+                (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, TimeFirst),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " > "),
+                (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, InactivityAllowed),
+                (fun(Target_N68767) -> (erlang:get({Target_N68767, '$class'})):putF(Target_N68767, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "isRarelyUsedSession()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end;
             false ->
-            case (fun(Target_N68168) -> (get({Target_N68168, '$class'})):contains(Target_N68168, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68168) -> (erlang:get({Target_N68168, '$class'})):contains(Target_N68168, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Role Is Not In Session", This, "isRarelyUsedSession()");
+                (fun(Target_N68227) -> (erlang:get({Target_N68227, '$class'})):putF(Target_N68227, "Role Is Not In Session", This, "isRarelyUsedSession()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end,
@@ -159,13 +159,13 @@ validRole(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Trying New login<p/>"),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Trying New login<p/>"),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to set valid role",
-            case (fun(Target_N69017) -> (get({Target_N69017, '$class'})):contains(Target_N69017, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69017) -> (erlang:get({Target_N69017, '$class'})):contains(Target_N69017, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "validRole()", E);
+                (fun(Target_N69076) -> (erlang:get({Target_N69076, '$class'})):put(Target_N69076, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "validRole()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -175,16 +175,16 @@ validRole(This) ->
 invalidRole(This) ->
         try
         try
-            (get({get({This, weblisketSession}), '$class'})):setAuthenticated(get({This, weblisketSession}), false),
+            (fun(Target_N69211) -> (erlang:get({Target_N69211, '$class'})):setAuthenticated(Target_N69211, false) end)(erlang:get({This, weblisketSession})),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Sorry your username and password is invalid on this page. "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Trying New login<p/>"),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Sorry your username and password is invalid on this page. "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Trying New login<p/>"),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to set role invalid",
-            case (fun(Target_N69397) -> (get({Target_N69397, '$class'})):contains(Target_N69397, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69397) -> (erlang:get({Target_N69397, '$class'})):contains(Target_N69397, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "invalidRole()", E);
+                (fun(Target_N69456) -> (erlang:get({Target_N69456, '$class'})):put(Target_N69456, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "invalidRole()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -194,7 +194,7 @@ invalidRole(This) ->
 % throws Exception
 isAuthenticated(This) ->
         try
-        case (fun(Target_N69583) -> (get({Target_N69583, '$class'})):getFromString(Target_N69583, get({This, authenticated})) end)('BooleanUtil':getInstance()) of
+        case (fun(Target_N69583) -> (erlang:get({Target_N69583, '$class'})):getFromString(Target_N69583, erlang:get({This, authenticated})) end)('BooleanUtil':getInstance()) of
             true ->
             throw({'$return', true});
             false ->
@@ -205,24 +205,24 @@ isAuthenticated(This) ->
 isAuthenticationSessionValid(This, Roles) ->
         try
         try
-            case (get({This, role}) =/= undefined) of
+            case (erlang:get({This, role}) =/= undefined) of
                 true ->
-                case (get({This, '$class'})):isAuthenticated(This) of
+                case (erlang:get({This, '$class'})):isAuthenticated(This) of
                     true ->
-                    case (get({This, sessionUserName}) =/= undefined) of
+                    case (erlang:get({This, sessionUserName}) =/= undefined) of
                         true ->
-                        BasicUserRole = (get({get({This, role}), '$class'})):getBasicUserRole(get({This, role})),
-                        BasicUserRoleArray = (get({Roles, '$class'})):toArray(Roles),
+                        BasicUserRole = (fun(Target_N69887) -> (erlang:get({Target_N69887, '$class'})):getBasicUserRole(Target_N69887) end)(erlang:get({This, role})),
+                        BasicUserRoleArray = (erlang:get({Roles, '$class'})):toArray(Roles),
                         Size = array:size(BasicUserRoleArray),
                         lists:foreach(fun(Index) ->
                             MustBeOfRole = array:get(Index, BasicUserRoleArray),
-                            case (get({BasicUserRole, '$class'})):equals(BasicUserRole, MustBeOfRole) of
+                            case (erlang:get({BasicUserRole, '$class'})):equals(BasicUserRole, MustBeOfRole) of
                                 true ->
-                                case (get({BasicUserRole, '$class'})):equals(BasicUserRole, get({'UserRoleFactory':getInstance(), 'CUSTOMER'})) of
+                                case (erlang:get({BasicUserRole, '$class'})):equals(BasicUserRole, erlang:get({'UserRoleFactory':getInstance(), 'CUSTOMER'})) of
                                     true ->
                                     UserEntityInterface = 'UserEntityFactory':getInstance(),
-                                    UserInterface = (get({UserEntityInterface, '$class'})):getUser(UserEntityInterface, get({This, sessionUserName})),
-                                    case (not (fun(Target_N70283) -> (get({Target_N70283, '$class'})):booleanValue(Target_N70283) end)((get({UserInterface, '$class'})):isSessionValid(UserInterface))) of
+                                    UserInterface = (erlang:get({UserEntityInterface, '$class'})):getUser(UserEntityInterface, erlang:get({This, sessionUserName})),
+                                    case (not (fun(Target_N70283) -> (erlang:get({Target_N70283, '$class'})):booleanValue(Target_N70283) end)((erlang:get({UserInterface, '$class'})):isSessionValid(UserInterface))) of
                                         true ->
                                         throw({'$return', false});
                                         false -> ok
@@ -239,17 +239,17 @@ isAuthenticationSessionValid(This, Roles) ->
                     false -> ok
                 end;
                 false ->
-                case (fun(Target_N69727) -> (get({Target_N69727, '$class'})):contains(Target_N69727, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N69727) -> (erlang:get({Target_N69727, '$class'})):contains(Target_N69727, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Role Is Not In Session", This, "isAuthenticationSessionValid()");
+                    (fun(Target_N69786) -> (erlang:get({Target_N69786, '$class'})):putF(Target_N69786, "Role Is Not In Session", This, "isAuthenticationSessionValid()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end
             end,
             throw({'$return', false})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N70496) -> (get({Target_N70496, '$class'})):contains(Target_N70496, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70496) -> (erlang:get({Target_N70496, '$class'})):contains(Target_N70496, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "isAuthenticatedSessionValid()", E);
+                (fun(Target_N70555) -> (erlang:get({Target_N70555, '$class'})):put(Target_N70555, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "isAuthenticatedSessionValid()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -257,47 +257,47 @@ isAuthenticationSessionValid(This, Roles) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 nextAttempt(This) ->
-        case ((get({This, attemptsInteger}) =/= undefined) andalso ((get({get({This, attemptsInteger}), '$class'})):intValue(get({This, attemptsInteger})) > 0)) of
+        case ((erlang:get({This, attemptsInteger}) =/= undefined) andalso ((fun(Target_N70737) -> (erlang:get({Target_N70737, '$class'})):intValue(Target_N70737) end)(erlang:get({This, attemptsInteger})) > 0)) of
             true ->
-            (get({get({This, weblisketSession}), '$class'})):setAttempts(get({This, weblisketSession}), ((get({get({This, attemptsInteger}), '$class'})):intValue(get({This, attemptsInteger})) + 1));
+            (fun(Target_N70822) -> (erlang:get({Target_N70822, '$class'})):setAttempts(Target_N70822, ((fun(Target_N70859) -> (erlang:get({Target_N70859, '$class'})):intValue(Target_N70859) end)(erlang:get({This, attemptsInteger})) + 1)) end)(erlang:get({This, weblisketSession}));
             false ->
-            (get({get({This, weblisketSession}), '$class'})):setAttempts(get({This, weblisketSession}), 1)
+            (fun(Target_N70770) -> (erlang:get({Target_N70770, '$class'})):setAttempts(Target_N70770, 1) end)(erlang:get({This, weblisketSession}))
         end.
 
 processIfNewLogin(This, UserName, Password) when (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
         try
         try
-            case (fun(Target_N70927) -> (get({Target_N70927, '$class'})):contains(Target_N70927, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70927) -> (erlang:get({Target_N70927, '$class'})):contains(Target_N70927, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Starting: ", UserName]), This, "processIfNewLogin()");
+                (fun(Target_N70986) -> (erlang:get({Target_N70986, '$class'})):putF(Target_N70986, allbinary_java:string_concat(["Starting: ", UserName]), This, "processIfNewLogin()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            case ((((UserName =/= undefined) andalso ((get({UserName, '$class'})):compareTo(UserName, get({'StringUtil':getInstance(), 'EMPTY_STRING'})) =/= 0)) andalso (Password =/= undefined)) andalso ((get({Password, '$class'})):compareTo(Password, get({'StringUtil':getInstance(), 'EMPTY_STRING'})) =/= 0)) of
+            case ((((UserName =/= undefined) andalso ((erlang:get({UserName, '$class'})):compareTo(UserName, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})) =/= 0)) andalso (Password =/= undefined)) andalso ((erlang:get({Password, '$class'})):compareTo(Password, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})) =/= 0)) of
                 true ->
-                put({local, login}, undefined),
+                erlang:put({local, ?MODULE, 'N70908', login}, undefined),
                 UserEntityInterface = 'UserEntityFactory':getInstance(),
-                put({local, login}, (get({UserEntityInterface, '$class'})):login(UserEntityInterface, UserName, Password)),
-                case ((get({get({local, login}), '$class'})):compareTo(get({local, login}), get(allbinary_java:static_key('GLOBALS2', 'LOGINSUCCESS'))) =:= 0) of
+                erlang:put({local, ?MODULE, 'N70908', login}, (erlang:get({UserEntityInterface, '$class'})):login(UserEntityInterface, UserName, Password)),
+                case ((fun(Target_N71328) -> (erlang:get({Target_N71328, '$class'})):compareTo(Target_N71328, erlang:get(allbinary_java:static_key('GLOBALS2', 'LOGINSUCCESS'))) end)(erlang:get({local, ?MODULE, 'N70908', login})) =:= 0) of
                     true ->
-                    UserInterface = (get({UserEntityInterface, '$class'})):getUser(UserEntityInterface, UserName),
-                    case (fun(Target_N71430) -> (get({Target_N71430, '$class'})):booleanValue(Target_N71430) end)((get({UserInterface, '$class'})):isSessionValid(UserInterface)) of
+                    UserInterface = (erlang:get({UserEntityInterface, '$class'})):getUser(UserEntityInterface, UserName),
+                    case (fun(Target_N71430) -> (erlang:get({Target_N71430, '$class'})):booleanValue(Target_N71430) end)((erlang:get({UserInterface, '$class'})):isSessionValid(UserInterface)) of
                         true ->
-                        (get({get({This, weblisketSession}), '$class'})):setAttempts(get({This, weblisketSession}), 0),
+                        (fun(Target_N71462) -> (erlang:get({Target_N71462, '$class'})):setAttempts(Target_N71462, 0) end)(erlang:get({This, weblisketSession})),
                         throw({'$return', true});
                         false -> ok
                     end;
                     false -> ok
                 end,
-                (get({This, '$class'})):nextAttempt(This),
+                (erlang:get({This, '$class'})):nextAttempt(This),
                 throw({'$return', false});
                 false -> ok
             end,
-            (get({This, '$class'})):nextAttempt(This),
+            (erlang:get({This, '$class'})):nextAttempt(This),
             throw({'$return', false})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N71622) -> (get({Target_N71622, '$class'})):contains(Target_N71622, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N71622) -> (erlang:get({Target_N71622, '$class'})):contains(Target_N71622, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "processIfNewLogin()", E);
+                (fun(Target_N71681) -> (erlang:get({Target_N71681, '$class'})):put(Target_N71681, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "processIfNewLogin()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -309,20 +309,20 @@ processIfNewLogin(This, Argument1, Argument2) ->
 processInvalidation(This) ->
         try
         try
-            case (fun(Target_N71861) -> (get({Target_N71861, '$class'})):getFromString(Target_N71861, get({This, timeout})) end)('BooleanUtil':getInstance()) of
+            case (fun(Target_N71861) -> (erlang:get({Target_N71861, '$class'})):getFromString(Target_N71861, erlang:get({This, timeout})) end)('BooleanUtil':getInstance()) of
                 true ->
-                (get({This, '$class'})):invalidateSession(This),
+                (erlang:get({This, '$class'})):invalidateSession(This),
                 throw({'$return', true});
                 false -> ok
             end,
             begin
-                (get({get({This, weblisketSession}), '$class'})):setTimeout(get({This, weblisketSession}), get({'BooleanFactory':getInstance(), 'TRUE_STRING'})),
+                (fun(Target_N71950) -> (erlang:get({Target_N71950, '$class'})):setTimeout(Target_N71950, erlang:get({'BooleanFactory':getInstance(), 'TRUE_STRING'})) end)(erlang:get({This, weblisketSession})),
                 throw({'$return', false})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N72034) -> (get({Target_N72034, '$class'})):contains(Target_N72034, get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N72034) -> (erlang:get({Target_N72034, '$class'})):contains(Target_N72034, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATIONERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "processInvalidation()", E);
+                (fun(Target_N72093) -> (erlang:get({Target_N72093, '$class'})):put(Target_N72093, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "processInvalidation()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -333,37 +333,37 @@ outputSessionInfo(This) ->
         try
         try
             Calendar = 'JavaCalendar':getInstance(),
-            TimeCreated = (get({get({This, weblisketSession}), '$class'})):getCreationTime(get({This, weblisketSession})),
+            TimeCreated = (fun(Target_N72287) -> (erlang:get({Target_N72287, '$class'})):getCreationTime(Target_N72287) end)(erlang:get({This, weblisketSession})),
             StringBuffer = 'StringMaker':new(),
-            LastAccess = (get({get({This, weblisketSession}), '$class'})):getLastAccessedTime(get({This, weblisketSession})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Time Since Last Access: ", (((get({Calendar, '$class'})):getTimeInMillis(Calendar) - LastAccess))]), "<br/>\n"])),
-            case (get({This, role}) =/= undefined) of
+            LastAccess = (fun(Target_N72368) -> (erlang:get({Target_N72368, '$class'})):getLastAccessedTime(Target_N72368) end)(erlang:get({This, weblisketSession})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Time Since Last Access: ", (((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar) - LastAccess))]), "<br/>\n"])),
+            case (erlang:get({This, role}) =/= undefined) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Auth: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, authenticated})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " UserName: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, sessionUserName})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Role: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, role}), '$class'})):toString(get({This, role}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "<br/>\n"),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Time Left: "),
-                (get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((((get({get({This, role}), '$class'})):getSessionTimeout(get({This, role})) - (((get({Calendar, '$class'})):getTimeInMillis(Calendar) - TimeCreated)))))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "<br/>\n"),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Inactivity Time Allowed: "),
-                (get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((get({get({This, role}), '$class'})):getSessionTimeout(get({This, role})))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "<br/>\n"),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Inactivity Time Allowed: "),
-                (get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((get({get({This, role}), '$class'})):getSessionInactivityTimeout(get({This, role})))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "<br/>\n");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Auth: "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, authenticated})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " UserName: "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, sessionUserName})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Role: "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72703) -> (erlang:get({Target_N72703, '$class'})):toString(Target_N72703) end)(erlang:get({This, role}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br/>\n"),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Time Left: "),
+                (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((((fun(Target_N72810) -> (erlang:get({Target_N72810, '$class'})):getSessionTimeout(Target_N72810) end)(erlang:get({This, role})) - (((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar) - TimeCreated)))))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br/>\n"),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Inactivity Time Allowed: "),
+                (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((fun(Target_N72941) -> (erlang:get({Target_N72941, '$class'})):getSessionTimeout(Target_N72941) end)(erlang:get({This, role})))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br/>\n"),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Inactivity Time Allowed: "),
+                (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((fun(Target_N73037) -> (erlang:get({Target_N73037, '$class'})):getSessionInactivityTimeout(Target_N73037) end)(erlang:get({This, role})))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br/>\n");
                 false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Role Is Not Set<br/>\n")
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Role Is Not Set<br/>\n")
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', "Error"})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getRole(This) ->
-        get({This, role}).
+        erlang:get({This, role}).
 

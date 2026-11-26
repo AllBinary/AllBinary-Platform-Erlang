@@ -28,31 +28,31 @@
     apply('AllBinaryGameLayerManager', Function, Arguments).
 
 init_fields(This) ->
-    put({This, geographicMapInterfaceArray}, get(allbinary_java:static_key('BasicGeographicMap', 'NULL_BASIC_GEOGRAPHIC_MAP_ARRAY'))),
-    put({This, cachedGeographicMapCellTypes}, get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY'))),
+    erlang:put({This, geographicMapInterfaceArray}, erlang:get(allbinary_java:static_key('BasicGeographicMap', 'NULL_BASIC_GEOGRAPHIC_MAP_ARRAY'))),
+    erlang:put({This, cachedGeographicMapCellTypes}, erlang:get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY'))),
     ok.
 
 
 new(GameInfo) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameInfo),
     This.
 
 '$init'(This, GameInfo) ->
-        'AllBinaryGameLayerManager':'$init'(This, get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'}), GameInfo),
+        'AllBinaryGameLayerManager':'$init'(This, erlang:get({'BasicColorFactory':getInstance(), 'BLACK'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}), GameInfo),
         init_fields(This).
 
 getGeographicMapInterface(This) ->
-        get({This, geographicMapInterfaceArray}).
+        erlang:get({This, geographicMapInterfaceArray}).
 
 setGeographicMapInterface(This, GeographicMapInterfaceArray) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined) ->
-        put({This, geographicMapInterfaceArray}, GeographicMapInterfaceArray),
-        put({This, cachedGeographicMapCellTypes}, array:new(array:size(get({This, geographicMapInterfaceArray})), {default, undefined}));
+        erlang:put({This, geographicMapInterfaceArray}, GeographicMapInterfaceArray),
+        erlang:put({This, cachedGeographicMapCellTypes}, array:new(array:size(erlang:get({This, geographicMapInterfaceArray})), {default, undefined}));
 setGeographicMapInterface(This, Argument1) ->
     'AllBinaryGameLayerManager':setGeographicMapInterface(This, Argument1).
 
 geographicMapCellTypeArray(This) ->
-        get({This, cachedGeographicMapCellTypes}).
+        erlang:get({This, cachedGeographicMapCellTypes}).
 

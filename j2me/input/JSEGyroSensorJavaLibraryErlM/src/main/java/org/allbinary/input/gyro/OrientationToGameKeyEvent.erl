@@ -22,31 +22,31 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, allBinaryGyroSensor, undefined),
-    put({This, 'MIN'}, 15),
+    erlang:put({This, 'MIN'}, 15),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        case (fun(Target_N65758) -> (get({Target_N65758, '$class'})):isFeature(Target_N65758, get({'SensorFeatureFactory':getInstance(), 'NO_ORIENTATION'})) end)('Features':getInstance()) of
+        case (fun(Target_N65758) -> (erlang:get({Target_N65758, '$class'})):isFeature(Target_N65758, erlang:get({'SensorFeatureFactory':getInstance(), 'NO_ORIENTATION'})) end)('Features':getInstance()) of
             true ->
-            put({This, allBinaryGyroSensor}, 'NoGyroSensor':new());
+            erlang:put({This, allBinaryGyroSensor}, 'NoGyroSensor':new());
             false ->
             erlang:error({'Exception', "Not Such Feature"})
         end.
 
 setAllBinaryGyroSensor(This, AllBinaryGyroSensor) ->
-        put({This, allBinaryGyroSensor}, AllBinaryGyroSensor).
+        erlang:put({This, allBinaryGyroSensor}, AllBinaryGyroSensor).
 
 getAllBinaryGyroSensor(This) ->
-        get({This, allBinaryGyroSensor}).
+        erlang:get({This, allBinaryGyroSensor}).
 
 % throws Exception
 process(This) ->

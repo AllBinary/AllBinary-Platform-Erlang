@@ -24,27 +24,27 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, touchButtonRecognizer, undefined),
-    put({This, touchButtonProcessing}, false),
+    erlang:put({This, touchButtonProcessing}, false),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'MotionRecognizer':'$init'(This),
     init_fields(This),
-        put({This, touchButtonRecognizer}, 'TouchButtonRecognizer':new()).
+        erlang:put({This, touchButtonRecognizer}, 'TouchButtonRecognizer':new()).
 
 % throws Exception
 processStartMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_integer(Y), is_integer(DeviceId), is_integer(Modifiers) ->
-        case (get({get({This, touchButtonRecognizer}), '$class'})):pressTouchButtonInput(get({This, touchButtonRecognizer}), X, Y, DeviceId) of
+        case (fun(Target_N65762) -> (erlang:get({Target_N65762, '$class'})):pressTouchButtonInput(Target_N65762, X, Y, DeviceId) end)(erlang:get({This, touchButtonRecognizer})) of
             true ->
-            put({This, touchButtonProcessing}, true);
+            erlang:put({This, touchButtonProcessing}, true);
             false -> ok
         end;
 processStartMotionEvent(This, Argument1, Argument2, Argument3, Argument4) ->
@@ -53,12 +53,12 @@ processStartMotionEvent(This, Argument1, Argument2, Argument3, Argument4) ->
 % throws Exception
 processEndMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_integer(Y), is_integer(DeviceId), is_integer(Modifiers) ->
         try
-        case get({This, touchButtonProcessing}) of
+        case erlang:get({This, touchButtonProcessing}) of
             true ->
-            put({This, touchButtonProcessing}, false);
+            erlang:put({This, touchButtonProcessing}, false);
             false -> ok
         end,
-        case (get({get({This, touchButtonRecognizer}), '$class'})):releaseTouchButtonInput(get({This, touchButtonRecognizer}), X, Y, DeviceId) of
+        case (fun(Target_N65995) -> (erlang:get({Target_N65995, '$class'})):releaseTouchButtonInput(Target_N65995, X, Y, DeviceId) end)(erlang:get({This, touchButtonRecognizer})) of
             true ->
             throw({'$return', ok});
             false -> ok
@@ -69,9 +69,9 @@ processEndMotionEvent(This, Argument1, Argument2, Argument3, Argument4) ->
 
 % throws Exception
 processDraggedMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_integer(Y), is_integer(DeviceId), is_integer(Modifiers) ->
-        case get({This, touchButtonProcessing}) of
+        case erlang:get({This, touchButtonProcessing}) of
             true ->
-            (get({get({This, touchButtonRecognizer}), '$class'})):pressTouchButtonInput(get({This, touchButtonRecognizer}), X, Y, DeviceId);
+            (fun(Target_N66181) -> (erlang:get({Target_N66181, '$class'})):pressTouchButtonInput(Target_N66181, X, Y, DeviceId) end)(erlang:get({This, touchButtonRecognizer}));
             false -> ok
         end;
 processDraggedMotionEvent(This, Argument1, Argument2, Argument3, Argument4) ->

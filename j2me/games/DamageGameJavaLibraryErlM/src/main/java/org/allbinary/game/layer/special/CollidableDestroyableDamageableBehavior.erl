@@ -27,14 +27,14 @@
     apply('CollidableBaseBehavior', Function, Arguments).
 
 init_fields(This) ->
-    put({This, damageUtil}, 'DamageUtil':getInstance()),
+    erlang:put({This, damageUtil}, 'DamageUtil':getInstance()),
     ok.
 
 
 new(Collidable) when is_boolean(Collidable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),
     This.
 
@@ -44,7 +44,7 @@ new(Collidable) when is_boolean(Collidable) ->
 
 isCollision(This, OwnerLayer, CollisionLayer) ->
         try
-        case (array:get(0, (get({OwnerLayer, '$class'})):getGroupInterface(OwnerLayer)) =/= array:get(0, (get({CollisionLayer, '$class'})):getGroupInterface(CollisionLayer))) of
+        case (array:get(0, (erlang:get({OwnerLayer, '$class'})):getGroupInterface(OwnerLayer)) =/= array:get(0, (erlang:get({CollisionLayer, '$class'})):getGroupInterface(CollisionLayer))) of
             true ->
             throw({'$return', 'CollidableBaseBehavior':isCollision(This, OwnerLayer, CollisionLayer)});
             false -> ok
@@ -56,7 +56,7 @@ isCollision(This, OwnerLayer, CollisionLayer) ->
 collide(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
         OwnerCollidableDestroyableDamageableLayer = OwnerLayer,
         CollidableDestroyableDamageableLayer = CollidableInterfaceCompositeInterface,
-        (get({OwnerCollidableDestroyableDamageableLayer, '$class'})):damage(OwnerCollidableDestroyableDamageableLayer, (get({CollidableDestroyableDamageableLayer, '$class'})):getDamage(CollidableDestroyableDamageableLayer, 0), 0).
+        (erlang:get({OwnerCollidableDestroyableDamageableLayer, '$class'})):damage(OwnerCollidableDestroyableDamageableLayer, (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):getDamage(CollidableDestroyableDamageableLayer, 0), 0).
 
 isCollisionInterface(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
         'ForcedLogUtil':log("No Longer Used", This),

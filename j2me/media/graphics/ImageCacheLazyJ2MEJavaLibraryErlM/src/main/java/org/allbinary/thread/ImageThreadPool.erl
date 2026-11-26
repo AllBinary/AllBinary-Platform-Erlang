@@ -26,21 +26,21 @@
     apply('ThreadPool', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageThreadPool':new("ImageLoader", 1, get(allbinary_java:static_key('ThreadPool', 'NORMAL_PRIORITY')))),
+    erlang:put({?MODULE, instance}, 'ImageThreadPool':new("ImageLoader", 1, erlang:get(allbinary_java:static_key('ThreadPool', 'NORMAL_PRIORITY')))),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageThreadPool', instance)).
+        erlang:get(allbinary_java:static_key('ImageThreadPool', instance)).
 
 new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PoolName, NumThreads, Priority),
     This.
 

@@ -34,7 +34,7 @@ init_fields(This) ->
 new(Title, Items, FormPaintableFactory, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Title, Items, FormPaintableFactory, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
@@ -44,5 +44,5 @@ new(Title, Items, FormPaintableFactory, BackgroundBasicColor, ForegroundBasicCol
 
 % throws Exception
 init(This, Rectangle) ->
-        'ScrollCurrentSelectionForm':init(This, Rectangle, get({'FormTypeFactory':getInstance(), 'TEMP_HORIZONTAL_FORM'})).
+        'ScrollCurrentSelectionForm':init(This, Rectangle, erlang:get({'FormTypeFactory':getInstance(), 'TEMP_HORIZONTAL_FORM'})).
 

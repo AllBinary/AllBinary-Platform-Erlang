@@ -18,21 +18,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'RendererStrings':new()),
+    erlang:put({?MODULE, instance}, 'RendererStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'ON_SURFACE_CREATED'}, "onSurfaceCreated"),
-    put({This, 'ON_SURFACE_CHANGED'}, "onSurfaceChanged"),
-    put({This, 'ON_DRAW_FRAME'}, "onDrawFrame"),
-    put({This, 'ON_DRAW_FRAME_THREED'}, "onDrawFrameThreed"),
-    put({This, 'ON_DRAW_FRAME_2D'}, "onDrawFrame2d"),
+    erlang:put({This, 'ON_SURFACE_CREATED'}, "onSurfaceCreated"),
+    erlang:put({This, 'ON_SURFACE_CHANGED'}, "onSurfaceChanged"),
+    erlang:put({This, 'ON_DRAW_FRAME'}, "onDrawFrame"),
+    erlang:put({This, 'ON_DRAW_FRAME_THREED'}, "onDrawFrameThreed"),
+    erlang:put({This, 'ON_DRAW_FRAME_2D'}, "onDrawFrame2d"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,5 +41,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RendererStrings', instance)).
+        erlang:get(allbinary_java:static_key('RendererStrings', instance)).
 

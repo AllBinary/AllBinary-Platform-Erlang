@@ -28,14 +28,14 @@ init_fields(This) ->
 new(Angle) when is_integer(Angle) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Angle),
     This.
 
 '$init'(This, Angle) when is_integer(Angle) ->
     init_fields(This),
-        put({This, value}, Angle).
+        erlang:put({This, value}, Angle).
 
 getValue(This) ->
-        get({This, value}).
+        erlang:get({This, value}).
 

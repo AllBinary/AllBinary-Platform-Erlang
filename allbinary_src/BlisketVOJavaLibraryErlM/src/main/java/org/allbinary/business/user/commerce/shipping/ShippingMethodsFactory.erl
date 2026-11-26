@@ -41,16 +41,16 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SHIPPINGMETHODSFILEPATHSTRING'}, undefined),
-    put({?MODULE, 'SHIPPINGMETHODSFILENAME'}, "shippingMethods.xml"),
+    erlang:put({?MODULE, 'SHIPPINGMETHODSFILEPATHSTRING'}, undefined),
+    erlang:put({?MODULE, 'SHIPPINGMETHODSFILENAME'}, "shippingMethods.xml"),
         StringBuffer = 'StringMaker':new(),
-        Sep = get({'AbPathData':getInstance(), 'SEPARATOR'}),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "generic"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "shipping"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        put(allbinary_java:static_key('ShippingMethodsFactory', 'SHIPPINGMETHODSFILEPATHSTRING'), (get({StringBuffer, '$class'})):toString(StringBuffer)),
+        Sep = erlang:get({'AbPathData':getInstance(), 'SEPARATOR'}),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Sep),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "generic"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Sep),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "shipping"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Sep),
+        erlang:put(allbinary_java:static_key('ShippingMethodsFactory', 'SHIPPINGMETHODSFILEPATHSTRING'), (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
     ok.
 
 init_fields(This) ->
@@ -63,52 +63,52 @@ init_fields(This) ->
 new(AbeClientInformation, StoreFrontInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, StoreFrontInterface),
     This.
 
 '$init'(This, AbeClientInformation, StoreFrontInterface) ->
     init_fields(This),
         StringBuffer = 'StringMaker':new(),
-        Sep = get({'AbPathData':getInstance(), 'SEPARATOR'}),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('ShippingMethodsFactory', 'SHIPPINGMETHODSFILEPATHSTRING'))),
-        AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get(allbinary_java:static_key(?MODULE, 'SHIPPINGMETHODSFILENAME'))),
-        Data = (fun(Target_N67246) -> (get({Target_N67246, '$class'})):get(Target_N67246, AbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
-        put({This, document}, 'DomDocumentHelper':create(Data)),
-        put({This, shippingVector}, 'BasicArrayListD':new()),
-        NodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get(allbinary_java:static_key('ShippingMethodsData', 'NAME'))),
+        Sep = erlang:get({'AbPathData':getInstance(), 'SEPARATOR'}),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Sep),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('ShippingMethodsFactory', 'SHIPPINGMETHODSFILEPATHSTRING'))),
+        AbPath = 'AbPath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get(allbinary_java:static_key(?MODULE, 'SHIPPINGMETHODSFILENAME'))),
+        Data = (fun(Target_N67246) -> (erlang:get({Target_N67246, '$class'})):get(Target_N67246, AbPath) end)('CryptFileReader':new(erlang:get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), erlang:get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
+        erlang:put({This, document}, 'DomDocumentHelper':create(Data)),
+        erlang:put({This, shippingVector}, 'BasicArrayListD':new()),
+        NodeList = (fun(Target_N67441) -> (erlang:get({Target_N67441, '$class'})):getElementsByTagName(Target_N67441, erlang:get(allbinary_java:static_key('ShippingMethodsData', 'NAME'))) end)(erlang:get({This, document})),
         lists:foreach(fun(Index) ->
-            Node = (get({NodeList, '$class'})):item(NodeList, Index),
-            ShippingMethodNodeChildren = (get({Node, '$class'})):getChildNodes(Node),
-            ShippingMethodNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('ShippingMethodData', 'NAME')), ShippingMethodNodeChildren),
-            ClassNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DynamicObjectData', 'NAME')), (get({ShippingMethodNameNode, '$class'})):getChildNodes(ShippingMethodNameNode)),
+            Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            ShippingMethodNodeChildren = (erlang:get({Node, '$class'})):getChildNodes(Node),
+            ShippingMethodNameNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('ShippingMethodData', 'NAME')), ShippingMethodNodeChildren),
+            ClassNameNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DynamicObjectData', 'NAME')), (erlang:get({ShippingMethodNameNode, '$class'})):getChildNodes(ShippingMethodNameNode)),
             ShippingMethodClassName = 'DomNodeHelper':getTextNodeValue(ClassNameNode),
-            ShippingMethodInterface = (fun(Target_N67858) -> (get({Target_N67858, '$class'})):getInstance(Target_N67858, AbeClientInformation, ShippingMethodClassName) end)('AbeFactory':getInstance()),
-            (get({get({This, shippingVector}), '$class'})):add(get({This, shippingVector}), ShippingMethodInterface),
-            DefaultShippingMethodNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('ShippingMethodData', 'DEFAULT')), (get({ShippingMethodNameNode, '$class'})):getChildNodes(ShippingMethodNameNode)),
+            ShippingMethodInterface = (fun(Target_N67858) -> (erlang:get({Target_N67858, '$class'})):getInstance(Target_N67858, AbeClientInformation, ShippingMethodClassName) end)('AbeFactory':getInstance()),
+            (fun(Target_N67929) -> (erlang:get({Target_N67929, '$class'})):add(Target_N67929, ShippingMethodInterface) end)(erlang:get({This, shippingVector})),
+            DefaultShippingMethodNameNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('ShippingMethodData', 'DEFAULT')), (erlang:get({ShippingMethodNameNode, '$class'})):getChildNodes(ShippingMethodNameNode)),
             DefaultShippingMethodNameNodeValue = 'DomNodeHelper':getTextNodeValue(DefaultShippingMethodNameNode),
-            case ((DefaultShippingMethodNameNodeValue =/= undefined) andalso ((get({DefaultShippingMethodNameNodeValue, '$class'})):compareTo(DefaultShippingMethodNameNodeValue, get(allbinary_java:static_key('ShippingMethodData', 'DEFAULT'))) =:= 0)) of
+            case ((DefaultShippingMethodNameNodeValue =/= undefined) andalso ((erlang:get({DefaultShippingMethodNameNodeValue, '$class'})):compareTo(DefaultShippingMethodNameNodeValue, erlang:get(allbinary_java:static_key('ShippingMethodData', 'DEFAULT'))) =:= 0)) of
                 true ->
-                put({This, defaultShippingMethodInterface}, ShippingMethodInterface);
+                erlang:put({This, defaultShippingMethodInterface}, ShippingMethodInterface);
                 false -> ok
             end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)),
-        case ((get({get({This, shippingVector}), '$class'})):size(get({This, shippingVector})) < 1) of
+        end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1)),
+        case ((fun(Target_N68284) -> (erlang:get({Target_N68284, '$class'})):size(Target_N68284) end)(erlang:get({This, shippingVector})) < 1) of
             true ->
-            put({This, defaultShippingMethodInterface}, 'BasicWeightShippingModuleView':new()),
-            (get({get({This, shippingVector}), '$class'})):add(get({This, shippingVector}), get({This, defaultShippingMethodInterface})),
-            (get({get({This, shippingVector}), '$class'})):add(get({This, shippingVector}), 'NoShippingModuleView':new());
+            erlang:put({This, defaultShippingMethodInterface}, 'BasicWeightShippingModuleView':new()),
+            (fun(Target_N68348) -> (erlang:get({Target_N68348, '$class'})):add(Target_N68348, erlang:get({This, defaultShippingMethodInterface})) end)(erlang:get({This, shippingVector})),
+            (fun(Target_N68385) -> (erlang:get({Target_N68385, '$class'})):add(Target_N68385, 'NoShippingModuleView':new()) end)(erlang:get({This, shippingVector}));
             false -> ok
         end.
 
 % throws Exception
 getInstance(This) ->
-        get({This, shippingVector}).
+        erlang:get({This, shippingVector}).
 
 getDefaultInstance(This) ->
-        get({This, defaultShippingMethodInterface}).
+        erlang:get({This, defaultShippingMethodInterface}).
 

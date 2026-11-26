@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageJ2MEScaleUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageJ2MEScaleUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -27,12 +27,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageJ2MEScaleUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageJ2MEScaleUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,37 +42,37 @@ new() ->
 
 % throws Exception
 scaleArray(This, Images, Width, Height) when (is_tuple(Images) orelse Images =:= undefined), is_integer(Width), is_integer(Height) ->
-        ScaledImages = array:new(array:size(Images), {default, undefined}),
-        put({local, index}, array:size(Images)),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            array:set(get({local, index}), (get({This, '$class'})):scale(This, array:get(get({local, index}), Images), Width, Height), ScaledImages),
+        erlang:put({local, ?MODULE, 'N65738', scaledImages}, array:new(array:size(Images), {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65738', index}, array:size(Images)),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N65738', index}, erlang:get({local, ?MODULE, 'N65738', index}) - 1), erlang:get({local, ?MODULE, 'N65738', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N65738', scaledImages}, array:set(erlang:get({local, ?MODULE, 'N65738', index}), (erlang:get({This, '$class'})):scale(This, array:get(erlang:get({local, ?MODULE, 'N65738', index}), Images), Width, Height), erlang:get({local, ?MODULE, 'N65738', scaledImages}))),
             Loop();
         false -> ok end end)(),
-        ScaledImages.
+        erlang:get({local, ?MODULE, 'N65738', scaledImages}).
 
 % throws Exception
 scale(This, Image, Width, Height) when is_integer(Width), is_integer(Height) ->
-        SourceWidth = (get({Image, '$class'})):getWidth(Image),
-        SourceHeight = (get({Image, '$class'})):getHeight(Image),
-        OriginalData = array:new(((get({Image, '$class'})):getWidth(Image) * (get({Image, '$class'})):getHeight(Image)), {default, 0}),
-        (get({Image, '$class'})):getRGB(Image, OriginalData, 0, (get({Image, '$class'})):getWidth(Image), 0, 0, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image)),
-        ScaledData = array:new((Width * Height), {default, 0}),
+        SourceWidth = (erlang:get({Image, '$class'})):getWidth(Image),
+        SourceHeight = (erlang:get({Image, '$class'})):getHeight(Image),
+        OriginalData = array:new(((erlang:get({Image, '$class'})):getWidth(Image) * (erlang:get({Image, '$class'})):getHeight(Image)), {default, 0}),
+        (erlang:get({Image, '$class'})):getRGB(Image, OriginalData, 0, (erlang:get({Image, '$class'})):getWidth(Image), 0, 0, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image)),
+        erlang:put({local, ?MODULE, 'N66092', scaledData}, array:new((Width * Height), {default, 0})),
         HeightRatioFactor = (((8 * SourceHeight)) div Height),
         WidthRatioFactor = (((8 * SourceWidth)) div Width),
-        put({local, scaledIndex}, (array:size(ScaledData) - 1)),
-        put({local, dx}, 0),
-        put({local, dy}, 0),
-        put({local, index}, Height),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, dy}, (((get({local, index}) * HeightRatioFactor)) bsr 3)),
-            put({local, index2}, Width),
-            (fun Loop() -> case (begin put({local, index2}, get({local, index2}) - 1), get({local, index2}) end >= 0) of true ->
-                put({local, dx}, (((get({local, index2}) * WidthRatioFactor)) bsr 3)),
-                array:set(allbinary_java:first(get({local, scaledIndex}), put({local, scaledIndex}, get({local, scaledIndex}) - 1)), array:get((((SourceWidth * get({local, dy}))) + get({local, dx})), OriginalData), ScaledData),
+        erlang:put({local, ?MODULE, 'N66092', scaledIndex}, (array:size(erlang:get({local, ?MODULE, 'N66092', scaledData})) - 1)),
+        erlang:put({local, ?MODULE, 'N66092', dx}, 0),
+        erlang:put({local, ?MODULE, 'N66092', dy}, 0),
+        erlang:put({local, ?MODULE, 'N66092', index}, Height),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66092', index}, erlang:get({local, ?MODULE, 'N66092', index}) - 1), erlang:get({local, ?MODULE, 'N66092', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N66092', dy}, (((erlang:get({local, ?MODULE, 'N66092', index}) * HeightRatioFactor)) bsr 3)),
+            erlang:put({local, ?MODULE, 'N66092', index2}, Width),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66092', index2}, erlang:get({local, ?MODULE, 'N66092', index2}) - 1), erlang:get({local, ?MODULE, 'N66092', index2}) end >= 0) of true ->
+                erlang:put({local, ?MODULE, 'N66092', dx}, (((erlang:get({local, ?MODULE, 'N66092', index2}) * WidthRatioFactor)) bsr 3)),
+                erlang:put({local, ?MODULE, 'N66092', scaledData}, array:set(allbinary_java:first(erlang:get({local, ?MODULE, 'N66092', scaledIndex}), erlang:put({local, ?MODULE, 'N66092', scaledIndex}, erlang:get({local, ?MODULE, 'N66092', scaledIndex}) - 1)), array:get((((SourceWidth * erlang:get({local, ?MODULE, 'N66092', dy}))) + erlang:get({local, ?MODULE, 'N66092', dx})), OriginalData), erlang:get({local, ?MODULE, 'N66092', scaledData}))),
                 Loop();
             false -> ok end end)(),
             Loop();
         false -> ok end end)(),
-        ScaledImage = 'Image':createRGBImage(ScaledData, Width, Height, true),
+        ScaledImage = 'Image':createRGBImage(erlang:get({local, ?MODULE, 'N66092', scaledData}), Width, Height, true),
         ScaledImage.
 

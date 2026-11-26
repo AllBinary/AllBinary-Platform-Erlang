@@ -34,28 +34,28 @@
     apply('AbTransformer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'AbTransformer':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        (get({This, '$class'})):setURIResolver(This, 'StoreUriResolver':new((get({This, '$class'})):getTransformInfoInterface(This), (get({This, '$class'})):getURIResolver(This))),
-        ObjectConfig = 'CompoundContextTransformInfoObjectConfig':new(get({This, abeClientInformation}), (get({This, '$class'})):getTransformInfoInterface(This), (fun(Target_N66253) -> (get({Target_N66253, '$class'})):toXmlDoc(Target_N66253) end)((fun(Target_N66260) -> (get({Target_N66260, '$class'})):getObjectConfigInterface(Target_N66260) end)((get({This, '$class'})):getTransformInfoInterface(This)))),
-        case (fun(Target_N66301) -> (get({Target_N66301, '$class'})):contains(Target_N66301, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        (erlang:get({This, '$class'})):setURIResolver(This, 'StoreUriResolver':new((erlang:get({This, '$class'})):getTransformInfoInterface(This), (erlang:get({This, '$class'})):getURIResolver(This))),
+        ObjectConfig = 'CompoundContextTransformInfoObjectConfig':new(erlang:get({This, abeClientInformation}), (erlang:get({This, '$class'})):getTransformInfoInterface(This), (fun(Target_N66253) -> (erlang:get({Target_N66253, '$class'})):toXmlDoc(Target_N66253) end)((fun(Target_N66260) -> (erlang:get({Target_N66260, '$class'})):getObjectConfigInterface(Target_N66260) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)))),
+        case (fun(Target_N66301) -> (erlang:get({Target_N66301, '$class'})):contains(Target_N66301, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["\nObjectConfig: \n", (get({ObjectConfig, '$class'})):toString(ObjectConfig)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66360) -> (erlang:get({Target_N66360, '$class'})):putF(Target_N66360, allbinary_java:string_concat(["\nObjectConfig: \n", (erlang:get({ObjectConfig, '$class'})):toString(ObjectConfig)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        TemplateInputStream = (get({ObjectConfig, '$class'})):createInputStream(ObjectConfig),
-        (get({This, '$class'})):setInputStream(This, TemplateInputStream).
+        TemplateInputStream = (erlang:get({ObjectConfig, '$class'})):createInputStream(ObjectConfig),
+        (erlang:get({This, '$class'})):setInputStream(This, TemplateInputStream).
 

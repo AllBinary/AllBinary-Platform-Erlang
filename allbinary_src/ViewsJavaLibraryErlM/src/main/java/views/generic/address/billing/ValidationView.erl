@@ -35,7 +35,7 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -45,14 +45,14 @@ new(TransformInfoInterface) ->
 
 isValid(This) ->
         try
-        BillingAddressesEntity = 'BillingAddressesEntity':new((fun(Target_N65876) -> (get({Target_N65876, '$class'})):getUserName(Target_N65876) end)((get({This, '$class'})):getWeblisketSession(This))),
-        put({This, streetAddresses}, (get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity)),
-        case (get({This, streetAddresses}) =:= undefined) of
+        BillingAddressesEntity = 'BillingAddressesEntity':new((fun(Target_N65876) -> (erlang:get({Target_N65876, '$class'})):getUserName(Target_N65876) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
+        erlang:put({This, streetAddresses}, (erlang:get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity)),
+        case (erlang:get({This, streetAddresses}) =:= undefined) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        case ((get({get({This, streetAddresses}), '$class'})):size(get({This, streetAddresses})) < 1) of
+        case ((fun(Target_N66006) -> (erlang:get({Target_N66006, '$class'})):size(Target_N66006) end)(erlang:get({This, streetAddresses})) < 1) of
             true ->
             throw({'$return', false});
             false -> ok

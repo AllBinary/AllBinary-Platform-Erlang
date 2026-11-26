@@ -33,34 +33,34 @@
 init_fields(This) ->
     allbinary_java:init_field(This, image, undefined),
     allbinary_java:init_field(This, text, undefined),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, fontHeight}, 0),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, fontHeight}, 0),
     ok.
 
 
 new(Text, Image) when (is_list(Text) orelse Text =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Text, Image),
     This.
 
 '$init'(This, Text, Image) when (is_list(Text) orelse Text =:= undefined) ->
     'Animation':'$init'(This),
     init_fields(This),
-        put({This, text}, Text),
-        put({This, image}, Image).
+        erlang:put({This, text}, Text),
+        erlang:put({This, image}, Image).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, fontHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, fontHeight}, (erlang:get({Font, '$class'})):getHeight(Font)),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
+        (fun(Target_N66279) -> (erlang:get({Target_N66279, '$class'})):process(Target_N66279, Graphics) end)(erlang:get({This, myFontProcessor})),
         'Animation':paintXY(This, Graphics, X, Y),
-        AdjustedCostY = ((get({get({This, image}), '$class'})):getHeight(get({This, image})) - get({This, fontHeight})),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, text}), X, (Y + AdjustedCostY), 0);
+        AdjustedCostY = ((fun(Target_N66374) -> (erlang:get({Target_N66374, '$class'})):getHeight(Target_N66374) end)(erlang:get({This, image})) - erlang:get({This, fontHeight})),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, text}), X, (Y + AdjustedCostY), 0);
 paintXY(This, Argument1, Argument2, Argument3) ->
     'Animation':paintXY(This, Argument1, Argument2, Argument3).
 

@@ -32,14 +32,14 @@ init_fields(This) ->
 
 createAnimation(Width, Height, XAdjustment, YAdjustment, BasicColor) when is_integer(Width), is_integer(Height), is_integer(XAdjustment), is_integer(YAdjustment) ->
         AdjustedCircleAnimation = 'AdjustedCircleAnimation':new(Width, Height, BasicColor),
-        (get({AdjustedCircleAnimation, '$class'})):initXY(AdjustedCircleAnimation, XAdjustment, YAdjustment),
+        (erlang:get({AdjustedCircleAnimation, '$class'})):initXY(AdjustedCircleAnimation, XAdjustment, YAdjustment),
         AdjustedCircleAnimation;
 createAnimation(Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'CircleAnimation':createAnimation(Argument1, Argument2, Argument3, Argument4, Argument5).
 
 createW(Width, Height, InnerWidth, BasicColor) when is_integer(Width), is_integer(Height), is_integer(InnerWidth) ->
         AdjustedCircleAnimation = 'AdjustedCircleAnimation':new(Width, Height, BasicColor),
-        (get({AdjustedCircleAnimation, '$class'})):init(AdjustedCircleAnimation, InnerWidth),
+        (erlang:get({AdjustedCircleAnimation, '$class'})):init(AdjustedCircleAnimation, InnerWidth),
         AdjustedCircleAnimation;
 createW(Argument1, Argument2, Argument3, Argument4) ->
     'CircleAnimation':createW(Argument1, Argument2, Argument3, Argument4).
@@ -47,7 +47,7 @@ createW(Argument1, Argument2, Argument3, Argument4) ->
 new(Width, Height, BasicColor) when is_integer(Width), is_integer(Height) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height, BasicColor),
     This.
 
@@ -56,8 +56,8 @@ new(Width, Height, BasicColor) when is_integer(Width), is_integer(Height) ->
         init_fields(This).
 
 initXY(This, XAdjustment, YAdjustment) when is_integer(XAdjustment), is_integer(YAdjustment) ->
-        put({This, xAdjustment}, XAdjustment),
-        put({This, yAdjustment}, YAdjustment);
+        erlang:put({This, xAdjustment}, XAdjustment),
+        erlang:put({This, yAdjustment}, YAdjustment);
 initXY(This, Argument1, Argument2) ->
     'CircleAnimation':initXY(This, Argument1, Argument2).
 
@@ -65,18 +65,18 @@ init(This, InnerWidth) when is_integer(InnerWidth) ->
         case 'AndroidUtil':isAndroid() of
             true ->
             WidthPortion = ((((((InnerWidth div 3)) * 10)) div 7)),
-            put({This, xAdjustment}, (-(((get({This, width}) bsr 1)) - WidthPortion))),
-            put({This, yAdjustment}, get({This, xAdjustment}));
+            erlang:put({This, xAdjustment}, (-(((erlang:get({This, width}) bsr 1)) - WidthPortion))),
+            erlang:put({This, yAdjustment}, erlang:get({This, xAdjustment}));
             false ->
-            put({This, xAdjustment}, (-(((get({This, width}) bsr 1)) - InnerWidth))),
-            put({This, yAdjustment}, get({This, xAdjustment}))
+            erlang:put({This, xAdjustment}, (-(((erlang:get({This, width}) bsr 1)) - InnerWidth))),
+            erlang:put({This, yAdjustment}, erlang:get({This, xAdjustment}))
         end;
 init(This, Argument1) ->
     'CircleAnimation':init(This, Argument1).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):drawArc(Graphics, (X + get({This, xAdjustment})), (Y + get({This, yAdjustment})), get({This, width}), get({This, height}), 0, get({This, 'TOTAL_ANGLE'}));
+        (fun(Target_N66829) -> (erlang:get({Target_N66829, '$class'})):setBasicColorP3(Target_N66829, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This), (erlang:get({This, '$class'})):getColor(This)) end)(erlang:get({This, basicSetColorUtil})),
+        (erlang:get({Graphics, '$class'})):drawArc(Graphics, (X + erlang:get({This, xAdjustment})), (Y + erlang:get({This, yAdjustment})), erlang:get({This, width}), erlang:get({This, height}), 0, erlang:get({This, 'TOTAL_ANGLE'}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'CircleAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

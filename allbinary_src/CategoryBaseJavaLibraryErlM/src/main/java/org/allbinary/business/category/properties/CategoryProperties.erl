@@ -39,11 +39,11 @@
 -allbinary_implements(['CategoryPropertiesInterface']).
 
 static_init() ->
-    put({?MODULE, 'MAXDEPTH'}, 100),
+    erlang:put({?MODULE, 'MAXDEPTH'}, 100),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, category, undefined),
     ok.
 
@@ -51,22 +51,22 @@ init_fields(This) ->
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This;
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        put({This, category}, Name);
+        erlang:put({This, category}, Name);
 '$init'(This, Node) ->
     init_fields(This),
-        put({This, category}, 'CategoryUtil':getNameFromNode(Node))
+        erlang:put({This, category}, 'CategoryUtil':getNameFromNode(Node))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
@@ -79,41 +79,41 @@ isRoot(This) ->
         false.
 
 getKey(This) ->
-        (get({This, '$class'})):getValue(This).
+        (erlang:get({This, '$class'})):getValue(This).
 
 getValue(This) ->
-        get({This, category}).
+        erlang:get({This, category}).
 
 % throws Exception
 getPath(This, CategoryHierarchyInterface) ->
         AbPathData = 'AbPathData':getInstance(),
         PathStringBuffer = 'StringMaker':new(),
         List = 'BasicArrayListD':new(),
-        put({local, nextParentCategoryInterface}, (get({CategoryHierarchyInterface, '$class'})):getParent(CategoryHierarchyInterface)),
-        case (This =/= (get({get({local, nextParentCategoryInterface}), '$class'})):getProperties(get({local, nextParentCategoryInterface}))) of
+        erlang:put({local, ?MODULE, 'N66772', nextParentCategoryInterface}, (erlang:get({CategoryHierarchyInterface, '$class'})):getParent(CategoryHierarchyInterface)),
+        case (This =/= (fun(Target_N66975) -> (erlang:get({Target_N66975, '$class'})):getProperties(Target_N66975) end)(erlang:get({local, ?MODULE, 'N66772', nextParentCategoryInterface}))) of
             true ->
-            put({local, depthIndex}, 0),
-            try (fun Loop() -> case (get({local, nextParentCategoryInterface}) =/= undefined) of true ->
-                case (fun(Target_N67035) -> (get({Target_N67035, '$class'})):isRealRoot(Target_N67035) end)((get({get({local, nextParentCategoryInterface}), '$class'})):getProperties(get({local, nextParentCategoryInterface}))) of
+            erlang:put({local, ?MODULE, 'N66772', depthIndex}, 0),
+            try (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66772', nextParentCategoryInterface}) =/= undefined) of true ->
+                case (fun(Target_N67035) -> (erlang:get({Target_N67035, '$class'})):isRealRoot(Target_N67035) end)((fun(Target_N67042) -> (erlang:get({Target_N67042, '$class'})):getProperties(Target_N67042) end)(erlang:get({local, ?MODULE, 'N66772', nextParentCategoryInterface}))) of
                     true ->
                     throw('$break');
                     false -> ok
                 end,
-                case (fun(Target_N67077) -> (get({Target_N67077, '$class'})):isRoot(Target_N67077) end)((get({get({local, nextParentCategoryInterface}), '$class'})):getProperties(get({local, nextParentCategoryInterface}))) of
+                case (fun(Target_N67077) -> (erlang:get({Target_N67077, '$class'})):isRoot(Target_N67077) end)((fun(Target_N67084) -> (erlang:get({Target_N67084, '$class'})):getProperties(Target_N67084) end)(erlang:get({local, ?MODULE, 'N66772', nextParentCategoryInterface}))) of
                     true ->
-                    (get({List, '$class'})):addAt(List, 0, (fun(Target_N67285) -> (get({Target_N67285, '$class'})):toString(Target_N67285) end)((get({get({local, nextParentCategoryInterface}), '$class'})):getPath(get({local, nextParentCategoryInterface}))));
+                    (erlang:get({List, '$class'})):addAt(List, 0, (fun(Target_N67285) -> (erlang:get({Target_N67285, '$class'})):toString(Target_N67285) end)((fun(Target_N67292) -> (erlang:get({Target_N67292, '$class'})):getPath(Target_N67292) end)(erlang:get({local, ?MODULE, 'N66772', nextParentCategoryInterface}))));
                     false ->
-                    (get({PathStringBuffer, '$class'})):delete(PathStringBuffer, 0, (get({PathStringBuffer, '$class'})):length(PathStringBuffer)),
-                    (get({List, '$class'})):addAt(List, 0, (fun(Target_N67173) -> (get({Target_N67173, '$class'})):toString(Target_N67173) end)((fun(Target_N67180) -> (get({Target_N67180, '$class'})):append(Target_N67180, (fun(Target_N67224) -> (get({Target_N67224, '$class'})):getValue(Target_N67224) end)((get({get({local, nextParentCategoryInterface}), '$class'})):getProperties(get({local, nextParentCategoryInterface})))) end)((get({PathStringBuffer, '$class'})):append(PathStringBuffer, get({AbPathData, 'SEPARATOR'})))))
+                    (erlang:get({PathStringBuffer, '$class'})):delete(PathStringBuffer, 0, (erlang:get({PathStringBuffer, '$class'})):length(PathStringBuffer)),
+                    (erlang:get({List, '$class'})):addAt(List, 0, (fun(Target_N67173) -> (erlang:get({Target_N67173, '$class'})):toString(Target_N67173) end)((fun(Target_N67180) -> (erlang:get({Target_N67180, '$class'})):append(Target_N67180, (fun(Target_N67224) -> (erlang:get({Target_N67224, '$class'})):getValue(Target_N67224) end)((fun(Target_N67231) -> (erlang:get({Target_N67231, '$class'})):getProperties(Target_N67231) end)(erlang:get({local, ?MODULE, 'N66772', nextParentCategoryInterface})))) end)((erlang:get({PathStringBuffer, '$class'})):append(PathStringBuffer, erlang:get({AbPathData, 'SEPARATOR'})))))
                 end,
-                case (get({local, nextParentCategoryInterface}) =:= (fun(Target_N67334) -> (get({Target_N67334, '$class'})):getParent(Target_N67334) end)((get({get({local, nextParentCategoryInterface}), '$class'})):getHierarchy(get({local, nextParentCategoryInterface})))) of
+                case (erlang:get({local, ?MODULE, 'N66772', nextParentCategoryInterface}) =:= (fun(Target_N67334) -> (erlang:get({Target_N67334, '$class'})):getParent(Target_N67334) end)((fun(Target_N67341) -> (erlang:get({Target_N67341, '$class'})):getHierarchy(Target_N67341) end)(erlang:get({local, ?MODULE, 'N66772', nextParentCategoryInterface})))) of
                     true ->
                     throw('$break');
                     false -> ok
                 end,
-                put({local, nextParentCategoryInterface}, (fun(Target_N67389) -> (get({Target_N67389, '$class'})):getParent(Target_N67389) end)((get({get({local, nextParentCategoryInterface}), '$class'})):getHierarchy(get({local, nextParentCategoryInterface})))),
-                put({local, depthIndex}, get({local, depthIndex}) + 1),
-                case (get({local, depthIndex}) > get(allbinary_java:static_key('CategoryProperties', 'MAXDEPTH'))) of
+                erlang:put({local, ?MODULE, 'N66772', nextParentCategoryInterface}, (fun(Target_N67389) -> (erlang:get({Target_N67389, '$class'})):getParent(Target_N67389) end)((fun(Target_N67396) -> (erlang:get({Target_N67396, '$class'})):getHierarchy(Target_N67396) end)(erlang:get({local, ?MODULE, 'N66772', nextParentCategoryInterface})))),
+                erlang:put({local, ?MODULE, 'N66772', depthIndex}, erlang:get({local, ?MODULE, 'N66772', depthIndex}) + 1),
+                case (erlang:get({local, ?MODULE, 'N66772', depthIndex}) > erlang:get(allbinary_java:static_key('CategoryProperties', 'MAXDEPTH'))) of
                     true ->
                     erlang:error({'Exception', "Probably Major Error"});
                     false -> ok
@@ -122,47 +122,47 @@ getPath(This, CategoryHierarchyInterface) ->
             false -> ok end end)() catch throw:'$break' -> ok end;
             false -> ok
         end,
-        (get({PathStringBuffer, '$class'})):delete(PathStringBuffer, 0, (get({PathStringBuffer, '$class'})):length(PathStringBuffer)),
-        (fun(Target_N67571) -> (get({Target_N67571, '$class'})):append(Target_N67571, (get({This, '$class'})):getValue(This)) end)((get({PathStringBuffer, '$class'})):append(PathStringBuffer, get({AbPathData, 'SEPARATOR'}))),
-        Size = (get({List, '$class'})):size(List),
+        (erlang:get({PathStringBuffer, '$class'})):delete(PathStringBuffer, 0, (erlang:get({PathStringBuffer, '$class'})):length(PathStringBuffer)),
+        (fun(Target_N67571) -> (erlang:get({Target_N67571, '$class'})):append(Target_N67571, (erlang:get({This, '$class'})):getValue(This)) end)((erlang:get({PathStringBuffer, '$class'})):append(PathStringBuffer, erlang:get({AbPathData, 'SEPARATOR'}))),
+        Size = (erlang:get({List, '$class'})):size(List),
         lists:foreach(fun(Index) ->
-            (get({PathStringBuffer, '$class'})):append(PathStringBuffer, (get({List, '$class'})):get(List, Index))
+            (erlang:get({PathStringBuffer, '$class'})):append(PathStringBuffer, (erlang:get({List, '$class'})):get(List, Index))
         end, lists:seq(0, Size - 1)),
-        (get({PathStringBuffer, '$class'})):append(PathStringBuffer, get({AbPathData, 'SEPARATOR'})),
-        case (fun(Target_N67853) -> (get({Target_N67853, '$class'})):contains(Target_N67853, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        (erlang:get({PathStringBuffer, '$class'})):append(PathStringBuffer, erlang:get({AbPathData, 'SEPARATOR'})),
+        case (fun(Target_N67853) -> (erlang:get({Target_N67853, '$class'})):contains(Target_N67853, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["path = ", (get({PathStringBuffer, '$class'})):toString(PathStringBuffer)]), This, "getPath");
+            (fun(Target_N67912) -> (erlang:get({Target_N67912, '$class'})):putF(Target_N67912, allbinary_java:string_concat(["path = ", (erlang:get({PathStringBuffer, '$class'})):toString(PathStringBuffer)]), This, "getPath") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        'AbPath':new((get({PathStringBuffer, '$class'})):toString(PathStringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+        'AbPath':new((erlang:get({PathStringBuffer, '$class'})):toString(PathStringBuffer), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
 
 getFileName(This) ->
-        (((get({This, '$class'})):getValue(This) + get({'AbPathData':getInstance(), 'EXTENSION_SEP'})) + get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})).
+        (((erlang:get({This, '$class'})):getValue(This) + erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'})) + erlang:get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})).
 
 % throws Exception
 getWebAppPath(This) ->
         erlang:error({'Exception', "Not Root"}).
 
 setValue(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, category}, Value).
+        erlang:put({This, category}, Value).
 
 isValid(This) ->
-        put({local, returnBoolean}, false),
-        case (fun(Target_N68380) -> (get({Target_N68380, '$class'})):isValidRequired(Target_N68380, get({This, category}), 1, get(allbinary_java:static_key('AbSqlData', 'MAXSTRING'))) end)('StringValidationUtil':getInstance()) of
+        erlang:put({local, ?MODULE, 'N68326', returnBoolean}, false),
+        case (fun(Target_N68380) -> (erlang:get({Target_N68380, '$class'})):isValidRequired(Target_N68380, erlang:get({This, category}), 1, erlang:get(allbinary_java:static_key('AbSqlData', 'MAXSTRING'))) end)('StringValidationUtil':getInstance()) of
             true ->
-            put({local, returnBoolean}, true);
+            erlang:put({local, ?MODULE, 'N68326', returnBoolean}, true);
             false -> ok
         end,
-        get({local, returnBoolean}).
+        erlang:get({local, ?MODULE, 'N68326', returnBoolean}).
 
 toHashMap(This) ->
-        CategoryHashMap = (fun(Target_N68532) -> (get({Target_N68532, '$class'})):createHashMap(Target_N68532) end)('StdUtil':getInstance()),
-        (get({CategoryHashMap, '$class'})):put(CategoryHashMap, get({'CategoryData':getInstance(), 'NAME'}), get({This, category})),
+        CategoryHashMap = (fun(Target_N68532) -> (erlang:get({Target_N68532, '$class'})):createHashMap(Target_N68532) end)('StdUtil':getInstance()),
+        (erlang:get({CategoryHashMap, '$class'})):put(CategoryHashMap, erlang:get({'CategoryData':getInstance(), 'NAME'}), erlang:get({This, category})),
         CategoryHashMap.
 
 toVector(This) ->
         CategoryVector = 'BasicArrayListD':new(),
-        (get({CategoryVector, '$class'})):add(CategoryVector, get({This, category})),
+        (erlang:get({CategoryVector, '$class'})):add(CategoryVector, erlang:get({This, category})),
         CategoryVector.
 
 % throws Exception

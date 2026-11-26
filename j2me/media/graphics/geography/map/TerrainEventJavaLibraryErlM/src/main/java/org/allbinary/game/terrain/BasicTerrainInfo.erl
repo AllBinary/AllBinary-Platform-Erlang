@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_BASIC_TERRAIN_INFO'}, 'BasicTerrainInfo':new(get({'AngleFactory':getInstance(), 'NOT_ANGLE'}))),
+    erlang:put({?MODULE, 'NULL_BASIC_TERRAIN_INFO'}, 'BasicTerrainInfo':new(erlang:get({'AngleFactory':getInstance(), 'NOT_ANGLE'}))),
     ok.
 
 init_fields(This) ->
@@ -31,17 +31,17 @@ init_fields(This) ->
 new(Angle) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Angle),
     This.
 
 '$init'(This, Angle) ->
     init_fields(This),
-        put({This, angle}, Angle).
+        erlang:put({This, angle}, Angle).
 
 getAngle(This) ->
-        get({This, angle}).
+        erlang:get({This, angle}).
 
 setAngle(This, Angle) ->
-        put({This, angle}, Angle).
+        erlang:put({This, angle}, Angle).
 

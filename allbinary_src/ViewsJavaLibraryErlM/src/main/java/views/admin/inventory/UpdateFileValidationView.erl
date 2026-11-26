@@ -48,18 +48,18 @@
     apply('InventoryItemView', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'UPDATEPRODUCT'}, get({'CommonStrings':getInstance(), 'UPDATE'})),
+    erlang:put({?MODULE, 'UPDATEPRODUCT'}, erlang:get({'CommonStrings':getInstance(), 'UPDATE'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -70,58 +70,58 @@ new(TransformInfoInterface) ->
 isValid(This) ->
         try
         try
-            Command = (fun(Target_N66680) -> (get({Target_N66680, '$class'})):get(Target_N66680, get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case ((Command =:= undefined) orelse ((get({Command, '$class'})):compareTo(Command, get(allbinary_java:static_key('UpdateFileValidationView', 'UPDATEPRODUCT'))) =/= 0)) of
+            Command = (fun(Target_N66680) -> (erlang:get({Target_N66680, '$class'})):get(Target_N66680, erlang:get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+            case ((Command =:= undefined) orelse ((erlang:get({Command, '$class'})):compareTo(Command, erlang:get(allbinary_java:static_key('UpdateFileValidationView', 'UPDATEPRODUCT'))) =/= 0)) of
                 true ->
-                case (fun(Target_N66819) -> (get({Target_N66819, '$class'})):contains(Target_N66819, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N66819) -> (erlang:get({Target_N66819, '$class'})):contains(Target_N66819, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Invalid AdminCommand=", Command]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (fun(Target_N66878) -> (erlang:get({Target_N66878, '$class'})):putF(Target_N66878, allbinary_java:string_concat(["Invalid AdminCommand=", Command]), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false});
                 false -> ok
             end,
-            case ((fun(Target_N66973) -> (get({Target_N66973, '$class'})):isValid(Target_N66973) end)('BasicItemValidation':new(get({This, itemInterface}))) =:= false) of
+            case ((fun(Target_N66973) -> (erlang:get({Target_N66973, '$class'})):isValid(Target_N66973) end)('BasicItemValidation':new(erlang:get({This, itemInterface}))) =:= false) of
                 true ->
-                case (fun(Target_N67032) -> (get({Target_N67032, '$class'})):contains(Target_N67032, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67032) -> (erlang:get({Target_N67032, '$class'})):contains(Target_N67032, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "BasicItem is not valid", This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (fun(Target_N67091) -> (erlang:get({Target_N67091, '$class'})):putF(Target_N67091, "BasicItem is not valid", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false});
                 false -> ok
             end,
-            StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N67194) -> (get({Target_N67194, '$class'})):getStoreName(Target_N67194) end)((get({This, '$class'})):getWeblisketSession(This))),
+            StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N67194) -> (erlang:get({Target_N67194, '$class'})):getStoreName(Target_N67194) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))),
-            FullCategory = (get({StringBuffer, '$class'})):toString(StringBuffer),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67368) -> (erlang:get({Target_N67368, '$class'})):getCategory(Target_N67368) end)(erlang:get({This, itemInterface}))),
+            FullCategory = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
             CategoryFile = 'AbFile':createAbFile(FullCategory),
-            case (not (get({CategoryFile, '$class'})):isDirectory(CategoryFile)) of
+            case (not (erlang:get({CategoryFile, '$class'})):isDirectory(CategoryFile)) of
                 true ->
-                case (fun(Target_N67523) -> (get({Target_N67523, '$class'})):contains(Target_N67523, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67523) -> (erlang:get({Target_N67523, '$class'})):contains(Target_N67523, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Category Does Not Exist: ", FullCategory]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (fun(Target_N67582) -> (erlang:get({Target_N67582, '$class'})):putF(Target_N67582, allbinary_java:string_concat(["Category Does Not Exist: ", FullCategory]), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false});
                 false -> ok
             end,
-            InventoryEntity = (fun(Target_N67681) -> (get({Target_N67681, '$class'})):getInventoryEntityInstance(Target_N67681) end)('InventoryEntityFactory':getInstance()),
-            case ((get({InventoryEntity, '$class'})):getItem(InventoryEntity, (get({get({This, itemInterface}), '$class'})):getId(get({This, itemInterface}))) =:= undefined) of
+            InventoryEntity = (fun(Target_N67681) -> (erlang:get({Target_N67681, '$class'})):getInventoryEntityInstance(Target_N67681) end)('InventoryEntityFactory':getInstance()),
+            case ((erlang:get({InventoryEntity, '$class'})):getItem(InventoryEntity, (fun(Target_N67745) -> (erlang:get({Target_N67745, '$class'})):getId(Target_N67745) end)(erlang:get({This, itemInterface}))) =:= undefined) of
                 true ->
                 throw({'$return', false});
                 false -> ok
             end,
-            AnyType = (fun(Target_N67809) -> (get({Target_N67809, '$class'})):get(Target_N67809, get({get({This, basicItemData}), 'IMAGE'})) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case (fun(Target_N67866) -> (get({Target_N67866, '$class'})):isValid(Target_N67866, AnyType) end)('HttpFileUploadUtil':getInstance()) of
+            AnyType = (fun(Target_N67809) -> (erlang:get({Target_N67809, '$class'})):get(Target_N67809, erlang:get({erlang:get({This, basicItemData}), 'IMAGE'})) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+            case (fun(Target_N67866) -> (erlang:get({Target_N67866, '$class'})):isValid(Target_N67866, AnyType) end)('HttpFileUploadUtil':getInstance()) of
                 true ->
                 FileItem = AnyType,
-                Size = (get({FileItem, '$class'})):getSize(FileItem),
-                FileName = (get({FileItem, '$class'})):getName(FileItem),
+                Size = (erlang:get({FileItem, '$class'})):getSize(FileItem),
+                FileName = (erlang:get({FileItem, '$class'})):getName(FileItem),
                 'HttpFileUploadUtil':log(FileItem),
-                case ((get({This, '$class'})):isValid(This, FileName, Size) =:= false) of
+                case ((erlang:get({This, '$class'})):isValid(This, FileName, Size) =:= false) of
                     true ->
                     throw({'$return', false});
                     false -> ok
@@ -130,9 +130,9 @@ isValid(This) ->
             end,
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68186) -> (get({Target_N68186, '$class'})):contains(Target_N68186, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68186) -> (erlang:get({Target_N68186, '$class'})):contains(Target_N68186, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Exception in validation", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N68245) -> (erlang:get({Target_N68245, '$class'})):put(Target_N68245, "Exception in validation", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -149,73 +149,73 @@ toValidationInfoNode(This, Document) ->
 validationInfo(This) ->
         try
         StringBuffer = 'StringMaker':new(),
-        Command = (fun(Target_N68524) -> (get({Target_N68524, '$class'})):get(Target_N68524, get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))) end)((get({This, '$class'})):getRequestHashMap(This)),
-        case ((Command =:= undefined) orelse ((get({Command, '$class'})):compareTo(Command, get(allbinary_java:static_key('UpdateFileValidationView', 'UPDATEPRODUCT'))) =/= 0)) of
+        Command = (fun(Target_N68524) -> (erlang:get({Target_N68524, '$class'})):get(Target_N68524, erlang:get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+        case ((Command =:= undefined) orelse ((erlang:get({Command, '$class'})):compareTo(Command, erlang:get(allbinary_java:static_key('UpdateFileValidationView', 'UPDATEPRODUCT'))) =/= 0)) of
             true ->
-            throw({'$return', get({'CommonSeps':getInstance(), 'SPACE'})});
+            throw({'$return', erlang:get({'CommonSeps':getInstance(), 'SPACE'})});
             false -> ok
         end,
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68711) -> (get({Target_N68711, '$class'})):validationInfo(Target_N68711) end)('BasicItemValidation':new(get({This, itemInterface})))),
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N68776) -> (get({Target_N68776, '$class'})):getStoreName(Target_N68776) end)((get({This, '$class'})):getWeblisketSession(This))),
-        FullCategory = (('URLGLOBALS':getWebappPath() + (get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)) + (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))),
-        case (fun(Target_N68920) -> (get({Target_N68920, '$class'})):contains(Target_N68920, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68711) -> (erlang:get({Target_N68711, '$class'})):validationInfo(Target_N68711) end)('BasicItemValidation':new(erlang:get({This, itemInterface})))),
+        StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N68776) -> (erlang:get({Target_N68776, '$class'})):getStoreName(Target_N68776) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
+        FullCategory = (('URLGLOBALS':getWebappPath() + (erlang:get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)) + (fun(Target_N68877) -> (erlang:get({Target_N68877, '$class'})):getCategory(Target_N68877) end)(erlang:get({This, itemInterface}))),
+        case (fun(Target_N68920) -> (erlang:get({Target_N68920, '$class'})):contains(Target_N68920, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Category: ", FullCategory]), This, "validationInfo()");
+            (fun(Target_N68979) -> (erlang:get({Target_N68979, '$class'})):putF(Target_N68979, allbinary_java:string_concat(["Category: ", FullCategory]), This, "validationInfo()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         try
-            case ((fun(Target_N69044) -> (get({Target_N69044, '$class'})):getItem(Target_N69044, (get({get({This, itemInterface}), '$class'})):getId(get({This, itemInterface}))) end)((fun(Target_N69051) -> (get({Target_N69051, '$class'})):getInventoryEntityInstance(Target_N69051) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
+            case ((fun(Target_N69044) -> (erlang:get({Target_N69044, '$class'})):getItem(Target_N69044, (fun(Target_N69077) -> (erlang:get({Target_N69077, '$class'})):getId(Target_N69077) end)(erlang:get({This, itemInterface}))) end)((fun(Target_N69051) -> (erlang:get({Target_N69051, '$class'})):getInventoryEntityInstance(Target_N69051) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Item does not exist.<br>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Item does not exist.<br>");
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N69152) -> (get({Target_N69152, '$class'})):contains(Target_N69152, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69152) -> (erlang:get({Target_N69152, '$class'})):contains(Target_N69152, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Existing Item With MoneyException", This, "validationInfo()");
+                (fun(Target_N69211) -> (erlang:get({Target_N69211, '$class'})):putF(Target_N69211, "Existing Item With MoneyException", This, "validationInfo()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end,
-        AnyType = (fun(Target_N69281) -> (get({Target_N69281, '$class'})):get(Target_N69281, get({get({This, basicItemData}), 'IMAGE'})) end)((get({This, '$class'})):getRequestHashMap(This)),
-        case (fun(Target_N69338) -> (get({Target_N69338, '$class'})):isValid(Target_N69338, AnyType) end)('HttpFileUploadUtil':getInstance()) of
+        AnyType = (fun(Target_N69281) -> (erlang:get({Target_N69281, '$class'})):get(Target_N69281, erlang:get({erlang:get({This, basicItemData}), 'IMAGE'})) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+        case (fun(Target_N69338) -> (erlang:get({Target_N69338, '$class'})):isValid(Target_N69338, AnyType) end)('HttpFileUploadUtil':getInstance()) of
             true ->
             FileItem = AnyType,
-            Size = (get({FileItem, '$class'})):getSize(FileItem),
-            FileName = (get({FileItem, '$class'})):getName(FileItem),
-            FileItemFieldName = (get({FileItem, '$class'})):getFieldName(FileItem),
-            (get({This, '$class'})):validationInfo(This, StringBuffer, FileName, FileItemFieldName, Size);
+            Size = (erlang:get({FileItem, '$class'})):getSize(FileItem),
+            FileName = (erlang:get({FileItem, '$class'})):getName(FileItem),
+            FileItemFieldName = (erlang:get({FileItem, '$class'})):getFieldName(FileItem),
+            (erlang:get({This, '$class'})):validationInfo(This, StringBuffer, FileName, FileItemFieldName, Size);
             false -> ok
         end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer)
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 isValid(This, FileName, Size) when (is_list(FileName) orelse FileName =:= undefined), is_integer(Size) ->
         try
         FileData = 'FileData':getInstance(),
-        case (Size > get({FileData, 'MINIMAGEFILESIZE'})) of
+        case (Size > erlang:get({FileData, 'MINIMAGEFILESIZE'})) of
             true ->
-            case (Size < get({FileData, 'MAXIMAGEFILESIZE'})) of
+            case (Size < erlang:get({FileData, 'MAXIMAGEFILESIZE'})) of
                 true ->
-                case (not (fun(Target_N70108) -> (get({Target_N70108, '$class'})):isValidRequired(Target_N70108, FileName, get({FileData, 'MINLEN'}), get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
+                case (not (fun(Target_N70108) -> (erlang:get({Target_N70108, '$class'})):isValidRequired(Target_N70108, FileName, erlang:get({FileData, 'MINLEN'}), erlang:get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
                     true ->
                     throw({'$return', false});
                     false -> ok
                 end;
                 false ->
-                case (fun(Target_N69788) -> (get({Target_N69788, '$class'})):contains(Target_N69788, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N69788) -> (erlang:get({Target_N69788, '$class'})):contains(Target_N69788, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     StringBuffer = 'StringMaker':new(),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "File Size To Large: "),
-                    (get({StringBuffer, '$class'})):appendlong(StringBuffer, Size),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, ">"),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MAXIMAGEFILESIZE'}))),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "File Size To Large: "),
+                    (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, Size),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ">"),
+                    (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({FileData, 'MAXIMAGEFILESIZE'}))),
+                    (fun(Target_N70010) -> (erlang:get({Target_N70010, '$class'})):putF(Target_N70010, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false})
             end,
-            (get({This, '$class'})):processImageFiles(This);
+            (erlang:get({This, '$class'})):processImageFiles(This);
             false -> ok
         end,
         true
@@ -225,27 +225,27 @@ isValid(This, Argument1, Argument2) ->
 
 validationInfo(This, StringBuffer, FileName, FileItemFieldName, Size) when (is_list(FileName) orelse FileName =:= undefined), (is_list(FileItemFieldName) orelse FileItemFieldName =:= undefined), is_integer(Size) ->
         FileData = 'FileData':getInstance(),
-        case (Size > get({FileData, 'MINIMAGEFILESIZE'})) of
+        case (Size > erlang:get({FileData, 'MINIMAGEFILESIZE'})) of
             true ->
-            case ((get({FileItemFieldName, '$class'})):compareTo(FileItemFieldName, get({get({This, basicItemData}), 'IMAGE'})) =:= 0) of
+            case ((erlang:get({FileItemFieldName, '$class'})):compareTo(FileItemFieldName, erlang:get({erlang:get({This, basicItemData}), 'IMAGE'})) =:= 0) of
                 true ->
-                case (Size < get({FileData, 'MAXIMAGEFILESIZE'})) of
+                case (Size < erlang:get({FileData, 'MAXIMAGEFILESIZE'})) of
                     true ->
-                    case (not (fun(Target_N70661) -> (get({Target_N70661, '$class'})):isValidRequired(Target_N70661, FileName, get({FileData, 'MINLEN'}), get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
+                    case (not (fun(Target_N70661) -> (erlang:get({Target_N70661, '$class'})):isValidRequired(Target_N70661, FileName, erlang:get({FileData, 'MINLEN'}), erlang:get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
                         true ->
-                        (get({StringBuffer, '$class'})):append(StringBuffer, "FileName must be >"),
-                        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MINLEN'}))),
-                        (get({StringBuffer, '$class'})):append(StringBuffer, "and <"),
-                        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MAXLEN'}))),
-                        (get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "FileName must be >"),
+                        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({FileData, 'MINLEN'}))),
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "and <"),
+                        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({FileData, 'MAXLEN'}))),
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
                         false -> ok
                     end;
                     false ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Image File Is Not The Right Size. "),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MINIMAGEFILESIZE'}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "< > "),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MAXIMAGEFILESIZE'}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "<br />")
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Image File Is Not The Right Size. "),
+                    (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({FileData, 'MINIMAGEFILESIZE'}))),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "< > "),
+                    (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({FileData, 'MAXIMAGEFILESIZE'}))),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br />")
                 end;
                 false -> ok
             end;

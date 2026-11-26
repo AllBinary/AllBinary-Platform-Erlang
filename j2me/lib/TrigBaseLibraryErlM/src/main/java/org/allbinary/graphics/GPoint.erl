@@ -24,7 +24,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'POINT_LABEL'}, "Point: "),
+    erlang:put({?MODULE, 'POINT_LABEL'}, "Point: "),
     ok.
 
 init_fields(This) ->
@@ -35,53 +35,53 @@ init_fields(This) ->
 
 
 getInstance(Point) ->
-        'GPoint':new((get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point), (get({Point, '$class'})):getZ(Point)).
+        'GPoint':new((erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point), (erlang:get({Point, '$class'})):getZ(Point)).
 
 new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, X, Y, Z),
     This.
 
 '$init'(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
     init_fields(This),
-        put({This, x}, X),
-        put({This, y}, Y),
-        put({This, z}, Z).
+        erlang:put({This, x}, X),
+        erlang:put({This, y}, Y),
+        erlang:put({This, z}, Z).
 
 getX(This) ->
-        get({This, x}).
+        erlang:get({This, x}).
 
 getY(This) ->
-        get({This, y}).
+        erlang:get({This, y}).
 
 getZ(This) ->
-        get({This, z}).
+        erlang:get({This, z}).
 
 getRawX(This) ->
-        get({This, x}).
+        erlang:get({This, x}).
 
 getRawY(This) ->
-        get({This, y}).
+        erlang:get({This, y}).
 
 getRawZ(This) ->
-        get({This, z}).
+        erlang:get({This, z}).
 
 toString(This) ->
-        'GPoint':toStringStatic((get({This, '$class'})):getX(This), (get({This, '$class'})):getY(This), (get({This, '$class'})):getZ(This)).
+        'GPoint':toStringStatic((erlang:get({This, '$class'})):getX(This), (erlang:get({This, '$class'})):getY(This), (erlang:get({This, '$class'})):getZ(This)).
 
 toStringStatic(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         StringBuffer = 'StringMaker':new(),
         PositionStrings = 'PositionStrings':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('GPoint', 'POINT_LABEL'))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'X_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, X),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'Y_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Y),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'Z_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Z),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('GPoint', 'POINT_LABEL'))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'X_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, X),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'Y_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Y),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'Z_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Z),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

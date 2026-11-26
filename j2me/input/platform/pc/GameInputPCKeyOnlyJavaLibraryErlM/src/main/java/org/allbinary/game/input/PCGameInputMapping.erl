@@ -31,29 +31,29 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'PersistentInputMapping':'$init'(This, get({'GamePersistanceStrings':getInstance(), 'SAVED_INPUT_CONFIGURATION_RECORD_ID'})),
+        'PersistentInputMapping':'$init'(This, erlang:get({'GamePersistanceStrings':getInstance(), 'SAVED_INPUT_CONFIGURATION_RECORD_ID'})),
         init_fields(This).
 
 % throws Exception
 init(This, AbeClientInformation) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'INIT'})),
+        (fun(Target_N65773) -> (erlang:get({Target_N65773, '$class'})):putF(Target_N65773, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
         'PCKeyFactory':getInstance(),
         'PersistentInputMapping':init(This, AbeClientInformation),
-        case (((get({This, '$class'})):getTotalMapped(This) =:= 0) orelse (get({This, '$class'})):isDefaultNew(This)) of
+        case (((erlang:get({This, '$class'})):getTotalMapped(This) =:= 0) orelse (erlang:get({This, '$class'})):isDefaultNew(This)) of
             true ->
-            (fun(Target_N65930) -> (get({Target_N65930, '$class'})):addMapping(Target_N65930, (get({This, '$class'})):getDefault(This)) end)((get({This, '$class'})):getInputMapping(This)),
-            (get({This, '$class'})):save(This, AbeClientInformation);
+            (fun(Target_N65930) -> (erlang:get({Target_N65930, '$class'})):addMapping(Target_N65930, (erlang:get({This, '$class'})):getDefault(This)) end)((erlang:get({This, '$class'})):getInputMapping(This)),
+            (erlang:get({This, '$class'})):save(This, AbeClientInformation);
             false -> ok
         end.
 
 isDelete(This, Input) ->
         try
-        case (Input =:= get({'PCKeyFactory':getInstance(), 'DEL'})) of
+        case (Input =:= erlang:get({'PCKeyFactory':getInstance(), 'DEL'})) of
             true ->
             throw({'$return', true});
             false ->

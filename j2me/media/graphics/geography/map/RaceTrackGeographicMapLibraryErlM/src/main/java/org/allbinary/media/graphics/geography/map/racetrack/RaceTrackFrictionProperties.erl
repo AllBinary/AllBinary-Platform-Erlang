@@ -27,18 +27,18 @@ init_fields(This) ->
 new(RoadFriction, GroundFriction) when is_integer(RoadFriction), is_integer(GroundFriction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RoadFriction, GroundFriction),
     This.
 
 '$init'(This, RoadFriction, GroundFriction) when is_integer(RoadFriction), is_integer(GroundFriction) ->
     init_fields(This),
-        put({This, 'ROAD_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - RoadFriction)),
-        put({This, 'GROUND_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - GroundFriction)).
+        erlang:put({This, 'ROAD_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - RoadFriction)),
+        erlang:put({This, 'GROUND_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - GroundFriction)).
 
 getRoadFrictionNominator(This) ->
-        get({This, 'ROAD_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'ROAD_FRICTION_NOMINATOR'}).
 
 getGroundFrictionNominator(This) ->
-        get({This, 'GROUND_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'GROUND_FRICTION_NOMINATOR'}).
 

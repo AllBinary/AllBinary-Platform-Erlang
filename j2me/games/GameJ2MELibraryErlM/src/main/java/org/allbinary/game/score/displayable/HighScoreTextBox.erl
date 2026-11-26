@@ -42,74 +42,74 @@
     apply('CustomTextBox', Function, Arguments).
 
 init_fields(This) ->
-    put({This, virtualKeyboardEventHandler}, 'VirtualKeyboardEventHandler':getInstance()),
+    erlang:put({This, virtualKeyboardEventHandler}, 'VirtualKeyboardEventHandler':getInstance()),
     allbinary_java:init_field(This, highScoreUtil, undefined),
-    put({This, pleaseWait}, 'SimpleTextPaintable':new(get({get({This, commonStrings}), 'PLEASE_WAIT'}), get({'BasicColorFactory':getInstance(), 'WHITE'}))),
-    put({This, paintable}, 'NullPaintable':getInstance()),
-    put({This, submitted}, false),
+    erlang:put({This, pleaseWait}, 'SimpleTextPaintable':new(erlang:get({erlang:get({This, commonStrings}), 'PLEASE_WAIT'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}))),
+    erlang:put({This, paintable}, 'NullPaintable':getInstance()),
+    erlang:put({This, submitted}, false),
     ok.
 
 
 new(HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore, BackgrounBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Name) orelse Name =:= undefined) ->
-        'CustomTextBox':'$init'(This, CmdListener, "New High Score Enter Name:", Name, 12, get(allbinary_java:static_key('TextField', 'ANY')), 'Font':getDefaultFont(), BackgrounBasicColor, ForegroundBasicColor),
+        'CustomTextBox':'$init'(This, CmdListener, "New High Score Enter Name:", Name, 12, erlang:get(allbinary_java:static_key('TextField', 'ANY')), 'Font':getDefaultFont(), BackgrounBasicColor, ForegroundBasicColor),
         init_fields(This),
-        put({This, highScoreUtil}, 'HighScoreUtil':new(HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore)),
-        OperatingSystemInterface = (fun(Target_N66660) -> (get({Target_N66660, '$class'})):getOperatingSystemInstance(Target_N66660) end)('OperatingSystemFactory':getInstance()),
-        case (get({OperatingSystemInterface, '$class'})):isOverScan(OperatingSystemInterface) of
+        erlang:put({This, highScoreUtil}, 'HighScoreUtil':new(HighScoresFactoryInterface, HighScoresHelper, AbeClientInformation, GameInfo, CmdListener, Name, HighScore)),
+        OperatingSystemInterface = (fun(Target_N66660) -> (erlang:get({Target_N66660, '$class'})):getOperatingSystemInstance(Target_N66660) end)('OperatingSystemFactory':getInstance()),
+        case (erlang:get({OperatingSystemInterface, '$class'})):isOverScan(OperatingSystemInterface) of
             true ->
-            Username = (fun(Target_N66739) -> (get({Target_N66739, '$class'})):getUserName(Target_N66739) end)('InApplicationPurchaseFactory':getInstance()),
-            (fun(Target_N66782) -> (get({Target_N66782, '$class'})):setString(Target_N66782, Username) end)((get({This, '$class'})):getTextFieldItem(This));
+            Username = (fun(Target_N66739) -> (erlang:get({Target_N66739, '$class'})):getUserName(Target_N66739) end)('InApplicationPurchaseFactory':getInstance()),
+            (fun(Target_N66782) -> (erlang:get({Target_N66782, '$class'})):setString(Target_N66782, Username) end)((erlang:get({This, '$class'})):getTextFieldItem(This));
             false -> ok
         end.
 
 initCommands(This, CmdListener) ->
-        (get({This, '$class'})):removeAllCommands(This),
-        (fun(Target_N67090) -> (get({Target_N67090, '$class'})):addCommands(Target_N67090, This) end)('PostGameCommandFactory':getInstance()),
-        (get({This, '$class'})):addCommand(This, get(allbinary_java:static_key('HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'))),
-        (get({This, '$class'})):setCommandListener(This, CmdListener).
+        (erlang:get({This, '$class'})):removeAllCommands(This),
+        (fun(Target_N67090) -> (erlang:get({Target_N67090, '$class'})):addCommands(Target_N67090, This) end)('PostGameCommandFactory':getInstance()),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get(allbinary_java:static_key('HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'))),
+        (erlang:get({This, '$class'})):setCommandListener(This, CmdListener).
 
 open(This) ->
-        (get({get({This, virtualKeyboardEventHandler}), '$class'})):open(get({This, virtualKeyboardEventHandler})),
-        put({This, paintable}, 'NullPaintable':getInstance()),
+        (fun(Target_N67240) -> (erlang:get({Target_N67240, '$class'})):open(Target_N67240) end)(erlang:get({This, virtualKeyboardEventHandler})),
+        erlang:put({This, paintable}, 'NullPaintable':getInstance()),
         'CustomTextBox':open(This).
 
 % throws Exception
 close(This) ->
-        (get({get({This, virtualKeyboardEventHandler}), '$class'})):close(get({This, virtualKeyboardEventHandler})),
-        put({This, paintable}, get({This, pleaseWait})),
-        (get({get({This, repaintBehavior}), '$class'})):onChangeRepaint(get({This, repaintBehavior}), This),
+        (fun(Target_N67350) -> (erlang:get({Target_N67350, '$class'})):close(Target_N67350) end)(erlang:get({This, virtualKeyboardEventHandler})),
+        erlang:put({This, paintable}, erlang:get({This, pleaseWait})),
+        (fun(Target_N67404) -> (erlang:get({Target_N67404, '$class'})):onChangeRepaint(Target_N67404, This) end)(erlang:get({This, repaintBehavior})),
         'CustomTextBox':close(This),
-        (get({This, '$class'})):removeCommand(This, get(allbinary_java:static_key('HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'))),
-        (get({This, '$class'})):update(This),
-        case get({This, submitted}) of
+        (erlang:get({This, '$class'})):removeCommand(This, erlang:get(allbinary_java:static_key('HighScoreUtil', 'SUBMIT_TEXTBOX_COMMAND'))),
+        (erlang:get({This, '$class'})):update(This),
+        case erlang:get({This, submitted}) of
             true ->
-            (get({get({This, highScoreUtil}), '$class'})):saveHighScore(get({This, highScoreUtil}));
+            (fun(Target_N67519) -> (erlang:get({Target_N67519, '$class'})):saveHighScore(Target_N67519) end)(erlang:get({This, highScoreUtil}));
             false ->
             ok
         end,
-        put({This, paintable}, 'NullPaintable':getInstance()),
-        (get({get({This, repaintBehavior}), '$class'})):onChangeRepaint(get({This, repaintBehavior}), This).
+        erlang:put({This, paintable}, 'NullPaintable':getInstance()),
+        (fun(Target_N67585) -> (erlang:get({Target_N67585, '$class'})):onChangeRepaint(Target_N67585, This) end)(erlang:get({This, repaintBehavior})).
 
 % throws Exception
 update(This) ->
-        Name = (fun(Target_N67676) -> (get({Target_N67676, '$class'})):getString(Target_N67676) end)((get({This, '$class'})):getTextFieldItem(This)),
-        (get({get({This, highScoreUtil}), '$class'})):update(get({This, highScoreUtil}), Name),
+        Name = (fun(Target_N67676) -> (erlang:get({Target_N67676, '$class'})):getString(Target_N67676) end)((erlang:get({This, '$class'})):getTextFieldItem(This)),
+        (fun(Target_N67714) -> (erlang:get({Target_N67714, '$class'})):update(Target_N67714, Name) end)(erlang:get({This, highScoreUtil})),
         'CustomTextBox':update(This).
 
 paint(This, Graphics) ->
         'CustomTextBox':paint(This, Graphics),
-        (get({get({This, paintable}), '$class'})):paint(get({This, paintable}), Graphics).
+        (fun(Target_N67836) -> (erlang:get({Target_N67836, '$class'})):paint(Target_N67836, Graphics) end)(erlang:get({This, paintable})).
 
 saveHighScore(This) ->
-        (get({get({This, highScoreUtil}), '$class'})):saveHighScore(get({This, highScoreUtil})).
+        (fun(Target_N67926) -> (erlang:get({Target_N67926, '$class'})):saveHighScore(Target_N67926) end)(erlang:get({This, highScoreUtil})).
 
 submit(This) ->
-        (get({get({This, highScoreUtil}), '$class'})):submit(get({This, highScoreUtil}), This).
+        (fun(Target_N67974) -> (erlang:get({Target_N67974, '$class'})):submit(Target_N67974, This) end)(erlang:get({This, highScoreUtil})).
 

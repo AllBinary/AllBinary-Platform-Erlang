@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,8 +39,8 @@ new() ->
 get(Document, ErrorText) when (is_list(ErrorText) orelse ErrorText =:= undefined) ->
         try
         try
-            Node = (get({Document, '$class'})):createElement(Document, get({'ErrorData':getInstance(), 'NAME'})),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'ErrorData':getInstance(), 'TEXT'}), ErrorText)),
+            Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'ErrorData':getInstance(), 'NAME'})),
+            (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, erlang:get({'ErrorData':getInstance(), 'TEXT'}), ErrorText)),
             throw({'$return', Node})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error({'Exception', "Error Node Creation Failure"})

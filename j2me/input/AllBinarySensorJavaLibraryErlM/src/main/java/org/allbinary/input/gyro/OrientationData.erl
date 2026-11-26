@@ -18,19 +18,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'OrientationData':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'OrientationData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'ORIENTATION_SENSOR_INPUT'}, "Orientation Sensor Input"),
-    put({This, 'ORIENTATION_TYPE'}, "Orientation Type"),
+    erlang:put({This, 'ORIENTATION_SENSOR_INPUT'}, "Orientation Sensor Input"),
+    erlang:put({This, 'ORIENTATION_TYPE'}, "Orientation Type"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('OrientationData', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('OrientationData', 'SINGLETON')).
 

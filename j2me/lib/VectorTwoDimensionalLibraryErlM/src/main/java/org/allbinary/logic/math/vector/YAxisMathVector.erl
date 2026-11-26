@@ -29,19 +29,19 @@ init_fields(This) ->
 new(MagnitudeBasicDecimal, Direction) when is_integer(Direction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MagnitudeBasicDecimal, Direction),
     This.
 
 '$init'(This, MagnitudeBasicDecimal, Direction) when is_integer(Direction) ->
         'MathVector':'$init'(This, MagnitudeBasicDecimal, Direction),
         init_fields(This),
-        (get({This, '$class'})):calculate(This).
+        (erlang:get({This, '$class'})):calculate(This).
 
 getResult(This) ->
-        get({This, resultBasicDecimal}).
+        erlang:get({This, resultBasicDecimal}).
 
 calculate(This) ->
-        Result = 'YAxisMathVectorUtil':calculate((fun(Target_N65801) -> (get({Target_N65801, '$class'})):getUnscaled(Target_N65801) end)((get({This, '$class'})):getMagnitude(This)), (get({This, '$class'})):getDirection(This)),
-        put({This, resultBasicDecimal}, 'BasicDecimal':new(Result)).
+        Result = 'YAxisMathVectorUtil':calculate((fun(Target_N65801) -> (erlang:get({Target_N65801, '$class'})):getUnscaled(Target_N65801) end)((erlang:get({This, '$class'})):getMagnitude(This)), (erlang:get({This, '$class'})):getDirection(This)),
+        erlang:put({This, resultBasicDecimal}, 'BasicDecimal':new(Result)).
 

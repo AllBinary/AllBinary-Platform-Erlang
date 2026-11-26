@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'SWTProcessorUtil':new()),
+    erlang:put({?MODULE, instance}, 'SWTProcessorUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, swtProcessor}, 'SWTProcessor':getInstance()),
+    erlang:put({This, swtProcessor}, 'SWTProcessor':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,5 +37,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SWTProcessorUtil', instance)).
+        erlang:get(allbinary_java:static_key('SWTProcessorUtil', instance)).
 

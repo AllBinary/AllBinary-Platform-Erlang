@@ -22,18 +22,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CanvasTrimUtil':new()),
+    erlang:put({?MODULE, instance}, 'CanvasTrimUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, stringUtil}, 'StringUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,17 +42,17 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CanvasTrimUtil', instance)).
+        erlang:get(allbinary_java:static_key('CanvasTrimUtil', instance)).
 
 % throws IOException
 process(This, ImageProcessorInput, CutCanvasFromLeftReduction, CutCanvasFromTopReduction, CutCanvasFromRightReduction, CutCanvasFromBottomReduction, Visitor) when is_integer(CutCanvasFromLeftReduction), is_integer(CutCanvasFromTopReduction), is_integer(CutCanvasFromRightReduction), is_integer(CutCanvasFromBottomReduction) ->
-        BufferedImageArray = (get({ImageProcessorInput, '$class'})):getBufferedImageArray(ImageProcessorInput),
-        SubBufferedImageArray = array:new(array:size(BufferedImageArray), {default, undefined}),
+        BufferedImageArray = (erlang:get({ImageProcessorInput, '$class'})):getBufferedImageArray(ImageProcessorInput),
+        erlang:put({local, ?MODULE, 'N65909', subBufferedImageArray}, array:new(array:size(BufferedImageArray), {default, undefined})),
         Size = array:size(BufferedImageArray),
-        put({local, bufferedImage}, undefined),
+        erlang:put({local, ?MODULE, 'N65909', bufferedImage}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, bufferedImage}, array:get(Index, BufferedImageArray)),
-            array:set(Index, (get({get({local, bufferedImage}), '$class'})):getSubimage(get({local, bufferedImage}), CutCanvasFromLeftReduction, CutCanvasFromTopReduction, (((get({get({local, bufferedImage}), '$class'})):getWidth(get({local, bufferedImage})) - CutCanvasFromLeftReduction) - CutCanvasFromRightReduction), (((get({get({local, bufferedImage}), '$class'})):getHeight(get({local, bufferedImage})) - CutCanvasFromTopReduction) - CutCanvasFromBottomReduction)), SubBufferedImageArray),
-            (get({Visitor, '$class'})):visit(Visitor, array:get(Index, SubBufferedImageArray), get({get({This, stringUtil}), 'EMPTY_STRING'}), Index)
+            erlang:put({local, ?MODULE, 'N65909', bufferedImage}, array:get(Index, BufferedImageArray)),
+            erlang:put({local, ?MODULE, 'N65909', subBufferedImageArray}, array:set(Index, (fun(Target_N66191) -> (erlang:get({Target_N66191, '$class'})):getSubimage(Target_N66191, CutCanvasFromLeftReduction, CutCanvasFromTopReduction, (((fun(Target_N66232) -> (erlang:get({Target_N66232, '$class'})):getWidth(Target_N66232) end)(erlang:get({local, ?MODULE, 'N65909', bufferedImage})) - CutCanvasFromLeftReduction) - CutCanvasFromRightReduction), (((fun(Target_N66274) -> (erlang:get({Target_N66274, '$class'})):getHeight(Target_N66274) end)(erlang:get({local, ?MODULE, 'N65909', bufferedImage})) - CutCanvasFromTopReduction) - CutCanvasFromBottomReduction)) end)(erlang:get({local, ?MODULE, 'N65909', bufferedImage})), erlang:get({local, ?MODULE, 'N65909', subBufferedImageArray}))),
+            (erlang:get({Visitor, '$class'})):visit(Visitor, array:get(Index, erlang:get({local, ?MODULE, 'N65909', subBufferedImageArray})), erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'}), Index)
         end, lists:seq(0, Size - 1)).
 

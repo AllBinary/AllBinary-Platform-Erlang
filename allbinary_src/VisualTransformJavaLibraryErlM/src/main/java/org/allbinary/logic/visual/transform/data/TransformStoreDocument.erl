@@ -31,14 +31,14 @@
     apply('TransformHttpRequestDocument', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(PageContext, WeblisketSession) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PageContext, WeblisketSession),
     This.
 
@@ -46,18 +46,18 @@ new(PageContext, WeblisketSession) ->
         'TransformHttpRequestDocument':'$init'(This, PageContext, WeblisketSession),
         init_fields(This),
         try
-            StoreName = (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession),
-            case (fun(Target_N66079) -> (get({Target_N66079, '$class'})):contains(Target_N66079, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            StoreName = (erlang:get({WeblisketSession, '$class'})):getStoreName(WeblisketSession),
+            case (fun(Target_N66079) -> (erlang:get({Target_N66079, '$class'})):contains(Target_N66079, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using Session StoreName: ", StoreName]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+                (fun(Target_N66138) -> (erlang:get({Target_N66138, '$class'})):putF(Target_N66138, allbinary_java:string_concat(["Using Session StoreName: ", StoreName]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            (fun(Target_N66210) -> (get({Target_N66210, '$class'})):appendChild(Target_N66210, (fun(Target_N66230) -> (get({Target_N66230, '$class'})):toXmlNode(Target_N66230, (get({This, '$class'})):getDoc(This)) end)('StoreFrontViewFactory':getInstance(StoreName))) end)((get({This, '$class'})):getBaseNode(This)),
-            (fun(Target_N66289) -> (get({Target_N66289, '$class'})):appendChild(Target_N66289, (fun(Target_N66309) -> (get({Target_N66309, '$class'})):toXmlNode(Target_N66309, (get({This, '$class'})):getDoc(This)) end)('RequestParams':new((get({PageContext, '$class'})):getRequest(PageContext)))) end)((get({This, '$class'})):getBaseNode(This))
+            (fun(Target_N66210) -> (erlang:get({Target_N66210, '$class'})):appendChild(Target_N66210, (fun(Target_N66230) -> (erlang:get({Target_N66230, '$class'})):toXmlNode(Target_N66230, (erlang:get({This, '$class'})):getDoc(This)) end)('StoreFrontViewFactory':getInstance(StoreName))) end)((erlang:get({This, '$class'})):getBaseNode(This)),
+            (fun(Target_N66289) -> (erlang:get({Target_N66289, '$class'})):appendChild(Target_N66289, (fun(Target_N66309) -> (erlang:get({Target_N66309, '$class'})):toXmlNode(Target_N66309, (erlang:get({This, '$class'})):getDoc(This)) end)('RequestParams':new((erlang:get({PageContext, '$class'})):getRequest(PageContext)))) end)((erlang:get({This, '$class'})):getBaseNode(This))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66392) -> (get({Target_N66392, '$class'})):contains(Target_N66392, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66392) -> (erlang:get({Target_N66392, '$class'})):contains(Target_N66392, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
+                (fun(Target_N66451) -> (erlang:get({Target_N66451, '$class'})):put(Target_N66451, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -66,7 +66,7 @@ new(PageContext, WeblisketSession) ->
 new(SearchRequest) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SearchRequest),
     This.
 
@@ -74,12 +74,12 @@ new(SearchRequest) ->
         'TransformHttpRequestDocument':'$init'(This, SearchRequest),
         init_fields(This),
         try
-            (fun(Target_N66657) -> (get({Target_N66657, '$class'})):appendChild(Target_N66657, (fun(Target_N66677) -> (get({Target_N66677, '$class'})):toXmlNode(Target_N66677, (get({This, '$class'})):getDoc(This)) end)('StoreFrontViewFactory':getInstance((fun(Target_N66701) -> (get({Target_N66701, '$class'})):getName(Target_N66701) end)((get({SearchRequest, '$class'})):getStoreFront(SearchRequest))))) end)((get({This, '$class'})):getBaseNode(This)),
-            (fun(Target_N66752) -> (get({Target_N66752, '$class'})):appendChild(Target_N66752, (fun(Target_N66772) -> (get({Target_N66772, '$class'})):getParamsNode(Target_N66772, (get({This, '$class'})):getDoc(This)) end)((get({SearchRequest, '$class'})):getParams(SearchRequest))) end)((get({This, '$class'})):getBaseNode(This))
+            (fun(Target_N66657) -> (erlang:get({Target_N66657, '$class'})):appendChild(Target_N66657, (fun(Target_N66677) -> (erlang:get({Target_N66677, '$class'})):toXmlNode(Target_N66677, (erlang:get({This, '$class'})):getDoc(This)) end)('StoreFrontViewFactory':getInstance((fun(Target_N66701) -> (erlang:get({Target_N66701, '$class'})):getName(Target_N66701) end)((erlang:get({SearchRequest, '$class'})):getStoreFront(SearchRequest))))) end)((erlang:get({This, '$class'})):getBaseNode(This)),
+            (fun(Target_N66752) -> (erlang:get({Target_N66752, '$class'})):appendChild(Target_N66752, (fun(Target_N66772) -> (erlang:get({Target_N66772, '$class'})):getParamsNode(Target_N66772, (erlang:get({This, '$class'})):getDoc(This)) end)((erlang:get({SearchRequest, '$class'})):getParams(SearchRequest))) end)((erlang:get({This, '$class'})):getBaseNode(This))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66828) -> (get({Target_N66828, '$class'})):contains(Target_N66828, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66828) -> (erlang:get({Target_N66828, '$class'})):contains(Target_N66828, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
+                (fun(Target_N66887) -> (erlang:get({Target_N66887, '$class'})):put(Target_N66887, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

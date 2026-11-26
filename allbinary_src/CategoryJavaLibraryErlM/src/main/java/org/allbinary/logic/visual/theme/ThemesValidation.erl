@@ -39,19 +39,19 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'Validation':'$init'(This),
     init_fields(This),
-        put({This, themeVector}, 'BasicArrayListD':new()).
+        erlang:put({This, themeVector}, 'BasicArrayListD':new()).
 
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
@@ -77,11 +77,11 @@ toValidationInfoNode(This, Document) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'ThemesData':getInstance(), 'NAME'})),
-        Size = (get({get({This, themeVector}), '$class'})):size(get({This, themeVector})),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'ThemesData':getInstance(), 'NAME'})),
+        Size = (fun(Target_N66277) -> (erlang:get({Target_N66277, '$class'})):size(Target_N66277) end)(erlang:get({This, themeVector})),
         lists:foreach(fun(I) ->
-            ThemeDomNodeInterface = (get({get({This, themeVector}), '$class'})):get(get({This, themeVector}), I),
-            (get({Node, '$class'})):appendChild(Node, (get({ThemeDomNodeInterface, '$class'})):toXmlNode(ThemeDomNodeInterface, Document))
+            ThemeDomNodeInterface = (fun(Target_N66330) -> (erlang:get({Target_N66330, '$class'})):get(Target_N66330, I) end)(erlang:get({This, themeVector})),
+            (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({ThemeDomNodeInterface, '$class'})):toXmlNode(ThemeDomNodeInterface, Document))
         end, lists:seq(0, Size - 1)),
         Node.
 

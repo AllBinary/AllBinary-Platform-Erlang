@@ -17,15 +17,15 @@
     apply('ABCustomItem', Function, Arguments).
 
 init_fields(This) ->
-    put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
+    erlang:put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
     ok.
 
 
 new(Label, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, BackgroundBasicColor, ForegroundBasicColor),
     This.
 

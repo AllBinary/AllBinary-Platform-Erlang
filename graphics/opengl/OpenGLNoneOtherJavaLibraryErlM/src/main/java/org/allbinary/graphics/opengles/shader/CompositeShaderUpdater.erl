@@ -27,21 +27,21 @@
     apply('ShaderUpdater', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'CompositeShaderUpdater':new((fun(Target_N65829) -> (get({Target_N65829, '$class'})):getArrayInstance(Target_N65829) end)('StringUtil':getInstance()), (fun(Target_N65853) -> (get({Target_N65853, '$class'})):getArrayInstance(Target_N65853) end)('StringUtil':getInstance()), (fun(Target_N65877) -> (get({Target_N65877, '$class'})):getArrayInstance(Target_N65877) end)('StringUtil':getInstance()), get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'}))),
+    erlang:put({?MODULE, instanceC}, 'CompositeShaderUpdater':new((fun(Target_N65829) -> (erlang:get({Target_N65829, '$class'})):getArrayInstance(Target_N65829) end)('StringUtil':getInstance()), (fun(Target_N65853) -> (erlang:get({Target_N65853, '$class'})):getArrayInstance(Target_N65853) end)('StringUtil':getInstance()), (fun(Target_N65877) -> (erlang:get({Target_N65877, '$class'})):getArrayInstance(Target_N65877) end)('StringUtil':getInstance()), erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'}))),
     ok.
 
 init_fields(This) ->
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
+    erlang:put({This, commonSeps}, 'CommonSeps':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CompositeShaderUpdater', instanceC)).
+        erlang:get(allbinary_java:static_key('CompositeShaderUpdater', instanceC)).
 
 new(UniformBlockArray, UniformArray, AttributeArray, AttributeHandleArray) when (is_tuple(UniformBlockArray) orelse UniformBlockArray =:= undefined), (is_tuple(UniformArray) orelse UniformArray =:= undefined), (is_tuple(AttributeArray) orelse AttributeArray =:= undefined), (is_tuple(AttributeHandleArray) orelse AttributeHandleArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UniformBlockArray, UniformArray, AttributeArray, AttributeHandleArray),
     This.
 

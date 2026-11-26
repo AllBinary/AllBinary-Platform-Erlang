@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ScreenListenerHandler':new()),
+    erlang:put({?MODULE, instance}, 'ScreenListenerHandler':new()),
     ok.
 
 init_fields(This) ->
-    put({This, screenListenerInterface}, 'ScreenEmptyListener':new()),
+    erlang:put({This, screenListenerInterface}, 'ScreenEmptyListener':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,14 +37,14 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ScreenListenerHandler', instance)).
+        erlang:get(allbinary_java:static_key('ScreenListenerHandler', instance)).
 
 setListener(This, ScreenListenerInterface) ->
-        put({This, screenListenerInterface}, ScreenListenerInterface).
+        erlang:put({This, screenListenerInterface}, ScreenListenerInterface).
 
 fireWithState(This, IsFullScreen) when is_boolean(IsFullScreen) ->
-        (get({get({This, screenListenerInterface}), '$class'})):onFullScreen(get({This, screenListenerInterface}), IsFullScreen).
+        (fun(Target_N65809) -> (erlang:get({Target_N65809, '$class'})):onFullScreen(Target_N65809, IsFullScreen) end)(erlang:get({This, screenListenerInterface})).
 
 fire(This) ->
-        (get({get({This, screenListenerInterface}), '$class'})):onFullScreenDisplay(get({This, screenListenerInterface})).
+        (fun(Target_N65884) -> (erlang:get({Target_N65884, '$class'})):onFullScreenDisplay(Target_N65884) end)(erlang:get({This, screenListenerInterface})).
 

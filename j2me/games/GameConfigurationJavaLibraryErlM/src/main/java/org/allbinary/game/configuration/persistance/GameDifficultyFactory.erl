@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GameDifficultyFactory':new()),
+    erlang:put({?MODULE, instance}, 'GameDifficultyFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, level}, 0),
+    erlang:put({This, level}, 0),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,11 +37,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GameDifficultyFactory', instance)).
+        erlang:get(allbinary_java:static_key('GameDifficultyFactory', instance)).
 
 setLevel(This, Level) when is_integer(Level) ->
-        put({This, level}, Level).
+        erlang:put({This, level}, Level).
 
 getLevel(This) ->
-        get({This, level}).
+        erlang:get({This, level}).
 

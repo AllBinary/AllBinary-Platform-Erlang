@@ -28,27 +28,27 @@
     apply('BaseGameInputMotionEventProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, motionRecognizer}, 'AllMotionRecognizer':new()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, motionRecognizer}, 'AllMotionRecognizer':new()),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('GameInputMotionEventProcessorAPI1', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('GameInputMotionEventProcessorAPI1', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('GameInputMotionEventProcessorAPI1', instance), 'GameInputMotionEventProcessorAPI1':new());
+            erlang:put(allbinary_java:static_key('GameInputMotionEventProcessorAPI1', instance), 'GameInputMotionEventProcessorAPI1':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('GameInputMotionEventProcessorAPI1', instance)).
+        erlang:get(allbinary_java:static_key('GameInputMotionEventProcessorAPI1', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -59,25 +59,25 @@ new() ->
 
 process(This, MotionEvent) ->
         try
-            X = trunc((get({MotionEvent, '$class'})):getX(MotionEvent)),
-            Y = trunc((get({MotionEvent, '$class'})):getY(MotionEvent)),
-            Action = (get({MotionEvent, '$class'})):getAction(MotionEvent),
-            case (Action =:= get(allbinary_java:static_key('MotionEvent', 'ACTION_DOWN'))) of
+            X = trunc((erlang:get({MotionEvent, '$class'})):getX(MotionEvent)),
+            Y = trunc((erlang:get({MotionEvent, '$class'})):getY(MotionEvent)),
+            Action = (erlang:get({MotionEvent, '$class'})):getAction(MotionEvent),
+            case (Action =:= erlang:get(allbinary_java:static_key('MotionEvent', 'ACTION_DOWN'))) of
                 true ->
-                (get({get({This, motionRecognizer}), '$class'})):processStartMotionEvent(get({This, motionRecognizer}), X, Y, (get({MotionEvent, '$class'})):getDeviceId(MotionEvent), 0);
+                (fun(Target_N66545) -> (erlang:get({Target_N66545, '$class'})):processStartMotionEvent(Target_N66545, X, Y, (erlang:get({MotionEvent, '$class'})):getDeviceId(MotionEvent), 0) end)(erlang:get({This, motionRecognizer}));
                 false ->
-                case ((Action =:= get(allbinary_java:static_key('MotionEvent', 'ACTION_UP'))) orelse (Action =:= get(allbinary_java:static_key('MotionEvent', 'ACTION_CANCEL')))) of
+                case ((Action =:= erlang:get(allbinary_java:static_key('MotionEvent', 'ACTION_UP'))) orelse (Action =:= erlang:get(allbinary_java:static_key('MotionEvent', 'ACTION_CANCEL')))) of
                 true ->
-                (get({get({This, motionRecognizer}), '$class'})):processEndMotionEvent(get({This, motionRecognizer}), X, Y, (get({MotionEvent, '$class'})):getDeviceId(MotionEvent), 0);
+                (fun(Target_N66475) -> (erlang:get({Target_N66475, '$class'})):processEndMotionEvent(Target_N66475, X, Y, (erlang:get({MotionEvent, '$class'})):getDeviceId(MotionEvent), 0) end)(erlang:get({This, motionRecognizer}));
                 false ->
-                case (Action =:= get(allbinary_java:static_key('MotionEvent', 'ACTION_MOVE'))) of
+                case (Action =:= erlang:get(allbinary_java:static_key('MotionEvent', 'ACTION_MOVE'))) of
                 true ->
-                (get({get({This, motionRecognizer}), '$class'})):processDraggedMotionEvent(get({This, motionRecognizer}), X, Y, (get({MotionEvent, '$class'})):getDeviceId(MotionEvent), 0);
+                (fun(Target_N66405) -> (erlang:get({Target_N66405, '$class'})):processDraggedMotionEvent(Target_N66405, X, Y, (erlang:get({MotionEvent, '$class'})):getDeviceId(MotionEvent), 0) end)(erlang:get({This, motionRecognizer}));
                 false -> ok
             end
             end
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'PROCESS'}), E)
+            (fun(Target_N66622) -> (erlang:get({Target_N66622, '$class'})):put(Target_N66622, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
         end.
 

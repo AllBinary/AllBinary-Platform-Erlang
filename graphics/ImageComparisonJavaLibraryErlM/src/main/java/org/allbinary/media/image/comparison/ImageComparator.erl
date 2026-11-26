@@ -34,45 +34,45 @@ init_fields(This) ->
 new(ImageComparatorConstraintsInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ImageComparatorConstraintsInterface),
     This.
 
 '$init'(This, ImageComparatorConstraintsInterface) ->
     init_fields(This),
-        put({This, imageComparatorConstraintsInterface}, ImageComparatorConstraintsInterface).
+        erlang:put({This, imageComparatorConstraintsInterface}, ImageComparatorConstraintsInterface).
 
 % throws Exception
 process(This, ImageComparisonInfo, Point) ->
-        IsCollsionWithAvoidRectangles = (get({get({This, imageComparatorConstraintsInterface}), '$class'})):isCollisionWithAvoidRectangles(get({This, imageComparatorConstraintsInterface}), Point),
+        IsCollsionWithAvoidRectangles = (fun(Target_N65981) -> (erlang:get({Target_N65981, '$class'})):isCollisionWithAvoidRectangles(Target_N65981, Point) end)(erlang:get({This, imageComparatorConstraintsInterface})),
         case (not IsCollsionWithAvoidRectangles) of
             true ->
-            Rgb1 = (fun(Target_N66094) -> (get({Target_N66094, '$class'})):getRGB(Target_N66094, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) end)(array:get(0, (get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo))),
-            Rgb2 = (fun(Target_N66191) -> (get({Target_N66191, '$class'})):getRGB(Target_N66191, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) end)(array:get(1, (get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo))),
+            Rgb1 = (fun(Target_N66094) -> (erlang:get({Target_N66094, '$class'})):getRGB(Target_N66094, (erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point)) end)(array:get(0, (erlang:get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo))),
+            Rgb2 = (fun(Target_N66191) -> (erlang:get({Target_N66191, '$class'})):getRGB(Target_N66191, (erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point)) end)(array:get(1, (erlang:get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo))),
             AutomaticCacheInterface = 'ColorCacheFactory':getInstance(),
             ColorInteger = allbinary_java:to_string(Rgb1),
-            ColorCacheable = (get({AutomaticCacheInterface, '$class'})):get(AutomaticCacheInterface, ColorInteger),
-            Color = (get({ColorCacheable, '$class'})):getColor(ColorCacheable),
+            ColorCacheable = (erlang:get({AutomaticCacheInterface, '$class'})):get(AutomaticCacheInterface, ColorInteger),
+            Color = (erlang:get({ColorCacheable, '$class'})):getColor(ColorCacheable),
             ColorInteger2 = allbinary_java:to_string(Rgb2),
-            ColorCacheable2 = (get({AutomaticCacheInterface, '$class'})):get(AutomaticCacheInterface, ColorInteger),
-            Color2 = (get({ColorCacheable, '$class'})):getColor(ColorCacheable),
-            case ((get({get({This, imageComparatorConstraintsInterface}), '$class'})):isColorAllowed(get({This, imageComparatorConstraintsInterface}), 0, Point, Color) orelse (get({get({This, imageComparatorConstraintsInterface}), '$class'})):isColorAllowed(get({This, imageComparatorConstraintsInterface}), 1, Point, Color2)) of
+            ColorCacheable2 = (erlang:get({AutomaticCacheInterface, '$class'})):get(AutomaticCacheInterface, ColorInteger),
+            Color2 = (erlang:get({ColorCacheable, '$class'})):getColor(ColorCacheable),
+            case ((fun(Target_N66703) -> (erlang:get({Target_N66703, '$class'})):isColorAllowed(Target_N66703, 0, Point, Color) end)(erlang:get({This, imageComparatorConstraintsInterface})) orelse (fun(Target_N66745) -> (erlang:get({Target_N66745, '$class'})):isColorAllowed(Target_N66745, 1, Point, Color2) end)(erlang:get({This, imageComparatorConstraintsInterface}))) of
                 true ->
-                case (erlang:abs((Rgb1 - Rgb2)) =< (get({ImageComparisonInfo, '$class'})):getTolerance(ImageComparisonInfo)) of
+                case (erlang:abs((Rgb1 - Rgb2)) =< (erlang:get({ImageComparisonInfo, '$class'})):getTolerance(ImageComparisonInfo)) of
                     true ->
-                    put({ImageComparisonInfo, pixelsThatMatch}, get({ImageComparisonInfo, pixelsThatMatch}) + 1);
+                    erlang:put({ImageComparisonInfo, pixelsThatMatch}, erlang:get({ImageComparisonInfo, pixelsThatMatch}) + 1);
                     false ->
-                    (get({ImageComparisonInfo, '$class'})):add(ImageComparisonInfo, 'PixelDeltaFactory':getInstance((get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point), Rgb1, Rgb2))
+                    (erlang:get({ImageComparisonInfo, '$class'})):add(ImageComparisonInfo, 'PixelDeltaFactory':getInstance((erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point), Rgb1, Rgb2))
                 end;
                 false -> ok
             end;
             false ->
-            put({ImageComparisonInfo, pixelsIgnored}, get({ImageComparisonInfo, pixelsIgnored}) + 1)
+            erlang:put({ImageComparisonInfo, pixelsIgnored}, erlang:get({ImageComparisonInfo, pixelsIgnored}) + 1)
         end.
 
 % throws Exception
 compare(This, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance) when is_integer(Tolerance) ->
-        (get({This, '$class'})):compare(This, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance, get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+        (erlang:get({This, '$class'})):compare(This, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
 
 % throws Exception
 compare(This, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance, Name) when is_integer(Tolerance), (is_list(Name) orelse Name =:= undefined) ->
@@ -84,13 +84,13 @@ compare(This, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance, Nam
         ImageComparisonInfo = 'ImageComparisonResult':new(Name, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance),
         lists:foreach(fun(IndexY) ->
             try lists:foreach(fun(IndexX) ->
-                (get({This, '$class'})):process(This, ImageComparisonInfo, (fun(Target_N67537) -> (get({Target_N67537, '$class'})):createXY(Target_N67537, IndexX, IndexY) end)('PointFactory':getInstance())),
-                case ((fun(Target_N67590) -> (get({Target_N67590, '$class'})):size(Target_N67590) end)((get({ImageComparisonInfo, '$class'})):getNonMatchingPixelVector(ImageComparisonInfo)) > (get({get({This, imageComparatorConstraintsInterface}), '$class'})):getMaxNonMatchingPixelDeltas(get({This, imageComparatorConstraintsInterface}))) of
+                (erlang:get({This, '$class'})):process(This, ImageComparisonInfo, (fun(Target_N67537) -> (erlang:get({Target_N67537, '$class'})):createXY(Target_N67537, IndexX, IndexY) end)('PointFactory':getInstance())),
+                case ((fun(Target_N67590) -> (erlang:get({Target_N67590, '$class'})):size(Target_N67590) end)((erlang:get({ImageComparisonInfo, '$class'})):getNonMatchingPixelVector(ImageComparisonInfo)) > (fun(Target_N67614) -> (erlang:get({Target_N67614, '$class'})):getMaxNonMatchingPixelDeltas(Target_N67614) end)(erlang:get({This, imageComparatorConstraintsInterface}))) of
                     true ->
                     throw('$break');
                     false -> ok
                 end
-            end, lists:seq(0, get({ImageComparisonInfo, imageWidth}) - 1)) catch throw:'$break' -> ok end
-        end, lists:seq(0, get({ImageComparisonInfo, imageHeight}) - 1)),
+            end, lists:seq(0, erlang:get({ImageComparisonInfo, imageWidth}) - 1)) catch throw:'$break' -> ok end
+        end, lists:seq(0, erlang:get({ImageComparisonInfo, imageHeight}) - 1)),
         ImageComparisonInfo.
 

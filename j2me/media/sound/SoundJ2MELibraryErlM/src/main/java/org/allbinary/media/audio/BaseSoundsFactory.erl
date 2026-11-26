@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,8 +42,8 @@ getSoundInterfaceArray(This) ->
         array:new(0, {default, undefined}).
 
 setInitialized(This, Initialized) when is_boolean(Initialized) ->
-        put({This, initialized}, Initialized).
+        erlang:put({This, initialized}, Initialized).
 
 isInitialized(This) ->
-        get({This, initialized}).
+        erlang:get({This, initialized}).
 

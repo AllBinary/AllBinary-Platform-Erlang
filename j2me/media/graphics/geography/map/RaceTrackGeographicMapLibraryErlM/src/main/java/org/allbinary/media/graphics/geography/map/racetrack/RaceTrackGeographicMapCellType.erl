@@ -32,16 +32,16 @@ init_fields(This) ->
 new(Name, Type, TravelCost, Reset) when (is_list(Name) orelse Name =:= undefined), is_integer(Type), is_integer(TravelCost), is_integer(Reset) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Type, TravelCost, Reset),
     This.
 
 '$init'(This, Name, Type, TravelCost, Reset) when (is_list(Name) orelse Name =:= undefined), is_integer(Type), is_integer(TravelCost), is_integer(Reset) ->
         'GeographicMapCellType':'$init'(This, Type, Reset),
         init_fields(This),
-        put({This, name}, Name),
-        put({This, travelCost}, TravelCost).
+        erlang:put({This, name}, Name),
+        erlang:put({This, travelCost}, TravelCost).
 
 getTravelCost(This) ->
-        get({This, travelCost}).
+        erlang:get({This, travelCost}).
 

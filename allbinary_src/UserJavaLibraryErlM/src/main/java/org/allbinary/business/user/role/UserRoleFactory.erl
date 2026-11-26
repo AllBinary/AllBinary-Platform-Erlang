@@ -34,34 +34,34 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'UserRoleFactory':new()),
+    erlang:put({?MODULE, instance}, 'UserRoleFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, basicUserRoleFactory}, 'BasicUserRoleFactory':getInstance()),
-    put({This, 'INSTALLER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'INSTALLER'}), undefined)),
-    put({This, 'ADMINISTRATOR'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'ADMINISTRATOR'}), 'AdminUserFactory':new())),
-    put({This, 'CUSTOMER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'CUSTOMER'}), 'UserFactory':new())),
-    put({This, 'SUBSCRIBERCUSTOMER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'SUBSCRIBERCUSTOMER'}), 'SubscriberUserFactory':new())),
-    put({This, 'WHOLESALECUSTOMER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'WHOLESALECUSTOMER'}), 'WholesaleUserFactory':new())),
-    put({This, 'STOREMANAGER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'STOREMANAGER'}), 'StoreAdminUserFactory':new())),
-    put({This, 'PRODUCTMANAGER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'PRODUCTMANAGER'}), 'ProductStoreAdminUserFactory':new())),
-    put({This, 'CUSTOMERMANAGER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'CUSTOMERMANAGER'}), 'CustomerStoreAdminUserFactory':new())),
-    put({This, 'PAYMENTMANAGER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'PAYMENTMANAGER'}), 'PaymentStoreAdminUserFactory':new())),
-    put({This, 'ORDERMANAGER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'ORDERMANAGER'}), 'OrderStoreAdminUserFactory':new())),
-    put({This, 'WEBMANAGER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'WEBMANAGER'}), 'WebStoreAdminUserFactory':new())),
-    put({This, 'REVIEWER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'REVIEWER'}), 'ReviewOrderStoreAdminUserFactory':new())),
-    put({This, 'SHIPPING'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'SHIPPING'}), 'ShipOrderStoreAdminUserFactory':new())),
-    put({This, 'ADJUSTER'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'ADJUSTER'}), 'AdjustOrderStoreAdminUserFactory':new())),
-    put({This, 'WORKFLOWEDITOR'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'WORKFLOWEDITOR'}), 'WorkflowEditorWebStoreAdminUserFactory':new())),
-    put({This, 'WIZARD'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'WIZARD'}), 'WizardWebStoreAdminUserFactory':new())),
-    put({This, 'VIEWEDITOR'}, 'UserRoleB':new(get({get({This, basicUserRoleFactory}), 'VIEWEDITOR'}), 'ViewEditorWebStoreAdminUserFactory':new())),
+    erlang:put({This, basicUserRoleFactory}, 'BasicUserRoleFactory':getInstance()),
+    erlang:put({This, 'INSTALLER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'INSTALLER'}), undefined)),
+    erlang:put({This, 'ADMINISTRATOR'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'ADMINISTRATOR'}), 'AdminUserFactory':new())),
+    erlang:put({This, 'CUSTOMER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'CUSTOMER'}), 'UserFactory':new())),
+    erlang:put({This, 'SUBSCRIBERCUSTOMER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'SUBSCRIBERCUSTOMER'}), 'SubscriberUserFactory':new())),
+    erlang:put({This, 'WHOLESALECUSTOMER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'WHOLESALECUSTOMER'}), 'WholesaleUserFactory':new())),
+    erlang:put({This, 'STOREMANAGER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'STOREMANAGER'}), 'StoreAdminUserFactory':new())),
+    erlang:put({This, 'PRODUCTMANAGER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'PRODUCTMANAGER'}), 'ProductStoreAdminUserFactory':new())),
+    erlang:put({This, 'CUSTOMERMANAGER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'CUSTOMERMANAGER'}), 'CustomerStoreAdminUserFactory':new())),
+    erlang:put({This, 'PAYMENTMANAGER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'PAYMENTMANAGER'}), 'PaymentStoreAdminUserFactory':new())),
+    erlang:put({This, 'ORDERMANAGER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'ORDERMANAGER'}), 'OrderStoreAdminUserFactory':new())),
+    erlang:put({This, 'WEBMANAGER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'WEBMANAGER'}), 'WebStoreAdminUserFactory':new())),
+    erlang:put({This, 'REVIEWER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'REVIEWER'}), 'ReviewOrderStoreAdminUserFactory':new())),
+    erlang:put({This, 'SHIPPING'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'SHIPPING'}), 'ShipOrderStoreAdminUserFactory':new())),
+    erlang:put({This, 'ADJUSTER'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'ADJUSTER'}), 'AdjustOrderStoreAdminUserFactory':new())),
+    erlang:put({This, 'WORKFLOWEDITOR'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'WORKFLOWEDITOR'}), 'WorkflowEditorWebStoreAdminUserFactory':new())),
+    erlang:put({This, 'WIZARD'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'WIZARD'}), 'WizardWebStoreAdminUserFactory':new())),
+    erlang:put({This, 'VIEWEDITOR'}, 'UserRoleB':new(erlang:get({erlang:get({This, basicUserRoleFactory}), 'VIEWEDITOR'}), 'ViewEditorWebStoreAdminUserFactory':new())),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -70,5 +70,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('UserRoleFactory', instance)).
+        erlang:get(allbinary_java:static_key('UserRoleFactory', instance)).
 

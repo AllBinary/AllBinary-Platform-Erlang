@@ -26,28 +26,28 @@
     apply('RelativeRelationship', Function, Arguments).
 
 init_fields(This) ->
-    put({This, layer}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    erlang:put({This, layer}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     ok.
 
 
 new(Layer, Point, TypesAllowedList) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Layer, Point, TypesAllowedList),
     This.
 
 '$init'(This, Layer, Point, TypesAllowedList) ->
         'RelativeRelationship':'$init'(This, Point, TypesAllowedList),
         init_fields(This),
-        put({This, layer}, Layer).
+        erlang:put({This, layer}, Layer).
 
 getX(This) ->
-        ((get({get({This, layer}), '$class'})):getXP(get({This, layer})) + 'RelativeRelationship':getX(This)).
+        ((fun(Target_N65904) -> (erlang:get({Target_N65904, '$class'})):getXP(Target_N65904) end)(erlang:get({This, layer})) + 'RelativeRelationship':getX(This)).
 
 getY(This) ->
-        ((get({get({This, layer}), '$class'})):getYP(get({This, layer})) + 'RelativeRelationship':getY(This)).
+        ((fun(Target_N65980) -> (erlang:get({Target_N65980, '$class'})):getYP(Target_N65980) end)(erlang:get({This, layer})) + 'RelativeRelationship':getY(This)).
 
 getZ(This) ->
-        ((get({get({This, layer}), '$class'})):getZP(get({This, layer})) + 'RelativeRelationship':getZ(This)).
+        ((fun(Target_N66056) -> (erlang:get({Target_N66056, '$class'})):getZP(Target_N66056) end)(erlang:get({This, layer})) + 'RelativeRelationship':getZ(This)).
 

@@ -18,21 +18,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MainFeatureFactory':new()),
+    erlang:put({?MODULE, instance}, 'MainFeatureFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'FULL_SCREEN'}, 'Feature':new("Full Screen")),
-    put({This, 'TITLE_BAR'}, 'Feature':new("Title Bar")),
-    put({This, 'STATIC'}, 'Feature':new("Static Dependent Feature")),
-    put({This, 'LOAD_ONDEMAND'}, 'Feature':new("Load OnDemand")),
-    put({This, 'LOAD_ALL'}, 'Feature':new("Load All")),
+    erlang:put({This, 'FULL_SCREEN'}, 'Feature':new("Full Screen")),
+    erlang:put({This, 'TITLE_BAR'}, 'Feature':new("Title Bar")),
+    erlang:put({This, 'STATIC'}, 'Feature':new("Static Dependent Feature")),
+    erlang:put({This, 'LOAD_ONDEMAND'}, 'Feature':new("Load OnDemand")),
+    erlang:put({This, 'LOAD_ALL'}, 'Feature':new("Load All")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,5 +41,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MainFeatureFactory', instance)).
+        erlang:get(allbinary_java:static_key('MainFeatureFactory', instance)).
 

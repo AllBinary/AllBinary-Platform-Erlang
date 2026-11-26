@@ -35,7 +35,7 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -44,7 +44,7 @@ new(TransformInfoInterface) ->
         init_fields(This).
 
 isValid(This) ->
-        put({This, streetAddress}, 'StreetAddress':new()),
+        erlang:put({This, streetAddress}, 'StreetAddress':new()),
         true.
 
 validationInfo(This) ->

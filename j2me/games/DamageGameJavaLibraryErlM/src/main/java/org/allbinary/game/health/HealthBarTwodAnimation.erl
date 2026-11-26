@@ -30,7 +30,7 @@ init_fields(This) ->
 new(LayerInterface, Location) when is_integer(Location) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface, Location),
     This.
 
@@ -39,9 +39,9 @@ new(LayerInterface, Location) when is_integer(Location) ->
         init_fields(This).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        Ax = (fun(Target_N65774) -> (get({Target_N65774, '$class'})):getX(Target_N65774) end)((get({get({This, allbinaryLayer}), '$class'})):getViewPosition(get({This, allbinaryLayer}))),
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, get({This, basicColor}), get({This, colorP})),
-        (get({Graphics, '$class'})):fillRect(Graphics, Ax, ((get({This, '$class'})):getY(This) - 1), get({This, x2}), get({This, thickness}));
+        Ax = (fun(Target_N65774) -> (erlang:get({Target_N65774, '$class'})):getX(Target_N65774) end)((fun(Target_N65781) -> (erlang:get({Target_N65781, '$class'})):getViewPosition(Target_N65781) end)(erlang:get({This, allbinaryLayer}))),
+        (fun(Target_N65816) -> (erlang:get({Target_N65816, '$class'})):setBasicColorP3(Target_N65816, Graphics, erlang:get({This, basicColor}), erlang:get({This, colorP})) end)(erlang:get({This, basicSetColorUtil})),
+        (erlang:get({Graphics, '$class'})):fillRect(Graphics, Ax, ((erlang:get({This, '$class'})):getY(This) - 1), erlang:get({This, x2}), erlang:get({This, thickness}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'HealthBarAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

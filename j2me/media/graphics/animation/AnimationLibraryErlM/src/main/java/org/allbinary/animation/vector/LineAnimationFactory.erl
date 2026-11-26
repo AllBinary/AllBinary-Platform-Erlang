@@ -31,17 +31,17 @@ init_fields(This) ->
 new(BasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),
     This.
 
 '$init'(This, BasicColor) ->
     init_fields(This),
-        put({This, basicColor}, BasicColor).
+        erlang:put({This, basicColor}, BasicColor).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        'LineAnimation':new(get({This, basicColor})).
+        'LineAnimation':new(erlang:get({This, basicColor})).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

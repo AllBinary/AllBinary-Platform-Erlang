@@ -23,7 +23,7 @@
     apply('SWTProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceR}, 'SWTRunnableProcessor':new()),
+    erlang:put({?MODULE, instanceR}, 'SWTRunnableProcessor':new()),
     ok.
 
 init_fields(This) ->
@@ -31,12 +31,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SWTRunnableProcessor', instanceR)).
+        erlang:get(allbinary_java:static_key('SWTRunnableProcessor', instanceR)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,5 +46,5 @@ new() ->
         ok.
 
 process(This, Display) ->
-        (get({get({This, runnable}), '$class'})):run(get({This, runnable})).
+        (fun(Target_N65765) -> (erlang:get({Target_N65765, '$class'})):run(Target_N65765) end)(erlang:get({This, runnable})).
 

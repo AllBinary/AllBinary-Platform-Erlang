@@ -29,138 +29,138 @@
 -allbinary_implements(['PickupBehaviorInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_PICKUP_BEHAVIOR'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'NULL_PICKUP_BEHAVIOR'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, countedIndex, 0),
     allbinary_java:init_field(This, ownerLayerInterface, undefined),
     ok.
 
 
 getNullInstance() ->
-        case (get(allbinary_java:static_key('PickupBehavior', 'NULL_PICKUP_BEHAVIOR')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('PickupBehavior', 'NULL_PICKUP_BEHAVIOR')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('PickupBehavior', 'NULL_PICKUP_BEHAVIOR'), 'PickupBehavior':new('CollidableCompositeLayer':getNullInstance(), 0));
+            erlang:put(allbinary_java:static_key('PickupBehavior', 'NULL_PICKUP_BEHAVIOR'), 'PickupBehavior':new('CollidableCompositeLayer':getNullInstance(), 0));
             false -> ok
         end,
-        get(allbinary_java:static_key('PickupBehavior', 'NULL_PICKUP_BEHAVIOR')).
+        erlang:get(allbinary_java:static_key('PickupBehavior', 'NULL_PICKUP_BEHAVIOR')).
 
 new(OwnerLayerInterface, CountedIndex) when is_integer(CountedIndex) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, CountedIndex),
     This.
 
 '$init'(This, OwnerLayerInterface, CountedIndex) when is_integer(CountedIndex) ->
     init_fields(This),
-        put({This, ownerLayerInterface}, OwnerLayerInterface),
-        put({This, countedIndex}, CountedIndex).
+        erlang:put({This, ownerLayerInterface}, OwnerLayerInterface),
+        erlang:put({This, countedIndex}, CountedIndex).
 
 doPickup(This, PickupProcessorInterface) ->
         try
-            HealthInterfaceCompositeInterface = get({This, ownerLayerInterface}),
-            case (fun(Target_N66437) -> (get({Target_N66437, '$class'})):isAlive(Target_N66437) end)((get({HealthInterfaceCompositeInterface, '$class'})):getHealthInterface(HealthInterfaceCompositeInterface)) of
+            HealthInterfaceCompositeInterface = erlang:get({This, ownerLayerInterface}),
+            case (fun(Target_N66437) -> (erlang:get({Target_N66437, '$class'})):isAlive(Target_N66437) end)((erlang:get({HealthInterfaceCompositeInterface, '$class'})):getHealthInterface(HealthInterfaceCompositeInterface)) of
                 true ->
-                (get({PickupProcessorInterface, '$class'})):process(PickupProcessorInterface, get({This, ownerLayerInterface}));
+                (erlang:get({PickupProcessorInterface, '$class'})):process(PickupProcessorInterface, erlang:get({This, ownerLayerInterface}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "doPickup", E)
+            (fun(Target_N66572) -> (erlang:get({Target_N66572, '$class'})):put(Target_N66572, erlang:get({CommonStrings, 'EXCEPTION'}), This, "doPickup", E) end)(erlang:get({This, logUtil}))
         end.
 
 doPickupLayer(This, PickupLayerInterface) ->
         try
-            PickedUpLayerInterfaceFactoryInterface = (get({PickupLayerInterface, '$class'})):getPickedUpLayerInterfaceFactoryInterface(PickupLayerInterface),
-            PickedUpLayerType = (get({PickedUpLayerInterfaceFactoryInterface, '$class'})):getPickedUpLayerType(PickedUpLayerInterfaceFactoryInterface),
+            PickedUpLayerInterfaceFactoryInterface = (erlang:get({PickupLayerInterface, '$class'})):getPickedUpLayerInterfaceFactoryInterface(PickupLayerInterface),
+            PickedUpLayerType = (erlang:get({PickedUpLayerInterfaceFactoryInterface, '$class'})):getPickedUpLayerType(PickedUpLayerInterfaceFactoryInterface),
             PickedUpLayerTypeFactory = 'PickedUpLayerTypeFactory':getInstance(),
-            case ((((PickedUpLayerType =:= get({PickedUpLayerTypeFactory, 'BEAM'})) orelse (PickedUpLayerType =:= get({PickedUpLayerTypeFactory, 'MINE'}))) orelse (PickedUpLayerType =:= get({PickedUpLayerTypeFactory, 'PROJECTILE'}))) orelse (PickedUpLayerType =:= get({PickedUpLayerTypeFactory, 'ENHANCEMENT'}))) of
+            case ((((PickedUpLayerType =:= erlang:get({PickedUpLayerTypeFactory, 'BEAM'})) orelse (PickedUpLayerType =:= erlang:get({PickedUpLayerTypeFactory, 'MINE'}))) orelse (PickedUpLayerType =:= erlang:get({PickedUpLayerTypeFactory, 'PROJECTILE'}))) orelse (PickedUpLayerType =:= erlang:get({PickedUpLayerTypeFactory, 'ENHANCEMENT'}))) of
                 true ->
-                (get({This, '$class'})):add(This, PickedUpLayerInterfaceFactoryInterface);
+                (erlang:get({This, '$class'})):add(This, PickedUpLayerInterfaceFactoryInterface);
                 false ->
-                case ((get({PickedUpLayerInterfaceFactoryInterface, '$class'})):getPickedUpLayerType(PickedUpLayerInterfaceFactoryInterface) =:= get({PickedUpLayerTypeFactory, 'PART'})) of
+                case ((erlang:get({PickedUpLayerInterfaceFactoryInterface, '$class'})):getPickedUpLayerType(PickedUpLayerInterfaceFactoryInterface) =:= erlang:get({PickedUpLayerTypeFactory, 'PART'})) of
                 true ->
-                CollidableDestroyableDamageableLayer = get({This, ownerLayerInterface}),
-                (get({CollidableDestroyableDamageableLayer, '$class'})):addPart(CollidableDestroyableDamageableLayer, PickedUpLayerInterfaceFactoryInterface);
+                CollidableDestroyableDamageableLayer = erlang:get({This, ownerLayerInterface}),
+                (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):addPart(CollidableDestroyableDamageableLayer, PickedUpLayerInterfaceFactoryInterface);
                 false ->
-                case (PickedUpLayerType =:= get({PickedUpLayerTypeFactory, 'NONE'})) of
+                case (PickedUpLayerType =:= erlang:get({PickedUpLayerTypeFactory, 'NONE'})) of
                 true ->
                 ok;
                 false ->
                 PickupProcessorInterface = PickedUpLayerInterfaceFactoryInterface,
-                (get({This, '$class'})):doPickup(This, PickupProcessorInterface)
+                (erlang:get({This, '$class'})):doPickup(This, PickupProcessorInterface)
             end
             end
             end,
-            (get({PickupLayerInterface, '$class'})):setPickedUp(PickupLayerInterface)
+            (erlang:get({PickupLayerInterface, '$class'})):setPickedUp(PickupLayerInterface)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, "doPickup", E)
+            'PreLogUtil':putOE(erlang:get({CommonStrings, 'EXCEPTION'}), This, "doPickup", E)
         end.
 
 add(This, CountedPickedUpLayerInterfaceFactoryInterface) ->
-        PartIndex = ((get({CountedPickedUpLayerInterfaceFactoryInterface, '$class'})):getId(CountedPickedUpLayerInterfaceFactoryInterface) + get({This, countedIndex})),
-        (get({This, '$class'})):addAt(This, CountedPickedUpLayerInterfaceFactoryInterface, PartIndex).
+        PartIndex = ((erlang:get({CountedPickedUpLayerInterfaceFactoryInterface, '$class'})):getId(CountedPickedUpLayerInterfaceFactoryInterface) + erlang:get({This, countedIndex})),
+        (erlang:get({This, '$class'})):addAt(This, CountedPickedUpLayerInterfaceFactoryInterface, PartIndex).
 
 addAt(This, CountedPickedUpLayerInterfaceFactoryInterface, PartIndex) when is_integer(PartIndex) ->
-        CollidableDestroyableDamageableLayer = get({This, ownerLayerInterface}),
-        CountedLayerInterfaceFactory = array:get(PartIndex, (get({CollidableDestroyableDamageableLayer, '$class'})):getPartInterfaceArray(CollidableDestroyableDamageableLayer)),
-        (get({CountedLayerInterfaceFactory, '$class'})):setTotal(CountedLayerInterfaceFactory, ((get({CountedLayerInterfaceFactory, '$class'})):getTotal(CountedLayerInterfaceFactory) + (get({CountedPickedUpLayerInterfaceFactoryInterface, '$class'})):getTotal(CountedPickedUpLayerInterfaceFactoryInterface))).
+        CollidableDestroyableDamageableLayer = erlang:get({This, ownerLayerInterface}),
+        CountedLayerInterfaceFactory = array:get(PartIndex, (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):getPartInterfaceArray(CollidableDestroyableDamageableLayer)),
+        (erlang:get({CountedLayerInterfaceFactory, '$class'})):setTotal(CountedLayerInterfaceFactory, ((erlang:get({CountedLayerInterfaceFactory, '$class'})):getTotal(CountedLayerInterfaceFactory) + (erlang:get({CountedPickedUpLayerInterfaceFactoryInterface, '$class'})):getTotal(CountedPickedUpLayerInterfaceFactoryInterface))).
 
 getFirstAvailableCountedLayerInterfaceFactory(This, PickedUpLayerTypeArray) when (is_tuple(PickedUpLayerTypeArray) orelse PickedUpLayerTypeArray =:= undefined) ->
         try
-        CollidableDestroyableDamageableLayer = get({This, ownerLayerInterface}),
-        PartInterfaceArray = (get({CollidableDestroyableDamageableLayer, '$class'})):getPartInterfaceArray(CollidableDestroyableDamageableLayer),
+        CollidableDestroyableDamageableLayer = erlang:get({This, ownerLayerInterface}),
+        PartInterfaceArray = (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):getPartInterfaceArray(CollidableDestroyableDamageableLayer),
         Size = array:size(PartInterfaceArray),
-        put({local, nextCountedLayerInterfaceFactory}, undefined),
-        put({local, countedPickedUpLayerInterfaceFactory}, undefined),
+        erlang:put({local, ?MODULE, 'N67926', nextCountedLayerInterfaceFactory}, undefined),
+        erlang:put({local, ?MODULE, 'N67926', countedPickedUpLayerInterfaceFactory}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, nextCountedLayerInterfaceFactory}, array:get(Index, (get({CollidableDestroyableDamageableLayer, '$class'})):getPartInterfaceArray(CollidableDestroyableDamageableLayer))),
-            put({local, countedPickedUpLayerInterfaceFactory}, (get({get({local, nextCountedLayerInterfaceFactory}), '$class'})):getCountedPickedUpLayerInterfaceFactory(get({local, nextCountedLayerInterfaceFactory}))),
-            put({local, index2}, array:size(PickedUpLayerTypeArray)),
-            (fun Loop() -> case (begin put({local, index2}, get({local, index2}) - 1), get({local, index2}) end >= 0) of true ->
-                case ((get({get({local, countedPickedUpLayerInterfaceFactory}), '$class'})):getPickedUpLayerType(get({local, countedPickedUpLayerInterfaceFactory})) =:= array:get(get({local, index2}), PickedUpLayerTypeArray)) of
+            erlang:put({local, ?MODULE, 'N67926', nextCountedLayerInterfaceFactory}, array:get(Index, (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):getPartInterfaceArray(CollidableDestroyableDamageableLayer))),
+            erlang:put({local, ?MODULE, 'N67926', countedPickedUpLayerInterfaceFactory}, (fun(Target_N68226) -> (erlang:get({Target_N68226, '$class'})):getCountedPickedUpLayerInterfaceFactory(Target_N68226) end)(erlang:get({local, ?MODULE, 'N67926', nextCountedLayerInterfaceFactory}))),
+            erlang:put({local, ?MODULE, 'N67926', index2}, array:size(PickedUpLayerTypeArray)),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N67926', index2}, erlang:get({local, ?MODULE, 'N67926', index2}) - 1), erlang:get({local, ?MODULE, 'N67926', index2}) end >= 0) of true ->
+                case ((fun(Target_N68259) -> (erlang:get({Target_N68259, '$class'})):getPickedUpLayerType(Target_N68259) end)(erlang:get({local, ?MODULE, 'N67926', countedPickedUpLayerInterfaceFactory})) =:= array:get(erlang:get({local, ?MODULE, 'N67926', index2}), PickedUpLayerTypeArray)) of
                     true ->
-                    case ((get({get({local, nextCountedLayerInterfaceFactory}), '$class'})):getTotal(get({local, nextCountedLayerInterfaceFactory})) > 0) of
+                    case ((fun(Target_N68308) -> (erlang:get({Target_N68308, '$class'})):getTotal(Target_N68308) end)(erlang:get({local, ?MODULE, 'N67926', nextCountedLayerInterfaceFactory})) > 0) of
                         true ->
-                        throw({'$return', get({local, nextCountedLayerInterfaceFactory})});
+                        throw({'$return', erlang:get({local, ?MODULE, 'N67926', nextCountedLayerInterfaceFactory})});
                         false -> ok
                     end;
                     false -> ok
                 end,
                 Loop();
             false -> ok end end)()
-        end, lists:seq(get({This, countedIndex}), Size - 1)),
-        get(allbinary_java:static_key('CountedLayerInterfaceFactoryPart', 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'))
+        end, lists:seq(erlang:get({This, countedIndex}), Size - 1)),
+        erlang:get(allbinary_java:static_key('CountedLayerInterfaceFactoryPart', 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getCountedLayerInterfaceFactoryForSlot(This, SlotIndex) when is_integer(SlotIndex) ->
         try
-        put({local, currentSlot}, 0),
-        CollidableDestroyableDamageableLayer = get({This, ownerLayerInterface}),
-        PartInterfaceArray = (get({CollidableDestroyableDamageableLayer, '$class'})):getPartInterfaceArray(CollidableDestroyableDamageableLayer),
+        erlang:put({local, ?MODULE, 'N68559', currentSlot}, 0),
+        CollidableDestroyableDamageableLayer = erlang:get({This, ownerLayerInterface}),
+        PartInterfaceArray = (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):getPartInterfaceArray(CollidableDestroyableDamageableLayer),
         Size = array:size(PartInterfaceArray),
-        put({local, nextCountedLayerInterfaceFactory}, undefined),
+        erlang:put({local, ?MODULE, 'N68559', nextCountedLayerInterfaceFactory}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, nextCountedLayerInterfaceFactory}, array:get(Index, (get({CollidableDestroyableDamageableLayer, '$class'})):getPartInterfaceArray(CollidableDestroyableDamageableLayer))),
-            case ((get({get({local, nextCountedLayerInterfaceFactory}), '$class'})):getTotal(get({local, nextCountedLayerInterfaceFactory})) > 0) of
+            erlang:put({local, ?MODULE, 'N68559', nextCountedLayerInterfaceFactory}, array:get(Index, (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):getPartInterfaceArray(CollidableDestroyableDamageableLayer))),
+            case ((fun(Target_N68851) -> (erlang:get({Target_N68851, '$class'})):getTotal(Target_N68851) end)(erlang:get({local, ?MODULE, 'N68559', nextCountedLayerInterfaceFactory})) > 0) of
                 true ->
-                case (get({local, currentSlot}) =:= SlotIndex) of
+                case (erlang:get({local, ?MODULE, 'N68559', currentSlot}) =:= SlotIndex) of
                     true ->
-                    throw({'$return', get({local, nextCountedLayerInterfaceFactory})});
+                    throw({'$return', erlang:get({local, ?MODULE, 'N68559', nextCountedLayerInterfaceFactory})});
                     false ->
-                    put({local, currentSlot}, get({local, currentSlot}) + 1)
+                    erlang:put({local, ?MODULE, 'N68559', currentSlot}, erlang:get({local, ?MODULE, 'N68559', currentSlot}) + 1)
                 end;
                 false -> ok
             end
-        end, lists:seq(get({This, countedIndex}), Size - 1)),
-        get(allbinary_java:static_key('CountedLayerInterfaceFactoryPart', 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'))
+        end, lists:seq(erlang:get({This, countedIndex}), Size - 1)),
+        erlang:get(allbinary_java:static_key('CountedLayerInterfaceFactoryPart', 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getCountedIndex(This) ->
-        get({This, countedIndex}).
+        erlang:get({This, countedIndex}).
 

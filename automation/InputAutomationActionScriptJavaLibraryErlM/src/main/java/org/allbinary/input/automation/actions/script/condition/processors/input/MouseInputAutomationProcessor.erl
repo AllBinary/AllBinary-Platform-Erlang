@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,20 +40,20 @@ new() ->
 process(MouseActionScriptInputInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, (fun(Target_N65883) -> (get({Target_N65883, '$class'})):toString(Target_N65883) end)((fun(Target_N65890) -> (get({Target_N65890, '$class'})):appendint(Target_N65890, trunc((get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface))) end)((fun(Target_N65897) -> (get({Target_N65897, '$class'})):append(Target_N65897, " clicks: ") end)((fun(Target_N65904) -> (get({Target_N65904, '$class'})):append(Target_N65904, (fun(Target_N65940) -> (get({Target_N65940, '$class'})):toString(Target_N65940) end)((get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface))) end)((fun(Target_N65911) -> (get({Target_N65911, '$class'})):append(Target_N65911, "Start - Processing Mouse Input at: ") end)('StringMaker':new()))))), "MouseInputAutomationProcessor", get({CommonStrings, 'PROCESS'})),
-        InputRobotInterface = (get({MouseActionScriptInputInterface, '$class'})):getInputRobotInterface(MouseActionScriptInputInterface),
-        case ((get({(get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface), x}) =/= (-1)) andalso (get({(get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface), y}) =/= (-1))) of
+        (erlang:get({LogUtil, '$class'})):putF(LogUtil, (fun(Target_N65883) -> (erlang:get({Target_N65883, '$class'})):toString(Target_N65883) end)((fun(Target_N65890) -> (erlang:get({Target_N65890, '$class'})):appendint(Target_N65890, trunc((erlang:get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface))) end)((fun(Target_N65897) -> (erlang:get({Target_N65897, '$class'})):append(Target_N65897, " clicks: ") end)((fun(Target_N65904) -> (erlang:get({Target_N65904, '$class'})):append(Target_N65904, (fun(Target_N65940) -> (erlang:get({Target_N65940, '$class'})):toString(Target_N65940) end)((erlang:get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface))) end)((fun(Target_N65911) -> (erlang:get({Target_N65911, '$class'})):append(Target_N65911, "Start - Processing Mouse Input at: ") end)('StringMaker':new()))))), "MouseInputAutomationProcessor", erlang:get({CommonStrings, 'PROCESS'})),
+        InputRobotInterface = (erlang:get({MouseActionScriptInputInterface, '$class'})):getInputRobotInterface(MouseActionScriptInputInterface),
+        case ((erlang:get({(erlang:get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface), x}) =/= (-1)) andalso (erlang:get({(erlang:get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface), y}) =/= (-1))) of
             true ->
-            (get({InputRobotInterface, '$class'})):mouseMove(InputRobotInterface, (get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface));
+            (erlang:get({InputRobotInterface, '$class'})):mouseMove(InputRobotInterface, (erlang:get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface));
             false -> ok
         end,
-        timer:sleep((get({MouseActionScriptInputInterface, '$class'})):getTime(MouseActionScriptInputInterface)),
-        case ((get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface) =/= 0) of
+        timer:sleep((erlang:get({MouseActionScriptInputInterface, '$class'})):getTime(MouseActionScriptInputInterface)),
+        case ((erlang:get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface) =/= 0) of
             true ->
-            (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, (get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface)),
-            timer:sleep((get({MouseActionScriptInputInterface, '$class'})):getTime(MouseActionScriptInputInterface)),
-            (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, (get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface));
+            (erlang:get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, (erlang:get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface)),
+            timer:sleep((erlang:get({MouseActionScriptInputInterface, '$class'})):getTime(MouseActionScriptInputInterface)),
+            (erlang:get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, (erlang:get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface));
             false -> ok
         end,
-        timer:sleep((get({MouseActionScriptInputInterface, '$class'})):getTime(MouseActionScriptInputInterface)).
+        timer:sleep((erlang:get({MouseActionScriptInputInterface, '$class'})):getTime(MouseActionScriptInputInterface)).
 

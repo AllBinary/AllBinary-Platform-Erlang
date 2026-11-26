@@ -21,7 +21,7 @@
 -allbinary_implements(['DestroyableInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'DestroyableBaseBehavior':new()),
+    erlang:put({?MODULE, instance}, 'DestroyableBaseBehavior':new()),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,14 +39,14 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DestroyableBaseBehavior', instance)).
+        erlang:get(allbinary_java:static_key('DestroyableBaseBehavior', instance)).
 
 getName(This) ->
-        atom_to_list(get({This, '$class'})).
+        atom_to_list(erlang:get({This, '$class'})).
 
 % throws Exception
 isDestroyed(This) ->
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
 
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         ok.

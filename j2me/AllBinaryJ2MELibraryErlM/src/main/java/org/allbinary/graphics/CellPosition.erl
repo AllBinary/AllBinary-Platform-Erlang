@@ -34,41 +34,41 @@ init_fields(This) ->
 new(Column, Row, Columns, Rows) when is_integer(Column), is_integer(Row), is_integer(Columns), is_integer(Rows) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Column, Row, Columns, Rows),
     This.
 
 '$init'(This, Column, Row, Columns, Rows) when is_integer(Column), is_integer(Row), is_integer(Columns), is_integer(Rows) ->
     'V':'$init'(This),
     init_fields(This),
-        put({This, column}, Column),
-        put({This, row}, Row),
-        put({This, id}, (((Row * Columns)) + Column)).
+        erlang:put({This, column}, Column),
+        erlang:put({This, row}, Row),
+        erlang:put({This, id}, (((Row * Columns)) + Column)).
 
 getColumn(This) ->
-        get({This, column}).
+        erlang:get({This, column}).
 
 getRow(This) ->
-        get({This, row}).
+        erlang:get({This, row}).
 
 toString(This) ->
-        'CellPosition':toStringColRow((get({This, '$class'})):getColumn(This), (get({This, '$class'})):getRow(This)).
+        'CellPosition':toStringColRow((erlang:get({This, '$class'})):getColumn(This), (erlang:get({This, '$class'})):getRow(This)).
 
 toStringCellPosition(BasicGeographicMapCellPosition) ->
-        'CellPosition':toStringColRow((get({BasicGeographicMapCellPosition, '$class'})):getColumn(BasicGeographicMapCellPosition), (get({BasicGeographicMapCellPosition, '$class'})):getRow(BasicGeographicMapCellPosition)).
+        'CellPosition':toStringColRow((erlang:get({BasicGeographicMapCellPosition, '$class'})):getColumn(BasicGeographicMapCellPosition), (erlang:get({BasicGeographicMapCellPosition, '$class'})):getRow(BasicGeographicMapCellPosition)).
 
 toStringColRow(I_column, I_row) when is_integer(I_column), is_integer(I_row) ->
         StringBuffer = 'StringMaker':new(),
         CommonSeps = 'CommonSeps':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'PARENTHESIS_OPEN'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, I_column),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'COMMA'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, I_row),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'PARENTHESIS_CLOSE'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer);
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'PARENTHESIS_OPEN'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, I_column),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'COMMA'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, I_row),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'PARENTHESIS_CLOSE'})),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer);
 toStringColRow(Argument1, Argument2) ->
     'V':toStringColRow(Argument1, Argument2).
 
 getId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 

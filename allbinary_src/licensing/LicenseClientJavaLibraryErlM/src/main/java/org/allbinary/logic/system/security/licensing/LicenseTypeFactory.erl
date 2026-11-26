@@ -19,19 +19,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LicenseTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'LicenseTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'UNKNOWN'}, 'LicenseType':new(get({'CommonStrings':getInstance(), 'UNKNOWN'}))),
-    put({This, 'DEMO'}, 'LicenseType':new("Demo")),
-    put({This, 'NORMAL'}, 'LicenseType':new("Normal")),
+    erlang:put({This, 'UNKNOWN'}, 'LicenseType':new(erlang:get({'CommonStrings':getInstance(), 'UNKNOWN'}))),
+    erlang:put({This, 'DEMO'}, 'LicenseType':new("Demo")),
+    erlang:put({This, 'NORMAL'}, 'LicenseType':new("Normal")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,20 +40,20 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LicenseTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('LicenseTypeFactory', instance)).
 
 getInstance(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
         try
-        case ((fun(Target_N65916) -> (get({Target_N65916, '$class'})):compareTo(Target_N65916, Name) end)((get({get({This, 'DEMO'}), '$class'})):getName(get({This, 'DEMO'}))) =:= 0) of
+        case ((fun(Target_N65916) -> (erlang:get({Target_N65916, '$class'})):compareTo(Target_N65916, Name) end)((fun(Target_N65923) -> (erlang:get({Target_N65923, '$class'})):getName(Target_N65923) end)(erlang:get({This, 'DEMO'}))) =:= 0) of
             true ->
-            throw({'$return', get({This, 'DEMO'})});
+            throw({'$return', erlang:get({This, 'DEMO'})});
             false ->
-            case ((fun(Target_N65966) -> (get({Target_N65966, '$class'})):compareTo(Target_N65966, Name) end)((get({get({This, 'NORMAL'}), '$class'})):getName(get({This, 'NORMAL'}))) =:= 0) of
+            case ((fun(Target_N65966) -> (erlang:get({Target_N65966, '$class'})):compareTo(Target_N65966, Name) end)((fun(Target_N65973) -> (erlang:get({Target_N65973, '$class'})):getName(Target_N65973) end)(erlang:get({This, 'NORMAL'}))) =:= 0) of
             true ->
-            throw({'$return', get({This, 'NORMAL'})});
+            throw({'$return', erlang:get({This, 'NORMAL'})});
             false -> ok
         end
         end,
-        get({This, 'UNKNOWN'})
+        erlang:get({This, 'UNKNOWN'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

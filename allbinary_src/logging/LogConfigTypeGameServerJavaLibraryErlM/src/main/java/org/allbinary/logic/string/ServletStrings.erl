@@ -18,19 +18,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ServletStrings':new()),
+    erlang:put({?MODULE, instance}, 'ServletStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'DOPOST'}, "doPost"),
-    put({This, 'DOGET'}, "doGet"),
-    put({This, 'REQUEST_EXCEPTION'}, "Request Failed"),
+    erlang:put({This, 'DOPOST'}, "doPost"),
+    erlang:put({This, 'DOGET'}, "doGet"),
+    erlang:put({This, 'REQUEST_EXCEPTION'}, "Request Failed"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ServletStrings', instance)).
+        erlang:get(allbinary_java:static_key('ServletStrings', instance)).
 

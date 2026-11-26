@@ -18,21 +18,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ThemesData':new()),
+    erlang:put({?MODULE, instance}, 'ThemesData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "THEMES_NAME"),
+    erlang:put({This, 'NAME'}, "THEMES_NAME"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ThemesData', instance)).
+        erlang:get(allbinary_java:static_key('ThemesData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

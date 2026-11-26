@@ -24,23 +24,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'KeySpecFactory':new()),
+    erlang:put({?MODULE, instance}, 'KeySpecFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'DES'}, "DES"),
-    put({This, 'DESEDE'}, "DESede"),
-    put({This, 'BLOWFISH'}, "Blowfish"),
+    erlang:put({This, 'DES'}, "DES"),
+    erlang:put({This, 'DESEDE'}, "DESede"),
+    erlang:put({This, 'BLOWFISH'}, "Blowfish"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('KeySpecFactory', instance)).
+        erlang:get(allbinary_java:static_key('KeySpecFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,11 +52,11 @@ getInstance(This, Algorithm, KeyData) when (is_list(Algorithm) orelse Algorithm 
         try
         try
             TsUtil = 'TsUtil':getInstance(),
-            case ((get({TsUtil, '$class'})):compareTo(TsUtil, Algorithm, get({This, 'DES'})) =:= 0) of
+            case ((erlang:get({TsUtil, '$class'})):compareTo(TsUtil, Algorithm, erlang:get({This, 'DES'})) =:= 0) of
                 true ->
                 throw({'$return', 'DESKeySpec':new(KeyData)});
                 false ->
-                case ((get({TsUtil, '$class'})):compareTo(TsUtil, Algorithm, get({This, 'DESEDE'})) =:= 0) of
+                case ((erlang:get({TsUtil, '$class'})):compareTo(TsUtil, Algorithm, erlang:get({This, 'DESEDE'})) =:= 0) of
                 true ->
                 throw({'$return', 'DESedeKeySpec':new(KeyData)});
                 false ->
@@ -65,7 +65,7 @@ getInstance(This, Algorithm, KeyData) when (is_list(Algorithm) orelse Algorithm 
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E),
+            'PreLogUtil':putOE(erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E),
             erlang:error({'RuntimeException'})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

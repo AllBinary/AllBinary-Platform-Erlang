@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, points}, array:from_list([array:from_list([array:from_list([2, 1]), array:from_list([3, 2]), array:from_list([3, 2]), array:from_list([4, 1]), array:from_list([4, 1]), array:from_list([5, 1]), array:from_list([5, 1]), array:from_list([6, 2]), array:from_list([6, 2]), array:from_list([6, 3]), array:from_list([6, 3]), array:from_list([3, 6]), array:from_list([3, 6]), array:from_list([0, 3]), array:from_list([0, 3]), array:from_list([0, 2]), array:from_list([0, 2]), array:from_list([1, 1]), array:from_list([1, 1]), array:from_list([2, 1]), array:from_list([1000, 1000])])])),
+    erlang:put({?MODULE, points}, array:from_list([array:from_list([array:from_list([2, 1]), array:from_list([3, 2]), array:from_list([3, 2]), array:from_list([4, 1]), array:from_list([4, 1]), array:from_list([5, 1]), array:from_list([5, 1]), array:from_list([6, 2]), array:from_list([6, 2]), array:from_list([6, 3]), array:from_list([6, 3]), array:from_list([3, 6]), array:from_list([3, 6]), array:from_list([0, 3]), array:from_list([0, 3]), array:from_list([0, 2]), array:from_list([0, 2]), array:from_list([1, 1]), array:from_list([1, 1]), array:from_list([2, 1]), array:from_list([1000, 1000])])])),
     ok.
 
 init_fields(This) ->
@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

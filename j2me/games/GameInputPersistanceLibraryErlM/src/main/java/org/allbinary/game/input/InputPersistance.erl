@@ -43,15 +43,15 @@
     apply('BasicPersitance', Function, Arguments).
 
 init_fields(This) ->
-    put({This, tsUtil}, 'TsUtil':getInstance()),
-    put({This, hashtableUtil}, 'HashtableUtil':getInstance()),
+    erlang:put({This, tsUtil}, 'TsUtil':getInstance()),
+    erlang:put({This, hashtableUtil}, 'HashtableUtil':getInstance()),
     ok.
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This.
 
@@ -61,73 +61,73 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
 
 % throws Exception
 loadAll(This, AbeClientInformation) ->
-        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
+        erlang:put({local, ?MODULE, 'N66343', recordStore}, erlang:get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
-            put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
-            RecordEnum = (get({get({local, recordStore}), '$class'})):enumerateRecords(get({local, recordStore}), get(allbinary_java:static_key('NullRecordFilter', 'NULL_RECORD_FILTER')), get(allbinary_java:static_key('NullRecordComparator', 'NULL_RECORD_COMPARATOR')), true),
-            put({local, gameActionInputId}, 0),
-            put({local, inputId}, 0),
-            put({local, gameActionInput}, undefined),
-            put({local, input}, undefined),
-            put({local, hashtable}, undefined),
+            erlang:put({local, ?MODULE, 'N66343', recordStore}, 'RecordStore':openRecordStore((erlang:get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
+            RecordEnum = (fun(Target_N66600) -> (erlang:get({Target_N66600, '$class'})):enumerateRecords(Target_N66600, erlang:get(allbinary_java:static_key('NullRecordFilter', 'NULL_RECORD_FILTER')), erlang:get(allbinary_java:static_key('NullRecordComparator', 'NULL_RECORD_COMPARATOR')), true) end)(erlang:get({local, ?MODULE, 'N66343', recordStore})),
+            erlang:put({local, ?MODULE, 'N66343', gameActionInputId}, 0),
+            erlang:put({local, ?MODULE, 'N66343', inputId}, 0),
+            erlang:put({local, ?MODULE, 'N66343', gameActionInput}, undefined),
+            erlang:put({local, ?MODULE, 'N66343', input}, undefined),
+            erlang:put({local, ?MODULE, 'N66343', hashtable}, undefined),
             GameKeyFactory = 'GameKeyMappingFactory':getInstance(),
             StringBuffer = 'StringMaker':new(),
             InputFactory = 'InputFactory':getInstance(),
             SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
             StdUtil = 'StdUtil':getInstance(),
-            put({local, recordAsBytes}, undefined),
-            put({local, byteArrayInputStream}, undefined),
-            put({local, inputStream}, undefined),
-            (fun Loop() -> case (get({RecordEnum, '$class'})):hasNextElement(RecordEnum) of true ->
-                Id = (get({RecordEnum, '$class'})):nextRecordId(RecordEnum),
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67269) -> (get({Target_N67269, '$class'})):toString(Target_N67269) end)((fun(Target_N67276) -> (get({Target_N67276, '$class'})):appendint(Target_N67276, Id) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, persistanceStrings}), 'LOADING_ID'})))), This, get({get({This, persistanceStrings}), 'LOAD_ALL'})),
-                put({local, recordAsBytes}, (get({get({This, tsUtil}), '$class'})):getRecord(get({This, tsUtil}), get({local, recordStore}), Id)),
-                case (get({local, recordAsBytes}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N66343', recordAsBytes}, undefined),
+            erlang:put({local, ?MODULE, 'N66343', byteArrayInputStream}, undefined),
+            erlang:put({local, ?MODULE, 'N66343', inputStream}, undefined),
+            (fun Loop() -> case (erlang:get({RecordEnum, '$class'})):hasNextElement(RecordEnum) of true ->
+                Id = (erlang:get({RecordEnum, '$class'})):nextRecordId(RecordEnum),
+                (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                (fun(Target_N67249) -> (erlang:get({Target_N67249, '$class'})):putF(Target_N67249, (fun(Target_N67269) -> (erlang:get({Target_N67269, '$class'})):toString(Target_N67269) end)((fun(Target_N67276) -> (erlang:get({Target_N67276, '$class'})):appendint(Target_N67276, Id) end)((erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, persistanceStrings}), 'LOADING_ID'})))), This, erlang:get({erlang:get({This, persistanceStrings}), 'LOAD_ALL'})) end)(erlang:get({This, logUtil})),
+                erlang:put({local, ?MODULE, 'N66343', recordAsBytes}, (fun(Target_N67374) -> (erlang:get({Target_N67374, '$class'})):getRecord(Target_N67374, erlang:get({local, ?MODULE, 'N66343', recordStore}), Id) end)(erlang:get({This, tsUtil}))),
+                case (erlang:get({local, ?MODULE, 'N66343', recordAsBytes}) =/= undefined) of
                     true ->
-                    put({local, byteArrayInputStream}, 'ByteArrayInputStream':new(get({local, recordAsBytes}))),
-                    put({local, inputStream}, 'DataInputStream':new(get({local, byteArrayInputStream}))),
-                    put({local, hashtable}, (get({StdUtil, '$class'})):createHashtable(StdUtil)),
-                    put({local, value}, 0),
-                    (fun Loop() -> case ((get({get({local, inputStream}), '$class'})):available(get({local, inputStream})) > 0) of true ->
-                        GameActionInputIdAsString = (get({get({local, inputStream}), '$class'})):readUTF(get({local, inputStream})),
-                        put({local, value}, list_to_integer(GameActionInputIdAsString)),
-                        put({local, gameActionInputId}, get({local, value})),
-                        (get({get({local, inputStream}), '$class'})):readUTF(get({local, inputStream})),
-                        put({local, value}, list_to_integer((get({get({local, inputStream}), '$class'})):readUTF(get({local, inputStream})))),
-                        put({local, inputId}, get({local, value})),
-                        put({local, gameActionInput}, (get({GameKeyFactory, '$class'})):getGameKey(GameKeyFactory, get({local, gameActionInputId}))),
-                        put({local, input}, (get({InputFactory, '$class'})):getInstanceById(InputFactory, get({local, inputId}))),
-                        case ((get({local, input}) =:= get({InputFactory, 'NO_INPUT'})) orelse (get({local, gameActionInput}) =:= undefined)) of
+                    erlang:put({local, ?MODULE, 'N66343', byteArrayInputStream}, 'ByteArrayInputStream':new(erlang:get({local, ?MODULE, 'N66343', recordAsBytes}))),
+                    erlang:put({local, ?MODULE, 'N66343', inputStream}, 'DataInputStream':new(erlang:get({local, ?MODULE, 'N66343', byteArrayInputStream}))),
+                    erlang:put({local, ?MODULE, 'N66343', hashtable}, (erlang:get({StdUtil, '$class'})):createHashtable(StdUtil)),
+                    erlang:put({local, ?MODULE, 'N66343', value}, 0),
+                    (fun Loop() -> case ((fun(Target_N68625) -> (erlang:get({Target_N68625, '$class'})):available(Target_N68625) end)(erlang:get({local, ?MODULE, 'N66343', inputStream})) > 0) of true ->
+                        GameActionInputIdAsString = (fun(Target_N67611) -> (erlang:get({Target_N67611, '$class'})):readUTF(Target_N67611) end)(erlang:get({local, ?MODULE, 'N66343', inputStream})),
+                        erlang:put({local, ?MODULE, 'N66343', value}, list_to_integer(GameActionInputIdAsString)),
+                        erlang:put({local, ?MODULE, 'N66343', gameActionInputId}, erlang:get({local, ?MODULE, 'N66343', value})),
+                        (fun(Target_N67727) -> (erlang:get({Target_N67727, '$class'})):readUTF(Target_N67727) end)(erlang:get({local, ?MODULE, 'N66343', inputStream})),
+                        erlang:put({local, ?MODULE, 'N66343', value}, list_to_integer((fun(Target_N67780) -> (erlang:get({Target_N67780, '$class'})):readUTF(Target_N67780) end)(erlang:get({local, ?MODULE, 'N66343', inputStream})))),
+                        erlang:put({local, ?MODULE, 'N66343', inputId}, erlang:get({local, ?MODULE, 'N66343', value})),
+                        erlang:put({local, ?MODULE, 'N66343', gameActionInput}, (erlang:get({GameKeyFactory, '$class'})):getGameKey(GameKeyFactory, erlang:get({local, ?MODULE, 'N66343', gameActionInputId}))),
+                        erlang:put({local, ?MODULE, 'N66343', input}, (erlang:get({InputFactory, '$class'})):getInstanceById(InputFactory, erlang:get({local, ?MODULE, 'N66343', inputId}))),
+                        case ((erlang:get({local, ?MODULE, 'N66343', input}) =:= erlang:get({InputFactory, 'NO_INPUT'})) orelse (erlang:get({local, ?MODULE, 'N66343', gameActionInput}) =:= undefined)) of
                             true ->
-                            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                            case (get({local, input}) =:= get({InputFactory, 'NO_INPUT'})) of
+                            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                            case (erlang:get({local, ?MODULE, 'N66343', input}) =:= erlang:get({InputFactory, 'NO_INPUT'})) of
                                 true ->
-                                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, persistanceStrings}), 'ERROR_LOADING_ID'})),
-                                (get({StringBuffer, '$class'})):appendlong(StringBuffer, get({local, inputId})),
-                                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, persistanceStrings}), 'GAME_ACTION_INPUT'})),
-                                (get({StringBuffer, '$class'})):appendlong(StringBuffer, get({local, gameActionInputId})),
-                                'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, persistanceStrings}), 'LOAD_ALL'}));
+                                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, persistanceStrings}), 'ERROR_LOADING_ID'})),
+                                (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, erlang:get({local, ?MODULE, 'N66343', inputId})),
+                                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, persistanceStrings}), 'GAME_ACTION_INPUT'})),
+                                (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, erlang:get({local, ?MODULE, 'N66343', gameActionInputId})),
+                                'PreLogUtil':put((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({erlang:get({This, persistanceStrings}), 'LOAD_ALL'}));
                                 false -> ok
                             end,
-                            case (get({local, gameActionInput}) =:= undefined) of
+                            case (erlang:get({local, ?MODULE, 'N66343', gameActionInput}) =:= undefined) of
                                 true ->
-                                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, persistanceStrings}), 'ERROR_LOADING'})),
-                                (get({StringBuffer, '$class'})):appendlong(StringBuffer, get({local, gameActionInputId})),
-                                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, persistanceStrings}), 'ID'})),
-                                (get({StringBuffer, '$class'})):appendlong(StringBuffer, get({local, inputId})),
-                                'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, persistanceStrings}), 'LOAD_ALL'}));
+                                (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, persistanceStrings}), 'ERROR_LOADING'})),
+                                (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, erlang:get({local, ?MODULE, 'N66343', gameActionInputId})),
+                                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, persistanceStrings}), 'ID'})),
+                                (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, erlang:get({local, ?MODULE, 'N66343', inputId})),
+                                'PreLogUtil':put((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({erlang:get({This, persistanceStrings}), 'LOAD_ALL'}));
                                 false -> ok
                             end;
                             false ->
                             ok
                         end,
-                        (get({get({local, hashtable}), '$class'})):put(get({local, hashtable}), get({local, input}), get({local, gameActionInput})),
+                        (fun(Target_N68583) -> (erlang:get({Target_N68583, '$class'})):put(Target_N68583, erlang:get({local, ?MODULE, 'N66343', input}), erlang:get({local, ?MODULE, 'N66343', gameActionInput})) end)(erlang:get({local, ?MODULE, 'N66343', hashtable})),
                         Loop();
                     false -> ok end end)(),
-                    (get({get({This, valueList}), '$class'})):add(get({This, valueList}), get({local, hashtable})),
-                    (get({get({This, idList}), '$class'})):add(get({This, idList}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, Id));
+                    (fun(Target_N68650) -> (erlang:get({Target_N68650, '$class'})):add(Target_N68650, erlang:get({local, ?MODULE, 'N66343', hashtable})) end)(erlang:get({This, valueList})),
+                    (fun(Target_N68688) -> (erlang:get({Target_N68688, '$class'})):add(Target_N68688, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, Id)) end)(erlang:get({This, idList}));
                     false ->
                     ok
                 end,
@@ -136,52 +136,52 @@ loadAll(This, AbeClientInformation) ->
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         after
-            case (get({local, recordStore}) =/= undefined) of
+            case (erlang:get({local, ?MODULE, 'N66343', recordStore}) =/= undefined) of
                 true ->
-                'PreLogUtil':put(get({get({This, persistanceStrings}), 'CLOSING_RECORDSTORE'}), This, get({get({This, persistanceStrings}), 'LOAD_ALL'})),
-                (get({get({local, recordStore}), '$class'})):closeRecordStore(get({local, recordStore}));
+                'PreLogUtil':put(erlang:get({erlang:get({This, persistanceStrings}), 'CLOSING_RECORDSTORE'}), This, erlang:get({erlang:get({This, persistanceStrings}), 'LOAD_ALL'})),
+                (fun(Target_N66493) -> (erlang:get({Target_N66493, '$class'})):closeRecordStore(Target_N66493) end)(erlang:get({local, ?MODULE, 'N66343', recordStore}));
                 false -> ok
             end
         end.
 
 % throws Exception
 save(This, AbeClientInformation, Hashtable) ->
-        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
+        erlang:put({local, ?MODULE, 'N68861', recordStore}, erlang:get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
             StringBuffer = 'StringMaker':new(),
-            'PreLogUtil':put((fun(Target_N69104) -> (get({Target_N69104, '$class'})):toString(Target_N69104) end)((fun(Target_N69111) -> (get({Target_N69111, '$class'})):append(Target_N69111, (fun(Target_N69158) -> (get({Target_N69158, '$class'})):toString(Target_N69158, Hashtable) end)('StringUtil':getInstance())) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, persistanceStrings}), 'SAVING'})))), This, get({get({This, commonStrings}), 'SAVE'})),
-            put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
+            'PreLogUtil':put((fun(Target_N69104) -> (erlang:get({Target_N69104, '$class'})):toString(Target_N69104) end)((fun(Target_N69111) -> (erlang:get({Target_N69111, '$class'})):append(Target_N69111, (fun(Target_N69158) -> (erlang:get({Target_N69158, '$class'})):toString(Target_N69158, Hashtable) end)('StringUtil':getInstance())) end)((erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, persistanceStrings}), 'SAVING'})))), This, erlang:get({erlang:get({This, commonStrings}), 'SAVE'})),
+            erlang:put({local, ?MODULE, 'N68861', recordStore}, 'RecordStore':openRecordStore((erlang:get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
             ByteArrayOutputStream = 'ByteArrayOutputStream':new(),
             OutputStream = 'DataOutputStream':new(ByteArrayOutputStream),
-            put({local, gameActionInput}, undefined),
-            put({local, list}, undefined),
-            put({local, input}, undefined),
-            put({local, savedGameBytes}, undefined),
+            erlang:put({local, ?MODULE, 'N68861', gameActionInput}, undefined),
+            erlang:put({local, ?MODULE, 'N68861', list}, undefined),
+            erlang:put({local, ?MODULE, 'N68861', input}, undefined),
+            erlang:put({local, ?MODULE, 'N68861', savedGameBytes}, undefined),
             CommonSeps = 'CommonSeps':getInstance(),
             SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
-            InputObjectArray = (get({get({This, hashtableUtil}), '$class'})):getKeysAsArray(get({This, hashtableUtil}), Hashtable),
+            InputObjectArray = (fun(Target_N69603) -> (erlang:get({Target_N69603, '$class'})):getKeysAsArray(Target_N69603, Hashtable) end)(erlang:get({This, hashtableUtil})),
             Size = array:size(InputObjectArray),
             lists:foreach(fun(Index) ->
-                put({local, gameActionInput}, array:get(Index, InputObjectArray)),
-                put({local, list}, (get({Hashtable, '$class'})):get(Hashtable, array:get(Index, InputObjectArray))),
+                erlang:put({local, ?MODULE, 'N68861', gameActionInput}, array:get(Index, InputObjectArray)),
+                erlang:put({local, ?MODULE, 'N68861', list}, (erlang:get({Hashtable, '$class'})):get(Hashtable, array:get(Index, InputObjectArray))),
                 lists:foreach(fun(Index2) ->
-                    GameActionInputIdAsString = (fun(Target_N69863) -> (get({Target_N69863, '$class'})):toString(Target_N69863) end)((get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, (get({get({local, gameActionInput}), '$class'})):getId(get({local, gameActionInput})))),
-                    (get({OutputStream, '$class'})):writeUTF(OutputStream, GameActionInputIdAsString),
-                    (get({OutputStream, '$class'})):writeUTF(OutputStream, get({CommonSeps, 'EQUALS'})),
-                    put({local, input}, array:get(Index2, get({get({local, list}), objectArray}))),
-                    InputIdAsString = (fun(Target_N70075) -> (get({Target_N70075, '$class'})):toString(Target_N70075) end)((get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, (get({get({local, input}), '$class'})):getId(get({local, input})))),
-                    (get({OutputStream, '$class'})):writeUTF(OutputStream, InputIdAsString)
-                end, lists:seq(0, (get({get({local, list}), '$class'})):size(get({local, list})) - 1))
+                    GameActionInputIdAsString = (fun(Target_N69863) -> (erlang:get({Target_N69863, '$class'})):toString(Target_N69863) end)((erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, (fun(Target_N69887) -> (erlang:get({Target_N69887, '$class'})):getId(Target_N69887) end)(erlang:get({local, ?MODULE, 'N68861', gameActionInput})))),
+                    (erlang:get({OutputStream, '$class'})):writeUTF(OutputStream, GameActionInputIdAsString),
+                    (erlang:get({OutputStream, '$class'})):writeUTF(OutputStream, erlang:get({CommonSeps, 'EQUALS'})),
+                    erlang:put({local, ?MODULE, 'N68861', input}, array:get(Index2, erlang:get({erlang:get({local, ?MODULE, 'N68861', list}), objectArray}))),
+                    InputIdAsString = (fun(Target_N70075) -> (erlang:get({Target_N70075, '$class'})):toString(Target_N70075) end)((erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, (fun(Target_N70099) -> (erlang:get({Target_N70099, '$class'})):getId(Target_N70099) end)(erlang:get({local, ?MODULE, 'N68861', input})))),
+                    (erlang:get({OutputStream, '$class'})):writeUTF(OutputStream, InputIdAsString)
+                end, lists:seq(0, (fun(Target_N70183) -> (erlang:get({Target_N70183, '$class'})):size(Target_N70183) end)(erlang:get({local, ?MODULE, 'N68861', list})) - 1))
             end, lists:seq(0, Size - 1)),
-            put({local, savedGameBytes}, (get({ByteArrayOutputStream, '$class'})):toByteArray(ByteArrayOutputStream)),
-            (get({get({local, recordStore}), '$class'})):addRecord(get({local, recordStore}), get({local, savedGameBytes}), 0, array:size(get({local, savedGameBytes})))
+            erlang:put({local, ?MODULE, 'N68861', savedGameBytes}, (erlang:get({ByteArrayOutputStream, '$class'})):toByteArray(ByteArrayOutputStream)),
+            (fun(Target_N70349) -> (erlang:get({Target_N70349, '$class'})):addRecord(Target_N70349, erlang:get({local, ?MODULE, 'N68861', savedGameBytes}), 0, array:size(erlang:get({local, ?MODULE, 'N68861', savedGameBytes}))) end)(erlang:get({local, ?MODULE, 'N68861', recordStore}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         after
-            case (get({local, recordStore}) =/= undefined) of
+            case (erlang:get({local, ?MODULE, 'N68861', recordStore}) =/= undefined) of
                 true ->
-                'PreLogUtil':put(get({get({This, persistanceStrings}), 'CLOSING_RECORDSTORE'}), This, get({get({This, commonStrings}), 'SAVE'})),
-                (get({get({local, recordStore}), '$class'})):closeRecordStore(get({local, recordStore}));
+                'PreLogUtil':put(erlang:get({erlang:get({This, persistanceStrings}), 'CLOSING_RECORDSTORE'}), This, erlang:get({erlang:get({This, commonStrings}), 'SAVE'})),
+                (fun(Target_N69011) -> (erlang:get({Target_N69011, '$class'})):closeRecordStore(Target_N69011) end)(erlang:get({local, ?MODULE, 'N68861', recordStore}));
                 false -> ok
             end
         end.

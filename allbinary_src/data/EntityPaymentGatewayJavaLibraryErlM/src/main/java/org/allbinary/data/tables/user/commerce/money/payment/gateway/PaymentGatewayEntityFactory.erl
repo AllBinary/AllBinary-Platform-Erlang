@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,9 +44,9 @@ getInstance() ->
             throw({'$return', 'PaymentGatewayEntity':new()})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (fun(Target_N65931) -> (get({Target_N65931, '$class'})):contains(Target_N65931, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N65931) -> (erlang:get({Target_N65931, '$class'})):contains(Target_N65931, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "PaymentGatewayEntityFactory", get({CommonStrings, 'GET_INSTANCE'}), E);
+                (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), "PaymentGatewayEntityFactory", erlang:get({CommonStrings, 'GET_INSTANCE'}), E);
                 false -> ok
             end,
             erlang:error(E)

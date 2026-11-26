@@ -22,17 +22,17 @@
     apply('CollidableBaseBehaviorFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'CollidableNeverCollideBehaviorFactory':new()),
+    erlang:put({?MODULE, instanceC}, 'CollidableNeverCollideBehaviorFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, instance}, 'CollidableNeverCollideBehavior':new(false)),
+    erlang:put({This, instance}, 'CollidableNeverCollideBehavior':new(false)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,8 +42,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CollidableNeverCollideBehaviorFactory', instanceC)).
+        erlang:get(allbinary_java:static_key('CollidableNeverCollideBehaviorFactory', instanceC)).
 
 createBehavior(This) ->
-        get({This, instance}).
+        erlang:get({This, instance}).
 

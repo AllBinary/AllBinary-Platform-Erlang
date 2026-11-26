@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ParentInventoryTagHelper':new()),
+    erlang:put({?MODULE, instance}, 'ParentInventoryTagHelper':new()),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ParentInventoryTagHelper', instance)).
+        erlang:get(allbinary_java:static_key('ParentInventoryTagHelper', instance)).
 
 % throws Exception
 isValid(This, TagClass, ParentTag) ->
@@ -50,12 +50,12 @@ isValid(This, TagClass, ParentTag) ->
             case (not allbinary_java:instance_of(ParentTag, 'HelperTag')) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Must have at least a "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "tags.HelperTag"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " as parent"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "and not: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({ParentTag, '$class'}))),
-            erlang:error({'Exception', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Must have at least a "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "tags.HelperTag"),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " as parent"),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "and not: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({ParentTag, '$class'}))),
+            erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
             false -> ok
         end
         end.

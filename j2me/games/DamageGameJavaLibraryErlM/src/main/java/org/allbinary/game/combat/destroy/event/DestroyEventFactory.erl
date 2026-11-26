@@ -30,14 +30,14 @@ init_fields(This) ->
 new(CombatGameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CombatGameCanvas),
     This.
 
 '$init'(This, CombatGameCanvas) ->
     init_fields(This),
-        put({This, combatGameCanvas}, CombatGameCanvas).
+        erlang:put({This, combatGameCanvas}, CombatGameCanvas).
 
 getInstance(This) ->
-        'DestroyedEvent':new(get({This, combatGameCanvas})).
+        'DestroyedEvent':new(erlang:get({This, combatGameCanvas})).
 

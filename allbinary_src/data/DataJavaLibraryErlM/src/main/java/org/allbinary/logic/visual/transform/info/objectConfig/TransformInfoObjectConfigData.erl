@@ -19,24 +19,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TransformInfoObjectConfigData':new()),
+    erlang:put({?MODULE, instance}, 'TransformInfoObjectConfigData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "OBJECTCONFIG_NAME"),
-    put({This, 'VARKEY'}, "$"),
-    put({This, 'UNCRYPTED_EXTENSION'}, get({'CommonDataFileStrings':getInstance(), 'UNCRYPTED_EXTENSION'})),
-    put({This, 'ENCRYPTED_EXTENSION'}, get({'CommonDataFileStrings':getInstance(), 'ENCRYPTED_EXTENSION'})),
+    erlang:put({This, 'NAME'}, "OBJECTCONFIG_NAME"),
+    erlang:put({This, 'VARKEY'}, "$"),
+    erlang:put({This, 'UNCRYPTED_EXTENSION'}, erlang:get({'CommonDataFileStrings':getInstance(), 'UNCRYPTED_EXTENSION'})),
+    erlang:put({This, 'ENCRYPTED_EXTENSION'}, erlang:get({'CommonDataFileStrings':getInstance(), 'ENCRYPTED_EXTENSION'})),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TransformInfoObjectConfigData', instance)).
+        erlang:get(allbinary_java:static_key('TransformInfoObjectConfigData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

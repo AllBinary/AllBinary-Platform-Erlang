@@ -42,23 +42,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TaxFactory':new()),
+    erlang:put({?MODULE, instance}, 'TaxFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'TAXATIONFILENAME'}, "taxationMethod.xml"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, 'TAXATIONFILENAME'}, "taxationMethod.xml"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TaxFactory', instance)).
+        erlang:get(allbinary_java:static_key('TaxFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -70,44 +70,44 @@ new() ->
 getInstance(This, AbeClientInformation, StoreFrontInterface) ->
         try
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "generic"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "taxes"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({This, 'TAXATIONFILENAME'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "generic"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "taxes"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        AbPath = 'AbPath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get({This, 'TAXATIONFILENAME'})),
         TransformInfoObjectConfigData = 'TransformInfoObjectConfigData':getInstance(),
-        Data = (fun(Target_N67233) -> (get({Target_N67233, '$class'})):get(Target_N67233, AbPath) end)('CryptFileReader':new(get({TransformInfoObjectConfigData, 'UNCRYPTED_EXTENSION'}), get({TransformInfoObjectConfigData, 'ENCRYPTED_EXTENSION'}))),
+        Data = (fun(Target_N67233) -> (erlang:get({Target_N67233, '$class'})):get(Target_N67233, AbPath) end)('CryptFileReader':new(erlang:get({TransformInfoObjectConfigData, 'UNCRYPTED_EXTENSION'}), erlang:get({TransformInfoObjectConfigData, 'ENCRYPTED_EXTENSION'}))),
         Document = 'DomDocumentHelper':create(Data),
-        TaxNameNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get(allbinary_java:static_key('TaxData', 'NAME'))),
+        TaxNameNodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get(allbinary_java:static_key('TaxData', 'NAME'))),
         lists:foreach(fun(Index) ->
-            Node = (get({TaxNameNodeList, '$class'})):item(TaxNameNodeList, Index),
-            NodeList = (get({Node, '$class'})):getChildNodes(Node),
+            Node = (erlang:get({TaxNameNodeList, '$class'})):item(TaxNameNodeList, Index),
+            NodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
             case (NodeList =/= undefined) of
                 true ->
-                ClassNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DynamicObjectData', 'NAME')), NodeList),
+                ClassNameNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DynamicObjectData', 'NAME')), NodeList),
                 case (ClassNameNode =/= undefined) of
                     true ->
                     ClassName = 'DomNodeHelper':getTextNodeValue(ClassNameNode),
-                    throw({'$return', (fun(Target_N68002) -> (get({Target_N68002, '$class'})):getInstance(Target_N68002, AbeClientInformation, ClassName) end)('AbeFactory':getInstance())});
+                    throw({'$return', (fun(Target_N68002) -> (erlang:get({Target_N68002, '$class'})):getInstance(Target_N68002, AbeClientInformation, ClassName) end)('AbeFactory':getInstance())});
                     false ->
-                    case (fun(Target_N67817) -> (get({Target_N67817, '$class'})):contains(Target_N67817, get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    case (fun(Target_N67817) -> (erlang:get({Target_N67817, '$class'})):contains(Target_N67817, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Class Node Null", This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
+                        (fun(Target_N67876) -> (erlang:get({Target_N67876, '$class'})):putF(Target_N67876, "Class Node Null", This, erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
                         false -> ok
                     end
                 end;
                 false ->
-                case (fun(Target_N67595) -> (get({Target_N67595, '$class'})):contains(Target_N67595, get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67595) -> (erlang:get({Target_N67595, '$class'})):contains(Target_N67595, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Tax Name Node Node Children", This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
+                    (fun(Target_N67654) -> (erlang:get({Target_N67654, '$class'})):putF(Target_N67654, "Tax Name Node Node Children", This, erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end
             end
-        end, lists:seq(0, (get({TaxNameNodeList, '$class'})):getLength(TaxNameNodeList) - 1)),
+        end, lists:seq(0, (erlang:get({TaxNameNodeList, '$class'})):getLength(TaxNameNodeList) - 1)),
         'SimpleStateTaxModule':new()
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

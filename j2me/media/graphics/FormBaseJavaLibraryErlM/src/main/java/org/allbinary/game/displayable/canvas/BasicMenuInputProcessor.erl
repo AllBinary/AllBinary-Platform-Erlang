@@ -32,34 +32,34 @@
     apply('PlayerGameInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, motionGestureEventList}, 'BasicArrayListD':new()),
-    put({This, canvas}, get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
+    erlang:put({This, motionGestureEventList}, 'BasicArrayListD':new()),
+    erlang:put({This, canvas}, erlang:get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
     ok.
 
 
 new(GameKeyEventList, PlayerInputId, GameCanvas) when is_integer(PlayerInputId) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameKeyEventList, PlayerInputId, GameCanvas),
     This.
 
 '$init'(This, GameKeyEventList, PlayerInputId, GameCanvas) when is_integer(PlayerInputId) ->
         'PlayerGameInput':'$init'(This, GameKeyEventList, 'BasicArrayListD':new(), PlayerInputId),
         init_fields(This),
-        put({This, canvas}, GameCanvas).
+        erlang:put({This, canvas}, GameCanvas).
 
 onMotionGestureEvent(This, MotionGestureEvent) ->
-        (get({get({This, motionGestureEventList}), '$class'})):add(get({This, motionGestureEventList}), MotionGestureEvent).
+        (fun(Target_N66089) -> (erlang:get({Target_N66089, '$class'})):add(Target_N66089, MotionGestureEvent) end)(erlang:get({This, motionGestureEventList})).
 
 onScrolledMotionGestureEvent(This, MotionGestureEvent) ->
         ok.
 
 setCanvas(This, Canvas) ->
-        put({This, canvas}, Canvas).
+        erlang:put({This, canvas}, Canvas).
 
 getCanvas(This) ->
-        get({This, canvas}).
+        erlang:get({This, canvas}).
 
 % throws Exception
 processInputList(This) ->

@@ -7,17 +7,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ThreadObjectUtil':new()),
+    erlang:put({?MODULE, instance}, 'ThreadObjectUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NULL_PRIORITY_RUNNABLE'}, 'NullPriorityRunnable':new()),
+    erlang:put({This, 'NULL_PRIORITY_RUNNABLE'}, 'NullPriorityRunnable':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -26,20 +26,20 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ThreadObjectUtil', instance)).
+        erlang:get(allbinary_java:static_key('ThreadObjectUtil', instance)).
 
 notifyObject(This, AnyType) ->
-        (get({AnyType, '$class'})):notify(AnyType).
+        (erlang:get({AnyType, '$class'})):notify(AnyType).
 
 % throws Exception
 waitObject(This, AnyType) ->
-        (get({AnyType, '$class'})):wait(AnyType).
+        (erlang:get({AnyType, '$class'})):wait(AnyType).
 
 % throws Exception
 waitObjectFor(This, AnyType, Delay) when is_integer(Delay) ->
-        (fun(Target_N65896) -> (get({Target_N65896, '$class'})):waitFor(Target_N65896, AnyType, Delay) end)('TsUtil':getInstance()).
+        (fun(Target_N65896) -> (erlang:get({Target_N65896, '$class'})):waitFor(Target_N65896, AnyType, Delay) end)('TsUtil':getInstance()).
 
 processThread(This, Runnable) ->
         Thread = 'Thread':new(Runnable),
-        (get({Thread, '$class'})):start(Thread).
+        (erlang:get({Thread, '$class'})):start(Thread).
 

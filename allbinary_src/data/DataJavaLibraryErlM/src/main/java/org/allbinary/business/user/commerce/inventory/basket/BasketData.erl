@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'BASKET'}, "BASKET"),
-    put({?MODULE, 'NAME'}, "NAME"),
-    put({?MODULE, 'BASKETREVIEW'}, "BASKET_REVIEW"),
-    put({?MODULE, 'TOTALWEIGHT'}, "BASKET_TOTALWEIGTH"),
-    put({?MODULE, 'ITEMTOTAL'}, "BASKET_ITEMTOTAL"),
-    put({?MODULE, 'ITEMTOTALINBASKET'}, "BASKET_ITEMTOTALINBASKET"),
-    put({?MODULE, 'SUBTOTAL'}, "BASKET_SUBTOTAL"),
-    put({?MODULE, 'ISEMPTY'}, "BASKET_ISEMPTY"),
-    put({?MODULE, 'INSERT'}, "BASKET_INSERT"),
-    put({?MODULE, 'DELETE'}, "BASKET_DELETE"),
-    put({?MODULE, 'ADJUST'}, "BASKET_ADJUST"),
+    erlang:put({?MODULE, 'BASKET'}, "BASKET"),
+    erlang:put({?MODULE, 'NAME'}, "NAME"),
+    erlang:put({?MODULE, 'BASKETREVIEW'}, "BASKET_REVIEW"),
+    erlang:put({?MODULE, 'TOTALWEIGHT'}, "BASKET_TOTALWEIGTH"),
+    erlang:put({?MODULE, 'ITEMTOTAL'}, "BASKET_ITEMTOTAL"),
+    erlang:put({?MODULE, 'ITEMTOTALINBASKET'}, "BASKET_ITEMTOTALINBASKET"),
+    erlang:put({?MODULE, 'SUBTOTAL'}, "BASKET_SUBTOTAL"),
+    erlang:put({?MODULE, 'ISEMPTY'}, "BASKET_ISEMPTY"),
+    erlang:put({?MODULE, 'INSERT'}, "BASKET_INSERT"),
+    erlang:put({?MODULE, 'DELETE'}, "BASKET_DELETE"),
+    erlang:put({?MODULE, 'ADJUST'}, "BASKET_ADJUST"),
     ok.
 
 init_fields(This) ->
@@ -38,7 +38,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

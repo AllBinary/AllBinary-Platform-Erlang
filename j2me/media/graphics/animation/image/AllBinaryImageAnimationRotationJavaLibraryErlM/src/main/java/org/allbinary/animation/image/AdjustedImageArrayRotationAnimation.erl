@@ -34,51 +34,51 @@ init_fields(This) ->
 % throws Exception
 createAdjustedImageArrayRotationAnimationInfo(AnyType, AnimationBehavior) ->
         ImageRotationAnimationInfo = AnyType,
-        'AdjustedImageArrayRotationAnimation':new((get({ImageRotationAnimationInfo, '$class'})):getImageArray(ImageRotationAnimationInfo), (get({ImageRotationAnimationInfo, '$class'})):getAngleInfoP(ImageRotationAnimationInfo), (get({ImageRotationAnimationInfo, '$class'})):getTotalAngle(ImageRotationAnimationInfo), (get({ImageRotationAnimationInfo, '$class'})):getDx(ImageRotationAnimationInfo), (get({ImageRotationAnimationInfo, '$class'})):getDy(ImageRotationAnimationInfo), AnimationBehavior).
+        'AdjustedImageArrayRotationAnimation':new((erlang:get({ImageRotationAnimationInfo, '$class'})):getImageArray(ImageRotationAnimationInfo), (erlang:get({ImageRotationAnimationInfo, '$class'})):getAngleInfoP(ImageRotationAnimationInfo), (erlang:get({ImageRotationAnimationInfo, '$class'})):getTotalAngle(ImageRotationAnimationInfo), (erlang:get({ImageRotationAnimationInfo, '$class'})):getDx(ImageRotationAnimationInfo), (erlang:get({ImageRotationAnimationInfo, '$class'})):getDy(ImageRotationAnimationInfo), AnimationBehavior).
 
 % throws Exception
 createAnimation(ImageArray, AngleInfo, TotalAngle, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(TotalAngle) ->
-        'AdjustedImageArrayRotationAnimation':new(ImageArray, AngleInfo, TotalAngle, (-((fun(Target_N66018) -> (get({Target_N66018, '$class'})):getWidth(Target_N66018) end)(array:get(0, ImageArray)) bsr 2)), (-((fun(Target_N66060) -> (get({Target_N66060, '$class'})):getHeight(Target_N66060) end)(array:get(0, ImageArray)) bsr 2)), AnimationBehavior);
+        'AdjustedImageArrayRotationAnimation':new(ImageArray, AngleInfo, TotalAngle, (-((fun(Target_N66018) -> (erlang:get({Target_N66018, '$class'})):getWidth(Target_N66018) end)(array:get(0, ImageArray)) bsr 2)), (-((fun(Target_N66060) -> (erlang:get({Target_N66060, '$class'})):getHeight(Target_N66060) end)(array:get(0, ImageArray)) bsr 2)), AnimationBehavior);
 createAnimation(Argument1, Argument2, Argument3, Argument4) ->
     'ImageArrayRotationAnimation':createAnimation(Argument1, Argument2, Argument3, Argument4).
 
 new(ImageArray, AngleInfo, TotalAngle, Dx, Dy, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(TotalAngle), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ImageArray, AngleInfo, TotalAngle, Dx, Dy, AnimationBehavior),
     This.
 
 '$init'(This, ImageArray, AngleInfo, TotalAngle, Dx, Dy, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(TotalAngle), is_integer(Dx), is_integer(Dy) ->
         'ImageArrayRotationAnimation':'$init'(This, ImageArray, AngleInfo, TotalAngle, AnimationBehavior),
         init_fields(This),
-        (get({This, '$class'})):init(This, Dx, Dy).
+        (erlang:get({This, '$class'})):init(This, Dx, Dy).
 
 % throws Exception
 init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        (get({This, '$class'})):setDx(This, Dx),
-        (get({This, '$class'})):setDy(This, Dy);
+        (erlang:get({This, '$class'})):setDx(This, Dx),
+        (erlang:get({This, '$class'})):setDy(This, Dy);
 init(This, Argument1, Argument2) ->
     'ImageArrayRotationAnimation':init(This, Argument1, Argument2).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'ImageArrayRotationAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy})));
+        'ImageArrayRotationAnimation':paintXY(This, Graphics, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy})));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'ImageArrayRotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 setDx(This, Dx) when is_integer(Dx) ->
-        put({This, dx}, Dx);
+        erlang:put({This, dx}, Dx);
 setDx(This, Argument1) ->
     'ImageArrayRotationAnimation':setDx(This, Argument1).
 
 getDx(This) ->
-        get({This, dx}).
+        erlang:get({This, dx}).
 
 setDy(This, Dy) when is_integer(Dy) ->
-        put({This, dy}, Dy);
+        erlang:put({This, dy}, Dy);
 setDy(This, Argument1) ->
     'ImageArrayRotationAnimation':setDy(This, Argument1).
 
 getDy(This) ->
-        get({This, dy}).
+        erlang:get({This, dy}).
 

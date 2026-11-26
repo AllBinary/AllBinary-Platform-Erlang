@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BottomLimiter':new()),
+    erlang:put({?MODULE, instance}, 'BottomLimiter':new()),
     ok.
 
 init_fields(This) ->
@@ -32,12 +32,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BottomLimiter', instance)).
+        erlang:get(allbinary_java:static_key('BottomLimiter', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,23 +46,23 @@ new() ->
         ok.
 
 init(This, Lower, Higher) when is_integer(Lower), is_integer(Higher) ->
-        put({This, lower}, Lower),
-        put({This, higher}, Higher).
+        erlang:put({This, lower}, Lower),
+        erlang:put({This, higher}, Higher).
 
 update(This) ->
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        GameAdState = (fun(Target_N66040) -> (get({Target_N66040, '$class'})):getCurrentInstance(Target_N66040) end)('GameAdStateFactory':getInstance()),
-        case (get({GameAdState, '$class'})):isShowingAt(GameAdState) of
+        GameAdState = (fun(Target_N66040) -> (erlang:get({Target_N66040, '$class'})):getCurrentInstance(Target_N66040) end)('GameAdStateFactory':getInstance()),
+        case (erlang:get({GameAdState, '$class'})):isShowingAt(GameAdState) of
             true ->
-            put({This, deltaY}, get({This, higher}));
+            erlang:put({This, deltaY}, erlang:get({This, higher}));
             false ->
-            put({This, deltaY}, get({This, lower}))
+            erlang:put({This, deltaY}, erlang:get({This, lower}))
         end,
-        put({This, bottom}, ((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - get({This, deltaY}))).
+        erlang:put({This, bottom}, ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - erlang:get({This, deltaY}))).
 
 getDeltaY(This) ->
-        get({This, deltaY}).
+        erlang:get({This, deltaY}).
 
 getBottom(This) ->
-        get({This, bottom}).
+        erlang:get({This, bottom}).
 

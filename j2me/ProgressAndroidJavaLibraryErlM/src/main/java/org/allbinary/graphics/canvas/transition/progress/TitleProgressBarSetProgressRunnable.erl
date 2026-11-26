@@ -25,14 +25,14 @@
     apply('ProgressRunnable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(MidletActivity, ProgressCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MidletActivity, ProgressCanvas),
     This.
 
@@ -42,9 +42,9 @@ new(MidletActivity, ProgressCanvas) ->
 
 run(This) ->
         try
-            (get({get({This, midletActivity}), '$class'})):onSetProgress(get({This, midletActivity}), trunc((get({get({This, progressCanvas}), '$class'})):getValue(get({This, progressCanvas}))), (get({get({This, progressCanvas}), '$class'})):getText(get({This, progressCanvas})))
+            (fun(Target_N65836) -> (erlang:get({Target_N65836, '$class'})):onSetProgress(Target_N65836, trunc((fun(Target_N65859) -> (erlang:get({Target_N65859, '$class'})):getValue(Target_N65859) end)(erlang:get({This, progressCanvas}))), (fun(Target_N65883) -> (erlang:get({Target_N65883, '$class'})):getText(Target_N65883) end)(erlang:get({This, progressCanvas}))) end)(erlang:get({This, midletActivity}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
+            (fun(Target_N65970) -> (erlang:get({Target_N65970, '$class'})):put(Target_N65970, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 

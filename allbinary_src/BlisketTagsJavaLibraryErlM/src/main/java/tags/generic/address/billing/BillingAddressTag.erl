@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,44 +47,44 @@ new() ->
 doStartTag(This) ->
         try
         try
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N65846) -> (get({Target_N65846, '$class'})):compareTo(Target_N65846, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N65846) -> (erlang:get({Target_N65846, '$class'})):compareTo(Target_N65846, erlang:get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Billing Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.ValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Billing Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.ValidationView");
                     false ->
-                    case ((fun(Target_N65896) -> (get({Target_N65896, '$class'})):compareTo(Target_N65896, get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65896) -> (erlang:get({Target_N65896, '$class'})):compareTo(Target_N65896, erlang:get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Billing Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.EditValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Billing Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.EditValidationView");
                     false ->
-                    case ((fun(Target_N65946) -> (get({Target_N65946, '$class'})):compareTo(Target_N65946, get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65946) -> (erlang:get({Target_N65946, '$class'})):compareTo(Target_N65946, erlang:get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Billing Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.NewValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Billing Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.NewValidationView");
                     false ->
-                    case ((fun(Target_N65996) -> (get({Target_N65996, '$class'})):compareTo(Target_N65996, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65996) -> (erlang:get({Target_N65996, '$class'})):compareTo(Target_N65996, erlang:get({erlang:get({This, commonStrings}), 'INSERT'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Billing Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.AddValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Billing Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.AddValidationView");
                     false ->
-                    case ((fun(Target_N66049) -> (get({Target_N66049, '$class'})):compareTo(Target_N66049, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66049) -> (erlang:get({Target_N66049, '$class'})):compareTo(Target_N66049, erlang:get({erlang:get({This, commonStrings}), 'DELETE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Billing Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.DeleteValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Billing Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.DeleteValidationView");
                     false ->
-                    case ((fun(Target_N66102) -> (get({Target_N66102, '$class'})):compareTo(Target_N66102, get(allbinary_java:static_key('BillingAddressData', 'SELECT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66102) -> (erlang:get({Target_N66102, '$class'})):compareTo(Target_N66102, erlang:get(allbinary_java:static_key('BillingAddressData', 'SELECT'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Billing Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.SelectValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Billing Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.SelectValidationView");
                     false ->
-                    case ((fun(Target_N66152) -> (get({Target_N66152, '$class'})):compareTo(Target_N66152, get(allbinary_java:static_key('BillingAddressData', 'SETTOSHIPPINGADDRESS'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66152) -> (erlang:get({Target_N66152, '$class'})):compareTo(Target_N66152, erlang:get(allbinary_java:static_key('BillingAddressData', 'SETTOSHIPPINGADDRESS'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Billing Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.SetValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Billing Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.billing.SetValidationView");
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (erlang:get({This, '$class'})):getCommand(This)])})
                 end
                 end
                 end
@@ -97,8 +97,8 @@ doStartTag(This) ->
             end,
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

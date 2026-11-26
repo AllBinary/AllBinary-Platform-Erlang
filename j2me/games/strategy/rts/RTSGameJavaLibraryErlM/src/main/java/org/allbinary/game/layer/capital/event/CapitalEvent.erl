@@ -30,7 +30,7 @@ init_fields(This) ->
 new(AnyType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
     This.
 
@@ -40,15 +40,15 @@ new(AnyType) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "CapitalEvent: Value: \n"),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getValue(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "CapitalEvent: Value: \n"),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getValue(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getValue(This) ->
-        get({This, value}).
+        erlang:get({This, value}).
 
 setValue(This, Value) when is_integer(Value) ->
-        put({This, value}, Value);
+        erlang:put({This, value}, Value);
 setValue(This, Argument1) ->
     'AllBinaryEventObject':setValue(This, Argument1).
 

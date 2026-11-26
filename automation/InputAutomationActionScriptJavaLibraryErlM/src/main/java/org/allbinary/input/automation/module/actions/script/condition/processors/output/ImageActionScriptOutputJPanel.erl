@@ -43,8 +43,8 @@
     apply('JPanel', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, capturedImageActionScriptOutputInterface, undefined),
     allbinary_java:init_field(This, capturedImageActionJButton, undefined),
     allbinary_java:init_field(This, capturedImageActionJDialog, undefined),
@@ -61,128 +61,128 @@ init_fields(This) ->
 new(CapturedImageActionScriptOutputInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CapturedImageActionScriptOutputInterface),
     This.
 
 '$init'(This, CapturedImageActionScriptOutputInterface) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):initComponents(This),
-        put({This, capturedImageActionScriptOutputInterface}, CapturedImageActionScriptOutputInterface),
-        (get({This, '$class'})):set(This).
+        (fun(Target_N66240) -> (erlang:get({Target_N66240, '$class'})):putF(Target_N66240, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):initComponents(This),
+        erlang:put({This, capturedImageActionScriptOutputInterface}, CapturedImageActionScriptOutputInterface),
+        (erlang:get({This, '$class'})):set(This).
 
 set(This) ->
-        (get({This, '$class'})):setImageTypeJlistModel(This),
-        ImageTypes = (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):getImageTypes(get({This, capturedImageActionScriptOutputInterface})),
-        Vector = (get({ImageTypes, '$class'})):getVector(ImageTypes),
-        SelectedArray = array:new((get({Vector, '$class'})):size(Vector), {default, 0}),
-        Size = (get({Vector, '$class'})):size(Vector),
+        (erlang:get({This, '$class'})):setImageTypeJlistModel(This),
+        ImageTypes = (fun(Target_N66445) -> (erlang:get({Target_N66445, '$class'})):getImageTypes(Target_N66445) end)(erlang:get({This, capturedImageActionScriptOutputInterface})),
+        Vector = (erlang:get({ImageTypes, '$class'})):getVector(ImageTypes),
+        erlang:put({local, ?MODULE, 'N66411', selectedArray}, array:new((erlang:get({Vector, '$class'})):size(Vector), {default, 0})),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            ImageType = (get({Vector, '$class'})):get(Vector, Index),
-            array:set(allbinary_java:first(Index, Index = Index + 1), (get({ImageType, '$class'})):getIndex(ImageType), SelectedArray)
+            ImageType = (erlang:get({Vector, '$class'})):get(Vector, Index),
+            erlang:put({local, ?MODULE, 'N66411', selectedArray}, array:set(allbinary_java:first(Index, Index = Index + 1), (erlang:get({ImageType, '$class'})):getIndex(ImageType), erlang:get({local, ?MODULE, 'N66411', selectedArray})))
         end, lists:seq(0, Size - 1)),
-        (get({get({This, itemTypesJList}), '$class'})):setSelectedIndices(get({This, itemTypesJList}), SelectedArray),
-        case (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):isSaved(get({This, capturedImageActionScriptOutputInterface})) of
+        (fun(Target_N66821) -> (erlang:get({Target_N66821, '$class'})):setSelectedIndices(Target_N66821, erlang:get({local, ?MODULE, 'N66411', selectedArray})) end)(erlang:get({This, itemTypesJList})),
+        case (fun(Target_N66855) -> (erlang:get({Target_N66855, '$class'})):isSaved(Target_N66855) end)(erlang:get({This, capturedImageActionScriptOutputInterface})) of
             true ->
-            (get({get({This, saveJCheckBox}), '$class'})):setSelected(get({This, saveJCheckBox}), true);
+            (fun(Target_N66882) -> (erlang:get({Target_N66882, '$class'})):setSelected(Target_N66882, true) end)(erlang:get({This, saveJCheckBox}));
             false -> ok
         end,
-        case (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):isSaved(get({This, capturedImageActionScriptOutputInterface})) of
+        case (fun(Target_N66915) -> (erlang:get({Target_N66915, '$class'})):isSaved(Target_N66915) end)(erlang:get({This, capturedImageActionScriptOutputInterface})) of
             true ->
-            (get({get({This, displayJCheckBox}), '$class'})):setSelected(get({This, displayJCheckBox}), true);
+            (fun(Target_N66942) -> (erlang:get({Target_N66942, '$class'})):setSelected(Target_N66942, true) end)(erlang:get({This, displayJCheckBox}));
             false -> ok
         end,
-        (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):log(get({This, capturedImageActionScriptOutputInterface})).
+        (fun(Target_N66975) -> (erlang:get({Target_N66975, '$class'})):log(Target_N66975) end)(erlang:get({This, capturedImageActionScriptOutputInterface})).
 
 update(This) ->
-        AnyType = (get({get({This, itemTypesJList}), '$class'})):getSelectedValues(get({This, itemTypesJList})),
+        AnyType = (fun(Target_N67031) -> (erlang:get({Target_N67031, '$class'})):getSelectedValues(Target_N67031) end)(erlang:get({This, itemTypesJList})),
         ImageTypes = 'ImageTypes':valueOf(AnyType),
-        (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):setImageTypes(get({This, capturedImageActionScriptOutputInterface}), ImageTypes),
-        case (get({get({This, saveJCheckBox}), '$class'})):isSelected(get({This, saveJCheckBox})) of
+        (fun(Target_N67128) -> (erlang:get({Target_N67128, '$class'})):setImageTypes(Target_N67128, ImageTypes) end)(erlang:get({This, capturedImageActionScriptOutputInterface})),
+        case (fun(Target_N67162) -> (erlang:get({Target_N67162, '$class'})):isSelected(Target_N67162) end)(erlang:get({This, saveJCheckBox})) of
             true ->
-            (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):setSaved(get({This, capturedImageActionScriptOutputInterface}), true);
+            (fun(Target_N67226) -> (erlang:get({Target_N67226, '$class'})):setSaved(Target_N67226, true) end)(erlang:get({This, capturedImageActionScriptOutputInterface}));
             false ->
-            (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):setSaved(get({This, capturedImageActionScriptOutputInterface}), false)
+            (fun(Target_N67189) -> (erlang:get({Target_N67189, '$class'})):setSaved(Target_N67189, false) end)(erlang:get({This, capturedImageActionScriptOutputInterface}))
         end,
-        case (get({get({This, displayJCheckBox}), '$class'})):isSelected(get({This, displayJCheckBox})) of
+        case (fun(Target_N67259) -> (erlang:get({Target_N67259, '$class'})):isSelected(Target_N67259) end)(erlang:get({This, displayJCheckBox})) of
             true ->
-            (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):setDisplay(get({This, capturedImageActionScriptOutputInterface}), true);
+            (fun(Target_N67323) -> (erlang:get({Target_N67323, '$class'})):setDisplay(Target_N67323, true) end)(erlang:get({This, capturedImageActionScriptOutputInterface}));
             false ->
-            (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):setDisplay(get({This, capturedImageActionScriptOutputInterface}), false)
+            (fun(Target_N67286) -> (erlang:get({Target_N67286, '$class'})):setDisplay(Target_N67286, false) end)(erlang:get({This, capturedImageActionScriptOutputInterface}))
         end,
-        (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):log(get({This, capturedImageActionScriptOutputInterface})).
+        (fun(Target_N67356) -> (erlang:get({Target_N67356, '$class'})):log(Target_N67356) end)(erlang:get({This, capturedImageActionScriptOutputInterface})).
 
 setImageTypeJlistModel(This) ->
         DefaultListModel = 'DefaultListModel':new(),
         Vector = 'InputImageType':getAllAsVector(),
-        Size = (get({Vector, '$class'})):size(Vector),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            ImageType = (get({Vector, '$class'})):get(Vector, Index),
-            (get({DefaultListModel, '$class'})):addElement(DefaultListModel, (get({ImageType, '$class'})):getName(ImageType))
+            ImageType = (erlang:get({Vector, '$class'})):get(Vector, Index),
+            (erlang:get({DefaultListModel, '$class'})):addElement(DefaultListModel, (erlang:get({ImageType, '$class'})):getName(ImageType))
         end, lists:seq(0, Size - 1)),
-        (get({get({This, itemTypesJList}), '$class'})):setModel(get({This, itemTypesJList}), DefaultListModel).
+        (fun(Target_N67711) -> (erlang:get({Target_N67711, '$class'})):setModel(Target_N67711, DefaultListModel) end)(erlang:get({This, itemTypesJList})).
 
 getCapturedImageActionJDialog(This) ->
-        get({This, capturedImageActionJDialog}).
+        erlang:get({This, capturedImageActionJDialog}).
 
 setCapturedImageActionJDialog(This, CapturedImageActionJDialog) ->
-        put({This, capturedImageActionJDialog}, CapturedImageActionJDialog).
+        erlang:put({This, capturedImageActionJDialog}, CapturedImageActionJDialog).
 
 initComponents(This) ->
-        put({This, capturedImageActionJDialog}, 'JDialog':new()),
-        put({This, titleJLabel}, 'JLabel':new()),
-        put({This, okJButton}, 'JButton':new()),
-        put({This, saveJCheckBox}, 'JCheckBox':new()),
-        put({This, displayJCheckBox}, 'JCheckBox':new()),
-        put({This, jScrollPane1}, 'JScrollPane':new()),
-        put({This, itemTypesJList}, 'JList':new()),
-        put({This, capturedImageActionJButton}, 'JButton':new()),
-        put({This, jLabel1}, 'JLabel':new()),
-        (get({get({This, capturedImageActionJDialog}), '$class'})):setMinimumSize(get({This, capturedImageActionJDialog}), 'Dimension':new(250, 250)),
-        (get({get({This, titleJLabel}), '$class'})):setText(get({This, titleJLabel}), "Image Output Options"),
-        (get({get({This, okJButton}), '$class'})):setText(get({This, okJButton}), "OK"),
-        (get({get({This, okJButton}), '$class'})):addActionListener(get({This, okJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
+        erlang:put({This, capturedImageActionJDialog}, 'JDialog':new()),
+        erlang:put({This, titleJLabel}, 'JLabel':new()),
+        erlang:put({This, okJButton}, 'JButton':new()),
+        erlang:put({This, saveJCheckBox}, 'JCheckBox':new()),
+        erlang:put({This, displayJCheckBox}, 'JCheckBox':new()),
+        erlang:put({This, jScrollPane1}, 'JScrollPane':new()),
+        erlang:put({This, itemTypesJList}, 'JList':new()),
+        erlang:put({This, capturedImageActionJButton}, 'JButton':new()),
+        erlang:put({This, jLabel1}, 'JLabel':new()),
+        (fun(Target_N68176) -> (erlang:get({Target_N68176, '$class'})):setMinimumSize(Target_N68176, 'Dimension':new(250, 250)) end)(erlang:get({This, capturedImageActionJDialog})),
+        (fun(Target_N68225) -> (erlang:get({Target_N68225, '$class'})):setText(Target_N68225, "Image Output Options") end)(erlang:get({This, titleJLabel})),
+        (fun(Target_N68255) -> (erlang:get({Target_N68255, '$class'})):setText(Target_N68255, "OK") end)(erlang:get({This, okJButton})),
+        (fun(Target_N68285) -> (erlang:get({Target_N68285, '$class'})):addActionListener(Target_N68285, 'ActionListener':new() % Java anonymous class body: implement it as a module
 %             ok % actionPerformed
-),
-        (get({get({This, saveJCheckBox}), '$class'})):setText(get({This, saveJCheckBox}), "Save To File"),
-        (get({get({This, saveJCheckBox}), '$class'})):setBorder(get({This, saveJCheckBox}), 'BorderFactory':createEmptyBorder(0, 0, 0, 0)),
-        (get({get({This, saveJCheckBox}), '$class'})):setMargin(get({This, saveJCheckBox}), 'Insets':new(0, 0, 0, 0)),
-        (get({get({This, displayJCheckBox}), '$class'})):setText(get({This, displayJCheckBox}), "Display"),
-        (get({get({This, displayJCheckBox}), '$class'})):setBorder(get({This, displayJCheckBox}), 'BorderFactory':createEmptyBorder(0, 0, 0, 0)),
-        (get({get({This, displayJCheckBox}), '$class'})):setMargin(get({This, displayJCheckBox}), 'Insets':new(0, 0, 0, 0)),
-        (get({get({This, displayJCheckBox}), '$class'})):addActionListener(get({This, displayJCheckBox}), 'ActionListener':new() % Java anonymous class body: implement it as a module
+) end)(erlang:get({This, okJButton})),
+        (fun(Target_N68394) -> (erlang:get({Target_N68394, '$class'})):setText(Target_N68394, "Save To File") end)(erlang:get({This, saveJCheckBox})),
+        (fun(Target_N68424) -> (erlang:get({Target_N68424, '$class'})):setBorder(Target_N68424, 'BorderFactory':createEmptyBorder(0, 0, 0, 0)) end)(erlang:get({This, saveJCheckBox})),
+        (fun(Target_N68485) -> (erlang:get({Target_N68485, '$class'})):setMargin(Target_N68485, 'Insets':new(0, 0, 0, 0)) end)(erlang:get({This, saveJCheckBox})),
+        (fun(Target_N68542) -> (erlang:get({Target_N68542, '$class'})):setText(Target_N68542, "Display") end)(erlang:get({This, displayJCheckBox})),
+        (fun(Target_N68572) -> (erlang:get({Target_N68572, '$class'})):setBorder(Target_N68572, 'BorderFactory':createEmptyBorder(0, 0, 0, 0)) end)(erlang:get({This, displayJCheckBox})),
+        (fun(Target_N68633) -> (erlang:get({Target_N68633, '$class'})):setMargin(Target_N68633, 'Insets':new(0, 0, 0, 0)) end)(erlang:get({This, displayJCheckBox})),
+        (fun(Target_N68690) -> (erlang:get({Target_N68690, '$class'})):addActionListener(Target_N68690, 'ActionListener':new() % Java anonymous class body: implement it as a module
 %             ok % actionPerformed
-),
-        (get({get({This, itemTypesJList}), '$class'})):setModel(get({This, itemTypesJList}), 'AbstractListModel':new() % Java anonymous class body: implement it as a module
-%             put({This, strings}, array:from_list(["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]))
+) end)(erlang:get({This, displayJCheckBox})),
+        (fun(Target_N68799) -> (erlang:get({Target_N68799, '$class'})):setModel(Target_N68799, 'AbstractListModel':new() % Java anonymous class body: implement it as a module
+%             erlang:put({This, strings}, array:from_list(["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]))
 %             ok % getSize
 %             ok % getElementAt
-),
-        (get({get({This, jScrollPane1}), '$class'})):setViewportView(get({This, jScrollPane1}), get({This, itemTypesJList})),
-        CapturedImageActionJDialogLayout = 'GroupLayout':new((get({get({This, capturedImageActionJDialog}), '$class'})):getContentPane(get({This, capturedImageActionJDialog}))),
-        (fun(Target_N69109) -> (get({Target_N69109, '$class'})):setLayout(Target_N69109, CapturedImageActionJDialogLayout) end)((get({get({This, capturedImageActionJDialog}), '$class'})):getContentPane(get({This, capturedImageActionJDialog}))),
-        (get({CapturedImageActionJDialogLayout, '$class'})):setHorizontalGroup(CapturedImageActionJDialogLayout, (fun(Target_N69168) -> (get({Target_N69168, '$class'})):addGroup(Target_N69168, (fun(Target_N69220) -> (get({Target_N69220, '$class'})):addContainerGap(Target_N69220) end)((fun(Target_N69227) -> (get({Target_N69227, '$class'})):addGroup(Target_N69227, (fun(Target_N69252) -> (get({Target_N69252, '$class'})):addGroup(Target_N69252, (fun(Target_N69647) -> (get({Target_N69647, '$class'})):addComponent(Target_N69647, get({This, jScrollPane1}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 216, 'Short':'MAX_VALUE'()) end)((fun(Target_N69654) -> (get({Target_N69654, '$class'})):addContainerGap(Target_N69654) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69259) -> (get({Target_N69259, '$class'})):addGroup(Target_N69259, (fun(Target_N69380) -> (get({Target_N69380, '$class'})):addGroup(Target_N69380, (fun(Target_N69413) -> (get({Target_N69413, '$class'})):addGroup(Target_N69413, (fun(Target_N69581) -> (get({Target_N69581, '$class'})):addComponent(Target_N69581, get({This, okJButton})) end)((fun(Target_N69588) -> (get({Target_N69588, '$class'})):addGap(Target_N69588, 84, 84, 84) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69420) -> (get({Target_N69420, '$class'})):addGroup(Target_N69420, (fun(Target_N69472) -> (get({Target_N69472, '$class'})):addComponent(Target_N69472, get({This, saveJCheckBox}), get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'TRAILING'})) end)((fun(Target_N69479) -> (get({Target_N69479, '$class'})):addComponent(Target_N69479, get({This, displayJCheckBox})) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))) end)((fun(Target_N69387) -> (get({Target_N69387, '$class'})):addContainerGap(Target_N69387) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69266) -> (get({Target_N69266, '$class'})):addGroup(Target_N69266, (fun(Target_N69318) -> (get({Target_N69318, '$class'})):addComponent(Target_N69318, get({This, titleJLabel})) end)((fun(Target_N69325) -> (get({Target_N69325, '$class'})):addGap(Target_N69325, 61, 61, 61) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
-        (get({CapturedImageActionJDialogLayout, '$class'})):setVerticalGroup(CapturedImageActionJDialogLayout, (fun(Target_N69756) -> (get({Target_N69756, '$class'})):addGroup(Target_N69756, (fun(Target_N69808) -> (get({Target_N69808, '$class'})):addContainerGap(Target_N69808) end)((fun(Target_N69815) -> (get({Target_N69815, '$class'})):addComponent(Target_N69815, get({This, okJButton})) end)((fun(Target_N69822) -> (get({Target_N69822, '$class'})):addGap(Target_N69822, 9, 9, 9) end)((fun(Target_N69829) -> (get({Target_N69829, '$class'})):addComponent(Target_N69829, get({This, displayJCheckBox})) end)((fun(Target_N69836) -> (get({Target_N69836, '$class'})):addPreferredGap(Target_N69836, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N69843) -> (get({Target_N69843, '$class'})):addComponent(Target_N69843, get({This, saveJCheckBox})) end)((fun(Target_N69850) -> (get({Target_N69850, '$class'})):addPreferredGap(Target_N69850, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N69857) -> (get({Target_N69857, '$class'})):addComponent(Target_N69857, get({This, jScrollPane1}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 105, 'Short':'MAX_VALUE'()) end)((fun(Target_N69864) -> (get({Target_N69864, '$class'})):addGap(Target_N69864, 5, 5, 5) end)((fun(Target_N69871) -> (get({Target_N69871, '$class'})):addComponent(Target_N69871, get({This, titleJLabel})) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))))))))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
-        (get({This, '$class'})):setMinimumSize(This, 'Dimension':new(100, 0)),
-        (get({get({This, capturedImageActionJButton}), '$class'})):setText(get({This, capturedImageActionJButton}), "Edit"),
-        (get({get({This, capturedImageActionJButton}), '$class'})):addActionListener(get({This, capturedImageActionJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
+) end)(erlang:get({This, itemTypesJList})),
+        (fun(Target_N69011) -> (erlang:get({Target_N69011, '$class'})):setViewportView(Target_N69011, erlang:get({This, itemTypesJList})) end)(erlang:get({This, jScrollPane1})),
+        CapturedImageActionJDialogLayout = 'GroupLayout':new((fun(Target_N69069) -> (erlang:get({Target_N69069, '$class'})):getContentPane(Target_N69069) end)(erlang:get({This, capturedImageActionJDialog}))),
+        (fun(Target_N69109) -> (erlang:get({Target_N69109, '$class'})):setLayout(Target_N69109, CapturedImageActionJDialogLayout) end)((fun(Target_N69116) -> (erlang:get({Target_N69116, '$class'})):getContentPane(Target_N69116) end)(erlang:get({This, capturedImageActionJDialog}))),
+        (erlang:get({CapturedImageActionJDialogLayout, '$class'})):setHorizontalGroup(CapturedImageActionJDialogLayout, (fun(Target_N69168) -> (erlang:get({Target_N69168, '$class'})):addGroup(Target_N69168, (fun(Target_N69220) -> (erlang:get({Target_N69220, '$class'})):addContainerGap(Target_N69220) end)((fun(Target_N69227) -> (erlang:get({Target_N69227, '$class'})):addGroup(Target_N69227, (fun(Target_N69252) -> (erlang:get({Target_N69252, '$class'})):addGroup(Target_N69252, (fun(Target_N69647) -> (erlang:get({Target_N69647, '$class'})):addComponent(Target_N69647, erlang:get({This, jScrollPane1}), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 216, 'Short':'MAX_VALUE'()) end)((fun(Target_N69654) -> (erlang:get({Target_N69654, '$class'})):addContainerGap(Target_N69654) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69259) -> (erlang:get({Target_N69259, '$class'})):addGroup(Target_N69259, (fun(Target_N69380) -> (erlang:get({Target_N69380, '$class'})):addGroup(Target_N69380, (fun(Target_N69413) -> (erlang:get({Target_N69413, '$class'})):addGroup(Target_N69413, (fun(Target_N69581) -> (erlang:get({Target_N69581, '$class'})):addComponent(Target_N69581, erlang:get({This, okJButton})) end)((fun(Target_N69588) -> (erlang:get({Target_N69588, '$class'})):addGap(Target_N69588, 84, 84, 84) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69420) -> (erlang:get({Target_N69420, '$class'})):addGroup(Target_N69420, (fun(Target_N69472) -> (erlang:get({Target_N69472, '$class'})):addComponent(Target_N69472, erlang:get({This, saveJCheckBox}), erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'TRAILING'})) end)((fun(Target_N69479) -> (erlang:get({Target_N69479, '$class'})):addComponent(Target_N69479, erlang:get({This, displayJCheckBox})) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))) end)((fun(Target_N69387) -> (erlang:get({Target_N69387, '$class'})):addContainerGap(Target_N69387) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69266) -> (erlang:get({Target_N69266, '$class'})):addGroup(Target_N69266, (fun(Target_N69318) -> (erlang:get({Target_N69318, '$class'})):addComponent(Target_N69318, erlang:get({This, titleJLabel})) end)((fun(Target_N69325) -> (erlang:get({Target_N69325, '$class'})):addGap(Target_N69325, 61, 61, 61) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))))) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (erlang:get({CapturedImageActionJDialogLayout, '$class'})):setVerticalGroup(CapturedImageActionJDialogLayout, (fun(Target_N69756) -> (erlang:get({Target_N69756, '$class'})):addGroup(Target_N69756, (fun(Target_N69808) -> (erlang:get({Target_N69808, '$class'})):addContainerGap(Target_N69808) end)((fun(Target_N69815) -> (erlang:get({Target_N69815, '$class'})):addComponent(Target_N69815, erlang:get({This, okJButton})) end)((fun(Target_N69822) -> (erlang:get({Target_N69822, '$class'})):addGap(Target_N69822, 9, 9, 9) end)((fun(Target_N69829) -> (erlang:get({Target_N69829, '$class'})):addComponent(Target_N69829, erlang:get({This, displayJCheckBox})) end)((fun(Target_N69836) -> (erlang:get({Target_N69836, '$class'})):addPreferredGap(Target_N69836, erlang:get({erlang:get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N69843) -> (erlang:get({Target_N69843, '$class'})):addComponent(Target_N69843, erlang:get({This, saveJCheckBox})) end)((fun(Target_N69850) -> (erlang:get({Target_N69850, '$class'})):addPreferredGap(Target_N69850, erlang:get({erlang:get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N69857) -> (erlang:get({Target_N69857, '$class'})):addComponent(Target_N69857, erlang:get({This, jScrollPane1}), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 105, 'Short':'MAX_VALUE'()) end)((fun(Target_N69864) -> (erlang:get({Target_N69864, '$class'})):addGap(Target_N69864, 5, 5, 5) end)((fun(Target_N69871) -> (erlang:get({Target_N69871, '$class'})):addComponent(Target_N69871, erlang:get({This, titleJLabel})) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))))))))))) end)((erlang:get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (erlang:get({This, '$class'})):setMinimumSize(This, 'Dimension':new(100, 0)),
+        (fun(Target_N70125) -> (erlang:get({Target_N70125, '$class'})):setText(Target_N70125, "Edit") end)(erlang:get({This, capturedImageActionJButton})),
+        (fun(Target_N70155) -> (erlang:get({Target_N70155, '$class'})):addActionListener(Target_N70155, 'ActionListener':new() % Java anonymous class body: implement it as a module
 %             ok % actionPerformed
-),
-        (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "Capture Image:"),
+) end)(erlang:get({This, capturedImageActionJButton})),
+        (fun(Target_N70264) -> (erlang:get({Target_N70264, '$class'})):setText(Target_N70264, "Capture Image:") end)(erlang:get({This, jLabel1})),
         Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N70382) -> (get({Target_N70382, '$class'})):addGroup(Target_N70382, (fun(Target_N70434) -> (get({Target_N70434, '$class'})):addComponent(Target_N70434, get({This, capturedImageActionJButton})) end)((fun(Target_N70441) -> (get({Target_N70441, '$class'})):addPreferredGap(Target_N70441, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 'Short':'MAX_VALUE'()) end)((fun(Target_N70448) -> (get({Target_N70448, '$class'})):addComponent(Target_N70448, get({This, jLabel1})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N70580) -> (get({Target_N70580, '$class'})):addGroup(Target_N70580, (fun(Target_N70632) -> (get({Target_N70632, '$class'})):addComponent(Target_N70632, get({This, capturedImageActionJButton})) end)((fun(Target_N70639) -> (get({Target_N70639, '$class'})):addComponent(Target_N70639, get({This, jLabel1})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'BASELINE'}))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
+        (erlang:get({This, '$class'})):setLayout(This, Layout),
+        (erlang:get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N70382) -> (erlang:get({Target_N70382, '$class'})):addGroup(Target_N70382, (fun(Target_N70434) -> (erlang:get({Target_N70434, '$class'})):addComponent(Target_N70434, erlang:get({This, capturedImageActionJButton})) end)((fun(Target_N70441) -> (erlang:get({Target_N70441, '$class'})):addPreferredGap(Target_N70441, erlang:get({erlang:get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'}), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 'Short':'MAX_VALUE'()) end)((fun(Target_N70448) -> (erlang:get({Target_N70448, '$class'})):addComponent(Target_N70448, erlang:get({This, jLabel1})) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (erlang:get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N70580) -> (erlang:get({Target_N70580, '$class'})):addGroup(Target_N70580, (fun(Target_N70632) -> (erlang:get({Target_N70632, '$class'})):addComponent(Target_N70632, erlang:get({This, capturedImageActionJButton})) end)((fun(Target_N70639) -> (erlang:get({Target_N70639, '$class'})):addComponent(Target_N70639, erlang:get({This, jLabel1})) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'BASELINE'}))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
 
 displayJCheckBoxActionPerformed(This, Evt) ->
         ok.
 
 okJButtonActionPerformed(This, Evt) ->
-        (get({This, '$class'})):update(This),
-        (fun(Target_N70828) -> (get({Target_N70828, '$class'})):setVisible(Target_N70828, false) end)((get({This, '$class'})):getCapturedImageActionJDialog(This)).
+        (erlang:get({This, '$class'})):update(This),
+        (fun(Target_N70828) -> (erlang:get({Target_N70828, '$class'})):setVisible(Target_N70828, false) end)((erlang:get({This, '$class'})):getCapturedImageActionJDialog(This)).
 
 capturedImageActionJButtonActionPerformed(This, Evt) ->
-        (fun(Target_N70921) -> (get({Target_N70921, '$class'})):setVisible(Target_N70921, true) end)((get({This, '$class'})):getCapturedImageActionJDialog(This)).
+        (fun(Target_N70921) -> (erlang:get({Target_N70921, '$class'})):setVisible(Target_N70921, true) end)((erlang:get({This, '$class'})):getCapturedImageActionJDialog(This)).
 

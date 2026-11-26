@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, allBinaryAccelerometerSensor}, undefined),
+    erlang:put({?MODULE, allBinaryAccelerometerSensor}, undefined),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,17 +42,17 @@ new() ->
 init() ->
         Features = 'Features':getInstance(),
         SensorFeatureFactory = 'SensorFeatureFactory':getInstance(),
-        case (get({Features, '$class'})):isFeature(Features, get({SensorFeatureFactory, 'ORIENTATION_SENSORS'})) of
+        case (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({SensorFeatureFactory, 'ORIENTATION_SENSORS'})) of
             true ->
             erlang:error({'Exception', "No Orientation Sensors"});
             false ->
-            case (get({Features, '$class'})):isFeature(Features, get({SensorFeatureFactory, 'SIMULATED_ORIENTATION_SENSORS'})) of
+            case (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({SensorFeatureFactory, 'SIMULATED_ORIENTATION_SENSORS'})) of
             true ->
             erlang:error({'Exception', "No Simulation Sensors"});
             false ->
-            case (get({Features, '$class'})):isFeature(Features, get({SensorFeatureFactory, 'NO_ORIENTATION'})) of
+            case (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({SensorFeatureFactory, 'NO_ORIENTATION'})) of
             true ->
-            put(allbinary_java:static_key('AccelerometerSensorFactory', allBinaryAccelerometerSensor), 'NoAccelerometerSensor':new());
+            erlang:put(allbinary_java:static_key('AccelerometerSensorFactory', allBinaryAccelerometerSensor), 'NoAccelerometerSensor':new());
             false ->
             erlang:error({'Exception', "Not Such SensorFeature"})
         end
@@ -60,5 +60,5 @@ init() ->
         end.
 
 getInstance() ->
-        get(allbinary_java:static_key('AccelerometerSensorFactory', allBinaryAccelerometerSensor)).
+        erlang:get(allbinary_java:static_key('AccelerometerSensorFactory', allBinaryAccelerometerSensor)).
 

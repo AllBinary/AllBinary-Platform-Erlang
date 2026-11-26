@@ -32,14 +32,14 @@
     apply('BaseDropCellPositionGenerator', Function, Arguments).
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, geographicMapInterface}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, geographicMapInterface}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,22 +50,22 @@ new() ->
 
 % throws Exception
 update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
-        put({This, geographicMapInterface}, GeographicMapInterface),
-        BasicGeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
+        erlang:put({This, geographicMapInterface}, GeographicMapInterface),
+        BasicGeographicMapCellPositionFactory = (erlang:get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
         RandomFactory = 'MyRandomFactory':getInstance(),
-        TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        Total = ((get({TiledLayer, '$class'})):getColumns(TiledLayer) * (get({TiledLayer, '$class'})):getRows(TiledLayer)),
-        put({local, randomColumn}, 0),
-        put({local, randomRow}, 0),
-        put({local, geographicMapCellPosition}, undefined),
-        put({local, index}, Total),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, randomColumn}, (get({RandomFactory, '$class'})):getAbsoluteNextInt(RandomFactory, (get({TiledLayer, '$class'})):getColumns(TiledLayer))),
-            put({local, randomRow}, (get({RandomFactory, '$class'})):getAbsoluteNextInt(RandomFactory, (get({TiledLayer, '$class'})):getRows(TiledLayer))),
-            put({local, geographicMapCellPosition}, (get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, get({local, randomColumn}), get({local, randomRow}))),
-            case (get({This, '$class'})):isDropAllowedAt(This, get({local, geographicMapCellPosition})) of
+        TiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        Total = ((erlang:get({TiledLayer, '$class'})):getColumns(TiledLayer) * (erlang:get({TiledLayer, '$class'})):getRows(TiledLayer)),
+        erlang:put({local, ?MODULE, 'N66019', randomColumn}, 0),
+        erlang:put({local, ?MODULE, 'N66019', randomRow}, 0),
+        erlang:put({local, ?MODULE, 'N66019', geographicMapCellPosition}, undefined),
+        erlang:put({local, ?MODULE, 'N66019', index}, Total),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66019', index}, erlang:get({local, ?MODULE, 'N66019', index}) - 1), erlang:get({local, ?MODULE, 'N66019', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N66019', randomColumn}, (erlang:get({RandomFactory, '$class'})):getAbsoluteNextInt(RandomFactory, (erlang:get({TiledLayer, '$class'})):getColumns(TiledLayer))),
+            erlang:put({local, ?MODULE, 'N66019', randomRow}, (erlang:get({RandomFactory, '$class'})):getAbsoluteNextInt(RandomFactory, (erlang:get({TiledLayer, '$class'})):getRows(TiledLayer))),
+            erlang:put({local, ?MODULE, 'N66019', geographicMapCellPosition}, (erlang:get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, erlang:get({local, ?MODULE, 'N66019', randomColumn}), erlang:get({local, ?MODULE, 'N66019', randomRow}))),
+            case (erlang:get({This, '$class'})):isDropAllowedAt(This, erlang:get({local, ?MODULE, 'N66019', geographicMapCellPosition})) of
                 true ->
-                (get({get({This, list}), '$class'})):add(get({This, list}), get({local, geographicMapCellPosition}));
+                (fun(Target_N66542) -> (erlang:get({Target_N66542, '$class'})):add(Target_N66542, erlang:get({local, ?MODULE, 'N66019', geographicMapCellPosition})) end)(erlang:get({This, list}));
                 false -> ok
             end,
             Loop();

@@ -29,17 +29,17 @@ init_fields(This) ->
 new(KeyCode, Name) when is_integer(KeyCode), (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, KeyCode, Name),
     This.
 
 '$init'(This, KeyCode, Name) when is_integer(KeyCode), (is_list(Name) orelse Name =:= undefined) ->
         'Input':'$init'(This, KeyCode, Name),
         init_fields(This),
-        Id = (get({This, '$class'})):getId(This),
+        Id = (erlang:get({This, '$class'})):getId(This),
         case (Id >= 0) of
             true ->
-            (fun(Target_N65718) -> (get({Target_N65718, '$class'})):add(Target_N65718, Id, This) end)('InputFactory':getInstance());
+            (fun(Target_N65718) -> (erlang:get({Target_N65718, '$class'})):add(Target_N65718, Id, This) end)('InputFactory':getInstance());
             false -> ok
         end.
 
@@ -48,12 +48,12 @@ toString(This) ->
 
 getString(KeyCode) when is_integer(KeyCode) ->
         try
-        Input = (fun(Target_N65873) -> (get({Target_N65873, '$class'})):getInstanceById(Target_N65873, KeyCode) end)('InputFactory':getInstance()),
+        Input = (fun(Target_N65873) -> (erlang:get({Target_N65873, '$class'})):getInstanceById(Target_N65873, KeyCode) end)('InputFactory':getInstance()),
         case (Input =/= undefined) of
             true ->
-            throw({'$return', (get({Input, '$class'})):getName(Input)});
+            throw({'$return', (erlang:get({Input, '$class'})):getName(Input)});
             false ->
-            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+            throw({'$return', erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getString(Argument1) ->

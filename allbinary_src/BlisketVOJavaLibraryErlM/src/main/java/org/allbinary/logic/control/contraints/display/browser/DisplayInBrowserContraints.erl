@@ -31,7 +31,7 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
@@ -40,26 +40,26 @@ new(Node) ->
         ok.
 
 isMountable(This) ->
-        get({This, mountable}).
+        erlang:get({This, mountable}).
 
 setMountable(This, Mountable) when is_boolean(Mountable) ->
-        put({This, mountable}, Mountable).
+        erlang:put({This, mountable}, Mountable).
 
 isFrameable(This) ->
-        get({This, frameable}).
+        erlang:get({This, frameable}).
 
 setFrameable(This, Frameable) when is_boolean(Frameable) ->
-        put({This, frameable}, Frameable).
+        erlang:put({This, frameable}, Frameable).
 
 isQuickFrameable(This) ->
-        get({This, quickFrameable}).
+        erlang:get({This, quickFrameable}).
 
 setQuickFrameable(This, QuickFrameable) when is_boolean(QuickFrameable) ->
-        put({This, quickFrameable}, QuickFrameable).
+        erlang:put({This, quickFrameable}, QuickFrameable).
 
 getMountedLink(This) ->
-        get({This, mountedLink}).
+        erlang:get({This, mountedLink}).
 
 setMountedLink(This, MountedLink) when (is_list(MountedLink) orelse MountedLink =:= undefined) ->
-        put({This, mountedLink}, MountedLink).
+        erlang:put({This, mountedLink}, MountedLink).
 

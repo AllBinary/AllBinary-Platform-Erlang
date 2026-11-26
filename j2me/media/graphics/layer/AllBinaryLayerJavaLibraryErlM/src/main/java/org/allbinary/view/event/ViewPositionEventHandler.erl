@@ -29,21 +29,21 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'ViewPositionEventHandler':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'ViewPositionEventHandler':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ViewPositionEventHandler', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('ViewPositionEventHandler', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -53,29 +53,29 @@ new() ->
         ok.
 
 addListener(This, LayerInterface) ->
-        case (not (get({get({This, list}), '$class'})):contains(get({This, list}), LayerInterface)) of
+        case (not (fun(Target_N65993) -> (erlang:get({Target_N65993, '$class'})):contains(Target_N65993, LayerInterface) end)(erlang:get({This, list}))) of
             true ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), LayerInterface);
+            (fun(Target_N66032) -> (erlang:get({Target_N66032, '$class'})):add(Target_N66032, LayerInterface) end)(erlang:get({This, list}));
             false -> ok
         end.
 
 removeAllListeners(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})),
+        (fun(Target_N66114) -> (erlang:get({Target_N66114, '$class'})):clear(Target_N66114) end)(erlang:get({This, list})),
         'BasicEventHandler':removeAllListeners(This).
 
 removeListener(This, EventListenerInterface) ->
-        (get({get({This, list}), '$class'})):remove(get({This, list}), EventListenerInterface),
+        (fun(Target_N66188) -> (erlang:get({Target_N66188, '$class'})):remove(Target_N66188, EventListenerInterface) end)(erlang:get({This, list})),
         'BasicEventHandler':removeListener(This, EventListenerInterface).
 
 % throws Exception
 fireEvent(This, EventObject) ->
-        put({local, index}, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
+        erlang:put({local, ?MODULE, 'N66293', index}, (fun(Target_N66578) -> (erlang:get({Target_N66578, '$class'})):size(Target_N66578) end)(erlang:get({This, list}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66293', index}, erlang:get({local, ?MODULE, 'N66293', index}) - 1), erlang:get({local, ?MODULE, 'N66293', index}) end >= 0) of true ->
             try
-                LayerInterface = array:get(get({local, index}), get({get({This, list}), objectArray})),
-                (get({LayerInterface, '$class'})):onChangeEvent(LayerInterface, EventObject)
+                LayerInterface = array:get(erlang:get({local, ?MODULE, 'N66293', index}), erlang:get({erlang:get({This, list}), objectArray})),
+                (erlang:get({LayerInterface, '$class'})):onChangeEvent(LayerInterface, EventObject)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E)
+                (fun(Target_N66445) -> (erlang:get({Target_N66445, '$class'})):put(Target_N66445, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
             end,
             Loop();
         false -> ok end end)(),
@@ -84,5 +84,5 @@ fireEvent(This, EventObject) ->
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         ViewPositionEventListenerInterface = (EventListenerInterface),
-        (get({ViewPositionEventListenerInterface, '$class'})):onChangeEvent(ViewPositionEventListenerInterface, EventObject).
+        (erlang:get({ViewPositionEventListenerInterface, '$class'})):onChangeEvent(ViewPositionEventListenerInterface, EventObject).
 

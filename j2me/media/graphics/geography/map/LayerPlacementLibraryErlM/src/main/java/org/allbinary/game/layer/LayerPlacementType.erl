@@ -25,17 +25,17 @@ init_fields(This) ->
 new(Type) when is_integer(Type) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Type),
     This.
 
 '$init'(This, Type) when is_integer(Type) ->
     init_fields(This),
-        put({This, type}, Type).
+        erlang:put({This, type}, Type).
 
 getType(This) ->
-        get({This, type}).
+        erlang:get({This, type}).
 
 setType(This, Type) when is_integer(Type) ->
-        put({This, type}, Type).
+        erlang:put({This, type}, Type).
 

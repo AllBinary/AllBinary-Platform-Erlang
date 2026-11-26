@@ -25,14 +25,14 @@
     apply('InitUpdatePaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, initUpdatePaintable}, 'NullInitUpdatePaintable':getInstance()),
+    erlang:put({This, initUpdatePaintable}, 'NullInitUpdatePaintable':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,15 +42,15 @@ new() ->
         ok.
 
 update(This) ->
-        (get({get({This, initUpdatePaintable}), '$class'})):update(get({This, initUpdatePaintable})).
+        (fun(Target_N65769) -> (erlang:get({Target_N65769, '$class'})):update(Target_N65769) end)(erlang:get({This, initUpdatePaintable})).
 
 paint(This, Graphics) ->
-        (get({get({This, initUpdatePaintable}), '$class'})):paint(get({This, initUpdatePaintable}), Graphics).
+        (fun(Target_N65828) -> (erlang:get({Target_N65828, '$class'})):paint(Target_N65828, Graphics) end)(erlang:get({This, initUpdatePaintable})).
 
 updateRTSLayerInfoInit(This, HudPaintable) ->
-        put({This, initUpdatePaintable}, HudPaintable).
+        erlang:put({This, initUpdatePaintable}, HudPaintable).
 
 updateRTSLayerInfoSelection(This, HudPaintable) ->
-        (get({HudPaintable, '$class'})):updateSelectionInfo(HudPaintable),
-        put({This, initUpdatePaintable}, HudPaintable).
+        (erlang:get({HudPaintable, '$class'})):updateSelectionInfo(HudPaintable),
+        erlang:put({This, initUpdatePaintable}, HudPaintable).
 

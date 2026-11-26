@@ -29,33 +29,33 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'SqlConnectionPool':new()),
+    erlang:put({?MODULE, instance}, 'SqlConnectionPool':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, stdUtil}, 'StdUtil':getInstance()),
-    put({This, connectionHashMap}, undefined),
-    put({This, 'FIRST_NEW_CONNECTION_CREATED'}, "First New Connection Created: "),
-    put({This, 'FIRST'}, "First "),
-    put({This, 'NEW_CONNECTION_FOR'}, "New Connection For "),
-    put({This, 'CREATED'}, " Created"),
-    put({This, 'NUMBER_OF_SQL_CONNECTIONS_FOR'}, "Number Of Sql Connections for: "),
-    put({This, 'NUMBER_OF_SQL_CONNECTION_VECTORS'}, "Number Of Sql Connection Vectors: "),
-    put({This, 'IS'}, " is "),
-    put({This, 'CONNECTION_ALLREADY_CLOSED'}, "Connection AllReady Closed"),
-    put({This, 'METHOD_GET'}, "get()"),
-    put({This, 'METHOD_ADD'}, "add()"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, stdUtil}, 'StdUtil':getInstance()),
+    erlang:put({This, connectionHashMap}, undefined),
+    erlang:put({This, 'FIRST_NEW_CONNECTION_CREATED'}, "First New Connection Created: "),
+    erlang:put({This, 'FIRST'}, "First "),
+    erlang:put({This, 'NEW_CONNECTION_FOR'}, "New Connection For "),
+    erlang:put({This, 'CREATED'}, " Created"),
+    erlang:put({This, 'NUMBER_OF_SQL_CONNECTIONS_FOR'}, "Number Of Sql Connections for: "),
+    erlang:put({This, 'NUMBER_OF_SQL_CONNECTION_VECTORS'}, "Number Of Sql Connection Vectors: "),
+    erlang:put({This, 'IS'}, " is "),
+    erlang:put({This, 'CONNECTION_ALLREADY_CLOSED'}, "Connection AllReady Closed"),
+    erlang:put({This, 'METHOD_GET'}, "get()"),
+    erlang:put({This, 'METHOD_ADD'}, "add()"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SqlConnectionPool', instance)).
+        erlang:get(allbinary_java:static_key('SqlConnectionPool', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -66,58 +66,58 @@ new() ->
 % throws SQLException
 get(This, Url) when (is_list(Url) orelse Url =:= undefined) ->
         try
-        case (get({This, connectionHashMap}) =:= undefined) of
+        case (erlang:get({This, connectionHashMap}) =:= undefined) of
             true ->
-            put({This, connectionHashMap}, (get({get({This, stdUtil}), '$class'})):createHashMap(get({This, stdUtil}))),
-            case (fun(Target_N68044) -> (get({Target_N68044, '$class'})):contains(Target_N68044, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({This, connectionHashMap}, (fun(Target_N68020) -> (erlang:get({Target_N68020, '$class'})):createHashMap(Target_N68020) end)(erlang:get({This, stdUtil}))),
+            case (fun(Target_N68044) -> (erlang:get({Target_N68044, '$class'})):contains(Target_N68044, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'FIRST_NEW_CONNECTION_CREATED'}), Url]), This, get({This, 'METHOD_GET'}));
+                (fun(Target_N68103) -> (erlang:get({Target_N68103, '$class'})):putF(Target_N68103, allbinary_java:string_concat([erlang:get({This, 'FIRST_NEW_CONNECTION_CREATED'}), Url]), This, erlang:get({This, 'METHOD_GET'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', 'DriverManager':getConnection(Url)});
             false ->
-            put({local, connectionVector}, (get({get({This, connectionHashMap}), '$class'})):get(get({This, connectionHashMap}), Url)),
-            case (get({local, connectionVector}) =:= undefined) of
+            erlang:put({local, ?MODULE, 'N66543', connectionVector}, (fun(Target_N66592) -> (erlang:get({Target_N66592, '$class'})):get(Target_N66592, Url) end)(erlang:get({This, connectionHashMap}))),
+            case (erlang:get({local, ?MODULE, 'N66543', connectionVector}) =:= undefined) of
                 true ->
-                put({local, connectionVector}, 'BasicArrayListD':new()),
-                case (fun(Target_N67674) -> (get({Target_N67674, '$class'})):contains(Target_N67674, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                erlang:put({local, ?MODULE, 'N66543', connectionVector}, 'BasicArrayListD':new()),
+                case (fun(Target_N67674) -> (erlang:get({Target_N67674, '$class'})):contains(Target_N67674, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'FIRST'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'NEW_CONNECTION_FOR'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), Url),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'CREATED'})),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({This, 'METHOD_GET'}));
+                    erlang:put({local, ?MODULE, 'N66543', stringBuffer}, 'StringMaker':new()),
+                    (fun(Target_N67772) -> (erlang:get({Target_N67772, '$class'})):append(Target_N67772, erlang:get({This, 'FIRST'})) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+                    (fun(Target_N67806) -> (erlang:get({Target_N67806, '$class'})):append(Target_N67806, erlang:get({This, 'NEW_CONNECTION_FOR'})) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+                    (fun(Target_N67840) -> (erlang:get({Target_N67840, '$class'})):append(Target_N67840, Url) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+                    (fun(Target_N67871) -> (erlang:get({Target_N67871, '$class'})):append(Target_N67871, erlang:get({This, 'CREATED'})) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+                    (fun(Target_N67905) -> (erlang:get({Target_N67905, '$class'})):putF(Target_N67905, (fun(Target_N67925) -> (erlang:get({Target_N67925, '$class'})):toString(Target_N67925) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})), This, erlang:get({This, 'METHOD_GET'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', 'DriverManager':getConnection(Url)});
                 false ->
-                case ((get({get({local, connectionVector}), '$class'})):size(get({local, connectionVector})) =:= 0) of
+                case ((fun(Target_N66673) -> (erlang:get({Target_N66673, '$class'})):size(Target_N66673) end)(erlang:get({local, ?MODULE, 'N66543', connectionVector})) =:= 0) of
                 true ->
-                case (fun(Target_N67424) -> (get({Target_N67424, '$class'})):contains(Target_N67424, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67424) -> (erlang:get({Target_N67424, '$class'})):contains(Target_N67424, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67503) -> (get({Target_N67503, '$class'})):toString(Target_N67503) end)((fun(Target_N67510) -> (get({Target_N67510, '$class'})):append(Target_N67510, get({This, 'CREATED'})) end)((fun(Target_N67517) -> (get({Target_N67517, '$class'})):append(Target_N67517, Url) end)((fun(Target_N67524) -> (get({Target_N67524, '$class'})):append(Target_N67524, get({This, 'NEW_CONNECTION_FOR'})) end)('StringMaker':new())))), This, get({This, 'METHOD_GET'}));
+                    (fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):putF(Target_N67483, (fun(Target_N67503) -> (erlang:get({Target_N67503, '$class'})):toString(Target_N67503) end)((fun(Target_N67510) -> (erlang:get({Target_N67510, '$class'})):append(Target_N67510, erlang:get({This, 'CREATED'})) end)((fun(Target_N67517) -> (erlang:get({Target_N67517, '$class'})):append(Target_N67517, Url) end)((fun(Target_N67524) -> (erlang:get({Target_N67524, '$class'})):append(Target_N67524, erlang:get({This, 'NEW_CONNECTION_FOR'})) end)('StringMaker':new())))), This, erlang:get({This, 'METHOD_GET'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', 'DriverManager':getConnection(Url)});
                 false ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                Size = (get({get({local, connectionVector}), '$class'})):size(get({local, connectionVector})),
+                erlang:put({local, ?MODULE, 'N66543', stringBuffer}, 'StringMaker':new()),
+                Size = (fun(Target_N66749) -> (erlang:get({Target_N66749, '$class'})):size(Target_N66749) end)(erlang:get({local, ?MODULE, 'N66543', connectionVector})),
                 lists:foreach(fun(I) ->
-                    SqlConnection = (get({get({local, connectionVector}), '$class'})):get(get({local, connectionVector}), I),
-                    case (not (get({SqlConnection, '$class'})):isClosed(SqlConnection)) of
+                    SqlConnection = (fun(Target_N66799) -> (erlang:get({Target_N66799, '$class'})):get(Target_N66799, I) end)(erlang:get({local, ?MODULE, 'N66543', connectionVector})),
+                    case (not (erlang:get({SqlConnection, '$class'})):isClosed(SqlConnection)) of
                         true ->
-                        (get({get({local, connectionVector}), '$class'})):remove(get({local, connectionVector}), SqlConnection),
-                        (get({get({This, connectionHashMap}), '$class'})):put(get({This, connectionHashMap}), Url, get({local, connectionVector})),
-                        case (fun(Target_N66956) -> (get({Target_N66956, '$class'})):contains(Target_N66956, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                        (fun(Target_N66883) -> (erlang:get({Target_N66883, '$class'})):remove(Target_N66883, SqlConnection) end)(erlang:get({local, ?MODULE, 'N66543', connectionVector})),
+                        (fun(Target_N66914) -> (erlang:get({Target_N66914, '$class'})):put(Target_N66914, Url, erlang:get({local, ?MODULE, 'N66543', connectionVector})) end)(erlang:get({This, connectionHashMap})),
+                        case (fun(Target_N66956) -> (erlang:get({Target_N66956, '$class'})):contains(Target_N66956, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (get({get({local, stringBuffer}), '$class'})):delete(get({local, stringBuffer}), 0, (get({get({local, stringBuffer}), '$class'})):length(get({local, stringBuffer}))),
-                            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'NUMBER_OF_SQL_CONNECTIONS_FOR'})),
-                            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), Url),
-                            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'IS'})),
-                            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), (get({get({local, connectionVector}), '$class'})):size(get({local, connectionVector}))),
-                            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'NUMBER_OF_SQL_CONNECTION_VECTORS'}), (get({get({This, connectionHashMap}), '$class'})):size(get({This, connectionHashMap}))]), This, get({This, 'METHOD_GET'})),
-                            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({This, 'METHOD_GET'}));
+                            (fun(Target_N67015) -> (erlang:get({Target_N67015, '$class'})):delete(Target_N67015, 0, (fun(Target_N67036) -> (erlang:get({Target_N67036, '$class'})):length(Target_N67036) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer}))) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+                            (fun(Target_N67058) -> (erlang:get({Target_N67058, '$class'})):append(Target_N67058, erlang:get({This, 'NUMBER_OF_SQL_CONNECTIONS_FOR'})) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+                            (fun(Target_N67092) -> (erlang:get({Target_N67092, '$class'})):append(Target_N67092, Url) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+                            (fun(Target_N67123) -> (erlang:get({Target_N67123, '$class'})):append(Target_N67123, erlang:get({This, 'IS'})) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+                            (fun(Target_N67157) -> (erlang:get({Target_N67157, '$class'})):appendint(Target_N67157, (fun(Target_N67174) -> (erlang:get({Target_N67174, '$class'})):size(Target_N67174) end)(erlang:get({local, ?MODULE, 'N66543', connectionVector}))) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+                            (fun(Target_N67196) -> (erlang:get({Target_N67196, '$class'})):putF(Target_N67196, allbinary_java:string_concat([erlang:get({This, 'NUMBER_OF_SQL_CONNECTION_VECTORS'}), (fun(Target_N67228) -> (erlang:get({Target_N67228, '$class'})):size(Target_N67228) end)(erlang:get({This, connectionHashMap}))]), This, erlang:get({This, 'METHOD_GET'})) end)(erlang:get({This, logUtil})),
+                            (fun(Target_N67268) -> (erlang:get({Target_N67268, '$class'})):putF(Target_N67268, (fun(Target_N67288) -> (erlang:get({Target_N67288, '$class'})):toString(Target_N67288) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})), This, erlang:get({This, 'METHOD_GET'})) end)(erlang:get({This, logUtil}));
                             false -> ok
                         end,
                         throw({'$return', SqlConnection});
@@ -127,13 +127,13 @@ get(This, Url) when (is_list(Url) orelse Url =:= undefined) ->
             end
             end
         end,
-        case (fun(Target_N68201) -> (get({Target_N68201, '$class'})):contains(Target_N68201, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N68201) -> (erlang:get({Target_N68201, '$class'})):contains(Target_N68201, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            put({local, stringBuffer}, 'StringMaker':new()),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'NEW_CONNECTION_FOR'})),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), Url),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'CREATED'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({This, 'METHOD_GET'}));
+            erlang:put({local, ?MODULE, 'N66543', stringBuffer}, 'StringMaker':new()),
+            (fun(Target_N68299) -> (erlang:get({Target_N68299, '$class'})):append(Target_N68299, erlang:get({This, 'NEW_CONNECTION_FOR'})) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+            (fun(Target_N68333) -> (erlang:get({Target_N68333, '$class'})):append(Target_N68333, Url) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+            (fun(Target_N68364) -> (erlang:get({Target_N68364, '$class'})):append(Target_N68364, erlang:get({This, 'CREATED'})) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})),
+            (fun(Target_N68398) -> (erlang:get({Target_N68398, '$class'})):putF(Target_N68398, (fun(Target_N68418) -> (erlang:get({Target_N68418, '$class'})):toString(Target_N68418) end)(erlang:get({local, ?MODULE, 'N66543', stringBuffer})), This, erlang:get({This, 'METHOD_GET'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         'DriverManager':getConnection(Url)
@@ -141,40 +141,40 @@ get(This, Url) when (is_list(Url) orelse Url =:= undefined) ->
 
 % throws SQLException
 add(This, Url, SqlConnection) when (is_list(Url) orelse Url =:= undefined) ->
-        case (not (get({SqlConnection, '$class'})):isClosed(SqlConnection)) of
+        case (not (erlang:get({SqlConnection, '$class'})):isClosed(SqlConnection)) of
             true ->
-            put({local, connectionVector}, undefined),
-            case (get({This, connectionHashMap}) =:= undefined) of
+            erlang:put({local, ?MODULE, 'N68550', connectionVector}, undefined),
+            case (erlang:get({This, connectionHashMap}) =:= undefined) of
                 true ->
-                put({This, connectionHashMap}, (get({get({This, stdUtil}), '$class'})):createHashMap(get({This, stdUtil}))),
-                put({local, connectionVector}, 'BasicArrayListD':new()),
-                (get({get({local, connectionVector}), '$class'})):add(get({local, connectionVector}), SqlConnection);
+                erlang:put({This, connectionHashMap}, (fun(Target_N68854) -> (erlang:get({Target_N68854, '$class'})):createHashMap(Target_N68854) end)(erlang:get({This, stdUtil}))),
+                erlang:put({local, ?MODULE, 'N68550', connectionVector}, 'BasicArrayListD':new()),
+                (fun(Target_N68907) -> (erlang:get({Target_N68907, '$class'})):add(Target_N68907, SqlConnection) end)(erlang:get({local, ?MODULE, 'N68550', connectionVector}));
                 false ->
-                put({local, connectionVector}, (get({get({This, connectionHashMap}), '$class'})):get(get({This, connectionHashMap}), Url)),
-                case (get({local, connectionVector}) =:= undefined) of
+                erlang:put({local, ?MODULE, 'N68550', connectionVector}, (fun(Target_N68659) -> (erlang:get({Target_N68659, '$class'})):get(Target_N68659, Url) end)(erlang:get({This, connectionHashMap}))),
+                case (erlang:get({local, ?MODULE, 'N68550', connectionVector}) =:= undefined) of
                     true ->
-                    put({local, connectionVector}, 'BasicArrayListD':new());
+                    erlang:put({local, ?MODULE, 'N68550', connectionVector}, 'BasicArrayListD':new());
                     false -> ok
                 end,
-                (get({get({local, connectionVector}), '$class'})):add(get({local, connectionVector}), SqlConnection),
-                (get({get({This, connectionHashMap}), '$class'})):put(get({This, connectionHashMap}), Url, get({local, connectionVector}))
+                (fun(Target_N68759) -> (erlang:get({Target_N68759, '$class'})):add(Target_N68759, SqlConnection) end)(erlang:get({local, ?MODULE, 'N68550', connectionVector})),
+                (fun(Target_N68790) -> (erlang:get({Target_N68790, '$class'})):put(Target_N68790, Url, erlang:get({local, ?MODULE, 'N68550', connectionVector})) end)(erlang:get({This, connectionHashMap}))
             end,
-            case (fun(Target_N68941) -> (get({Target_N68941, '$class'})):contains(Target_N68941, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68941) -> (erlang:get({Target_N68941, '$class'})):contains(Target_N68941, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'NUMBER_OF_SQL_CONNECTIONS_FOR'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, Url),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IS'})),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({local, connectionVector}), '$class'})):size(get({local, connectionVector}))),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'NUMBER_OF_SQL_CONNECTION_VECTORS'}), (get({get({This, connectionHashMap}), '$class'})):size(get({This, connectionHashMap}))]), This, get({This, 'METHOD_ADD'})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'METHOD_ADD'}));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'NUMBER_OF_SQL_CONNECTIONS_FOR'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Url),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'IS'})),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N69155) -> (erlang:get({Target_N69155, '$class'})):size(Target_N69155) end)(erlang:get({local, ?MODULE, 'N68550', connectionVector}))),
+                (fun(Target_N69177) -> (erlang:get({Target_N69177, '$class'})):putF(Target_N69177, allbinary_java:string_concat([erlang:get({This, 'NUMBER_OF_SQL_CONNECTION_VECTORS'}), (fun(Target_N69212) -> (erlang:get({Target_N69212, '$class'})):size(Target_N69212) end)(erlang:get({This, connectionHashMap}))]), This, erlang:get({This, 'METHOD_ADD'})) end)(erlang:get({This, logUtil})),
+                (fun(Target_N69252) -> (erlang:get({Target_N69252, '$class'})):putF(Target_N69252, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({This, 'METHOD_ADD'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end;
             false -> ok
         end,
-        case (fun(Target_N69318) -> (get({Target_N69318, '$class'})):contains(Target_N69318, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N69318) -> (erlang:get({Target_N69318, '$class'})):contains(Target_N69318, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGPOOL'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'CONNECTION_ALLREADY_CLOSED'}), This, get({This, 'METHOD_ADD'}));
+            (fun(Target_N69377) -> (erlang:get({Target_N69377, '$class'})):putF(Target_N69377, erlang:get({This, 'CONNECTION_ALLREADY_CLOSED'}), This, erlang:get({This, 'METHOD_ADD'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 

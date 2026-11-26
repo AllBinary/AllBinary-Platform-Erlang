@@ -29,17 +29,17 @@
     apply('RepaintBehavior', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'AlwaysRepaintBehavior':new()),
+    erlang:put({?MODULE, instanceC}, 'AlwaysRepaintBehavior':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "AlwaysRepaintBehavior"),
+    erlang:put({This, 'NAME'}, "AlwaysRepaintBehavior"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,17 +49,17 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AlwaysRepaintBehavior', instanceC)).
+        erlang:get(allbinary_java:static_key('AlwaysRepaintBehavior', instanceC)).
 
 repaint(This, Canvas) ->
         Features = 'Features':getInstance(),
         OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
-        case (get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL'})) of
+        case (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({OpenGLFeatureFactory, 'OPENGL'})) of
             true ->
-            (fun(Target_N66213) -> (get({Target_N66213, '$class'})):process(Target_N66213) end)('DisplayInfoSingleton':getInstance());
+            (fun(Target_N66213) -> (erlang:get({Target_N66213, '$class'})):process(Target_N66213) end)('DisplayInfoSingleton':getInstance());
             false ->
-            Thread = 'Thread':new('RepaintRunnable':new(Canvas), get({This, 'NAME'})),
-            (get({Thread, '$class'})):start(Thread)
+            Thread = 'Thread':new('RepaintRunnable':new(Canvas), erlang:get({This, 'NAME'})),
+            (erlang:get({Thread, '$class'})):start(Thread)
         end.
 
 onChangeRepaint(This, Canvas) ->

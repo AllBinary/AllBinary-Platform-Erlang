@@ -7,21 +7,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AndroidResources':new()),
+    erlang:put({?MODULE, instance}, 'AndroidResources':new()),
     ok.
 
 init_fields(This) ->
-    put({This, drawable}, 'drawable':new()),
-    put({This, id}, 'id':new()),
-    put({This, layout}, 'layout':new()),
-    put({This, raw}, 'raw':new()),
-    put({This, string}, 'string':new()),
+    erlang:put({This, drawable}, 'drawable':new()),
+    erlang:put({This, id}, 'id':new()),
+    erlang:put({This, layout}, 'layout':new()),
+    erlang:put({This, raw}, 'raw':new()),
+    erlang:put({This, string}, 'string':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -30,5 +30,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AndroidResources', instance)).
+        erlang:get(allbinary_java:static_key('AndroidResources', instance)).
 

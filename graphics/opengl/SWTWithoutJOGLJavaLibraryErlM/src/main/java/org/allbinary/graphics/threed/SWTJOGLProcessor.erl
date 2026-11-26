@@ -22,11 +22,11 @@
 -allbinary_implements(['Runnable']).
 
 static_init() ->
-    put({?MODULE, instance}, 'SWTJOGLProcessor':new()),
+    erlang:put({?MODULE, instance}, 'SWTJOGLProcessor':new()),
     ok.
 
 init_fields(This) ->
-    put({This, glHolder}, 'GLHolder':new() % Java anonymous class body: implement it as a module
+    erlang:put({This, glHolder}, 'GLHolder':new() % Java anonymous class body: implement it as a module
 %         ok % run
 ),
     ok.
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,13 +43,13 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SWTJOGLProcessor', instance)).
+        erlang:get(allbinary_java:static_key('SWTJOGLProcessor', instance)).
 
 init(This, Display, Comp) ->
         ok.
 
 isHolderCreated(This) ->
-        get({get({This, glHolder}), isCreated}).
+        erlang:get({erlang:get({This, glHolder}), isCreated}).
 
 setRenderer(This, Renderer) ->
         ok.

@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -35,25 +35,25 @@ new() ->
 
 
 set(This, SimpleWeaponProperties) ->
-        (get({This, '$class'})):setDamage(This, (get({SimpleWeaponProperties, '$class'})):getDamage(SimpleWeaponProperties)),
-        (get({This, '$class'})):setDissipation(This, (get({SimpleWeaponProperties, '$class'})):getDissipation(SimpleWeaponProperties)),
-        (get({This, '$class'})):setRange(This, (get({SimpleWeaponProperties, '$class'})):getRange(SimpleWeaponProperties)).
+        (erlang:get({This, '$class'})):setDamage(This, (erlang:get({SimpleWeaponProperties, '$class'})):getDamage(SimpleWeaponProperties)),
+        (erlang:get({This, '$class'})):setDissipation(This, (erlang:get({SimpleWeaponProperties, '$class'})):getDissipation(SimpleWeaponProperties)),
+        (erlang:get({This, '$class'})):setRange(This, (erlang:get({SimpleWeaponProperties, '$class'})):getRange(SimpleWeaponProperties)).
 
 setDamage(This, Damage) when is_integer(Damage) ->
-        put({This, damage}, Damage).
+        erlang:put({This, damage}, Damage).
 
 getDamage(This) ->
-        get({This, damage}).
+        erlang:get({This, damage}).
 
 setDissipation(This, Dissipation) when is_integer(Dissipation) ->
-        put({This, dissipation}, Dissipation).
+        erlang:put({This, dissipation}, Dissipation).
 
 getDissipation(This) ->
-        get({This, dissipation}).
+        erlang:get({This, dissipation}).
 
 getRange(This) ->
-        get({This, range}).
+        erlang:get({This, range}).
 
 setRange(This, Range) when is_integer(Range) ->
-        put({This, range}, Range).
+        erlang:put({This, range}, Range).
 

@@ -32,8 +32,8 @@
     apply('VirtualKeyboard', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'MAX_API'}, 'Integer':'MAX_VALUE'()),
-    put({?MODULE, 'MIN_API'}, 3),
+    erlang:put({?MODULE, 'MAX_API'}, 'Integer':'MAX_VALUE'()),
+    erlang:put({?MODULE, 'MIN_API'}, 3),
     ok.
 
 init_fields(This) ->
@@ -47,47 +47,47 @@ init_fields(This) ->
 new(Activity) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Activity),
     This.
 
 '$init'(This, Activity) ->
         'VirtualKeyboard':'$init'(This),
         init_fields(This),
-        put({This, activity}, Activity),
-        put({This, showVirtualKeyboardRunnable}, 'ShowVirtualKeyboardRunnable':new(get({This, activity}))),
-        put({This, hideVirtualKeyboardRunnable}, 'HideVirtualKeyboardRunnable':new(get({This, activity}))),
+        erlang:put({This, activity}, Activity),
+        erlang:put({This, showVirtualKeyboardRunnable}, 'ShowVirtualKeyboardRunnable':new(erlang:get({This, activity}))),
+        erlang:put({This, hideVirtualKeyboardRunnable}, 'HideVirtualKeyboardRunnable':new(erlang:get({This, activity}))),
         VirtualKeyboardEventHandler = 'VirtualKeyboardEventHandler':getInstance(),
-        (get({VirtualKeyboardEventHandler, '$class'})):removeAllListeners(VirtualKeyboardEventHandler),
-        (get({VirtualKeyboardEventHandler, '$class'})):addListenerInterface(VirtualKeyboardEventHandler, This).
+        (erlang:get({VirtualKeyboardEventHandler, '$class'})):removeAllListeners(VirtualKeyboardEventHandler),
+        (erlang:get({VirtualKeyboardEventHandler, '$class'})):addListenerInterface(VirtualKeyboardEventHandler, This).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onVirtualKeyboardEvent(This, VirtualKeyboardEvent) ->
-        IsShow = (get({VirtualKeyboardEvent, '$class'})):getSource(VirtualKeyboardEvent),
-        case (get({IsShow, '$class'})):booleanValue(IsShow) of
+        IsShow = (erlang:get({VirtualKeyboardEvent, '$class'})):getSource(VirtualKeyboardEvent),
+        case (erlang:get({IsShow, '$class'})):booleanValue(IsShow) of
             true ->
-            (get({This, '$class'})):showVirtualKeyboard(This);
+            (erlang:get({This, '$class'})):showVirtualKeyboard(This);
             false ->
-            (get({This, '$class'})):hideVirtualKeyboard(This)
+            (erlang:get({This, '$class'})):hideVirtualKeyboard(This)
         end.
 
 forceHide(This) ->
-        (get({This, '$class'})):hideVirtualKeyboard(This).
+        (erlang:get({This, '$class'})):hideVirtualKeyboard(This).
 
 hide(This) ->
-        case get({This, virtualKeyboard}) of
+        case erlang:get({This, virtualKeyboard}) of
             true ->
-            (get({This, '$class'})):forceHide(This);
+            (erlang:get({This, '$class'})):forceHide(This);
             false -> ok
         end.
 
 showVirtualKeyboard(This) ->
-        (get({get({This, activity}), '$class'})):runOnUiThread(get({This, activity}), get({This, showVirtualKeyboardRunnable})),
-        put({This, virtualKeyboard}, true).
+        (fun(Target_N66769) -> (erlang:get({Target_N66769, '$class'})):runOnUiThread(Target_N66769, erlang:get({This, showVirtualKeyboardRunnable})) end)(erlang:get({This, activity})),
+        erlang:put({This, virtualKeyboard}, true).
 
 hideVirtualKeyboard(This) ->
-        (get({get({This, activity}), '$class'})):runOnUiThread(get({This, activity}), get({This, hideVirtualKeyboardRunnable})),
-        put({This, virtualKeyboard}, false).
+        (fun(Target_N66855) -> (erlang:get({Target_N66855, '$class'})):runOnUiThread(Target_N66855, erlang:get({This, hideVirtualKeyboardRunnable})) end)(erlang:get({This, activity})),
+        erlang:put({This, virtualKeyboard}, false).
 

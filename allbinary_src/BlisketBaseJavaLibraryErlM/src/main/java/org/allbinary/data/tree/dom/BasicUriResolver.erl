@@ -34,8 +34,8 @@
 -allbinary_implements(['URIResolver']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, uriResolverStrings}, 'URIResolverStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, uriResolverStrings}, 'URIResolverStrings':getInstance()),
     allbinary_java:init_field(This, extension, undefined),
     ok.
 
@@ -43,44 +43,44 @@ init_fields(This) ->
 new(Extension) when (is_list(Extension) orelse Extension =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Extension),
     This.
 
 '$init'(This, Extension) when (is_list(Extension) orelse Extension =:= undefined) ->
     init_fields(This),
-        put({This, extension}, Extension).
+        erlang:put({This, extension}, Extension).
 
 getExtension(This) ->
-        get({This, extension}).
+        erlang:get({This, extension}).
 
 % throws TransformerException
 resolve(This, Href, Base) when (is_list(Href) orelse Href =:= undefined), (is_list(Base) orelse Base =:= undefined) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Href),
-            AbPath = 'AbFilePath':new((get({StringBuffer, '$class'})):toString(StringBuffer)),
-            case (fun(Target_N66576) -> (get({Target_N66576, '$class'})):contains(Target_N66576, get({'LogConfigTypeFactory':getInstance(), 'XMLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Href),
+            AbPath = 'AbFilePath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+            case (fun(Target_N66576) -> (erlang:get({Target_N66576, '$class'})):contains(Target_N66576, erlang:get({'LogConfigTypeFactory':getInstance(), 'XMLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'ATTEMPT'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, Href),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'BASE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, Base),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'NEW_PATH'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({AbPath, '$class'})):toString(AbPath)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'NOTE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'URL_GLOBAL'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'REQUIRED_EXTENSION'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, extension})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, uriResolverStrings}), 'RESOLVE'}));
+                (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, uriResolverStrings}), 'ATTEMPT'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Href),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, uriResolverStrings}), 'BASE'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Base),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, uriResolverStrings}), 'NEW_PATH'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AbPath, '$class'})):toString(AbPath)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, uriResolverStrings}), 'NOTE'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, uriResolverStrings}), 'URL_GLOBAL'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, uriResolverStrings}), 'REQUIRED_EXTENSION'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, extension})),
+                (fun(Target_N67112) -> (erlang:get({Target_N67112, '$class'})):putF(Target_N67112, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({erlang:get({This, uriResolverStrings}), 'RESOLVE'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', 'StreamSource':new((fun(Target_N67192) -> (get({Target_N67192, '$class'})):getInputStream(Target_N67192, AbPath) end)('CryptFileReader':new(get({'TransformInfoTemplateData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoTemplateData':getInstance(), 'ENCRYPTED_EXTENSION'}))))})
+            throw({'$return', 'StreamSource':new((fun(Target_N67192) -> (erlang:get({Target_N67192, '$class'})):getInputStream(Target_N67192, AbPath) end)('CryptFileReader':new(erlang:get({'TransformInfoTemplateData':getInstance(), 'UNCRYPTED_EXTENSION'}), erlang:get({'TransformInfoTemplateData':getInstance(), 'ENCRYPTED_EXTENSION'}))))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
@@ -90,10 +90,10 @@ toString(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'IMPORT_URL'})),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, uriResolverStrings}), 'IMPORT_URL'})),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', "BasicUriResolver - Does not work without webapp path should be changed"})
         end

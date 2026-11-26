@@ -23,16 +23,16 @@
 -allbinary_implements(['ShippingInterface']).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, name}, "No Shipping (For Pickup Orders Only)"),
-    put({This, description}, "This shipping method is for pickup orders only."),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, name}, "No Shipping (For Pickup Orders Only)"),
+    erlang:put({This, description}, "This shipping method is for pickup orders only."),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,8 +44,8 @@ getCost(This, Order) ->
         'Money':new().
 
 getDescription(This) ->
-        get({This, description}).
+        erlang:get({This, description}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

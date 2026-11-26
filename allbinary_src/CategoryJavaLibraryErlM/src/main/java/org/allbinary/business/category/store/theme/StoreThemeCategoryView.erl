@@ -36,7 +36,7 @@ init_fields(This) ->
 new(CategoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryInterface),
     This.
 
@@ -47,13 +47,13 @@ new(CategoryInterface) ->
 % throws Exception
 toXmlNode(This, Document) ->
         Node = 'CategoryView':toXmlNode(This, Document),
-        StoreThemeCategoryInterface = (get({This, '$class'})):getCategoryInterface(This),
-        ThemeValidationArray = (fun(Target_N66004) -> (get({Target_N66004, '$class'})):toArray(Target_N66004) end)((get({StoreThemeCategoryInterface, '$class'})):getThemes(StoreThemeCategoryInterface)),
+        StoreThemeCategoryInterface = (erlang:get({This, '$class'})):getCategoryInterface(This),
+        ThemeValidationArray = (fun(Target_N66004) -> (erlang:get({Target_N66004, '$class'})):toArray(Target_N66004) end)((erlang:get({StoreThemeCategoryInterface, '$class'})):getThemes(StoreThemeCategoryInterface)),
         'Arrays':sort(ThemeValidationArray, 'ThemeComparator':new()),
         Size = array:size(ThemeValidationArray),
         lists:foreach(fun(Index) ->
             ThemeValidation = array:get(Index, ThemeValidationArray),
-            (get({Node, '$class'})):appendChild(Node, (get({ThemeValidation, '$class'})):toXmlNode(ThemeValidation, Document))
+            (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({ThemeValidation, '$class'})):toXmlNode(ThemeValidation, Document))
         end, lists:seq(0, Size - 1)),
         Node.
 

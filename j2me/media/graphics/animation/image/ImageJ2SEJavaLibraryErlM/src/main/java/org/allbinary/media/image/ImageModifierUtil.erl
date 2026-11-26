@@ -26,18 +26,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageModifierUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageModifierUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, imageUtil}, 'ImageUtil':getInstance()),
-    put({This, colorArray}, array:new(1, {default, 0})),
+    erlang:put({This, imageUtil}, 'ImageUtil':getInstance()),
+    erlang:put({This, colorArray}, array:new(1, {default, 0})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,99 +46,99 @@ new() ->
 
 
 getInstanceOrCreate() ->
-        get(allbinary_java:static_key('ImageModifierUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageModifierUtil', instance)).
 
 setBasicColorP(This, BasicColor) ->
         ok.
 
 setColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integer(ImageIndex) ->
-        NewBufferedImage = (get({get({This, imageUtil}), '$class'})):getBufferedImage(get({This, imageUtil}), Image),
-        R = get({BasicColor, red}),
-        G = get({BasicColor, green}),
-        B = get({BasicColor, blue}),
-        Width = (get({Image, '$class'})):getWidth(Image),
-        Height = (get({Image, '$class'})):getHeight(Image),
-        put({local, colorModel}, undefined),
-        put({local, dataElements}, undefined),
-        put({local, ax}, 0),
-        put({local, rx}, 0),
-        put({local, gx}, 0),
-        put({local, bx}, 0),
+        NewBufferedImage = (fun(Target_N66096) -> (erlang:get({Target_N66096, '$class'})):getBufferedImage(Target_N66096, Image) end)(erlang:get({This, imageUtil})),
+        R = erlang:get({BasicColor, red}),
+        G = erlang:get({BasicColor, green}),
+        B = erlang:get({BasicColor, blue}),
+        Width = (erlang:get({Image, '$class'})):getWidth(Image),
+        Height = (erlang:get({Image, '$class'})):getHeight(Image),
+        erlang:put({local, ?MODULE, 'N66070', colorModel}, undefined),
+        erlang:put({local, ?MODULE, 'N66070', dataElements}, undefined),
+        erlang:put({local, ?MODULE, 'N66070', ax}, 0),
+        erlang:put({local, ?MODULE, 'N66070', rx}, 0),
+        erlang:put({local, ?MODULE, 'N66070', gx}, 0),
+        erlang:put({local, ?MODULE, 'N66070', bx}, 0),
         lists:foreach(fun(Index) ->
             lists:foreach(fun(Index2) ->
-                put({local, colorModel}, (get({NewBufferedImage, '$class'})):getColorModel(NewBufferedImage)),
-                put({local, dataElements}, (fun(Target_N66586) -> (get({Target_N66586, '$class'})):getDataElements(Target_N66586, Index, Index2, undefined) end)((get({NewBufferedImage, '$class'})):getRaster(NewBufferedImage))),
-                put({local, ax}, (get({get({local, colorModel}), '$class'})):getAlpha(get({local, colorModel}), get({local, dataElements}))),
-                put({local, rx}, (get({get({local, colorModel}), '$class'})):getRed(get({local, colorModel}), get({local, dataElements}))),
-                put({local, gx}, (get({get({local, colorModel}), '$class'})):getGreen(get({local, colorModel}), get({local, dataElements}))),
-                put({local, bx}, (get({get({local, colorModel}), '$class'})):getBlue(get({local, colorModel}), get({local, dataElements}))),
-                case (((get({local, rx}) =/= 0) orelse (get({local, gx}) =/= 0)) orelse (get({local, bx}) =/= 0)) of
+                erlang:put({local, ?MODULE, 'N66070', colorModel}, (erlang:get({NewBufferedImage, '$class'})):getColorModel(NewBufferedImage)),
+                erlang:put({local, ?MODULE, 'N66070', dataElements}, (fun(Target_N66586) -> (erlang:get({Target_N66586, '$class'})):getDataElements(Target_N66586, Index, Index2, undefined) end)((erlang:get({NewBufferedImage, '$class'})):getRaster(NewBufferedImage))),
+                erlang:put({local, ?MODULE, 'N66070', ax}, (fun(Target_N66649) -> (erlang:get({Target_N66649, '$class'})):getAlpha(Target_N66649, erlang:get({local, ?MODULE, 'N66070', dataElements})) end)(erlang:get({local, ?MODULE, 'N66070', colorModel}))),
+                erlang:put({local, ?MODULE, 'N66070', rx}, (fun(Target_N66693) -> (erlang:get({Target_N66693, '$class'})):getRed(Target_N66693, erlang:get({local, ?MODULE, 'N66070', dataElements})) end)(erlang:get({local, ?MODULE, 'N66070', colorModel}))),
+                erlang:put({local, ?MODULE, 'N66070', gx}, (fun(Target_N66737) -> (erlang:get({Target_N66737, '$class'})):getGreen(Target_N66737, erlang:get({local, ?MODULE, 'N66070', dataElements})) end)(erlang:get({local, ?MODULE, 'N66070', colorModel}))),
+                erlang:put({local, ?MODULE, 'N66070', bx}, (fun(Target_N66781) -> (erlang:get({Target_N66781, '$class'})):getBlue(Target_N66781, erlang:get({local, ?MODULE, 'N66070', dataElements})) end)(erlang:get({local, ?MODULE, 'N66070', colorModel}))),
+                case (((erlang:get({local, ?MODULE, 'N66070', rx}) =/= 0) orelse (erlang:get({local, ?MODULE, 'N66070', gx}) =/= 0)) orelse (erlang:get({local, ?MODULE, 'N66070', bx}) =/= 0)) of
                     true ->
-                    (get({NewBufferedImage, '$class'})):setRGB(NewBufferedImage, Index, Index2, (((((get({local, ax}) bsl 24)) bor ((R bsl 16))) bor ((G bsl 8))) bor (B)));
+                    (erlang:get({NewBufferedImage, '$class'})):setRGB(NewBufferedImage, Index, Index2, (((((erlang:get({local, ?MODULE, 'N66070', ax}) bsl 24)) bor ((R bsl 16))) bor ((G bsl 8))) bor (B)));
                     false -> ok
                 end
             end, lists:seq(0, Height - 1))
         end, lists:seq(0, Width - 1)).
 
 changeColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integer(ImageIndex) ->
-        NewBufferedImage = (get({get({This, imageUtil}), '$class'})):getBufferedImage(get({This, imageUtil}), Image),
+        NewBufferedImage = (fun(Target_N67281) -> (erlang:get({Target_N67281, '$class'})):getBufferedImage(Target_N67281, Image) end)(erlang:get({This, imageUtil})),
         MAX = 255.0,
-        R = ((float(get({BasicColor, red}))) / MAX),
-        G = ((float(get({BasicColor, green}))) / MAX),
-        B = ((float(get({BasicColor, blue}))) / MAX),
-        Width = (get({Image, '$class'})):getWidth(Image),
-        Height = (get({Image, '$class'})):getHeight(Image),
-        put({local, colorModel}, undefined),
-        put({local, dataElements}, undefined),
-        put({local, ax}, 0),
-        put({local, rx}, 0),
-        put({local, gx}, 0),
-        put({local, bx}, 0),
+        R = ((float(erlang:get({BasicColor, red}))) / MAX),
+        G = ((float(erlang:get({BasicColor, green}))) / MAX),
+        B = ((float(erlang:get({BasicColor, blue}))) / MAX),
+        Width = (erlang:get({Image, '$class'})):getWidth(Image),
+        Height = (erlang:get({Image, '$class'})):getHeight(Image),
+        erlang:put({local, ?MODULE, 'N67255', colorModel}, undefined),
+        erlang:put({local, ?MODULE, 'N67255', dataElements}, undefined),
+        erlang:put({local, ?MODULE, 'N67255', ax}, 0),
+        erlang:put({local, ?MODULE, 'N67255', rx}, 0),
+        erlang:put({local, ?MODULE, 'N67255', gx}, 0),
+        erlang:put({local, ?MODULE, 'N67255', bx}, 0),
         lists:foreach(fun(Index) ->
             lists:foreach(fun(Index2) ->
-                put({local, colorModel}, (get({NewBufferedImage, '$class'})):getColorModel(NewBufferedImage)),
-                put({local, dataElements}, (fun(Target_N67880) -> (get({Target_N67880, '$class'})):getDataElements(Target_N67880, Index, Index2, undefined) end)((get({NewBufferedImage, '$class'})):getRaster(NewBufferedImage))),
-                put({local, ax}, (get({get({local, colorModel}), '$class'})):getAlpha(get({local, colorModel}), get({local, dataElements}))),
-                put({local, rx}, (get({get({local, colorModel}), '$class'})):getRed(get({local, colorModel}), get({local, dataElements}))),
-                put({local, gx}, (get({get({local, colorModel}), '$class'})):getGreen(get({local, colorModel}), get({local, dataElements}))),
-                put({local, bx}, (get({get({local, colorModel}), '$class'})):getBlue(get({local, colorModel}), get({local, dataElements}))),
-                put({local, rx}, trunc((get({local, rx}) * R))),
-                put({local, gx}, trunc((get({local, gx}) * G))),
-                put({local, bx}, trunc((get({local, bx}) * B))),
-                (get({NewBufferedImage, '$class'})):setRGB(NewBufferedImage, Index, Index2, (((((get({local, ax}) bsl 24)) bor ((get({local, rx}) bsl 16))) bor ((get({local, gx}) bsl 8))) bor (get({local, bx}))))
+                erlang:put({local, ?MODULE, 'N67255', colorModel}, (erlang:get({NewBufferedImage, '$class'})):getColorModel(NewBufferedImage)),
+                erlang:put({local, ?MODULE, 'N67255', dataElements}, (fun(Target_N67880) -> (erlang:get({Target_N67880, '$class'})):getDataElements(Target_N67880, Index, Index2, undefined) end)((erlang:get({NewBufferedImage, '$class'})):getRaster(NewBufferedImage))),
+                erlang:put({local, ?MODULE, 'N67255', ax}, (fun(Target_N67943) -> (erlang:get({Target_N67943, '$class'})):getAlpha(Target_N67943, erlang:get({local, ?MODULE, 'N67255', dataElements})) end)(erlang:get({local, ?MODULE, 'N67255', colorModel}))),
+                erlang:put({local, ?MODULE, 'N67255', rx}, (fun(Target_N67987) -> (erlang:get({Target_N67987, '$class'})):getRed(Target_N67987, erlang:get({local, ?MODULE, 'N67255', dataElements})) end)(erlang:get({local, ?MODULE, 'N67255', colorModel}))),
+                erlang:put({local, ?MODULE, 'N67255', gx}, (fun(Target_N68031) -> (erlang:get({Target_N68031, '$class'})):getGreen(Target_N68031, erlang:get({local, ?MODULE, 'N67255', dataElements})) end)(erlang:get({local, ?MODULE, 'N67255', colorModel}))),
+                erlang:put({local, ?MODULE, 'N67255', bx}, (fun(Target_N68075) -> (erlang:get({Target_N68075, '$class'})):getBlue(Target_N68075, erlang:get({local, ?MODULE, 'N67255', dataElements})) end)(erlang:get({local, ?MODULE, 'N67255', colorModel}))),
+                erlang:put({local, ?MODULE, 'N67255', rx}, trunc((erlang:get({local, ?MODULE, 'N67255', rx}) * R))),
+                erlang:put({local, ?MODULE, 'N67255', gx}, trunc((erlang:get({local, ?MODULE, 'N67255', gx}) * G))),
+                erlang:put({local, ?MODULE, 'N67255', bx}, trunc((erlang:get({local, ?MODULE, 'N67255', bx}) * B))),
+                (erlang:get({NewBufferedImage, '$class'})):setRGB(NewBufferedImage, Index, Index2, (((((erlang:get({local, ?MODULE, 'N67255', ax}) bsl 24)) bor ((erlang:get({local, ?MODULE, 'N67255', rx}) bsl 16))) bor ((erlang:get({local, ?MODULE, 'N67255', gx}) bsl 8))) bor (erlang:get({local, ?MODULE, 'N67255', bx}))))
             end, lists:seq(0, Height - 1))
         end, lists:seq(0, Width - 1)).
 
 setAlpha(This, UnusedOriginalImage, Image, ImageIndex, AlphaInt) when is_integer(ImageIndex), is_integer(AlphaInt) ->
         Alpha = AlphaInt,
-        NewBufferedImage = (get({get({This, imageUtil}), '$class'})):getBufferedImage(get({This, imageUtil}), Image),
-        Width = (get({Image, '$class'})):getWidth(Image),
-        Height = (get({Image, '$class'})):getHeight(Image),
-        Raster = (get({NewBufferedImage, '$class'})):getAlphaRaster(NewBufferedImage),
+        NewBufferedImage = (fun(Target_N68621) -> (erlang:get({Target_N68621, '$class'})):getBufferedImage(Target_N68621, Image) end)(erlang:get({This, imageUtil})),
+        Width = (erlang:get({Image, '$class'})):getWidth(Image),
+        Height = (erlang:get({Image, '$class'})):getHeight(Image),
+        Raster = (erlang:get({NewBufferedImage, '$class'})):getAlphaRaster(NewBufferedImage),
         lists:foreach(fun(Index) ->
             lists:foreach(fun(Index2) ->
-                (get({Raster, '$class'})):getPixel(Raster, Index, Index2, get({This, colorArray})),
-                put({This, colorArray}, array:set(0, (Alpha band array:get(0, get({This, colorArray}))), get({This, colorArray}))),
-                (get({Raster, '$class'})):setPixel(Raster, Index, Index2, get({This, colorArray}))
+                (erlang:get({Raster, '$class'})):getPixel(Raster, Index, Index2, erlang:get({This, colorArray})),
+                erlang:put({This, colorArray}, array:set(0, (Alpha band array:get(0, erlang:get({This, colorArray}))), erlang:get({This, colorArray}))),
+                (erlang:get({Raster, '$class'})):setPixel(Raster, Index, Index2, erlang:get({This, colorArray}))
             end, lists:seq(0, Height - 1))
         end, lists:seq(0, Width - 1)).
 
 getImageArray(This, OriginalImageArray) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined) ->
         try
         try
-            NewImageArray = array:new(array:size(OriginalImageArray), {default, undefined}),
-            Size = array:size(NewImageArray),
-            put({local, originalImage}, undefined),
+            erlang:put({local, ?MODULE, 'N69233', newImageArray}, array:new(array:size(OriginalImageArray), {default, undefined})),
+            Size = array:size(erlang:get({local, ?MODULE, 'N69233', newImageArray})),
+            erlang:put({local, ?MODULE, 'N69233', originalImage}, undefined),
             lists:foreach(fun(Index) ->
-                put({local, originalImage}, array:get(Index, OriginalImageArray)),
-                Image = (fun(Target_N69459) -> (get({Target_N69459, '$class'})):createImageWH(Target_N69459, (get({get({local, originalImage}), '$class'})):getWidth(get({local, originalImage})), (get({get({local, originalImage}), '$class'})):getHeight(get({local, originalImage}))) end)('ImageCreationUtil':getInstance()),
-                (fun(Target_N69537) -> (get({Target_N69537, '$class'})):drawImage(Target_N69537, get({local, originalImage}), 0, 0, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))) end)((get({Image, '$class'})):getGraphics(Image)),
-                array:set(Index, Image, NewImageArray)
+                erlang:put({local, ?MODULE, 'N69233', originalImage}, array:get(Index, OriginalImageArray)),
+                Image = (fun(Target_N69459) -> (erlang:get({Target_N69459, '$class'})):createImageWH(Target_N69459, (fun(Target_N69484) -> (erlang:get({Target_N69484, '$class'})):getWidth(Target_N69484) end)(erlang:get({local, ?MODULE, 'N69233', originalImage})), (fun(Target_N69500) -> (erlang:get({Target_N69500, '$class'})):getHeight(Target_N69500) end)(erlang:get({local, ?MODULE, 'N69233', originalImage}))) end)('ImageCreationUtil':getInstance()),
+                (fun(Target_N69537) -> (erlang:get({Target_N69537, '$class'})):drawImage(Target_N69537, erlang:get({local, ?MODULE, 'N69233', originalImage}), 0, 0, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))) end)((erlang:get({Image, '$class'})):getGraphics(Image)),
+                erlang:put({local, ?MODULE, 'N69233', newImageArray}, array:set(Index, Image, erlang:get({local, ?MODULE, 'N69233', newImageArray})))
             end, lists:seq(0, Size - 1)),
-            throw({'$return', NewImageArray})
+            throw({'$return', erlang:get({local, ?MODULE, 'N69233', newImageArray})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, "getImageArray", E),
+            'PreLogUtil':putOE(erlang:get({CommonStrings, 'EXCEPTION'}), This, "getImageArray", E),
             throw({'$return', OriginalImageArray})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

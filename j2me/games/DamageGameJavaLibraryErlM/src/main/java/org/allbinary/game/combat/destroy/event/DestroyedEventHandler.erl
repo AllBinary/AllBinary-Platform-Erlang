@@ -29,21 +29,21 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'DestroyedEventHandler':new()),
+    erlang:put({?MODULE, instance}, 'DestroyedEventHandler':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DestroyedEventHandler', instance)).
+        erlang:get(allbinary_java:static_key('DestroyedEventHandler', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -53,29 +53,29 @@ new() ->
         ok.
 
 addListener(This, CollidableDestroyableDamageableLayer) ->
-        case (not (get({get({This, list}), '$class'})):contains(get({This, list}), CollidableDestroyableDamageableLayer)) of
+        case (not (fun(Target_N66021) -> (erlang:get({Target_N66021, '$class'})):contains(Target_N66021, CollidableDestroyableDamageableLayer) end)(erlang:get({This, list}))) of
             true ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), CollidableDestroyableDamageableLayer);
+            (fun(Target_N66060) -> (erlang:get({Target_N66060, '$class'})):add(Target_N66060, CollidableDestroyableDamageableLayer) end)(erlang:get({This, list}));
             false -> ok
         end.
 
 removeAllListeners(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})),
+        (fun(Target_N66142) -> (erlang:get({Target_N66142, '$class'})):clear(Target_N66142) end)(erlang:get({This, list})),
         'BasicEventHandler':removeAllListeners(This).
 
 removeListener(This, EventListenerInterface) ->
-        (get({get({This, list}), '$class'})):remove(get({This, list}), EventListenerInterface),
+        (fun(Target_N66220) -> (erlang:get({Target_N66220, '$class'})):remove(Target_N66220, EventListenerInterface) end)(erlang:get({This, list})),
         'BasicEventHandler':removeListener(This, EventListenerInterface).
 
 % throws Exception
 fireEvent(This, EventObject) ->
-        put({local, index}, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
+        erlang:put({local, ?MODULE, 'N66329', index}, (fun(Target_N66614) -> (erlang:get({Target_N66614, '$class'})):size(Target_N66614) end)(erlang:get({This, list}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66329', index}, erlang:get({local, ?MODULE, 'N66329', index}) - 1), erlang:get({local, ?MODULE, 'N66329', index}) end >= 0) of true ->
             try
-                CollidableDestroyableDamageableLayer = array:get(get({local, index}), get({get({This, list}), objectArray})),
-                (get({CollidableDestroyableDamageableLayer, '$class'})):onDestroyed(CollidableDestroyableDamageableLayer, EventObject)
+                CollidableDestroyableDamageableLayer = array:get(erlang:get({local, ?MODULE, 'N66329', index}), erlang:get({erlang:get({This, list}), objectArray})),
+                (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):onDestroyed(CollidableDestroyableDamageableLayer, EventObject)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E)
+                (fun(Target_N66481) -> (erlang:get({Target_N66481, '$class'})):put(Target_N66481, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
             end,
             Loop();
         false -> ok end end)(),
@@ -84,5 +84,5 @@ fireEvent(This, EventObject) ->
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         DestroyedEventListenerInterface = EventListenerInterface,
-        (get({DestroyedEventListenerInterface, '$class'})):onDestroyed(DestroyedEventListenerInterface, EventObject).
+        (erlang:get({DestroyedEventListenerInterface, '$class'})):onDestroyed(DestroyedEventListenerInterface, EventObject).
 

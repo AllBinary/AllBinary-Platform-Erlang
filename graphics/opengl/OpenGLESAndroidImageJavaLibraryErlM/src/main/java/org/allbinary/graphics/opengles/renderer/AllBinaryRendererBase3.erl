@@ -23,13 +23,13 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,16 +39,16 @@ new() ->
 
 % throws Exception
 update(This, Gl) ->
-        (fun Loop() -> case ((get({get({This, list}), '$class'})):size(get({This, list})) > 0) of true ->
-            OpenGLESImage = (get({get({This, list}), '$class'})):removeAt(get({This, list}), 0),
+        (fun Loop() -> case ((fun(Target_N65925) -> (erlang:get({Target_N65925, '$class'})):size(Target_N65925) end)(erlang:get({This, list})) > 0) of true ->
+            OpenGLESImage = (fun(Target_N65810) -> (erlang:get({Target_N65810, '$class'})):removeAt(Target_N65810, 0) end)(erlang:get({This, list})),
             case (OpenGLESImage =/= undefined) of
                 true ->
-                (get({OpenGLESImage, '$class'})):set(OpenGLESImage, Gl);
+                (erlang:get({OpenGLESImage, '$class'})):set(OpenGLESImage, Gl);
                 false -> ok
             end,
             Loop();
         false -> ok end end)().
 
 add(This, Image) ->
-        (get({get({This, list}), '$class'})):add(get({This, list}), Image).
+        (fun(Target_N66020) -> (erlang:get({Target_N66020, '$class'})):add(Target_N66020, Image) end)(erlang:get({This, list})).
 

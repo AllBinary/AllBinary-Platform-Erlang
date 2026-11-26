@@ -39,51 +39,51 @@
     apply('InitUpdatePaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, y}, (get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) + 17)),
+    erlang:put({This, y}, (erlang:get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) + 17)),
     allbinary_java:init_field(This, primitiveLongUtil, undefined),
-    put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
+    erlang:put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
     allbinary_java:init_field(This, x, 0),
     allbinary_java:init_field(This, textX, 0),
     allbinary_java:init_field(This, imageX, 0),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'BLACK'})),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'BLACK'})),
     allbinary_java:init_field(This, color, 0),
     allbinary_java:init_field(This, width, 0),
     allbinary_java:init_field(This, height, 0),
-    put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, animationInterface}, (fun(Target_N66522) -> (get({Target_N66522, '$class'})):getInstance(Target_N66522, 0) end)('NullAnimationFactory':getFactoryInstance())),
-    put({This, backgroundColor}, (fun(Target_N66587) -> (get({Target_N66587, '$class'})):intValue(Target_N66587) end)(get({'BasicColorFactory':getInstance(), 'GREY'}))),
+    erlang:put({This, name}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, animationInterface}, (fun(Target_N66522) -> (erlang:get({Target_N66522, '$class'})):getInstance(Target_N66522, 0) end)('NullAnimationFactory':getFactoryInstance())),
+    erlang:put({This, backgroundColor}, (fun(Target_N66587) -> (erlang:get({Target_N66587, '$class'})):intValue(Target_N66587) end)(erlang:get({'BasicColorFactory':getInstance(), 'GREY'}))),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'InitUpdatePaintable':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):update(This),
-        put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(10000)).
+        (erlang:get({This, '$class'})):update(This),
+        erlang:put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(10000)).
 
 updateMeasurement(This, Graphics) ->
         CommonButtons = 'CommonButtons':getInstance(),
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        (get({This, '$class'})):setHeight(This, (get({CommonButtons, 'STANDARD_BUTTON_SIZE'}) + (get({Font, '$class'})):getHeight(Font))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        (erlang:get({This, '$class'})):setHeight(This, (erlang:get({CommonButtons, 'STANDARD_BUTTON_SIZE'}) + (erlang:get({Font, '$class'})):getHeight(Font))),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 update(This) ->
         CommonButtons = 'CommonButtons':getInstance(),
         TouchButtonLocationHelper = 'TouchButtonLocationHelper':new(),
         DisplayInfoSingleton = 'DisplayInfoSingleton':getInstance(),
-        put({This, x}, (get({CommonButtons, 'STANDARD_BUTTON_SIZE'}) + (get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper))),
-        put({This, textX}, ((get({This, '$class'})):getX(This) + 4)),
-        put({This, width}, ((get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton) - ((get({This, '$class'})):getX(This) * 2))),
-        put({This, imageX}, (((get({This, '$class'})):getWidth(This) + (get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper)) - 10)),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})).
+        erlang:put({This, x}, (erlang:get({CommonButtons, 'STANDARD_BUTTON_SIZE'}) + (erlang:get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper))),
+        erlang:put({This, textX}, ((erlang:get({This, '$class'})):getX(This) + 4)),
+        erlang:put({This, width}, ((erlang:get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton) - ((erlang:get({This, '$class'})):getX(This) * 2))),
+        erlang:put({This, imageX}, (((erlang:get({This, '$class'})):getWidth(This) + (erlang:get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper)) - 10)),
+        erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})).
 
 updateSelectionInfo(This) ->
         ok.
@@ -92,55 +92,55 @@ updateInfo(This) ->
         ok.
 
 getPrimitiveLongUtil(This) ->
-        get({This, primitiveLongUtil}).
+        erlang:get({This, primitiveLongUtil}).
 
 setAnimationInterface(This, AnimationInterface) ->
-        put({This, animationInterface}, AnimationInterface).
+        erlang:put({This, animationInterface}, AnimationInterface).
 
 getAnimationInterface(This) ->
-        get({This, animationInterface}).
+        erlang:get({This, animationInterface}).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name);
+        erlang:put({This, name}, Name);
 setName(This, Argument1) ->
     'InitUpdatePaintable':setName(This, Argument1).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor),
-        (get({This, '$class'})):setColor(This, (get({BasicColor, '$class'})):intValue(BasicColor)).
+        erlang:put({This, basicColor}, BasicColor),
+        (erlang:get({This, '$class'})):setColor(This, (erlang:get({BasicColor, '$class'})):intValue(BasicColor)).
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 
 setColor(This, Color) when is_integer(Color) ->
-        put({This, color}, Color);
+        erlang:put({This, color}, Color);
 setColor(This, Argument1) ->
     'InitUpdatePaintable':setColor(This, Argument1).
 
 getColor(This) ->
-        get({This, color}).
+        erlang:get({This, color}).
 
 getWidth(This) ->
-        get({This, width}).
+        erlang:get({This, width}).
 
 setHeight(This, Height) when is_integer(Height) ->
-        put({This, height}, Height);
+        erlang:put({This, height}, Height);
 setHeight(This, Argument1) ->
     'InitUpdatePaintable':setHeight(This, Argument1).
 
 getHeight(This) ->
-        get({This, height}).
+        erlang:get({This, height}).
 
 getX(This) ->
-        get({This, x}).
+        erlang:get({This, x}).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({Graphics, '$class'})):setColor(Graphics, get({This, backgroundColor})),
-        (get({Graphics, '$class'})):drawRect(Graphics, (get({This, '$class'})):getX(This), get({This, y}), (get({This, '$class'})):getWidth(This), (get({This, '$class'})):getHeight(This)),
-        (get({Graphics, '$class'})):setColor(Graphics, (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):drawString(Graphics, (get({This, '$class'})):getName(This), get({This, textX}), get({This, y}), 0).
+        (fun(Target_N68203) -> (erlang:get({Target_N68203, '$class'})):process(Target_N68203, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, backgroundColor})),
+        (erlang:get({Graphics, '$class'})):drawRect(Graphics, (erlang:get({This, '$class'})):getX(This), erlang:get({This, y}), (erlang:get({This, '$class'})):getWidth(This), (erlang:get({This, '$class'})):getHeight(This)),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (erlang:get({This, '$class'})):getColor(This)),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, (erlang:get({This, '$class'})):getName(This), erlang:get({This, textX}), erlang:get({This, y}), 0).
 

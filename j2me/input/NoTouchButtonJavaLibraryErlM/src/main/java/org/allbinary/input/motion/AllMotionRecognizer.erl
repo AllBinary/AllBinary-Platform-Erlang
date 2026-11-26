@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, index}, 0),
+    erlang:put({?MODULE, index}, 0),
     ok.
 
 init_fields(This) ->
@@ -29,13 +29,13 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, id}, allbinary_java:first(get(allbinary_java:static_key('AllMotionRecognizer', index)), put(allbinary_java:static_key('AllMotionRecognizer', index), get(allbinary_java:static_key('AllMotionRecognizer', index)) + 1))).
+        erlang:put({This, id}, allbinary_java:first(erlang:get(allbinary_java:static_key('AllMotionRecognizer', index)), erlang:put(allbinary_java:static_key('AllMotionRecognizer', index), erlang:get(allbinary_java:static_key('AllMotionRecognizer', index)) + 1))).
 
 % throws Exception
 processStartMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), is_integer(Y), is_integer(DeviceId), is_integer(Modifiers) ->
@@ -58,5 +58,5 @@ processScrolledMotionEvent(This, X, Y, DeviceId, Modifiers) when is_integer(X), 
         ok.
 
 getId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 

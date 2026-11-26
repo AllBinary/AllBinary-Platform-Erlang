@@ -30,14 +30,14 @@
     apply('ClientInformation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(Name, Version, SpecialName, ShortName) when (is_list(Name) orelse Name =:= undefined), (is_list(Version) orelse Version =:= undefined), (is_list(SpecialName) orelse SpecialName =:= undefined), (is_list(ShortName) orelse ShortName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Version, SpecialName, ShortName),
     This.
 
@@ -47,22 +47,22 @@ new(Name, Version, SpecialName, ShortName) when (is_list(Name) orelse Name =:= u
 
 init(This) ->
         try
-            (get({This, '$class'})):setOperatingSystemInterface(This, (fun(Target_N66100) -> (get({Target_N66100, '$class'})):getOperatingSystemInstance(Target_N66100) end)('OperatingSystemFactory':getInstance())),
-            LicenseInitInfo = (fun(Target_N66145) -> (get({Target_N66145, '$class'})):read(Target_N66145) end)('LicenseInitInfoUtil':getInstance()),
-            (get({This, '$class'})):setLicenseId(This, (get({LicenseInitInfo, '$class'})):getLicenseId(LicenseInitInfo)),
-            (get({This, '$class'})):setLicenseServers(This, (get({LicenseInitInfo, '$class'})):getServerList(LicenseInitInfo)),
+            (erlang:get({This, '$class'})):setOperatingSystemInterface(This, (fun(Target_N66100) -> (erlang:get({Target_N66100, '$class'})):getOperatingSystemInstance(Target_N66100) end)('OperatingSystemFactory':getInstance())),
+            LicenseInitInfo = (fun(Target_N66145) -> (erlang:get({Target_N66145, '$class'})):read(Target_N66145) end)('LicenseInitInfoUtil':getInstance()),
+            (erlang:get({This, '$class'})):setLicenseId(This, (erlang:get({LicenseInitInfo, '$class'})):getLicenseId(LicenseInitInfo)),
+            (erlang:get({This, '$class'})):setLicenseServers(This, (erlang:get({LicenseInitInfo, '$class'})):getServerList(LicenseInitInfo)),
             StringValidationUtil = 'StringValidationUtil':getInstance(),
-            case (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({This, '$class'})):getLicenseId(This)) of
+            case (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (erlang:get({This, '$class'})):getLicenseId(This)) of
                 true ->
                 NONE = "No License Id",
-                (get({This, '$class'})):setLicenseId(This, NONE);
+                (erlang:get({This, '$class'})):setLicenseId(This, NONE);
                 false -> ok
             end,
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            'PreLogUtil':put((fun(Target_N66478) -> (get({Target_N66478, '$class'})):toString(Target_N66478) end)((fun(Target_N66485) -> (get({Target_N66485, '$class'})):append(Target_N66485, (get({This, '$class'})):getSpecialName(This)) end)((fun(Target_N66492) -> (get({Target_N66492, '$class'})):append(Target_N66492, "Special Name: ") end)('StringMaker':new()))), This, get({get({local, commonStrings}), 'CONSTRUCTOR'}))
+            erlang:put({local, ?MODULE, 'N66069', commonStrings}, 'CommonStrings':getInstance()),
+            'PreLogUtil':put((fun(Target_N66478) -> (erlang:get({Target_N66478, '$class'})):toString(Target_N66478) end)((fun(Target_N66485) -> (erlang:get({Target_N66485, '$class'})):append(Target_N66485, (erlang:get({This, '$class'})):getSpecialName(This)) end)((fun(Target_N66492) -> (erlang:get({Target_N66492, '$class'})):append(Target_N66492, "Special Name: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({local, ?MODULE, 'N66069', commonStrings}), 'CONSTRUCTOR'}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             LogUtil = 'LogUtil':getInstance(),
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            (get({LogUtil, '$class'})):put(LogUtil, get({get({local, commonStrings}), 'EXCEPTION'}), This, get({get({local, commonStrings}), 'CONSTRUCTOR'}), E)
+            erlang:put({local, ?MODULE, 'N66069', commonStrings}, 'CommonStrings':getInstance()),
+            (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({erlang:get({local, ?MODULE, 'N66069', commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({local, ?MODULE, 'N66069', commonStrings}), 'CONSTRUCTOR'}), E)
         end.
 

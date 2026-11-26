@@ -32,13 +32,13 @@
     apply('TopViewCharacterBehavior', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,13 +49,13 @@ new() ->
 
 % throws Exception
 terrainEvent(This, Layer, Direction, X, Y, GeographicMapInterfaceArray, GeographicMapCellPosition) when is_integer(X), is_integer(Y), (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined) ->
-        (fun(Target_N65989) -> (get({Target_N65989, '$class'})):fireEvent(Target_N65989, (fun(Target_N66014) -> (get({Target_N66014, '$class'})):getNextInstance(Target_N66014, Layer) end)('TrackingEventCircularStaticPool':getInstance())) end)('TrackingEventHandler':getInstance());
+        (fun(Target_N65989) -> (erlang:get({Target_N65989, '$class'})):fireEvent(Target_N65989, (fun(Target_N66014) -> (erlang:get({Target_N66014, '$class'})):getNextInstance(Target_N66014, Layer) end)('TrackingEventCircularStaticPool':getInstance())) end)('TrackingEventHandler':getInstance());
 terrainEvent(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
     'TopViewCharacterBehavior':terrainEvent(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 terrainMove(This, Layer, GeographicMapInterfaceArray, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
         BasicGeographicMapUtil = 'BasicGeographicMapUtil':getInstance(),
-        (get({BasicGeographicMapUtil, '$class'})):setPosition(BasicGeographicMapUtil, GeographicMapInterfaceArray, X, Y);
+        (erlang:get({BasicGeographicMapUtil, '$class'})):setPosition(BasicGeographicMapUtil, GeographicMapInterfaceArray, X, Y);
 terrainMove(This, Argument1, Argument2, Argument3, Argument4) ->
     'TopViewCharacterBehavior':terrainMove(This, Argument1, Argument2, Argument3, Argument4).
 
@@ -65,7 +65,7 @@ moveIfOnScreen(This, Argument1, Argument2, Argument3) ->
     'TopViewCharacterBehavior':moveIfOnScreen(This, Argument1, Argument2, Argument3).
 
 isTiledLayerMoveable(This, TerrainTiledLayer, X, Y) when is_integer(X), is_integer(Y) ->
-        ((((((get({TerrainTiledLayer, '$class'})):getXP(TerrainTiledLayer) + (fun(Target_N66606) -> (get({Target_N66606, '$class'})):getLastWidth(Target_N66606) end)('DisplayInfoSingleton':getInstance())) < (get({TerrainTiledLayer, '$class'})):getWidth(TerrainTiledLayer)) orelse (X < 0))) andalso ((((get({TerrainTiledLayer, '$class'})):getXP(TerrainTiledLayer) > 0) orelse (X > 0))));
+        ((((((erlang:get({TerrainTiledLayer, '$class'})):getXP(TerrainTiledLayer) + (fun(Target_N66606) -> (erlang:get({Target_N66606, '$class'})):getLastWidth(Target_N66606) end)('DisplayInfoSingleton':getInstance())) < (erlang:get({TerrainTiledLayer, '$class'})):getWidth(TerrainTiledLayer)) orelse (X < 0))) andalso ((((erlang:get({TerrainTiledLayer, '$class'})):getXP(TerrainTiledLayer) > 0) orelse (X > 0))));
 isTiledLayerMoveable(This, Argument1, Argument2, Argument3) ->
     'TopViewCharacterBehavior':isTiledLayerMoveable(This, Argument1, Argument2, Argument3).
 

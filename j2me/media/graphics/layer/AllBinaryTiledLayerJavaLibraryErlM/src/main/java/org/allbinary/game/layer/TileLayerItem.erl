@@ -36,43 +36,43 @@ init_fields(This) ->
 new(Label, TiledLayer, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, TiledLayer, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, Label, TiledLayer, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
         'ABCustomItem':'$init'(This, Label, BackgroundBasicColor, ForegroundBasicColor),
         init_fields(This),
-        put({This, tiledLayer}, TiledLayer).
+        erlang:put({This, tiledLayer}, TiledLayer).
 
 setOwner(This, Owner) ->
         ok.
 
 getMinimumWidth(This) ->
-        (get({get({This, tiledLayer}), '$class'})):getWidth(get({This, tiledLayer})).
+        (fun(Target_N66043) -> (erlang:get({Target_N66043, '$class'})):getWidth(Target_N66043) end)(erlang:get({This, tiledLayer})).
 
 getMinimumHeight(This) ->
-        (get({get({This, tiledLayer}), '$class'})):getHeight(get({This, tiledLayer})).
+        (fun(Target_N66103) -> (erlang:get({Target_N66103, '$class'})):getHeight(Target_N66103) end)(erlang:get({This, tiledLayer})).
 
 getMinContentHeight(This) ->
-        (get({get({This, tiledLayer}), '$class'})):getHeight(get({This, tiledLayer})).
+        (fun(Target_N66163) -> (erlang:get({Target_N66163, '$class'})):getHeight(Target_N66163) end)(erlang:get({This, tiledLayer})).
 
 getMinContentWidth(This) ->
-        (get({get({This, tiledLayer}), '$class'})):getWidth(get({This, tiledLayer})).
+        (fun(Target_N66212) -> (erlang:get({Target_N66212, '$class'})):getWidth(Target_N66212) end)(erlang:get({This, tiledLayer})).
 
 getPrefContentHeight(This, Width) when is_integer(Width) ->
-        (get({get({This, tiledLayer}), '$class'})):getHeight(get({This, tiledLayer}));
+        (fun(Target_N66261) -> (erlang:get({Target_N66261, '$class'})):getHeight(Target_N66261) end)(erlang:get({This, tiledLayer}));
 getPrefContentHeight(This, Argument1) ->
     'ABCustomItem':getPrefContentHeight(This, Argument1).
 
 getPrefContentWidth(This, Height) when is_integer(Height) ->
-        (get({get({This, tiledLayer}), '$class'})):getWidth(get({This, tiledLayer}));
+        (fun(Target_N66326) -> (erlang:get({Target_N66326, '$class'})):getWidth(Target_N66326) end)(erlang:get({This, tiledLayer}));
 getPrefContentWidth(This, Argument1) ->
     'ABCustomItem':getPrefContentWidth(This, Argument1).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, tiledLayer}), '$class'})):setPosition(get({This, tiledLayer}), X, Y, (get({get({This, tiledLayer}), '$class'})):getZP(get({This, tiledLayer}))),
-        (get({get({This, tiledLayer}), '$class'})):paint(get({This, tiledLayer}), Graphics);
+        (fun(Target_N66391) -> (erlang:get({Target_N66391, '$class'})):setPosition(Target_N66391, X, Y, (fun(Target_N66427) -> (erlang:get({Target_N66427, '$class'})):getZP(Target_N66427) end)(erlang:get({This, tiledLayer}))) end)(erlang:get({This, tiledLayer})),
+        (fun(Target_N66456) -> (erlang:get({Target_N66456, '$class'})):paint(Target_N66456, Graphics) end)(erlang:get({This, tiledLayer}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'ABCustomItem':paintXY(This, Argument1, Argument2, Argument3).
 

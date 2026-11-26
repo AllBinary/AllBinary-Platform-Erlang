@@ -27,21 +27,21 @@ init_fields(This) ->
 new(VelocityProperties, VehicleFrictionProperties) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, VelocityProperties, VehicleFrictionProperties),
     This.
 
 '$init'(This, VelocityProperties, VehicleFrictionProperties) ->
     init_fields(This),
-        put({This, velocityProperties}, VelocityProperties),
-        put({This, vehicleFrictionProperties}, VehicleFrictionProperties).
+        erlang:put({This, velocityProperties}, VelocityProperties),
+        erlang:put({This, vehicleFrictionProperties}, VehicleFrictionProperties).
 
 getVehicleFrictionProperties(This) ->
-        get({This, vehicleFrictionProperties}).
+        erlang:get({This, vehicleFrictionProperties}).
 
 setVehicleFrictionProperties(This, VehicleFrictionProperties) ->
-        put({This, vehicleFrictionProperties}, VehicleFrictionProperties).
+        erlang:put({This, vehicleFrictionProperties}, VehicleFrictionProperties).
 
 getVelocityProperties(This) ->
-        get({This, velocityProperties}).
+        erlang:get({This, velocityProperties}).
 

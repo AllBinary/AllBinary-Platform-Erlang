@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,11 +42,11 @@ getInstance(HashMap) ->
         try
         case (HashMap =/= undefined) of
             true ->
-            RoleString = (get({HashMap, '$class'})):get(HashMap, (fun(Target_N65849) -> (get({Target_N65849, '$class'})):toString(Target_N65849) end)(get(allbinary_java:static_key('UserRoleData', 'NAME')))),
-            case (not (fun(Target_N65907) -> (get({Target_N65907, '$class'})):isEmpty(Target_N65907, RoleString) end)('StringValidationUtil':getInstance())) of
+            RoleString = (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N65849) -> (erlang:get({Target_N65849, '$class'})):toString(Target_N65849) end)(erlang:get(allbinary_java:static_key('UserRoleData', 'NAME')))),
+            case (not (fun(Target_N65907) -> (erlang:get({Target_N65907, '$class'})):isEmpty(Target_N65907, RoleString) end)('StringValidationUtil':getInstance())) of
                 true ->
                 Role = 'UserRoleB':getRole(RoleString),
-                throw({'$return', (fun(Target_N66035) -> (get({Target_N66035, '$class'})):getInstance(Target_N66035, HashMap) end)((get({Role, '$class'})):getUserFactory(Role))});
+                throw({'$return', (fun(Target_N66035) -> (erlang:get({Target_N66035, '$class'})):getInstance(Target_N66035, HashMap) end)((erlang:get({Role, '$class'})):getUserFactory(Role))});
                 false ->
                 erlang:error({'Exception', "No Role Specified"})
             end;

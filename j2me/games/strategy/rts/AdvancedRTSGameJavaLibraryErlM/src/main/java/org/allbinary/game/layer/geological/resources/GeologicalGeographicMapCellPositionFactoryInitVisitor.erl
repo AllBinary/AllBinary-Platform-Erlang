@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
 % throws Exception
 visit(This, TiledLayer, CellPosition) ->
         GeologicalGeographicMapCellPosition = (CellPosition),
-        (fun(Target_N65787) -> (get({Target_N65787, '$class'})):init(Target_N65787) end)((get({GeologicalGeographicMapCellPosition, '$class'})):getGeologicalResource(GeologicalGeographicMapCellPosition)).
+        (fun(Target_N65787) -> (erlang:get({Target_N65787, '$class'})):init(Target_N65787) end)((erlang:get({GeologicalGeographicMapCellPosition, '$class'})):getGeologicalResource(GeologicalGeographicMapCellPosition)).
 

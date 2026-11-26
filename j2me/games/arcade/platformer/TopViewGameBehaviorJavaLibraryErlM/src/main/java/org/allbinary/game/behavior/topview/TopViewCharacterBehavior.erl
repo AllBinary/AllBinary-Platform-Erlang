@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,10 +47,10 @@ terrainMove(This, Layer, GeographicMapInterfaceArray, X, Y) when (is_tuple(Geogr
 hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
         try
         Size = array:size(GeographicMapInterfaceArray),
-        put({local, basicTopViewGeographicMapCellTypeFactory}, undefined),
+        erlang:put({local, ?MODULE, 'N66100', basicTopViewGeographicMapCellTypeFactory}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, basicTopViewGeographicMapCellTypeFactory}, (fun(Target_N66207) -> (get({Target_N66207, '$class'})):getGeographicMapCellTypeFactory(Target_N66207) end)(array:get(Index, GeographicMapInterfaceArray))),
-            case (get({get({get({local, basicTopViewGeographicMapCellTypeFactory}), 'BLOCK_CELL_TYPE'}), '$class'})):isType(get({get({local, basicTopViewGeographicMapCellTypeFactory}), 'BLOCK_CELL_TYPE'}), array:get(Index, GeographicMapCellTypeArray)) of
+            erlang:put({local, ?MODULE, 'N66100', basicTopViewGeographicMapCellTypeFactory}, (fun(Target_N66207) -> (erlang:get({Target_N66207, '$class'})):getGeographicMapCellTypeFactory(Target_N66207) end)(array:get(Index, GeographicMapInterfaceArray))),
+            case (fun(Target_N66249) -> (erlang:get({Target_N66249, '$class'})):isType(Target_N66249, array:get(Index, GeographicMapCellTypeArray)) end)(erlang:get({erlang:get({local, ?MODULE, 'N66100', basicTopViewGeographicMapCellTypeFactory}), 'BLOCK_CELL_TYPE'})) of
                 true ->
                 throw({'$return', true});
                 false -> ok

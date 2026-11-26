@@ -18,13 +18,13 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'ORDERS'}, "ORDERS"),
-    put({?MODULE, 'ORDER'}, "ORDER"),
-    put({?MODULE, 'ID'}, "ORDER_ID"),
-    put({?MODULE, 'CUSTOMERCOMMENT'}, "ORDER_CUSTOMER_COMMENT"),
-    put({?MODULE, 'CUSTOMERCANCELCOMMENT'}, "ORDER_CUSTOMER_CANCEL_COMMENT"),
-    put({?MODULE, 'STORECOMMENT'}, "ORDER_STORE_COMMENT"),
-    put({?MODULE, 'STORECANCELCOMMENT'}, "ORDER_STORE_CANCEL_COMMENT"),
+    erlang:put({?MODULE, 'ORDERS'}, "ORDERS"),
+    erlang:put({?MODULE, 'ORDER'}, "ORDER"),
+    erlang:put({?MODULE, 'ID'}, "ORDER_ID"),
+    erlang:put({?MODULE, 'CUSTOMERCOMMENT'}, "ORDER_CUSTOMER_COMMENT"),
+    erlang:put({?MODULE, 'CUSTOMERCANCELCOMMENT'}, "ORDER_CUSTOMER_CANCEL_COMMENT"),
+    erlang:put({?MODULE, 'STORECOMMENT'}, "ORDER_STORE_COMMENT"),
+    erlang:put({?MODULE, 'STORECANCELCOMMENT'}, "ORDER_STORE_CANCEL_COMMENT"),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

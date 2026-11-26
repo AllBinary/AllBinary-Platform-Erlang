@@ -21,17 +21,17 @@
 -allbinary_implements(['VisitorInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'Visitor':new()),
+    erlang:put({?MODULE, instance}, 'Visitor':new()),
     ok.
 
 init_fields(This) ->
-    put({This, nullUtil}, 'NullUtil':getInstance()),
+    erlang:put({This, nullUtil}, 'NullUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,8 +40,8 @@ new() ->
 
 
 visit(This, AnyType) ->
-        get({get({This, nullUtil}), 'NULL_OBJECT'}).
+        erlang:get({erlang:get({This, nullUtil}), 'NULL_OBJECT'}).
 
 getInstance() ->
-        get(allbinary_java:static_key('Visitor', instance)).
+        erlang:get(allbinary_java:static_key('Visitor', instance)).
 

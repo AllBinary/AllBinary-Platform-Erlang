@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,7 +37,7 @@ new() ->
 getInstance(This) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'NOT_IMPLEMENTED'}), This, get({CommonStrings, 'GET_INSTANCE'})),
+        (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({CommonStrings, 'NOT_IMPLEMENTED'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'})),
         StringUtil = 'StringUtil':getInstance(),
-        'ClientInformation':new(get({StringUtil, 'NULL_STRING'}), get({StringUtil, 'NULL_STRING'}), get({StringUtil, 'NULL_STRING'}), get({StringUtil, 'NULL_STRING'})).
+        'ClientInformation':new(erlang:get({StringUtil, 'NULL_STRING'}), erlang:get({StringUtil, 'NULL_STRING'}), erlang:get({StringUtil, 'NULL_STRING'}), erlang:get({StringUtil, 'NULL_STRING'})).
 

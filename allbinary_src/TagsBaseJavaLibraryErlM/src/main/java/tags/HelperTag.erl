@@ -26,7 +26,7 @@
     apply('PropertiesTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, tagHelperFactoryInterface, undefined),
     allbinary_java:init_field(This, anyType, undefined),
     ok.
@@ -35,42 +35,42 @@ init_fields(This) ->
 new(TagHelperFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TagHelperFactoryInterface),
     This.
 
 '$init'(This, TagHelperFactoryInterface) ->
     'PropertiesTag':'$init'(This),
     init_fields(This),
-        case (fun(Target_N65849) -> (get({Target_N65849, '$class'})):contains(Target_N65849, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N65849) -> (erlang:get({Target_N65849, '$class'})):contains(Target_N65849, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N65908) -> (erlang:get({Target_N65908, '$class'})):putF(Target_N65908, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, tagHelperFactoryInterface}, TagHelperFactoryInterface).
+        erlang:put({This, tagHelperFactoryInterface}, TagHelperFactoryInterface).
 
 % throws Exception
 setHelper(This) ->
-        case (get({This, anyType}) =:= undefined) of
+        case (erlang:get({This, anyType}) =:= undefined) of
             true ->
-            case (fun(Target_N66082) -> (get({Target_N66082, '$class'})):contains(Target_N66082, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66082) -> (erlang:get({Target_N66082, '$class'})):contains(Target_N66082, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Creating TagHelper with: \n", (fun(Target_N66169) -> (get({Target_N66169, '$class'})):toString(Target_N66169) end)((get({This, '$class'})):getPropertiesHashMap(This))]), This, "doStartTag");
+                (fun(Target_N66141) -> (erlang:get({Target_N66141, '$class'})):putF(Target_N66141, allbinary_java:string_concat(["Creating TagHelper with: \n", (fun(Target_N66169) -> (erlang:get({Target_N66169, '$class'})):toString(Target_N66169) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This))]), This, "doStartTag") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            put({This, anyType}, (get({get({This, tagHelperFactoryInterface}), '$class'})):getInstance(get({This, tagHelperFactoryInterface}), (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})));
+            erlang:put({This, anyType}, (fun(Target_N66220) -> (erlang:get({Target_N66220, '$class'})):getInstance(Target_N66220, (erlang:get({This, '$class'})):getPropertiesHashMap(This), erlang:get({This, pageContext})) end)(erlang:get({This, tagHelperFactoryInterface})));
             false -> ok
         end.
 
 getHelper(This) ->
-        get({This, anyType}).
+        erlang:get({This, anyType}).
 
 doEndTag(This) ->
-        case (fun(Target_N66361) -> (get({Target_N66361, '$class'})):contains(Target_N66361, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66361) -> (erlang:get({Target_N66361, '$class'})):contains(Target_N66361, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Tag Ended", This, "doEndTag");
+            (fun(Target_N66420) -> (erlang:get({Target_N66420, '$class'})):putF(Target_N66420, "Tag Ended", This, "doEndTag") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, anyType}, undefined),
+        erlang:put({This, anyType}, undefined),
         'PropertiesTag':doEndTag(This).
 

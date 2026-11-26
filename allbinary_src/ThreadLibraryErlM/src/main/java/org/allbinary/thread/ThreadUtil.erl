@@ -19,18 +19,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ThreadUtil':new()),
+    erlang:put({?MODULE, instance}, 'ThreadUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'JOIN'}, "join"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'JOIN'}, "join"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,11 +39,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ThreadUtil', instance)).
+        erlang:get(allbinary_java:static_key('ThreadUtil', instance)).
 
 isRunning(This, Thread) ->
         try
-        case ((Thread =/= undefined) andalso (get({Thread, '$class'})):isAlive(Thread)) of
+        case ((Thread =/= undefined) andalso (erlang:get({Thread, '$class'})):isAlive(Thread)) of
             true ->
             throw({'$return', true});
             false ->
@@ -53,10 +53,10 @@ isRunning(This, Thread) ->
 
 % throws Exception
 join(This, Thread) ->
-        case (fun(Target_N65933) -> (get({Target_N65933, '$class'})):isRunning(Target_N65933, Thread) end)('ThreadUtil':getInstance()) of
+        case (fun(Target_N65933) -> (erlang:get({Target_N65933, '$class'})):isRunning(Target_N65933, Thread) end)('ThreadUtil':getInstance()) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Waiting for Thread To Join/End", This, get({This, 'JOIN'})),
-            (get({Thread, '$class'})):join(Thread);
+            (fun(Target_N65976) -> (erlang:get({Target_N65976, '$class'})):putF(Target_N65976, "Waiting for Thread To Join/End", This, erlang:get({This, 'JOIN'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({Thread, '$class'})):join(Thread);
             false -> ok
         end.
 

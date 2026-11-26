@@ -35,33 +35,33 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        HashMap = (fun(Target_N65931) -> (get({Target_N65931, '$class'})):createHashMap(Target_N65931) end)('StdUtil':getInstance()),
-        Name = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), ChildNodeList),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), Name),
-        EventListenerClassPath = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), ChildNodeList),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), EventListenerClassPath),
-        (get({This, '$class'})):setUserEmailEventConfigurationInterface(This, 'UserEmailEventConfiguration':new(HashMap))
+        ChildNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
+        HashMap = (fun(Target_N65931) -> (erlang:get({Target_N65931, '$class'})):createHashMap(Target_N65931) end)('StdUtil':getInstance()),
+        Name = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), ChildNodeList),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), Name),
+        EventListenerClassPath = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), ChildNodeList),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), EventListenerClassPath),
+        (erlang:get({This, '$class'})):setUserEmailEventConfigurationInterface(This, 'UserEmailEventConfiguration':new(HashMap))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 % throws Exception
 toXmlNode(This, Document) ->
-        UserEmailEventConfigurationMapping = 'UserEmailEventConfigurationMapping':new((get({This, '$class'})):getUserEmailEventConfigurationInterface(This)),
-        HashMap = (get({UserEmailEventConfigurationMapping, '$class'})):toHashMap(UserEmailEventConfigurationMapping),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), HashMap),
+        UserEmailEventConfigurationMapping = 'UserEmailEventConfigurationMapping':new((erlang:get({This, '$class'})):getUserEmailEventConfigurationInterface(This)),
+        HashMap = (erlang:get({UserEmailEventConfigurationMapping, '$class'})):toHashMap(UserEmailEventConfigurationMapping),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), HashMap),
         Node.
 
 getUserEmailEventConfigurationInterface(This) ->
-        get({This, userEmailEventConfigurationInterface}).
+        erlang:get({This, userEmailEventConfigurationInterface}).
 
 setUserEmailEventConfigurationInterface(This, UserEmailEventConfigurationInterface) ->
-        put({This, userEmailEventConfigurationInterface}, UserEmailEventConfigurationInterface).
+        erlang:put({This, userEmailEventConfigurationInterface}, UserEmailEventConfigurationInterface).
 

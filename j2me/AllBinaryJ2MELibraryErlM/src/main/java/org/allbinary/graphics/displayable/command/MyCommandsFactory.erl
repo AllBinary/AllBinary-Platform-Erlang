@@ -20,25 +20,25 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MyCommandsFactory':new()),
+    erlang:put({?MODULE, instance}, 'MyCommandsFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NO_COMMAND'}, 'Command':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), (-1), (-1))),
-    put({This, 'GAUGE_CHANGE'}, 'Command':new("GAUGE_CHANGE", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'ITEM')), 1)),
-    put({This, 'SET_DISPLAYABLE'}, 'Command':new("Display", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
-    put({This, 'PAUSE_COMMAND'}, 'Command':new("Pause", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 0)),
-    put({This, 'RESUME_COMMAND'}, 'Command':new("Resume", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 0)),
+    erlang:put({This, 'NO_COMMAND'}, 'Command':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), (-1), (-1))),
+    erlang:put({This, 'GAUGE_CHANGE'}, 'Command':new("GAUGE_CHANGE", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'ITEM')), 1)),
+    erlang:put({This, 'SET_DISPLAYABLE'}, 'Command':new("Display", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
+    erlang:put({This, 'PAUSE_COMMAND'}, 'Command':new("Pause", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 0)),
+    erlang:put({This, 'RESUME_COMMAND'}, 'Command':new("Resume", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 0)),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MyCommandsFactory', instance)).
+        erlang:get(allbinary_java:static_key('MyCommandsFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

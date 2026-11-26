@@ -33,7 +33,7 @@
     apply('FeaturedResourceFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'INSTANCE'}, 'FeaturedAnimationInterfaceFactoryInterfaceFactory':new()),
+    erlang:put({?MODULE, 'INSTANCE'}, 'FeaturedAnimationInterfaceFactoryInterfaceFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -43,7 +43,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -53,11 +53,11 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('FeaturedAnimationInterfaceFactoryInterfaceFactory', 'INSTANCE')).
+        erlang:get(allbinary_java:static_key('FeaturedAnimationInterfaceFactoryInterfaceFactory', 'INSTANCE')).
 
 % throws Exception
 getRectangle(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        (get({This, '$class'})):getRectangleXY(This, Resource, 0, 0);
+        (erlang:get({This, '$class'})):getRectangleXY(This, Resource, 0, 0);
 getRectangle(This, Argument1) ->
     'FeaturedResourceFactory':getRectangle(This, Argument1).
 
@@ -65,104 +65,104 @@ getRectangle(This, Argument1) ->
 getRectangleXY(This, Resource, X, Y) when (is_list(Resource) orelse Resource =:= undefined), is_integer(X), is_integer(Y) ->
         try
         PointFactory = 'PointFactory':getInstance(),
-        List = (get({This, '$class'})):getList(This),
-        Scale = (fun(Target_N66227) -> (get({Target_N66227, '$class'})):intValue(Target_N66227) end)((fun(Target_N66234) -> (get({Target_N66234, '$class'})):getValue(Target_N66234) end)(get({'GameConfigurationCentral':getInstance(), 'SCALE'}))),
-        Size = (fun(Target_N66297) -> (get({Target_N66297, '$class'})):size(Target_N66297) end)((get({This, '$class'})):getList(This)),
+        List = (erlang:get({This, '$class'})):getList(This),
+        Scale = (fun(Target_N66227) -> (erlang:get({Target_N66227, '$class'})):intValue(Target_N66227) end)((fun(Target_N66234) -> (erlang:get({Target_N66234, '$class'})):getValue(Target_N66234) end)(erlang:get({'GameConfigurationCentral':getInstance(), 'SCALE'}))),
+        Size = (fun(Target_N66297) -> (erlang:get({Target_N66297, '$class'})):size(Target_N66297) end)((erlang:get({This, '$class'})):getList(This)),
         lists:foreach(fun(Index) ->
-            FeatureInterface = array:get(Index, get({List, objectArray})),
-            case (get({FeatureInterface, '$class'})):isFeature(FeatureInterface) of
+            FeatureInterface = array:get(Index, erlang:get({List, objectArray})),
+            case (erlang:get({FeatureInterface, '$class'})):isFeature(FeatureInterface) of
                 true ->
-                Rectangle = (get({FeatureInterface, '$class'})):getRectangle(FeatureInterface, Resource),
-                case (Rectangle =/= get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))) of
+                Rectangle = (erlang:get({FeatureInterface, '$class'})):getRectangle(FeatureInterface, Resource),
+                case (Rectangle =/= erlang:get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))) of
                     true ->
-                    throw({'$return', 'Rectangle':new((get({PointFactory, '$class'})):createXY(PointFactory, X, Y), (((((get({Rectangle, '$class'})):getWidth(Rectangle) * Scale)) bsr 1)), (((((get({Rectangle, '$class'})):getHeight(Rectangle) * Scale)) bsr 1)))});
+                    throw({'$return', 'Rectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, X, Y), (((((erlang:get({Rectangle, '$class'})):getWidth(Rectangle) * Scale)) bsr 1)), (((((erlang:get({Rectangle, '$class'})):getHeight(Rectangle) * Scale)) bsr 1)))});
                     false -> ok
                 end;
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        erlang:error({'Exception', (fun(Target_N66766) -> (get({Target_N66766, '$class'})):toString(Target_N66766) end)((fun(Target_N66773) -> (get({Target_N66773, '$class'})):append(Target_N66773, Resource) end)((fun(Target_N66780) -> (get({Target_N66780, '$class'})):append(Target_N66780, "No rectangle available for current feature selection or Resource: ") end)('StringMaker':new())))})
+        erlang:error({'Exception', (fun(Target_N66766) -> (erlang:get({Target_N66766, '$class'})):toString(Target_N66766) end)((fun(Target_N66773) -> (erlang:get({Target_N66773, '$class'})):append(Target_N66773, Resource) end)((fun(Target_N66780) -> (erlang:get({Target_N66780, '$class'})):append(Target_N66780, "No rectangle available for current feature selection or Resource: ") end)('StringMaker':new())))})
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getRectangleXY(This, Argument1, Argument2, Argument3) ->
     'FeaturedResourceFactory':getRectangleXY(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 getProcedural(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        (get({This, '$class'})):getBasicAnimationInterfaceFactoryInstance(This, Resource);
+        (erlang:get({This, '$class'})):getBasicAnimationInterfaceFactoryInstance(This, Resource);
 getProcedural(This, Argument1) ->
     'FeaturedResourceFactory':getProcedural(This, Argument1).
 
 % throws Exception
 get(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        (get({This, '$class'})):getBasicAnimationInterfaceFactoryInstance(This, Resource);
+        (erlang:get({This, '$class'})):getBasicAnimationInterfaceFactoryInstance(This, Resource);
 get(This, Argument1) ->
     'FeaturedResourceFactory':get(This, Argument1).
 
 % throws Exception
 getBasicAnimationInterfaceFactoryInstance(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
         try
-        List = (get({This, '$class'})):getList(This),
+        List = (erlang:get({This, '$class'})):getList(This),
         ResourceTypeAvailableList = 'BasicArrayListD':new(),
-        Size = (fun(Target_N67235) -> (get({Target_N67235, '$class'})):size(Target_N67235) end)((get({This, '$class'})):getList(This)),
-        put({local, featureInterface}, undefined),
-        put({local, animationInterfaceFactoryInterface}, undefined),
+        Size = (fun(Target_N67235) -> (erlang:get({Target_N67235, '$class'})):size(Target_N67235) end)((erlang:get({This, '$class'})):getList(This)),
+        erlang:put({local, ?MODULE, 'N67125', featureInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N67125', animationInterfaceFactoryInterface}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, featureInterface}, array:get(Index, get({List, objectArray}))),
-            case (get({get({local, featureInterface}), '$class'})):isFeature(get({local, featureInterface})) of
+            erlang:put({local, ?MODULE, 'N67125', featureInterface}, array:get(Index, erlang:get({List, objectArray}))),
+            case (fun(Target_N67388) -> (erlang:get({Target_N67388, '$class'})):isFeature(Target_N67388) end)(erlang:get({local, ?MODULE, 'N67125', featureInterface})) of
                 true ->
-                (get({ResourceTypeAvailableList, '$class'})):add(ResourceTypeAvailableList, get({local, featureInterface})),
-                put({local, animationInterfaceFactoryInterface}, (get({get({local, featureInterface}), '$class'})):getBasicAnimationInterfaceFactoryInstance(get({local, featureInterface}), Resource)),
-                case (get({local, animationInterfaceFactoryInterface}) =/= get(allbinary_java:static_key('NullAnimationFactory', 'NULL_NOT_FOR_USE_ANIMATION_FACTORY'))) of
+                (erlang:get({ResourceTypeAvailableList, '$class'})):add(ResourceTypeAvailableList, erlang:get({local, ?MODULE, 'N67125', featureInterface})),
+                erlang:put({local, ?MODULE, 'N67125', animationInterfaceFactoryInterface}, (fun(Target_N67455) -> (erlang:get({Target_N67455, '$class'})):getBasicAnimationInterfaceFactoryInstance(Target_N67455, Resource) end)(erlang:get({local, ?MODULE, 'N67125', featureInterface}))),
+                case (erlang:get({local, ?MODULE, 'N67125', animationInterfaceFactoryInterface}) =/= erlang:get(allbinary_java:static_key('NullAnimationFactory', 'NULL_NOT_FOR_USE_ANIMATION_FACTORY'))) of
                     true ->
-                    throw({'$return', get({local, animationInterfaceFactoryInterface})});
+                    throw({'$return', erlang:get({local, ?MODULE, 'N67125', animationInterfaceFactoryInterface})});
                     false -> ok
                 end;
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        case ((get({ResourceTypeAvailableList, '$class'})):size(ResourceTypeAvailableList) > 0) of
+        case ((erlang:get({ResourceTypeAvailableList, '$class'})):size(ResourceTypeAvailableList) > 0) of
             true ->
             NO_ANIMATION_AVAILABLE_FROM = "No animation available from: ",
             FOR_FACTORIES = " factories: ",
             FOR_RESOURCE = " for Resource: ",
             HAS_KEY = " has: ",
             RESOURCES_LABEL = " resources ",
-            put({local, stringBuffer}, 'StringMaker':new()),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), NO_ANIMATION_AVAILABLE_FROM),
-            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), (get({ResourceTypeAvailableList, '$class'})):size(ResourceTypeAvailableList)),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({'CommonSeps':getInstance(), 'FORWARD_SLASH'})),
-            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), Size),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), FOR_FACTORIES),
-            Size2 = (get({ResourceTypeAvailableList, '$class'})):size(ResourceTypeAvailableList),
+            erlang:put({local, ?MODULE, 'N67125', stringBuffer}, 'StringMaker':new()),
+            (fun(Target_N68343) -> (erlang:get({Target_N68343, '$class'})):append(Target_N68343, NO_ANIMATION_AVAILABLE_FROM) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+            (fun(Target_N68374) -> (erlang:get({Target_N68374, '$class'})):appendint(Target_N68374, (erlang:get({ResourceTypeAvailableList, '$class'})):size(ResourceTypeAvailableList)) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+            (fun(Target_N68413) -> (erlang:get({Target_N68413, '$class'})):append(Target_N68413, erlang:get({'CommonSeps':getInstance(), 'FORWARD_SLASH'})) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+            (fun(Target_N68460) -> (erlang:get({Target_N68460, '$class'})):appendint(Target_N68460, Size) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+            (fun(Target_N68491) -> (erlang:get({Target_N68491, '$class'})):append(Target_N68491, FOR_FACTORIES) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+            Size2 = (erlang:get({ResourceTypeAvailableList, '$class'})):size(ResourceTypeAvailableList),
             lists:foreach(fun(Index) ->
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (fun(Target_N68593) -> (get({Target_N68593, '$class'})):toString(Target_N68593) end)((get({ResourceTypeAvailableList, '$class'})):get(ResourceTypeAvailableList, Index))),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({'CommonSeps':getInstance(), 'COMMA_SEP'}))
+                (fun(Target_N68576) -> (erlang:get({Target_N68576, '$class'})):append(Target_N68576, (fun(Target_N68593) -> (erlang:get({Target_N68593, '$class'})):toString(Target_N68593) end)((erlang:get({ResourceTypeAvailableList, '$class'})):get(ResourceTypeAvailableList, Index))) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+                (fun(Target_N68634) -> (erlang:get({Target_N68634, '$class'})):append(Target_N68634, erlang:get({'CommonSeps':getInstance(), 'COMMA_SEP'})) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer}))
             end, lists:seq(0, Size2 - 1)),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), FOR_RESOURCE),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), Resource),
+            (fun(Target_N68747) -> (erlang:get({Target_N68747, '$class'})):append(Target_N68747, FOR_RESOURCE) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+            (fun(Target_N68778) -> (erlang:get({Target_N68778, '$class'})):append(Target_N68778, Resource) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
             lists:foreach(fun(Index) ->
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-                put({local, featureInterface}, array:get(Index, get({List, objectArray}))),
-                case (get({get({local, featureInterface}), '$class'})):isFeature(get({local, featureInterface})) of
+                (fun(Target_N68817) -> (erlang:get({Target_N68817, '$class'})):append(Target_N68817, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+                erlang:put({local, ?MODULE, 'N67125', featureInterface}, array:get(Index, erlang:get({List, objectArray}))),
+                case (fun(Target_N68921) -> (erlang:get({Target_N68921, '$class'})):isFeature(Target_N68921) end)(erlang:get({local, ?MODULE, 'N67125', featureInterface})) of
                     true ->
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (fun(Target_N68962) -> (get({Target_N68962, '$class'})):toString(Target_N68962, get({local, featureInterface})) end)('StringUtil':getInstance())),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), HAS_KEY),
-                    (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), (fun(Target_N69051) -> (get({Target_N69051, '$class'})):size(Target_N69051) end)((get({get({local, featureInterface}), '$class'})):getHashtable(get({local, featureInterface})))),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), RESOURCES_LABEL);
+                    (fun(Target_N68945) -> (erlang:get({Target_N68945, '$class'})):append(Target_N68945, (fun(Target_N68962) -> (erlang:get({Target_N68962, '$class'})):toString(Target_N68962, erlang:get({local, ?MODULE, 'N67125', featureInterface})) end)('StringUtil':getInstance())) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+                    (fun(Target_N69003) -> (erlang:get({Target_N69003, '$class'})):append(Target_N69003, HAS_KEY) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+                    (fun(Target_N69034) -> (erlang:get({Target_N69034, '$class'})):appendint(Target_N69034, (fun(Target_N69051) -> (erlang:get({Target_N69051, '$class'})):size(Target_N69051) end)((fun(Target_N69058) -> (erlang:get({Target_N69058, '$class'})):getHashtable(Target_N69058) end)(erlang:get({local, ?MODULE, 'N67125', featureInterface})))) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+                    (fun(Target_N69081) -> (erlang:get({Target_N69081, '$class'})):append(Target_N69081, RESOURCES_LABEL) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer}));
                     false -> ok
                 end
             end, lists:seq(0, Size - 1)),
-            erlang:error({'Exception', (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer}))});
+            erlang:error({'Exception', (fun(Target_N69194) -> (erlang:get({Target_N69194, '$class'})):toString(Target_N69194) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer}))});
             false ->
-            put({local, stringBuffer}, 'StringMaker':new()),
+            erlang:put({local, ?MODULE, 'N67125', stringBuffer}, 'StringMaker':new()),
             lists:foreach(fun(Index) ->
-                put({local, featureInterface}, array:get(Index, get({List, objectArray}))),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({get({local, featureInterface}), '$class'})):toString(get({local, featureInterface}))),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({'CommonSeps':getInstance(), 'SPACE'}))
+                erlang:put({local, ?MODULE, 'N67125', featureInterface}, array:get(Index, erlang:get({List, objectArray}))),
+                (fun(Target_N67752) -> (erlang:get({Target_N67752, '$class'})):append(Target_N67752, (fun(Target_N67769) -> (erlang:get({Target_N67769, '$class'})):toString(Target_N67769) end)(erlang:get({local, ?MODULE, 'N67125', featureInterface}))) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+                (fun(Target_N67791) -> (erlang:get({Target_N67791, '$class'})):append(Target_N67791, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer}))
             end, lists:seq(0, Size - 1)),
-            Result = (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})),
-            (get({get({local, stringBuffer}), '$class'})):delete(get({local, stringBuffer}), 0, (get({get({local, stringBuffer}), '$class'})):length(get({local, stringBuffer}))),
-            erlang:error({'Exception', (fun(Target_N68010) -> (get({Target_N68010, '$class'})):toString(Target_N68010) end)((fun(Target_N68017) -> (get({Target_N68017, '$class'})):append(Target_N68017, Result) end)((fun(Target_N68024) -> (get({Target_N68024, '$class'})):append(Target_N68024, " Resource Factories Available: ") end)((fun(Target_N68031) -> (get({Target_N68031, '$class'})):append(Target_N68031, Resource) end)((get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "No feature resource type available for Resource: ")))))})
+            Result = (fun(Target_N67919) -> (erlang:get({Target_N67919, '$class'})):toString(Target_N67919) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+            (fun(Target_N67954) -> (erlang:get({Target_N67954, '$class'})):delete(Target_N67954, 0, (fun(Target_N67975) -> (erlang:get({Target_N67975, '$class'})):length(Target_N67975) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer}))) end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer})),
+            erlang:error({'Exception', (fun(Target_N68010) -> (erlang:get({Target_N68010, '$class'})):toString(Target_N68010) end)((fun(Target_N68017) -> (erlang:get({Target_N68017, '$class'})):append(Target_N68017, Result) end)((fun(Target_N68024) -> (erlang:get({Target_N68024, '$class'})):append(Target_N68024, " Resource Factories Available: ") end)((fun(Target_N68031) -> (erlang:get({Target_N68031, '$class'})):append(Target_N68031, Resource) end)((fun(Target_N68038) -> (erlang:get({Target_N68038, '$class'})):append(Target_N68038, "No feature resource type available for Resource: ") end)(erlang:get({local, ?MODULE, 'N67125', stringBuffer}))))))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getBasicAnimationInterfaceFactoryInstance(This, Argument1) ->

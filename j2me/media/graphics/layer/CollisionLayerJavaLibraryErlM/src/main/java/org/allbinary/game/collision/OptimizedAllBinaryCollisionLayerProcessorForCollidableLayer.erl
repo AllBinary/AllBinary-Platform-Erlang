@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,20 +44,20 @@ new() ->
 % throws Exception
 processAt(This, AllBinaryLayerManager, LayerInterface, StartIndex) when is_integer(StartIndex) ->
         CollidableInterfaceCompositeInterface = LayerInterface,
-        CollidableBase = (get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface),
-        case (get({CollidableBase, '$class'})):isCollidable(CollidableBase, CollidableInterfaceCompositeInterface) of
+        CollidableBase = (erlang:get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface),
+        case (erlang:get({CollidableBase, '$class'})):isCollidable(CollidableBase, CollidableInterfaceCompositeInterface) of
             true ->
-            LayerManager = (get({This, '$class'})):getLayerManager(This),
-            Size = (get({LayerManager, '$class'})):getSize(LayerManager),
-            put({local, collidableInterfaceCompositeInterface2}, undefined),
-            put({local, collidableBase2}, undefined),
+            LayerManager = (erlang:get({This, '$class'})):getLayerManager(This),
+            Size = (erlang:get({LayerManager, '$class'})):getSize(LayerManager),
+            erlang:put({local, ?MODULE, 'N65770', collidableInterfaceCompositeInterface2}, undefined),
+            erlang:put({local, ?MODULE, 'N65770', collidableBase2}, undefined),
             lists:foreach(fun(Index) ->
-                put({local, collidableInterfaceCompositeInterface2}, (get({LayerManager, '$class'})):getLayerAt(LayerManager, Index)),
-                put({local, collidableBase2}, (get({get({local, collidableInterfaceCompositeInterface2}), '$class'})):getCollidableInferface(get({local, collidableInterfaceCompositeInterface2}))),
-                case ((get({get({local, collidableBase2}), '$class'})):isCollidable(get({local, collidableBase2}), CollidableInterfaceCompositeInterface) andalso (get({CollidableBase, '$class'})):isCollision(CollidableBase, CollidableInterfaceCompositeInterface, get({local, collidableInterfaceCompositeInterface2}))) of
+                erlang:put({local, ?MODULE, 'N65770', collidableInterfaceCompositeInterface2}, (erlang:get({LayerManager, '$class'})):getLayerAt(LayerManager, Index)),
+                erlang:put({local, ?MODULE, 'N65770', collidableBase2}, (fun(Target_N66131) -> (erlang:get({Target_N66131, '$class'})):getCollidableInferface(Target_N66131) end)(erlang:get({local, ?MODULE, 'N65770', collidableInterfaceCompositeInterface2}))),
+                case ((fun(Target_N66156) -> (erlang:get({Target_N66156, '$class'})):isCollidable(Target_N66156, CollidableInterfaceCompositeInterface) end)(erlang:get({local, ?MODULE, 'N65770', collidableBase2})) andalso (erlang:get({CollidableBase, '$class'})):isCollision(CollidableBase, CollidableInterfaceCompositeInterface, erlang:get({local, ?MODULE, 'N65770', collidableInterfaceCompositeInterface2}))) of
                     true ->
-                    (get({CollidableBase, '$class'})):collide(CollidableBase, CollidableInterfaceCompositeInterface, get({local, collidableInterfaceCompositeInterface2})),
-                    (get({get({local, collidableBase2}), '$class'})):collide(get({local, collidableBase2}), get({local, collidableInterfaceCompositeInterface2}), CollidableInterfaceCompositeInterface);
+                    (erlang:get({CollidableBase, '$class'})):collide(CollidableBase, CollidableInterfaceCompositeInterface, erlang:get({local, ?MODULE, 'N65770', collidableInterfaceCompositeInterface2})),
+                    (fun(Target_N66266) -> (erlang:get({Target_N66266, '$class'})):collide(Target_N66266, erlang:get({local, ?MODULE, 'N65770', collidableInterfaceCompositeInterface2}), CollidableInterfaceCompositeInterface) end)(erlang:get({local, ?MODULE, 'N65770', collidableBase2}));
                     false -> ok
                 end
             end, lists:seq((StartIndex + 1), Size - 1));
@@ -68,7 +68,7 @@ processAt(This, Argument1, Argument2, Argument3) ->
 
 isProcessorLayer(This, LayerInterface) ->
         try
-        case (get({LayerInterface, '$class'})):implmentsCollidableInterface(LayerInterface) of
+        case (erlang:get({LayerInterface, '$class'})):implmentsCollidableInterface(LayerInterface) of
             true ->
             throw({'$return', true});
             false ->

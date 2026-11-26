@@ -27,7 +27,7 @@
     apply('MotionRectangles', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "allMotionRectangles_"),
+    erlang:put({?MODULE, 'NAME'}, "allMotionRectangles_"),
     ok.
 
 init_fields(This) ->
@@ -37,46 +37,46 @@ init_fields(This) ->
 new(ImageComparisonResult) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ImageComparisonResult),
     This.
 
 '$init'(This, ImageComparisonResult) ->
-        'MotionRectangles':'$init'(This, get(allbinary_java:static_key('AllMotionRectangles', 'NAME')), ImageComparisonResult),
+        'MotionRectangles':'$init'(This, erlang:get(allbinary_java:static_key('AllMotionRectangles', 'NAME')), ImageComparisonResult),
         init_fields(This),
-        (get({This, '$class'})):createMotionRectangles(This, ImageComparisonResult).
+        (erlang:get({This, '$class'})):createMotionRectangles(This, ImageComparisonResult).
 
 % throws Exception
 createMotionRectangles(This, ImageComparisonInfo) ->
-        Vector = (get({ImageComparisonInfo, '$class'})):getNonMatchingPixelVector(ImageComparisonInfo),
-        Size = (get({Vector, '$class'})):size(Vector),
+        Vector = (erlang:get({ImageComparisonInfo, '$class'})):getNonMatchingPixelVector(ImageComparisonInfo),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            PixelDelta = (get({Vector, '$class'})):get(Vector, Index),
-            (get({This, '$class'})):addPixelDeltaToAMotionRectangle(This, PixelDelta)
+            PixelDelta = (erlang:get({Vector, '$class'})):get(Vector, Index),
+            (erlang:get({This, '$class'})):addPixelDeltaToAMotionRectangle(This, PixelDelta)
         end, lists:seq(0, Size - 1)).
 
 % throws Exception
 addPixelDeltaToExistingMotionRectangle(This, PixelDelta) ->
         try
-        Vector = (get({This, '$class'})):getVector(This),
-        Size = (get({Vector, '$class'})):size(Vector),
+        Vector = (erlang:get({This, '$class'})):getVector(This),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            MotionRectangle = (get({Vector, '$class'})):get(Vector, Index),
-            case (get({This, '$class'})):shouldPixelDeltaPartOfMotionRectangle(This, MotionRectangle, PixelDelta) of
+            MotionRectangle = (erlang:get({Vector, '$class'})):get(Vector, Index),
+            case (erlang:get({This, '$class'})):shouldPixelDeltaPartOfMotionRectangle(This, MotionRectangle, PixelDelta) of
                 true ->
-                put({local, newWidth}, ((fun(Target_N66439) -> (get({Target_N66439, '$class'})):getX(Target_N66439) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)) - get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), x}))),
-                put({local, newHeight}, ((fun(Target_N66519) -> (get({Target_N66519, '$class'})):getY(Target_N66519) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)) - get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), y}))),
-                case (get({local, newWidth}) < get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), width})) of
+                erlang:put({local, ?MODULE, 'N66216', newWidth}, ((fun(Target_N66439) -> (erlang:get({Target_N66439, '$class'})):getX(Target_N66439) end)((erlang:get({PixelDelta, '$class'})):getPoint(PixelDelta)) - erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), x}))),
+                erlang:put({local, ?MODULE, 'N66216', newHeight}, ((fun(Target_N66519) -> (erlang:get({Target_N66519, '$class'})):getY(Target_N66519) end)((erlang:get({PixelDelta, '$class'})):getPoint(PixelDelta)) - erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), y}))),
+                case (erlang:get({local, ?MODULE, 'N66216', newWidth}) < erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), width})) of
                     true ->
-                    put({local, newWidth}, get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), width}));
+                    erlang:put({local, ?MODULE, 'N66216', newWidth}, erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), width}));
                     false -> ok
                 end,
-                case (get({local, newHeight}) < get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), height})) of
+                case (erlang:get({local, ?MODULE, 'N66216', newHeight}) < erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), height})) of
                     true ->
-                    put({local, newHeight}, get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), height}));
+                    erlang:put({local, ?MODULE, 'N66216', newHeight}, erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), height}));
                     false -> ok
                 end,
-                (fun(Target_N66761) -> (get({Target_N66761, '$class'})):setSize(Target_N66761, get({local, newWidth}), get({local, newHeight})) end)((get({MotionRectangle, '$class'})):getRectangle(MotionRectangle)),
+                (fun(Target_N66761) -> (erlang:get({Target_N66761, '$class'})):setSize(Target_N66761, erlang:get({local, ?MODULE, 'N66216', newWidth}), erlang:get({local, ?MODULE, 'N66216', newHeight})) end)((erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle)),
                 throw({'$return', true});
                 false -> ok
             end
@@ -86,32 +86,32 @@ addPixelDeltaToExistingMotionRectangle(This, PixelDelta) ->
 
 % throws Exception
 addPixelDeltaToAMotionRectangle(This, PixelDelta) ->
-        case (not (get({This, '$class'})):addPixelDeltaToExistingMotionRectangle(This, PixelDelta)) of
+        case (not (erlang:get({This, '$class'})):addPixelDeltaToExistingMotionRectangle(This, PixelDelta)) of
             true ->
-            NewRectangle = 'Rectangle':new((fun(Target_N67011) -> (get({Target_N67011, '$class'})):getX(Target_N67011) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)), (fun(Target_N67035) -> (get({Target_N67035, '$class'})):getY(Target_N67035) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)), 1, 1),
+            NewRectangle = 'Rectangle':new((fun(Target_N67011) -> (erlang:get({Target_N67011, '$class'})):getX(Target_N67011) end)((erlang:get({PixelDelta, '$class'})):getPoint(PixelDelta)), (fun(Target_N67035) -> (erlang:get({Target_N67035, '$class'})):getY(Target_N67035) end)((erlang:get({PixelDelta, '$class'})):getPoint(PixelDelta)), 1, 1),
             MotionRectangle = 'MotionRectangle':new(NewRectangle),
-            (fun(Target_N67138) -> (get({Target_N67138, '$class'})):add(Target_N67138, PixelDelta) end)((get({MotionRectangle, '$class'})):getPixelDeltaVector(MotionRectangle)),
-            (fun(Target_N67177) -> (get({Target_N67177, '$class'})):add(Target_N67177, MotionRectangle) end)((get({This, '$class'})):getVector(This));
+            (fun(Target_N67138) -> (erlang:get({Target_N67138, '$class'})):add(Target_N67138, PixelDelta) end)((erlang:get({MotionRectangle, '$class'})):getPixelDeltaVector(MotionRectangle)),
+            (fun(Target_N67177) -> (erlang:get({Target_N67177, '$class'})):add(Target_N67177, MotionRectangle) end)((erlang:get({This, '$class'})):getVector(This));
             false -> ok
         end.
 
 % throws Exception
 shouldPixelDeltaPartOfMotionRectangle(This, MotionRectangle, PixelDelta) ->
         try
-        put({local, isPixelLeftOfTheRectangle}, false),
-        case (get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), y}) > (fun(Target_N67333) -> (get({Target_N67333, '$class'})):getY(Target_N67333) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta))) of
+        erlang:put({local, ?MODULE, 'N67267', isPixelLeftOfTheRectangle}, false),
+        case (erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), y}) > (fun(Target_N67333) -> (erlang:get({Target_N67333, '$class'})):getY(Target_N67333) end)((erlang:get({PixelDelta, '$class'})):getPoint(PixelDelta))) of
             true ->
             erlang:error({'Exception', "PixelAboveTheRectangle"});
             false -> ok
         end,
-        case (get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), x}) > (fun(Target_N67420) -> (get({Target_N67420, '$class'})):getX(Target_N67420) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta))) of
+        case (erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), x}) > (fun(Target_N67420) -> (erlang:get({Target_N67420, '$class'})):getX(Target_N67420) end)((erlang:get({PixelDelta, '$class'})):getPoint(PixelDelta))) of
             true ->
-            put({local, isPixelLeftOfTheRectangle}, true);
+            erlang:put({local, ?MODULE, 'N67267', isPixelLeftOfTheRectangle}, true);
             false -> ok
         end,
-        case (not get({local, isPixelLeftOfTheRectangle})) of
+        case (not erlang:get({local, ?MODULE, 'N67267', isPixelLeftOfTheRectangle})) of
             true ->
-            throw({'$return', (get({This, '$class'})):isPixelDeltaLikelyPartOfMotionRectangle(This, MotionRectangle, PixelDelta)});
+            throw({'$return', (erlang:get({This, '$class'})):isPixelDeltaLikelyPartOfMotionRectangle(This, MotionRectangle, PixelDelta)});
             false -> ok
         end,
         false
@@ -120,11 +120,11 @@ shouldPixelDeltaPartOfMotionRectangle(This, MotionRectangle, PixelDelta) ->
 % throws Exception
 isPixelDeltaLikelyPartOfMotionRectangle(This, MotionRectangle, PixelDelta) ->
         try
-        MaxX = (get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), x}) + get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), width})),
-        MaxY = (get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), y}) + get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), height})),
-        HorizontalDistance = ((fun(Target_N67793) -> (get({Target_N67793, '$class'})):getX(Target_N67793) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)) - MaxX),
-        VerticalDistance = ((fun(Target_N67853) -> (get({Target_N67853, '$class'})):getY(Target_N67853) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)) - MaxY),
-        case ((HorizontalDistance < get({This, 'MAX_PIXEL_DISTANCE_THRESHOLD'})) andalso (VerticalDistance < get({This, 'MAX_PIXEL_DISTANCE_THRESHOLD'}))) of
+        MaxX = (erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), x}) + erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), width})),
+        MaxY = (erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), y}) + erlang:get({(erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), height})),
+        HorizontalDistance = ((fun(Target_N67793) -> (erlang:get({Target_N67793, '$class'})):getX(Target_N67793) end)((erlang:get({PixelDelta, '$class'})):getPoint(PixelDelta)) - MaxX),
+        VerticalDistance = ((fun(Target_N67853) -> (erlang:get({Target_N67853, '$class'})):getY(Target_N67853) end)((erlang:get({PixelDelta, '$class'})):getPoint(PixelDelta)) - MaxY),
+        case ((HorizontalDistance < erlang:get({This, 'MAX_PIXEL_DISTANCE_THRESHOLD'})) andalso (VerticalDistance < erlang:get({This, 'MAX_PIXEL_DISTANCE_THRESHOLD'}))) of
             true ->
             throw({'$return', true});
             false -> ok

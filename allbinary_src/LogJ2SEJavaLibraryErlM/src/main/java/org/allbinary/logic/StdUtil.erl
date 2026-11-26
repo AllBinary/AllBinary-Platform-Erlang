@@ -22,19 +22,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StdUtil':new()),
+    erlang:put({?MODULE, instance}, 'StdUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EMPTY_VECTOR'}, (get({This, '$class'})):createVector(This)),
-    put({This, 'NULL_TABLE'}, (get({This, '$class'})):createHashtable(This)),
-    put({This, 'NULL_MAP'}, (get({This, '$class'})):createHashMap(This)),
+    erlang:put({This, 'EMPTY_VECTOR'}, (erlang:get({This, '$class'})):createVector(This)),
+    erlang:put({This, 'NULL_TABLE'}, (erlang:get({This, '$class'})):createHashtable(This)),
+    erlang:put({This, 'NULL_MAP'}, (erlang:get({This, '$class'})):createHashMap(This)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,7 +43,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StdUtil', instance)).
+        erlang:get(allbinary_java:static_key('StdUtil', instance)).
 
 createStack(This) ->
         'ABStack':new().

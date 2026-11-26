@@ -28,7 +28,7 @@
 -allbinary_implements(['Runnable']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, activity, undefined),
     ok.
 
@@ -36,27 +36,27 @@ init_fields(This) ->
 new(Activity) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Activity),
     This.
 
 '$init'(This, Activity) ->
     init_fields(This),
-        put({This, activity}, Activity).
+        erlang:put({This, activity}, Activity).
 
 run(This) ->
         try
-            InputMethodManager = (get({get({This, activity}), '$class'})):getSystemService(get({This, activity}), get(allbinary_java:static_key('Context', 'INPUT_METHOD_SERVICE'))),
-            ViewCompositeInterface = get({This, activity}),
+            InputMethodManager = (fun(Target_N66011) -> (erlang:get({Target_N66011, '$class'})):getSystemService(Target_N66011, erlang:get(allbinary_java:static_key('Context', 'INPUT_METHOD_SERVICE'))) end)(erlang:get({This, activity})),
+            ViewCompositeInterface = erlang:get({This, activity}),
             case (ViewCompositeInterface =:= undefined) of
                 true ->
                 'ForcedLogUtil':log("Activity Null", This);
                 false -> ok
             end,
-            View = (get({ViewCompositeInterface, '$class'})):getView(ViewCompositeInterface),
-            (get({InputMethodManager, '$class'})):toggleSoftInputFromWindow(InputMethodManager, (get({View, '$class'})):getWindowToken(View), get(allbinary_java:static_key('InputMethodManager', 'SHOW_FORCED')), 0)
+            View = (erlang:get({ViewCompositeInterface, '$class'})):getView(ViewCompositeInterface),
+            (erlang:get({InputMethodManager, '$class'})):toggleSoftInputFromWindow(InputMethodManager, (erlang:get({View, '$class'})):getWindowToken(View), erlang:get(allbinary_java:static_key('InputMethodManager', 'SHOW_FORCED')), 0)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
+            (fun(Target_N66374) -> (erlang:get({Target_N66374, '$class'})):put(Target_N66374, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 

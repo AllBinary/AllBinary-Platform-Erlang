@@ -39,13 +39,13 @@
 -allbinary_implements(['DomNodeInterface', 'DomDocumentMappingInterface']).
 
 static_init() ->
-    put({?MODULE, 'DEFAULT_PROFILES_PATH'}, "./modules/configs/profiles/"),
-    put({?MODULE, 'DEFAULT_PROFILE_ACTIONS_PATH'}, allbinary_java:string_concat([get(allbinary_java:static_key('GenericProfiles', 'DEFAULT_PROFILES_PATH')), "actions/"])),
-    put({?MODULE, 'DEFAULT_FILE'}, allbinary_java:string_concat([get(allbinary_java:static_key('GenericProfiles', 'DEFAULT_PROFILES_PATH')), "profiles.xml"])),
+    erlang:put({?MODULE, 'DEFAULT_PROFILES_PATH'}, "./modules/configs/profiles/"),
+    erlang:put({?MODULE, 'DEFAULT_PROFILE_ACTIONS_PATH'}, allbinary_java:string_concat([erlang:get(allbinary_java:static_key('GenericProfiles', 'DEFAULT_PROFILES_PATH')), "actions/"])),
+    erlang:put({?MODULE, 'DEFAULT_FILE'}, allbinary_java:string_concat([erlang:get(allbinary_java:static_key('GenericProfiles', 'DEFAULT_PROFILES_PATH')), "profiles.xml"])),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, hashMap, undefined),
     allbinary_java:init_field(This, profilesDefaultListModelHelper, undefined),
     allbinary_java:init_field(This, fileName, undefined),
@@ -55,102 +55,102 @@ init_fields(This) ->
 new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FileName),
     This.
 
 '$init'(This, FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
     init_fields(This),
-        put({This, fileName}, FileName),
-        put({This, profilesDefaultListModelHelper}, 'DefaultListModelHelper':new()),
-        put({This, hashMap}, (fun(Target_N66550) -> (get({Target_N66550, '$class'})):createHashMap(Target_N66550) end)('StdUtil':getInstance())),
-        case (fun(Target_N66579) -> (get({Target_N66579, '$class'})):isFile(Target_N66579) end)('JavaFile':new(FileName)) of
+        erlang:put({This, fileName}, FileName),
+        erlang:put({This, profilesDefaultListModelHelper}, 'DefaultListModelHelper':new()),
+        erlang:put({This, hashMap}, (fun(Target_N66550) -> (erlang:get({Target_N66550, '$class'})):createHashMap(Target_N66550) end)('StdUtil':getInstance())),
+        case (fun(Target_N66579) -> (erlang:get({Target_N66579, '$class'})):isFile(Target_N66579) end)('JavaFile':new(FileName)) of
             true ->
             Bytes = array:new(100000, {default, 0}),
             IdFile = 'FileInputStream':new(FileName),
-            Length = (get({IdFile, '$class'})):read(IdFile, Bytes),
+            Length = (erlang:get({IdFile, '$class'})):read(IdFile, Bytes),
             Data = allbinary_java:to_string(Bytes),
             EndIndex = allbinary_java:last_index_of(Data, $>),
             Document = 'DomDocumentHelper':create(string:slice(Data, 0, ((EndIndex + 1)) - (0))),
-            NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get(allbinary_java:static_key('GenericProfilesData', 'NAME'))),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Profiles Specified: ", (get({NodeList, '$class'})):getLength(NodeList)]), This, "Contructor"),
+            NodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get(allbinary_java:static_key('GenericProfilesData', 'NAME'))),
+            (fun(Target_N67066) -> (erlang:get({Target_N67066, '$class'})):putF(Target_N67066, allbinary_java:string_concat(["Number Of Profiles Specified: ", (erlang:get({NodeList, '$class'})):getLength(NodeList)]), This, "Contructor") end)(erlang:get({This, logUtil})),
             case (NodeList =/= undefined) of
                 true ->
-                (get({This, '$class'})):initProfiles(This, (get({NodeList, '$class'})):item(NodeList, 0));
+                (erlang:get({This, '$class'})):initProfiles(This, (erlang:get({NodeList, '$class'})):item(NodeList, 0));
                 false ->
-                erlang:error({'Exception', allbinary_java:string_concat([get(allbinary_java:static_key('GenericProfileActionData', 'NAME')), " Name Node Node Children"])})
+                erlang:error({'Exception', allbinary_java:string_concat([erlang:get(allbinary_java:static_key('GenericProfileActionData', 'NAME')), " Name Node Node Children"])})
             end,
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat(["Loaded: ", (get({get({This, hashMap}), '$class'})):size(get({This, hashMap}))]), " Configuration Profile Actions"]), This, "Contructor");
+            (fun(Target_N67243) -> (erlang:get({Target_N67243, '$class'})):putF(Target_N67243, allbinary_java:string_concat([allbinary_java:string_concat(["Loaded: ", (fun(Target_N67275) -> (erlang:get({Target_N67275, '$class'})):size(Target_N67275) end)(erlang:get({This, hashMap}))]), " Configuration Profile Actions"]), This, "Contructor") end)(erlang:get({This, logUtil}));
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["No Generic Profile: ", FileName]), This, "Contructor")
+            (fun(Target_N66618) -> (erlang:get({Target_N66618, '$class'})):putF(Target_N66618, allbinary_java:string_concat(["No Generic Profile: ", FileName]), This, "Contructor") end)(erlang:get({This, logUtil}))
         end,
-        (fun(Target_N67316) -> (get({Target_N67316, '$class'})):initDefaultModelList(Target_N67316) end)((get({This, '$class'})):getDefaultListModelHelper(This)).
+        (fun(Target_N67316) -> (erlang:get({Target_N67316, '$class'})):initDefaultModelList(Target_N67316) end)((erlang:get({This, '$class'})):getDefaultListModelHelper(This)).
 
 % throws Exception
 initProfiles(This, Node) ->
-        NodeList = (get({Node, '$class'})):getChildNodes(Node),
+        NodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
         lists:foreach(fun(Index) ->
-            ProfileNameNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N67501) -> (get({Target_N67501, '$class'})):compareTo(Target_N67501, get(allbinary_java:static_key('GenericProfileData', 'NAME'))) end)((get({ProfileNameNode, '$class'})):getNodeName(ProfileNameNode)) =:= 0) of
+            ProfileNameNode = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            case ((fun(Target_N67501) -> (erlang:get({Target_N67501, '$class'})):compareTo(Target_N67501, erlang:get(allbinary_java:static_key('GenericProfileData', 'NAME'))) end)((erlang:get({ProfileNameNode, '$class'})):getNodeName(ProfileNameNode)) =:= 0) of
                 true ->
                 GenericProfile = 'GenericProfile':new(ProfileNameNode),
-                (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), (get({GenericProfile, '$class'})):getName(GenericProfile), GenericProfile),
-                (fun(Target_N67657) -> (get({Target_N67657, '$class'})):add(Target_N67657, (get({GenericProfile, '$class'})):getName(GenericProfile)) end)((get({This, '$class'})):getDefaultListModelHelper(This));
+                (fun(Target_N67607) -> (erlang:get({Target_N67607, '$class'})):put(Target_N67607, (erlang:get({GenericProfile, '$class'})):getName(GenericProfile), GenericProfile) end)(erlang:get({This, hashMap})),
+                (fun(Target_N67657) -> (erlang:get({Target_N67657, '$class'})):add(Target_N67657, (erlang:get({GenericProfile, '$class'})):getName(GenericProfile)) end)((erlang:get({This, '$class'})):getDefaultListModelHelper(This));
                 false -> ok
             end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)).
+        end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1)).
 
 getDefaultListModelHelper(This) ->
-        get({This, profilesDefaultListModelHelper}).
+        erlang:get({This, profilesDefaultListModelHelper}).
 
 % throws Exception
 get(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        GenericProfile = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), Name),
+        GenericProfile = (fun(Target_N67888) -> (erlang:get({Target_N67888, '$class'})):get(Target_N67888, Name) end)(erlang:get({This, hashMap})),
         case (GenericProfile =:= undefined) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["No Generic Profile Named: ", Name]), " availability was: "]), get({This, hashMap})]), This, get({CommonStrings, 'GET'}));
+            (fun(Target_N68020) -> (erlang:get({Target_N68020, '$class'})):putF(Target_N68020, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["No Generic Profile Named: ", Name]), " availability was: "]), erlang:get({This, hashMap})]), This, erlang:get({CommonStrings, 'GET'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         GenericProfile.
 
 % throws Exception
 add(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), Name, 'GenericProfile':new(Name)),
-        (fun(Target_N68240) -> (get({Target_N68240, '$class'})):add(Target_N68240, Name) end)((get({This, '$class'})):getDefaultListModelHelper(This)),
-        (fun(Target_N68274) -> (get({Target_N68274, '$class'})):initDefaultModelList(Target_N68274) end)((get({This, '$class'})):getDefaultListModelHelper(This)),
-        (get({This, '$class'})):save(This).
+        (fun(Target_N68183) -> (erlang:get({Target_N68183, '$class'})):put(Target_N68183, Name, 'GenericProfile':new(Name)) end)(erlang:get({This, hashMap})),
+        (fun(Target_N68240) -> (erlang:get({Target_N68240, '$class'})):add(Target_N68240, Name) end)((erlang:get({This, '$class'})):getDefaultListModelHelper(This)),
+        (fun(Target_N68274) -> (erlang:get({Target_N68274, '$class'})):initDefaultModelList(Target_N68274) end)((erlang:get({This, '$class'})):getDefaultListModelHelper(This)),
+        (erlang:get({This, '$class'})):save(This).
 
 % throws Exception
 remove(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, hashMap}), '$class'})):remove(get({This, hashMap}), Name),
-        (fun(Target_N68402) -> (get({Target_N68402, '$class'})):remove(Target_N68402, Name) end)((get({This, '$class'})):getDefaultListModelHelper(This)),
-        (fun(Target_N68436) -> (get({Target_N68436, '$class'})):initDefaultModelList(Target_N68436) end)((get({This, '$class'})):getDefaultListModelHelper(This)),
-        (get({This, '$class'})):save(This).
+        (fun(Target_N68368) -> (erlang:get({Target_N68368, '$class'})):remove(Target_N68368, Name) end)(erlang:get({This, hashMap})),
+        (fun(Target_N68402) -> (erlang:get({Target_N68402, '$class'})):remove(Target_N68402, Name) end)((erlang:get({This, '$class'})):getDefaultListModelHelper(This)),
+        (fun(Target_N68436) -> (erlang:get({Target_N68436, '$class'})):initDefaultModelList(Target_N68436) end)((erlang:get({This, '$class'})):getDefaultListModelHelper(This)),
+        (erlang:get({This, '$class'})):save(This).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('GenericProfilesData', 'NAME'))),
-        Set = (get({get({This, hashMap}), '$class'})):keySet(get({This, hashMap})),
-        NameArray = (get({Set, '$class'})):toArray(Set),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('GenericProfilesData', 'NAME'))),
+        Set = (fun(Target_N68600) -> (erlang:get({Target_N68600, '$class'})):keySet(Target_N68600) end)(erlang:get({This, hashMap})),
+        NameArray = (erlang:get({Set, '$class'})):toArray(Set),
         Size = array:size(NameArray),
         lists:foreach(fun(Index) ->
-            GenericProfile = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), array:get(Index, NameArray)),
-            (get({Node, '$class'})):appendChild(Node, (get({GenericProfile, '$class'})):toXmlNode(GenericProfile, Document))
+            GenericProfile = (fun(Target_N68758) -> (erlang:get({Target_N68758, '$class'})):get(Target_N68758, array:get(Index, NameArray)) end)(erlang:get({This, hashMap})),
+            (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({GenericProfile, '$class'})):toXmlNode(GenericProfile, Document))
         end, lists:seq(0, Size - 1)),
         Node.
 
 % throws Exception
 toXmlDoc(This) ->
         Document = 'DomDocumentHelper':create(),
-        Node = (get({This, '$class'})):toXmlNode(This, Document),
-        (get({Document, '$class'})):appendChild(Document, Node),
+        Node = (erlang:get({This, '$class'})):toXmlNode(This, Document),
+        (erlang:get({Document, '$class'})):appendChild(Document, Node),
         Document.
 
 % throws Exception
 save(This) ->
-        IdFile = 'FileOutputStream':new(get({This, fileName})),
+        IdFile = 'FileOutputStream':new(erlang:get({This, fileName})),
         IdOutData = 'DataOutputStream':new(IdFile),
-        DocumentString = 'XmlDocumentHelper':toString((get({This, '$class'})):toXmlDoc(This)),
-        (get({IdOutData, '$class'})):writeBytes(IdOutData, DocumentString).
+        DocumentString = 'XmlDocumentHelper':toString((erlang:get({This, '$class'})):toXmlDoc(This)),
+        (erlang:get({IdOutData, '$class'})):writeBytes(IdOutData, DocumentString).
 

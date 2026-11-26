@@ -21,28 +21,28 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, 'ORIENTATION_SENSOR_INPUT'}, "Orientation Sensor Input"),
-    put({This, 'ORIENTATION_TYPE'}, "Orientation Type"),
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, 'ORIENTATION_SENSOR_INPUT'}, "Orientation Sensor Input"),
+    erlang:put({This, 'ORIENTATION_TYPE'}, "Orientation Type"),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('AllBinarySensorManager', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('AllBinarySensorManager', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('AllBinarySensorManager', instance), 'AllBinarySensorManager':new());
+            erlang:put(allbinary_java:static_key('AllBinarySensorManager', instance), 'AllBinarySensorManager':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('AllBinarySensorManager', instance)).
+        erlang:get(allbinary_java:static_key('AllBinarySensorManager', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,7 +54,7 @@ init(This) ->
         ok.
 
 getSensorNamesList(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 
 shutdown(This) ->
         ok.

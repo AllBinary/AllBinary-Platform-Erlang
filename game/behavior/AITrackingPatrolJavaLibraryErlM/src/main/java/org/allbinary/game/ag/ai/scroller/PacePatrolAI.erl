@@ -43,85 +43,85 @@
 init_fields(This) ->
     allbinary_java:init_field(This, trackingList, undefined),
     allbinary_java:init_field(This, firingDistance, 0),
-    put({This, isFollowLimitedByTerrain}, false),
+    erlang:put({This, isFollowLimitedByTerrain}, false),
     ok.
 
 
 new(Hashtable, OwnerLayerInterface, GameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, Hashtable, OwnerLayerInterface, GameInput) ->
         'BasePatrolAI':'$init'(This, Hashtable, OwnerLayerInterface, GameInput),
         init_fields(This),
-        (fun(Target_N66223) -> (get({Target_N66223, '$class'})):addListenerInterface(Target_N66223, This) end)('TrackingEventHandler':getInstance()),
-        put({This, trackingList}, 'BasicArrayListD':new()).
+        (fun(Target_N66223) -> (erlang:get({Target_N66223, '$class'})):addListenerInterface(Target_N66223, This) end)('TrackingEventHandler':getInstance()),
+        erlang:put({This, trackingList}, 'BasicArrayListD':new()).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        (get({This, '$class'})):update(This),
-        Direction = (get({This, '$class'})):setFiringDirectionForTargetIfInRange(This),
+        (erlang:get({This, '$class'})):update(This),
+        Direction = (erlang:get({This, '$class'})):setFiringDirectionForTargetIfInRange(This),
         DirectionFactory = 'DirectionFactory':getInstance(),
-        case (Direction =:= get({DirectionFactory, 'LEFT'})) of
+        case (Direction =:= erlang:get({DirectionFactory, 'LEFT'})) of
             true ->
-            case ((get({This, lastKeyDirection}) =/= get({This, keyDirection})) orelse (not get({This, isFollowLimitedByTerrain}))) of
+            case ((erlang:get({This, lastKeyDirection}) =/= erlang:get({This, keyDirection})) orelse (not erlang:get({This, isFollowLimitedByTerrain}))) of
                 true ->
-                'BasePatrolAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'LEFT')));
+                'BasePatrolAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'LEFT')));
                 false -> ok
             end,
-            put({This, keyDirection}, get(allbinary_java:static_key('Canvas', 'LEFT'))),
-            put({This, lastKeyDirection}, get({This, keyDirection})),
-            put({This, xTotalDistance}, 0),
-            'BasePatrolAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1')));
+            erlang:put({This, keyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))),
+            erlang:put({This, lastKeyDirection}, erlang:get({This, keyDirection})),
+            erlang:put({This, xTotalDistance}, 0),
+            'BasePatrolAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1')));
             false ->
-            case (Direction =:= get({DirectionFactory, 'RIGHT'})) of
+            case (Direction =:= erlang:get({DirectionFactory, 'RIGHT'})) of
             true ->
-            case ((get({This, lastKeyDirection}) =/= get({This, keyDirection})) orelse (not get({This, isFollowLimitedByTerrain}))) of
+            case ((erlang:get({This, lastKeyDirection}) =/= erlang:get({This, keyDirection})) orelse (not erlang:get({This, isFollowLimitedByTerrain}))) of
                 true ->
-                'BasePatrolAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'RIGHT')));
+                'BasePatrolAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')));
                 false -> ok
             end,
-            put({This, keyDirection}, get(allbinary_java:static_key('Canvas', 'RIGHT'))),
-            put({This, lastKeyDirection}, get({This, keyDirection})),
-            put({This, xTotalDistance}, 0),
-            'BasePatrolAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1')));
+            erlang:put({This, keyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))),
+            erlang:put({This, lastKeyDirection}, erlang:get({This, keyDirection})),
+            erlang:put({This, xTotalDistance}, 0),
+            'BasePatrolAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1')));
             false ->
-            'BasePatrolAI':processKeyAI(This, get({This, keyDirection}))
+            'BasePatrolAI':processKeyAI(This, erlang:get({This, keyDirection}))
         end
         end.
 
 setFiringDirectionForTargetIfInRange(This) ->
         DirectionFactory = 'DirectionFactory':getInstance(),
-        OwnerLayerInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        put({local, direction}, get({DirectionFactory, 'NOT_BORDERED_WITH'})),
-        put({local, lastTrackingEvent}, undefined),
-        put({local, lastTrackingLayerInterface}, undefined),
-        put({local, directionCompositeInterface}, undefined),
-        Size = (get({get({This, trackingList}), '$class'})):size(get({This, trackingList})),
+        OwnerLayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        erlang:put({local, ?MODULE, 'N67137', direction}, erlang:get({DirectionFactory, 'NOT_BORDERED_WITH'})),
+        erlang:put({local, ?MODULE, 'N67137', lastTrackingEvent}, undefined),
+        erlang:put({local, ?MODULE, 'N67137', lastTrackingLayerInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N67137', directionCompositeInterface}, undefined),
+        Size = (fun(Target_N67382) -> (erlang:get({Target_N67382, '$class'})):size(Target_N67382) end)(erlang:get({This, trackingList})),
         lists:foreach(fun(Index) ->
-            put({local, lastTrackingEvent}, (get({get({This, trackingList}), '$class'})):get(get({This, trackingList}), 0)),
-            put({local, lastTrackingLayerInterface}, (get({get({local, lastTrackingEvent}), '$class'})):getLayerInterface(get({local, lastTrackingEvent}))),
-            X = (get({get({local, lastTrackingLayerInterface}), '$class'})):getXP(get({local, lastTrackingLayerInterface})),
-            Y = (get({get({local, lastTrackingLayerInterface}), '$class'})):getYP(get({local, lastTrackingLayerInterface})),
-            YDistance = (((get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) - Y) - (get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface)),
-            XDistance = (((get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) - X) - (get({OwnerLayerInterface, '$class'})):getWidth(OwnerLayerInterface)),
+            erlang:put({local, ?MODULE, 'N67137', lastTrackingEvent}, (fun(Target_N67439) -> (erlang:get({Target_N67439, '$class'})):get(Target_N67439, 0) end)(erlang:get({This, trackingList}))),
+            erlang:put({local, ?MODULE, 'N67137', lastTrackingLayerInterface}, (fun(Target_N67491) -> (erlang:get({Target_N67491, '$class'})):getLayerInterface(Target_N67491) end)(erlang:get({local, ?MODULE, 'N67137', lastTrackingEvent}))),
+            X = (fun(Target_N67520) -> (erlang:get({Target_N67520, '$class'})):getXP(Target_N67520) end)(erlang:get({local, ?MODULE, 'N67137', lastTrackingLayerInterface})),
+            Y = (fun(Target_N67559) -> (erlang:get({Target_N67559, '$class'})):getYP(Target_N67559) end)(erlang:get({local, ?MODULE, 'N67137', lastTrackingLayerInterface})),
+            YDistance = (((erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) - Y) - (erlang:get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface)),
+            XDistance = (((erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) - X) - (erlang:get({OwnerLayerInterface, '$class'})):getWidth(OwnerLayerInterface)),
             AbsXDistance = erlang:abs(XDistance),
             AbsYDistance = erlang:abs(YDistance),
             case (AbsYDistance =< 100) of
                 true ->
-                case (AbsXDistance < ((get({This, '$class'})):getFiringDistance(This) div 2)) of
+                case (AbsXDistance < ((erlang:get({This, '$class'})):getFiringDistance(This) div 2)) of
                     true ->
-                    put({local, directionCompositeInterface}, (get({This, '$class'})):getOwnerLayerInterface(This)),
-                    case ((XDistance < 0) andalso ((get({get({local, directionCompositeInterface}), '$class'})):getDirection(get({local, directionCompositeInterface})) =:= get({DirectionFactory, 'RIGHT'}))) of
+                    erlang:put({local, ?MODULE, 'N67137', directionCompositeInterface}, (erlang:get({This, '$class'})):getOwnerLayerInterface(This)),
+                    case ((XDistance < 0) andalso ((fun(Target_N67968) -> (erlang:get({Target_N67968, '$class'})):getDirection(Target_N67968) end)(erlang:get({local, ?MODULE, 'N67137', directionCompositeInterface})) =:= erlang:get({DirectionFactory, 'RIGHT'}))) of
                         true ->
-                        put({local, direction}, get({DirectionFactory, 'RIGHT'}));
+                        erlang:put({local, ?MODULE, 'N67137', direction}, erlang:get({DirectionFactory, 'RIGHT'}));
                         false ->
-                        case ((XDistance > 0) andalso ((get({get({local, directionCompositeInterface}), '$class'})):getDirection(get({local, directionCompositeInterface})) =:= get({DirectionFactory, 'LEFT'}))) of
+                        case ((XDistance > 0) andalso ((fun(Target_N68030) -> (erlang:get({Target_N68030, '$class'})):getDirection(Target_N68030) end)(erlang:get({local, ?MODULE, 'N67137', directionCompositeInterface})) =:= erlang:get({DirectionFactory, 'LEFT'}))) of
                         true ->
-                        put({local, direction}, get({DirectionFactory, 'LEFT'}));
+                        erlang:put({local, ?MODULE, 'N67137', direction}, erlang:get({DirectionFactory, 'LEFT'}));
                         false -> ok
                     end
                     end;
@@ -130,23 +130,23 @@ setFiringDirectionForTargetIfInRange(This) ->
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        get({local, direction}).
+        erlang:get({local, ?MODULE, 'N67137', direction}).
 
 disable(This) ->
         ok.
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onMovement(This, TrackingEvent) ->
-        (get({get({This, trackingList}), '$class'})):clear(get({This, trackingList})),
-        (get({get({This, trackingList}), '$class'})):add(get({This, trackingList}), TrackingEvent).
+        (fun(Target_N68420) -> (erlang:get({Target_N68420, '$class'})):clear(Target_N68420) end)(erlang:get({This, trackingList})),
+        (fun(Target_N68443) -> (erlang:get({Target_N68443, '$class'})):add(Target_N68443, TrackingEvent) end)(erlang:get({This, trackingList})).
 
 getFiringDistance(This) ->
-        get({This, firingDistance}).
+        erlang:get({This, firingDistance}).
 
 setFiringDistance(This, FiringDistance) when is_integer(FiringDistance) ->
-        put({This, firingDistance}, FiringDistance);
+        erlang:put({This, firingDistance}, FiringDistance);
 setFiringDistance(This, Argument1) ->
     'BasePatrolAI':setFiringDistance(This, Argument1).
 

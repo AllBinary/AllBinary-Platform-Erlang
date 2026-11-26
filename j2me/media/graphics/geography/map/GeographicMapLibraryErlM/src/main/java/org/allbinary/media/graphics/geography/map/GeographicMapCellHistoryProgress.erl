@@ -23,41 +23,41 @@
     apply('GeographicMapCellHistoryProgressBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, totalVisitedArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
-    put({This, geographicMapCellHistoryArray}, get(allbinary_java:static_key('GeographicMapCellHistory', 'NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY'))),
+    erlang:put({This, totalVisitedArray}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
+    erlang:put({This, geographicMapCellHistoryArray}, erlang:get(allbinary_java:static_key('GeographicMapCellHistory', 'NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY'))),
     ok.
 
 
 new(GeographicMapCellHistoryArray) when (is_tuple(GeographicMapCellHistoryArray) orelse GeographicMapCellHistoryArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapCellHistoryArray),
     This.
 
 '$init'(This, GeographicMapCellHistoryArray) when (is_tuple(GeographicMapCellHistoryArray) orelse GeographicMapCellHistoryArray =:= undefined) ->
     'GeographicMapCellHistoryProgressBase':'$init'(This),
     init_fields(This),
-        put({This, geographicMapCellHistoryArray}, GeographicMapCellHistoryArray),
-        (get({This, '$class'})):init(This).
+        erlang:put({This, geographicMapCellHistoryArray}, GeographicMapCellHistoryArray),
+        (erlang:get({This, '$class'})):init(This).
 
 init(This) ->
-        put({This, totalVisitedArray}, array:new(array:size(get({This, geographicMapCellHistoryArray})), {default, 0})).
+        erlang:put({This, totalVisitedArray}, array:new(array:size(erlang:get({This, geographicMapCellHistoryArray})), {default, 0})).
 
 isAnyProgress(This) ->
-        put({local, isProgressing}, false),
-        Size = array:size(get({This, geographicMapCellHistoryArray})),
-        put({local, currentTotalVisited}, 0),
-        put({local, totalVisited}, 0),
+        erlang:put({local, ?MODULE, 'N65926', isProgressing}, false),
+        Size = array:size(erlang:get({This, geographicMapCellHistoryArray})),
+        erlang:put({local, ?MODULE, 'N65926', currentTotalVisited}, 0),
+        erlang:put({local, ?MODULE, 'N65926', totalVisited}, 0),
         lists:foreach(fun(Index) ->
-            put({local, totalVisited}, (fun(Target_N66072) -> (get({Target_N66072, '$class'})):getTotalVisited(Target_N66072) end)(array:get(Index, get({This, geographicMapCellHistoryArray})))),
-            put({local, currentTotalVisited}, array:get(Index, get({This, totalVisitedArray}))),
-            case (get({local, currentTotalVisited}) < get({local, totalVisited})) of
+            erlang:put({local, ?MODULE, 'N65926', totalVisited}, (fun(Target_N66072) -> (erlang:get({Target_N66072, '$class'})):getTotalVisited(Target_N66072) end)(array:get(Index, erlang:get({This, geographicMapCellHistoryArray})))),
+            erlang:put({local, ?MODULE, 'N65926', currentTotalVisited}, array:get(Index, erlang:get({This, totalVisitedArray}))),
+            case (erlang:get({local, ?MODULE, 'N65926', currentTotalVisited}) < erlang:get({local, ?MODULE, 'N65926', totalVisited})) of
                 true ->
-                put({local, isProgressing}, true),
-                put({This, totalVisitedArray}, array:set(Index, get({local, totalVisited}), get({This, totalVisitedArray})));
+                erlang:put({local, ?MODULE, 'N65926', isProgressing}, true),
+                erlang:put({This, totalVisitedArray}, array:set(Index, erlang:get({local, ?MODULE, 'N65926', totalVisited}), erlang:get({This, totalVisitedArray})));
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        get({local, isProgressing}).
+        erlang:get({local, ?MODULE, 'N65926', isProgressing}).
 

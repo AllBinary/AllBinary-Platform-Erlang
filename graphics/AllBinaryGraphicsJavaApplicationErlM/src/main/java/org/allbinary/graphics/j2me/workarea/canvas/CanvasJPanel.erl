@@ -71,19 +71,19 @@
     apply('JPanel', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, frame}, 0),
-    put({?MODULE, gridColor}, 'Color':new((fun(Target_N67343) -> (get({Target_N67343, '$class'})):intValue(Target_N67343) end)(get({'BasicColorFactory':getInstance(), 'WHITE'})))),
-    put({?MODULE, backgroundColor}, 'Color':new((fun(Target_N67428) -> (get({Target_N67428, '$class'})):intValue(Target_N67428) end)(get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'})))),
+    erlang:put({?MODULE, frame}, 0),
+    erlang:put({?MODULE, gridColor}, 'Color':new((fun(Target_N67343) -> (erlang:get({Target_N67343, '$class'})):intValue(Target_N67343) end)(erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})))),
+    erlang:put({?MODULE, backgroundColor}, 'Color':new((fun(Target_N67428) -> (erlang:get({Target_N67428, '$class'})):intValue(Target_N67428) end)(erlang:get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'})))),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, guiLog}, 'GuiLog':getInstance()),
-    put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
-    put({This, selectedTool}, undefined),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, guiLog}, 'GuiLog':getInstance()),
+    erlang:put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
+    erlang:put({This, selectedTool}, undefined),
     allbinary_java:init_field(This, graphicItemHashMap, undefined),
     allbinary_java:init_field(This, canvasDimension, undefined),
-    put({This, angle}, 0.0),
+    erlang:put({This, angle}, 0.0),
     allbinary_java:init_field(This, canvasTreeNode, undefined),
     allbinary_java:init_field(This, frameLabel, undefined),
     allbinary_java:init_field(This, workAreaJTreeJPanel, undefined),
@@ -94,24 +94,24 @@ init_fields(This) ->
 new(WorkAreaJTreeJPanel, Dimension, X, Y) when is_integer(X), is_integer(Y) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, WorkAreaJTreeJPanel, Dimension, X, Y),
     This.
 
 '$init'(This, WorkAreaJTreeJPanel, Dimension, X, Y) when is_integer(X), is_integer(Y) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        put({This, grid}, 'Grid':new()),
+        erlang:put({This, grid}, 'Grid':new()),
         try
-            put({This, workAreaJTreeJPanel}, WorkAreaJTreeJPanel),
-            (get({This, '$class'})):initComponents(This),
-            (get({This, '$class'})):initMyComponents(This),
-            (get({This, '$class'})):setSize(This, Dimension),
-            (get({This, '$class'})):setCanvasSize(This, X, Y)
+            erlang:put({This, workAreaJTreeJPanel}, WorkAreaJTreeJPanel),
+            (erlang:get({This, '$class'})):initComponents(This),
+            (erlang:get({This, '$class'})):initMyComponents(This),
+            (erlang:get({This, '$class'})):setSize(This, Dimension),
+            (erlang:get({This, '$class'})):setCanvasSize(This, X, Y)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case 'LOGGING':contains(get(allbinary_java:static_key('LOGGING', 'GRAPHICSCREATION'))) of
+            case 'LOGGING':contains(erlang:get(allbinary_java:static_key('LOGGING', 'GRAPHICSCREATION'))) of
                 true ->
-                (get({get({This, guiLog}), '$class'})):put(get({This, guiLog}), "Constructor Error", This, "contructor", E);
+                (fun(Target_N67735) -> (erlang:get({Target_N67735, '$class'})):put(Target_N67735, "Constructor Error", This, "contructor", E) end)(erlang:get({This, guiLog}));
                 false -> ok
             end
         end.
@@ -119,108 +119,108 @@ new(WorkAreaJTreeJPanel, Dimension, X, Y) when is_integer(X), is_integer(Y) ->
 new(WorkAreaJTreeJPanel, Dimension, CanvasDom) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, WorkAreaJTreeJPanel, Dimension, CanvasDom),
     This.
 
 '$init'(This, WorkAreaJTreeJPanel, Dimension, CanvasDom) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        put({This, grid}, 'Grid':new((get({CanvasDom, '$class'})):getGrid(CanvasDom))),
+        erlang:put({This, grid}, 'Grid':new((erlang:get({CanvasDom, '$class'})):getGrid(CanvasDom))),
         try
-            put({This, workAreaJTreeJPanel}, WorkAreaJTreeJPanel),
-            (get({This, '$class'})):initComponents(This),
-            (get({This, '$class'})):initMyComponents(This),
-            (get({This, '$class'})):setSize(This, Dimension),
-            (get({This, '$class'})):setCanvasSize(This, (fun(Target_N68045) -> (get({Target_N68045, '$class'})):getWidth(Target_N68045) end)((get({CanvasDom, '$class'})):getDimension(CanvasDom)), (fun(Target_N68069) -> (get({Target_N68069, '$class'})):getHeight(Target_N68069) end)((get({CanvasDom, '$class'})):getDimension(CanvasDom))),
-            put({This, graphicItemHashMap}, (get({CanvasDom, '$class'})):getGraphicItemHashMap(CanvasDom)),
-            GraphicItemArray = (fun(Target_N68150) -> (get({Target_N68150, '$class'})):toArray(Target_N68150) end)((get({get({This, graphicItemHashMap}), '$class'})):keySet(get({This, graphicItemHashMap}))),
+            erlang:put({This, workAreaJTreeJPanel}, WorkAreaJTreeJPanel),
+            (erlang:get({This, '$class'})):initComponents(This),
+            (erlang:get({This, '$class'})):initMyComponents(This),
+            (erlang:get({This, '$class'})):setSize(This, Dimension),
+            (erlang:get({This, '$class'})):setCanvasSize(This, (fun(Target_N68045) -> (erlang:get({Target_N68045, '$class'})):getWidth(Target_N68045) end)((erlang:get({CanvasDom, '$class'})):getDimension(CanvasDom)), (fun(Target_N68069) -> (erlang:get({Target_N68069, '$class'})):getHeight(Target_N68069) end)((erlang:get({CanvasDom, '$class'})):getDimension(CanvasDom))),
+            erlang:put({This, graphicItemHashMap}, (erlang:get({CanvasDom, '$class'})):getGraphicItemHashMap(CanvasDom)),
+            GraphicItemArray = (fun(Target_N68150) -> (erlang:get({Target_N68150, '$class'})):toArray(Target_N68150) end)((fun(Target_N68157) -> (erlang:get({Target_N68157, '$class'})):keySet(Target_N68157) end)(erlang:get({This, graphicItemHashMap}))),
             Size = array:size(GraphicItemArray),
             lists:foreach(fun(Index) ->
                 GraphicItemTreeNode = array:get(Index, GraphicItemArray),
-                (get({get({This, canvasTreeNode}), '$class'})):add(get({This, canvasTreeNode}), GraphicItemTreeNode)
+                (fun(Target_N68314) -> (erlang:get({Target_N68314, '$class'})):add(Target_N68314, GraphicItemTreeNode) end)(erlang:get({This, canvasTreeNode}))
             end, lists:seq(0, Size - 1)),
-            (get({This, '$class'})):repaint(This),
-            (get({This, '$class'})):setAngle(This, (get({CanvasDom, '$class'})):getAngle(CanvasDom)),
-            (get({get({This, workAreaJTreeJPanel}), '$class'})):updateTree(get({This, workAreaJTreeJPanel})),
-            (get({get({This, workAreaJTreeJPanel}), '$class'})):expand(get({This, workAreaJTreeJPanel})),
-            (get({get({This, workAreaJTreeJPanel}), '$class'})):repaint(get({This, workAreaJTreeJPanel}))
+            (erlang:get({This, '$class'})):repaint(This),
+            (erlang:get({This, '$class'})):setAngle(This, (erlang:get({CanvasDom, '$class'})):getAngle(CanvasDom)),
+            (fun(Target_N68463) -> (erlang:get({Target_N68463, '$class'})):updateTree(Target_N68463) end)(erlang:get({This, workAreaJTreeJPanel})),
+            (fun(Target_N68486) -> (erlang:get({Target_N68486, '$class'})):expand(Target_N68486) end)(erlang:get({This, workAreaJTreeJPanel})),
+            (fun(Target_N68509) -> (erlang:get({Target_N68509, '$class'})):repaint(Target_N68509) end)(erlang:get({This, workAreaJTreeJPanel}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case 'LOGGING':contains(get(allbinary_java:static_key('LOGGING', 'GRAPHICSCREATION'))) of
+            case 'LOGGING':contains(erlang:get(allbinary_java:static_key('LOGGING', 'GRAPHICSCREATION'))) of
                 true ->
-                (get({get({This, guiLog}), '$class'})):put(get({This, guiLog}), "Constructor Error", This, "contructor", E);
+                (fun(Target_N68587) -> (erlang:get({Target_N68587, '$class'})):put(Target_N68587, "Constructor Error", This, "contructor", E) end)(erlang:get({This, guiLog}));
                 false -> ok
             end
         end.
 
 % throws Exception
 initMyComponents(This) ->
-        put({This, frameLabel}, 'CanvasTreeLabel':new(allbinary_java:string_concat(["FrameLabel", (fun(Target_N68769) -> (get({Target_N68769, '$class'})):toString(Target_N68769) end)(get(allbinary_java:static_key('CanvasJPanel', frame)))]))),
-        put({This, canvasTreeNode}, 'DefaultMutableTreeNode':new(get({This, frameLabel}))),
-        put(allbinary_java:static_key('CanvasJPanel', frame), get(allbinary_java:static_key('CanvasJPanel', frame)) + 1),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):add(get({This, workAreaJTreeJPanel}), (get({This, '$class'})):getTreeNode(This)),
-        put({This, graphicItemHashMap}, (fun(Target_N68939) -> (get({Target_N68939, '$class'})):createHashMap(Target_N68939) end)('StdUtil':getInstance())),
-        put({get({This, grid}), grid}, (fun(Target_N68991) -> (get({Target_N68991, '$class'})):createXY(Target_N68991, 0, 0) end)('PointFactory':getInstance())),
-        (get({This, '$class'})):setCanvasDimension(This, 'IntegerDimension':new(0, 0)),
-        put({This, selectedTool}, undefined),
-        (get({This, '$class'})):addKeyListener(This, This),
-        (get({This, '$class'})):addMouseListener(This, This),
-        (get({This, '$class'})):addMouseMotionListener(This, This),
+        erlang:put({This, frameLabel}, 'CanvasTreeLabel':new(allbinary_java:string_concat(["FrameLabel", (fun(Target_N68769) -> (erlang:get({Target_N68769, '$class'})):toString(Target_N68769) end)(erlang:get(allbinary_java:static_key('CanvasJPanel', frame)))]))),
+        erlang:put({This, canvasTreeNode}, 'DefaultMutableTreeNode':new(erlang:get({This, frameLabel}))),
+        erlang:put(allbinary_java:static_key('CanvasJPanel', frame), erlang:get(allbinary_java:static_key('CanvasJPanel', frame)) + 1),
+        (fun(Target_N68887) -> (erlang:get({Target_N68887, '$class'})):add(Target_N68887, (erlang:get({This, '$class'})):getTreeNode(This)) end)(erlang:get({This, workAreaJTreeJPanel})),
+        erlang:put({This, graphicItemHashMap}, (fun(Target_N68939) -> (erlang:get({Target_N68939, '$class'})):createHashMap(Target_N68939) end)('StdUtil':getInstance())),
+        erlang:put({erlang:get({This, grid}), grid}, (fun(Target_N68991) -> (erlang:get({Target_N68991, '$class'})):createXY(Target_N68991, 0, 0) end)('PointFactory':getInstance())),
+        (erlang:get({This, '$class'})):setCanvasDimension(This, 'IntegerDimension':new(0, 0)),
+        erlang:put({This, selectedTool}, undefined),
+        (erlang:get({This, '$class'})):addKeyListener(This, This),
+        (erlang:get({This, '$class'})):addMouseListener(This, This),
+        (erlang:get({This, '$class'})):addMouseMotionListener(This, This),
         'MyGraphicItemEventService':addListener(This).
 
 getTreeNode(This) ->
-        get({This, canvasTreeNode}).
+        erlang:get({This, canvasTreeNode}).
 
 initComponents(This) ->
-        (get({This, '$class'})):setLayout(This, 'GridLayout':new(1, 1)).
+        (erlang:get({This, '$class'})):setLayout(This, 'GridLayout':new(1, 1)).
 
 % throws Exception
 setCanvasSize(This, X, Y) when is_integer(X), is_integer(Y) ->
-        put({get({This, grid}), isGridPossible}, true),
+        erlang:put({erlang:get({This, grid}), isGridPossible}, true),
         case (X =< 0) of
             true ->
-            put({get({This, grid}), isGridPossible}, false),
+            erlang:put({erlang:get({This, grid}), isGridPossible}, false),
             erlang:error({'GraphicsException', allbinary_java:string_concat(["X Size Error: ", X]), This, "setWorkAreaSize"});
             false -> ok
         end,
         case (Y =< 0) of
             true ->
-            put({get({This, grid}), isGridPossible}, false),
+            erlang:put({erlang:get({This, grid}), isGridPossible}, false),
             erlang:error({'GraphicsException', allbinary_java:string_concat(["Y Size Error: ", Y]), This, "setWorkAreaSize"});
             false -> ok
         end,
-        case (X > (get({This, '$class'})):getWidth(This)) of
+        case (X > (erlang:get({This, '$class'})):getWidth(This)) of
             true ->
-            put({get({This, grid}), isGridPossible}, false);
+            erlang:put({erlang:get({This, grid}), isGridPossible}, false);
             false -> ok
         end,
-        case (Y > (get({This, '$class'})):getHeight(This)) of
+        case (Y > (erlang:get({This, '$class'})):getHeight(This)) of
             true ->
-            put({get({This, grid}), isGridPossible}, false);
+            erlang:put({erlang:get({This, grid}), isGridPossible}, false);
             false -> ok
         end,
-        (get({This, '$class'})):setCanvasDimension(This, 'IntegerDimension':new(X, Y)),
-        put({get({This, grid}), isChanged}, true);
+        (erlang:get({This, '$class'})):setCanvasDimension(This, 'IntegerDimension':new(X, Y)),
+        erlang:put({erlang:get({This, grid}), isChanged}, true);
 setCanvasSize(This, Argument1, Argument2) ->
     'JPanel':setCanvasSize(This, Argument1, Argument2).
 
 setGrid(This, Point) ->
-        (get({This, '$class'})):setGrid(This, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)).
+        (erlang:get({This, '$class'})):setGrid(This, (erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point)).
 
 setGrid(This, XSize, YSize) when is_integer(XSize), is_integer(YSize) ->
         try
-            case ((XSize >= ((fun(Target_N69983) -> (get({Target_N69983, '$class'})):getWidth(Target_N69983) end)((get({This, '$class'})):getCanvasDimension(This)) / 2)) orelse (XSize < 1)) of
+            case ((XSize >= allbinary_java:divide((fun(Target_N69983) -> (erlang:get({Target_N69983, '$class'})):getWidth(Target_N69983) end)((erlang:get({This, '$class'})):getCanvasDimension(This)), 2)) orelse (XSize < 1)) of
                 true ->
-                erlang:error({'GraphicsException', allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["X Size Error: ", XSize]), " WorkArea X: "]), (fun(Target_N70074) -> (get({Target_N70074, '$class'})):getWidth(Target_N70074) end)((get({This, '$class'})):getCanvasDimension(This))]), This, "setGrid"});
+                erlang:error({'GraphicsException', allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["X Size Error: ", XSize]), " WorkArea X: "]), (fun(Target_N70074) -> (erlang:get({Target_N70074, '$class'})):getWidth(Target_N70074) end)((erlang:get({This, '$class'})):getCanvasDimension(This))]), This, "setGrid"});
                 false -> ok
             end,
-            case ((YSize >= ((fun(Target_N70127) -> (get({Target_N70127, '$class'})):getHeight(Target_N70127) end)((get({This, '$class'})):getCanvasDimension(This)) / 2)) orelse (YSize < 1)) of
+            case ((YSize >= allbinary_java:divide((fun(Target_N70127) -> (erlang:get({Target_N70127, '$class'})):getHeight(Target_N70127) end)((erlang:get({This, '$class'})):getCanvasDimension(This)), 2)) orelse (YSize < 1)) of
                 true ->
-                erlang:error({'GraphicsException', allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Y Size Error", YSize]), " WorkArea Y: "]), (fun(Target_N70218) -> (get({Target_N70218, '$class'})):getHeight(Target_N70218) end)((get({This, '$class'})):getCanvasDimension(This))]), This, "setGrid"});
+                erlang:error({'GraphicsException', allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Y Size Error", YSize]), " WorkArea Y: "]), (fun(Target_N70218) -> (erlang:get({Target_N70218, '$class'})):getHeight(Target_N70218) end)((erlang:get({This, '$class'})):getCanvasDimension(This))]), This, "setGrid"});
                 false -> ok
             end,
-            put({get({This, grid}), grid}, (fun(Target_N70274) -> (get({Target_N70274, '$class'})):createXY(Target_N70274, XSize, YSize) end)('PointFactory':getInstance())),
-            put({get({This, grid}), isChanged}, true)
+            erlang:put({erlang:get({This, grid}), grid}, (fun(Target_N70274) -> (erlang:get({Target_N70274, '$class'})):createXY(Target_N70274, XSize, YSize) end)('PointFactory':getInstance())),
+            erlang:put({erlang:get({This, grid}), isChanged}, true)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             ok
         end;
@@ -229,103 +229,103 @@ setGrid(This, Argument1, Argument2) ->
 
 % throws Exception
 setDefaultGrid(This) ->
-        XPixelsPerWorkAreaPixel = ((get({This, '$class'})):getWidth(This) / (fun(Target_N70465) -> (get({Target_N70465, '$class'})):getWidth(Target_N70465) end)((get({This, '$class'})):getCanvasDimension(This))),
-        YPixelsPerWorkAreaPixel = ((get({This, '$class'})):getHeight(This) / (fun(Target_N70523) -> (get({Target_N70523, '$class'})):getHeight(Target_N70523) end)((get({This, '$class'})):getCanvasDimension(This))),
-        (get({This, '$class'})):setGrid(This, 1, 1),
-        put({get({This, grid}), isChanged}, true).
+        XPixelsPerWorkAreaPixel = allbinary_java:divide((erlang:get({This, '$class'})):getWidth(This), (fun(Target_N70465) -> (erlang:get({Target_N70465, '$class'})):getWidth(Target_N70465) end)((erlang:get({This, '$class'})):getCanvasDimension(This))),
+        YPixelsPerWorkAreaPixel = allbinary_java:divide((erlang:get({This, '$class'})):getHeight(This), (fun(Target_N70523) -> (erlang:get({Target_N70523, '$class'})):getHeight(Target_N70523) end)((erlang:get({This, '$class'})):getCanvasDimension(This))),
+        (erlang:get({This, '$class'})):setGrid(This, 1, 1),
+        erlang:put({erlang:get({This, grid}), isChanged}, true).
 
 getAngle(This) ->
-        get({This, angle}).
+        erlang:get({This, angle}).
 
 setAngle(This, Angle) when is_number(Angle) ->
-        put({This, angle}, Angle);
+        erlang:put({This, angle}, Angle);
 setAngle(This, Argument1) ->
     'JPanel':setAngle(This, Argument1).
 
 addAngle(This, Angle) when is_number(Angle) ->
-        (get({This, '$class'})):setAngle(This, (get({This, angle}) + Angle));
+        (erlang:get({This, '$class'})):setAngle(This, (erlang:get({This, angle}) + Angle));
 addAngle(This, Argument1) ->
     'JPanel':addAngle(This, Argument1).
 
 explodeAll(This) ->
         NewPoints = 'BasicArrayListD':new(),
-        GraphicItemArray = (fun(Target_N70907) -> (get({Target_N70907, '$class'})):toArray(Target_N70907) end)((fun(Target_N70914) -> (get({Target_N70914, '$class'})):keySet(Target_N70914) end)((get({This, '$class'})):getGraphicItemHashMap(This))),
+        GraphicItemArray = (fun(Target_N70907) -> (erlang:get({Target_N70907, '$class'})):toArray(Target_N70907) end)((fun(Target_N70914) -> (erlang:get({Target_N70914, '$class'})):keySet(Target_N70914) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This))),
         Size = array:size(GraphicItemArray),
         lists:foreach(fun(Index) ->
             GraphicItemNode = array:get(Index, GraphicItemArray),
-            GraphicItem = (fun(Target_N71082) -> (get({Target_N71082, '$class'})):get(Target_N71082, GraphicItemNode) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
-            case ((get({GraphicItem, '$class'})):getName(GraphicItem) =:= 'LinesGraphicItem':getStaticName()) of
+            GraphicItem = (fun(Target_N71082) -> (erlang:get({Target_N71082, '$class'})):get(Target_N71082, GraphicItemNode) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
+            case ((erlang:get({GraphicItem, '$class'})):getName(GraphicItem) =:= 'LinesGraphicItem':getStaticName()) of
                 true ->
-                (fun Loop() -> case ((fun(Target_N71549) -> (get({Target_N71549, '$class'})):getSize(Target_N71549) end)((get({GraphicItem, '$class'})):getPointsInterface(GraphicItem)) > 2) of true ->
-                    put({local, newGraphicItem}, (fun(Target_N71201) -> (get({Target_N71201, '$class'})):getInstance(Target_N71201, This) end)((fun(Target_N71208) -> (get({Target_N71208, '$class'})):getInstance(Target_N71208, (get({GraphicItem, '$class'})):getName(GraphicItem)) end)('GraphicItemFactory':getInstance()))),
-                    PointOne = 'GPoint':getInstance((get({GraphicItem, '$class'})):removePoint(GraphicItem)),
-                    PointTwo = 'GPoint':getInstance((get({GraphicItem, '$class'})):removePoint(GraphicItem)),
+                (fun Loop() -> case ((fun(Target_N71549) -> (erlang:get({Target_N71549, '$class'})):getSize(Target_N71549) end)((erlang:get({GraphicItem, '$class'})):getPointsInterface(GraphicItem)) > 2) of true ->
+                    erlang:put({local, ?MODULE, 'N70842', newGraphicItem}, (fun(Target_N71201) -> (erlang:get({Target_N71201, '$class'})):getInstance(Target_N71201, This) end)((fun(Target_N71208) -> (erlang:get({Target_N71208, '$class'})):getInstance(Target_N71208, (erlang:get({GraphicItem, '$class'})):getName(GraphicItem)) end)('GraphicItemFactory':getInstance()))),
+                    PointOne = 'GPoint':getInstance((erlang:get({GraphicItem, '$class'})):removePoint(GraphicItem)),
+                    PointTwo = 'GPoint':getInstance((erlang:get({GraphicItem, '$class'})):removePoint(GraphicItem)),
                     case ((PointOne =/= undefined) andalso (PointTwo =/= undefined)) of
                         true ->
-                        (get({get({local, newGraphicItem}), '$class'})):addPoint(get({local, newGraphicItem}), PointOne),
-                        (get({get({local, newGraphicItem}), '$class'})):addPoint(get({local, newGraphicItem}), PointTwo);
+                        (fun(Target_N71446) -> (erlang:get({Target_N71446, '$class'})):addPoint(Target_N71446, PointOne) end)(erlang:get({local, ?MODULE, 'N70842', newGraphicItem})),
+                        (fun(Target_N71477) -> (erlang:get({Target_N71477, '$class'})):addPoint(Target_N71477, PointTwo) end)(erlang:get({local, ?MODULE, 'N70842', newGraphicItem}));
                         false -> ok
                     end,
-                    (get({NewPoints, '$class'})):add(NewPoints, get({local, newGraphicItem})),
+                    (erlang:get({NewPoints, '$class'})):add(NewPoints, erlang:get({local, ?MODULE, 'N70842', newGraphicItem})),
                     Loop();
                 false -> ok end end)();
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        Size2 = (get({NewPoints, '$class'})):size(NewPoints),
+        Size2 = (erlang:get({NewPoints, '$class'})):size(NewPoints),
         lists:foreach(fun(Index) ->
-            put({local, newGraphicItem}, (get({NewPoints, '$class'})):get(NewPoints, Index)),
-            (get({get({This, canvasTreeNode}), '$class'})):add(get({This, canvasTreeNode}), (get({get({local, newGraphicItem}), '$class'})):getTreeNode(get({local, newGraphicItem}))),
-            (fun(Target_N71813) -> (get({Target_N71813, '$class'})):put(Target_N71813, (get({get({local, newGraphicItem}), '$class'})):getTreeNode(get({local, newGraphicItem})), get({local, newGraphicItem})) end)((get({This, '$class'})):getGraphicItemHashMap(This))
+            erlang:put({local, ?MODULE, 'N70842', newGraphicItem}, (erlang:get({NewPoints, '$class'})):get(NewPoints, Index)),
+            (fun(Target_N71771) -> (erlang:get({Target_N71771, '$class'})):add(Target_N71771, (fun(Target_N71791) -> (erlang:get({Target_N71791, '$class'})):getTreeNode(Target_N71791) end)(erlang:get({local, ?MODULE, 'N70842', newGraphicItem}))) end)(erlang:get({This, canvasTreeNode})),
+            (fun(Target_N71813) -> (erlang:get({Target_N71813, '$class'})):put(Target_N71813, (fun(Target_N71833) -> (erlang:get({Target_N71833, '$class'})):getTreeNode(Target_N71833) end)(erlang:get({local, ?MODULE, 'N70842', newGraphicItem})), erlang:get({local, ?MODULE, 'N70842', newGraphicItem})) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This))
         end, lists:seq(0, Size2 - 1)),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):updateTree(get({This, workAreaJTreeJPanel})),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):expand(get({This, workAreaJTreeJPanel})),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):repaint(get({This, workAreaJTreeJPanel})).
+        (fun(Target_N71929) -> (erlang:get({Target_N71929, '$class'})):updateTree(Target_N71929) end)(erlang:get({This, workAreaJTreeJPanel})),
+        (fun(Target_N71952) -> (erlang:get({Target_N71952, '$class'})):expand(Target_N71952) end)(erlang:get({This, workAreaJTreeJPanel})),
+        (fun(Target_N71975) -> (erlang:get({Target_N71975, '$class'})):repaint(Target_N71975) end)(erlang:get({This, workAreaJTreeJPanel})).
 
 % throws Exception
 explode(This, HowMuch, ExplosionType) when is_integer(HowMuch), is_integer(ExplosionType) ->
-        GraphicItemArray = (fun(Target_N72042) -> (get({Target_N72042, '$class'})):toArray(Target_N72042) end)((fun(Target_N72049) -> (get({Target_N72049, '$class'})):keySet(Target_N72049) end)((get({This, '$class'})):getGraphicItemHashMap(This))),
+        GraphicItemArray = (fun(Target_N72042) -> (erlang:get({Target_N72042, '$class'})):toArray(Target_N72042) end)((fun(Target_N72049) -> (erlang:get({Target_N72049, '$class'})):keySet(Target_N72049) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This))),
         Size = array:size(GraphicItemArray),
         lists:foreach(fun(Index) ->
-            Item = (fun(Target_N72162) -> (get({Target_N72162, '$class'})):get(Target_N72162, array:get(Index, GraphicItemArray)) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
-            BasicArrayList = (fun(Target_N72240) -> (get({Target_N72240, '$class'})):createList(Target_N72240, (fun(Target_N72265) -> (get({Target_N72265, '$class'})):getPoints(Target_N72265) end)((get({Item, '$class'})):getPointsInterface(Item)), HowMuch, get({'VectorExplosionGenerator':getInstance(), 'RANDOM'})) end)('VectorExplosionGenerator':getInstance()),
+            Item = (fun(Target_N72162) -> (erlang:get({Target_N72162, '$class'})):get(Target_N72162, array:get(Index, GraphicItemArray)) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
+            BasicArrayList = (fun(Target_N72240) -> (erlang:get({Target_N72240, '$class'})):createList(Target_N72240, (fun(Target_N72265) -> (erlang:get({Target_N72265, '$class'})):getPoints(Target_N72265) end)((erlang:get({Item, '$class'})):getPointsInterface(Item)), HowMuch, erlang:get({'VectorExplosionGenerator':getInstance(), 'RANDOM'})) end)('VectorExplosionGenerator':getInstance()),
             NewPoints = 'Points':new(),
-            (get({NewPoints, '$class'})):addPoints(NewPoints, BasicArrayList),
-            (get({Item, '$class'})):setPointsInterface(Item, NewPoints),
-            AngleDelta = (fun(Target_N72451) -> (get({Target_N72451, '$class'})):getNextRandomAngle(Target_N72451, HowMuch) end)('RandomRotationFactory':getInstance()),
-            (get({Item, '$class'})):setAngle(Item, AngleDelta)
+            (erlang:get({NewPoints, '$class'})):addPoints(NewPoints, BasicArrayList),
+            (erlang:get({Item, '$class'})):setPointsInterface(Item, NewPoints),
+            AngleDelta = (fun(Target_N72451) -> (erlang:get({Target_N72451, '$class'})):getNextRandomAngle(Target_N72451, HowMuch) end)('RandomRotationFactory':getInstance()),
+            (erlang:get({Item, '$class'})):setAngle(Item, AngleDelta)
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):repaint(This);
+        (erlang:get({This, '$class'})):repaint(This);
 explode(This, Argument1, Argument2) ->
     'JPanel':explode(This, Argument1, Argument2).
 
 % throws Exception
 mirror(This) ->
-        Width = (fun(Target_N72690) -> (get({Target_N72690, '$class'})):getWidth(Target_N72690) end)((get({This, '$class'})):getCanvasDimension(This)),
-        GraphicItemArray = (fun(Target_N72739) -> (get({Target_N72739, '$class'})):toArray(Target_N72739) end)((fun(Target_N72746) -> (get({Target_N72746, '$class'})):keySet(Target_N72746) end)((get({This, '$class'})):getGraphicItemHashMap(This))),
+        Width = (fun(Target_N72690) -> (erlang:get({Target_N72690, '$class'})):getWidth(Target_N72690) end)((erlang:get({This, '$class'})):getCanvasDimension(This)),
+        GraphicItemArray = (fun(Target_N72739) -> (erlang:get({Target_N72739, '$class'})):toArray(Target_N72739) end)((fun(Target_N72746) -> (erlang:get({Target_N72746, '$class'})):keySet(Target_N72746) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This))),
         Size = array:size(GraphicItemArray),
         lists:foreach(fun(Index) ->
-            Item = (fun(Target_N72859) -> (get({Target_N72859, '$class'})):get(Target_N72859, array:get(Index, GraphicItemArray)) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
-            BasicArrayList = (fun(Target_N72937) -> (get({Target_N72937, '$class'})):getInstance(Target_N72937, (fun(Target_N72962) -> (get({Target_N72962, '$class'})):getPoints(Target_N72962) end)((get({Item, '$class'})):getPointsInterface(Item)), Width) end)('VectorMirrorGenerator':getInstance()),
+            Item = (fun(Target_N72859) -> (erlang:get({Target_N72859, '$class'})):get(Target_N72859, array:get(Index, GraphicItemArray)) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
+            BasicArrayList = (fun(Target_N72937) -> (erlang:get({Target_N72937, '$class'})):getInstance(Target_N72937, (fun(Target_N72962) -> (erlang:get({Target_N72962, '$class'})):getPoints(Target_N72962) end)((erlang:get({Item, '$class'})):getPointsInterface(Item)), Width) end)('VectorMirrorGenerator':getInstance()),
             NewPoints = 'Points':new(),
-            (get({NewPoints, '$class'})):addPoints(NewPoints, BasicArrayList),
-            (get({Item, '$class'})):setPointsInterface(Item, NewPoints)
+            (erlang:get({NewPoints, '$class'})):addPoints(NewPoints, BasicArrayList),
+            (erlang:get({Item, '$class'})):setPointsInterface(Item, NewPoints)
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):repaint(This).
+        (erlang:get({This, '$class'})):repaint(This).
 
 % throws Exception
 center(This) ->
-        (fun(Target_N73233) -> (get({Target_N73233, '$class'})):transform(Target_N73233, (get({This, '$class'})):getGraphicItemHashMap(This)) end)('VectorCenterGenerator':new()),
-        (get({This, '$class'})):repaint(This).
+        (fun(Target_N73233) -> (erlang:get({Target_N73233, '$class'})):transform(Target_N73233, (erlang:get({This, '$class'})):getGraphicItemHashMap(This)) end)('VectorCenterGenerator':new()),
+        (erlang:get({This, '$class'})):repaint(This).
 
 setNewTool(This) ->
         try
-            (fun(Target_N73330) -> (get({Target_N73330, '$class'})):setStatus(Target_N73330, "Tool Selected") end)('StatusFactory':getInstance()),
-            put({This, selectedTool}, (fun(Target_N73380) -> (get({Target_N73380, '$class'})):getInstance(Target_N73380, This) end)((fun(Target_N73387) -> (get({Target_N73387, '$class'})):getSelectedToolFactory(Target_N73387) end)('ToolFactory':getInstance()))),
-            NewNode = (get({get({This, selectedTool}), '$class'})):getTreeNode(get({This, selectedTool})),
-            (fun(Target_N73477) -> (get({Target_N73477, '$class'})):put(Target_N73477, NewNode, get({This, selectedTool})) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
-            (get({get({This, canvasTreeNode}), '$class'})):add(get({This, canvasTreeNode}), NewNode),
-            case ((get({This, '$class'})):getSelectedTool(This) =:= undefined) of
+            (fun(Target_N73330) -> (erlang:get({Target_N73330, '$class'})):setStatus(Target_N73330, "Tool Selected") end)('StatusFactory':getInstance()),
+            erlang:put({This, selectedTool}, (fun(Target_N73380) -> (erlang:get({Target_N73380, '$class'})):getInstance(Target_N73380, This) end)((fun(Target_N73387) -> (erlang:get({Target_N73387, '$class'})):getSelectedToolFactory(Target_N73387) end)('ToolFactory':getInstance()))),
+            NewNode = (fun(Target_N73435) -> (erlang:get({Target_N73435, '$class'})):getTreeNode(Target_N73435) end)(erlang:get({This, selectedTool})),
+            (fun(Target_N73477) -> (erlang:get({Target_N73477, '$class'})):put(Target_N73477, NewNode, erlang:get({This, selectedTool})) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
+            (fun(Target_N73522) -> (erlang:get({Target_N73522, '$class'})):add(Target_N73522, NewNode) end)(erlang:get({This, canvasTreeNode})),
+            case ((erlang:get({This, '$class'})):getSelectedTool(This) =:= undefined) of
                 true ->
                 erlang:error({'GraphicsException', "No Tool Selected", This, "setSelectedTool"});
                 false -> ok
@@ -336,27 +336,27 @@ setNewTool(This) ->
 
 % throws Exception
 duplicateGraphicItem(This, GraphicItem) ->
-        GraphicItemClone = (get({GraphicItem, '$class'})):duplicate(GraphicItem),
-        (fun(Target_N73722) -> (get({Target_N73722, '$class'})):put(Target_N73722, (get({GraphicItemClone, '$class'})):getTreeNode(GraphicItemClone), GraphicItemClone) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
-        (get({get({This, canvasTreeNode}), '$class'})):add(get({This, canvasTreeNode}), (get({GraphicItemClone, '$class'})):getTreeNode(GraphicItemClone)).
+        GraphicItemClone = (erlang:get({GraphicItem, '$class'})):duplicate(GraphicItem),
+        (fun(Target_N73722) -> (erlang:get({Target_N73722, '$class'})):put(Target_N73722, (erlang:get({GraphicItemClone, '$class'})):getTreeNode(GraphicItemClone), GraphicItemClone) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
+        (fun(Target_N73772) -> (erlang:get({Target_N73772, '$class'})):add(Target_N73772, (erlang:get({GraphicItemClone, '$class'})):getTreeNode(GraphicItemClone)) end)(erlang:get({This, canvasTreeNode})).
 
 % throws Exception
 duplicateGraphicItemHashMap(This, HashMap) ->
-        MutableTreeNodeArray = (fun(Target_N73885) -> (get({Target_N73885, '$class'})):toArray(Target_N73885) end)((get({HashMap, '$class'})):keySet(HashMap)),
+        MutableTreeNodeArray = (fun(Target_N73885) -> (erlang:get({Target_N73885, '$class'})):toArray(Target_N73885) end)((erlang:get({HashMap, '$class'})):keySet(HashMap)),
         Size = array:size(MutableTreeNodeArray),
         lists:foreach(fun(Index) ->
             TreeNode = array:get(Index, MutableTreeNodeArray),
-            GraphicItem = (get({HashMap, '$class'})):get(HashMap, TreeNode),
-            (get({This, '$class'})):duplicateGraphicItem(This, GraphicItem)
+            GraphicItem = (erlang:get({HashMap, '$class'})):get(HashMap, TreeNode),
+            (erlang:get({This, '$class'})):duplicateGraphicItem(This, GraphicItem)
         end, lists:seq(0, Size - 1)).
 
 getGraphicItemHashMap(This) ->
-        get({This, graphicItemHashMap}).
+        erlang:get({This, graphicItemHashMap}).
 
 getXPixelsPerWorkAreaPixel(This) ->
         try
-        X = (((fun(Target_N74321) -> (get({Target_N74321, '$class'})):getX(Target_N74321) end)(get({(get({This, '$class'})):getGrid(This), grid})) * (((get({This, '$class'})):getWidth(This) - 10))) / (fun(Target_N74373) -> (get({Target_N74373, '$class'})):getWidth(Target_N74373) end)((get({This, '$class'})):getCanvasDimension(This))),
-        case ((fun(Target_N74416) -> (get({Target_N74416, '$class'})):getZoom(Target_N74416) end)((get({This, '$class'})):getGrid(This)) =:= 1) of
+        X = allbinary_java:divide(((fun(Target_N74321) -> (erlang:get({Target_N74321, '$class'})):getX(Target_N74321) end)(erlang:get({(erlang:get({This, '$class'})):getGrid(This), grid})) * (((erlang:get({This, '$class'})):getWidth(This) - 10))), (fun(Target_N74373) -> (erlang:get({Target_N74373, '$class'})):getWidth(Target_N74373) end)((erlang:get({This, '$class'})):getCanvasDimension(This))),
+        case ((fun(Target_N74416) -> (erlang:get({Target_N74416, '$class'})):getZoom(Target_N74416) end)((erlang:get({This, '$class'})):getGrid(This)) =:= 1) of
             true ->
             throw({'$return', 1});
             false ->
@@ -366,8 +366,8 @@ getXPixelsPerWorkAreaPixel(This) ->
 
 getYPixelsPerWorkAreaPixel(This) ->
         try
-        Y = (((fun(Target_N74520) -> (get({Target_N74520, '$class'})):getY(Target_N74520) end)(get({(get({This, '$class'})):getGrid(This), grid})) * (((get({This, '$class'})):getHeight(This) - 10))) / (fun(Target_N74572) -> (get({Target_N74572, '$class'})):getHeight(Target_N74572) end)((get({This, '$class'})):getCanvasDimension(This))),
-        case ((fun(Target_N74611) -> (get({Target_N74611, '$class'})):getZoom(Target_N74611) end)((get({This, '$class'})):getGrid(This)) =:= 1) of
+        Y = allbinary_java:divide(((fun(Target_N74520) -> (erlang:get({Target_N74520, '$class'})):getY(Target_N74520) end)(erlang:get({(erlang:get({This, '$class'})):getGrid(This), grid})) * (((erlang:get({This, '$class'})):getHeight(This) - 10))), (fun(Target_N74572) -> (erlang:get({Target_N74572, '$class'})):getHeight(Target_N74572) end)((erlang:get({This, '$class'})):getCanvasDimension(This))),
+        case ((fun(Target_N74611) -> (erlang:get({Target_N74611, '$class'})):getZoom(Target_N74611) end)((erlang:get({This, '$class'})):getGrid(This)) =:= 1) of
             true ->
             throw({'$return', 1});
             false ->
@@ -376,47 +376,47 @@ getYPixelsPerWorkAreaPixel(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getSelectedTool(This) ->
-        get({This, selectedTool}).
+        erlang:get({This, selectedTool}).
 
 drawItems(This, Graphics) ->
-        AngleDouble = get({This, angle}),
-        GraphicItemArray = (fun(Target_N74812) -> (get({Target_N74812, '$class'})):toArray(Target_N74812) end)((fun(Target_N74819) -> (get({Target_N74819, '$class'})):keySet(Target_N74819) end)((get({This, '$class'})):getGraphicItemHashMap(This))),
+        AngleDouble = erlang:get({This, angle}),
+        GraphicItemArray = (fun(Target_N74812) -> (erlang:get({Target_N74812, '$class'})):toArray(Target_N74812) end)((fun(Target_N74819) -> (erlang:get({Target_N74819, '$class'})):keySet(Target_N74819) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This))),
         Size = array:size(GraphicItemArray),
         lists:foreach(fun(Index) ->
-            Item = (fun(Target_N74932) -> (get({Target_N74932, '$class'})):get(Target_N74932, array:get(Index, GraphicItemArray)) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
-            (get({Item, '$class'})):paint(Item, Graphics, AngleDouble, (get({This, '$class'})):getCanvasDimension(This), (get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This))
+            Item = (fun(Target_N74932) -> (erlang:get({Target_N74932, '$class'})):get(Target_N74932, array:get(Index, GraphicItemArray)) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
+            (erlang:get({Item, '$class'})):paint(Item, Graphics, AngleDouble, (erlang:get({This, '$class'})):getCanvasDimension(This), (erlang:get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This))
         end, lists:seq(0, Size - 1)).
 
 drawGrid(This, Graphics) ->
-        XAdjust = ((((get({This, '$class'})):getWidth(This) rem (get({This, '$class'})):getXPixelsPerWorkAreaPixel(This))) / 2),
-        YAdjust = ((((get({This, '$class'})):getHeight(This) rem (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This))) / 2),
+        XAdjust = allbinary_java:divide((((erlang:get({This, '$class'})):getWidth(This) rem (erlang:get({This, '$class'})):getXPixelsPerWorkAreaPixel(This))), 2),
+        YAdjust = allbinary_java:divide((((erlang:get({This, '$class'})):getHeight(This) rem (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This))), 2),
         XLeft = XAdjust,
         YUpper = YAdjust,
-        XRight = ((get({This, '$class'})):getWidth(This) - XAdjust),
-        YLower = ((get({This, '$class'})):getHeight(This) - YAdjust),
-        (get({Graphics, '$class'})):setColor(Graphics, get(allbinary_java:static_key('CanvasJPanel', gridColor))),
+        XRight = ((erlang:get({This, '$class'})):getWidth(This) - XAdjust),
+        YLower = ((erlang:get({This, '$class'})):getHeight(This) - YAdjust),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get(allbinary_java:static_key('CanvasJPanel', gridColor))),
         lists:foreach(fun(Value) ->
-            (get({Graphics, '$class'})):drawLine(Graphics, XLeft, Value, XRight, Value)
-        end, lists:seq(YAdjust, ((get({This, '$class'})):getHeight(This) - YAdjust), (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This))),
+            (erlang:get({Graphics, '$class'})):drawLine(Graphics, XLeft, Value, XRight, Value)
+        end, lists:seq(YAdjust, ((erlang:get({This, '$class'})):getHeight(This) - YAdjust), (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This))),
         lists:foreach(fun(Value) ->
-            (get({Graphics, '$class'})):drawLine(Graphics, Value, YUpper, Value, YLower)
-        end, lists:seq(XAdjust, ((get({This, '$class'})):getWidth(This) - XAdjust), (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This))).
+            (erlang:get({Graphics, '$class'})):drawLine(Graphics, Value, YUpper, Value, YLower)
+        end, lists:seq(XAdjust, ((erlang:get({This, '$class'})):getWidth(This) - XAdjust), (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This))).
 
 paint(This, Graphics) ->
         try
-            case get({(get({This, '$class'})):getGrid(This), isChanged}) of
+            case erlang:get({(erlang:get({This, '$class'})):getGrid(This), isChanged}) of
                 true ->
-                (get({Graphics, '$class'})):setColor(Graphics, get(allbinary_java:static_key('CanvasJPanel', backgroundColor))),
-                (get({Graphics, '$class'})):fillRect(Graphics, 0, 0, (get({This, '$class'})):getWidth(This), (get({This, '$class'})):getHeight(This)),
-                case ((((fun(Target_N76004) -> (get({Target_N76004, '$class'})):getZoom(Target_N76004) end)((get({This, '$class'})):getGrid(This)) > 2) andalso get({(get({This, '$class'})):getGrid(This), isGridOn})) andalso get({(get({This, '$class'})):getGrid(This), isGridPossible})) of
+                (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get(allbinary_java:static_key('CanvasJPanel', backgroundColor))),
+                (erlang:get({Graphics, '$class'})):fillRect(Graphics, 0, 0, (erlang:get({This, '$class'})):getWidth(This), (erlang:get({This, '$class'})):getHeight(This)),
+                case ((((fun(Target_N76004) -> (erlang:get({Target_N76004, '$class'})):getZoom(Target_N76004) end)((erlang:get({This, '$class'})):getGrid(This)) > 2) andalso erlang:get({(erlang:get({This, '$class'})):getGrid(This), isGridOn})) andalso erlang:get({(erlang:get({This, '$class'})):getGrid(This), isGridPossible})) of
                     true ->
-                    (get({This, '$class'})):setDefaultGrid(This),
-                    (get({This, '$class'})):drawGrid(This, Graphics);
+                    (erlang:get({This, '$class'})):setDefaultGrid(This),
+                    (erlang:get({This, '$class'})):drawGrid(This, Graphics);
                     false -> ok
                 end,
-                (get({This, '$class'})):drawItems(This, Graphics),
-                (get({Graphics, '$class'})):drawString(Graphics, (fun(Target_N76167) -> (get({Target_N76167, '$class'})):toString(Target_N76167) end)((get({This, '$class'})):getAngle(This)), ((get({This, '$class'})):getWidth(This) - 75), ((get({This, '$class'})):getHeight(This) - 15)),
-                put({get({This, grid}), isChanged}, false);
+                (erlang:get({This, '$class'})):drawItems(This, Graphics),
+                (erlang:get({Graphics, '$class'})):drawString(Graphics, (fun(Target_N76167) -> (erlang:get({Target_N76167, '$class'})):toString(Target_N76167) end)((erlang:get({This, '$class'})):getAngle(This)), ((erlang:get({This, '$class'})):getWidth(This) - 75), ((erlang:get({This, '$class'})):getHeight(This) - 15)),
+                erlang:put({erlang:get({This, grid}), isChanged}, false);
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
@@ -424,129 +424,129 @@ paint(This, Graphics) ->
         end.
 
 repaint(This) ->
-        case (get({This, grid}) =/= undefined) of
+        case (erlang:get({This, grid}) =/= undefined) of
             true ->
-            put({get({This, grid}), isChanged}, true);
+            erlang:put({erlang:get({This, grid}), isChanged}, true);
             false -> ok
         end,
         'JPanel':repaint(This).
 
 % throws Exception
 toDom(This) ->
-        (fun(Target_N76459) -> (get({Target_N76459, '$class'})):toDom(Target_N76459) end)('CanvasDom':new(This)).
+        (fun(Target_N76459) -> (erlang:get({Target_N76459, '$class'})):toDom(Target_N76459) end)('CanvasDom':new(This)).
 
 changed(This) ->
-        put({get({This, grid}), isChanged}, true).
+        erlang:put({erlang:get({This, grid}), isChanged}, true).
 
 mouseClicked(This, MouseEvent) ->
-        (fun(Target_N76587) -> (get({Target_N76587, '$class'})):setStatusNoLog(Target_N76587, (get({'MouseStrings':getInstance(), 'MOUSE_CLICKED_LABEL'}) + (get({This, '$class'})):logMouseEvent(This, MouseEvent))) end)('StatusFactory':getInstance()),
-        case (((get({This, '$class'})):getSelectedTool(This) =/= undefined) andalso (fun(Target_N76692) -> (get({Target_N76692, '$class'})):isActive(Target_N76692) end)((get({This, '$class'})):getSelectedTool(This))) of
+        (fun(Target_N76587) -> (erlang:get({Target_N76587, '$class'})):setStatusNoLog(Target_N76587, (erlang:get({'MouseStrings':getInstance(), 'MOUSE_CLICKED_LABEL'}) + (erlang:get({This, '$class'})):logMouseEvent(This, MouseEvent))) end)('StatusFactory':getInstance()),
+        case (((erlang:get({This, '$class'})):getSelectedTool(This) =/= undefined) andalso (fun(Target_N76692) -> (erlang:get({Target_N76692, '$class'})):isActive(Target_N76692) end)((erlang:get({This, '$class'})):getSelectedTool(This))) of
             true ->
-            put({local, graphicItem}, (get({This, '$class'})):getSelectedTool(This)),
-            (get({get({local, graphicItem}), '$class'})):mouseClicked(get({local, graphicItem}), MouseEvent, (get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This));
+            erlang:put({local, ?MODULE, 'N76576', graphicItem}, (erlang:get({This, '$class'})):getSelectedTool(This)),
+            (fun(Target_N76906) -> (erlang:get({Target_N76906, '$class'})):mouseClicked(Target_N76906, MouseEvent, (erlang:get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This)) end)(erlang:get({local, ?MODULE, 'N76576', graphicItem}));
             false ->
-            (get({This, '$class'})):setNewTool(This),
-            put({local, graphicItem}, (get({This, '$class'})):getSelectedTool(This)),
-            case (get({local, graphicItem}) =/= undefined) of
+            (erlang:get({This, '$class'})):setNewTool(This),
+            erlang:put({local, ?MODULE, 'N76576', graphicItem}, (erlang:get({This, '$class'})):getSelectedTool(This)),
+            case (erlang:get({local, ?MODULE, 'N76576', graphicItem}) =/= undefined) of
                 true ->
-                (get({get({local, graphicItem}), '$class'})):mouseClicked(get({local, graphicItem}), MouseEvent, (get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This));
+                (fun(Target_N76801) -> (erlang:get({Target_N76801, '$class'})):mouseClicked(Target_N76801, MouseEvent, (erlang:get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This)) end)(erlang:get({local, ?MODULE, 'N76576', graphicItem}));
                 false -> ok
             end
         end,
-        put({get({This, grid}), isChanged}, true),
-        (get({This, '$class'})):repaint(This),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):updateTree(get({This, workAreaJTreeJPanel})),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):expand(get({This, workAreaJTreeJPanel})),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):repaint(get({This, workAreaJTreeJPanel})).
+        erlang:put({erlang:get({This, grid}), isChanged}, true),
+        (erlang:get({This, '$class'})):repaint(This),
+        (fun(Target_N77013) -> (erlang:get({Target_N77013, '$class'})):updateTree(Target_N77013) end)(erlang:get({This, workAreaJTreeJPanel})),
+        (fun(Target_N77036) -> (erlang:get({Target_N77036, '$class'})):expand(Target_N77036) end)(erlang:get({This, workAreaJTreeJPanel})),
+        (fun(Target_N77059) -> (erlang:get({Target_N77059, '$class'})):repaint(Target_N77059) end)(erlang:get({This, workAreaJTreeJPanel})).
 
 mouseEntered(This, MouseEvent) ->
-        (fun(Target_N77127) -> (get({Target_N77127, '$class'})):setStatusNoLog(Target_N77127, (get({This, '$class'})):logMouseEvent(This, MouseEvent)) end)('StatusFactory':getInstance()).
+        (fun(Target_N77127) -> (erlang:get({Target_N77127, '$class'})):setStatusNoLog(Target_N77127, (erlang:get({This, '$class'})):logMouseEvent(This, MouseEvent)) end)('StatusFactory':getInstance()).
 
 mouseExited(This, MouseEvent) ->
-        (fun(Target_N77225) -> (get({Target_N77225, '$class'})):setStatusNoLog(Target_N77225, (get({This, '$class'})):logMouseEvent(This, MouseEvent)) end)('StatusFactory':getInstance()).
+        (fun(Target_N77225) -> (erlang:get({Target_N77225, '$class'})):setStatusNoLog(Target_N77225, (erlang:get({This, '$class'})):logMouseEvent(This, MouseEvent)) end)('StatusFactory':getInstance()).
 
 mousePressed(This, MouseEvent) ->
-        (fun(Target_N77323) -> (get({Target_N77323, '$class'})):setStatusNoLog(Target_N77323, (get({'MouseStrings':getInstance(), 'MOUSE_PRESSED_LABEL'}) + (get({This, '$class'})):logMouseEvent(This, MouseEvent))) end)('StatusFactory':getInstance()),
-        case ((get({This, '$class'})):getSelectedTool(This) =/= undefined) of
+        (fun(Target_N77323) -> (erlang:get({Target_N77323, '$class'})):setStatusNoLog(Target_N77323, (erlang:get({'MouseStrings':getInstance(), 'MOUSE_PRESSED_LABEL'}) + (erlang:get({This, '$class'})):logMouseEvent(This, MouseEvent))) end)('StatusFactory':getInstance()),
+        case ((erlang:get({This, '$class'})):getSelectedTool(This) =/= undefined) of
             true ->
-            GraphicItem = (get({This, '$class'})):getSelectedTool(This),
-            (get({GraphicItem, '$class'})):mousePressed(GraphicItem, MouseEvent, (get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This));
+            GraphicItem = (erlang:get({This, '$class'})):getSelectedTool(This),
+            (erlang:get({GraphicItem, '$class'})):mousePressed(GraphicItem, MouseEvent, (erlang:get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This));
             false -> ok
         end,
-        (get({This, '$class'})):requestFocus(This),
-        put({get({This, grid}), isChanged}, true),
-        (get({This, '$class'})):repaint(This).
+        (erlang:get({This, '$class'})):requestFocus(This),
+        erlang:put({erlang:get({This, grid}), isChanged}, true),
+        (erlang:get({This, '$class'})):repaint(This).
 
 mouseReleased(This, MouseEvent) ->
-        (fun(Target_N77637) -> (get({Target_N77637, '$class'})):setStatusNoLog(Target_N77637, (get({'MouseStrings':getInstance(), 'MOUSE_RELEASED_LABEL'}) + (get({This, '$class'})):logMouseEvent(This, MouseEvent))) end)('StatusFactory':getInstance()),
-        GraphicItem = (get({This, '$class'})):getSelectedTool(This),
+        (fun(Target_N77637) -> (erlang:get({Target_N77637, '$class'})):setStatusNoLog(Target_N77637, (erlang:get({'MouseStrings':getInstance(), 'MOUSE_RELEASED_LABEL'}) + (erlang:get({This, '$class'})):logMouseEvent(This, MouseEvent))) end)('StatusFactory':getInstance()),
+        GraphicItem = (erlang:get({This, '$class'})):getSelectedTool(This),
         case (GraphicItem =/= undefined) of
             true ->
-            (get({GraphicItem, '$class'})):mouseReleased(GraphicItem, MouseEvent, (get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This));
+            (erlang:get({GraphicItem, '$class'})):mouseReleased(GraphicItem, MouseEvent, (erlang:get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This));
             false -> ok
         end,
-        (get({This, '$class'})):requestFocus(This),
-        put({get({This, grid}), isChanged}, true),
-        (get({This, '$class'})):repaint(This).
+        (erlang:get({This, '$class'})):requestFocus(This),
+        erlang:put({erlang:get({This, grid}), isChanged}, true),
+        (erlang:get({This, '$class'})):repaint(This).
 
 mouseDragged(This, MouseEvent) ->
-        (fun(Target_N77948) -> (get({Target_N77948, '$class'})):setStatusNoLog(Target_N77948, (get({'MouseStrings':getInstance(), 'MOUSE_DRAGGED_LABEL'}) + (get({This, '$class'})):logMouseEvent(This, MouseEvent))) end)('StatusFactory':getInstance()),
-        GraphicItem = (get({This, '$class'})):getSelectedTool(This),
+        (fun(Target_N77948) -> (erlang:get({Target_N77948, '$class'})):setStatusNoLog(Target_N77948, (erlang:get({'MouseStrings':getInstance(), 'MOUSE_DRAGGED_LABEL'}) + (erlang:get({This, '$class'})):logMouseEvent(This, MouseEvent))) end)('StatusFactory':getInstance()),
+        GraphicItem = (erlang:get({This, '$class'})):getSelectedTool(This),
         case (GraphicItem =/= undefined) of
             true ->
-            (get({GraphicItem, '$class'})):mouseDragged(GraphicItem, MouseEvent, (get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This));
+            (erlang:get({GraphicItem, '$class'})):mouseDragged(GraphicItem, MouseEvent, (erlang:get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This));
             false -> ok
         end,
-        (get({This, '$class'})):requestFocus(This),
-        put({get({This, grid}), isChanged}, true),
-        (get({This, '$class'})):repaint(This).
+        (erlang:get({This, '$class'})):requestFocus(This),
+        erlang:put({erlang:get({This, grid}), isChanged}, true),
+        (erlang:get({This, '$class'})):repaint(This).
 
 mouseMoved(This, MouseEvent) ->
-        (fun(Target_N78259) -> (get({Target_N78259, '$class'})):setStatusNoLog(Target_N78259, (get({'MouseStrings':getInstance(), 'MOUSE_MOVED_LABEL'}) + (get({This, '$class'})):logMouseEvent(This, MouseEvent))) end)('StatusFactory':getInstance()),
-        case (((get({This, '$class'})):getSelectedTool(This) =/= undefined) andalso (fun(Target_N78364) -> (get({Target_N78364, '$class'})):isActive(Target_N78364) end)((get({This, '$class'})):getSelectedTool(This))) of
+        (fun(Target_N78259) -> (erlang:get({Target_N78259, '$class'})):setStatusNoLog(Target_N78259, (erlang:get({'MouseStrings':getInstance(), 'MOUSE_MOVED_LABEL'}) + (erlang:get({This, '$class'})):logMouseEvent(This, MouseEvent))) end)('StatusFactory':getInstance()),
+        case (((erlang:get({This, '$class'})):getSelectedTool(This) =/= undefined) andalso (fun(Target_N78364) -> (erlang:get({Target_N78364, '$class'})):isActive(Target_N78364) end)((erlang:get({This, '$class'})):getSelectedTool(This))) of
             true ->
-            GraphicItem = (get({This, '$class'})):getSelectedTool(This),
-            (get({GraphicItem, '$class'})):mouseMoved(GraphicItem, MouseEvent, (get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This));
+            GraphicItem = (erlang:get({This, '$class'})):getSelectedTool(This),
+            (erlang:get({GraphicItem, '$class'})):mouseMoved(GraphicItem, MouseEvent, (erlang:get({This, '$class'})):getXPixelsPerWorkAreaPixel(This), (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This));
             false -> ok
         end,
-        (get({This, '$class'})):requestFocus(This),
-        put({get({This, grid}), isChanged}, true),
-        (get({This, '$class'})):repaint(This).
+        (erlang:get({This, '$class'})):requestFocus(This),
+        erlang:put({erlang:get({This, grid}), isChanged}, true),
+        (erlang:get({This, '$class'})):repaint(This).
 
 logMouseEvent(This, MouseEvent) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PositionStrings':getInstance(), 'X_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(((get({MouseEvent, '$class'})):getX(MouseEvent) / (get({This, '$class'})):getXPixelsPerWorkAreaPixel(This)))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PositionStrings':getInstance(), 'Y_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(((get({MouseEvent, '$class'})):getY(MouseEvent) / (get({This, '$class'})):getYPixelsPerWorkAreaPixel(This)))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'PositionStrings':getInstance(), 'X_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(allbinary_java:divide((erlang:get({MouseEvent, '$class'})):getX(MouseEvent), (erlang:get({This, '$class'})):getXPixelsPerWorkAreaPixel(This)))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'PositionStrings':getInstance(), 'Y_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(allbinary_java:divide((erlang:get({MouseEvent, '$class'})):getY(MouseEvent), (erlang:get({This, '$class'})):getYPixelsPerWorkAreaPixel(This)))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 keyPressed(This, KeyEvent) ->
-        (fun(Target_N78967) -> (get({Target_N78967, '$class'})):setStatus(Target_N78967, "Key Pressed") end)('StatusFactory':getInstance()),
+        (fun(Target_N78967) -> (erlang:get({Target_N78967, '$class'})):setStatus(Target_N78967, "Key Pressed") end)('StatusFactory':getInstance()),
         try
-            GraphicItemArray = (fun(Target_N79025) -> (get({Target_N79025, '$class'})):toArray(Target_N79025) end)((get({get({This, graphicItemHashMap}), '$class'})):keySet(get({This, graphicItemHashMap}))),
+            GraphicItemArray = (fun(Target_N79025) -> (erlang:get({Target_N79025, '$class'})):toArray(Target_N79025) end)((fun(Target_N79032) -> (erlang:get({Target_N79032, '$class'})):keySet(Target_N79032) end)(erlang:get({This, graphicItemHashMap}))),
             Size = array:size(GraphicItemArray),
             lists:foreach(fun(Index) ->
-                GraphicItemInterface = (get({get({This, graphicItemHashMap}), '$class'})):get(get({This, graphicItemHashMap}), array:get(Index, GraphicItemArray)),
-                KeyCode = (get({KeyEvent, '$class'})):getKeyCode(KeyEvent),
-                case (get({GraphicItemInterface, '$class'})):isActive(GraphicItemInterface) of
+                GraphicItemInterface = (fun(Target_N79141) -> (erlang:get({Target_N79141, '$class'})):get(Target_N79141, array:get(Index, GraphicItemArray)) end)(erlang:get({This, graphicItemHashMap})),
+                KeyCode = (erlang:get({KeyEvent, '$class'})):getKeyCode(KeyEvent),
+                case (erlang:get({GraphicItemInterface, '$class'})):isActive(GraphicItemInterface) of
                     true ->
-                    case (KeyCode =:= get({KeyEvent, 'VK_UP'})) of
+                    case (KeyCode =:= erlang:get({KeyEvent, 'VK_UP'})) of
                         true ->
-                        (get({GraphicItemInterface, '$class'})):translate(GraphicItemInterface, 0, (-1));
+                        (erlang:get({GraphicItemInterface, '$class'})):translate(GraphicItemInterface, 0, (-1));
                         false ->
-                        case (KeyCode =:= get({KeyEvent, 'VK_DOWN'})) of
+                        case (KeyCode =:= erlang:get({KeyEvent, 'VK_DOWN'})) of
                         true ->
-                        (get({GraphicItemInterface, '$class'})):translate(GraphicItemInterface, 0, 1);
+                        (erlang:get({GraphicItemInterface, '$class'})):translate(GraphicItemInterface, 0, 1);
                         false ->
-                        case (KeyCode =:= get({KeyEvent, 'VK_LEFT'})) of
+                        case (KeyCode =:= erlang:get({KeyEvent, 'VK_LEFT'})) of
                         true ->
-                        (get({GraphicItemInterface, '$class'})):translate(GraphicItemInterface, (-1), 0);
+                        (erlang:get({GraphicItemInterface, '$class'})):translate(GraphicItemInterface, (-1), 0);
                         false ->
-                        case (KeyCode =:= get({KeyEvent, 'VK_RIGHT'})) of
+                        case (KeyCode =:= erlang:get({KeyEvent, 'VK_RIGHT'})) of
                         true ->
-                        (get({GraphicItemInterface, '$class'})):translate(GraphicItemInterface, 1, 0);
+                        (erlang:get({GraphicItemInterface, '$class'})):translate(GraphicItemInterface, 1, 0);
                         false -> ok
                     end
                     end
@@ -557,18 +557,18 @@ keyPressed(This, KeyEvent) ->
             end, lists:seq(0, Size - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({get({This, gameInputStrings}), 'KEY_PRESSED'}), E)
+            (fun(Target_N79699) -> (erlang:get({Target_N79699, '$class'})):put(Target_N79699, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({erlang:get({This, gameInputStrings}), 'KEY_PRESSED'}), E) end)(erlang:get({This, logUtil}))
         end,
-        case (((get({This, '$class'})):getSelectedTool(This) =/= undefined) andalso (fun(Target_N79816) -> (get({Target_N79816, '$class'})):isActive(Target_N79816) end)((get({This, '$class'})):getSelectedTool(This))) of
+        case (((erlang:get({This, '$class'})):getSelectedTool(This) =/= undefined) andalso (fun(Target_N79816) -> (erlang:get({Target_N79816, '$class'})):isActive(Target_N79816) end)((erlang:get({This, '$class'})):getSelectedTool(This))) of
             true ->
-            (fun(Target_N79866) -> (get({Target_N79866, '$class'})):setStatus(Target_N79866, "Key Pressed for Tool") end)('StatusFactory':getInstance()),
-            GraphicItem = (get({This, '$class'})):getSelectedTool(This),
-            (get({GraphicItem, '$class'})):keyPressed(GraphicItem, KeyEvent);
+            (fun(Target_N79866) -> (erlang:get({Target_N79866, '$class'})):setStatus(Target_N79866, "Key Pressed for Tool") end)('StatusFactory':getInstance()),
+            GraphicItem = (erlang:get({This, '$class'})):getSelectedTool(This),
+            (erlang:get({GraphicItem, '$class'})):keyPressed(GraphicItem, KeyEvent);
             false ->
-            (get({This, '$class'})):setNewTool(This)
+            (erlang:get({This, '$class'})):setNewTool(This)
         end,
-        put({get({This, grid}), isChanged}, true),
-        (get({This, '$class'})):repaint(This).
+        erlang:put({erlang:get({This, grid}), isChanged}, true),
+        (erlang:get({This, '$class'})):repaint(This).
 
 keyReleased(This, KeyEvent) ->
         ok.
@@ -577,70 +577,70 @@ keyTyped(This, KeyEvent) ->
         ok.
 
 delete(This, Evt) ->
-        (fun(Target_N80147) -> (get({Target_N80147, '$class'})):remove(Target_N80147, (get({Evt, '$class'})):getTreeNode(Evt)) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):updateTree(get({This, workAreaJTreeJPanel})),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):expand(get({This, workAreaJTreeJPanel})),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):repaint(get({This, workAreaJTreeJPanel})).
+        (fun(Target_N80147) -> (erlang:get({Target_N80147, '$class'})):remove(Target_N80147, (erlang:get({Evt, '$class'})):getTreeNode(Evt)) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
+        (fun(Target_N80189) -> (erlang:get({Target_N80189, '$class'})):updateTree(Target_N80189) end)(erlang:get({This, workAreaJTreeJPanel})),
+        (fun(Target_N80212) -> (erlang:get({Target_N80212, '$class'})):expand(Target_N80212) end)(erlang:get({This, workAreaJTreeJPanel})),
+        (fun(Target_N80235) -> (erlang:get({Target_N80235, '$class'})):repaint(Target_N80235) end)(erlang:get({This, workAreaJTreeJPanel})).
 
 deselect(This, Evt) ->
-        GraphicItemInterface = (fun(Target_N80314) -> (get({Target_N80314, '$class'})):get(Target_N80314, (get({Evt, '$class'})):getTreeNode(Evt)) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
+        GraphicItemInterface = (fun(Target_N80314) -> (erlang:get({Target_N80314, '$class'})):get(Target_N80314, (erlang:get({Evt, '$class'})):getTreeNode(Evt)) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
         case (GraphicItemInterface =/= undefined) of
             true ->
-            (get({GraphicItemInterface, '$class'})):setColor(GraphicItemInterface, get(allbinary_java:static_key('Color', 'WHITE'))),
-            (get({GraphicItemInterface, '$class'})):deactivate(GraphicItemInterface),
-            (get({get({This, workAreaJTreeJPanel}), '$class'})):repaint(get({This, workAreaJTreeJPanel}));
+            (erlang:get({GraphicItemInterface, '$class'})):setColor(GraphicItemInterface, erlang:get(allbinary_java:static_key('Color', 'WHITE'))),
+            (erlang:get({GraphicItemInterface, '$class'})):deactivate(GraphicItemInterface),
+            (fun(Target_N80467) -> (erlang:get({Target_N80467, '$class'})):repaint(Target_N80467) end)(erlang:get({This, workAreaJTreeJPanel}));
             false -> ok
         end.
 
 highlight(This, Evt) ->
-        GraphicItemInterface = (fun(Target_N80549) -> (get({Target_N80549, '$class'})):get(Target_N80549, (get({Evt, '$class'})):getTreeNode(Evt)) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
+        GraphicItemInterface = (fun(Target_N80549) -> (erlang:get({Target_N80549, '$class'})):get(Target_N80549, (erlang:get({Evt, '$class'})):getTreeNode(Evt)) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
         case (GraphicItemInterface =/= undefined) of
             true ->
-            (get({GraphicItemInterface, '$class'})):setColor(GraphicItemInterface, get(allbinary_java:static_key('Color', 'YELLOW'))),
-            (get({GraphicItemInterface, '$class'})):activate(GraphicItemInterface),
-            (get({get({This, workAreaJTreeJPanel}), '$class'})):repaint(get({This, workAreaJTreeJPanel}));
+            (erlang:get({GraphicItemInterface, '$class'})):setColor(GraphicItemInterface, erlang:get(allbinary_java:static_key('Color', 'YELLOW'))),
+            (erlang:get({GraphicItemInterface, '$class'})):activate(GraphicItemInterface),
+            (fun(Target_N80698) -> (erlang:get({Target_N80698, '$class'})):repaint(Target_N80698) end)(erlang:get({This, workAreaJTreeJPanel}));
             false -> ok
         end.
 
 % throws Exception
 duplicate(This) ->
-        NewCanvasJPanel = 'CanvasJPanel':new(get({This, workAreaJTreeJPanel}), (get({This, '$class'})):getSize(This), (fun(Target_N80812) -> (get({Target_N80812, '$class'})):getWidth(Target_N80812) end)((get({This, '$class'})):getCanvasDimension(This)), (fun(Target_N80831) -> (get({Target_N80831, '$class'})):getHeight(Target_N80831) end)((get({This, '$class'})):getCanvasDimension(This))),
-        (get({NewCanvasJPanel, '$class'})):setGrid(NewCanvasJPanel, (fun(Target_N80888) -> (get({Target_N80888, '$class'})):getGrid(Target_N80888) end)((get({This, '$class'})):getGrid(This))),
-        (get({NewCanvasJPanel, '$class'})):setAngle(NewCanvasJPanel, (get({This, '$class'})):getAngle(This)),
-        (get({NewCanvasJPanel, '$class'})):duplicateGraphicItemHashMap(NewCanvasJPanel, (get({This, '$class'})):getGraphicItemHashMap(This)),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):updateTree(get({This, workAreaJTreeJPanel})),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):expand(get({This, workAreaJTreeJPanel})),
-        (get({get({This, workAreaJTreeJPanel}), '$class'})):repaint(get({This, workAreaJTreeJPanel})),
+        NewCanvasJPanel = 'CanvasJPanel':new(erlang:get({This, workAreaJTreeJPanel}), (erlang:get({This, '$class'})):getSize(This), (fun(Target_N80812) -> (erlang:get({Target_N80812, '$class'})):getWidth(Target_N80812) end)((erlang:get({This, '$class'})):getCanvasDimension(This)), (fun(Target_N80831) -> (erlang:get({Target_N80831, '$class'})):getHeight(Target_N80831) end)((erlang:get({This, '$class'})):getCanvasDimension(This))),
+        (erlang:get({NewCanvasJPanel, '$class'})):setGrid(NewCanvasJPanel, (fun(Target_N80888) -> (erlang:get({Target_N80888, '$class'})):getGrid(Target_N80888) end)((erlang:get({This, '$class'})):getGrid(This))),
+        (erlang:get({NewCanvasJPanel, '$class'})):setAngle(NewCanvasJPanel, (erlang:get({This, '$class'})):getAngle(This)),
+        (erlang:get({NewCanvasJPanel, '$class'})):duplicateGraphicItemHashMap(NewCanvasJPanel, (erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
+        (fun(Target_N80981) -> (erlang:get({Target_N80981, '$class'})):updateTree(Target_N80981) end)(erlang:get({This, workAreaJTreeJPanel})),
+        (fun(Target_N81004) -> (erlang:get({Target_N81004, '$class'})):expand(Target_N81004) end)(erlang:get({This, workAreaJTreeJPanel})),
+        (fun(Target_N81027) -> (erlang:get({Target_N81027, '$class'})):repaint(Target_N81027) end)(erlang:get({This, workAreaJTreeJPanel})),
         NewCanvasJPanel.
 
 % throws Exception
 duplicate(This, Event) ->
-        TreeNode = (get({Event, '$class'})):getTreeNode(Event),
-        GraphicItem = (fun(Target_N81157) -> (get({Target_N81157, '$class'})):get(Target_N81157, TreeNode) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
+        TreeNode = (erlang:get({Event, '$class'})):getTreeNode(Event),
+        GraphicItem = (fun(Target_N81157) -> (erlang:get({Target_N81157, '$class'})):get(Target_N81157, TreeNode) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
         case (GraphicItem =/= undefined) of
             true ->
-            (get({This, '$class'})):duplicateGraphicItem(This, GraphicItem),
-            (get({get({This, workAreaJTreeJPanel}), '$class'})):updateTree(get({This, workAreaJTreeJPanel})),
-            (get({get({This, workAreaJTreeJPanel}), '$class'})):expand(get({This, workAreaJTreeJPanel})),
-            (get({get({This, workAreaJTreeJPanel}), '$class'})):repaint(get({This, workAreaJTreeJPanel}));
+            (erlang:get({This, '$class'})):duplicateGraphicItem(This, GraphicItem),
+            (fun(Target_N81265) -> (erlang:get({Target_N81265, '$class'})):updateTree(Target_N81265) end)(erlang:get({This, workAreaJTreeJPanel})),
+            (fun(Target_N81288) -> (erlang:get({Target_N81288, '$class'})):expand(Target_N81288) end)(erlang:get({This, workAreaJTreeJPanel})),
+            (fun(Target_N81311) -> (erlang:get({Target_N81311, '$class'})):repaint(Target_N81311) end)(erlang:get({This, workAreaJTreeJPanel}));
             false -> ok
         end.
 
 rotate(This, Event) ->
-        TreeNode = (get({Event, '$class'})):getTreeNode(Event),
-        GraphicItem = (fun(Target_N81447) -> (get({Target_N81447, '$class'})):get(Target_N81447, TreeNode) end)((get({This, '$class'})):getGraphicItemHashMap(This)),
+        TreeNode = (erlang:get({Event, '$class'})):getTreeNode(Event),
+        GraphicItem = (fun(Target_N81447) -> (erlang:get({Target_N81447, '$class'})):get(Target_N81447, TreeNode) end)((erlang:get({This, '$class'})):getGraphicItemHashMap(This)),
         case (GraphicItem =/= undefined) of
             true ->
-            (get({GraphicItem, '$class'})):addAngle(GraphicItem, (get({Event, '$class'})):getAngle(Event));
+            (erlang:get({GraphicItem, '$class'})):addAngle(GraphicItem, (erlang:get({Event, '$class'})):getAngle(Event));
             false -> ok
         end.
 
 getCanvasDimension(This) ->
-        get({This, canvasDimension}).
+        erlang:get({This, canvasDimension}).
 
 setCanvasDimension(This, CanvasDimension) ->
-        put({This, canvasDimension}, CanvasDimension).
+        erlang:put({This, canvasDimension}, CanvasDimension).
 
 getGrid(This) ->
-        get({This, grid}).
+        erlang:get({This, grid}).
 

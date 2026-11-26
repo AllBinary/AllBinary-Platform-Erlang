@@ -37,17 +37,17 @@ init_fields(This) ->
 new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight),
     This.
 
 '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
     'PathFinderGraphVisitorBase':'$init'(This),
     init_fields(This),
-        put({This, geographicMapInterface}, GeographicMapInterface),
-        put({This, edgeMinimum}, EdgeMinimum),
-        put({This, minPathWeight}, MinPathWeight),
-        put({This, maxPathWeight}, MaxPathWeight).
+        erlang:put({This, geographicMapInterface}, GeographicMapInterface),
+        erlang:put({This, edgeMinimum}, EdgeMinimum),
+        erlang:put({This, minPathWeight}, MinPathWeight),
+        erlang:put({This, maxPathWeight}, MaxPathWeight).
 
 % throws Exception
 visit(This, Graph, StartPathFindingNodeList, EndPathFindingNodeList) ->
@@ -55,16 +55,16 @@ visit(This, Graph, StartPathFindingNodeList, EndPathFindingNodeList) ->
 
 % throws Exception
 fixPath(This, StartPathFindingNodeList, EndPathFindingNodeList, PathList) ->
-        put({local, startPathFindingNode}, undefined),
+        erlang:put({local, ?MODULE, 'N66278', startPathFindingNode}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, startPathFindingNode}, (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, Index)),
-            (get({PathList, '$class'})):remove(PathList, get({get({local, startPathFindingNode}), geographicMapCellPosition})),
-            (get({PathList, '$class'})):addAt(PathList, 0, get({get({local, startPathFindingNode}), geographicMapCellPosition}))
-        end, lists:seq(((get({StartPathFindingNodeList, '$class'})):size(StartPathFindingNodeList) - 1), 0, -1)).
+            erlang:put({local, ?MODULE, 'N66278', startPathFindingNode}, (erlang:get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, Index)),
+            (erlang:get({PathList, '$class'})):remove(PathList, erlang:get({erlang:get({local, ?MODULE, 'N66278', startPathFindingNode}), geographicMapCellPosition})),
+            (erlang:get({PathList, '$class'})):addAt(PathList, 0, erlang:get({erlang:get({local, ?MODULE, 'N66278', startPathFindingNode}), geographicMapCellPosition}))
+        end, lists:seq(((erlang:get({StartPathFindingNodeList, '$class'})):size(StartPathFindingNodeList) - 1), 0, -1)).
 
 isValid(This, GraphPath) ->
         false.
 
 getInvalidReason(This, GraphPath) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 

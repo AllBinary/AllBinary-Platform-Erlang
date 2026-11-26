@@ -30,23 +30,23 @@
     apply('MotionEventProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'PROCESSOR'}, 'TrackballGameInputMotionEventProcessor':new()),
+    erlang:put({?MODULE, 'PROCESSOR'}, 'TrackballGameInputMotionEventProcessor':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, listener}, 'SingleKeyPressGameKeyFromMotionGestureEventListener':new()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, listener}, 'SingleKeyPressGameKeyFromMotionGestureEventListener':new()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TrackballGameInputMotionEventProcessor', 'PROCESSOR')).
+        erlang:get(allbinary_java:static_key('TrackballGameInputMotionEventProcessor', 'PROCESSOR')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -57,29 +57,29 @@ new() ->
 
 process(This, MotionEvent) ->
         try
-            X = (get({MotionEvent, '$class'})):getX(MotionEvent),
-            Y = (get({MotionEvent, '$class'})):getY(MotionEvent),
+            X = (erlang:get({MotionEvent, '$class'})):getX(MotionEvent),
+            Y = (erlang:get({MotionEvent, '$class'})):getY(MotionEvent),
             case (X < 0.0) of
                 true ->
-                (get({get({This, listener}), '$class'})):onCompleteMotionGestureInputEvent(get({This, listener}), 'LeftTrackballInputToGameKeyEventAction':getInstance());
+                (fun(Target_N66347) -> (erlang:get({Target_N66347, '$class'})):onCompleteMotionGestureInputEvent(Target_N66347, 'LeftTrackballInputToGameKeyEventAction':getInstance()) end)(erlang:get({This, listener}));
                 false ->
                 case (X > 0.0) of
                 true ->
-                (get({get({This, listener}), '$class'})):onCompleteMotionGestureInputEvent(get({This, listener}), 'RightTrackballInputToGameKeyEventAction':getInstance());
+                (fun(Target_N66297) -> (erlang:get({Target_N66297, '$class'})):onCompleteMotionGestureInputEvent(Target_N66297, 'RightTrackballInputToGameKeyEventAction':getInstance()) end)(erlang:get({This, listener}));
                 false -> ok
             end
             end,
             case (Y < 0.0) of
                 true ->
-                (get({get({This, listener}), '$class'})):onCompleteMotionGestureInputEvent(get({This, listener}), 'UpTrackballInputToGameKeyEventAction':getInstance());
+                (fun(Target_N66491) -> (erlang:get({Target_N66491, '$class'})):onCompleteMotionGestureInputEvent(Target_N66491, 'UpTrackballInputToGameKeyEventAction':getInstance()) end)(erlang:get({This, listener}));
                 false ->
                 case (Y > 0.0) of
                 true ->
-                (get({get({This, listener}), '$class'})):onCompleteMotionGestureInputEvent(get({This, listener}), 'DownTrackballInputToGameKeyEventAction':getInstance());
+                (fun(Target_N66441) -> (erlang:get({Target_N66441, '$class'})):onCompleteMotionGestureInputEvent(Target_N66441, 'DownTrackballInputToGameKeyEventAction':getInstance()) end)(erlang:get({This, listener}));
                 false -> ok
             end
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'PROCESS'}), E)
+            (fun(Target_N66548) -> (erlang:get({Target_N66548, '$class'})):put(Target_N66548, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
         end.
 

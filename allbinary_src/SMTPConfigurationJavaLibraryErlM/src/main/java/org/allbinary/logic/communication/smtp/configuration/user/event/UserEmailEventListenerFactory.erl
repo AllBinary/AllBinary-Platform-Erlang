@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,9 +38,9 @@ new() ->
 
 % throws Exception
 getInstance(AbeClientInformation, UserEmailEventConfigurationInterface, UserInterface) ->
-        Params = array:new(1, {default, undefined}),
-        Classes = array:new(1, {default, undefined}),
-        array:set(0, 'UserInterface', Classes),
-        array:set(0, UserInterface, Params),
-        (fun(Target_N65972) -> (get({Target_N65972, '$class'})):getInstance(Target_N65972, AbeClientInformation, (get({UserEmailEventConfigurationInterface, '$class'})):getEventListenerClassPath(UserEmailEventConfigurationInterface), Classes, Params) end)('AbeFactory':getInstance()).
+        erlang:put({local, ?MODULE, 'N65766', params}, array:new(1, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65766', classes}, array:new(1, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65766', classes}, array:set(0, 'UserInterface', erlang:get({local, ?MODULE, 'N65766', classes}))),
+        erlang:put({local, ?MODULE, 'N65766', params}, array:set(0, UserInterface, erlang:get({local, ?MODULE, 'N65766', params}))),
+        (fun(Target_N65972) -> (erlang:get({Target_N65972, '$class'})):getInstance(Target_N65972, AbeClientInformation, (erlang:get({UserEmailEventConfigurationInterface, '$class'})):getEventListenerClassPath(UserEmailEventConfigurationInterface), erlang:get({local, ?MODULE, 'N65766', classes}), erlang:get({local, ?MODULE, 'N65766', params})) end)('AbeFactory':getInstance()).
 

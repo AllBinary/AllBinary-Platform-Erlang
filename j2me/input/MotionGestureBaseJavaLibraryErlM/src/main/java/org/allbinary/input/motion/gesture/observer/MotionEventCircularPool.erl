@@ -22,8 +22,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, 'MIN'}, (fun(Target_N65824) -> (get({Target_N65824, '$class'})):getId(Target_N65824) end)(get({'TouchMotionGestureFactory':getInstance(), 'LAST_MOTION'}))),
-    put({This, eventPool}, 'AllBinaryEventCircularPool':new((((get({'InputFactory':getInstance(), 'MAX'}) - 1)) - get({This, 'MIN'})))),
+    erlang:put({This, 'MIN'}, (fun(Target_N65824) -> (erlang:get({Target_N65824, '$class'})):getId(Target_N65824) end)(erlang:get({'TouchMotionGestureFactory':getInstance(), 'LAST_MOTION'}))),
+    erlang:put({This, eventPool}, 'AllBinaryEventCircularPool':new((((erlang:get({'InputFactory':getInstance(), 'MAX'}) - 1)) - erlang:get({This, 'MIN'})))),
     ok.
 
 
@@ -33,15 +33,15 @@ createPool(Id) when is_integer(Id) ->
 new(Id) when is_integer(Id) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Id),
     This.
 
 '$init'(This, Id) when is_integer(Id) ->
     init_fields(This),
-        (get({get({This, eventPool}), '$class'})):initAllBinaryEventCircularPool(get({This, eventPool}), 'MotionEventFactory':new(get({This, eventPool}), Id)).
+        (fun(Target_N65976) -> (erlang:get({Target_N65976, '$class'})):initAllBinaryEventCircularPool(Target_N65976, 'MotionEventFactory':new(erlang:get({This, eventPool}), Id)) end)(erlang:get({This, eventPool})).
 
 % throws Exception
 getInstance(This, MotionGestureInput) ->
-        (get({get({This, eventPool}), '$class'})):getInstance(get({This, eventPool}), ((get({MotionGestureInput, '$class'})):getId(MotionGestureInput) - get({This, 'MIN'}))).
+        (fun(Target_N66077) -> (erlang:get({Target_N66077, '$class'})):getInstance(Target_N66077, ((erlang:get({MotionGestureInput, '$class'})):getId(MotionGestureInput) - erlang:get({This, 'MIN'}))) end)(erlang:get({This, eventPool})).
 

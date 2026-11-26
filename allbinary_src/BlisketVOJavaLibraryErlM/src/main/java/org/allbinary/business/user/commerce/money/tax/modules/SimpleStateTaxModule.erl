@@ -43,13 +43,13 @@
 -allbinary_implements(['TaxModuleInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, streetAddress, undefined),
     allbinary_java:init_field(This, storeFrontInterface, undefined),
-    put({This, 'ALL'}, get({'CommonPhoneStrings':getInstance(), 'STAR'})),
-    put({This, 'STATETAXPATH'}, "/generic/taxes/"),
-    put({This, 'STATETAXFILE'}, "stateTaxation.xml"),
+    erlang:put({This, 'ALL'}, erlang:get({'CommonPhoneStrings':getInstance(), 'STAR'})),
+    erlang:put({This, 'STATETAXPATH'}, "/generic/taxes/"),
+    erlang:put({This, 'STATETAXFILE'}, "stateTaxation.xml"),
     allbinary_java:init_field(This, document, undefined),
     ok.
 
@@ -57,7 +57,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -68,84 +68,84 @@ new() ->
 % throws Exception
 getTaxRate(This, StreetAddress, StoreFrontInterface) ->
         try
-        put({This, streetAddress}, StreetAddress),
-        put({This, storeFrontInterface}, StoreFrontInterface),
-        FileAbPath = 'AbPath':new(allbinary_java:string_concat([allbinary_java:string_concat([('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface}))]), get({This, 'STATETAXPATH'})]), get({This, 'STATETAXFILE'})),
-        Data = (fun(Target_N66964) -> (get({Target_N66964, '$class'})):get(Target_N66964, FileAbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
-        put({This, document}, 'DomDocumentHelper':create(Data)),
-        case (fun(Target_N67112) -> (get({Target_N67112, '$class'})):contains(Target_N67112, get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        erlang:put({This, streetAddress}, StreetAddress),
+        erlang:put({This, storeFrontInterface}, StoreFrontInterface),
+        FileAbPath = 'AbPath':new(allbinary_java:string_concat([allbinary_java:string_concat([('URLGLOBALS':getMainPath() + erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (fun(Target_N66892) -> (erlang:get({Target_N66892, '$class'})):getName(Target_N66892) end)(erlang:get({This, storeFrontInterface}))]), erlang:get({This, 'STATETAXPATH'})]), erlang:get({This, 'STATETAXFILE'})),
+        Data = (fun(Target_N66964) -> (erlang:get({Target_N66964, '$class'})):get(Target_N66964, FileAbPath) end)('CryptFileReader':new(erlang:get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), erlang:get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
+        erlang:put({This, document}, 'DomDocumentHelper':create(Data)),
+        case (fun(Target_N67112) -> (erlang:get({Target_N67112, '$class'})):contains(Target_N67112, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Tax Doc: ", 'XmlDocumentHelper':toString(get({This, document}))]), This, "getTaxRate");
+            (fun(Target_N67171) -> (erlang:get({Target_N67171, '$class'})):putF(Target_N67171, allbinary_java:string_concat(["Tax Doc: ", 'XmlDocumentHelper':toString(erlang:get({This, document}))]), This, "getTaxRate") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({local, state}, (get({get({This, streetAddress}), '$class'})):getState(get({This, streetAddress}))),
-        Country = (get({get({This, streetAddress}), '$class'})):getCountry(get({This, streetAddress})),
-        put({local, state}, string:uppercase(get({local, state}))),
-        NodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get(allbinary_java:static_key('TaxData', 'NAME'))),
+        erlang:put({local, ?MODULE, 'N66751', state}, (fun(Target_N67254) -> (erlang:get({Target_N67254, '$class'})):getState(Target_N67254) end)(erlang:get({This, streetAddress}))),
+        Country = (fun(Target_N67300) -> (erlang:get({Target_N67300, '$class'})):getCountry(Target_N67300) end)(erlang:get({This, streetAddress})),
+        erlang:put({local, ?MODULE, 'N66751', state}, string:uppercase(erlang:get({local, ?MODULE, 'N66751', state}))),
+        NodeList = (fun(Target_N67379) -> (erlang:get({Target_N67379, '$class'})):getElementsByTagName(Target_N67379, erlang:get(allbinary_java:static_key('TaxData', 'NAME'))) end)(erlang:get({This, document})),
         lists:foreach(fun(Index) ->
-            Node = (get({NodeList, '$class'})):item(NodeList, Index),
-            TaxNodeChildren = (get({Node, '$class'})):getChildNodes(Node),
-            StreetAddressNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('StreetAddressData', 'NAME')), TaxNodeChildren),
+            Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            TaxNodeChildren = (erlang:get({Node, '$class'})):getChildNodes(Node),
+            StreetAddressNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('StreetAddressData', 'NAME')), TaxNodeChildren),
             TaxableStreetAddress = 'StreetAddress':new(StreetAddressNode),
             StringValidationUtil = 'StringValidationUtil':getInstance(),
-            case (((not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, Country)) andalso (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)))) andalso ((get({Country, '$class'})):compareTo(Country, (get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)) =:= 0)) of
+            case (((not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, Country)) andalso (not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (erlang:get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)))) andalso ((erlang:get({Country, '$class'})):compareTo(Country, (erlang:get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)) =:= 0)) of
                 true ->
-                case (((get({local, state}) =/= undefined) andalso ((get({TaxableStreetAddress, '$class'})):getState(TaxableStreetAddress) =/= undefined)) andalso ((get({get({local, state}), '$class'})):compareTo(get({local, state}), (get({TaxableStreetAddress, '$class'})):getState(TaxableStreetAddress)) =:= 0)) of
+                case (((erlang:get({local, ?MODULE, 'N66751', state}) =/= undefined) andalso ((erlang:get({TaxableStreetAddress, '$class'})):getState(TaxableStreetAddress) =/= undefined)) andalso ((fun(Target_N67891) -> (erlang:get({Target_N67891, '$class'})):compareTo(Target_N67891, (erlang:get({TaxableStreetAddress, '$class'})):getState(TaxableStreetAddress)) end)(erlang:get({local, ?MODULE, 'N66751', state})) =:= 0)) of
                     true ->
-                    RateNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('TaxData', 'RATE')), TaxNodeChildren),
+                    RateNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('TaxData', 'RATE')), TaxNodeChildren),
                     TaxRate = 'DomNodeHelper':getTextNodeValue(RateNode),
-                    TaxRateFloat = ((get({TaxRate, '$class'})):floatValue(TaxRate) * 0.01),
+                    TaxRateFloat = ((erlang:get({TaxRate, '$class'})):floatValue(TaxRate) * 0.01),
                     throw({'$return', TaxRateFloat});
                     false -> ok
                 end;
                 false -> ok
             end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)),
+        end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1)),
         0
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isValid(This, StreetAddress, StoreFrontInterface) ->
         try
         try
-            put({This, streetAddress}, StreetAddress),
-            put({This, storeFrontInterface}, StoreFrontInterface),
-            FileAbPath = 'AbPath':new(allbinary_java:string_concat([allbinary_java:string_concat([('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface}))]), get({This, 'STATETAXPATH'})]), get({This, 'STATETAXFILE'})),
-            Data = (fun(Target_N68553) -> (get({Target_N68553, '$class'})):get(Target_N68553, FileAbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
-            put({This, document}, 'DomDocumentHelper':create(Data)),
-            case (fun(Target_N68701) -> (get({Target_N68701, '$class'})):contains(Target_N68701, get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({This, streetAddress}, StreetAddress),
+            erlang:put({This, storeFrontInterface}, StoreFrontInterface),
+            FileAbPath = 'AbPath':new(allbinary_java:string_concat([allbinary_java:string_concat([('URLGLOBALS':getMainPath() + erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (fun(Target_N68481) -> (erlang:get({Target_N68481, '$class'})):getName(Target_N68481) end)(erlang:get({This, storeFrontInterface}))]), erlang:get({This, 'STATETAXPATH'})]), erlang:get({This, 'STATETAXFILE'})),
+            Data = (fun(Target_N68553) -> (erlang:get({Target_N68553, '$class'})):get(Target_N68553, FileAbPath) end)('CryptFileReader':new(erlang:get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), erlang:get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
+            erlang:put({This, document}, 'DomDocumentHelper':create(Data)),
+            case (fun(Target_N68701) -> (erlang:get({Target_N68701, '$class'})):contains(Target_N68701, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Tax Doc: ", 'XmlDocumentHelper':toString(get({This, document}))]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N68760) -> (erlang:get({Target_N68760, '$class'})):putF(Target_N68760, allbinary_java:string_concat(["Tax Doc: ", 'XmlDocumentHelper':toString(erlang:get({This, document}))]), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            Country = (get({get({This, streetAddress}), '$class'})):getCountry(get({This, streetAddress})),
-            RootNode = (fun(Target_N68904) -> (get({Target_N68904, '$class'})):item(Target_N68904, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
-            NodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get(allbinary_java:static_key('TaxData', 'NAME'))),
+            Country = (fun(Target_N68858) -> (erlang:get({Target_N68858, '$class'})):getCountry(Target_N68858) end)(erlang:get({This, streetAddress})),
+            RootNode = (fun(Target_N68904) -> (erlang:get({Target_N68904, '$class'})):item(Target_N68904, 0) end)((fun(Target_N68911) -> (erlang:get({Target_N68911, '$class'})):getElementsByTagName(Target_N68911, erlang:get({'TransformInfoObjectConfigData':getInstance(), 'NAME'})) end)(erlang:get({This, document}))),
+            NodeList = (fun(Target_N68992) -> (erlang:get({Target_N68992, '$class'})):getElementsByTagName(Target_N68992, erlang:get(allbinary_java:static_key('TaxData', 'NAME'))) end)(erlang:get({This, document})),
             lists:foreach(fun(Index) ->
-                Node = (get({NodeList, '$class'})):item(NodeList, Index),
-                TaxNodeChildren = (get({Node, '$class'})):getChildNodes(Node),
-                StreetAddressNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('StreetAddressData', 'NAME')), TaxNodeChildren),
-                case (fun(Target_N69236) -> (get({Target_N69236, '$class'})):contains(Target_N69236, get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+                TaxNodeChildren = (erlang:get({Node, '$class'})):getChildNodes(Node),
+                StreetAddressNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('StreetAddressData', 'NAME')), TaxNodeChildren),
+                case (fun(Target_N69236) -> (erlang:get({Target_N69236, '$class'})):contains(Target_N69236, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAX'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     StringBuffer = 'StringMaker':new(),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "StreetAddress Node: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({StreetAddressNode, '$class'})):getNodeName(StreetAddressNode)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " Value: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({StreetAddressNode, '$class'})):getNodeValue(StreetAddressNode)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " Number Of Children: "),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69517) -> (get({Target_N69517, '$class'})):getLength(Target_N69517) end)((get({StreetAddressNode, '$class'})):getChildNodes(StreetAddressNode)))),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "StreetAddress Node: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StreetAddressNode, '$class'})):getNodeName(StreetAddressNode)),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Value: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StreetAddressNode, '$class'})):getNodeValue(StreetAddressNode)),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Number Of Children: "),
+                    (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69517) -> (erlang:get({Target_N69517, '$class'})):getLength(Target_N69517) end)((erlang:get({StreetAddressNode, '$class'})):getChildNodes(StreetAddressNode)))),
+                    (fun(Target_N69547) -> (erlang:get({Target_N69547, '$class'})):putF(Target_N69547, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 TaxableStreetAddress = 'StreetAddress':new(StreetAddressNode),
                 StringValidationUtil = 'StringValidationUtil':getInstance(),
-                case (((not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, Country)) andalso (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)))) andalso ((fun(Target_N69792) -> (get({Target_N69792, '$class'})):compareTo(Target_N69792, get({This, 'ALL'})) end)((get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)) =:= 0)) of
+                case (((not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, Country)) andalso (not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (erlang:get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)))) andalso ((fun(Target_N69792) -> (erlang:get({Target_N69792, '$class'})):compareTo(Target_N69792, erlang:get({This, 'ALL'})) end)((erlang:get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)) =:= 0)) of
                     true ->
                     throw({'$return', true});
                     false -> ok
                 end,
-                case (((not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, Country)) andalso (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)))) andalso ((get({Country, '$class'})):compareTo(Country, (get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)) =:= 0)) of
+                case (((not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, Country)) andalso (not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (erlang:get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)))) andalso ((erlang:get({Country, '$class'})):compareTo(Country, (erlang:get({TaxableStreetAddress, '$class'})):getCountry(TaxableStreetAddress)) =:= 0)) of
                     true ->
-                    State = (get({get({This, streetAddress}), '$class'})):getState(get({This, streetAddress})),
+                    State = (fun(Target_N70009) -> (erlang:get({Target_N70009, '$class'})):getState(Target_N70009) end)(erlang:get({This, streetAddress})),
                     case (State =/= undefined) of
                         true ->
                         throw({'$return', true});
@@ -153,12 +153,12 @@ isValid(This, StreetAddress, StoreFrontInterface) ->
                     end;
                     false -> ok
                 end
-            end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)),
+            end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1)),
             throw({'$return', false})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N70207) -> (get({Target_N70207, '$class'})):contains(Target_N70207, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70207) -> (erlang:get({Target_N70207, '$class'})):contains(Target_N70207, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N70266) -> (erlang:get({Target_N70266, '$class'})):put(Target_N70266, "Failed to validate", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})

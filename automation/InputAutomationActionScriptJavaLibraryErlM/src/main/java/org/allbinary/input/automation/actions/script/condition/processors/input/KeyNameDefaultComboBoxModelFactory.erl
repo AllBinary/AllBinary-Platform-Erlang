@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,7 +40,7 @@ getInstance() ->
         KeyArray = 'KeySingletonFactory':getArray(),
         lists:foreach(fun(Index) ->
             KeyAsString = 'KeyEvent':getKeyText(array:get(Index, KeyArray)),
-            (get({DefaultComboBoxModel, '$class'})):addElement(DefaultComboBoxModel, KeyAsString)
+            (erlang:get({DefaultComboBoxModel, '$class'})):addElement(DefaultComboBoxModel, KeyAsString)
         end, lists:seq(0, array:size(KeyArray) - 1)),
         DefaultComboBoxModel.
 

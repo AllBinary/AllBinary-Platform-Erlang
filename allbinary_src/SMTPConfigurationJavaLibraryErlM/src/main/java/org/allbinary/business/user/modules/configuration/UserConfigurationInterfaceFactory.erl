@@ -28,7 +28,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, configurationName}, "DefaultUserConfiguration"),
+    erlang:put({?MODULE, configurationName}, "DefaultUserConfiguration"),
     ok.
 
 init_fields(This) ->
@@ -38,7 +38,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,20 +48,20 @@ new() ->
 
 % throws Exception
 getInstance(Document) ->
-        ConfigurationNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('UserConfigurationData', 'NAME')), (get({Document, '$class'})):getChildNodes(Document)),
-        (fun(Target_N66069) -> (get({Target_N66069, '$class'})):getUserConfigurationInterface(Target_N66069) end)('UserConfigurationView':new(ConfigurationNode))
+        ConfigurationNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('UserConfigurationData', 'NAME')), (erlang:get({Document, '$class'})):getChildNodes(Document)),
+        (fun(Target_N66069) -> (erlang:get({Target_N66069, '$class'})):getUserConfigurationInterface(Target_N66069) end)('UserConfigurationView':new(ConfigurationNode))
 % unreachable Java overload getInstance(UserRole userRole) has the same guards as an earlier clause
 .
 
 % throws Exception
 getInstance__LDocument_2(Document) ->
-        ConfigurationNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('UserConfigurationData', 'NAME')), (get({Document, '$class'})):getChildNodes(Document)),
-        (fun(Target_N66069) -> (get({Target_N66069, '$class'})):getUserConfigurationInterface(Target_N66069) end)('UserConfigurationView':new(ConfigurationNode)).
+        ConfigurationNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('UserConfigurationData', 'NAME')), (erlang:get({Document, '$class'})):getChildNodes(Document)),
+        (fun(Target_N66069) -> (erlang:get({Target_N66069, '$class'})):getUserConfigurationInterface(Target_N66069) end)('UserConfigurationView':new(ConfigurationNode)).
 
 % throws Exception
 getInstance__LUserRole_2(UserRole) ->
-        AbPath = 'AbPath':new(('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'USERCONFIGURATIONPATH'})), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([get(allbinary_java:static_key('UserConfigurationInterfaceFactory', configurationName)), (get({UserRole, '$class'})):toString(UserRole)]), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), get(allbinary_java:static_key('UserConfigurationData', 'UNCRYPTED_EXTENSION'))])),
-        DocumentString = (fun(Target_N66364) -> (get({Target_N66364, '$class'})):get(Target_N66364, AbPath) end)('CryptFileReader':new(get(allbinary_java:static_key('UserConfigurationData', 'UNCRYPTED_EXTENSION')), get(allbinary_java:static_key('UserConfigurationData', 'ENCRYPTED_EXTENSION')))),
+        AbPath = 'AbPath':new(('URLGLOBALS':getMainPath() + erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'USERCONFIGURATIONPATH'})), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([erlang:get(allbinary_java:static_key('UserConfigurationInterfaceFactory', configurationName)), (erlang:get({UserRole, '$class'})):toString(UserRole)]), erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), erlang:get(allbinary_java:static_key('UserConfigurationData', 'UNCRYPTED_EXTENSION'))])),
+        DocumentString = (fun(Target_N66364) -> (erlang:get({Target_N66364, '$class'})):get(Target_N66364, AbPath) end)('CryptFileReader':new(erlang:get(allbinary_java:static_key('UserConfigurationData', 'UNCRYPTED_EXTENSION')), erlang:get(allbinary_java:static_key('UserConfigurationData', 'ENCRYPTED_EXTENSION')))),
         Document = 'DomDocumentHelper':create(DocumentString),
         'UserConfigurationInterfaceFactory':getInstance__LDocument_2(Document).
 

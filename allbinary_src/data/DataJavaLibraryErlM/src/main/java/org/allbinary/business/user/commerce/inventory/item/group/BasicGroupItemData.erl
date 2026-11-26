@@ -18,16 +18,16 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'ITEM_ONE'}, "BASICGROUPITEM_ONE"),
-    put({?MODULE, 'ITEM_TWO'}, "BASICGROUPITEM_TWO"),
-    put({?MODULE, 'ITEM_THREE'}, "BASICGROUPITEM_THREE"),
-    put({?MODULE, 'ITEM_FOUR'}, "BASICGROUPITEM_FOUR"),
-    put({?MODULE, 'ITEM_FIVE'}, "BASICGROUPITEM_FIVE"),
-    put({?MODULE, 'ITEM_SIX'}, "BASICGROUPITEM_SIX"),
-    put({?MODULE, 'ITEM_SEVEN'}, "BASICGROUPITEM_SEVEN"),
-    put({?MODULE, 'ITEM_EIGHT'}, "BASICGROUPITEM_EIGHT"),
-    put({?MODULE, 'ITEM_NINE'}, "BASICGROUPITEM_NINE"),
-    put({?MODULE, 'ITEM_TEN'}, "BASICGROUPITEM_TEN"),
+    erlang:put({?MODULE, 'ITEM_ONE'}, "BASICGROUPITEM_ONE"),
+    erlang:put({?MODULE, 'ITEM_TWO'}, "BASICGROUPITEM_TWO"),
+    erlang:put({?MODULE, 'ITEM_THREE'}, "BASICGROUPITEM_THREE"),
+    erlang:put({?MODULE, 'ITEM_FOUR'}, "BASICGROUPITEM_FOUR"),
+    erlang:put({?MODULE, 'ITEM_FIVE'}, "BASICGROUPITEM_FIVE"),
+    erlang:put({?MODULE, 'ITEM_SIX'}, "BASICGROUPITEM_SIX"),
+    erlang:put({?MODULE, 'ITEM_SEVEN'}, "BASICGROUPITEM_SEVEN"),
+    erlang:put({?MODULE, 'ITEM_EIGHT'}, "BASICGROUPITEM_EIGHT"),
+    erlang:put({?MODULE, 'ITEM_NINE'}, "BASICGROUPITEM_NINE"),
+    erlang:put({?MODULE, 'ITEM_TEN'}, "BASICGROUPITEM_TEN"),
     ok.
 
 init_fields(This) ->
@@ -36,7 +36,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

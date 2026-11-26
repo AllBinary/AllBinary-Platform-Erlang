@@ -26,21 +26,21 @@
 -allbinary_implements(['TransformInfoObjectConfigGeneratorFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'TransformInfoObjectConfigGeneratorFactory':new()),
+    erlang:put({?MODULE, instance}, 'TransformInfoObjectConfigGeneratorFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TransformInfoObjectConfigGeneratorFactory', instance)).
+        erlang:get(allbinary_java:static_key('TransformInfoObjectConfigGeneratorFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,18 +51,18 @@ new() ->
 % throws Exception
 getInstance(This, TransformInfoInterface) ->
         try
-        Type = (fun(Target_N66032) -> (get({Target_N66032, '$class'})):getOutputTypeName(Target_N66032) end)((get({TransformInfoInterface, '$class'})):getObjectConfigInterface(TransformInfoInterface)),
-        case (fun(Target_N66084) -> (get({Target_N66084, '$class'})):contains(Target_N66084, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        Type = (fun(Target_N66032) -> (erlang:get({Target_N66032, '$class'})):getOutputTypeName(Target_N66032) end)((erlang:get({TransformInfoInterface, '$class'})):getObjectConfigInterface(TransformInfoInterface)),
+        case (fun(Target_N66084) -> (erlang:get({Target_N66084, '$class'})):contains(Target_N66084, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Generating Instance for type: ", Type]), This, get({CommonStrings, 'GET_INSTANCE'}));
+            (fun(Target_N66193) -> (erlang:get({Target_N66193, '$class'})):putF(Target_N66193, allbinary_java:string_concat(["Generating Instance for type: ", Type]), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        case (((Type =:= undefined) orelse ((get({Type, '$class'})):compareTo(Type, get({'InputOutputTypeData':getInstance(), 'RESPONSE'})) =:= 0)) orelse (get({TransformInfoInterface, '$class'})):isChild(TransformInfoInterface)) of
+        case (((Type =:= undefined) orelse ((erlang:get({Type, '$class'})):compareTo(Type, erlang:get({'InputOutputTypeData':getInstance(), 'RESPONSE'})) =:= 0)) orelse (erlang:get({TransformInfoInterface, '$class'})):isChild(TransformInfoInterface)) of
             true ->
             throw({'$return', 'BasicGenerator':new()});
             false ->
-            case ((get({Type, '$class'})):compareTo(Type, get({'InputOutputTypeData':getInstance(), 'FILE'})) =:= 0) of
+            case ((erlang:get({Type, '$class'})):compareTo(Type, erlang:get({'InputOutputTypeData':getInstance(), 'FILE'})) =:= 0) of
             true ->
             throw({'$return', 'StoreFileGenerator':new(TransformInfoInterface)});
             false ->

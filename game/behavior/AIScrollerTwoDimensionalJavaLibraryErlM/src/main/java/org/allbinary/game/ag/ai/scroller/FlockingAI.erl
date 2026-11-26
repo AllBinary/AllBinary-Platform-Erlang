@@ -40,35 +40,35 @@ init_fields(This) ->
 new(Hashtable, OwnerLayerInterface, GameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, Hashtable, OwnerLayerInterface, GameInput) ->
         'BasicAI':'$init'(This, OwnerLayerInterface, GameInput),
         init_fields(This),
-        AllowedDistance = (get({Hashtable, '$class'})):get(Hashtable, get(allbinary_java:static_key('BasePatrolAI', 'MAX_DISTANCE'))),
-        put({This, allowedDistance}, (get({AllowedDistance, '$class'})):intValue(AllowedDistance)).
+        AllowedDistance = (erlang:get({Hashtable, '$class'})):get(Hashtable, erlang:get(allbinary_java:static_key('BasePatrolAI', 'MAX_DISTANCE'))),
+        erlang:put({This, allowedDistance}, (erlang:get({AllowedDistance, '$class'})):intValue(AllowedDistance)).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        put({local, maxDistance}, 0),
-        put({local, farAllbinaryLayer}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+        erlang:put({local, ?MODULE, 'N66217', maxDistance}, 0),
+        erlang:put({local, ?MODULE, 'N66217', farAllbinaryLayer}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
         GroupLayerManagerListener = 'GroupLayerManagerListener':getInstance(),
-        List = (get({GroupLayerManagerListener, '$class'})):getList(GroupLayerManagerListener, get({'BasicGroupFactory':getInstance(), 'ENEMY'})),
-        Size = (get({List, '$class'})):size(List),
-        put({local, allBinaryLayer}, undefined),
-        put({local, ownerLayerInterface}, undefined),
+        List = (erlang:get({GroupLayerManagerListener, '$class'})):getList(GroupLayerManagerListener, erlang:get({'BasicGroupFactory':getInstance(), 'ENEMY'})),
+        Size = (erlang:get({List, '$class'})):size(List),
+        erlang:put({local, ?MODULE, 'N66217', allBinaryLayer}, undefined),
+        erlang:put({local, ?MODULE, 'N66217', ownerLayerInterface}, undefined),
         try lists:foreach(fun(Index) ->
-            put({local, allBinaryLayer}, (get({List, '$class'})):get(List, Index)),
-            case ((get({get({local, allBinaryLayer}), '$class'})):getType(get({local, allBinaryLayer})) =/= 'WeaponLayer':getStaticType()) of
+            erlang:put({local, ?MODULE, 'N66217', allBinaryLayer}, (erlang:get({List, '$class'})):get(List, Index)),
+            case ((fun(Target_N66593) -> (erlang:get({Target_N66593, '$class'})):getType(Target_N66593) end)(erlang:get({local, ?MODULE, 'N66217', allBinaryLayer})) =/= 'WeaponLayer':getStaticType()) of
                 true ->
-                Distance = (get({This, '$class'})):getXYDistance(This, get({local, allBinaryLayer})),
-                case (Distance > get({local, maxDistance})) of
+                Distance = (erlang:get({This, '$class'})):getXYDistance(This, erlang:get({local, ?MODULE, 'N66217', allBinaryLayer})),
+                case (Distance > erlang:get({local, ?MODULE, 'N66217', maxDistance})) of
                     true ->
-                    put({local, maxDistance}, Distance),
-                    put({local, farAllbinaryLayer}, get({local, allBinaryLayer})),
-                    case (Distance > get({This, allowedDistance})) of
+                    erlang:put({local, ?MODULE, 'N66217', maxDistance}, Distance),
+                    erlang:put({local, ?MODULE, 'N66217', farAllbinaryLayer}, erlang:get({local, ?MODULE, 'N66217', allBinaryLayer})),
+                    case (Distance > erlang:get({This, allowedDistance})) of
                         true ->
                         throw('$break');
                         false -> ok
@@ -78,26 +78,26 @@ processAI(This, AllBinaryLayerManager) ->
                 false -> ok
             end
         end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
-        case (get({local, maxDistance}) > get({This, allowedDistance})) of
+        case (erlang:get({local, ?MODULE, 'N66217', maxDistance}) > erlang:get({This, allowedDistance})) of
             true ->
-            case (get({local, farAllbinaryLayer}) =/= get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))) of
+            case (erlang:get({local, ?MODULE, 'N66217', farAllbinaryLayer}) =/= erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))) of
                 true ->
-                put({local, ownerLayerInterface}, (get({This, '$class'})):getOwnerLayerInterface(This)),
-                case ((get({get({local, farAllbinaryLayer}), '$class'})):getXP(get({local, farAllbinaryLayer})) < (get({get({local, ownerLayerInterface}), '$class'})):getXP(get({local, ownerLayerInterface}))) of
+                erlang:put({local, ?MODULE, 'N66217', ownerLayerInterface}, (erlang:get({This, '$class'})):getOwnerLayerInterface(This)),
+                case ((fun(Target_N66969) -> (erlang:get({Target_N66969, '$class'})):getXP(Target_N66969) end)(erlang:get({local, ?MODULE, 'N66217', farAllbinaryLayer})) < (fun(Target_N66985) -> (erlang:get({Target_N66985, '$class'})):getXP(Target_N66985) end)(erlang:get({local, ?MODULE, 'N66217', ownerLayerInterface}))) of
                     true ->
-                    (get({This, '$class'})):processKeyAI(This, get(allbinary_java:static_key('Canvas', 'LEFT')));
+                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'LEFT')));
                     false ->
-                    case ((get({get({local, farAllbinaryLayer}), '$class'})):getXP(get({local, farAllbinaryLayer})) > (get({get({local, ownerLayerInterface}), '$class'})):getXP(get({local, ownerLayerInterface}))) of
+                    case ((fun(Target_N67009) -> (erlang:get({Target_N67009, '$class'})):getXP(Target_N67009) end)(erlang:get({local, ?MODULE, 'N66217', farAllbinaryLayer})) > (fun(Target_N67025) -> (erlang:get({Target_N67025, '$class'})):getXP(Target_N67025) end)(erlang:get({local, ?MODULE, 'N66217', ownerLayerInterface}))) of
                     true ->
-                    (get({This, '$class'})):processKeyAI(This, get(allbinary_java:static_key('Canvas', 'RIGHT')));
+                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')));
                     false ->
-                    case ((get({get({local, farAllbinaryLayer}), '$class'})):getYP(get({local, farAllbinaryLayer})) > (get({get({local, ownerLayerInterface}), '$class'})):getYP(get({local, ownerLayerInterface}))) of
+                    case ((fun(Target_N67049) -> (erlang:get({Target_N67049, '$class'})):getYP(Target_N67049) end)(erlang:get({local, ?MODULE, 'N66217', farAllbinaryLayer})) > (fun(Target_N67065) -> (erlang:get({Target_N67065, '$class'})):getYP(Target_N67065) end)(erlang:get({local, ?MODULE, 'N66217', ownerLayerInterface}))) of
                     true ->
-                    (get({This, '$class'})):processKeyAI(This, get(allbinary_java:static_key('Canvas', 'UP')));
+                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'UP')));
                     false ->
-                    case ((get({get({local, farAllbinaryLayer}), '$class'})):getYP(get({local, farAllbinaryLayer})) < (get({get({local, ownerLayerInterface}), '$class'})):getYP(get({local, ownerLayerInterface}))) of
+                    case ((fun(Target_N67089) -> (erlang:get({Target_N67089, '$class'})):getYP(Target_N67089) end)(erlang:get({local, ?MODULE, 'N66217', farAllbinaryLayer})) < (fun(Target_N67105) -> (erlang:get({Target_N67105, '$class'})):getYP(Target_N67105) end)(erlang:get({local, ?MODULE, 'N66217', ownerLayerInterface}))) of
                     true ->
-                    (get({This, '$class'})):processKeyAI(This, get(allbinary_java:static_key('Canvas', 'DOWN')));
+                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'DOWN')));
                     false -> ok
                 end
                 end
@@ -109,10 +109,10 @@ processAI(This, AllBinaryLayerManager) ->
         end.
 
 getXYDistance(This, AllBinaryLayer) ->
-        OwnerLayerInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        XTotalDistance = ((((get({AllBinaryLayer, '$class'})):getXP(AllBinaryLayer) + (get({AllBinaryLayer, '$class'})):getHalfWidth(AllBinaryLayer))) - (((get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) + (get({OwnerLayerInterface, '$class'})):getHalfWidth(OwnerLayerInterface)))),
-        YTotalDistance = ((((get({AllBinaryLayer, '$class'})):getYP(AllBinaryLayer) + (get({AllBinaryLayer, '$class'})):getHalfHeight(AllBinaryLayer))) - (((get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) + (get({OwnerLayerInterface, '$class'})):getHalfHeight(OwnerLayerInterface)))),
+        OwnerLayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        XTotalDistance = ((((erlang:get({AllBinaryLayer, '$class'})):getXP(AllBinaryLayer) + (erlang:get({AllBinaryLayer, '$class'})):getHalfWidth(AllBinaryLayer))) - (((erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) + (erlang:get({OwnerLayerInterface, '$class'})):getHalfWidth(OwnerLayerInterface)))),
+        YTotalDistance = ((((erlang:get({AllBinaryLayer, '$class'})):getYP(AllBinaryLayer) + (erlang:get({AllBinaryLayer, '$class'})):getHalfHeight(AllBinaryLayer))) - (((erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) + (erlang:get({OwnerLayerInterface, '$class'})):getHalfHeight(OwnerLayerInterface)))),
         MathUtil = 'MathUtil':getInstance(),
-        TotalDistance = ((get({MathUtil, '$class'})):abs(MathUtil, XTotalDistance) + (get({MathUtil, '$class'})):abs(MathUtil, YTotalDistance)),
+        TotalDistance = ((erlang:get({MathUtil, '$class'})):abs(MathUtil, XTotalDistance) + (erlang:get({MathUtil, '$class'})):abs(MathUtil, YTotalDistance)),
         TotalDistance.
 

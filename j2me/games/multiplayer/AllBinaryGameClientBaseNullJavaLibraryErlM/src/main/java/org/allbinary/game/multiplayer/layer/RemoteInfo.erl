@@ -11,8 +11,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NEW_PLAYER_ID'}, 0),
-    put({?MODULE, 'REMOTE_INFO'}, 'RemoteInfo':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), (-1), (-1), get(allbinary_java:static_key('RemoteInfo', 'NEW_PLAYER_ID')))),
+    erlang:put({?MODULE, 'NEW_PLAYER_ID'}, 0),
+    erlang:put({?MODULE, 'REMOTE_INFO'}, 'RemoteInfo':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), (-1), (-1), erlang:get(allbinary_java:static_key('RemoteInfo', 'NEW_PLAYER_ID')))),
     ok.
 
 init_fields(This) ->
@@ -22,7 +22,7 @@ init_fields(This) ->
 new(Username, ActorSessionId, PlayerInputId, Id) when (is_list(Username) orelse Username =:= undefined), is_integer(ActorSessionId), is_integer(PlayerInputId), is_integer(Id) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Username, ActorSessionId, PlayerInputId, Id),
     This.
 

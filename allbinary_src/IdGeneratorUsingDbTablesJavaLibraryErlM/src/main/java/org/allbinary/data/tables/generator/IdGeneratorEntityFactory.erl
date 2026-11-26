@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,7 +41,7 @@ getInstance() ->
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             LogUtil = 'LogUtil':getInstance(),
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "ServerLicenseRequestEntityFactory", get({CommonStrings, 'GET_INSTANCE'}), E),
+            (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), "ServerLicenseRequestEntityFactory", erlang:get({CommonStrings, 'GET_INSTANCE'}), E),
             throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

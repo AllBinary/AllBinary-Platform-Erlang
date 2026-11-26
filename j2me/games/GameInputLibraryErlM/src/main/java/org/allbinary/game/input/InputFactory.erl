@@ -23,59 +23,59 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'KEY_CODE_LABEL'}, "KeyCode: "),
-    put({This, 'DEVICE_ID_LABEL'}, "DeviceId: "),
-    put({This, 'MAX'}, (fun(Target_N66144) -> (get({Target_N66144, '$class'})):getMin(Target_N66144) end)('SmallIntegerSingletonFactory':getInstance())),
-    put({This, inputIntegerArray}, array:new(get({This, 'MAX'}), {default, undefined})),
-    put({This, 'NO_INPUT'}, 'Input':new(0, get({get({This, commonStrings}), 'UNKNOWN'}))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, 'KEY_CODE_LABEL'}, "KeyCode: "),
+    erlang:put({This, 'DEVICE_ID_LABEL'}, "DeviceId: "),
+    erlang:put({This, 'MAX'}, (fun(Target_N66144) -> (erlang:get({Target_N66144, '$class'})):getMin(Target_N66144) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({This, inputIntegerArray}, array:new(erlang:get({This, 'MAX'}), {default, undefined})),
+    erlang:put({This, 'NO_INPUT'}, 'Input':new(0, erlang:get({erlang:get({This, commonStrings}), 'UNKNOWN'}))),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('InputFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('InputFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('InputFactory', instance), 'InputFactory':new());
+            erlang:put(allbinary_java:static_key('InputFactory', instance), 'InputFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('InputFactory', instance)).
+        erlang:get(allbinary_java:static_key('InputFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        Size = array:size(get({This, inputIntegerArray})),
+        Size = array:size(erlang:get({This, inputIntegerArray})),
         lists:foreach(fun(Index) ->
-            put({This, inputIntegerArray}, array:set(Index, get({This, 'NO_INPUT'}), get({This, inputIntegerArray})))
+            erlang:put({This, inputIntegerArray}, array:set(Index, erlang:get({This, 'NO_INPUT'}), erlang:get({This, inputIntegerArray})))
         end, lists:seq(0, Size - 1)).
 
 add(This, Id, Input) when is_integer(Id) ->
-        put({This, inputIntegerArray}, array:set(Id, Input, get({This, inputIntegerArray}))).
+        erlang:put({This, inputIntegerArray}, array:set(Id, Input, erlang:get({This, inputIntegerArray}))).
 
 getInstanceById(This, Id) when is_integer(Id) ->
-        put({local, id}, Id),
+        erlang:put({local, ?MODULE, 'N66614', id}, Id),
         try
-        case (get({local, id}) < 0) of
+        case (erlang:get({local, ?MODULE, 'N66614', id}) < 0) of
             true ->
-            put({local, id}, (-get({local, id})));
+            erlang:put({local, ?MODULE, 'N66614', id}, (-erlang:get({local, ?MODULE, 'N66614', id})));
             false -> ok
         end,
-        case (get({local, id}) > array:size(get({This, inputIntegerArray}))) of
+        case (erlang:get({local, ?MODULE, 'N66614', id}) > array:size(erlang:get({This, inputIntegerArray}))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66743) -> (get({Target_N66743, '$class'})):toString(Target_N66743) end)((fun(Target_N66750) -> (get({Target_N66750, '$class'})):appendint(Target_N66750, get({local, id})) end)((fun(Target_N66757) -> (get({Target_N66757, '$class'})):append(Target_N66757, "Warning id: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'GET_INSTANCE'})),
-            throw({'$return', get({This, 'NO_INPUT'})});
+            (fun(Target_N66723) -> (erlang:get({Target_N66723, '$class'})):putF(Target_N66723, (fun(Target_N66743) -> (erlang:get({Target_N66743, '$class'})):toString(Target_N66743) end)((fun(Target_N66750) -> (erlang:get({Target_N66750, '$class'})):appendint(Target_N66750, erlang:get({local, ?MODULE, 'N66614', id})) end)((fun(Target_N66757) -> (erlang:get({Target_N66757, '$class'})):append(Target_N66757, "Warning id: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'})) end)(erlang:get({This, logUtil})),
+            throw({'$return', erlang:get({This, 'NO_INPUT'})});
             false -> ok
         end,
-        array:get(get({local, id}), get({This, inputIntegerArray}))
+        array:get(erlang:get({local, ?MODULE, 'N66614', id}), erlang:get({This, inputIntegerArray}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

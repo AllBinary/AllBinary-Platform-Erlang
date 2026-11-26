@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'MAXLEN'}, 19),
+    erlang:put({?MODULE, 'MAXLEN'}, 19),
     ok.
 
 init_fields(This) ->
@@ -29,14 +29,14 @@ init_fields(This) ->
 new(CardType) when (is_list(CardType) orelse CardType =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CardType),
     This.
 
 '$init'(This, CardType) when (is_list(CardType) orelse CardType =:= undefined) ->
     init_fields(This),
-        put({This, name}, CardType).
+        erlang:put({This, name}, CardType).
 
 toString(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

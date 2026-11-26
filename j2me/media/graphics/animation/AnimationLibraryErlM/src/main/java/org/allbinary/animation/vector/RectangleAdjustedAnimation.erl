@@ -38,45 +38,45 @@ init_fields(This) ->
 new(Width, Height, OffsetX, OffsetY, BasicColor) when is_integer(Width), is_integer(Height), is_integer(OffsetX), is_integer(OffsetY) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height, OffsetX, OffsetY, BasicColor),
     This.
 
 '$init'(This, Width, Height, OffsetX, OffsetY, BasicColor) when is_integer(Width), is_integer(Height), is_integer(OffsetX), is_integer(OffsetY) ->
     'Animation':'$init'(This),
     init_fields(This),
-        put({This, width}, Width),
-        put({This, height}, Height),
-        put({This, offsetX}, OffsetX),
-        put({This, offsetY}, OffsetY),
-        (get({This, '$class'})):setBasicColorP(This, BasicColor).
+        erlang:put({This, width}, Width),
+        erlang:put({This, height}, Height),
+        erlang:put({This, offsetX}, OffsetX),
+        erlang:put({This, offsetY}, OffsetY),
+        (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor).
 
 nextFrame(This) ->
         ok.
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):drawRect(Graphics, (X + get({This, offsetX})), (Y + get({This, offsetY})), get({This, width}), get({This, height}));
+        (fun(Target_N66094) -> (erlang:get({Target_N66094, '$class'})):setBasicColorP3(Target_N66094, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This), (erlang:get({This, '$class'})):getColor(This)) end)(erlang:get({This, basicSetColorUtil})),
+        (erlang:get({Graphics, '$class'})):drawRect(Graphics, (X + erlang:get({This, offsetX})), (Y + erlang:get({This, offsetY})), erlang:get({This, width}), erlang:get({This, height}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'Animation':paintXY(This, Argument1, Argument2, Argument3).
 
 setWidth(This, Width) when is_integer(Width) ->
-        put({This, width}, Width);
+        erlang:put({This, width}, Width);
 setWidth(This, Argument1) ->
     'Animation':setWidth(This, Argument1).
 
 setHeight(This, Height) when is_integer(Height) ->
-        put({This, height}, Height);
+        erlang:put({This, height}, Height);
 setHeight(This, Argument1) ->
     'Animation':setHeight(This, Argument1).
 
 setOffsetX(This, OffsetX) when is_integer(OffsetX) ->
-        put({This, offsetX}, OffsetX);
+        erlang:put({This, offsetX}, OffsetX);
 setOffsetX(This, Argument1) ->
     'Animation':setOffsetX(This, Argument1).
 
 setOffsetY(This, OffsetY) when is_integer(OffsetY) ->
-        put({This, offsetY}, OffsetY);
+        erlang:put({This, offsetY}, OffsetY);
 setOffsetY(This, Argument1) ->
     'Animation':setOffsetY(This, Argument1).
 

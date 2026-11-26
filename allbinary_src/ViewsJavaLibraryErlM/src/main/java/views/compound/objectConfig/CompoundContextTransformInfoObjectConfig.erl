@@ -44,14 +44,14 @@
     apply('GenericStoreTransformInfoObjectConfig', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(AbeClientInformation, TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface),
     This.
 
@@ -62,86 +62,86 @@ new(AbeClientInformation, TransformInfoInterface) ->
 new(AbeClientInformation, TransformInfoInterface, Document) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface, Document),
     This.
 
 '$init'(This, AbeClientInformation, TransformInfoInterface, Document) ->
         'GenericStoreTransformInfoObjectConfig':'$init'(This, AbeClientInformation, TransformInfoInterface, Document),
         init_fields(This),
-        (get({This, '$class'})):setDocument(This, (get({This, '$class'})):generate(This, (get({This, '$class'})):toXmlDoc(This))).
+        (erlang:get({This, '$class'})):setDocument(This, (erlang:get({This, '$class'})):generate(This, (erlang:get({This, '$class'})):toXmlDoc(This))).
 
 new(AbeClientInformation, TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface, Name, Type),
     This.
 
 '$init'(This, AbeClientInformation, TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
         'GenericStoreTransformInfoObjectConfig':'$init'(This, AbeClientInformation, TransformInfoInterface, Name, Type),
         init_fields(This),
-        (get({This, '$class'})):setDocument(This, (get({This, '$class'})):generate(This, (get({This, '$class'})):toXmlDoc(This))).
+        (erlang:get({This, '$class'})):setDocument(This, (erlang:get({This, '$class'})):generate(This, (erlang:get({This, '$class'})):toXmlDoc(This))).
 
 % throws Exception
 get(This) ->
-        StoreName = (fun(Target_N66882) -> (get({Target_N66882, '$class'})):getStoreName(Target_N66882) end)((get({This, '$class'})):getTransformInfoInterface(This)),
-        HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-        TemplateNameOverride = (fun(Target_N66982) -> (get({Target_N66982, '$class'})):getNonNull(Target_N66982, (fun(Target_N67010) -> (get({Target_N67010, '$class'})):get(Target_N67010, get({'TransformInfoData':getInstance(), 'PARTIAL'})) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface))) end)('StringUtil':getInstance()),
+        StoreName = (fun(Target_N66882) -> (erlang:get({Target_N66882, '$class'})):getStoreName(Target_N66882) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)),
+        HttpTransformInfoInterface = (erlang:get({This, '$class'})):getTransformInfoInterface(This),
+        TemplateNameOverride = (fun(Target_N66982) -> (erlang:get({Target_N66982, '$class'})):getNonNull(Target_N66982, (fun(Target_N67010) -> (erlang:get({Target_N67010, '$class'})):get(Target_N67010, erlang:get({'TransformInfoData':getInstance(), 'PARTIAL'})) end)((erlang:get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface))) end)('StringUtil':getInstance()),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, StoreName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, TemplateNameOverride),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('RootTransformInfoData', 'NAME'))),
-        RootComponentInterface = (fun(Target_N67286) -> (get({Target_N67286, '$class'})):getInstance(Target_N67286, get({This, abeClientInformation}), (get({StringBuffer, '$class'})):toString(StringBuffer), (get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformFactory':getInstance()),
-        ViewVector = (get({This, '$class'})):getTransformDomNodes(This),
-        case (fun(Target_N67409) -> (get({Target_N67409, '$class'})):contains(Target_N67409, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, StoreName),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, TemplateNameOverride),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('RootTransformInfoData', 'NAME'))),
+        RootComponentInterface = (fun(Target_N67286) -> (erlang:get({Target_N67286, '$class'})):getInstance(Target_N67286, erlang:get({This, abeClientInformation}), (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), (erlang:get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformFactory':getInstance()),
+        ViewVector = (erlang:get({This, '$class'})):getTransformDomNodes(This),
+        case (fun(Target_N67409) -> (erlang:get({Target_N67409, '$class'})):contains(Target_N67409, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Root View Called with: ", (get({ViewVector, '$class'})):size(ViewVector)]), This, "get(transformInfoInterface)");
+            (fun(Target_N67468) -> (erlang:get({Target_N67468, '$class'})):putF(Target_N67468, allbinary_java:string_concat(["Root View Called with: ", (erlang:get({ViewVector, '$class'})):size(ViewVector)]), This, "get(transformInfoInterface)") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({local, rootView}, (get({RootComponentInterface, '$class'})):view(RootComponentInterface)),
+        erlang:put({local, ?MODULE, 'N66863', rootView}, (erlang:get({RootComponentInterface, '$class'})):view(RootComponentInterface)),
         StartXMLHeader = "<xsl:text disable-output-escaping=\"yes\" ><![CDATA[",
         EndXMLHeader = "]]></xsl:text>",
-        Size = (get({ViewVector, '$class'})):size(ViewVector),
+        Size = (erlang:get({ViewVector, '$class'})):size(ViewVector),
         lists:foreach(fun(Index) ->
-            ObjectConfigTransformInfoDomNode = (get({ViewVector, '$class'})):get(ViewVector, Index),
-            TemplateKey = (get({ObjectConfigTransformInfoDomNode, '$class'})):getReplaceKey(ObjectConfigTransformInfoDomNode),
-            ComponentInterface = (fun(Target_N67823) -> (get({Target_N67823, '$class'})):getInstance(Target_N67823, get({This, abeClientInformation}), (fun(Target_N67856) -> (get({Target_N67856, '$class'})):getName(Target_N67856) end)((get({ObjectConfigTransformInfoDomNode, '$class'})):getTransformInfoInterface(ObjectConfigTransformInfoDomNode)), (get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformFactory':getInstance()),
-            put({local, replacementViewString}, (get({ComponentInterface, '$class'})):view(ComponentInterface)),
-            put({local, replacementViewString}, 'DocumentToNode':convertDocumentToNodeString(get({local, replacementViewString}))),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, StartXMLHeader),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({local, replacementViewString})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, EndXMLHeader),
-            TemplateValue = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            case (fun(Target_N68178) -> (get({Target_N68178, '$class'})):contains(Target_N68178, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            ObjectConfigTransformInfoDomNode = (erlang:get({ViewVector, '$class'})):get(ViewVector, Index),
+            TemplateKey = (erlang:get({ObjectConfigTransformInfoDomNode, '$class'})):getReplaceKey(ObjectConfigTransformInfoDomNode),
+            ComponentInterface = (fun(Target_N67823) -> (erlang:get({Target_N67823, '$class'})):getInstance(Target_N67823, erlang:get({This, abeClientInformation}), (fun(Target_N67856) -> (erlang:get({Target_N67856, '$class'})):getName(Target_N67856) end)((erlang:get({ObjectConfigTransformInfoDomNode, '$class'})):getTransformInfoInterface(ObjectConfigTransformInfoDomNode)), (erlang:get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformFactory':getInstance()),
+            erlang:put({local, ?MODULE, 'N66863', replacementViewString}, (erlang:get({ComponentInterface, '$class'})):view(ComponentInterface)),
+            erlang:put({local, ?MODULE, 'N66863', replacementViewString}, 'DocumentToNode':convertDocumentToNodeString(erlang:get({local, ?MODULE, 'N66863', replacementViewString}))),
+            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, StartXMLHeader),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({local, ?MODULE, 'N66863', replacementViewString})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, EndXMLHeader),
+            TemplateValue = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
+            case (fun(Target_N68178) -> (erlang:get({Target_N68178, '$class'})):contains(Target_N68178, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Replacing: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, TemplateKey),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " with "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, TemplateValue),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "get()");
+                (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Replacing: "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, TemplateKey),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " with "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, TemplateValue),
+                (fun(Target_N68396) -> (erlang:get({Target_N68396, '$class'})):putF(Target_N68396, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "get()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             Replace = 'Replace':new(TemplateKey, TemplateValue),
-            put({local, rootView}, (get({Replace, '$class'})):all(Replace, get({local, rootView})))
+            erlang:put({local, ?MODULE, 'N66863', rootView}, (erlang:get({Replace, '$class'})):all(Replace, erlang:get({local, ?MODULE, 'N66863', rootView})))
         end, lists:seq(0, Size - 1)),
-        case (fun(Target_N68616) -> (get({Target_N68616, '$class'})):contains(Target_N68616, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N68616) -> (erlang:get({Target_N68616, '$class'})):contains(Target_N68616, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["End: Result of a compound view: ", get({local, rootView})]), This, "get()");
+            (fun(Target_N68675) -> (erlang:get({Target_N68675, '$class'})):putF(Target_N68675, allbinary_java:string_concat(["End: Result of a compound view: ", erlang:get({local, ?MODULE, 'N66863', rootView})]), This, "get()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        get({local, rootView}).
+        erlang:get({local, ?MODULE, 'N66863', rootView}).
 
 % throws Exception
 createInputStream(This) ->
-        CompleteTemplateViewBytes = (fun(Target_N68793) -> (get({Target_N68793, '$class'})):getBytes(Target_N68793) end)((get({This, '$class'})):get(This)),
+        CompleteTemplateViewBytes = (fun(Target_N68793) -> (erlang:get({Target_N68793, '$class'})):getBytes(Target_N68793) end)((erlang:get({This, '$class'})):get(This)),
         Bais = 'ByteArrayInputStream':new(CompleteTemplateViewBytes),
-        case (fun(Target_N68882) -> (get({Target_N68882, '$class'})):contains(Target_N68882, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N68882) -> (erlang:get({Target_N68882, '$class'})):contains(Target_N68882, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Template: ", (fun(Target_N68969) -> (get({Target_N68969, '$class'})):toString(Target_N68969) end)(allbinary_java:to_string(CompleteTemplateViewBytes))]), This, "createInputStream()");
+            (fun(Target_N68941) -> (erlang:get({Target_N68941, '$class'})):putF(Target_N68941, allbinary_java:string_concat(["Template: ", (fun(Target_N68969) -> (erlang:get({Target_N68969, '$class'})):toString(Target_N68969) end)(allbinary_java:to_string(CompleteTemplateViewBytes))]), This, "createInputStream()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         Bais.

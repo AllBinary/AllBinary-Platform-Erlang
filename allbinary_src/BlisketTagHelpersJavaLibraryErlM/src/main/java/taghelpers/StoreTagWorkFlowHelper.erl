@@ -32,8 +32,8 @@
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
     allbinary_java:init_field(This, storeWorkFlowInterface, undefined),
     ok.
 
@@ -41,35 +41,35 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     'TagHelper':'$init'(This),
     init_fields(This),
-        case (fun(Target_N66064) -> (get({Target_N66064, '$class'})):contains(Target_N66064, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66064) -> (erlang:get({Target_N66064, '$class'})):contains(Target_N66064, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "StoreTagWorkFlowHelper()");
+            (fun(Target_N66123) -> (erlang:get({Target_N66123, '$class'})):putF(Target_N66123, allbinary_java:string_concat(["Properties: ", (erlang:get({HashMap, '$class'})):toString(HashMap)]), This, "StoreTagWorkFlowHelper()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, storeWorkFlowInterface}, (fun(Target_N66203) -> (get({Target_N66203, '$class'})):getInstance(Target_N66203, get({This, abeClientInformation}), HashMap, PageContext) end)('StoreTagWorkFlowFactory':getInstance())).
+        erlang:put({This, storeWorkFlowInterface}, (fun(Target_N66203) -> (erlang:get({Target_N66203, '$class'})):getInstance(Target_N66203, erlang:get({This, abeClientInformation}), HashMap, PageContext) end)('StoreTagWorkFlowFactory':getInstance())).
 
 % throws Exception
 process(This) ->
         try
         try
-            case (fun(Target_N66340) -> (get({Target_N66340, '$class'})):contains(Target_N66340, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66340) -> (erlang:get({Target_N66340, '$class'})):contains(Target_N66340, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Process", This, get({get({This, commonStrings}), 'PROCESS'}));
+                (fun(Target_N66399) -> (erlang:get({Target_N66399, '$class'})):putF(Target_N66399, "Process", This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', (get({get({This, storeWorkFlowInterface}), '$class'})):process(get({This, storeWorkFlowInterface}))})
+            throw({'$return', (fun(Target_N66454) -> (erlang:get({Target_N66454, '$class'})):process(Target_N66454) end)(erlang:get({This, storeWorkFlowInterface}))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to process workflow: ",
-            case (fun(Target_N66520) -> (get({Target_N66520, '$class'})):contains(Target_N66520, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66520) -> (erlang:get({Target_N66520, '$class'})):contains(Target_N66520, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N66579) -> (erlang:get({Target_N66579, '$class'})):put(Target_N66579, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

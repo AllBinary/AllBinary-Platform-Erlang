@@ -32,7 +32,7 @@ init_fields(This) ->
 new(Max) when is_integer(Max) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Max),
     This.
 
@@ -49,9 +49,9 @@ create(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
 
 % throws Exception
 getTotalCost(This, GeographicMapInterface, ComingFromGeographicMapCellPosition, GeographicMapCellPosition) ->
-        GeographicMapCellType = (get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, ComingFromGeographicMapCellPosition),
-        GeographicMapCellType2 = (get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, GeographicMapCellPosition),
+        GeographicMapCellType = (erlang:get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, ComingFromGeographicMapCellPosition),
+        GeographicMapCellType2 = (erlang:get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, GeographicMapCellPosition),
         RaceTrackGeographicMapCellType = GeographicMapCellType,
         RaceTrackGeographicMapCellType2 = GeographicMapCellType2,
-        (trunc((get({RaceTrackGeographicMapCellType, '$class'})):getTravelCost(RaceTrackGeographicMapCellType)) + (get({RaceTrackGeographicMapCellType2, '$class'})):getTravelCost(RaceTrackGeographicMapCellType2)).
+        (trunc((erlang:get({RaceTrackGeographicMapCellType, '$class'})):getTravelCost(RaceTrackGeographicMapCellType)) + (erlang:get({RaceTrackGeographicMapCellType2, '$class'})):getTravelCost(RaceTrackGeographicMapCellType2)).
 

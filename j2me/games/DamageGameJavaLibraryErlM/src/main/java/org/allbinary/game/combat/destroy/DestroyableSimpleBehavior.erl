@@ -24,30 +24,30 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, ownerLayer, undefined),
-    put({This, destroyed}, false),
+    erlang:put({This, destroyed}, false),
     ok.
 
 
 new(OwnerLayer) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayer),
     This.
 
 '$init'(This, OwnerLayer) ->
     'DestroyableBaseBehavior':'$init'(This),
     init_fields(This),
-        put({This, ownerLayer}, OwnerLayer).
+        erlang:put({This, ownerLayer}, OwnerLayer).
 
 isDestroyed(This) ->
-        get({This, destroyed}).
+        erlang:get({This, destroyed}).
 
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
-        put({This, destroyed}, Destroyed),
-        case (get({This, '$class'})):isDestroyed(This) of
+        erlang:put({This, destroyed}, Destroyed),
+        case (erlang:get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N65873) -> (get({Target_N65873, '$class'})):add(Target_N65873, get({This, ownerLayer})) end)('DestroyedLayerProcessor':getInstance());
+            (fun(Target_N65873) -> (erlang:get({Target_N65873, '$class'})):add(Target_N65873, erlang:get({This, ownerLayer})) end)('DestroyedLayerProcessor':getInstance());
             false -> ok
         end;
 setDestroyed(This, Argument1) ->

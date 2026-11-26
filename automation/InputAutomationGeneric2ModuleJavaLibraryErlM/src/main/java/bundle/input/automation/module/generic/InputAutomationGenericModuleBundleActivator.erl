@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,6 +42,6 @@ new() ->
 % throws Exception
 init(This) ->
         InputAutomationGenericModuleServiceFactory = 'InputAutomationGenericModuleServiceFactory':getInstance(),
-        (get({This, '$class'})):setInputAutomationModuleInterface(This, (get({InputAutomationGenericModuleServiceFactory, '$class'})):getInputAutomationModuleInterfaceArray(InputAutomationGenericModuleServiceFactory)),
-        (get({This, '$class'})):setServiceFactory(This, InputAutomationGenericModuleServiceFactory).
+        (erlang:get({This, '$class'})):setInputAutomationModuleInterface(This, (erlang:get({InputAutomationGenericModuleServiceFactory, '$class'})):getInputAutomationModuleInterfaceArray(InputAutomationGenericModuleServiceFactory)),
+        (erlang:get({This, '$class'})):setServiceFactory(This, InputAutomationGenericModuleServiceFactory).
 

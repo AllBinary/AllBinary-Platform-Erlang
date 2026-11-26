@@ -18,8 +18,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "ALWAYS_ACTION_CONDITION_NAME"),
-    put({?MODULE, 'IS_ON'}, "ALWAYS_ACTION_CONDITION_IS_ON"),
+    erlang:put({?MODULE, 'NAME'}, "ALWAYS_ACTION_CONDITION_NAME"),
+    erlang:put({?MODULE, 'IS_ON'}, "ALWAYS_ACTION_CONDITION_IS_ON"),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

@@ -34,7 +34,7 @@ init_fields(This) ->
 new(PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
     This.
 
@@ -42,9 +42,9 @@ new(PropertiesHashMap, PageContext) ->
     'TagHelper':'$init'(This),
     init_fields(This),
         TransformInfoInterface = 'TransformInfoHttpFactory':getInstance(PropertiesHashMap, PageContext),
-        put({This, paymentProcessorComponent}, 'PaymentProcessorComponent':new(TransformInfoInterface)).
+        erlang:put({This, paymentProcessorComponent}, 'PaymentProcessorComponent':new(TransformInfoInterface)).
 
 % throws Exception
 process(This) ->
-        (get({get({This, paymentProcessorComponent}), '$class'})):view(get({This, paymentProcessorComponent})).
+        (fun(Target_N65962) -> (erlang:get({Target_N65962, '$class'})):view(Target_N65962) end)(erlang:get({This, paymentProcessorComponent})).
 

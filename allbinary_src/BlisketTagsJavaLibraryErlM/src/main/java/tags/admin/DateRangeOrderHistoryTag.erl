@@ -29,7 +29,7 @@
     apply('StoreValidationTransformTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, status, undefined),
     ok.
 
@@ -37,7 +37,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,7 +46,7 @@ new() ->
         init_fields(This).
 
 setStatus(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, status}, Value);
+        erlang:put({This, status}, Value);
 setStatus(This, Argument1) ->
     'StoreValidationTransformTag':setStatus(This, Argument1).
 
@@ -54,28 +54,28 @@ setStatus(This, Argument1) ->
 doStartTag(This) ->
         try
         try
-            case (fun(Target_N66024) -> (get({Target_N66024, '$class'})):contains(Target_N66024, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66024) -> (erlang:get({Target_N66024, '$class'})):contains(Target_N66024, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Tag Start", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
+                (fun(Target_N66083) -> (erlang:get({Target_N66083, '$class'})):putF(Target_N66083, "Tag Start", This, erlang:get({erlang:get({This, tagStrings}), 'DO_START_TAG'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            (get({This, '$class'})):setName(This, "Range Order History View"),
-            (get({This, '$class'})):setObjectFile(This, "views.admin.orderhistory.DateRangeOrderHistoryView"),
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            (erlang:get({This, '$class'})):setName(This, "Range Order History View"),
+            (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.orderhistory.DateRangeOrderHistoryView"),
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N66210) -> (get({Target_N66210, '$class'})):compareTo(Target_N66210, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N66210) -> (erlang:get({Target_N66210, '$class'})):compareTo(Target_N66210, erlang:get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     ok;
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (erlang:get({This, '$class'})):getCommand(This)])})
                 end,
                 throw({'$return', 'StoreValidationTransformTag':doStartTag(This)});
                 false -> ok
             end,
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

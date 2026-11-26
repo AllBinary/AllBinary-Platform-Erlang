@@ -30,7 +30,7 @@ init_fields(This) ->
 new(FilterStringBasicArrayList) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FilterStringBasicArrayList),
     This.
 
@@ -40,7 +40,7 @@ new(FilterStringBasicArrayList) ->
 
 visit(This, File) ->
         try
-        case ((fun(Target_N65737) -> (get({Target_N65737, '$class'})):size(Target_N65737) end)((get({This, '$class'})):getFilterStringBasicArrayList(This)) =:= 0) of
+        case ((fun(Target_N65737) -> (erlang:get({Target_N65737, '$class'})):size(Target_N65737) end)((erlang:get({This, '$class'})):getFilterStringBasicArrayList(This)) =:= 0) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -50,12 +50,12 @@ visit(This, File) ->
 
 visit(This, File, FileNameString) when (is_list(FileNameString) orelse FileNameString =:= undefined) ->
         try
-        FileNameAndExtension = (get({File, '$class'})):getPath(File),
+        FileNameAndExtension = (erlang:get({File, '$class'})):getPath(File),
         case (string:length(FileNameAndExtension) > string:length(FileNameString)) of
             true ->
             StartIndex = (string:length(FileNameAndExtension) - string:length(FileNameString)),
             FileName = string:slice(FileNameAndExtension, StartIndex),
-            case ((get({FileName, '$class'})):compareTo(FileName, FileNameString) =:= 0) of
+            case ((erlang:get({FileName, '$class'})):compareTo(FileName, FileNameString) =:= 0) of
                 true ->
                 throw({'$return', true});
                 false -> ok

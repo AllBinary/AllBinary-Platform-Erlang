@@ -30,21 +30,21 @@ init_fields(This) ->
 new(MagnitudeBasicDecimal, Direction) when is_integer(Direction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MagnitudeBasicDecimal, Direction),
     This.
 
 '$init'(This, MagnitudeBasicDecimal, Direction) when is_integer(Direction) ->
     init_fields(This),
-        put({This, magnitudeBasicDecimal}, MagnitudeBasicDecimal),
-        put({This, direction}, Direction).
+        erlang:put({This, magnitudeBasicDecimal}, MagnitudeBasicDecimal),
+        erlang:put({This, direction}, Direction).
 
 getMagnitude(This) ->
-        get({This, magnitudeBasicDecimal}).
+        erlang:get({This, magnitudeBasicDecimal}).
 
 getDirection(This) ->
-        get({This, direction}).
+        erlang:get({This, direction}).
 
 getResult(This) ->
-        get({This, resultBasicDecimal}).
+        erlang:get({This, resultBasicDecimal}).
 

@@ -23,7 +23,7 @@
     apply('OpenGLESImageProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'ModifierOpenGLESImageProcessor':new()),
+    erlang:put({?MODULE, instanceC}, 'ModifierOpenGLESImageProcessor':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,10 +42,10 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ModifierOpenGLESImageProcessor', instanceC)).
+        erlang:get(allbinary_java:static_key('ModifierOpenGLESImageProcessor', instanceC)).
 
 colorMask(This, Gl, Red, Green, Blue, Alpha) when is_number(Red), is_number(Green), is_number(Blue), is_number(Alpha) ->
-        (get({Gl, '$class'})):glColor4f(Gl, Red, Green, Blue, Alpha);
+        (erlang:get({Gl, '$class'})):glColor4f(Gl, Red, Green, Blue, Alpha);
 colorMask(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'OpenGLESImageProcessor':colorMask(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

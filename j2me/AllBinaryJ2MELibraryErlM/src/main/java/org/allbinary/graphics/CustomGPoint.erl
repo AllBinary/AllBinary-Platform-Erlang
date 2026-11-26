@@ -22,7 +22,7 @@
     apply('GPoint', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_CUSTOM_POINT'}, 'CustomGPoint':new(0, 0, 0)),
+    erlang:put({?MODULE, 'NULL_CUSTOM_POINT'}, 'CustomGPoint':new(0, 0, 0)),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 
 
 getInstance(Point) ->
-        'CustomGPoint':new((get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point), (get({Point, '$class'})):getZ(Point)).
+        'CustomGPoint':new((erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point), (erlang:get({Point, '$class'})):getZ(Point)).
 
 getInstance3(X, Y) when is_integer(X), is_integer(Y) ->
         'CustomGPoint':new(X, Y, 3);
@@ -43,7 +43,7 @@ getInstance3(Argument1, Argument2) ->
 new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, X, Y, Z),
     This.
 
@@ -52,26 +52,26 @@ new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         init_fields(This).
 
 setX(This, X) when is_integer(X) ->
-        put({This, cx}, X);
+        erlang:put({This, cx}, X);
 setX(This, Argument1) ->
     'GPoint':setX(This, Argument1).
 
 getX(This) ->
-        get({This, cx}).
+        erlang:get({This, cx}).
 
 setY(This, Y) when is_integer(Y) ->
-        put({This, cy}, Y);
+        erlang:put({This, cy}, Y);
 setY(This, Argument1) ->
     'GPoint':setY(This, Argument1).
 
 getY(This) ->
-        get({This, cy}).
+        erlang:get({This, cy}).
 
 setZ(This, Z) when is_integer(Z) ->
-        put({This, cz}, Z);
+        erlang:put({This, cz}, Z);
 setZ(This, Argument1) ->
     'GPoint':setZ(This, Argument1).
 
 getZ(This) ->
-        get({This, cz}).
+        erlang:get({This, cz}).
 

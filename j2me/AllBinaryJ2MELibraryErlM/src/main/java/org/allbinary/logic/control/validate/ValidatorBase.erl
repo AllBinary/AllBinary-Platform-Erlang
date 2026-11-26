@@ -26,7 +26,7 @@
 -allbinary_implements(['ValidatorBaseInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'ValidatorBase':new()),
+    erlang:put({?MODULE, instance}, 'ValidatorBase':new()),
     ok.
 
 init_fields(This) ->
@@ -34,12 +34,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ValidatorBase', instance)).
+        erlang:get(allbinary_java:static_key('ValidatorBase', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,14 +48,14 @@ new() ->
         ok.
 
 isValid(This) ->
-        get({'BooleanFactory':getInstance(), 'TRUE'}).
+        erlang:get({'BooleanFactory':getInstance(), 'TRUE'}).
 
 validationInfo(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 toHashtable(This) ->
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
+        erlang:get({'StdUtil':getInstance(), 'NULL_TABLE'}).
 
 toList(This) ->
-        (fun(Target_N66135) -> (get({Target_N66135, '$class'})):getImmutableInstance(Target_N66135) end)('BasicArrayListUtil':getInstance()).
+        (fun(Target_N66135) -> (erlang:get({Target_N66135, '$class'})):getImmutableInstance(Target_N66135) end)('BasicArrayListUtil':getInstance()).
 

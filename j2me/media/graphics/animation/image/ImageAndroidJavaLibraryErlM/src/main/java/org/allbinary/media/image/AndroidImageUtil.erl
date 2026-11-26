@@ -25,7 +25,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AndroidImageUtil':new()),
+    erlang:put({?MODULE, instance}, 'AndroidImageUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,26 +43,26 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AndroidImageUtil', instance)).
+        erlang:get(allbinary_java:static_key('AndroidImageUtil', instance)).
 
 paintBitmap(This, Bitmap, OriginalBitmap, Paint) ->
-        (get({Bitmap, '$class'})):eraseColor(Bitmap, get(allbinary_java:static_key('Color', 'TRANSPARENT'))),
+        (erlang:get({Bitmap, '$class'})):eraseColor(Bitmap, erlang:get(allbinary_java:static_key('Color', 'TRANSPARENT'))),
         Canvas = 'Canvas':new(),
-        (get({Canvas, '$class'})):setBitmap(Canvas, Bitmap),
-        (get({Canvas, '$class'})):drawBitmap(Canvas, OriginalBitmap, 0.0, 0.0, Paint).
+        (erlang:get({Canvas, '$class'})):setBitmap(Canvas, Bitmap),
+        (erlang:get({Canvas, '$class'})):drawBitmap(Canvas, OriginalBitmap, 0.0, 0.0, Paint).
 
 paint(This, Image, OriginalImage, Paint) ->
         AndroidImage = Image,
-        (fun(Target_N66178) -> (get({Target_N66178, '$class'})):eraseColor(Target_N66178, get(allbinary_java:static_key('Color', 'TRANSPARENT'))) end)((get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
-        Canvas = (get({AndroidImage, '$class'})):getCanvas(AndroidImage),
+        (fun(Target_N66178) -> (erlang:get({Target_N66178, '$class'})):eraseColor(Target_N66178, erlang:get(allbinary_java:static_key('Color', 'TRANSPARENT'))) end)((erlang:get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
+        Canvas = (erlang:get({AndroidImage, '$class'})):getCanvas(AndroidImage),
         OriginalAndroidImage = OriginalImage,
-        (get({Canvas, '$class'})):drawBitmap(Canvas, (get({OriginalAndroidImage, '$class'})):getBitmap(OriginalAndroidImage), 0.0, 0.0, Paint).
+        (erlang:get({Canvas, '$class'})):drawBitmap(Canvas, (erlang:get({OriginalAndroidImage, '$class'})):getBitmap(OriginalAndroidImage), 0.0, 0.0, Paint).
 
 rotate(This, Image, OriginalImage, Matrix, Paint) ->
         AndroidImage = Image,
-        (fun(Target_N66538) -> (get({Target_N66538, '$class'})):eraseColor(Target_N66538, get(allbinary_java:static_key('Color', 'TRANSPARENT'))) end)((get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
-        Canvas = (get({AndroidImage, '$class'})):getCanvas(AndroidImage),
-        (get({Canvas, '$class'})):concat(Canvas, Matrix),
+        (fun(Target_N66538) -> (erlang:get({Target_N66538, '$class'})):eraseColor(Target_N66538, erlang:get(allbinary_java:static_key('Color', 'TRANSPARENT'))) end)((erlang:get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
+        Canvas = (erlang:get({AndroidImage, '$class'})):getCanvas(AndroidImage),
+        (erlang:get({Canvas, '$class'})):concat(Canvas, Matrix),
         OriginalAndroidImage = OriginalImage,
-        (get({Canvas, '$class'})):drawBitmap(Canvas, (get({OriginalAndroidImage, '$class'})):getBitmap(OriginalAndroidImage), 0.0, 0.0, Paint).
+        (erlang:get({Canvas, '$class'})):drawBitmap(Canvas, (erlang:get({OriginalAndroidImage, '$class'})):getBitmap(OriginalAndroidImage), 0.0, 0.0, Paint).
 

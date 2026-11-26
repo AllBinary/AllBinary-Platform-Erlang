@@ -38,44 +38,44 @@ init_fields(This) ->
 new(Image, SequenceArray, AnimationBehavior) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, SequenceArray, AnimationBehavior),
     This.
 
 '$init'(This, Image, SequenceArray, AnimationBehavior) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined) ->
         'ImageAnimation':'$init'(This, Image, AnimationBehavior),
         init_fields(This),
-        put({This, startX}, 0),
-        put({This, startY}, 0),
-        put({This, drawWidth}, (fun(Target_N65965) -> (get({Target_N65965, '$class'})):getWidth(Target_N65965) end)((get({This, '$class'})):getImage(This))),
-        put({This, drawHeight}, (fun(Target_N66004) -> (get({Target_N66004, '$class'})):getHeight(Target_N66004) end)((get({This, '$class'})):getImage(This))),
-        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(get({This, drawHeight}))),
-        put({This, sequenceArray}, SequenceArray).
+        erlang:put({This, startX}, 0),
+        erlang:put({This, startY}, 0),
+        erlang:put({This, drawWidth}, (fun(Target_N65965) -> (erlang:get({Target_N65965, '$class'})):getWidth(Target_N65965) end)((erlang:get({This, '$class'})):getImage(This))),
+        erlang:put({This, drawHeight}, (fun(Target_N66004) -> (erlang:get({Target_N66004, '$class'})):getHeight(Target_N66004) end)((erlang:get({This, '$class'})):getImage(This))),
+        erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(erlang:get({This, drawHeight}))),
+        erlang:put({This, sequenceArray}, SequenceArray).
 
 nextFrame(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil})).
+        (fun(Target_N66219) -> (erlang:get({Target_N66219, '$class'})):next(Target_N66219) end)(erlang:get({This, circularIndexUtil})).
 
 previousFrame(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):previous(get({This, circularIndexUtil})).
+        (fun(Target_N66278) -> (erlang:get({Target_N66278, '$class'})):previous(Target_N66278) end)(erlang:get({This, circularIndexUtil})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index);
+        (fun(Target_N66337) -> (erlang:get({Target_N66337, '$class'})):setIndex(Target_N66337, Index) end)(erlang:get({This, circularIndexUtil}));
 setFrame(This, Argument1) ->
     'ImageAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})).
+        (fun(Target_N66423) -> (erlang:get({Target_N66423, '$class'})):getIndex(Target_N66423) end)(erlang:get({This, circularIndexUtil})).
 
 getSize(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):getSize(get({This, circularIndexUtil})).
+        (fun(Target_N66483) -> (erlang:get({Target_N66483, '$class'})):getSize(Target_N66483) end)(erlang:get({This, circularIndexUtil})).
 
 setSequence(This, SequenceArray) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined) ->
-        put({This, sequenceArray}, SequenceArray);
+        erlang:put({This, sequenceArray}, SequenceArray);
 setSequence(This, Argument1) ->
     'ImageAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
-        get({This, sequenceArray}).
+        erlang:get({This, sequenceArray}).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         ok;
@@ -83,34 +83,34 @@ paintXY(This, Argument1, Argument2, Argument3) ->
     'ImageAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 getStartX(This) ->
-        get({This, startX}).
+        erlang:get({This, startX}).
 
 setStartX(This, StartX) when is_integer(StartX) ->
-        put({This, startX}, StartX);
+        erlang:put({This, startX}, StartX);
 setStartX(This, Argument1) ->
     'ImageAnimation':setStartX(This, Argument1).
 
 getStartY(This) ->
-        get({This, startY}).
+        erlang:get({This, startY}).
 
 setStartY(This, StartY) when is_integer(StartY) ->
-        put({This, startY}, StartY);
+        erlang:put({This, startY}, StartY);
 setStartY(This, Argument1) ->
     'ImageAnimation':setStartY(This, Argument1).
 
 getDrawWidth(This) ->
-        get({This, drawWidth}).
+        erlang:get({This, drawWidth}).
 
 setDrawWidth(This, DrawWidth) when is_integer(DrawWidth) ->
-        put({This, drawWidth}, DrawWidth);
+        erlang:put({This, drawWidth}, DrawWidth);
 setDrawWidth(This, Argument1) ->
     'ImageAnimation':setDrawWidth(This, Argument1).
 
 getDrawHeight(This) ->
-        get({This, drawHeight}).
+        erlang:get({This, drawHeight}).
 
 setDrawHeight(This, DrawHeight) when is_integer(DrawHeight) ->
-        put({This, drawHeight}, DrawHeight);
+        erlang:put({This, drawHeight}, DrawHeight);
 setDrawHeight(This, Argument1) ->
     'ImageAnimation':setDrawHeight(This, Argument1).
 

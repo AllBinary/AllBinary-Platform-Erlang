@@ -28,11 +28,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, j2seUtil}, 'J2SEUtil':getInstance()),
-    put({This, 'REPLACERS_'}, "Replacers: "),
-    put({This, 'ALL'}, "all"),
-    put({This, 'FOUND_KEY'}, "found key total: "),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, j2seUtil}, 'J2SEUtil':getInstance()),
+    erlang:put({This, 'REPLACERS_'}, "Replacers: "),
+    erlang:put({This, 'ALL'}, "all"),
+    erlang:put({This, 'FOUND_KEY'}, "found key total: "),
     allbinary_java:init_field(This, hashMap, undefined),
     ok.
 
@@ -40,94 +40,94 @@ init_fields(This) ->
 new(Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Key, Value),
     This;
 new(Keys, Values) when (is_tuple(Keys) orelse Keys =:= undefined), (is_tuple(Values) orelse Values =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Keys, Values),
     This.
 
 '$init'(This, Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
     init_fields(This),
-        put({This, hashMap}, (fun(Target_N66171) -> (get({Target_N66171, '$class'})):createHashMap(Target_N66171) end)('StdUtil':getInstance())),
-        (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), array:from_list([Key]), array:from_list([Value]));
+        erlang:put({This, hashMap}, (fun(Target_N66171) -> (erlang:get({Target_N66171, '$class'})):createHashMap(Target_N66171) end)('StdUtil':getInstance())),
+        (fun(Target_N66200) -> (erlang:get({Target_N66200, '$class'})):put(Target_N66200, array:from_list([Key]), array:from_list([Value])) end)(erlang:get({This, hashMap}));
 '$init'(This, Keys, Values) when (is_tuple(Keys) orelse Keys =:= undefined), (is_tuple(Values) orelse Values =:= undefined) ->
     init_fields(This),
-        put({This, hashMap}, (fun(Target_N66380) -> (get({Target_N66380, '$class'})):createHashMap(Target_N66380) end)('StdUtil':getInstance())),
-        (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), Keys, Values).
+        erlang:put({This, hashMap}, (fun(Target_N66380) -> (erlang:get({Target_N66380, '$class'})):createHashMap(Target_N66380) end)('StdUtil':getInstance())),
+        (fun(Target_N66409) -> (erlang:get({Target_N66409, '$class'})):put(Target_N66409, Keys, Values) end)(erlang:get({This, hashMap})).
 
 
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        put({This, hashMap}, HashMap).
+        erlang:put({This, hashMap}, HashMap).
 
 all(This, Replace) when (is_list(Replace) orelse Replace =:= undefined) ->
-        (get({This, '$class'})):upTo(This, Replace, 'Integer':'MIN_VALUE'()).
+        (erlang:get({This, '$class'})):upTo(This, Replace, 'Integer':'MIN_VALUE'()).
 
 upTo(This, Replace, Total) when (is_list(Replace) orelse Replace =:= undefined), is_integer(Total) ->
-        put({local, replace}, Replace),
+        erlang:put({local, ?MODULE, 'N66685', replace}, Replace),
         NewStringBuffer = 'StringMaker':new(),
-        put({local, totalNumberOfReplaces}, 0),
-        put({local, keys}, undefined),
-        put({local, values}, undefined),
-        KeyArray = (get({get({This, j2seUtil}), '$class'})):getHashMapAsArray(get({This, j2seUtil}), get({This, hashMap})),
+        erlang:put({local, ?MODULE, 'N66685', totalNumberOfReplaces}, 0),
+        erlang:put({local, ?MODULE, 'N66685', keys}, undefined),
+        erlang:put({local, ?MODULE, 'N66685', values}, undefined),
+        KeyArray = (fun(Target_N66852) -> (erlang:get({Target_N66852, '$class'})):getHashMapAsArray(Target_N66852, erlang:get({This, hashMap})) end)(erlang:get({This, j2seUtil})),
         Size = array:size(KeyArray),
         lists:foreach(fun(Index2) ->
-            put({local, keys}, array:get(Index2, KeyArray)),
-            put({local, values}, (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), get({local, keys}))),
-            put({local, foundTotal}, 0),
-            put({local, index}, 0),
-            put({local, nextKey}, undefined),
-            put({local, 'end'}, 0),
-            put({local, nextSecondKey}, undefined),
-            put({local, begin2}, 0),
-            try (fun Loop() -> case (get({local, index}) < string:length(get({local, replace}))) of true ->
-                Begin = (get({get({local, replace}), '$class'})):indexOf(get({local, replace}), array:get(0, get({local, keys})), get({local, index})),
+            erlang:put({local, ?MODULE, 'N66685', keys}, array:get(Index2, KeyArray)),
+            erlang:put({local, ?MODULE, 'N66685', values}, (fun(Target_N67032) -> (erlang:get({Target_N67032, '$class'})):get(Target_N67032, erlang:get({local, ?MODULE, 'N66685', keys})) end)(erlang:get({This, hashMap}))),
+            erlang:put({local, ?MODULE, 'N66685', foundTotal}, 0),
+            erlang:put({local, ?MODULE, 'N66685', index}, 0),
+            erlang:put({local, ?MODULE, 'N66685', nextKey}, undefined),
+            erlang:put({local, ?MODULE, 'N66685', 'end'}, 0),
+            erlang:put({local, ?MODULE, 'N66685', nextSecondKey}, undefined),
+            erlang:put({local, ?MODULE, 'N66685', begin2}, 0),
+            try (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66685', index}) < string:length(erlang:get({local, ?MODULE, 'N66685', replace}))) of true ->
+                Begin = (fun(Target_N67262) -> (erlang:get({Target_N67262, '$class'})):indexOf(Target_N67262, array:get(0, erlang:get({local, ?MODULE, 'N66685', keys})), erlang:get({local, ?MODULE, 'N66685', index})) end)(erlang:get({local, ?MODULE, 'N66685', replace})),
                 case (Begin =/= (-1)) of
                     true ->
-                    put({local, foundTotal}, get({local, foundTotal}) + 1),
-                    case ((get({local, foundTotal}) rem 100) =:= 0) of
+                    erlang:put({local, ?MODULE, 'N66685', foundTotal}, erlang:get({local, ?MODULE, 'N66685', foundTotal}) + 1),
+                    case ((erlang:get({local, ?MODULE, 'N66685', foundTotal}) rem 100) =:= 0) of
                         true ->
-                        io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([get({This, 'FOUND_KEY'}), get({local, foundTotal})]))]);
+                        io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([erlang:get({This, 'FOUND_KEY'}), erlang:get({local, ?MODULE, 'N66685', foundTotal})]))]);
                         false -> ok
                     end,
-                    put({local, nextKey}, array:get(0, get({local, keys}))),
-                    put({local, 'end'}, (Begin + string:length(get({local, nextKey})))),
-                    (get({NewStringBuffer, '$class'})):delete(NewStringBuffer, 0, (get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
-                    (get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(get({local, replace}), 0, (Begin) - (0))),
-                    (get({NewStringBuffer, '$class'})):append(NewStringBuffer, array:get(0, get({local, values}))),
-                    put({local, index}, (get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
-                    (get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(get({local, replace}), get({local, 'end'}), (string:length(get({local, replace}))) - (get({local, 'end'})))),
-                    put({local, replace}, (get({NewStringBuffer, '$class'})):toString(NewStringBuffer)),
-                    case (array:size(get({local, keys})) > 1) of
+                    erlang:put({local, ?MODULE, 'N66685', nextKey}, array:get(0, erlang:get({local, ?MODULE, 'N66685', keys}))),
+                    erlang:put({local, ?MODULE, 'N66685', 'end'}, (Begin + string:length(erlang:get({local, ?MODULE, 'N66685', nextKey})))),
+                    (erlang:get({NewStringBuffer, '$class'})):delete(NewStringBuffer, 0, (erlang:get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
+                    (erlang:get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(erlang:get({local, ?MODULE, 'N66685', replace}), 0, (Begin) - (0))),
+                    (erlang:get({NewStringBuffer, '$class'})):append(NewStringBuffer, array:get(0, erlang:get({local, ?MODULE, 'N66685', values}))),
+                    erlang:put({local, ?MODULE, 'N66685', index}, (erlang:get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
+                    (erlang:get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(erlang:get({local, ?MODULE, 'N66685', replace}), erlang:get({local, ?MODULE, 'N66685', 'end'}), (string:length(erlang:get({local, ?MODULE, 'N66685', replace}))) - (erlang:get({local, ?MODULE, 'N66685', 'end'})))),
+                    erlang:put({local, ?MODULE, 'N66685', replace}, (erlang:get({NewStringBuffer, '$class'})):toString(NewStringBuffer)),
+                    case (array:size(erlang:get({local, ?MODULE, 'N66685', keys})) > 1) of
                         true ->
-                        put({local, nextSecondKey}, array:get(1, get({local, keys}))),
-                        put({local, begin2}, (get({get({local, replace}), '$class'})):indexOf(get({local, replace}), get({local, nextSecondKey}), get({local, index}))),
-                        case (get({local, begin2}) =/= (-1)) of
+                        erlang:put({local, ?MODULE, 'N66685', nextSecondKey}, array:get(1, erlang:get({local, ?MODULE, 'N66685', keys}))),
+                        erlang:put({local, ?MODULE, 'N66685', begin2}, (fun(Target_N67898) -> (erlang:get({Target_N67898, '$class'})):indexOf(Target_N67898, erlang:get({local, ?MODULE, 'N66685', nextSecondKey}), erlang:get({local, ?MODULE, 'N66685', index})) end)(erlang:get({local, ?MODULE, 'N66685', replace}))),
+                        case (erlang:get({local, ?MODULE, 'N66685', begin2}) =/= (-1)) of
                             true ->
-                            End2 = (get({local, begin2}) + string:length(get({local, nextSecondKey}))),
-                            (get({NewStringBuffer, '$class'})):delete(NewStringBuffer, 0, (get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
-                            (get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(get({local, replace}), 0, (get({local, begin2})) - (0))),
-                            (get({NewStringBuffer, '$class'})):append(NewStringBuffer, array:get(1, get({local, values}))),
-                            put({local, index}, (get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
-                            (get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(get({local, replace}), End2, (string:length(get({local, replace}))) - (End2))),
-                            put({local, replace}, (get({NewStringBuffer, '$class'})):toString(NewStringBuffer));
+                            End2 = (erlang:get({local, ?MODULE, 'N66685', begin2}) + string:length(erlang:get({local, ?MODULE, 'N66685', nextSecondKey}))),
+                            (erlang:get({NewStringBuffer, '$class'})):delete(NewStringBuffer, 0, (erlang:get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
+                            (erlang:get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(erlang:get({local, ?MODULE, 'N66685', replace}), 0, (erlang:get({local, ?MODULE, 'N66685', begin2})) - (0))),
+                            (erlang:get({NewStringBuffer, '$class'})):append(NewStringBuffer, array:get(1, erlang:get({local, ?MODULE, 'N66685', values}))),
+                            erlang:put({local, ?MODULE, 'N66685', index}, (erlang:get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
+                            (erlang:get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(erlang:get({local, ?MODULE, 'N66685', replace}), End2, (string:length(erlang:get({local, ?MODULE, 'N66685', replace}))) - (End2))),
+                            erlang:put({local, ?MODULE, 'N66685', replace}, (erlang:get({NewStringBuffer, '$class'})):toString(NewStringBuffer));
                             false -> ok
                         end;
                         false -> ok
                     end,
-                    put({local, totalNumberOfReplaces}, get({local, totalNumberOfReplaces}) + 1),
-                    case ((Total =/= 'Integer':'MIN_VALUE'()) andalso (get({local, totalNumberOfReplaces}) >= Total)) of
+                    erlang:put({local, ?MODULE, 'N66685', totalNumberOfReplaces}, erlang:get({local, ?MODULE, 'N66685', totalNumberOfReplaces}) + 1),
+                    case ((Total =/= 'Integer':'MIN_VALUE'()) andalso (erlang:get({local, ?MODULE, 'N66685', totalNumberOfReplaces}) >= Total)) of
                         true ->
                         throw('$break');
                         false -> ok
@@ -138,43 +138,43 @@ upTo(This, Replace, Total) when (is_list(Replace) orelse Replace =:= undefined),
                 Loop();
             false -> ok end end)() catch throw:'$break' -> ok end
         end, lists:seq(0, Size - 1)),
-        case (get({local, totalNumberOfReplaces}) > 0) of
+        case (erlang:get({local, ?MODULE, 'N66685', totalNumberOfReplaces}) > 0) of
             true ->
-            case (fun(Target_N68513) -> (get({Target_N68513, '$class'})):contains(Target_N68513, get({'LogConfigTypeFactory':getInstance(), 'REPLACE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68513) -> (erlang:get({Target_N68513, '$class'})):contains(Target_N68513, erlang:get({'LogConfigTypeFactory':getInstance(), 'REPLACE'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Total Number Of Replaces: ", get({local, totalNumberOfReplaces})]), This, get({This, 'ALL'}));
+                (fun(Target_N68572) -> (erlang:get({Target_N68572, '$class'})):putF(Target_N68572, allbinary_java:string_concat(["Total Number Of Replaces: ", erlang:get({local, ?MODULE, 'N66685', totalNumberOfReplaces})]), This, erlang:get({This, 'ALL'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end;
             false -> ok
         end,
-        get({local, replace}).
+        erlang:get({local, ?MODULE, 'N66685', replace}).
 
 line(This, Replace) when (is_list(Replace) orelse Replace =:= undefined) ->
-        put({local, replace}, Replace),
+        erlang:put({local, ?MODULE, 'N68703', replace}, Replace),
         NewStringBuffer = 'StringMaker':new(),
-        put({local, totalNumberOfReplaces}, 0),
-        put({local, key}, undefined),
-        put({local, value}, undefined),
-        KeyArray = (get({get({This, j2seUtil}), '$class'})):getHashMapAsArray(get({This, j2seUtil}), get({This, hashMap})),
+        erlang:put({local, ?MODULE, 'N68703', totalNumberOfReplaces}, 0),
+        erlang:put({local, ?MODULE, 'N68703', key}, undefined),
+        erlang:put({local, ?MODULE, 'N68703', value}, undefined),
+        KeyArray = (fun(Target_N68860) -> (erlang:get({Target_N68860, '$class'})):getHashMapAsArray(Target_N68860, erlang:get({This, hashMap})) end)(erlang:get({This, j2seUtil})),
         Size = array:size(KeyArray),
         lists:foreach(fun(Index2) ->
-            put({local, key}, array:get(Index2, KeyArray)),
-            put({local, value}, (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), get({local, key}))),
-            put({local, index}, 0),
-            try (fun Loop() -> case (get({local, index}) < string:length(get({local, replace}))) of true ->
-                (get({NewStringBuffer, '$class'})):delete(NewStringBuffer, 0, (get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
-                Begin = (get({get({local, replace}), '$class'})):indexOf(get({local, replace}), get({local, key}), get({local, index})),
+            erlang:put({local, ?MODULE, 'N68703', key}, array:get(Index2, KeyArray)),
+            erlang:put({local, ?MODULE, 'N68703', value}, (fun(Target_N69035) -> (erlang:get({Target_N69035, '$class'})):get(Target_N69035, erlang:get({local, ?MODULE, 'N68703', key})) end)(erlang:get({This, hashMap}))),
+            erlang:put({local, ?MODULE, 'N68703', index}, 0),
+            try (fun Loop() -> case (erlang:get({local, ?MODULE, 'N68703', index}) < string:length(erlang:get({local, ?MODULE, 'N68703', replace}))) of true ->
+                (erlang:get({NewStringBuffer, '$class'})):delete(NewStringBuffer, 0, (erlang:get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
+                Begin = (fun(Target_N69176) -> (erlang:get({Target_N69176, '$class'})):indexOf(Target_N69176, erlang:get({local, ?MODULE, 'N68703', key}), erlang:get({local, ?MODULE, 'N68703', index})) end)(erlang:get({local, ?MODULE, 'N68703', replace})),
                 case (Begin =/= (-1)) of
                     true ->
-                    io:format("~ts~n", [allbinary_java:to_string(get({This, 'FOUND_KEY'}))]),
-                    End = ((get({get({local, replace}), '$class'})):indexOf(get({local, replace}), $\n, (Begin + string:length(get({local, key})))) + 1),
+                    io:format("~ts~n", [allbinary_java:to_string(erlang:get({This, 'FOUND_KEY'}))]),
+                    End = ((fun(Target_N69327) -> (erlang:get({Target_N69327, '$class'})):indexOf(Target_N69327, $\n, (Begin + string:length(erlang:get({local, ?MODULE, 'N68703', key})))) end)(erlang:get({local, ?MODULE, 'N68703', replace})) + 1),
                     case (End >= 0) of
                         true ->
-                        (get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(get({local, replace}), 0, (Begin) - (0))),
-                        put({local, index}, (get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
-                        (get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(get({local, replace}), End, (string:length(get({local, replace}))) - (End))),
-                        put({local, replace}, (get({NewStringBuffer, '$class'})):toString(NewStringBuffer)),
-                        put({local, totalNumberOfReplaces}, get({local, totalNumberOfReplaces}) + 1);
+                        (erlang:get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(erlang:get({local, ?MODULE, 'N68703', replace}), 0, (Begin) - (0))),
+                        erlang:put({local, ?MODULE, 'N68703', index}, (erlang:get({NewStringBuffer, '$class'})):length(NewStringBuffer)),
+                        (erlang:get({NewStringBuffer, '$class'})):append(NewStringBuffer, string:slice(erlang:get({local, ?MODULE, 'N68703', replace}), End, (string:length(erlang:get({local, ?MODULE, 'N68703', replace}))) - (End))),
+                        erlang:put({local, ?MODULE, 'N68703', replace}, (erlang:get({NewStringBuffer, '$class'})):toString(NewStringBuffer)),
+                        erlang:put({local, ?MODULE, 'N68703', totalNumberOfReplaces}, erlang:get({local, ?MODULE, 'N68703', totalNumberOfReplaces}) + 1);
                         false -> ok
                     end;
                     false ->
@@ -183,27 +183,27 @@ line(This, Replace) when (is_list(Replace) orelse Replace =:= undefined) ->
                 Loop();
             false -> ok end end)() catch throw:'$break' -> ok end
         end, lists:seq(0, Size - 1)),
-        case (fun(Target_N69735) -> (get({Target_N69735, '$class'})):contains(Target_N69735, get({'LogConfigTypeFactory':getInstance(), 'REPLACE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N69735) -> (erlang:get({Target_N69735, '$class'})):contains(Target_N69735, erlang:get({'LogConfigTypeFactory':getInstance(), 'REPLACE'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Total Number Of Replaces: ", get({local, totalNumberOfReplaces})]), This, get({This, 'ALL'}));
+            (fun(Target_N69794) -> (erlang:get({Target_N69794, '$class'})):putF(Target_N69794, allbinary_java:string_concat(["Total Number Of Replaces: ", erlang:get({local, ?MODULE, 'N68703', totalNumberOfReplaces})]), This, erlang:get({This, 'ALL'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        get({local, replace}).
+        erlang:get({local, ?MODULE, 'N68703', replace}).
 
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         try
             StringUtil = 'StringUtil':getInstance(),
             AppUrlGlobals = 'AppUrlGlobals':new(),
-            (get({AppUrlGlobals, '$class'})):setWebappPath(AppUrlGlobals, "G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools"),
+            (erlang:get({AppUrlGlobals, '$class'})):setWebappPath(AppUrlGlobals, "G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools"),
             'URLGLOBALS':init(AppUrlGlobals),
-            put({local, testString}, "\"super gun\" big tank \"goodgunriflegun"),
+            erlang:put({local, ?MODULE, 'N69909', testString}, "\"super gun\" big tank \"goodgunriflegun"),
             Replace = 'Replace':new("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz"),
-            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["Old String: ", get({local, testString})]))]),
-            put({local, testString}, (get({Replace, '$class'})):all(Replace, get({local, testString}))),
-            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["New String: ", get({local, testString})]))]),
-            ReplaceCat = 'Replace':new("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", get({StringUtil, 'EMPTY_STRING'})),
-            put({local, testString}, (get({ReplaceCat, '$class'})):all(ReplaceCat, get({local, testString}))),
-            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["New String: ", get({local, testString})]))])
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["Old String: ", erlang:get({local, ?MODULE, 'N69909', testString})]))]),
+            erlang:put({local, ?MODULE, 'N69909', testString}, (erlang:get({Replace, '$class'})):all(Replace, erlang:get({local, ?MODULE, 'N69909', testString}))),
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["New String: ", erlang:get({local, ?MODULE, 'N69909', testString})]))]),
+            ReplaceCat = 'Replace':new("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", erlang:get({StringUtil, 'EMPTY_STRING'})),
+            erlang:put({local, ?MODULE, 'N69909', testString}, (erlang:get({ReplaceCat, '$class'})):all(ReplaceCat, erlang:get({local, ?MODULE, 'N69909', testString}))),
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["New String: ", erlang:get({local, ?MODULE, 'N69909', testString})]))])
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             ok
         end.

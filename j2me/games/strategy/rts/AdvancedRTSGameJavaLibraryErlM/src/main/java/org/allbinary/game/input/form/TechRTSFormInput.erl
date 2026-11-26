@@ -45,7 +45,7 @@
     apply('RTSFormInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'EVENT'}, 'AllBinaryEventObject':new(This)),
+    erlang:put({This, 'EVENT'}, 'AllBinaryEventObject':new(This)),
     allbinary_java:init_field(This, noMoneyGameNotificationEvent, undefined),
     ok.
 
@@ -53,7 +53,7 @@ init_fields(This) ->
 new(GroupInterface) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GroupInterface),
     This.
 
@@ -61,14 +61,14 @@ new(GroupInterface) when (is_tuple(GroupInterface) orelse GroupInterface =:= und
         'RTSFormInput':'$init'(This, GroupInterface),
         init_fields(This),
         BasicColorFactory = 'BasicColorFactory':getInstance(),
-        put({This, noMoneyGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'NO_MONEY'}), (fun(Target_N66577) -> (get({Target_N66577, '$class'})):getAt(Target_N66577, 2) end)('SmallIntegerSingletonFactory':getInstance()), get({BasicColorFactory, 'WHITE'}), get({'BooleanFactory':getInstance(), 'FALSE'}))).
+        erlang:put({This, noMoneyGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'NO_MONEY'}), (fun(Target_N66577) -> (erlang:get({Target_N66577, '$class'})):getAt(Target_N66577, 2) end)('SmallIntegerSingletonFactory':getInstance()), erlang:get({BasicColorFactory, 'WHITE'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))).
 
 % throws Exception
 setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
         'RTSFormInput':setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager),
         GeographicMapCompositeInterface = AllBinaryGameLayerManager,
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        (get({get({This, noMoneyGameNotificationEvent}), '$class'})):setBasicColorP(get({This, noMoneyGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)).
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        (fun(Target_N66848) -> (erlang:get({Target_N66848, '$class'})):setBasicColorP(Target_N66848, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, noMoneyGameNotificationEvent})).
 
 % throws Exception
 processGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, ItemIndex) when is_integer(ItemIndex) ->
@@ -76,26 +76,26 @@ processGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerMana
         CommonStrings = 'CommonStrings':getInstance(),
         StringMaker = 'StringMaker':new(),
         TechnologyRTSInterfaceImageItem = Item,
-        RtsInterface = (get({TechnologyRTSInterfaceImageItem, '$class'})):getRtsInterface(TechnologyRTSInterfaceImageItem),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67210) -> (get({Target_N67210, '$class'})):toString(Target_N67210) end)((fun(Target_N67217) -> (get({Target_N67217, '$class'})):appendboolean(Target_N67217, (get({RtsInterface, '$class'})):isUpgradeable(RtsInterface)) end)((get({StringMaker, '$class'})):append(StringMaker, "isUpgradeable: "))), This, get({CommonStrings, 'PROCESS'})),
-        case (get({RtsInterface, '$class'})):isUpgradeable(RtsInterface) of
+        RtsInterface = (erlang:get({TechnologyRTSInterfaceImageItem, '$class'})):getRtsInterface(TechnologyRTSInterfaceImageItem),
+        (fun(Target_N67190) -> (erlang:get({Target_N67190, '$class'})):putF(Target_N67190, (fun(Target_N67210) -> (erlang:get({Target_N67210, '$class'})):toString(Target_N67210) end)((fun(Target_N67217) -> (erlang:get({Target_N67217, '$class'})):appendboolean(Target_N67217, (erlang:get({RtsInterface, '$class'})):isUpgradeable(RtsInterface)) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, "isUpgradeable: "))), This, erlang:get({CommonStrings, 'PROCESS'})) end)(erlang:get({This, logUtil})),
+        case (erlang:get({RtsInterface, '$class'})):isUpgradeable(RtsInterface) of
             true ->
-            Cost = (get({RtsInterface, '$class'})):getUpgradeCost(RtsInterface),
-            Capital = (get({RtsPlayerLayerInterface, '$class'})):getCapital(RtsPlayerLayerInterface),
-            (get({StringMaker, '$class'})):delete(StringMaker, 0, (get({StringMaker, '$class'})):length(StringMaker)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67476) -> (get({Target_N67476, '$class'})):toString(Target_N67476) end)((fun(Target_N67483) -> (get({Target_N67483, '$class'})):appendint(Target_N67483, trunc((get({Capital, '$class'})):getTotalMoney(Capital))) end)((fun(Target_N67490) -> (get({Target_N67490, '$class'})):append(Target_N67490, "<=") end)((get({StringMaker, '$class'})):appendint(StringMaker, Cost)))), This, get({CommonStrings, 'PROCESS'})),
-            case (Cost =< (get({Capital, '$class'})):getTotalMoney(Capital)) of
+            Cost = (erlang:get({RtsInterface, '$class'})):getUpgradeCost(RtsInterface),
+            Capital = (erlang:get({RtsPlayerLayerInterface, '$class'})):getCapital(RtsPlayerLayerInterface),
+            (erlang:get({StringMaker, '$class'})):delete(StringMaker, 0, (erlang:get({StringMaker, '$class'})):length(StringMaker)),
+            (fun(Target_N67456) -> (erlang:get({Target_N67456, '$class'})):putF(Target_N67456, (fun(Target_N67476) -> (erlang:get({Target_N67476, '$class'})):toString(Target_N67476) end)((fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):appendint(Target_N67483, trunc((erlang:get({Capital, '$class'})):getTotalMoney(Capital))) end)((fun(Target_N67490) -> (erlang:get({Target_N67490, '$class'})):append(Target_N67490, "<=") end)((erlang:get({StringMaker, '$class'})):appendint(StringMaker, Cost)))), This, erlang:get({CommonStrings, 'PROCESS'})) end)(erlang:get({This, logUtil})),
+            case (Cost =< (erlang:get({Capital, '$class'})):getTotalMoney(Capital)) of
                 true ->
-                (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'BuildingSound':getInstance()),
-                (get({Capital, '$class'})):removeMoney(Capital, Cost),
-                (get({RtsInterface, '$class'})):upgrade(RtsInterface),
-                (get({TechnologyRTSInterfaceImageItem, '$class'})):update(TechnologyRTSInterfaceImageItem),
-                (fun(Target_N67845) -> (get({Target_N67845, '$class'})):fireEvent(Target_N67845, get({This, 'EVENT'})) end)('TechEventHandler':getInstance());
+                (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'BuildingSound':getInstance()),
+                (erlang:get({Capital, '$class'})):removeMoney(Capital, Cost),
+                (erlang:get({RtsInterface, '$class'})):upgrade(RtsInterface),
+                (erlang:get({TechnologyRTSInterfaceImageItem, '$class'})):update(TechnologyRTSInterfaceImageItem),
+                (fun(Target_N67845) -> (erlang:get({Target_N67845, '$class'})):fireEvent(Target_N67845, erlang:get({This, 'EVENT'})) end)('TechEventHandler':getInstance());
                 false ->
-                (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-                case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
+                (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
+                case (not (erlang:get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                     true ->
-                    (fun(Target_N67683) -> (get({Target_N67683, '$class'})):fireEvent(Target_N67683, get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                    (fun(Target_N67683) -> (erlang:get({Target_N67683, '$class'})):fireEvent(Target_N67683, erlang:get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                     false -> ok
                 end
             end;

@@ -23,7 +23,7 @@
 -allbinary_implements(['XmlRpcHandler']).
 
 static_init() ->
-    put({?MODULE, 'NULL_XML_RPC_HANDLER'}, 'NullXmlRpcHandler':new()),
+    erlang:put({?MODULE, 'NULL_XML_RPC_HANDLER'}, 'NullXmlRpcHandler':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,5 +42,5 @@ new() ->
 
 % throws Exception
 execute(This, Method, Params) when (is_list(Method) orelse Method =:= undefined) ->
-        get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
+        erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 

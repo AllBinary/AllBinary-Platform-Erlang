@@ -32,13 +32,13 @@
 -allbinary_implements(['ImageIOInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,19 +49,19 @@ new() ->
 % throws Exception
 save(This, Frame) ->
         CommonStrings = 'CommonStrings':getInstance(),
-        CapturedBufferedImageCacheable = ((fun(Target_N66116) -> (get({Target_N66116, '$class'})):get(Target_N66116, Frame) end)(('CapturedBufferedImagesCacheSingleton':getInstance()))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (allbinary_java:string_concat(["Saving: ", (get({CapturedBufferedImageCacheable, '$class'})):toString(CapturedBufferedImageCacheable)])), This, get({CommonStrings, 'SAVE'})),
-        (get({This, '$class'})):save(This, (get({CapturedBufferedImageCacheable, '$class'})):getBufferedImage(CapturedBufferedImageCacheable), Frame).
+        CapturedBufferedImageCacheable = ((fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):get(Target_N66116, Frame) end)(('CapturedBufferedImagesCacheSingleton':getInstance()))),
+        (fun(Target_N66196) -> (erlang:get({Target_N66196, '$class'})):putF(Target_N66196, (allbinary_java:string_concat(["Saving: ", (erlang:get({CapturedBufferedImageCacheable, '$class'})):toString(CapturedBufferedImageCacheable)])), This, erlang:get({CommonStrings, 'SAVE'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):save(This, (erlang:get({CapturedBufferedImageCacheable, '$class'})):getBufferedImage(CapturedBufferedImageCacheable), Frame).
 
 save(This, BufferedImage, Frame) ->
         CommonStrings = 'CommonStrings':getInstance(),
         ImageUtil = 'ImageUtil':getInstance(),
         FilePathStringBuffer = 'StringMaker':new(),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get(allbinary_java:static_key('ImageOutputData', 'SAVE_PATH'))),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((get({Frame, '$class'})):toString(Frame))),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, (fun(Target_N66628) -> (get({Target_N66628, '$class'})):getExtension(Target_N66628) end)(get({'MediaDataFactory':getInstance(), 'JPG'}))),
-        FilePath = (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (allbinary_java:string_concat([allbinary_java:string_concat(["Image File Path: ", FilePath]), (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage)])), This, get({CommonStrings, 'SAVE'})),
+        (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, erlang:get(allbinary_java:static_key('ImageOutputData', 'SAVE_PATH'))),
+        (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((erlang:get({Frame, '$class'})):toString(Frame))),
+        (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, (fun(Target_N66628) -> (erlang:get({Target_N66628, '$class'})):getExtension(Target_N66628) end)(erlang:get({'MediaDataFactory':getInstance(), 'JPG'}))),
+        FilePath = (erlang:get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
+        (fun(Target_N66709) -> (erlang:get({Target_N66709, '$class'})):putF(Target_N66709, (allbinary_java:string_concat([allbinary_java:string_concat(["Image File Path: ", FilePath]), (erlang:get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage)])), This, erlang:get({CommonStrings, 'SAVE'})) end)(erlang:get({This, logUtil})),
         ImagePersistanceUtil = 'ImagePersistanceUtil':getInstance(),
-        (get({ImagePersistanceUtil, '$class'})):saveWithImageIO(ImagePersistanceUtil, FilePath, BufferedImage).
+        (erlang:get({ImagePersistanceUtil, '$class'})):saveWithImageIO(ImagePersistanceUtil, FilePath, BufferedImage).
 

@@ -40,7 +40,7 @@
     apply('BasicProfileActionScriptProcessor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, inputRobotInterface, undefined),
     allbinary_java:init_field(This, time, 0),
     ok.
@@ -49,81 +49,81 @@ init_fields(This) ->
 new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Node),
     This.
 
 '$init'(This, Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
         'BasicProfileActionScriptProcessor':'$init'(This, Label, Node),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({get({This, commonStrings}), 'START'}), Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        ActionNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'TYPE')), (get({Node, '$class'})):getChildNodes(Node)),
+        (fun(Target_N66251) -> (erlang:get({Target_N66251, '$class'})):putF(Target_N66251, allbinary_java:string_concat([erlang:get({erlang:get({This, commonStrings}), 'START'}), Label]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        ActionNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'TYPE')), (erlang:get({Node, '$class'})):getChildNodes(Node)),
         InputTypeString = 'DomNodeHelper':getTextNodeValue(ActionNode),
-        TimeNode = 'DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'DELAY')), (get({Node, '$class'})):getChildNodes(Node)),
+        TimeNode = 'DomSearchHelper':getNodeNoThrow(erlang:get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'DELAY')), (erlang:get({Node, '$class'})):getChildNodes(Node)),
         case (TimeNode =/= undefined) of
             true ->
             DelayString = 'DomNodeHelper':getTextNodeValue(TimeNode),
-            (get({This, '$class'})):setTime(This, (fun(Target_N66688) -> (get({Target_N66688, '$class'})):intValue(Target_N66688) end)(allbinary_java:to_string(DelayString)));
+            (erlang:get({This, '$class'})):setTime(This, (fun(Target_N66688) -> (erlang:get({Target_N66688, '$class'})):intValue(Target_N66688) end)(allbinary_java:to_string(DelayString)));
             false ->
-            (get({This, '$class'})):setTime(This, 0)
+            (erlang:get({This, '$class'})):setTime(This, 0)
         end,
-        (get({This, '$class'})):setInputRobotInterface(This, (fun(Target_N66744) -> (get({Target_N66744, '$class'})):get(Target_N66744, InputTypeString) end)('InputRobotFactory':getInstance())).
+        (erlang:get({This, '$class'})):setInputRobotInterface(This, (fun(Target_N66744) -> (erlang:get({Target_N66744, '$class'})):get(Target_N66744, InputTypeString) end)('InputRobotFactory':getInstance())).
 
 new(Label) when (is_list(Label) orelse Label =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label),
     This.
 
 '$init'(This, Label) when (is_list(Label) orelse Label =:= undefined) ->
         'BasicProfileActionScriptProcessor':'$init'(This, Label),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({get({This, commonStrings}), 'START'}), Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+        (fun(Target_N66885) -> (erlang:get({Target_N66885, '$class'})):putF(Target_N66885, allbinary_java:string_concat([erlang:get({erlang:get({This, commonStrings}), 'START'}), Label]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
         InputRobotFactory = 'InputRobotFactory':getInstance(),
-        Hashtable = (get({InputRobotFactory, '$class'})):get(InputRobotFactory),
-        Set = (get({Hashtable, '$class'})):keySet(Hashtable),
-        Iterator = (get({Set, '$class'})):iterator(Set),
-        (get({This, '$class'})):setInputRobotInterface(This, (get({InputRobotFactory, '$class'})):get(InputRobotFactory, (get({Iterator, '$class'})):next(Iterator))),
-        (get({This, '$class'})):setTime(This, 0).
+        Hashtable = (erlang:get({InputRobotFactory, '$class'})):get(InputRobotFactory),
+        Set = (erlang:get({Hashtable, '$class'})):keySet(Hashtable),
+        Iterator = (erlang:get({Set, '$class'})):iterator(Set),
+        (erlang:get({This, '$class'})):setInputRobotInterface(This, (erlang:get({InputRobotFactory, '$class'})):get(InputRobotFactory, (erlang:get({Iterator, '$class'})):next(Iterator))),
+        (erlang:get({This, '$class'})):setTime(This, 0).
 
 getTime(This) ->
-        get({This, time}).
+        erlang:get({This, time}).
 
 setTime(This, Time) when is_integer(Time) ->
-        put({This, time}, Time);
+        erlang:put({This, time}, Time);
 setTime(This, Argument1) ->
     'BasicProfileActionScriptProcessor':setTime(This, Argument1).
 
 'BasicProfileActionScriptInput_toHashMap'(This) ->
-        HashMap = (fun(Target_N67480) -> (get({Target_N67480, '$class'})):createHashMap(Target_N67480) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'TYPE')), (fun(Target_N67556) -> (get({Target_N67556, '$class'})):getName(Target_N67556) end)((get({This, '$class'})):getInputRobotInterface(This))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'DELAY')), allbinary_java:to_string((get({This, '$class'})):getTime(This))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
+        HashMap = (fun(Target_N67480) -> (erlang:get({Target_N67480, '$class'})):createHashMap(Target_N67480) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'TYPE')), (fun(Target_N67556) -> (erlang:get({Target_N67556, '$class'})):getName(Target_N67556) end)((erlang:get({This, '$class'})):getInputRobotInterface(This))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'DELAY')), allbinary_java:to_string((erlang:get({This, '$class'})):getTime(This))),
+        (fun(Target_N67650) -> (erlang:get({Target_N67650, '$class'})):putF(Target_N67650, allbinary_java:string_concat(["HashMap: ", (erlang:get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()") end)(erlang:get({This, logUtil})),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNodeWithValueNodes(Document, get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'NAME')), (get({This, '$class'})):'BasicProfileActionScriptInput_toHashMap'(This)),
+        Node = 'ModDomHelper':createNodeWithValueNodes(Document, erlang:get(allbinary_java:static_key('GenericProfileActionScriptInputData', 'NAME')), (erlang:get({This, '$class'})):'BasicProfileActionScriptInput_toHashMap'(This)),
         Node.
 
 setInputRobotInterface(This, InputRobotInterface) ->
-        put({This, inputRobotInterface}, InputRobotInterface).
+        erlang:put({This, inputRobotInterface}, InputRobotInterface).
 
 getInputRobotInterface(This) ->
-        get({This, inputRobotInterface}).
+        erlang:get({This, inputRobotInterface}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'BasicProfileActionScriptProcessor':toString(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Input Type: "),
-        case ((get({This, '$class'})):getInputRobotInterface(This) =/= undefined) of
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'BasicProfileActionScriptProcessor':toString(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Input Type: "),
+        case ((erlang:get({This, '$class'})):getInputRobotInterface(This) =/= undefined) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68224) -> (get({Target_N68224, '$class'})):getName(Target_N68224) end)((get({This, '$class'})):getInputRobotInterface(This)));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68224) -> (erlang:get({Target_N68224, '$class'})):getName(Target_N68224) end)((erlang:get({This, '$class'})):getInputRobotInterface(This)));
             false ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'StringUtil':getInstance(), 'NULL_STRING'}))
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'StringUtil':getInstance(), 'NULL_STRING'}))
         end,
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Time: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, (get({This, '$class'})):getTime(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Time: "),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, (erlang:get({This, '$class'})):getTime(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

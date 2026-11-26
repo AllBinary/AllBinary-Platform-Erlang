@@ -32,7 +32,7 @@
     apply('TableTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, storeName, undefined),
     ok.
 
@@ -40,18 +40,18 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'TableTag':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'QuoteHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'QuoteRequestHelperFactory':new()).
+        (erlang:get({This, '$class'})):setTagHelperFactory(This, 'QuoteHelperFactory':new()),
+        (erlang:get({This, '$class'})):setTagRequestHelperFactory(This, 'QuoteRequestHelperFactory':new()).
 
 setStoreName(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-        put({This, storeName}, StoreName);
+        erlang:put({This, storeName}, StoreName);
 setStoreName(This, Argument1) ->
     'TableTag':setStoreName(This, Argument1).
 
@@ -59,10 +59,10 @@ setStoreName(This, Argument1) ->
 email(This) ->
         try
         try
-            AnyType = (fun(Target_N66181) -> (get({Target_N66181, '$class'})):getInstance(Target_N66181, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('QuoteHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
+            AnyType = (fun(Target_N66181) -> (erlang:get({Target_N66181, '$class'})):getInstance(Target_N66181, (erlang:get({This, '$class'})):getPropertiesHashMap(This), erlang:get({This, pageContext})) end)('QuoteHelperFactory':new()),
+            HelperClass = erlang:get({AnyType, '$class'}),
             Method = 'Class':getMethod(HelperClass, "email", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -73,22 +73,22 @@ email(This) ->
 doStartTag(This) ->
         try
         try
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                (fun(Target_N66734) -> (get({Target_N66734, '$class'})):put(Target_N66734, get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})) end)((get({This, '$class'})):getPropertiesHashMap(This)),
-                case ((fun(Target_N66799) -> (get({Target_N66799, '$class'})):compareTo(Target_N66799, "EMAIL") end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                (fun(Target_N66734) -> (erlang:get({Target_N66734, '$class'})):put(Target_N66734, erlang:get({'StoreFrontData':getInstance(), 'NAME'}), erlang:get({This, storeName})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This)),
+                case ((fun(Target_N66799) -> (erlang:get({Target_N66799, '$class'})):compareTo(Target_N66799, "EMAIL") end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):email(This),
-                    throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
+                    (erlang:get({This, '$class'})):email(This),
+                    throw({'$return', erlang:get({This, 'EVAL_BODY_INCLUDE'})});
                     false ->
                     throw({'$return', 'TableTag':doStartTag(This)})
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

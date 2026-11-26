@@ -24,58 +24,58 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_CIRCULAR_INDEX_UTIL'}, 'CircularIndexUtil':new(0, 0)),
+    erlang:put({?MODULE, 'NULL_CIRCULAR_INDEX_UTIL'}, 'CircularIndexUtil':new(0, 0)),
     ok.
 
 init_fields(This) ->
-    put({This, index}, 0),
-    put({This, lastIndex}, 0),
-    put({This, size}, 0),
+    erlang:put({This, index}, 0),
+    erlang:put({This, lastIndex}, 0),
+    erlang:put({This, size}, 0),
     ok.
 
 
 new(Index, Size) when is_integer(Index), is_integer(Size) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Index, Size),
     This.
 
 '$init'(This, Index, Size) when is_integer(Index), is_integer(Size) ->
     init_fields(This),
-        (get({This, '$class'})):setSize(This, Size),
-        (get({This, '$class'})):setIndex(This, Index).
+        (erlang:get({This, '$class'})):setSize(This, Size),
+        (erlang:get({This, '$class'})):setIndex(This, Index).
 
 next(This) ->
-        case (get({This, index}) >= get({This, lastIndex})) of
+        case (erlang:get({This, index}) >= erlang:get({This, lastIndex})) of
             true ->
-            put({This, index}, 0);
+            erlang:put({This, index}, 0);
             false ->
-            put({This, index}, get({This, index}) + 1)
+            erlang:put({This, index}, erlang:get({This, index}) + 1)
         end,
-        get({This, index}).
+        erlang:get({This, index}).
 
 previous(This) ->
-        case (get({This, index}) < 1) of
+        case (erlang:get({This, index}) < 1) of
             true ->
-            put({This, index}, get({This, lastIndex}));
+            erlang:put({This, index}, erlang:get({This, lastIndex}));
             false ->
-            put({This, index}, get({This, index}) - 1)
+            erlang:put({This, index}, erlang:get({This, index}) - 1)
         end,
-        get({This, index}).
+        erlang:get({This, index}).
 
 setIndex(This, Index) when is_integer(Index) ->
         try
-        case (Index > get({This, lastIndex})) of
+        case (Index > erlang:get({This, lastIndex})) of
             true ->
             throw({'$return', ok});
             false -> ok
         end,
-        put({This, index}, Index)
+        erlang:put({This, index}, Index)
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getIndex(This) ->
-        get({This, index}).
+        erlang:get({This, index}).
 
 createInstance(Max) when is_integer(Max) ->
         'CircularIndexUtil':new(0, Max).
@@ -84,13 +84,13 @@ createInstanceAt(Index, Max) when is_integer(Index), is_integer(Max) ->
         'CircularIndexUtil':new(Index, Max).
 
 setSize(This, Size) when is_integer(Size) ->
-        put({This, size}, Size),
-        put({This, lastIndex}, (Size - 1)),
-        put({This, index}, 0).
+        erlang:put({This, size}, Size),
+        erlang:put({This, lastIndex}, (Size - 1)),
+        erlang:put({This, index}, 0).
 
 getSize(This) ->
-        get({This, size}).
+        erlang:get({This, size}).
 
 toString(This) ->
-        (fun(Target_N66850) -> (get({Target_N66850, '$class'})):toString(Target_N66850) end)((fun(Target_N66857) -> (get({Target_N66857, '$class'})):appendint(Target_N66857, get({This, size})) end)((fun(Target_N66864) -> (get({Target_N66864, '$class'})):append(Target_N66864, "size: ") end)((fun(Target_N66871) -> (get({Target_N66871, '$class'})):appendint(Target_N66871, get({This, lastIndex})) end)((fun(Target_N66878) -> (get({Target_N66878, '$class'})):append(Target_N66878, "lastIndex: ") end)((fun(Target_N66885) -> (get({Target_N66885, '$class'})):appendint(Target_N66885, get({This, index})) end)((fun(Target_N66892) -> (get({Target_N66892, '$class'})):append(Target_N66892, get({'CommonLabels':getInstance(), 'INDEX_LABEL'})) end)('StringMaker':new()))))))).
+        (fun(Target_N66850) -> (erlang:get({Target_N66850, '$class'})):toString(Target_N66850) end)((fun(Target_N66857) -> (erlang:get({Target_N66857, '$class'})):appendint(Target_N66857, erlang:get({This, size})) end)((fun(Target_N66864) -> (erlang:get({Target_N66864, '$class'})):append(Target_N66864, "size: ") end)((fun(Target_N66871) -> (erlang:get({Target_N66871, '$class'})):appendint(Target_N66871, erlang:get({This, lastIndex})) end)((fun(Target_N66878) -> (erlang:get({Target_N66878, '$class'})):append(Target_N66878, "lastIndex: ") end)((fun(Target_N66885) -> (erlang:get({Target_N66885, '$class'})):appendint(Target_N66885, erlang:get({This, index})) end)((fun(Target_N66892) -> (erlang:get({Target_N66892, '$class'})):append(Target_N66892, erlang:get({'CommonLabels':getInstance(), 'INDEX_LABEL'})) end)('StringMaker':new()))))))).
 

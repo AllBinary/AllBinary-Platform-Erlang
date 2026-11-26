@@ -27,25 +27,25 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LogUtil':new()),
+    erlang:put({?MODULE, instance}, 'LogUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'MESSAGE'}, "message"),
-    put({This, isFirstException}, true),
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(200000)),
+    erlang:put({This, 'MESSAGE'}, "message"),
+    erlang:put({This, isFirstException}, true),
+    erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(200000)),
     allbinary_java:init_field(This, abeClientInformation, undefined),
-    put({This, stringBuffer}, 'StringMaker':new()),
+    erlang:put({This, stringBuffer}, 'StringMaker':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LogUtil', instance)).
+        erlang:get(allbinary_java:static_key('LogUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -60,11 +60,11 @@ putL(This, Log) ->
             throw({'$return', ok});
             false -> ok
         end,
-        SpecialMessage = (get({Log, '$class'})):getSpecialMessage(Log),
-        AnyType = (get({Log, '$class'})):getObject(Log),
-        FunctionName = (get({Log, '$class'})):getFunctionName(Log),
-        Exception = (get({Log, '$class'})):getThrowable(Log),
-        (get({This, '$class'})):put(This, SpecialMessage, AnyType, FunctionName, Exception)
+        SpecialMessage = (erlang:get({Log, '$class'})):getSpecialMessage(Log),
+        AnyType = (erlang:get({Log, '$class'})):getObject(Log),
+        FunctionName = (erlang:get({Log, '$class'})):getFunctionName(Log),
+        Exception = (erlang:get({Log, '$class'})):getThrowable(Log),
+        (erlang:get({This, '$class'})):put(This, SpecialMessage, AnyType, FunctionName, Exception)
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 putF(This, SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
@@ -77,40 +77,40 @@ put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(Specia
         try
         case (Exception =/= undefined) of
             true ->
-            case ((get({atom_to_list(get({Exception, '$class'})), '$class'})):compareTo(atom_to_list(get({Exception, '$class'})), (get({'XmlRpcException', '$class'})):getName('XmlRpcException')) =:= 0) of
+            case ((fun(Target_N66727) -> (erlang:get({Target_N66727, '$class'})):compareTo(Target_N66727, (erlang:get({'XmlRpcException', '$class'})):getName('XmlRpcException')) end)(atom_to_list(erlang:get({Exception, '$class'}))) =:= 0) of
                 true ->
                 throw({'$return', ok});
                 false -> ok
             end,
-            case ((get({atom_to_list(get({Exception, '$class'})), '$class'})):compareTo(atom_to_list(get({Exception, '$class'})), (get({'IOException', '$class'})):getName('IOException')) =:= 0) of
+            case ((fun(Target_N66809) -> (erlang:get({Target_N66809, '$class'})):compareTo(Target_N66809, (erlang:get({'IOException', '$class'})):getName('IOException')) end)(atom_to_list(erlang:get({Exception, '$class'}))) =:= 0) of
                 true ->
                 throw({'$return', ok});
                 false -> ok
             end,
-            case (get({This, isFirstException}) orelse (get({get({This, timeDelayHelper}), '$class'})):isTimeTNT(get({This, timeDelayHelper}))) of
+            case (erlang:get({This, isFirstException}) orelse (fun(Target_N66898) -> (erlang:get({Target_N66898, '$class'})):isTimeTNT(Target_N66898) end)(erlang:get({This, timeDelayHelper}))) of
                 true ->
-                put({local, className}, get({'CommonStrings':getInstance(), 'EMPTY'})),
-                put({This, isFirstException}, false),
-                case ((AnyType =/= undefined) andalso (atom_to_list(get({AnyType, '$class'})) =/= undefined)) of
+                erlang:put({local, ?MODULE, 'N66688', className}, erlang:get({'CommonStrings':getInstance(), 'EMPTY'})),
+                erlang:put({This, isFirstException}, false),
+                case ((AnyType =/= undefined) andalso (atom_to_list(erlang:get({AnyType, '$class'})) =/= undefined)) of
                     true ->
-                    put({local, className}, allbinary_java:to_string(atom_to_list(get({AnyType, '$class'}))));
+                    erlang:put({local, ?MODULE, 'N66688', className}, allbinary_java:to_string(atom_to_list(erlang:get({AnyType, '$class'}))));
                     false -> ok
                 end,
-                Message = (fun(Target_N67136) -> (get({Target_N67136, '$class'})):get(Target_N67136, get({local, className}), FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
+                Message = (fun(Target_N67136) -> (erlang:get({Target_N67136, '$class'})):get(Target_N67136, erlang:get({local, ?MODULE, 'N66688', className}), FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
                 try
                     io:format("~ts~n", [allbinary_java:to_string("Eeeek")]),
-                    case (get({This, abeClientInformation}) =:= undefined) of
+                    case (erlang:get({This, abeClientInformation}) =:= undefined) of
                         true ->
                         erlang:error({'RuntimeException'});
                         false -> ok
                     end,
-                    Hashtable = (get({get({This, abeClientInformation}), '$class'})):toHashtable(get({This, abeClientInformation})),
-                    (get({get({This, stringBuffer}), '$class'})):delete(get({This, stringBuffer}), 0, (get({get({This, stringBuffer}), '$class'})):length(get({This, stringBuffer}))),
-                    (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), Message),
-                    (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({'CommonSeps':getInstance(), 'SPACE'})),
-                    (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (fun(Target_N67532) -> (get({Target_N67532, '$class'})):get(Target_N67532) end)('SpecialMessageUtil':getInstance())),
-                    (get({Hashtable, '$class'})):put(Hashtable, get({This, 'MESSAGE'}), (get({get({This, stringBuffer}), '$class'})):toString(get({This, stringBuffer}))),
-                    (fun(Target_N67615) -> (get({Target_N67615, '$class'})):get(Target_N67615, Hashtable) end)('XmlRpcRemoteLogClient':new(get({This, abeClientInformation})))
+                    Hashtable = (fun(Target_N67322) -> (erlang:get({Target_N67322, '$class'})):toHashtable(Target_N67322) end)(erlang:get({This, abeClientInformation})),
+                    (fun(Target_N67379) -> (erlang:get({Target_N67379, '$class'})):delete(Target_N67379, 0, (fun(Target_N67403) -> (erlang:get({Target_N67403, '$class'})):length(Target_N67403) end)(erlang:get({This, stringBuffer}))) end)(erlang:get({This, stringBuffer})),
+                    (fun(Target_N67428) -> (erlang:get({Target_N67428, '$class'})):append(Target_N67428, Message) end)(erlang:get({This, stringBuffer})),
+                    (fun(Target_N67462) -> (erlang:get({Target_N67462, '$class'})):append(Target_N67462, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)(erlang:get({This, stringBuffer})),
+                    (fun(Target_N67512) -> (erlang:get({Target_N67512, '$class'})):append(Target_N67512, (fun(Target_N67532) -> (erlang:get({Target_N67532, '$class'})):get(Target_N67532) end)('SpecialMessageUtil':getInstance())) end)(erlang:get({This, stringBuffer})),
+                    (erlang:get({Hashtable, '$class'})):put(Hashtable, erlang:get({This, 'MESSAGE'}), (fun(Target_N67590) -> (erlang:get({Target_N67590, '$class'})):toString(Target_N67590) end)(erlang:get({This, stringBuffer}))),
+                    (fun(Target_N67615) -> (erlang:get({Target_N67615, '$class'})):get(Target_N67615, Hashtable) end)('XmlRpcRemoteLogClient':new(erlang:get({This, abeClientInformation})))
                 catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                     io:format("~ts~n", [allbinary_java:to_string("Exception")]),
                     io:format("~p~n", [E])

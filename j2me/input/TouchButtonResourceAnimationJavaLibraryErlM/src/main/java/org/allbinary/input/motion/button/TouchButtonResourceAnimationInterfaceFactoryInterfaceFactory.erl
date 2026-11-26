@@ -47,33 +47,33 @@ createFactory() ->
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'BaseResourceAnimationInterfaceFactoryInterfaceFactory':'$init'(This, Name, (fun(Target_N66163) -> (get({Target_N66163, '$class'})):createHashtable(Target_N66163) end)('StdUtil':getInstance()), (fun(Target_N66187) -> (get({Target_N66187, '$class'})):createHashtable(Target_N66187) end)('StdUtil':getInstance()), (fun(Target_N66211) -> (get({Target_N66211, '$class'})):createHashtable(Target_N66211) end)('StdUtil':getInstance())),
+        'BaseResourceAnimationInterfaceFactoryInterfaceFactory':'$init'(This, Name, (fun(Target_N66163) -> (erlang:get({Target_N66163, '$class'})):createHashtable(Target_N66163) end)('StdUtil':getInstance()), (fun(Target_N66187) -> (erlang:get({Target_N66187, '$class'})):createHashtable(Target_N66187) end)('StdUtil':getInstance()), (fun(Target_N66211) -> (erlang:get({Target_N66211, '$class'})):createHashtable(Target_N66211) end)('StdUtil':getInstance())),
         init_fields(This).
 
 % throws Exception
 init(This, Level) when is_integer(Level) ->
-        (get({This, '$class'})):initImageCache(This, 'ImageCacheFactory':getInstance(), Level);
+        (erlang:get({This, '$class'})):initImageCache(This, 'ImageCacheFactory':getInstance(), Level);
 init(This, Argument1) ->
     'BaseResourceAnimationInterfaceFactoryInterfaceFactory':init(This, Argument1).
 
 % throws Exception
 initImageCache(This, ImageCache, Level) when is_integer(Level) ->
         try
-        case (get({This, '$class'})):isInitialized(This) of
+        case (erlang:get({This, '$class'})):isInitialized(This) of
             true ->
             throw({'$return', ok});
             false -> ok
         end,
         Portion = 140,
-        LoadingString = (fun(Target_N66479) -> (get({Target_N66479, '$class'})):toString(Target_N66479) end)((fun(Target_N66486) -> (get({Target_N66486, '$class'})):append(Target_N66486, " Loading: ") end)((fun(Target_N66493) -> (get({Target_N66493, '$class'})):append(Target_N66493, (get({This, '$class'})):toString(This)) end)('StringMaker':new()))),
-        put({local, index}, 0),
+        LoadingString = (fun(Target_N66479) -> (erlang:get({Target_N66479, '$class'})):toString(Target_N66479) end)((fun(Target_N66486) -> (erlang:get({Target_N66486, '$class'})):append(Target_N66486, " Loading: ") end)((fun(Target_N66493) -> (erlang:get({Target_N66493, '$class'})):append(Target_N66493, (erlang:get({This, '$class'})):toString(This)) end)('StringMaker':new()))),
+        erlang:put({local, ?MODULE, 'N66390', index}, 0),
         ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
         TouchButtonBlankResource = 'TouchButtonBlankResource':getInstance(),
         TouchButtonGenericActionResource = 'TouchButtonGenericActionResource':getInstance(),
         TouchButtonStartResource = 'TouchButtonStartResource':getInstance(),
@@ -83,64 +83,64 @@ initImageCache(This, ImageCache, Level) when is_integer(Level) ->
         TouchButtonTurnRightResource = 'TouchButtonTurnRightResource':getInstance(),
         TouchButtonStrafeLeftResource = 'TouchButtonStrafeLeftResource':getInstance(),
         TouchButtonStrafeRightResource = 'TouchButtonStrafeRightResource':getInstance(),
-        TouchButtonBlankResourceImage = (get({ImageCache, '$class'})):getWithKey(ImageCache, get({TouchButtonBlankResource, 'RESOURCE'})),
-        TouchButtonGenericActionResourceImage = (get({ImageCache, '$class'})):getWithKey(ImageCache, get({TouchButtonGenericActionResource, 'RESOURCE'})),
-        TouchButtonStartResourceImage = (get({ImageCache, '$class'})):getWithKey(ImageCache, get({TouchButtonStartResource, 'RESOURCE'})),
-        TouchButtonUpResourceImage = (get({ImageCache, '$class'})):getWithKey(ImageCache, get({TouchButtonUpResource, 'RESOURCE'})),
-        TouchButtonDownResourceImage = (get({ImageCache, '$class'})):getWithKey(ImageCache, get({TouchButtonDownResource, 'RESOURCE'})),
-        TouchButtonTurnLeftResourceImage = (get({ImageCache, '$class'})):getWithKey(ImageCache, get({TouchButtonTurnLeftResource, 'RESOURCE'})),
-        TouchButtonTurnRightResourceImage = (get({ImageCache, '$class'})):getWithKey(ImageCache, get({TouchButtonTurnRightResource, 'RESOURCE'})),
-        TouchButtonStrafeLeftResourceImage = (get({ImageCache, '$class'})):getWithKey(ImageCache, get({TouchButtonStrafeLeftResource, 'RESOURCE'})),
-        TouchButtonStrafeRightResourceImage = (get({ImageCache, '$class'})):getWithKey(ImageCache, get({TouchButtonStrafeRightResource, 'RESOURCE'})),
+        TouchButtonBlankResourceImage = (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({TouchButtonBlankResource, 'RESOURCE'})),
+        TouchButtonGenericActionResourceImage = (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({TouchButtonGenericActionResource, 'RESOURCE'})),
+        TouchButtonStartResourceImage = (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({TouchButtonStartResource, 'RESOURCE'})),
+        TouchButtonUpResourceImage = (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({TouchButtonUpResource, 'RESOURCE'})),
+        TouchButtonDownResourceImage = (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({TouchButtonDownResource, 'RESOURCE'})),
+        TouchButtonTurnLeftResourceImage = (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({TouchButtonTurnLeftResource, 'RESOURCE'})),
+        TouchButtonTurnRightResourceImage = (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({TouchButtonTurnRightResource, 'RESOURCE'})),
+        TouchButtonStrafeLeftResourceImage = (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({TouchButtonStrafeLeftResource, 'RESOURCE'})),
+        TouchButtonStrafeRightResourceImage = (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({TouchButtonStrafeRightResource, 'RESOURCE'})),
         NullAnimationFactory = 'NullAnimationFactory':getFactoryInstance(),
-        case (fun(Target_N67809) -> (get({Target_N67809, '$class'})):isOverScan(Target_N67809) end)((fun(Target_N67816) -> (get({Target_N67816, '$class'})):getOperatingSystemInstance(Target_N67816) end)('OperatingSystemFactory':getInstance())) of
+        case (fun(Target_N67809) -> (erlang:get({Target_N67809, '$class'})):isOverScan(Target_N67809) end)((fun(Target_N67816) -> (erlang:get({Target_N67816, '$class'})):getOperatingSystemInstance(Target_N67816) end)('OperatingSystemFactory':getInstance())) of
             true ->
-            (get({ImageCache, '$class'})):getWithKey(ImageCache, get({'TouchButtonStartResource':getInstance(), 'HINT'}));
+            (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({'TouchButtonStartResource':getInstance(), 'HINT'}));
             false -> ok
         end,
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
         ImageCompleteUtil = 'ImageCompleteUtil':getInstance(),
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
-        (get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonBlankResourceImage, get({TouchButtonBlankResource, 'RESOURCE'})),
-        (get({This, '$class'})):add(This, get({TouchButtonBlankResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonBlankResourceImage, 'AnimationBehaviorFactory':getInstance())),
-        (get({This, '$class'})):add(This, get({TouchButtonBlankResource, 'HINT'}), NullAnimationFactory),
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
-        (get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonGenericActionResourceImage, get({TouchButtonGenericActionResource, 'RESOURCE'})),
-        (get({This, '$class'})):add(This, get({TouchButtonGenericActionResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonGenericActionResourceImage, 'AnimationBehaviorFactory':getInstance())),
-        (get({This, '$class'})):add(This, get({TouchButtonGenericActionResource, 'HINT'}), NullAnimationFactory),
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
-        (get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonStartResourceImage, get({TouchButtonStartResource, 'RESOURCE'})),
-        (get({This, '$class'})):add(This, get({TouchButtonStartResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonStartResourceImage, 'AnimationBehaviorFactory':getInstance())),
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
-        (get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonUpResourceImage, get({TouchButtonUpResource, 'RESOURCE'})),
-        (get({This, '$class'})):add(This, get({TouchButtonUpResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonUpResourceImage, 'AnimationBehaviorFactory':getInstance())),
-        (get({This, '$class'})):add(This, get({TouchButtonUpResource, 'HINT'}), NullAnimationFactory),
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
-        (get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonDownResourceImage, get({TouchButtonDownResource, 'RESOURCE'})),
-        (get({This, '$class'})):add(This, get({TouchButtonDownResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonDownResourceImage, 'AnimationBehaviorFactory':getInstance())),
-        (get({This, '$class'})):add(This, get({TouchButtonDownResource, 'HINT'}), NullAnimationFactory),
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
-        (get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonTurnLeftResourceImage, get({TouchButtonTurnLeftResource, 'RESOURCE'})),
-        (get({This, '$class'})):add(This, get({TouchButtonTurnLeftResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonTurnLeftResourceImage, 'AnimationBehaviorFactory':getInstance())),
-        (get({This, '$class'})):add(This, get({TouchButtonTurnLeftResource, 'HINT'}), NullAnimationFactory),
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
-        (get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonTurnRightResourceImage, get({TouchButtonTurnRightResource, 'RESOURCE'})),
-        (get({This, '$class'})):add(This, get({TouchButtonTurnRightResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonTurnRightResourceImage, 'AnimationBehaviorFactory':getInstance())),
-        (get({This, '$class'})):add(This, get({TouchButtonTurnRightResource, 'HINT'}), NullAnimationFactory),
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
-        (get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonStrafeLeftResourceImage, get({TouchButtonStrafeLeftResource, 'RESOURCE'})),
-        (get({This, '$class'})):add(This, get({TouchButtonStrafeLeftResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonStrafeLeftResourceImage, 'AnimationBehaviorFactory':getInstance())),
-        (get({This, '$class'})):add(This, get({TouchButtonStrafeLeftResource, 'HINT'}), NullAnimationFactory),
-        (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1))),
-        (get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonStrafeRightResourceImage, get({TouchButtonStrafeRightResource, 'RESOURCE'})),
-        (get({This, '$class'})):add(This, get({TouchButtonStrafeRightResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonStrafeRightResourceImage, 'AnimationBehaviorFactory':getInstance())),
-        (get({This, '$class'})):add(This, get({TouchButtonStrafeRightResource, 'HINT'}), NullAnimationFactory),
-        case (fun(Target_N69921) -> (get({Target_N69921, '$class'})):isOverScan(Target_N69921) end)((fun(Target_N69928) -> (get({Target_N69928, '$class'})):getOperatingSystemInstance(Target_N69928) end)('OperatingSystemFactory':getInstance())) of
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
+        (erlang:get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonBlankResourceImage, erlang:get({TouchButtonBlankResource, 'RESOURCE'})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonBlankResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonBlankResourceImage, 'AnimationBehaviorFactory':getInstance())),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonBlankResource, 'HINT'}), NullAnimationFactory),
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
+        (erlang:get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonGenericActionResourceImage, erlang:get({TouchButtonGenericActionResource, 'RESOURCE'})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonGenericActionResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonGenericActionResourceImage, 'AnimationBehaviorFactory':getInstance())),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonGenericActionResource, 'HINT'}), NullAnimationFactory),
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
+        (erlang:get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonStartResourceImage, erlang:get({TouchButtonStartResource, 'RESOURCE'})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonStartResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonStartResourceImage, 'AnimationBehaviorFactory':getInstance())),
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
+        (erlang:get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonUpResourceImage, erlang:get({TouchButtonUpResource, 'RESOURCE'})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonUpResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonUpResourceImage, 'AnimationBehaviorFactory':getInstance())),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonUpResource, 'HINT'}), NullAnimationFactory),
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
+        (erlang:get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonDownResourceImage, erlang:get({TouchButtonDownResource, 'RESOURCE'})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonDownResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonDownResourceImage, 'AnimationBehaviorFactory':getInstance())),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonDownResource, 'HINT'}), NullAnimationFactory),
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
+        (erlang:get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonTurnLeftResourceImage, erlang:get({TouchButtonTurnLeftResource, 'RESOURCE'})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonTurnLeftResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonTurnLeftResourceImage, 'AnimationBehaviorFactory':getInstance())),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonTurnLeftResource, 'HINT'}), NullAnimationFactory),
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
+        (erlang:get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonTurnRightResourceImage, erlang:get({TouchButtonTurnRightResource, 'RESOURCE'})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonTurnRightResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonTurnRightResourceImage, 'AnimationBehaviorFactory':getInstance())),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonTurnRightResource, 'HINT'}), NullAnimationFactory),
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
+        (erlang:get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonStrafeLeftResourceImage, erlang:get({TouchButtonStrafeLeftResource, 'RESOURCE'})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonStrafeLeftResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonStrafeLeftResourceImage, 'AnimationBehaviorFactory':getInstance())),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonStrafeLeftResource, 'HINT'}), NullAnimationFactory),
+        (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, Portion, LoadingString, allbinary_java:first(erlang:get({local, ?MODULE, 'N66390', index}), erlang:put({local, ?MODULE, 'N66390', index}, erlang:get({local, ?MODULE, 'N66390', index}) + 1))),
+        (erlang:get({ImageCompleteUtil, '$class'})):waitForImage(ImageCompleteUtil, TouchButtonStrafeRightResourceImage, erlang:get({TouchButtonStrafeRightResource, 'RESOURCE'})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonStrafeRightResource, 'RESOURCE'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonStrafeRightResourceImage, 'AnimationBehaviorFactory':getInstance())),
+        (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonStrafeRightResource, 'HINT'}), NullAnimationFactory),
+        case (fun(Target_N69921) -> (erlang:get({Target_N69921, '$class'})):isOverScan(Target_N69921) end)((fun(Target_N69928) -> (erlang:get({Target_N69928, '$class'})):getOperatingSystemInstance(Target_N69928) end)('OperatingSystemFactory':getInstance())) of
             true ->
-            TouchButtonStartHintResource = (get({ImageCache, '$class'})):getWithKey(ImageCache, get({'TouchButtonStartResource':getInstance(), 'HINT'})),
-            (get({This, '$class'})):add(This, get({TouchButtonStartResource, 'HINT'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonStartHintResource, 'AnimationBehaviorFactory':getInstance()));
+            TouchButtonStartHintResource = (erlang:get({ImageCache, '$class'})):getWithKey(ImageCache, erlang:get({'TouchButtonStartResource':getInstance(), 'HINT'})),
+            (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonStartResource, 'HINT'}), 'OneRowSpriteIndexedAnimationFactory':createFactory(TouchButtonStartHintResource, 'AnimationBehaviorFactory':getInstance()));
             false ->
-            (get({This, '$class'})):add(This, get({TouchButtonStartResource, 'HINT'}), NullAnimationFactory)
+            (erlang:get({This, '$class'})):add(This, erlang:get({TouchButtonStartResource, 'HINT'}), NullAnimationFactory)
         end,
         'BaseResourceAnimationInterfaceFactoryInterfaceFactory':init(This, Level)
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
@@ -150,7 +150,7 @@ initImageCache(This, Argument1, Argument2) ->
 isLoadingLevel(This, Level) when is_integer(Level) ->
         try
         ResourceLoadingLevelFactory = 'ResourceLoadingLevelFactory':getInstance(),
-        case (Level =:= (get({get({ResourceLoadingLevelFactory, 'LOAD_TOUCH'}), '$class'})):getLevel(get({ResourceLoadingLevelFactory, 'LOAD_TOUCH'}))) of
+        case (Level =:= (fun(Target_N70349) -> (erlang:get({Target_N70349, '$class'})):getLevel(Target_N70349) end)(erlang:get({ResourceLoadingLevelFactory, 'LOAD_TOUCH'}))) of
             true ->
             throw({'$return', true});
             false ->
@@ -162,7 +162,7 @@ isLoadingLevel(This, Argument1) ->
 
 isFeature(This) ->
         try
-        case (not (fun(Target_N70490) -> (get({Target_N70490, '$class'})):isDefault(Target_N70490, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)('Features':getInstance())) of
+        case (not (fun(Target_N70490) -> (erlang:get({Target_N70490, '$class'})):isDefault(Target_N70490, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)('Features':getInstance())) of
             true ->
             throw({'$return', true});
             false ->

@@ -27,68 +27,68 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, persistanceStrings}, 'PersistanceStrings':getInstance()),
-    put({This, platformRecordIdUtil}, 'PlatformRecordIdUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, persistanceStrings}, 'PersistanceStrings':getInstance()),
+    erlang:put({This, platformRecordIdUtil}, 'PlatformRecordIdUtil':getInstance()),
     allbinary_java:init_field(This, recordId, undefined),
-    put({This, valueList}, 'BasicArrayListD':new()),
-    put({This, idList}, 'BasicArrayListD':new()),
+    erlang:put({This, valueList}, 'BasicArrayListD':new()),
+    erlang:put({This, idList}, 'BasicArrayListD':new()),
     ok.
 
 
 new(RecordId) when (is_list(RecordId) orelse RecordId =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RecordId),
     This.
 
 '$init'(This, RecordId) when (is_list(RecordId) orelse RecordId =:= undefined) ->
     init_fields(This),
-        put({This, recordId}, RecordId).
+        erlang:put({This, recordId}, RecordId).
 
 % throws Exception
 deleteRecoreStore(This, AbeClientInformation) ->
-        'RecordStore':deleteRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation)).
+        'RecordStore':deleteRecordStore((erlang:get({This, '$class'})):getRecordId(This, AbeClientInformation)).
 
 % throws Exception
 deleteAll(This, AbeClientInformation) ->
-        Size = (get({get({This, idList}), '$class'})):size(get({This, idList})),
+        Size = (fun(Target_N66383) -> (erlang:get({Target_N66383, '$class'})):size(Target_N66383) end)(erlang:get({This, idList})),
         lists:foreach(fun(Index) ->
-            Integer = array:get(Index, get({get({This, idList}), objectArray})),
-            (get({This, '$class'})):delete(This, AbeClientInformation, (get({Integer, '$class'})):intValue(Integer))
+            Integer = array:get(Index, erlang:get({erlang:get({This, idList}), objectArray})),
+            (erlang:get({This, '$class'})):delete(This, AbeClientInformation, (erlang:get({Integer, '$class'})):intValue(Integer))
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):clear(This).
+        (erlang:get({This, '$class'})):clear(This).
 
 % throws Exception
 delete(This, AbeClientInformation, DeleteId) when is_integer(DeleteId) ->
-        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
+        erlang:put({local, ?MODULE, 'N66674', recordStore}, erlang:get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66874) -> (get({Target_N66874, '$class'})):toString(Target_N66874) end)((fun(Target_N66881) -> (get({Target_N66881, '$class'})):appendint(Target_N66881, DeleteId) end)((fun(Target_N66888) -> (get({Target_N66888, '$class'})):append(Target_N66888, get({get({This, persistanceStrings}), 'DELETING_WITH_ID'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), delete})),
-            put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
-            (get({get({local, recordStore}), '$class'})):deleteRecord(get({local, recordStore}), DeleteId)
+            (fun(Target_N66854) -> (erlang:get({Target_N66854, '$class'})):putF(Target_N66854, (fun(Target_N66874) -> (erlang:get({Target_N66874, '$class'})):toString(Target_N66874) end)((fun(Target_N66881) -> (erlang:get({Target_N66881, '$class'})):appendint(Target_N66881, DeleteId) end)((fun(Target_N66888) -> (erlang:get({Target_N66888, '$class'})):append(Target_N66888, erlang:get({erlang:get({This, persistanceStrings}), 'DELETING_WITH_ID'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), delete})) end)(erlang:get({This, logUtil})),
+            erlang:put({local, ?MODULE, 'N66674', recordStore}, 'RecordStore':openRecordStore((erlang:get({This, '$class'})):getRecordId(This, AbeClientInformation), true)),
+            (fun(Target_N67033) -> (erlang:get({Target_N67033, '$class'})):deleteRecord(Target_N67033, DeleteId) end)(erlang:get({local, ?MODULE, 'N66674', recordStore}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         after
-            case (get({local, recordStore}) =/= undefined) of
+            case (erlang:get({local, ?MODULE, 'N66674', recordStore}) =/= undefined) of
                 true ->
-                'PreLogUtil':put(get({get({This, persistanceStrings}), 'CLOSING_RECORDSTORE'}), This, get({get({This, commonStrings}), delete})),
-                (get({get({local, recordStore}), '$class'})):closeRecordStore(get({local, recordStore}));
+                'PreLogUtil':put(erlang:get({erlang:get({This, persistanceStrings}), 'CLOSING_RECORDSTORE'}), This, erlang:get({erlang:get({This, commonStrings}), delete})),
+                (fun(Target_N66824) -> (erlang:get({Target_N66824, '$class'})):closeRecordStore(Target_N66824) end)(erlang:get({local, ?MODULE, 'N66674', recordStore}));
                 false -> ok
             end
         end.
 
 getRecordId(This, AbeClientInformation) ->
-        (get({get({This, platformRecordIdUtil}), '$class'})):getRecordId(get({This, platformRecordIdUtil}), AbeClientInformation, get({This, recordId})).
+        (fun(Target_N67193) -> (erlang:get({Target_N67193, '$class'})):getRecordId(Target_N67193, AbeClientInformation, erlang:get({This, recordId})) end)(erlang:get({This, platformRecordIdUtil})).
 
 getList(This) ->
-        get({This, valueList}).
+        erlang:get({This, valueList}).
 
 getIds(This) ->
-        get({This, idList}).
+        erlang:get({This, idList}).
 
 clear(This) ->
-        (get({get({This, valueList}), '$class'})):clear(get({This, valueList})),
-        (get({get({This, idList}), '$class'})):clear(get({This, idList})).
+        (fun(Target_N67385) -> (erlang:get({Target_N67385, '$class'})):clear(Target_N67385) end)(erlang:get({This, valueList})),
+        (fun(Target_N67408) -> (erlang:get({Target_N67408, '$class'})):clear(Target_N67408) end)(erlang:get({This, idList})).
 

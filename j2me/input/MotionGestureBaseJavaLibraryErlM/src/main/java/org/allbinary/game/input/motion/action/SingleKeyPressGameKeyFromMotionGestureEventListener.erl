@@ -31,13 +31,13 @@
     apply('CompleteMotionGestureInputEventListener', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,15 +47,15 @@ new() ->
 
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onCompleteMotionGestureInputEvent(This, CompleteMotionGestureInputEvent) ->
         try
             GameKeyCompleteMotionGestureInputEvent = CompleteMotionGestureInputEvent,
-            GameKeyEvent = (get({GameKeyCompleteMotionGestureInputEvent, '$class'})):getGameKeyEvent(GameKeyCompleteMotionGestureInputEvent),
-            (fun(Target_N66189) -> (get({Target_N66189, '$class'})):fireEvent(Target_N66189, GameKeyEvent) end)('PressGameKeyEventHandler':getInstance())
+            GameKeyEvent = (erlang:get({GameKeyCompleteMotionGestureInputEvent, '$class'})):getGameKeyEvent(GameKeyCompleteMotionGestureInputEvent),
+            (fun(Target_N66189) -> (erlang:get({Target_N66189, '$class'})):fireEvent(Target_N66189, GameKeyEvent) end)('PressGameKeyEventHandler':getInstance())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "onCompleteMotionGestureInputEvent", E)
+            (fun(Target_N66294) -> (erlang:get({Target_N66294, '$class'})):put(Target_N66294, erlang:get({CommonStrings, 'EXCEPTION'}), This, "onCompleteMotionGestureInputEvent", E) end)(erlang:get({This, logUtil}))
         end.
 

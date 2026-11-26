@@ -33,24 +33,24 @@ init_fields(This) ->
 new(Image, SequenceArray, Dx, Dy, AnimationBehavior) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, SequenceArray, Dx, Dy, AnimationBehavior),
     This.
 
 '$init'(This, Image, SequenceArray, Dx, Dy, AnimationBehavior) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
         'LeftToRightImageAnimation':'$init'(This, Image, SequenceArray, AnimationBehavior),
         init_fields(This),
-        (get({This, '$class'})):init(This, Dx, Dy).
+        (erlang:get({This, '$class'})):init(This, Dx, Dy).
 
 % throws Exception
 init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        put({This, dx}, Dx),
-        put({This, dy}, Dy);
+        erlang:put({This, dx}, Dx),
+        erlang:put({This, dy}, Dy);
 init(This, Argument1, Argument2) ->
     'LeftToRightImageAnimation':init(This, Argument1, Argument2).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'LeftToRightImageAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy})));
+        'LeftToRightImageAnimation':paintXY(This, Graphics, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy})));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'LeftToRightImageAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

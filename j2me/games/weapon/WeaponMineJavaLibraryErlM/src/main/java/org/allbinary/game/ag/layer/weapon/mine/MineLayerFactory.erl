@@ -30,15 +30,15 @@ init_fields(This) ->
 new(ViewPositionFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ViewPositionFactoryInterface),
     This.
 
 '$init'(This, ViewPositionFactoryInterface) ->
     init_fields(This),
-        put({This, viewPositionFactoryInterface}, ViewPositionFactoryInterface).
+        erlang:put({This, viewPositionFactoryInterface}, ViewPositionFactoryInterface).
 
 % throws Exception
 getInstance(This) ->
-        'MineLayer':new((get({get({This, viewPositionFactoryInterface}), '$class'})):getInstance(get({This, viewPositionFactoryInterface}))).
+        'MineLayer':new((fun(Target_N65808) -> (erlang:get({Target_N65808, '$class'})):getInstance(Target_N65808) end)(erlang:get({This, viewPositionFactoryInterface}))).
 

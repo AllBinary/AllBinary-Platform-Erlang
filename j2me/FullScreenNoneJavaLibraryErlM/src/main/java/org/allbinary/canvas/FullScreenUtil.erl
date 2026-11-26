@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FullScreenUtil':new()),
+    erlang:put({?MODULE, instance}, 'FullScreenUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,13 +40,13 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FullScreenUtil', instance)).
+        erlang:get(allbinary_java:static_key('FullScreenUtil', instance)).
 
 % throws Exception
 initOnRun(This, FullScreenInterface, CommandListener) ->
         case (CommandListener =/= undefined) of
             true ->
-            (get({This, '$class'})):init(This, FullScreenInterface);
+            (erlang:get({This, '$class'})):init(This, FullScreenInterface);
             false -> ok
         end.
 
@@ -57,7 +57,7 @@ isScreenChange(This, IsFullScreen) when is_boolean(IsFullScreen) ->
         try
         MainFeatureFactory = 'MainFeatureFactory':getInstance(),
         Features = 'Features':getInstance(),
-        case ((get({Features, '$class'})):isFeature(Features, get({MainFeatureFactory, 'FULL_SCREEN'})) =/= IsFullScreen) of
+        case ((erlang:get({Features, '$class'})):isFeature(Features, erlang:get({MainFeatureFactory, 'FULL_SCREEN'})) =/= IsFullScreen) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -66,5 +66,5 @@ isScreenChange(This, IsFullScreen) when is_boolean(IsFullScreen) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isScreenChangeCanvas(This, FullScreenInterface) ->
-        (get({This, '$class'})):isScreenChange(This, false).
+        (erlang:get({This, '$class'})):isScreenChange(This, false).
 

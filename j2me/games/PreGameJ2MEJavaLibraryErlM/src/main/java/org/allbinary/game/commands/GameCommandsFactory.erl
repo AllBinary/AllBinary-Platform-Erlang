@@ -23,52 +23,52 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, 'TOGGLE_FULLSCREEN'}, 'Command':new("Toggle FullScreen", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'TOGGLE_KEYBOARD'}, 'Command':new("Keyboard", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'SET_MENU_DISPLAYABLE'}, 'Command':new("Set Menu Displayable", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'APPLICATION_UPDATE'}, 'Command':new(get({'CommonStrings':getInstance(), 'UPDATE'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'DISPLAY_ABOUT'}, 'Command':new(get({'CanvasStrings':getInstance(), 'ABOUT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
-    put({This, 'OPEN_WEB_URL'}, 'Command':new("Open Web URL", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
-    put({This, 'CLOSE_OPTIONS'}, 'Command':new("Back", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'DISPLAY_OPTIONS'}, 'Command':new(get({'CanvasStrings':getInstance(), 'OPTIONS'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
-    put({This, 'START_TRACE'}, 'Command':new("Start Trace", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'STOP_TRACE'}, 'Command':new("Stop Trace", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'DEFAULT_OPTIONS'}, 'Command':new("Default", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'SHOW_GAME_CANVAS'}, 'Command':new("Back to Game", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'CLOSE_AND_SHOW_GAME_CANVAS'}, 'Command':new("Back", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'QUIT_COMMAND'}, 'Command':new("Quit", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'STOP')), 1)),
-    put({This, 'RESTART_COMMAND'}, 'Command':new("Restart", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 0)),
-    put({This, 'DISPLAY_SAVE_FORM'}, 'Command':new("Save To", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
-    put({This, 'SAVE'}, 'Command':new("Save", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
-    put({This, 'DISPLAY_LOAD_FORM'}, 'Command':new("Load", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
-    put({This, 'LOAD_FILE'}, 'Command':new("Load File", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
-    put({This, 'DELETE_FILE'}, 'Command':new("Delete File", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'EXIT_COMMAND'}, 'Command':new("Exit", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'EXIT')), 2)),
-    put({This, 'EXIT_WITHOUT_PROGRESS_COMMAND'}, 'Command':new("Exit Without Progress", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'EXIT')), 2)),
-    put({This, 'START_COMMAND'}, 'Command':new(get({'CommonStrings':getInstance(), 'START'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'CONTINUE_COMMAND'}, 'Command':new("Continue", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'SELECT_COMMAND'}, 'Command':new("Select", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'FEATURE_UPDATE'}, 'Command':new("Feature Update", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'BUY_COMMAND'}, 'Command':new("BUY", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'TOGGLE_FULLSCREEN'}, 'Command':new("Toggle FullScreen", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'TOGGLE_KEYBOARD'}, 'Command':new("Keyboard", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'SET_MENU_DISPLAYABLE'}, 'Command':new("Set Menu Displayable", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'APPLICATION_UPDATE'}, 'Command':new(erlang:get({'CommonStrings':getInstance(), 'UPDATE'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'DISPLAY_ABOUT'}, 'Command':new(erlang:get({'CanvasStrings':getInstance(), 'ABOUT'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
+    erlang:put({This, 'OPEN_WEB_URL'}, 'Command':new("Open Web URL", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
+    erlang:put({This, 'CLOSE_OPTIONS'}, 'Command':new("Back", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'DISPLAY_OPTIONS'}, 'Command':new(erlang:get({'CanvasStrings':getInstance(), 'OPTIONS'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 2)),
+    erlang:put({This, 'START_TRACE'}, 'Command':new("Start Trace", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'STOP_TRACE'}, 'Command':new("Stop Trace", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'DEFAULT_OPTIONS'}, 'Command':new("Default", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'SHOW_GAME_CANVAS'}, 'Command':new("Back to Game", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'CLOSE_AND_SHOW_GAME_CANVAS'}, 'Command':new("Back", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'QUIT_COMMAND'}, 'Command':new("Quit", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'STOP')), 1)),
+    erlang:put({This, 'RESTART_COMMAND'}, 'Command':new("Restart", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 0)),
+    erlang:put({This, 'DISPLAY_SAVE_FORM'}, 'Command':new("Save To", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
+    erlang:put({This, 'SAVE'}, 'Command':new("Save", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
+    erlang:put({This, 'DISPLAY_LOAD_FORM'}, 'Command':new("Load", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
+    erlang:put({This, 'LOAD_FILE'}, 'Command':new("Load File", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
+    erlang:put({This, 'DELETE_FILE'}, 'Command':new("Delete File", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'EXIT_COMMAND'}, 'Command':new("Exit", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'EXIT')), 2)),
+    erlang:put({This, 'EXIT_WITHOUT_PROGRESS_COMMAND'}, 'Command':new("Exit Without Progress", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'EXIT')), 2)),
+    erlang:put({This, 'START_COMMAND'}, 'Command':new(erlang:get({'CommonStrings':getInstance(), 'START'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'CONTINUE_COMMAND'}, 'Command':new("Continue", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'SELECT_COMMAND'}, 'Command':new("Select", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'FEATURE_UPDATE'}, 'Command':new("Feature Update", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'BUY_COMMAND'}, 'Command':new("BUY", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('GameCommandsFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('GameCommandsFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('GameCommandsFactory', instance), 'GameCommandsFactory':new());
+            erlang:put(allbinary_java:static_key('GameCommandsFactory', instance), 'GameCommandsFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('GameCommandsFactory', instance)).
+        erlang:get(allbinary_java:static_key('GameCommandsFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

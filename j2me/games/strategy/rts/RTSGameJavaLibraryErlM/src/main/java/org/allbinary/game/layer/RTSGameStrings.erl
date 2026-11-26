@@ -18,32 +18,32 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'RTSGameStrings':new()),
+    erlang:put({?MODULE, instance}, 'RTSGameStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'DRAG_TO_SPOT'}, "Please Drag"),
-    put({This, 'NOT_YOURS'}, "Not Yours"),
-    put({This, 'NEW_UNIT'}, "New Unit"),
-    put({This, 'NEW_WAYPOINT'}, "New Waypoint"),
-    put({This, 'BUILDING'}, "Building"),
-    put({This, 'UPGRADE'}, "Upgrading"),
-    put({This, 'DOWNGRADE'}, "Downgrading"),
-    put({This, 'NO_MONEY'}, "Not Enough Money"),
-    put({This, 'SPOT_TAKEN'}, "Spot Taken"),
-    put({This, 'BUILDING_COLLISION'}, "Building Collision"),
-    put({This, 'STRUCTURE_TO_CLOSE'}, "Building To Close"),
-    put({This, 'MAP_EDGE'}, "Map Edge"),
-    put({This, 'ROAD_COLLISION'}, "Road Collision"),
-    put({This, 'SELECT_BUILD_SPOT'}, "Select Build Spot"),
-    put({This, 'BUILD_ON_PATH'}, "Not On Path"),
-    put({This, 'DRAGGABLE'}, "Draggable"),
+    erlang:put({This, 'DRAG_TO_SPOT'}, "Please Drag"),
+    erlang:put({This, 'NOT_YOURS'}, "Not Yours"),
+    erlang:put({This, 'NEW_UNIT'}, "New Unit"),
+    erlang:put({This, 'NEW_WAYPOINT'}, "New Waypoint"),
+    erlang:put({This, 'BUILDING'}, "Building"),
+    erlang:put({This, 'UPGRADE'}, "Upgrading"),
+    erlang:put({This, 'DOWNGRADE'}, "Downgrading"),
+    erlang:put({This, 'NO_MONEY'}, "Not Enough Money"),
+    erlang:put({This, 'SPOT_TAKEN'}, "Spot Taken"),
+    erlang:put({This, 'BUILDING_COLLISION'}, "Building Collision"),
+    erlang:put({This, 'STRUCTURE_TO_CLOSE'}, "Building To Close"),
+    erlang:put({This, 'MAP_EDGE'}, "Map Edge"),
+    erlang:put({This, 'ROAD_COLLISION'}, "Road Collision"),
+    erlang:put({This, 'SELECT_BUILD_SPOT'}, "Select Build Spot"),
+    erlang:put({This, 'BUILD_ON_PATH'}, "Not On Path"),
+    erlang:put({This, 'DRAGGABLE'}, "Draggable"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,5 +52,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RTSGameStrings', instance)).
+        erlang:get(allbinary_java:static_key('RTSGameStrings', instance)).
 

@@ -51,8 +51,8 @@
     apply('CollidableCompositeLayer', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({?MODULE, 'READYFOREXPLOSION'}, "ReadyForExplosion: "),
+    erlang:put({?MODULE, 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'READYFOREXPLOSION'}, "ReadyForExplosion: "),
     ok.
 
 init_fields(This) ->
@@ -63,47 +63,47 @@ init_fields(This) ->
     allbinary_java:init_field(This, initX, 0),
     allbinary_java:init_field(This, initY, 0),
     allbinary_java:init_field(This, initZ, 0),
-    put({This, partInterfaceArrayP}, 'PartInterfaceUtil':getZeroArray()),
+    erlang:put({This, partInterfaceArrayP}, 'PartInterfaceUtil':getZeroArray()),
     allbinary_java:init_field(This, pickupBehavior, undefined),
-    put({This, allBinaryGameLayerManagerP}, 'AllBinaryGameLayerManager':getNullInstance()),
-    put({This, isDraggable}, false),
-    put({This, isDragged}, false),
-    put({This, isDropped}, false),
+    erlang:put({This, allBinaryGameLayerManagerP}, 'AllBinaryGameLayerManager':getNullInstance()),
+    erlang:put({This, isDraggable}, false),
+    erlang:put({This, isDragged}, false),
+    erlang:put({This, isDropped}, false),
     ok.
 
 
 getNullInstance() ->
-        case (get(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER'), 'CollidableDestroyableDamageableLayer':new(get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), get(allbinary_java:static_key('ViewPositionBase', 'NULL_VIEW_POSITION'))));
+            erlang:put(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER'), 'CollidableDestroyableDamageableLayer':new(erlang:get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), erlang:get(allbinary_java:static_key('ViewPositionBase', 'NULL_VIEW_POSITION'))));
             false -> ok
         end,
-        get(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER')).
+        erlang:get(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER')).
 
 new(GroupInterface, Name, LayerInfo, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GroupInterface, Name, LayerInfo, ViewPosition),
     This.
 
 '$init'(This, GroupInterface, Name, LayerInfo, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(Name) orelse Name =:= undefined) ->
         'CollidableCompositeLayer':'$init'(This, Name, LayerInfo, ViewPosition, 'CollidableNeverCollideBehaviorFactory':getInstance()),
         init_fields(This),
-        put({This, initWidth}, (get({LayerInfo, '$class'})):getWidth(LayerInfo)),
-        put({This, initHeight}, (get({LayerInfo, '$class'})):getHeight(LayerInfo)),
-        put({This, groupInterface}, GroupInterface),
-        put({This, pickupBehavior}, 'PickupBehavior':getNullInstance()).
+        erlang:put({This, initWidth}, (erlang:get({LayerInfo, '$class'})):getWidth(LayerInfo)),
+        erlang:put({This, initHeight}, (erlang:get({LayerInfo, '$class'})):getHeight(LayerInfo)),
+        erlang:put({This, groupInterface}, GroupInterface),
+        erlang:put({This, pickupBehavior}, 'PickupBehavior':getNullInstance()).
 
 % throws Exception
 initPosition(This) ->
-        (get({This, '$class'})):setPosition(This, get({This, initX}), get({This, initY}), get({This, initZ})).
+        (erlang:get({This, '$class'})):setPosition(This, erlang:get({This, initX}), erlang:get({This, initY}), erlang:get({This, initZ})).
 
 % throws Exception
 initPositionXYZ(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        put({This, initX}, X),
-        put({This, initY}, Y),
-        put({This, initZ}, Z);
+        erlang:put({This, initX}, X),
+        erlang:put({This, initY}, Y),
+        erlang:put({This, initZ}, Z);
 initPositionXYZ(This, Argument1, Argument2, Argument3) ->
     'CollidableCompositeLayer':initPositionXYZ(This, Argument1, Argument2, Argument3).
 
@@ -112,56 +112,56 @@ paint(This, Graphics) ->
 
 % throws Exception
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
 damage(This, Argument1, Argument2) ->
     'CollidableCompositeLayer':damage(This, Argument1, Argument2).
 
 % throws Exception
 getDamage(This, DamageType) when is_integer(DamageType) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
 getDamage(This, Argument1) ->
     'CollidableCompositeLayer':getDamage(This, Argument1).
 
 % throws Exception
 isDestroyed(This) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 getGroupInterface(This) ->
-        get({This, groupInterface}).
+        erlang:get({This, groupInterface}).
 
 setGroupInterface(This, TeamInterface) when (is_tuple(TeamInterface) orelse TeamInterface =:= undefined) ->
-        put({This, groupInterface}, TeamInterface);
+        erlang:put({This, groupInterface}, TeamInterface);
 setGroupInterface(This, Argument1) ->
     'CollidableCompositeLayer':setGroupInterface(This, Argument1).
 
 % throws Exception
 setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
-        put({This, allBinaryGameLayerManagerP}, AllBinaryGameLayerManager),
-        case (get({This, allBinaryGameLayerManagerP}) =:= undefined) of
+        erlang:put({This, allBinaryGameLayerManagerP}, AllBinaryGameLayerManager),
+        case (erlang:get({This, allBinaryGameLayerManagerP}) =:= undefined) of
             true ->
             erlang:error({'RuntimeException'});
             false -> ok
         end.
 
 isReadyForExplosion(This) ->
-        get({This, readyForExplosion}).
+        erlang:get({This, readyForExplosion}).
 
 setReadyForExplosion(This, IsReadyForExplosion) when is_boolean(IsReadyForExplosion) ->
-        put({This, readyForExplosion}, IsReadyForExplosion);
+        erlang:put({This, readyForExplosion}, IsReadyForExplosion);
 setReadyForExplosion(This, Argument1) ->
     'CollidableCompositeLayer':setReadyForExplosion(This, Argument1).
 
 getInitWidth(This) ->
-        get({This, initWidth}).
+        erlang:get({This, initWidth}).
 
 getInitHeight(This) ->
-        get({This, initHeight}).
+        erlang:get({This, initHeight}).
 
 getInitX(This) ->
-        get({This, initX}).
+        erlang:get({This, initX}).
 
 getInitY(This) ->
-        get({This, initY}).
+        erlang:get({This, initY}).
 
 % throws Exception
 up(This) ->
@@ -251,56 +251,56 @@ onDestroyed(This, DestroyedEvent) ->
         ok.
 
 getPickupBehavior(This) ->
-        get({This, pickupBehavior}).
+        erlang:get({This, pickupBehavior}).
 
 setPickupBehavior(This, PickupBehavior) ->
-        put({This, pickupBehavior}, PickupBehavior).
+        erlang:put({This, pickupBehavior}, PickupBehavior).
 
 % throws Exception
 addPart(This, PickedUpLayerInterfaceFactoryInterface) ->
         ok.
 
 setPartInterfaceArray(This, PartInterfaceArray) when (is_tuple(PartInterfaceArray) orelse PartInterfaceArray =:= undefined) ->
-        put({This, partInterfaceArrayP}, PartInterfaceArray);
+        erlang:put({This, partInterfaceArrayP}, PartInterfaceArray);
 setPartInterfaceArray(This, Argument1) ->
     'CollidableCompositeLayer':setPartInterfaceArray(This, Argument1).
 
 getPartInterfaceArray(This) ->
-        get({This, partInterfaceArrayP}).
+        erlang:get({This, partInterfaceArrayP}).
 
 toStringAppend(This, StringBuffer) ->
         CommonSeps = 'CommonSeps':getInstance(),
         PositionStrings = 'PositionStrings':getInstance(),
         'CollidableCompositeLayer':toStringAppend(This, StringBuffer),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        GroupInterfaceArray = (get({This, '$class'})):getGroupInterface(This),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        GroupInterfaceArray = (erlang:get({This, '$class'})):getGroupInterface(This),
         Size = array:size(GroupInterfaceArray),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70640) -> (get({Target_N70640, '$class'})):toString(Target_N70640) end)(array:get(Index, GroupInterfaceArray))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'COMMA'}))
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70640) -> (erlang:get({Target_N70640, '$class'})):toString(Target_N70640) end)(array:get(Index, GroupInterfaceArray))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'COMMA'}))
         end, lists:seq(0, Size - 1)),
-        PickupBehavior = (get({This, '$class'})):getPickupBehavior(This),
+        PickupBehavior = (erlang:get({This, '$class'})):getPickupBehavior(This),
         case (PickupBehavior =/= undefined) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({PickupBehavior, '$class'})):toString(PickupBehavior));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({PickupBehavior, '$class'})):toString(PickupBehavior));
             false -> ok
         end,
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'READYFOREXPLOSION'))),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, get({This, readyForExplosion})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonStrings}), 'INIT'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'X_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, initX})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'Y_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, initX})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'Z_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, initZ})).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('CollidableDestroyableDamageableLayer', 'READYFOREXPLOSION'))),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, erlang:get({This, readyForExplosion})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonStrings}), 'INIT'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'X_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, initX})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'Y_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, initX})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'Z_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, initZ})).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({This, '$class'})):toStringAppend(This, StringBuffer),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({This, '$class'})):toStringAppend(This, StringBuffer),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

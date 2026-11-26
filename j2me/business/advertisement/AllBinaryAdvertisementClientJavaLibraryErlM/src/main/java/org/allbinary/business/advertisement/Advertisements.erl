@@ -22,15 +22,15 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, bannerList}, 'BasicArrayListD':new()),
-    put({This, pageList}, 'BasicArrayListD':new()),
-    put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
+    erlang:put({This, bannerList}, 'BasicArrayListD':new()),
+    erlang:put({This, pageList}, 'BasicArrayListD':new()),
+    erlang:put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,72 +39,72 @@ new() ->
 
 
 addPage(This, AdvertisementProcessorInterface) ->
-        case (not (get({get({This, pageList}), '$class'})):contains(get({This, pageList}), AdvertisementProcessorInterface)) of
+        case (not (fun(Target_N65810) -> (erlang:get({Target_N65810, '$class'})):contains(Target_N65810, AdvertisementProcessorInterface) end)(erlang:get({This, pageList}))) of
             true ->
-            (get({get({This, pageList}), '$class'})):add(get({This, pageList}), AdvertisementProcessorInterface);
+            (fun(Target_N65849) -> (erlang:get({Target_N65849, '$class'})):add(Target_N65849, AdvertisementProcessorInterface) end)(erlang:get({This, pageList}));
             false -> ok
         end.
 
 startRandomPage(This) ->
-        Size = (get({get({This, pageList}), '$class'})):size(get({This, pageList})),
+        Size = (fun(Target_N65939) -> (erlang:get({Target_N65939, '$class'})):size(Target_N65939) end)(erlang:get({This, pageList})),
         case (Size > 0) of
             true ->
-            Random = (get({get({This, myRandomFactory}), '$class'})):getAbsoluteNextInt(get({This, myRandomFactory}), Size),
-            AdvertisementProcessorInterface = array:get(Random, get({get({This, pageList}), objectArray})),
-            (get({AdvertisementProcessorInterface, '$class'})):start(AdvertisementProcessorInterface);
+            Random = (fun(Target_N66006) -> (erlang:get({Target_N66006, '$class'})):getAbsoluteNextInt(Target_N66006, Size) end)(erlang:get({This, myRandomFactory})),
+            AdvertisementProcessorInterface = array:get(Random, erlang:get({erlang:get({This, pageList}), objectArray})),
+            (erlang:get({AdvertisementProcessorInterface, '$class'})):start(AdvertisementProcessorInterface);
             false -> ok
         end.
 
 processRandomPage(This) ->
-        case (fun(Target_N66219) -> (get({Target_N66219, '$class'})):isLocked(Target_N66219) end)('LockedUtil':getInstance()) of
+        case (fun(Target_N66219) -> (erlang:get({Target_N66219, '$class'})):isLocked(Target_N66219) end)('LockedUtil':getInstance()) of
             true ->
-            Size = (get({get({This, pageList}), '$class'})):size(get({This, pageList})),
+            Size = (fun(Target_N66259) -> (erlang:get({Target_N66259, '$class'})):size(Target_N66259) end)(erlang:get({This, pageList})),
             case (Size > 0) of
                 true ->
-                Random = (get({get({This, myRandomFactory}), '$class'})):getAbsoluteNextInt(get({This, myRandomFactory}), Size),
-                AdvertisementProcessorInterface = array:get(Random, get({get({This, pageList}), objectArray})),
-                (get({AdvertisementProcessorInterface, '$class'})):process(AdvertisementProcessorInterface);
+                Random = (fun(Target_N66326) -> (erlang:get({Target_N66326, '$class'})):getAbsoluteNextInt(Target_N66326, Size) end)(erlang:get({This, myRandomFactory})),
+                AdvertisementProcessorInterface = array:get(Random, erlang:get({erlang:get({This, pageList}), objectArray})),
+                (erlang:get({AdvertisementProcessorInterface, '$class'})):process(AdvertisementProcessorInterface);
                 false -> ok
             end;
             false -> ok
         end.
 
 stopAllPage(This) ->
-        put({local, index}, (get({get({This, pageList}), '$class'})):size(get({This, pageList}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            AdvertisementProcessorInterface = array:get(get({local, index}), get({get({This, pageList}), objectArray})),
-            (get({AdvertisementProcessorInterface, '$class'})):stop(AdvertisementProcessorInterface),
+        erlang:put({local, ?MODULE, 'N66481', index}, (fun(Target_N66621) -> (erlang:get({Target_N66621, '$class'})):size(Target_N66621) end)(erlang:get({This, pageList}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66481', index}, erlang:get({local, ?MODULE, 'N66481', index}) - 1), erlang:get({local, ?MODULE, 'N66481', index}) end >= 0) of true ->
+            AdvertisementProcessorInterface = array:get(erlang:get({local, ?MODULE, 'N66481', index}), erlang:get({erlang:get({This, pageList}), objectArray})),
+            (erlang:get({AdvertisementProcessorInterface, '$class'})):stop(AdvertisementProcessorInterface),
             Loop();
         false -> ok end end)().
 
 addBanner(This, AdvertisementProcessorInterface) ->
-        case (not (get({get({This, bannerList}), '$class'})):contains(get({This, bannerList}), AdvertisementProcessorInterface)) of
+        case (not (fun(Target_N66685) -> (erlang:get({Target_N66685, '$class'})):contains(Target_N66685, AdvertisementProcessorInterface) end)(erlang:get({This, bannerList}))) of
             true ->
-            (get({get({This, bannerList}), '$class'})):add(get({This, bannerList}), AdvertisementProcessorInterface);
+            (fun(Target_N66724) -> (erlang:get({Target_N66724, '$class'})):add(Target_N66724, AdvertisementProcessorInterface) end)(erlang:get({This, bannerList}));
             false -> ok
         end.
 
 startAll(This) ->
-        put({local, index}, (get({get({This, bannerList}), '$class'})):size(get({This, bannerList}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            AdvertisementProcessorInterface = array:get(get({local, index}), get({get({This, bannerList}), objectArray})),
-            (get({AdvertisementProcessorInterface, '$class'})):start(AdvertisementProcessorInterface),
+        erlang:put({local, ?MODULE, 'N66795', index}, (fun(Target_N66935) -> (erlang:get({Target_N66935, '$class'})):size(Target_N66935) end)(erlang:get({This, bannerList}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66795', index}, erlang:get({local, ?MODULE, 'N66795', index}) - 1), erlang:get({local, ?MODULE, 'N66795', index}) end >= 0) of true ->
+            AdvertisementProcessorInterface = array:get(erlang:get({local, ?MODULE, 'N66795', index}), erlang:get({erlang:get({This, bannerList}), objectArray})),
+            (erlang:get({AdvertisementProcessorInterface, '$class'})):start(AdvertisementProcessorInterface),
             Loop();
         false -> ok end end)().
 
 stopAllBanner(This) ->
-        put({local, index}, (get({get({This, bannerList}), '$class'})):size(get({This, bannerList}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            AdvertisementProcessorInterface = array:get(get({local, index}), get({get({This, bannerList}), objectArray})),
-            (get({AdvertisementProcessorInterface, '$class'})):stop(AdvertisementProcessorInterface),
+        erlang:put({local, ?MODULE, 'N66984', index}, (fun(Target_N67124) -> (erlang:get({Target_N67124, '$class'})):size(Target_N67124) end)(erlang:get({This, bannerList}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66984', index}, erlang:get({local, ?MODULE, 'N66984', index}) - 1), erlang:get({local, ?MODULE, 'N66984', index}) end >= 0) of true ->
+            AdvertisementProcessorInterface = array:get(erlang:get({local, ?MODULE, 'N66984', index}), erlang:get({erlang:get({This, bannerList}), objectArray})),
+            (erlang:get({AdvertisementProcessorInterface, '$class'})):stop(AdvertisementProcessorInterface),
             Loop();
         false -> ok end end)().
 
 getBanner(This, Index) when is_integer(Index) ->
-        AdvertisementProcessorInterface = array:get(Index, get({get({This, bannerList}), objectArray})),
+        AdvertisementProcessorInterface = array:get(Index, erlang:get({erlang:get({This, bannerList}), objectArray})),
         AdvertisementProcessorInterface.
 
 stopAll(This) ->
-        (get({This, '$class'})):stopAllBanner(This),
-        (get({This, '$class'})):stopAllPage(This).
+        (erlang:get({This, '$class'})):stopAllBanner(This),
+        (erlang:get({This, '$class'})):stopAllPage(This).
 

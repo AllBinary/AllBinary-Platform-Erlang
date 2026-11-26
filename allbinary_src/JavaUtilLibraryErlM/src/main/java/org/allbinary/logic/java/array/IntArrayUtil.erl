@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,14 +36,14 @@ new() ->
 toString(Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(Index, Array)),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(Index, Array)),
             case (Index < array:size(Array)) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, ", ");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ", ");
                 false -> ok
             end
         end, lists:seq(0, array:size(Array) - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer)
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)
 % unreachable Java overload toString(ArrayType array) has the same guards as an earlier clause
 
 % unreachable Java overload toString(ArrayType array) has the same guards as an earlier clause
@@ -52,65 +52,65 @@ toString(Array) when (is_tuple(Array) orelse Array =:= undefined) ->
 toString___3I(Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(Index, Array)),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(Index, Array)),
             case (Index < array:size(Array)) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, ", ");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ", ");
                 false -> ok
             end
         end, lists:seq(0, array:size(Array) - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 toString___3_3I(Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "{"),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "{"),
             lists:foreach(fun(Index2) ->
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(array:get(Index2, array:get(Index, Array)))),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(array:get(Index2, array:get(Index, Array)))),
                 case (Index2 < (array:size(array:get(Index, Array)) - 1)) of
                     true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, ", ");
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ", ");
                     false -> ok
                 end
             end, lists:seq(0, array:size(array:get(Index, Array)) - 1)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "}"),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "}"),
             case (Index < (array:size(Array) - 1)) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, ", \n");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ", \n");
                 false -> ok
             end
         end, lists:seq(0, array:size(Array) - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 toString___3_3_3I(Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "{"),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "{"),
             lists:foreach(fun(Index2) ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "{"),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "{"),
                 lists:foreach(fun(Index3) ->
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(array:get(Index3, array:get(Index2, array:get(Index, Array))))),
+                    (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(array:get(Index3, array:get(Index2, array:get(Index, Array))))),
                     case (Index3 < (array:size(array:get(Index2, array:get(Index, Array))) - 1)) of
                         true ->
-                        (get({StringBuffer, '$class'})):append(StringBuffer, ", ");
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ", ");
                         false -> ok
                     end
                 end, lists:seq(0, array:size(array:get(Index2, array:get(Index, Array))) - 1)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "}"),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "}"),
                 case (Index2 < (array:size(array:get(Index, Array)) - 1)) of
                     true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, ", ");
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ", ");
                     false -> ok
                 end
             end, lists:seq(0, array:size(array:get(Index, Array)) - 1)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "}"),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "}"),
             case (Index < (array:size(Array) - 1)) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, ", \n");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ", \n");
                 false -> ok
             end
         end, lists:seq(0, array:size(Array) - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 
 

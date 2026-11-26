@@ -19,17 +19,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AndroidInfoFactory':new()),
+    erlang:put({?MODULE, instance}, 'AndroidInfoFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, version}, list_to_integer(get({get(allbinary_java:static_key('Build', 'VERSION')), 'SDK'}))),
+    erlang:put({This, version}, list_to_integer(erlang:get({erlang:get(allbinary_java:static_key('Build', 'VERSION')), 'SDK'}))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,8 +38,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AndroidInfoFactory', instance)).
+        erlang:get(allbinary_java:static_key('AndroidInfoFactory', instance)).
 
 getVersion(This) ->
-        get({This, version}).
+        erlang:get({This, version}).
 

@@ -57,85 +57,85 @@
 -allbinary_implements(['StoreFrontInterface']).
 
 static_init() ->
-    put({?MODULE, 'RESOURCES'}, allbinary_java:string_concat([" Resources", get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    erlang:put({?MODULE, 'RESOURCES'}, allbinary_java:string_concat([" Resources", erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})])),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, directory}, 'Directory':getInstance()),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, abPathUtil}, 'AbPathUtil':getInstance()),
-    put({This, name}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, basketName}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, homeHostName}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, homeHostNamePath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
-    put({This, hostName}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, hostNamePath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
-    put({This, testHomeHostName}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, testHomeHostNamePath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
-    put({This, testHostName}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, testHostNamePath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
-    put({This, imagePath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
-    put({This, staticPath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
-    put({This, categoryPath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
-    put({This, inventoryControl}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, directory}, 'Directory':getInstance()),
+    erlang:put({This, stringUtil}, 'StringUtil':getInstance()),
+    erlang:put({This, abPathUtil}, 'AbPathUtil':getInstance()),
+    erlang:put({This, name}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, basketName}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, homeHostName}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, homeHostNamePath}, erlang:get({erlang:get({This, abPathUtil}), 'NO_ABPATH'})),
+    erlang:put({This, hostName}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, hostNamePath}, erlang:get({erlang:get({This, abPathUtil}), 'NO_ABPATH'})),
+    erlang:put({This, testHomeHostName}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, testHomeHostNamePath}, erlang:get({erlang:get({This, abPathUtil}), 'NO_ABPATH'})),
+    erlang:put({This, testHostName}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, testHostNamePath}, erlang:get({erlang:get({This, abPathUtil}), 'NO_ABPATH'})),
+    erlang:put({This, imagePath}, erlang:get({erlang:get({This, abPathUtil}), 'NO_ABPATH'})),
+    erlang:put({This, staticPath}, erlang:get({erlang:get({This, abPathUtil}), 'NO_ABPATH'})),
+    erlang:put({This, categoryPath}, erlang:get({erlang:get({This, abPathUtil}), 'NO_ABPATH'})),
+    erlang:put({This, inventoryControl}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
     allbinary_java:init_field(This, contextConfigurationInterface, undefined),
-    put({This, subStores}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, tagLocation}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, packageLocation}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, ftp}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, ftpPath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
-    put({This, ftpUserName}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, ftpPassword}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, testFtp}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, testFtpPath}, get({get({This, abPathUtil}), 'NO_ABPATH'})),
-    put({This, testFtpUserName}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, testFtpPassword}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, timeCreated}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, lastModified}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, 'MINCHAR'}, 0),
-    put({This, 'MINSTORENAMELENGTH'}, 1),
-    put({This, 'MAXCHAR'}, 255),
-    put({This, 'EMPTY_STRING'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, 'ONE_EMPTY_STRING_ARRAY'}, get({'StringUtil':getInstance(), 'ONE_EMPTY_STRING_ARRAY'})),
+    erlang:put({This, subStores}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, tagLocation}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, packageLocation}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, ftp}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, ftpPath}, erlang:get({erlang:get({This, abPathUtil}), 'NO_ABPATH'})),
+    erlang:put({This, ftpUserName}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, ftpPassword}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, testFtp}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, testFtpPath}, erlang:get({erlang:get({This, abPathUtil}), 'NO_ABPATH'})),
+    erlang:put({This, testFtpUserName}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, testFtpPassword}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, timeCreated}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, lastModified}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, 'MINCHAR'}, 0),
+    erlang:put({This, 'MINSTORENAMELENGTH'}, 1),
+    erlang:put({This, 'MAXCHAR'}, 255),
+    erlang:put({This, 'EMPTY_STRING'}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, 'ONE_EMPTY_STRING_ARRAY'}, erlang:get({'StringUtil':getInstance(), 'ONE_EMPTY_STRING_ARRAY'})),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, contextConfigurationInterface}, 'ContextConfiguration':new()).
+        erlang:put({This, contextConfigurationInterface}, 'ContextConfiguration':new()).
 
 new(Request) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Request),
     This.
 
 '$init'(This, Request) ->
     init_fields(This),
-        (get({This, '$class'})):getFormData(This, (fun(Target_N68738) -> (get({Target_N68738, '$class'})):toHashMap(Target_N68738) end)('RequestParams':new(Request))),
-        case (fun(Target_N68775) -> (get({Target_N68775, '$class'})):contains(Target_N68775, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        (erlang:get({This, '$class'})):getFormData(This, (fun(Target_N68738) -> (erlang:get({Target_N68738, '$class'})):toHashMap(Target_N68738) end)('RequestParams':new(Request))),
+        case (fun(Target_N68775) -> (erlang:get({Target_N68775, '$class'})):contains(Target_N68775, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "TWB- needs update for adding and updating context configuration - currently defaults to admin context config", This, "StoreFront");
+            (fun(Target_N68834) -> (erlang:get({Target_N68834, '$class'})):putF(Target_N68834, "TWB- needs update for adding and updating context configuration - currently defaults to admin context config", This, "StoreFront") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):setContextConfigurationInterface(This, (fun(Target_N68886) -> (get({Target_N68886, '$class'})):getInstance(Target_N68886, "Admin") end)('ContextConfigurationInterfaceFactory':getInstance()))
+        (erlang:get({This, '$class'})):setContextConfigurationInterface(This, (fun(Target_N68886) -> (erlang:get({Target_N68886, '$class'})):getInstance(Target_N68886, "Admin") end)('ContextConfigurationInterfaceFactory':getInstance()))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 isColumn(This, ColumnName) when (is_list(ColumnName) orelse ColumnName =:= undefined) ->
         try
-        case (((get({ColumnName, '$class'})):compareTo(ColumnName, get({'StoreFrontData':getInstance(), 'NAME'})) =:= 0) orelse ((get({ColumnName, '$class'})):compareTo(ColumnName, get(allbinary_java:static_key('UserData', 'MAINEMAIL'))) =:= 0)) of
+        case (((erlang:get({ColumnName, '$class'})):compareTo(ColumnName, erlang:get({'StoreFrontData':getInstance(), 'NAME'})) =:= 0) orelse ((erlang:get({ColumnName, '$class'})):compareTo(ColumnName, erlang:get(allbinary_java:static_key('UserData', 'MAINEMAIL'))) =:= 0)) of
             true ->
             throw({'$return', true});
             false ->
@@ -145,25 +145,25 @@ isColumn(This, ColumnName) when (is_list(ColumnName) orelse ColumnName =:= undef
 
 % throws Exception
 createPath(This, Key, HashMap) when (is_list(Key) orelse Key =:= undefined) ->
-        'AbPath':new((get({This, '$class'})):create(This, get({This, 'EMPTY_STRING'}), Key, HashMap), get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+        'AbPath':new((erlang:get({This, '$class'})):create(This, erlang:get({This, 'EMPTY_STRING'}), Key, HashMap), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
 
 % throws Exception
 createPath(This, Append, Key, HashMap) when (is_list(Append) orelse Append =:= undefined), (is_list(Key) orelse Key =:= undefined) ->
-        'AbPath':new((get({This, '$class'})):create(This, Append, Key, HashMap), get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+        'AbPath':new((erlang:get({This, '$class'})):create(This, Append, Key, HashMap), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
 
 get(This, Key, HashMap) when (is_list(Key) orelse Key =:= undefined) ->
-        (get({This, '$class'})):create(This, get({This, 'EMPTY_STRING'}), Key, HashMap).
+        (erlang:get({This, '$class'})):create(This, erlang:get({This, 'EMPTY_STRING'}), Key, HashMap).
 
 create(This, Append, Key, HashMap) when (is_list(Append) orelse Append =:= undefined), (is_list(Key) orelse Key =:= undefined) ->
         try
-        Path = (get({HashMap, '$class'})):get(HashMap, Key),
-        case (fun(Target_N70008) -> (get({Target_N70008, '$class'})):isEmpty(Target_N70008, Path) end)('StringValidationUtil':getInstance()) of
+        Path = (erlang:get({HashMap, '$class'})):get(HashMap, Key),
+        case (fun(Target_N70008) -> (erlang:get({Target_N70008, '$class'})):isEmpty(Target_N70008, Path) end)('StringValidationUtil':getInstance()) of
             true ->
-            throw({'$return', get({This, 'EMPTY_STRING'})});
+            throw({'$return', erlang:get({This, 'EMPTY_STRING'})});
             false ->
-            case (get({This, '$class'})):isColumn(This, Path) of
+            case (erlang:get({This, '$class'})):isColumn(This, Path) of
                 true ->
-                throw({'$return', allbinary_java:string_concat([(get({HashMap, '$class'})):get(HashMap, Path), Append])});
+                throw({'$return', allbinary_java:string_concat([(erlang:get({HashMap, '$class'})):get(HashMap, Path), Append])});
                 false ->
                 throw({'$return', Path})
             end
@@ -173,59 +173,59 @@ create(This, Append, Key, HashMap) when (is_list(Append) orelse Append =:= undef
 % throws Exception
 getFormData(This, StoreHashMap) ->
         StoreFrontData = 'StoreFrontData':getInstance(),
-        put({This, name}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'NAME'}))),
-        put({This, basketName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'NAME'}))),
-        put({This, homeHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOMEHOSTNAME'}))),
-        put({This, homeHostNamePath}, (get({This, '$class'})):createPath(This, get({StoreFrontData, 'HOMEHOSTNAMEPATH'}), StoreHashMap)),
-        put({This, hostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOSTNAME'}))),
-        put({This, hostNamePath}, (get({This, '$class'})):createPath(This, get({StoreFrontData, 'HOSTNAMEPATH'}), StoreHashMap)),
-        put({This, testHomeHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOMEHOSTNAME'}))),
-        put({This, testHomeHostNamePath}, (get({This, '$class'})):createPath(This, get({StoreFrontData, 'TESTHOMEHOSTNAMEPATH'}), StoreHashMap)),
-        put({This, testHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOSTNAME'}))),
-        put({This, testHostNamePath}, (get({This, '$class'})):createPath(This, get({StoreFrontData, 'TESTHOSTNAMEPATH'}), StoreHashMap)),
-        put({This, imagePath}, (get({This, '$class'})):createPath(This, get(allbinary_java:static_key('StoreFront', 'RESOURCES')), get({StoreFrontData, 'IMAGEPATH'}), StoreHashMap)),
-        put({This, staticPath}, (get({This, '$class'})):createPath(This, allbinary_java:string_concat([" Products", get({'AbPathData':getInstance(), 'SEPARATOR'})]), get({StoreFrontData, 'STATICPATH'}), StoreHashMap)),
-        put({This, categoryPath}, (get({This, '$class'})):createPath(This, get(allbinary_java:static_key('StoreFront', 'RESOURCES')), get({StoreFrontData, 'CATEGORYPATH'}), StoreHashMap)),
-        put({This, inventoryControl}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'INVENTORYCONTROL'}))),
-        put({This, subStores}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'SUBSTORES'}))),
-        put({This, tagLocation}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TAGLOCATION'}))),
-        put({This, packageLocation}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'PACKAGELOCATION'}))),
-        put({This, ftp}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTP'}))),
-        put({This, ftpPath}, (get({This, '$class'})):createPath(This, get({StoreFrontData, 'FTPPATH'}), StoreHashMap)),
-        put({This, ftpUserName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTPUSERNAME'}))),
-        put({This, ftpPassword}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTPPASSWORD'}))),
-        put({This, testFtp}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTP'}))),
-        put({This, testFtpPath}, (get({This, '$class'})):createPath(This, get({StoreFrontData, 'TESTFTPPATH'}), StoreHashMap)),
-        put({This, testFtpUserName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTPUSERNAME'}))),
-        put({This, testFtpPassword}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTPPASSWORD'}))),
-        put({This, timeCreated}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({'EntryData':getInstance(), 'TIMECREATED'}))),
-        put({This, lastModified}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}))).
+        erlang:put({This, name}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'NAME'}))),
+        erlang:put({This, basketName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'NAME'}))),
+        erlang:put({This, homeHostName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'HOMEHOSTNAME'}))),
+        erlang:put({This, homeHostNamePath}, (erlang:get({This, '$class'})):createPath(This, erlang:get({StoreFrontData, 'HOMEHOSTNAMEPATH'}), StoreHashMap)),
+        erlang:put({This, hostName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'HOSTNAME'}))),
+        erlang:put({This, hostNamePath}, (erlang:get({This, '$class'})):createPath(This, erlang:get({StoreFrontData, 'HOSTNAMEPATH'}), StoreHashMap)),
+        erlang:put({This, testHomeHostName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTHOMEHOSTNAME'}))),
+        erlang:put({This, testHomeHostNamePath}, (erlang:get({This, '$class'})):createPath(This, erlang:get({StoreFrontData, 'TESTHOMEHOSTNAMEPATH'}), StoreHashMap)),
+        erlang:put({This, testHostName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTHOSTNAME'}))),
+        erlang:put({This, testHostNamePath}, (erlang:get({This, '$class'})):createPath(This, erlang:get({StoreFrontData, 'TESTHOSTNAMEPATH'}), StoreHashMap)),
+        erlang:put({This, imagePath}, (erlang:get({This, '$class'})):createPath(This, erlang:get(allbinary_java:static_key('StoreFront', 'RESOURCES')), erlang:get({StoreFrontData, 'IMAGEPATH'}), StoreHashMap)),
+        erlang:put({This, staticPath}, (erlang:get({This, '$class'})):createPath(This, allbinary_java:string_concat([" Products", erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})]), erlang:get({StoreFrontData, 'STATICPATH'}), StoreHashMap)),
+        erlang:put({This, categoryPath}, (erlang:get({This, '$class'})):createPath(This, erlang:get(allbinary_java:static_key('StoreFront', 'RESOURCES')), erlang:get({StoreFrontData, 'CATEGORYPATH'}), StoreHashMap)),
+        erlang:put({This, inventoryControl}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'INVENTORYCONTROL'}))),
+        erlang:put({This, subStores}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'SUBSTORES'}))),
+        erlang:put({This, tagLocation}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TAGLOCATION'}))),
+        erlang:put({This, packageLocation}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'PACKAGELOCATION'}))),
+        erlang:put({This, ftp}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'FTP'}))),
+        erlang:put({This, ftpPath}, (erlang:get({This, '$class'})):createPath(This, erlang:get({StoreFrontData, 'FTPPATH'}), StoreHashMap)),
+        erlang:put({This, ftpUserName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'FTPUSERNAME'}))),
+        erlang:put({This, ftpPassword}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'FTPPASSWORD'}))),
+        erlang:put({This, testFtp}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTFTP'}))),
+        erlang:put({This, testFtpPath}, (erlang:get({This, '$class'})):createPath(This, erlang:get({StoreFrontData, 'TESTFTPPATH'}), StoreHashMap)),
+        erlang:put({This, testFtpUserName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTFTPUSERNAME'}))),
+        erlang:put({This, testFtpPassword}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTFTPPASSWORD'}))),
+        erlang:put({This, timeCreated}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({'EntryData':getInstance(), 'TIMECREATED'}))),
+        erlang:put({This, lastModified}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}))).
 
 isNameValid(This) ->
         try
-        case (not (fun(Target_N72184) -> (get({Target_N72184, '$class'})):isValidRequired(Target_N72184, get({This, name}), get({This, 'MINSTORENAMELENGTH'}), get({This, 'MAXCHAR'})) end)('StringValidationUtil':getInstance())) of
+        case (not (fun(Target_N72184) -> (erlang:get({Target_N72184, '$class'})):isValidRequired(Target_N72184, erlang:get({This, name}), erlang:get({This, 'MINSTORENAMELENGTH'}), erlang:get({This, 'MAXCHAR'})) end)('StringValidationUtil':getInstance())) of
             true ->
             throw({'$return', false});
             false ->
-            put({local, isEscapedCharactersContained}, false),
-            StoreNameEscaped = 'StringEscapeUtils':escapeHtml3(get({This, name})),
-            case ((get({get({This, name}), '$class'})):compareTo(get({This, name}), StoreNameEscaped) =/= 0) of
+            erlang:put({local, ?MODULE, 'N72169', isEscapedCharactersContained}, false),
+            StoreNameEscaped = 'StringEscapeUtils':escapeHtml3(erlang:get({This, name})),
+            case ((fun(Target_N72352) -> (erlang:get({Target_N72352, '$class'})):compareTo(Target_N72352, StoreNameEscaped) end)(erlang:get({This, name})) =/= 0) of
                 true ->
-                put({local, isEscapedCharactersContained}, true);
+                erlang:put({local, ?MODULE, 'N72169', isEscapedCharactersContained}, true);
                 false -> ok
             end,
             StringValidationUtil = 'StringValidationUtil':getInstance(),
-            put({local, isSpacesContained}, false),
-            case (get({StringValidationUtil, '$class'})):containsSpaces(StringValidationUtil, get({This, name})) of
+            erlang:put({local, ?MODULE, 'N72169', isSpacesContained}, false),
+            case (erlang:get({StringValidationUtil, '$class'})):containsSpaces(StringValidationUtil, erlang:get({This, name})) of
                 true ->
-                put({local, isSpacesContained}, true);
+                erlang:put({local, ?MODULE, 'N72169', isSpacesContained}, true);
                 false -> ok
             end,
-            case (get({local, isSpacesContained}) orelse get({local, isEscapedCharactersContained})) of
+            case (erlang:get({local, ?MODULE, 'N72169', isSpacesContained}) orelse erlang:get({local, ?MODULE, 'N72169', isEscapedCharactersContained})) of
                 true ->
                 HashMap = 'SpecialCharacterUtil':getHashMap(),
-                (get({HashMap, '$class'})):put(HashMap, array:from_list([get({'CommonSeps':getInstance(), 'SPACE'})]), get({This, 'ONE_EMPTY_STRING_ARRAY'})),
-                put({This, name}, (fun(Target_N72735) -> (get({Target_N72735, '$class'})):all(Target_N72735, get({This, name})) end)('Replace':new(HashMap)));
+                (erlang:get({HashMap, '$class'})):put(HashMap, array:from_list([erlang:get({'CommonSeps':getInstance(), 'SPACE'})]), erlang:get({This, 'ONE_EMPTY_STRING_ARRAY'})),
+                erlang:put({This, name}, (fun(Target_N72735) -> (erlang:get({Target_N72735, '$class'})):all(Target_N72735, erlang:get({This, name})) end)('Replace':new(HashMap)));
                 false -> ok
             end
         end,
@@ -234,130 +234,130 @@ isNameValid(This) ->
 
 isValid(This) ->
         try
-        put({local, valid}, true),
-        put({local, valid}, (get({This, '$class'})):isNameValid(This)),
+        erlang:put({local, ?MODULE, 'N72857', valid}, true),
+        erlang:put({local, ?MODULE, 'N72857', valid}, (erlang:get({This, '$class'})):isNameValid(This)),
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, basketName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, basketName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, homeHostName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, homeHostName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, homeHostNamePath}), '$class'})):toString(get({This, homeHostNamePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (fun(Target_N73212) -> (erlang:get({Target_N73212, '$class'})):toString(Target_N73212) end)(erlang:get({This, homeHostNamePath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, hostName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, hostName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, hostNamePath}), '$class'})):toString(get({This, hostNamePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (fun(Target_N73422) -> (erlang:get({Target_N73422, '$class'})):toString(Target_N73422) end)(erlang:get({This, hostNamePath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testHomeHostName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, testHomeHostName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, testHomeHostNamePath}), '$class'})):toString(get({This, testHomeHostNamePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (fun(Target_N73632) -> (erlang:get({Target_N73632, '$class'})):toString(Target_N73632) end)(erlang:get({This, testHomeHostNamePath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testHostName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, testHostName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, testHostNamePath}), '$class'})):toString(get({This, testHostNamePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (fun(Target_N73842) -> (erlang:get({Target_N73842, '$class'})):toString(Target_N73842) end)(erlang:get({This, testHostNamePath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, imagePath}), '$class'})):toString(get({This, imagePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (fun(Target_N73951) -> (erlang:get({Target_N73951, '$class'})):toString(Target_N73951) end)(erlang:get({This, imagePath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, staticPath}), '$class'})):toString(get({This, staticPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (fun(Target_N74060) -> (erlang:get({Target_N74060, '$class'})):toString(Target_N74060) end)(erlang:get({This, staticPath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, categoryPath}), '$class'})):toString(get({This, categoryPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (fun(Target_N74169) -> (erlang:get({Target_N74169, '$class'})):toString(Target_N74169) end)(erlang:get({This, categoryPath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryControl}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, inventoryControl}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, subStores}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, subStores}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, tagLocation}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, tagLocation}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, packageLocation}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, packageLocation}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, ftp}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, ftp}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, ftpPath}), '$class'})):toString(get({This, ftpPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (fun(Target_N74787) -> (erlang:get({Target_N74787, '$class'})):toString(Target_N74787) end)(erlang:get({This, ftpPath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, ftpUserName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, ftpUserName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, ftpPassword}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, ftpPassword}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testFtp}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, testFtp}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, testFtpPath}), '$class'})):toString(get({This, testFtpPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (fun(Target_N75199) -> (erlang:get({Target_N75199, '$class'})):toString(Target_N75199) end)(erlang:get({This, testFtpPath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testFtpUserName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, testFtpUserName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testFtpPassword}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, testFtpPassword}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
-            put({local, valid}, false);
+            erlang:put({local, ?MODULE, 'N72857', valid}, false);
             false -> ok
         end,
-        case ((get({get({local, valid}), '$class'})):booleanValue(get({local, valid})) =:= true) of
+        case ((fun(Target_N75493) -> (erlang:get({Target_N75493, '$class'})):booleanValue(Target_N75493) end)(erlang:get({local, ?MODULE, 'N72857', valid})) =:= true) of
             true ->
             throw({'$return', true});
             false ->
@@ -368,16 +368,16 @@ isValid(This) ->
 nameValidationInfo(This) ->
         try
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, name}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, name}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Name is invalid. Must be < "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, 'MAXCHAR'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>"),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Name is invalid. Must be < "),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, 'MAXCHAR'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>"),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
             false -> ok
         end,
-        get({This, 'EMPTY_STRING'})
+        erlang:get({This, 'EMPTY_STRING'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 validationInfo(This) ->
@@ -385,142 +385,142 @@ validationInfo(This) ->
         try
             StringValidationUtil = 'StringValidationUtil':getInstance(),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):nameValidationInfo(This)),
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, basketName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):nameValidationInfo(This)),
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, basketName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Basket name is invalid. Must be < "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, 'MAXCHAR'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Basket name is invalid. Must be < "),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, 'MAXCHAR'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>");
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, homeHostName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, homeHostName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Home host name is invalid. Must be < "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, 'MAXCHAR'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Home host name is invalid. Must be < "),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, 'MAXCHAR'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>");
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, homeHostNamePath}), '$class'})):toString(get({This, homeHostNamePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (fun(Target_N76394) -> (erlang:get({Target_N76394, '$class'})):toString(Target_N76394) end)(erlang:get({This, homeHostNamePath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Home host name path is invalid. Must be < "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, 'MAXCHAR'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Home host name path is invalid. Must be < "),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, 'MAXCHAR'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>");
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, hostName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, hostName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Host name is invalid. Must be < "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, 'MAXCHAR'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Host name is invalid. Must be < "),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, 'MAXCHAR'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>");
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, hostNamePath}), '$class'})):toString(get({This, hostNamePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (fun(Target_N76714) -> (erlang:get({Target_N76714, '$class'})):toString(Target_N76714) end)(erlang:get({This, hostNamePath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Host name path is invalid. Must be < "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, 'MAXCHAR'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Host name path is invalid. Must be < "),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, 'MAXCHAR'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " and > 0 characters.<br>");
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testHomeHostName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, testHomeHostName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test home host name is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test home host name is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, testHomeHostNamePath}), '$class'})):toString(get({This, testHomeHostNamePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (fun(Target_N76998) -> (erlang:get({Target_N76998, '$class'})):toString(Target_N76998) end)(erlang:get({This, testHomeHostNamePath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test home host name path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test home host name path is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testHostName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, testHostName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test host name is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test host name is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, testHostNamePath}), '$class'})):toString(get({This, testHostNamePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (fun(Target_N77246) -> (erlang:get({Target_N77246, '$class'})):toString(Target_N77246) end)(erlang:get({This, testHostNamePath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test host name path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test host name path is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, imagePath}), '$class'})):toString(get({This, imagePath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (fun(Target_N77374) -> (erlang:get({Target_N77374, '$class'})):toString(Target_N77374) end)(erlang:get({This, imagePath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Image path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Image path is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, staticPath}), '$class'})):toString(get({This, staticPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (fun(Target_N77502) -> (erlang:get({Target_N77502, '$class'})):toString(Target_N77502) end)(erlang:get({This, staticPath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Static path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Static path is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({get({This, categoryPath}), '$class'})):toString(get({This, categoryPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (fun(Target_N77630) -> (erlang:get({Target_N77630, '$class'})):toString(Target_N77630) end)(erlang:get({This, categoryPath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Category path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Category path is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryControl}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, inventoryControl}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Inventory control is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Inventory control is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, subStores}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, subStores}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Sub stores is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Sub stores is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, tagLocation}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, tagLocation}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Tag location is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Tag location is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, packageLocation}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, packageLocation}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Package location is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Package location is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, ftp}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, ftp}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, ftpPath}), '$class'})):toString(get({This, ftpPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (fun(Target_N78362) -> (erlang:get({Target_N78362, '$class'})):toString(Target_N78362) end)(erlang:get({This, ftpPath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp path is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, ftpUserName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, ftpUserName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp username is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp username is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, ftpPassword}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, ftpPassword}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp password is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Ftp password is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testFtp}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, testFtp}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (get({get({This, testFtpPath}), '$class'})):toString(get({This, testFtpPath})), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, (fun(Target_N78850) -> (erlang:get({Target_N78850, '$class'})):toString(Target_N78850) end)(erlang:get({This, testFtpPath})), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp Path is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp Path is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testFtpUserName}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, testFtpUserName}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp username is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp username is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, testFtpPassword}), get({This, 'MINCHAR'}), get({This, 'MAXCHAR'}))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, testFtpPassword}), erlang:get({This, 'MINCHAR'}), erlang:get({This, 'MAXCHAR'}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp password is invalid. Must be < ", get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Test ftp password is invalid. Must be < ", erlang:get({This, 'MAXCHAR'})]), " and > 0 characters.<br>"]));
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N79229) -> (get({Target_N79229, '$class'})):contains(Target_N79229, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N79229) -> (erlang:get({Target_N79229, '$class'})):contains(Target_N79229, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N79288) -> (erlang:get({Target_N79288, '$class'})):put(Target_N79288, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})
@@ -528,93 +528,93 @@ validationInfo(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTestHtmlPath(This) ->
-        ('URLGLOBALS':getTestHtmlPath() + (get({This, '$class'})):getCurrentHostNamePath(This)).
+        ('URLGLOBALS':getTestHtmlPath() + (erlang:get({This, '$class'})):getCurrentHostNamePath(This)).
 
 getCurrentHostName(This) ->
-        put({local, location}, get({This, 'EMPTY_STRING'})),
+        erlang:put({local, ?MODULE, 'N79459', location}, erlang:get({This, 'EMPTY_STRING'})),
         case 'URLGLOBALS':isTestingMode() of
             true ->
-            put({local, location}, (get({This, '$class'})):getTestHostName(This));
+            erlang:put({local, ?MODULE, 'N79459', location}, (erlang:get({This, '$class'})):getTestHostName(This));
             false ->
-            put({local, location}, (get({This, '$class'})):getHostName(This))
+            erlang:put({local, ?MODULE, 'N79459', location}, (erlang:get({This, '$class'})):getHostName(This))
         end,
-        get({local, location}).
+        erlang:get({local, ?MODULE, 'N79459', location}).
 
 getCurrentHostNamePath(This) ->
-        put({local, location}, get({This, 'EMPTY_STRING'})),
+        erlang:put({local, ?MODULE, 'N79633', location}, erlang:get({This, 'EMPTY_STRING'})),
         case 'URLGLOBALS':isTestingMode() of
             true ->
-            put({local, location}, (get({This, '$class'})):getTestHostNamePath(This));
+            erlang:put({local, ?MODULE, 'N79633', location}, (erlang:get({This, '$class'})):getTestHostNamePath(This));
             false ->
-            put({local, location}, (get({This, '$class'})):getHostNamePath(This))
+            erlang:put({local, ?MODULE, 'N79633', location}, (erlang:get({This, '$class'})):getHostNamePath(This))
         end,
-        get({local, location}).
+        erlang:get({local, ?MODULE, 'N79633', location}).
 
 getCurrentHomeHostName(This) ->
-        put({local, location}, get({This, 'EMPTY_STRING'})),
+        erlang:put({local, ?MODULE, 'N79811', location}, erlang:get({This, 'EMPTY_STRING'})),
         case 'URLGLOBALS':isTestingMode() of
             true ->
-            put({local, location}, (get({This, '$class'})):getTestHomeHostName(This));
+            erlang:put({local, ?MODULE, 'N79811', location}, (erlang:get({This, '$class'})):getTestHomeHostName(This));
             false ->
-            put({local, location}, (get({This, '$class'})):getHomeHostName(This))
+            erlang:put({local, ?MODULE, 'N79811', location}, (erlang:get({This, '$class'})):getHomeHostName(This))
         end,
-        get({local, location}).
+        erlang:get({local, ?MODULE, 'N79811', location}).
 
 getCurrentHomeHostNamePath(This) ->
-        put({local, location}, get({This, 'EMPTY_STRING'})),
+        erlang:put({local, ?MODULE, 'N79989', location}, erlang:get({This, 'EMPTY_STRING'})),
         case 'URLGLOBALS':isTestingMode() of
             true ->
-            put({local, location}, (get({This, '$class'})):getTestHomeHostNamePath(This));
+            erlang:put({local, ?MODULE, 'N79989', location}, (erlang:get({This, '$class'})):getTestHomeHostNamePath(This));
             false ->
-            put({local, location}, (get({This, '$class'})):getHomeHostNamePath(This))
+            erlang:put({local, ?MODULE, 'N79989', location}, (erlang:get({This, '$class'})):getHomeHostNamePath(This))
         end,
-        get({local, location}).
+        erlang:get({local, ?MODULE, 'N79989', location}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getBasketName(This) ->
-        get({This, basketName}).
+        erlang:get({This, basketName}).
 
 getHomeHostName(This) ->
-        get({This, homeHostName}).
+        erlang:get({This, homeHostName}).
 
 getHomeHostNamePath(This) ->
-        (get({get({This, homeHostNamePath}), '$class'})):toString(get({This, homeHostNamePath})).
+        (fun(Target_N80309) -> (erlang:get({Target_N80309, '$class'})):toString(Target_N80309) end)(erlang:get({This, homeHostNamePath})).
 
 getHostName(This) ->
-        get({This, hostName}).
+        erlang:get({This, hostName}).
 
 getHostNamePath(This) ->
-        (get({get({This, hostNamePath}), '$class'})):toString(get({This, hostNamePath})).
+        (fun(Target_N80407) -> (erlang:get({Target_N80407, '$class'})):toString(Target_N80407) end)(erlang:get({This, hostNamePath})).
 
 getTestHomeHostName(This) ->
-        get({This, testHomeHostName}).
+        erlang:get({This, testHomeHostName}).
 
 getTestHomeHostNamePath(This) ->
-        (get({get({This, testHomeHostNamePath}), '$class'})):toString(get({This, testHomeHostNamePath})).
+        (fun(Target_N80505) -> (erlang:get({Target_N80505, '$class'})):toString(Target_N80505) end)(erlang:get({This, testHomeHostNamePath})).
 
 getTestHostName(This) ->
-        get({This, testHostName}).
+        erlang:get({This, testHostName}).
 
 getTestHostNamePath(This) ->
-        (get({get({This, testHostNamePath}), '$class'})):toString(get({This, testHostNamePath})).
+        (fun(Target_N80603) -> (erlang:get({Target_N80603, '$class'})):toString(Target_N80603) end)(erlang:get({This, testHostNamePath})).
 
 getStaticPath(This) ->
-        (get({get({This, staticPath}), '$class'})):toString(get({This, staticPath})).
+        (fun(Target_N80656) -> (erlang:get({Target_N80656, '$class'})):toString(Target_N80656) end)(erlang:get({This, staticPath})).
 
 getCategoryPath(This) ->
-        (get({get({This, categoryPath}), '$class'})):toString(get({This, categoryPath})).
+        (fun(Target_N80713) -> (erlang:get({Target_N80713, '$class'})):toString(Target_N80713) end)(erlang:get({This, categoryPath})).
 
 getInventoryControl(This) ->
-        get({This, inventoryControl}).
+        erlang:get({This, inventoryControl}).
 
 % throws Exception
 getSubStores(This) ->
         try
         try
-            Tokenizer = 'Tokenizer':new(get({'CommonSeps':getInstance(), 'SEMICOLON'})),
-            SubStoreVector = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, get({This, subStores}), 'BasicArrayListD':new()),
+            Tokenizer = 'Tokenizer':new(erlang:get({'CommonSeps':getInstance(), 'SEMICOLON'})),
+            SubStoreVector = (erlang:get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, erlang:get({This, subStores}), 'BasicArrayListD':new()),
             throw({'$return', SubStoreVector})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -622,149 +622,149 @@ getSubStores(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTagLocation(This) ->
-        get({This, tagLocation}).
+        erlang:get({This, tagLocation}).
 
 getPackageLocation(This) ->
-        get({This, packageLocation}).
+        erlang:get({This, packageLocation}).
 
 getFtp(This) ->
-        get({This, ftp}).
+        erlang:get({This, ftp}).
 
 getFtpUserName(This) ->
-        get({This, ftpUserName}).
+        erlang:get({This, ftpUserName}).
 
 getFtpPassword(This) ->
-        get({This, ftpPassword}).
+        erlang:get({This, ftpPassword}).
 
 getTestFtp(This) ->
-        get({This, testFtp}).
+        erlang:get({This, testFtp}).
 
 getTestFtpUserName(This) ->
-        get({This, testFtpUserName}).
+        erlang:get({This, testFtpUserName}).
 
 getTestFtpPassword(This) ->
-        get({This, testFtpPassword}).
+        erlang:get({This, testFtpPassword}).
 
 getFtpPath(This) ->
-        (get({get({This, ftpPath}), '$class'})):toString(get({This, ftpPath})).
+        (fun(Target_N81427) -> (erlang:get({Target_N81427, '$class'})):toString(Target_N81427) end)(erlang:get({This, ftpPath})).
 
 getTestFtpPath(This) ->
-        (get({get({This, testFtpPath}), '$class'})):toString(get({This, testFtpPath})).
+        (fun(Target_N81480) -> (erlang:get({Target_N81480, '$class'})):toString(Target_N81480) end)(erlang:get({This, testFtpPath})).
 
 getTimeCreated(This) ->
-        get({This, timeCreated}).
+        erlang:get({This, timeCreated}).
 
 getLastModified(This) ->
-        get({This, lastModified}).
+        erlang:get({This, lastModified}).
 
 setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value).
+        erlang:put({This, name}, Value).
 
 setBasketName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, basketName}, Value).
+        erlang:put({This, basketName}, Value).
 
 setHomeHostName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, homeHostName}, Value).
+        erlang:put({This, homeHostName}, Value).
 
 % throws Exception
 setHomeHostNamePath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, homeHostNamePath}, 'AbPath':new(Value, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        erlang:put({This, homeHostNamePath}, 'AbPath':new(Value, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 setHostName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, hostName}, Value).
+        erlang:put({This, hostName}, Value).
 
 % throws Exception
 setHostNamePath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, hostNamePath}, 'AbPath':new(Value, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        erlang:put({This, hostNamePath}, 'AbPath':new(Value, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 setTestHomeHostName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testHomeHostName}, Value).
+        erlang:put({This, testHomeHostName}, Value).
 
 % throws Exception
 setTestHomeHostNamePath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testHomeHostNamePath}, 'AbPath':new(Value, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        erlang:put({This, testHomeHostNamePath}, 'AbPath':new(Value, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 setTestHostName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testHostName}, Value).
+        erlang:put({This, testHostName}, Value).
 
 % throws Exception
 setTestHostNamePath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testHostNamePath}, 'AbPath':new(Value, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        erlang:put({This, testHostNamePath}, 'AbPath':new(Value, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 % throws Exception
 setImagePath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, imagePath}, 'AbPath':new(Value, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        erlang:put({This, imagePath}, 'AbPath':new(Value, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 % throws Exception
 setStaticPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, staticPath}, 'AbPath':new(Value, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        erlang:put({This, staticPath}, 'AbPath':new(Value, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 % throws Exception
 setCategoryPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, categoryPath}, 'AbPath':new(Value, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        erlang:put({This, categoryPath}, 'AbPath':new(Value, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 setSubStores(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, subStores}, Value).
+        erlang:put({This, subStores}, Value).
 
 setTagLocation(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, tagLocation}, Value).
+        erlang:put({This, tagLocation}, Value).
 
 setPackageLocation(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, packageLocation}, Value).
+        erlang:put({This, packageLocation}, Value).
 
 setInventoryControl(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, inventoryControl}, Value).
+        erlang:put({This, inventoryControl}, Value).
 
 getPackageLocation(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, packageLocation}, Value).
+        erlang:put({This, packageLocation}, Value).
 
 setFtp(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, ftp}, Value).
+        erlang:put({This, ftp}, Value).
 
 setFtpUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, ftpUserName}, Value).
+        erlang:put({This, ftpUserName}, Value).
 
 setFtpPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, ftpPassword}, Value).
+        erlang:put({This, ftpPassword}, Value).
 
 setTestFtp(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testFtp}, Value).
+        erlang:put({This, testFtp}, Value).
 
 setTestFtpUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testFtpUserName}, Value).
+        erlang:put({This, testFtpUserName}, Value).
 
 setTestFtpPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testFtpPassword}, Value).
+        erlang:put({This, testFtpPassword}, Value).
 
 setTimeCreated(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, timeCreated}, Value).
+        erlang:put({This, timeCreated}, Value).
 
 setLastModified(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, lastModified}, Value).
+        erlang:put({This, lastModified}, Value).
 
 % throws Exception
 setFtpPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, ftpPath}, 'AbPath':new(Value, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        erlang:put({This, ftpPath}, 'AbPath':new(Value, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 % throws Exception
 setTestFtpPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testFtpPath}, 'AbPath':new(Value, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        erlang:put({This, testFtpPath}, 'AbPath':new(Value, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 % throws Exception
 createDirectories(This) ->
         try
-        StoreAbPath = 'AbPath':new(('URLGLOBALS':getWebappPath() + (get({This, '$class'})):getCurrentHomeHostNamePath(This)), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        case (not (get({get({This, directory}), '$class'})):create(get({This, directory}), StoreAbPath)) of
+        StoreAbPath = 'AbPath':new(('URLGLOBALS':getWebappPath() + (erlang:get({This, '$class'})):getCurrentHomeHostNamePath(This)), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        case (not (fun(Target_N84237) -> (erlang:get({Target_N84237, '$class'})):create(Target_N84237, StoreAbPath) end)(erlang:get({This, directory}))) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        case (not (get({get({This, directory}), '$class'})):create(get({This, directory}), 'AbPath':new((StoreAbPath + (get({This, '$class'})):getCategoryPath(This)), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))) of
+        case (not (fun(Target_N84291) -> (erlang:get({Target_N84291, '$class'})):create(Target_N84291, 'AbPath':new((StoreAbPath + (erlang:get({This, '$class'})):getCategoryPath(This)), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)(erlang:get({This, directory}))) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        case (not (get({get({This, directory}), '$class'})):create(get({This, directory}), 'AbPath':new((StoreAbPath + (get({This, '$class'})):getStaticPath(This)), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))) of
+        case (not (fun(Target_N84400) -> (erlang:get({Target_N84400, '$class'})):create(Target_N84400, 'AbPath':new((StoreAbPath + (erlang:get({This, '$class'})):getStaticPath(This)), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)(erlang:get({This, directory}))) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -775,35 +775,35 @@ createDirectories(This) ->
 % throws Exception
 install(This, Current, Total) when is_integer(Current), is_integer(Total) ->
         try
-            case (not (get({This, '$class'})):createDirectories(This)) of
+            case (not (erlang:get({This, '$class'})):createDirectories(This)) of
                 true ->
                 erlang:error({'Exception', "Unable to create store directories"});
                 false -> ok
             end,
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
-            ViewPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, ViewPath),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'INSTALLPATH'})),
-            FromDirectoryAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, ViewPath),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "special"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-            FromSpecialDirectoryAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, ViewPath),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getName(This)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-            ToDirectoryAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
+            ViewPath = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
+            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ViewPath),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'INSTALLPATH'})),
+            FromDirectoryAbPath = 'AbPath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ViewPath),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "special"),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+            FromSpecialDirectoryAbPath = 'AbPath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ViewPath),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getName(This)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+            ToDirectoryAbPath = 'AbPath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
             case (Current =:= 0) of
                 true ->
-                case (not (get({get({This, directory}), '$class'})):create(get({This, directory}), ToDirectoryAbPath)) of
+                case (not (fun(Target_N85561) -> (erlang:get({Target_N85561, '$class'})):create(Target_N85561, ToDirectoryAbPath) end)(erlang:get({This, directory}))) of
                     true ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["Unable to create store view directory: ", (get({ToDirectoryAbPath, '$class'})):toString(ToDirectoryAbPath)])});
+                    erlang:error({'Exception', allbinary_java:string_concat(["Unable to create store view directory: ", (erlang:get({ToDirectoryAbPath, '$class'})):toString(ToDirectoryAbPath)])});
                     false -> ok
                 end;
                 false -> ok
@@ -813,34 +813,34 @@ install(This, Current, Total) when is_integer(Current), is_integer(Total) ->
             case (Current < ViewTotal) of
                 true ->
                 File = 'AbFile':createAbFileFromAbPath(FromSpecialDirectoryAbPath),
-                case (get({File, '$class'})):isDirectory(File) of
+                case (erlang:get({File, '$class'})):isDirectory(File) of
                     true ->
                     HalfViewTotal = (ViewTotal div 2),
                     case (Current < HalfViewTotal) of
                         true ->
-                        (get({This, '$class'})):installViews(This, FromSpecialDirectoryAbPath, ToDirectoryAbPath, Current, HalfViewTotal);
+                        (erlang:get({This, '$class'})):installViews(This, FromSpecialDirectoryAbPath, ToDirectoryAbPath, Current, HalfViewTotal);
                         false ->
                         case (Current < ViewTotal) of
                         true ->
-                        (get({This, '$class'})):installViews(This, FromDirectoryAbPath, ToDirectoryAbPath, (Current - HalfViewTotal), (ViewTotal - HalfViewTotal));
+                        (erlang:get({This, '$class'})):installViews(This, FromDirectoryAbPath, ToDirectoryAbPath, (Current - HalfViewTotal), (ViewTotal - HalfViewTotal));
                         false -> ok
                     end
                     end;
                     false ->
-                    (get({This, '$class'})):installViews(This, FromDirectoryAbPath, ToDirectoryAbPath, Current, ViewTotal)
+                    (erlang:get({This, '$class'})):installViews(This, FromDirectoryAbPath, ToDirectoryAbPath, Current, ViewTotal)
                 end;
                 false ->
                 case (Current < InstallTotal) of
                 true ->
-                (get({This, '$class'})):installResources(This, FromDirectoryAbPath, (Current - ViewTotal), (InstallTotal - ViewTotal));
+                (erlang:get({This, '$class'})):installResources(This, FromDirectoryAbPath, (Current - ViewTotal), (InstallTotal - ViewTotal));
                 false ->
-                (get({This, '$class'})):installMedia(This, FromDirectoryAbPath, (Current - InstallTotal), (Total - InstallTotal))
+                (erlang:get({This, '$class'})):installMedia(This, FromDirectoryAbPath, (Current - InstallTotal), (Total - InstallTotal))
             end
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N86364) -> (get({Target_N86364, '$class'})):contains(Target_N86364, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N86364) -> (erlang:get({Target_N86364, '$class'})):contains(Target_N86364, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "install()", E);
+                (fun(Target_N86423) -> (erlang:get({Target_N86423, '$class'})):put(Target_N86423, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "install()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -848,112 +848,112 @@ install(This, Current, Total) when is_integer(Current), is_integer(Total) ->
 
 % throws Exception
 installViews(This, FromDirectoryAbPath, ToDirectoryAbPath, Current, Total) when is_integer(Current), is_integer(Total) ->
-        (fun(Target_N86607) -> (get({Target_N86607, '$class'})):copyDirectoryPortion(Target_N86607, FromDirectoryAbPath, ToDirectoryAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
+        (fun(Target_N86607) -> (erlang:get({Target_N86607, '$class'})):copyDirectoryPortion(Target_N86607, FromDirectoryAbPath, ToDirectoryAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
 
 % throws Exception
 installResources(This, FromDirectoryAbPath, Current, Total) when is_integer(Current), is_integer(Total) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({FromDirectoryAbPath, '$class'})):toString(FromDirectoryAbPath)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Resources"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        InstallCategoryAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getCurrentHomeHostNamePath(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getCategoryPath(This)),
-        CategoryAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        (fun(Target_N87394) -> (get({Target_N87394, '$class'})):copyDirectoryPortion(Target_N87394, InstallCategoryAbPath, CategoryAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({FromDirectoryAbPath, '$class'})):toString(FromDirectoryAbPath)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Resources"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        InstallCategoryAbPath = 'AbPath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getCurrentHomeHostNamePath(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getCategoryPath(This)),
+        CategoryAbPath = 'AbPath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        (fun(Target_N87394) -> (erlang:get({Target_N87394, '$class'})):copyDirectoryPortion(Target_N87394, InstallCategoryAbPath, CategoryAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
 
 % throws Exception
 installMedia(This, FromDirectoryAbPath, Current, Total) when is_integer(Current), is_integer(Total) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({FromDirectoryAbPath, '$class'})):toString(FromDirectoryAbPath)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'TEMPLATEPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "images"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        ViewStoreImagesDirectoryAbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        StoreAbPath = 'AbPath':new(('URLGLOBALS':getWebappPath() + (get({This, '$class'})):getCurrentHomeHostNamePath(This)), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        (fun(Target_N88019) -> (get({Target_N88019, '$class'})):copyDirectoryPortion(Target_N88019, ViewStoreImagesDirectoryAbPath, StoreAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({FromDirectoryAbPath, '$class'})):toString(FromDirectoryAbPath)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'TEMPLATEPATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "images"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        ViewStoreImagesDirectoryAbPath = 'AbPath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        StoreAbPath = 'AbPath':new(('URLGLOBALS':getWebappPath() + (erlang:get({This, '$class'})):getCurrentHomeHostNamePath(This)), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        (fun(Target_N88019) -> (erlang:get({Target_N88019, '$class'})):copyDirectoryPortion(Target_N88019, ViewStoreImagesDirectoryAbPath, StoreAbPath, true, false, Current, Total) end)('FileUtil':getInstance()).
 
 % throws Exception
 toVector(This) ->
         DataVector = 'BasicArrayListD':new(),
-        (get({DataVector, '$class'})):add(DataVector, get({This, name})),
-        (get({DataVector, '$class'})):add(DataVector, get({This, homeHostName})),
-        (get({DataVector, '$class'})):add(DataVector, (get({get({This, homeHostNamePath}), '$class'})):toString(get({This, homeHostNamePath}))),
-        (get({DataVector, '$class'})):add(DataVector, get({This, hostName})),
-        (get({DataVector, '$class'})):add(DataVector, (get({get({This, hostNamePath}), '$class'})):toString(get({This, hostNamePath}))),
-        (get({DataVector, '$class'})):add(DataVector, get({This, testHomeHostName})),
-        (get({DataVector, '$class'})):add(DataVector, (get({get({This, testHomeHostNamePath}), '$class'})):toString(get({This, testHomeHostNamePath}))),
-        (get({DataVector, '$class'})):add(DataVector, get({This, testHostName})),
-        (get({DataVector, '$class'})):add(DataVector, (get({get({This, testHostNamePath}), '$class'})):toString(get({This, testHostNamePath}))),
-        (get({DataVector, '$class'})):add(DataVector, (get({get({This, imagePath}), '$class'})):toString(get({This, imagePath}))),
-        (get({DataVector, '$class'})):add(DataVector, (get({get({This, staticPath}), '$class'})):toString(get({This, staticPath}))),
-        (get({DataVector, '$class'})):add(DataVector, (get({get({This, categoryPath}), '$class'})):toString(get({This, categoryPath}))),
-        (get({DataVector, '$class'})):add(DataVector, get({This, inventoryControl})),
-        ContextConfigurationDomDocumentMapping = 'ContextConfigurationDomDocumentMapping':new((get({This, '$class'})):getContextConfigurationInterface(This)),
-        (get({DataVector, '$class'})):add(DataVector, (get({ContextConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(ContextConfigurationDomDocumentMapping)),
-        (get({DataVector, '$class'})):add(DataVector, get({This, subStores})),
-        (get({DataVector, '$class'})):add(DataVector, get({This, tagLocation})),
-        (get({DataVector, '$class'})):add(DataVector, get({This, packageLocation})),
-        (get({DataVector, '$class'})):add(DataVector, get({This, ftp})),
-        (get({DataVector, '$class'})):add(DataVector, (get({get({This, ftpPath}), '$class'})):toString(get({This, ftpPath}))),
-        (get({DataVector, '$class'})):add(DataVector, get({This, ftpUserName})),
-        (get({DataVector, '$class'})):add(DataVector, get({This, ftpPassword})),
-        (get({DataVector, '$class'})):add(DataVector, get({This, testFtp})),
-        (get({DataVector, '$class'})):add(DataVector, (get({get({This, testFtpPath}), '$class'})):toString(get({This, testFtpPath}))),
-        (get({DataVector, '$class'})):add(DataVector, get({This, testFtpUserName})),
-        (get({DataVector, '$class'})):add(DataVector, get({This, testFtpPassword})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, name})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, homeHostName})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, (fun(Target_N88324) -> (erlang:get({Target_N88324, '$class'})):toString(Target_N88324) end)(erlang:get({This, homeHostNamePath}))),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, hostName})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, (fun(Target_N88400) -> (erlang:get({Target_N88400, '$class'})):toString(Target_N88400) end)(erlang:get({This, hostNamePath}))),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, testHomeHostName})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, (fun(Target_N88476) -> (erlang:get({Target_N88476, '$class'})):toString(Target_N88476) end)(erlang:get({This, testHomeHostNamePath}))),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, testHostName})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, (fun(Target_N88552) -> (erlang:get({Target_N88552, '$class'})):toString(Target_N88552) end)(erlang:get({This, testHostNamePath}))),
+        (erlang:get({DataVector, '$class'})):add(DataVector, (fun(Target_N88594) -> (erlang:get({Target_N88594, '$class'})):toString(Target_N88594) end)(erlang:get({This, imagePath}))),
+        (erlang:get({DataVector, '$class'})):add(DataVector, (fun(Target_N88636) -> (erlang:get({Target_N88636, '$class'})):toString(Target_N88636) end)(erlang:get({This, staticPath}))),
+        (erlang:get({DataVector, '$class'})):add(DataVector, (fun(Target_N88678) -> (erlang:get({Target_N88678, '$class'})):toString(Target_N88678) end)(erlang:get({This, categoryPath}))),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, inventoryControl})),
+        ContextConfigurationDomDocumentMapping = 'ContextConfigurationDomDocumentMapping':new((erlang:get({This, '$class'})):getContextConfigurationInterface(This)),
+        (erlang:get({DataVector, '$class'})):add(DataVector, (erlang:get({ContextConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(ContextConfigurationDomDocumentMapping)),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, subStores})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, tagLocation})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, packageLocation})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, ftp})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, (fun(Target_N88989) -> (erlang:get({Target_N88989, '$class'})):toString(Target_N88989) end)(erlang:get({This, ftpPath}))),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, ftpUserName})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, ftpPassword})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, testFtp})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, (fun(Target_N89133) -> (erlang:get({Target_N89133, '$class'})):toString(Target_N89133) end)(erlang:get({This, testFtpPath}))),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, testFtpUserName})),
+        (erlang:get({DataVector, '$class'})):add(DataVector, erlang:get({This, testFtpPassword})),
         Calendar = 'JavaCalendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N89290) -> (get({Target_N89290, '$class'})):toString(Target_N89290) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({DataVector, '$class'})):add(DataVector, Time),
-        (get({DataVector, '$class'})):add(DataVector, Time),
+        Time = allbinary_java:to_string((fun(Target_N89290) -> (erlang:get({Target_N89290, '$class'})):toString(Target_N89290) end)((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        (erlang:get({DataVector, '$class'})):add(DataVector, Time),
+        (erlang:get({DataVector, '$class'})):add(DataVector, Time),
         DataVector.
 
 % throws Exception
 toHashMap(This) ->
         StoreFrontData = 'StoreFrontData':getInstance(),
-        DataHashMap = (fun(Target_N89530) -> (get({Target_N89530, '$class'})):createHashMap(Target_N89530) end)('StdUtil':getInstance()),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'NAME'}), get({This, name})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'HOMEHOSTNAME'}), get({This, homeHostName})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'HOMEHOSTNAMEPATH'}), (get({get({This, homeHostNamePath}), '$class'})):toString(get({This, homeHostNamePath}))),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'HOSTNAME'}), get({This, hostName})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'HOSTNAMEPATH'}), (get({get({This, hostNamePath}), '$class'})):toString(get({This, hostNamePath}))),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTHOMEHOSTNAME'}), get({This, testHomeHostName})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTHOMEHOSTNAMEPATH'}), (get({get({This, testHomeHostNamePath}), '$class'})):toString(get({This, testHomeHostNamePath}))),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTHOSTNAME'}), get({This, testHostName})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTHOSTNAMEPATH'}), (get({get({This, testHostNamePath}), '$class'})):toString(get({This, testHostNamePath}))),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'IMAGEPATH'}), (get({get({This, imagePath}), '$class'})):toString(get({This, imagePath}))),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'STATICPATH'}), (get({get({This, staticPath}), '$class'})):toString(get({This, staticPath}))),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'CATEGORYPATH'}), (get({get({This, categoryPath}), '$class'})):toString(get({This, categoryPath}))),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'INVENTORYCONTROL'}), get({This, inventoryControl})),
-        ContextConfigurationDomDocumentMapping = 'ContextConfigurationDomDocumentMapping':new((get({This, '$class'})):getContextConfigurationInterface(This)),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'CONFIGURATION'}), (get({ContextConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(ContextConfigurationDomDocumentMapping)),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'SUBSTORES'}), get({This, subStores})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TAGLOCATION'}), get({This, tagLocation})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'PACKAGELOCATION'}), get({This, packageLocation})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'FTP'}), get({This, ftp})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'FTPPATH'}), (get({get({This, ftpPath}), '$class'})):toString(get({This, ftpPath}))),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'FTPUSERNAME'}), get({This, ftpUserName})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'FTPPASSWORD'}), get({This, ftpPassword})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTFTP'}), get({This, testFtp})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTFTPPATH'}), (get({get({This, testFtpPath}), '$class'})):toString(get({This, testFtpPath}))),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTFTPUSERNAME'}), get({This, testFtpUserName})),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({StoreFrontData, 'TESTFTPPASSWORD'}), get({This, testFtpPassword})),
+        DataHashMap = (fun(Target_N89530) -> (erlang:get({Target_N89530, '$class'})):createHashMap(Target_N89530) end)('StdUtil':getInstance()),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'NAME'}), erlang:get({This, name})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'HOMEHOSTNAME'}), erlang:get({This, homeHostName})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'HOMEHOSTNAMEPATH'}), (fun(Target_N89706) -> (erlang:get({Target_N89706, '$class'})):toString(Target_N89706) end)(erlang:get({This, homeHostNamePath}))),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'HOSTNAME'}), erlang:get({This, hostName})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'HOSTNAMEPATH'}), (fun(Target_N89814) -> (erlang:get({Target_N89814, '$class'})):toString(Target_N89814) end)(erlang:get({This, hostNamePath}))),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'TESTHOMEHOSTNAME'}), erlang:get({This, testHomeHostName})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'TESTHOMEHOSTNAMEPATH'}), (fun(Target_N89922) -> (erlang:get({Target_N89922, '$class'})):toString(Target_N89922) end)(erlang:get({This, testHomeHostNamePath}))),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'TESTHOSTNAME'}), erlang:get({This, testHostName})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'TESTHOSTNAMEPATH'}), (fun(Target_N90030) -> (erlang:get({Target_N90030, '$class'})):toString(Target_N90030) end)(erlang:get({This, testHostNamePath}))),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'IMAGEPATH'}), (fun(Target_N90088) -> (erlang:get({Target_N90088, '$class'})):toString(Target_N90088) end)(erlang:get({This, imagePath}))),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'STATICPATH'}), (fun(Target_N90146) -> (erlang:get({Target_N90146, '$class'})):toString(Target_N90146) end)(erlang:get({This, staticPath}))),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'CATEGORYPATH'}), (fun(Target_N90204) -> (erlang:get({Target_N90204, '$class'})):toString(Target_N90204) end)(erlang:get({This, categoryPath}))),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'INVENTORYCONTROL'}), erlang:get({This, inventoryControl})),
+        ContextConfigurationDomDocumentMapping = 'ContextConfigurationDomDocumentMapping':new((erlang:get({This, '$class'})):getContextConfigurationInterface(This)),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'CONFIGURATION'}), (erlang:get({ContextConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(ContextConfigurationDomDocumentMapping)),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'SUBSTORES'}), erlang:get({This, subStores})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'TAGLOCATION'}), erlang:get({This, tagLocation})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'PACKAGELOCATION'}), erlang:get({This, packageLocation})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'FTP'}), erlang:get({This, ftp})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'FTPPATH'}), (fun(Target_N90620) -> (erlang:get({Target_N90620, '$class'})):toString(Target_N90620) end)(erlang:get({This, ftpPath}))),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'FTPUSERNAME'}), erlang:get({This, ftpUserName})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'FTPPASSWORD'}), erlang:get({This, ftpPassword})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'TESTFTP'}), erlang:get({This, testFtp})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'TESTFTPPATH'}), (fun(Target_N90828) -> (erlang:get({Target_N90828, '$class'})):toString(Target_N90828) end)(erlang:get({This, testFtpPath}))),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'TESTFTPUSERNAME'}), erlang:get({This, testFtpUserName})),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({StoreFrontData, 'TESTFTPPASSWORD'}), erlang:get({This, testFtpPassword})),
         Calendar = 'JavaCalendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N91031) -> (get({Target_N91031, '$class'})):toString(Target_N91031) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({DataHashMap, '$class'})):put(DataHashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
+        Time = allbinary_java:to_string((fun(Target_N91031) -> (erlang:get({Target_N91031, '$class'})):toString(Target_N91031) end)((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        (erlang:get({DataHashMap, '$class'})):put(DataHashMap, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
         DataHashMap.
 
 getKey(This) ->
-        (get({This, '$class'})):getName(This).
+        (erlang:get({This, '$class'})):getName(This).
 
 getContextConfigurationInterface(This) ->
-        get({This, contextConfigurationInterface}).
+        erlang:get({This, contextConfigurationInterface}).
 
 setContextConfigurationInterface(This, ContextConfigurationInterface) ->
-        put({This, contextConfigurationInterface}, ContextConfigurationInterface).
+        erlang:put({This, contextConfigurationInterface}, ContextConfigurationInterface).
 

@@ -39,66 +39,66 @@
     apply('Image', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_OPENGL_IMAGE'}, 'OpenGLESImage':new(get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), get(allbinary_java:static_key('PlatformBitmapBaseFactory', 'NULL_PLATFORM_BITMAP_BASE_FACTORY')), get(allbinary_java:static_key('PlatformTextureBaseFactory', 'NULL_PLATFORM_TEXTURE_BASE_FACTORY')))),
-    put({?MODULE, texture2dList}, 'BasicArrayListD':new()),
-    put({?MODULE, 'TYPE'}, 4),
+    erlang:put({?MODULE, 'NULL_OPENGL_IMAGE'}, 'OpenGLESImage':new(erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), erlang:get(allbinary_java:static_key('PlatformBitmapBaseFactory', 'NULL_PLATFORM_BITMAP_BASE_FACTORY')), erlang:get(allbinary_java:static_key('PlatformTextureBaseFactory', 'NULL_PLATFORM_TEXTURE_BASE_FACTORY')))),
+    erlang:put({?MODULE, texture2dList}, 'BasicArrayListD':new()),
+    erlang:put({?MODULE, 'TYPE'}, 4),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, textureFactory, undefined),
     allbinary_java:init_field(This, openGLBitmap, undefined),
-    put({This, imageProcessor}, 'OpenGLESImageProcessor':getInstance()),
-    put({This, openGLESImageTranslate}, 'OpenGLESImageTranslate':getInstance()),
-    put({This, openGLESImageProperties}, 'OpenGLESImageProperties':new()),
+    erlang:put({This, imageProcessor}, 'OpenGLESImageProcessor':getInstance()),
+    erlang:put({This, openGLESImageTranslate}, 'OpenGLESImageTranslate':getInstance()),
+    erlang:put({This, openGLESImageProperties}, 'OpenGLESImageProperties':new()),
     ok.
 
 
 new(Image, BitmapFactory, TextureFactory) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, BitmapFactory, TextureFactory),
     This.
 
 '$init'(This, Image, BitmapFactory, TextureFactory) ->
-        'Image':'$init'(This, (get({Image, '$class'})):getName(Image), get(allbinary_java:static_key('PostLoadImageProcessor', 'NULL_POST_LOAD_IMAGE_PROCESSOR'))),
+        'Image':'$init'(This, (erlang:get({Image, '$class'})):getName(Image), erlang:get(allbinary_java:static_key('PostLoadImageProcessor', 'NULL_POST_LOAD_IMAGE_PROCESSOR'))),
         init_fields(This),
-        put({This, openGLBitmap}, (get({BitmapFactory, '$class'})):createBitmap(BitmapFactory, Image)),
-        put({This, textureFactory}, TextureFactory),
-        (fun(Target_N66611) -> (get({Target_N66611, '$class'})):init(Target_N66611, This) end)('OpenGLImageCacheFactory':getInstance()),
-        put({This, platformImage}, 'OpenGLESPostLoadPlatformImage':getInstance()).
+        erlang:put({This, openGLBitmap}, (erlang:get({BitmapFactory, '$class'})):createBitmap(BitmapFactory, Image)),
+        erlang:put({This, textureFactory}, TextureFactory),
+        (fun(Target_N66611) -> (erlang:get({Target_N66611, '$class'})):init(Target_N66611, This) end)('OpenGLImageCacheFactory':getInstance()),
+        erlang:put({This, platformImage}, 'OpenGLESPostLoadPlatformImage':getInstance()).
 
 getHeight(This) ->
-        trunc((((get({get({This, openGLBitmap}), '$class'})):getHeight(get({This, openGLBitmap})) * get({get({This, openGLESImageProperties}), scaleY2})))).
+        trunc((((fun(Target_N66792) -> (erlang:get({Target_N66792, '$class'})):getHeight(Target_N66792) end)(erlang:get({This, openGLBitmap})) * erlang:get({erlang:get({This, openGLESImageProperties}), scaleY2})))).
 
 getWidth(This) ->
-        trunc((((get({get({This, openGLBitmap}), '$class'})):getWidth(get({This, openGLBitmap})) * get({get({This, openGLESImageProperties}), scaleX2})))).
+        trunc((((fun(Target_N66881) -> (erlang:get({Target_N66881, '$class'})):getWidth(Target_N66881) end)(erlang:get({This, openGLBitmap})) * erlang:get({erlang:get({This, openGLESImageProperties}), scaleX2})))).
 
 % throws Exception
 set(This, Gl) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 initTexture(This, Gl) ->
         try
-        case (not (fun(Target_N67058) -> (get({Target_N67058, '$class'})):contains(Target_N67058, This) end)(get(allbinary_java:static_key('OpenGLESImage', texture2dList)))) of
+        case (not (fun(Target_N67058) -> (erlang:get({Target_N67058, '$class'})):contains(Target_N67058, This) end)(erlang:get(allbinary_java:static_key('OpenGLESImage', texture2dList)))) of
             true ->
-            (fun(Target_N67097) -> (get({Target_N67097, '$class'})):add(Target_N67097, This) end)(get(allbinary_java:static_key('OpenGLESImage', texture2dList))),
-            Textures = array:new(1, {default, 0}),
-            (get({Gl, '$class'})):glEnable(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
-            case (get({get({This, openGLESImageProperties}), textureID}) =/= (-1)) of
+            (fun(Target_N67097) -> (erlang:get({Target_N67097, '$class'})):add(Target_N67097, This) end)(erlang:get(allbinary_java:static_key('OpenGLESImage', texture2dList))),
+            erlang:put({local, ?MODULE, 'N67043', textures}, array:new(1, {default, 0})),
+            (erlang:get({Gl, '$class'})):glEnable(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
+            case (erlang:get({erlang:get({This, openGLESImageProperties}), textureID}) =/= (-1)) of
                 true ->
-                array:set(0, get({get({This, openGLESImageProperties}), textureID}), Textures),
-                (get({Gl, '$class'})):glDeleteTextures(Gl, 1, Textures, 0);
+                erlang:put({local, ?MODULE, 'N67043', textures}, array:set(0, erlang:get({erlang:get({This, openGLESImageProperties}), textureID}), erlang:get({local, ?MODULE, 'N67043', textures}))),
+                (erlang:get({Gl, '$class'})):glDeleteTextures(Gl, 1, erlang:get({local, ?MODULE, 'N67043', textures}), 0);
                 false -> ok
             end,
-            (get({Gl, '$class'})):glGenTextures(Gl, 1, Textures, 0),
-            put({get({This, openGLESImageProperties}), textureID}, array:get(0, Textures)),
-            (get({Gl, '$class'})):glBindTexture(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), get({get({This, openGLESImageProperties}), textureID})),
-            (get({Gl, '$class'})):glTexParameterf(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), get(allbinary_java:static_key('GL10', 'GL_TEXTURE_MIN_FILTER')), get(allbinary_java:static_key('GL10', 'GL_NEAREST'))),
-            (get({Gl, '$class'})):glTexParameterf(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), get(allbinary_java:static_key('GL10', 'GL_TEXTURE_WRAP_S')), get(allbinary_java:static_key('GL10', 'GL_CLAMP_TO_EDGE'))),
-            (get({Gl, '$class'})):glTexParameterf(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), get(allbinary_java:static_key('GL10', 'GL_TEXTURE_WRAP_T')), get(allbinary_java:static_key('GL10', 'GL_CLAMP_TO_EDGE'))),
+            (erlang:get({Gl, '$class'})):glGenTextures(Gl, 1, erlang:get({local, ?MODULE, 'N67043', textures}), 0),
+            erlang:put({erlang:get({This, openGLESImageProperties}), textureID}, array:get(0, erlang:get({local, ?MODULE, 'N67043', textures}))),
+            (erlang:get({Gl, '$class'})):glBindTexture(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), erlang:get({erlang:get({This, openGLESImageProperties}), textureID})),
+            (erlang:get({Gl, '$class'})):glTexParameterf(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_MIN_FILTER')), erlang:get(allbinary_java:static_key('GL10', 'GL_NEAREST'))),
+            (erlang:get({Gl, '$class'})):glTexParameterf(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_WRAP_S')), erlang:get(allbinary_java:static_key('GL10', 'GL_CLAMP_TO_EDGE'))),
+            (erlang:get({Gl, '$class'})):glTexParameterf(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_WRAP_T')), erlang:get(allbinary_java:static_key('GL10', 'GL_CLAMP_TO_EDGE'))),
             throw({'$return', true});
             false -> ok
         end,
@@ -116,9 +116,9 @@ draw(This, Argument1, Argument2, Argument3, Argument4) ->
     'Image':draw(This, Argument1, Argument2, Argument3, Argument4).
 
 getType(This) ->
-        get(allbinary_java:static_key('OpenGLESImage', 'TYPE')).
+        erlang:get(allbinary_java:static_key('OpenGLESImage', 'TYPE')).
 
 toString(This) ->
         GraphicsStrings = 'GraphicsStrings':getInstance(),
-        (fun(Target_N68153) -> (get({Target_N68153, '$class'})):toString(Target_N68153) end)((fun(Target_N68160) -> (get({Target_N68160, '$class'})):appendfloat(Target_N68160, float(get({get({This, openGLESImageProperties}), alphaf}))) end)((fun(Target_N68167) -> (get({Target_N68167, '$class'})):append(Target_N68167, get({GraphicsStrings, 'OPACITY'})) end)((fun(Target_N68174) -> (get({Target_N68174, '$class'})):append(Target_N68174, 'Image':toString(This)) end)((fun(Target_N68181) -> (get({Target_N68181, '$class'})):append(Target_N68181, (get({This, '$class'})):getName(This)) end)('StringMaker':new()))))).
+        (fun(Target_N68153) -> (erlang:get({Target_N68153, '$class'})):toString(Target_N68153) end)((fun(Target_N68160) -> (erlang:get({Target_N68160, '$class'})):appendfloat(Target_N68160, float(erlang:get({erlang:get({This, openGLESImageProperties}), alphaf}))) end)((fun(Target_N68167) -> (erlang:get({Target_N68167, '$class'})):append(Target_N68167, erlang:get({GraphicsStrings, 'OPACITY'})) end)((fun(Target_N68174) -> (erlang:get({Target_N68174, '$class'})):append(Target_N68174, 'Image':toString(This)) end)((fun(Target_N68181) -> (erlang:get({Target_N68181, '$class'})):append(Target_N68181, (erlang:get({This, '$class'})):getName(This)) end)('StringMaker':new()))))).
 

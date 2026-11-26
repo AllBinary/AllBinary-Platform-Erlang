@@ -24,20 +24,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'ROOT_NAME'}, "-PooledThread-"),
-    put({?MODULE, 'NORMAL_PRIORITY'}, 'Thread':'NORM_PRIORITY'()),
+    erlang:put({?MODULE, 'ROOT_NAME'}, "-PooledThread-"),
+    erlang:put({?MODULE, 'NORMAL_PRIORITY'}, 'Thread':'NORM_PRIORITY'()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'NULL_RUNNABLE'}, 'NullRunnable':getInstance()),
-    put({This, threadPoolStrings}, 'ThreadPoolStrings':getInstance()),
-    put({This, threadObjectUtil}, 'ThreadObjectUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, 'NULL_RUNNABLE'}, 'NullRunnable':getInstance()),
+    erlang:put({This, threadPoolStrings}, 'ThreadPoolStrings':getInstance()),
+    erlang:put({This, threadObjectUtil}, 'ThreadObjectUtil':getInstance()),
     allbinary_java:init_field(This, poolName, undefined),
     allbinary_java:init_field(This, priority, 0),
-    put({This, isAlive}, false),
-    put({This, taskQueue}, (fun(Target_N66198) -> (get({Target_N66198, '$class'})):getImmutableInstance(Target_N66198) end)('BasicArrayListUtil':getInstance())),
+    erlang:put({This, isAlive}, false),
+    erlang:put({This, taskQueue}, (fun(Target_N66198) -> (erlang:get({Target_N66198, '$class'})):getImmutableInstance(Target_N66198) end)('BasicArrayListUtil':getInstance())),
     allbinary_java:init_field(This, threadID, 0),
     allbinary_java:init_field(This, numThreads, 0),
     allbinary_java:init_field(This, runningTask, false),
@@ -47,27 +47,27 @@ init_fields(This) ->
 new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PoolName, NumThreads, Priority),
     This.
 
 '$init'(This, PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
     init_fields(This),
-        put({This, poolName}, PoolName),
-        put({This, priority}, Priority),
-        put({This, numThreads}, NumThreads).
+        erlang:put({This, poolName}, PoolName),
+        erlang:put({This, priority}, Priority),
+        erlang:put({This, numThreads}, NumThreads).
 
 init(This) ->
-        case (not get({This, isAlive})) of
+        case (not erlang:get({This, isAlive})) of
             true ->
-            put({This, isAlive}, true),
-            put({This, taskQueue}, 'BasicArrayListD':new()),
-            put({local, pooledThread}, undefined),
+            erlang:put({This, isAlive}, true),
+            erlang:put({This, taskQueue}, 'BasicArrayListD':new()),
+            erlang:put({local, ?MODULE, 'N66488', pooledThread}, undefined),
             lists:foreach(fun(I) ->
-                put({local, pooledThread}, 'PooledThread':new(This)),
-                (get({get({local, pooledThread}), '$class'})):setPriority(get({local, pooledThread}), get({This, priority})),
-                (get({get({local, pooledThread}), '$class'})):start(get({local, pooledThread}))
-            end, lists:seq(0, get({This, numThreads}) - 1));
+                erlang:put({local, ?MODULE, 'N66488', pooledThread}, 'PooledThread':new(This)),
+                (fun(Target_N66653) -> (erlang:get({Target_N66653, '$class'})):setPriority(Target_N66653, erlang:get({This, priority})) end)(erlang:get({local, ?MODULE, 'N66488', pooledThread})),
+                (fun(Target_N66687) -> (erlang:get({Target_N66687, '$class'})):start(Target_N66687) end)(erlang:get({local, ?MODULE, 'N66488', pooledThread}))
+            end, lists:seq(0, erlang:get({This, numThreads}) - 1));
             false -> ok
         end.
 
@@ -77,48 +77,48 @@ runAPriorityTask(This) ->
 
 runTaskWithPriority(This, Task) ->
         begin % synchronized
-            case (not get({This, isAlive})) of
+            case (not erlang:get({This, isAlive})) of
                 true ->
-                (get({This, '$class'})):init(This);
+                (erlang:get({This, '$class'})):init(This);
                 false -> ok
             end,
             case (Task =/= undefined) of
                 true ->
-                Size = (get({get({This, taskQueue}), '$class'})):size(get({This, taskQueue})),
-                put({local, runnable}, undefined),
-                put({local, lowerPriorityRunnable}, get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})),
+                Size = (fun(Target_N66945) -> (erlang:get({Target_N66945, '$class'})):size(Target_N66945) end)(erlang:get({This, taskQueue})),
+                erlang:put({local, ?MODULE, 'N66845', runnable}, undefined),
+                erlang:put({local, ?MODULE, 'N66845', lowerPriorityRunnable}, erlang:get({erlang:get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})),
                 try lists:foreach(fun(Index) ->
-                    put({local, runnable}, (get({get({This, taskQueue}), '$class'})):get(get({This, taskQueue}), Index)),
-                    case ((get({get({local, runnable}), '$class'})):getPriority(get({local, runnable})) > (get({Task, '$class'})):getPriority(Task)) of
+                    erlang:put({local, ?MODULE, 'N66845', runnable}, (fun(Target_N67079) -> (erlang:get({Target_N67079, '$class'})):get(Target_N67079, Index) end)(erlang:get({This, taskQueue}))),
+                    case ((fun(Target_N67127) -> (erlang:get({Target_N67127, '$class'})):getPriority(Target_N67127) end)(erlang:get({local, ?MODULE, 'N66845', runnable})) > (erlang:get({Task, '$class'})):getPriority(Task)) of
                         true ->
-                        put({local, lowerPriorityRunnable}, get({local, runnable})),
+                        erlang:put({local, ?MODULE, 'N66845', lowerPriorityRunnable}, erlang:get({local, ?MODULE, 'N66845', runnable})),
                         throw('$break');
                         false -> ok
                     end
                 end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
-                case (get({local, lowerPriorityRunnable}) =:= get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})) of
+                case (erlang:get({local, ?MODULE, 'N66845', lowerPriorityRunnable}) =:= erlang:get({erlang:get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})) of
                     true ->
-                    (get({get({This, taskQueue}), '$class'})):add(get({This, taskQueue}), Task);
+                    (fun(Target_N67426) -> (erlang:get({Target_N67426, '$class'})):add(Target_N67426, Task) end)(erlang:get({This, taskQueue}));
                     false ->
-                    put({local, index}, (get({get({This, taskQueue}), '$class'})):indexOf(get({This, taskQueue}), get({local, lowerPriorityRunnable}))),
-                    (get({get({This, taskQueue}), '$class'})):addAt(get({This, taskQueue}), get({local, index}), Task)
+                    erlang:put({local, ?MODULE, 'N66845', index}, (fun(Target_N67324) -> (erlang:get({Target_N67324, '$class'})):indexOf(Target_N67324, erlang:get({local, ?MODULE, 'N66845', lowerPriorityRunnable})) end)(erlang:get({This, taskQueue}))),
+                    (fun(Target_N67373) -> (erlang:get({Target_N67373, '$class'})):addAt(Target_N67373, erlang:get({local, ?MODULE, 'N66845', index}), Task) end)(erlang:get({This, taskQueue}))
                 end,
-                (get({This, '$class'})):notify(This);
+                (erlang:get({This, '$class'})):notify(This);
                 false -> ok
             end
         end.
 
 runTask(This, Task) ->
         begin % synchronized
-            case (not get({This, isAlive})) of
+            case (not erlang:get({This, isAlive})) of
                 true ->
-                (get({This, '$class'})):init(This);
+                (erlang:get({This, '$class'})):init(This);
                 false -> ok
             end,
             case (Task =/= undefined) of
                 true ->
-                (get({get({This, taskQueue}), '$class'})):add(get({This, taskQueue}), Task),
-                (get({This, '$class'})):notify(This);
+                (fun(Target_N67617) -> (erlang:get({Target_N67617, '$class'})):add(Target_N67617, Task) end)(erlang:get({This, taskQueue})),
+                (erlang:get({This, '$class'})):notify(This);
                 false -> ok
             end
         end.
@@ -127,59 +127,59 @@ runTask(This, Task) ->
 getTask(This) ->
         try
         begin % synchronized
-            (fun Loop() -> case ((get({get({This, taskQueue}), '$class'})):size(get({This, taskQueue})) =:= 0) of true ->
-                case (not get({This, isAlive})) of
+            (fun Loop() -> case ((fun(Target_N67807) -> (erlang:get({Target_N67807, '$class'})):size(Target_N67807) end)(erlang:get({This, taskQueue})) =:= 0) of true ->
+                case (not erlang:get({This, isAlive})) of
                     true ->
-                    throw({'$return', get({This, 'NULL_RUNNABLE'})});
+                    throw({'$return', erlang:get({This, 'NULL_RUNNABLE'})});
                     false -> ok
                 end,
-                (get({This, '$class'})):wait(This),
+                (erlang:get({This, '$class'})):wait(This),
                 Loop();
             false -> ok end end)(),
-            Runnable = (get({get({This, taskQueue}), '$class'})):removeAt(get({This, taskQueue}), 0),
+            Runnable = (fun(Target_N67853) -> (erlang:get({Target_N67853, '$class'})):removeAt(Target_N67853, 0) end)(erlang:get({This, taskQueue})),
             throw({'$return', Runnable})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 clear(This) ->
         begin % synchronized
-            case get({This, isAlive}) of
+            case erlang:get({This, isAlive}) of
                 true ->
-                (get({get({This, taskQueue}), '$class'})):clear(get({This, taskQueue}));
+                (fun(Target_N67993) -> (erlang:get({Target_N67993, '$class'})):clear(Target_N67993) end)(erlang:get({This, taskQueue}));
                 false -> ok
             end
         end.
 
 close(This) ->
         begin % synchronized
-            case get({This, isAlive}) of
+            case erlang:get({This, isAlive}) of
                 true ->
-                put({This, isAlive}, false),
-                (get({get({This, taskQueue}), '$class'})):clear(get({This, taskQueue}));
+                erlang:put({This, isAlive}, false),
+                (fun(Target_N68105) -> (erlang:get({Target_N68105, '$class'})):clear(Target_N68105) end)(erlang:get({This, taskQueue}));
                 false -> ok
             end
         end.
 
 join(This) ->
         begin % synchronized
-            put({This, isAlive}, false),
-            (get({get({This, taskQueue}), '$class'})):clear(get({This, taskQueue})),
-            (get({This, '$class'})):notifyAll(This)
+            erlang:put({This, isAlive}, false),
+            (fun(Target_N68198) -> (erlang:get({Target_N68198, '$class'})):clear(Target_N68198) end)(erlang:get({This, taskQueue})),
+            (erlang:get({This, '$class'})):notifyAll(This)
         end.
 
 isBusy(This) ->
         try
-        case (not get({This, isAlive})) of
+        case (not erlang:get({This, isAlive})) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        case ((get({get({This, taskQueue}), '$class'})):size(get({This, taskQueue})) > 0) of
+        case ((fun(Target_N68310) -> (erlang:get({Target_N68310, '$class'})):size(Target_N68310) end)(erlang:get({This, taskQueue})) > 0) of
             true ->
             throw({'$return', true});
             false -> ok
         end,
-        case get({This, runningTask}) of
+        case erlang:get({This, runningTask}) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -191,10 +191,10 @@ threadStarted(This) ->
         ok.
 
 threadStopped(This) ->
-        case (get({This, numThreads}) =:= 1) of
+        case (erlang:get({This, numThreads}) =:= 1) of
             true ->
-            put({This, isAlive}, false),
-            (get({get({This, taskQueue}), '$class'})):clear(get({This, taskQueue}));
+            erlang:put({This, isAlive}, false),
+            (fun(Target_N68490) -> (erlang:get({Target_N68490, '$class'})):clear(Target_N68490) end)(erlang:get({This, taskQueue}));
             false -> ok
         end.
 
@@ -205,5 +205,5 @@ completedTask(This, Task) ->
         ok.
 
 createName(This) ->
-        (fun(Target_N68637) -> (get({Target_N68637, '$class'})):toString(Target_N68637) end)((fun(Target_N68644) -> (get({Target_N68644, '$class'})):appendint(Target_N68644, allbinary_java:first(get({This, threadID}), put({This, threadID}, get({This, threadID}) + 1))) end)((fun(Target_N68651) -> (get({Target_N68651, '$class'})):append(Target_N68651, get(allbinary_java:static_key('ThreadPool', 'ROOT_NAME'))) end)((fun(Target_N68658) -> (get({Target_N68658, '$class'})):append(Target_N68658, get({This, poolName})) end)('StringMaker':new())))).
+        (fun(Target_N68637) -> (erlang:get({Target_N68637, '$class'})):toString(Target_N68637) end)((fun(Target_N68644) -> (erlang:get({Target_N68644, '$class'})):appendint(Target_N68644, allbinary_java:first(erlang:get({This, threadID}), erlang:put({This, threadID}, erlang:get({This, threadID}) + 1))) end)((fun(Target_N68651) -> (erlang:get({Target_N68651, '$class'})):append(Target_N68651, erlang:get(allbinary_java:static_key('ThreadPool', 'ROOT_NAME'))) end)((fun(Target_N68658) -> (erlang:get({Target_N68658, '$class'})):append(Target_N68658, erlang:get({This, poolName})) end)('StringMaker':new())))).
 

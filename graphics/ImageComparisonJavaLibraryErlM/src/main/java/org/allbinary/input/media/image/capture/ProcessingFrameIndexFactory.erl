@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, currentFrame}, 0),
+    erlang:put({?MODULE, currentFrame}, 0),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,5 +37,5 @@ new() ->
         ok.
 
 next() ->
-        allbinary_java:first(get(allbinary_java:static_key('ProcessingFrameIndexFactory', currentFrame)), put(allbinary_java:static_key('ProcessingFrameIndexFactory', currentFrame), get(allbinary_java:static_key('ProcessingFrameIndexFactory', currentFrame)) + 1)).
+        allbinary_java:first(erlang:get(allbinary_java:static_key('ProcessingFrameIndexFactory', currentFrame)), erlang:put(allbinary_java:static_key('ProcessingFrameIndexFactory', currentFrame), erlang:get(allbinary_java:static_key('ProcessingFrameIndexFactory', currentFrame)) + 1)).
 

@@ -35,37 +35,37 @@ init_fields(This) ->
 new(SpeedBasicDecimal, OscillateMin, OscillateMax) when is_integer(OscillateMin), is_integer(OscillateMax) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SpeedBasicDecimal, OscillateMin, OscillateMax),
     This.
 
 '$init'(This, SpeedBasicDecimal, OscillateMin, OscillateMax) when is_integer(OscillateMin), is_integer(OscillateMax) ->
-        'BasicConstantVelocityMovement':'$init'(This, SpeedBasicDecimal, 'VelocityProperties':new(trunc((get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)), trunc((get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)))),
+        'BasicConstantVelocityMovement':'$init'(This, SpeedBasicDecimal, 'VelocityProperties':new(trunc((erlang:get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)), trunc((erlang:get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)))),
         init_fields(This),
-        put({This, oscillateMin}, OscillateMin),
-        put({This, oscillateMax}, OscillateMax).
+        erlang:put({This, oscillateMin}, OscillateMin),
+        erlang:put({This, oscillateMax}, OscillateMax).
 
 % throws Exception
 process(This, Layer) ->
         'BasicConstantVelocityMovement':process(This, Layer),
-        case (get({This, oscillate}) < get({This, oscillateMin})) of
+        case (erlang:get({This, oscillate}) < erlang:get({This, oscillateMin})) of
             true ->
-            put({This, oscillatePositive}, true),
-            (fun(Target_N66192) -> (get({Target_N66192, '$class'})):addint(Target_N66192, 3000) end)((fun(Target_N66199) -> (get({Target_N66199, '$class'})):getVelocityYBasicDecimalP(Target_N66199) end)((get({This, '$class'})):getVelocityProperties(This)));
+            erlang:put({This, oscillatePositive}, true),
+            (fun(Target_N66192) -> (erlang:get({Target_N66192, '$class'})):addint(Target_N66192, 3000) end)((fun(Target_N66199) -> (erlang:get({Target_N66199, '$class'})):getVelocityYBasicDecimalP(Target_N66199) end)((erlang:get({This, '$class'})):getVelocityProperties(This)));
             false ->
-            case (get({This, oscillate}) > get({This, oscillateMax})) of
+            case (erlang:get({This, oscillate}) > erlang:get({This, oscillateMax})) of
             true ->
-            put({This, oscillatePositive}, false),
-            (fun(Target_N66122) -> (get({Target_N66122, '$class'})):subtractint(Target_N66122, 3000) end)((fun(Target_N66129) -> (get({Target_N66129, '$class'})):getVelocityYBasicDecimalP(Target_N66129) end)((get({This, '$class'})):getVelocityProperties(This)));
+            erlang:put({This, oscillatePositive}, false),
+            (fun(Target_N66122) -> (erlang:get({Target_N66122, '$class'})):subtractint(Target_N66122, 3000) end)((fun(Target_N66129) -> (erlang:get({Target_N66129, '$class'})):getVelocityYBasicDecimalP(Target_N66129) end)((erlang:get({This, '$class'})):getVelocityProperties(This)));
             false -> ok
         end
         end,
-        case get({This, oscillatePositive}) of
+        case erlang:get({This, oscillatePositive}) of
             true ->
-            put({This, oscillate}, get({This, oscillate}) + 1),
-            (fun(Target_N66337) -> (get({Target_N66337, '$class'})):addint(Target_N66337, 5000) end)((fun(Target_N66344) -> (get({Target_N66344, '$class'})):getVelocityXBasicDecimalP(Target_N66344) end)((get({This, '$class'})):getVelocityProperties(This)));
+            erlang:put({This, oscillate}, erlang:get({This, oscillate}) + 1),
+            (fun(Target_N66337) -> (erlang:get({Target_N66337, '$class'})):addint(Target_N66337, 5000) end)((fun(Target_N66344) -> (erlang:get({Target_N66344, '$class'})):getVelocityXBasicDecimalP(Target_N66344) end)((erlang:get({This, '$class'})):getVelocityProperties(This)));
             false ->
-            put({This, oscillate}, get({This, oscillate}) - 1),
-            (fun(Target_N66272) -> (get({Target_N66272, '$class'})):subtractint(Target_N66272, 5000) end)((fun(Target_N66279) -> (get({Target_N66279, '$class'})):getVelocityXBasicDecimalP(Target_N66279) end)((get({This, '$class'})):getVelocityProperties(This)))
+            erlang:put({This, oscillate}, erlang:get({This, oscillate}) - 1),
+            (fun(Target_N66272) -> (erlang:get({Target_N66272, '$class'})):subtractint(Target_N66272, 5000) end)((fun(Target_N66279) -> (erlang:get({Target_N66279, '$class'})):getVelocityXBasicDecimalP(Target_N66279) end)((erlang:get({This, '$class'})):getVelocityProperties(This)))
         end.
 

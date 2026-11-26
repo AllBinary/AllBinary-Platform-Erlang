@@ -34,7 +34,7 @@ init_fields(This) ->
 new(MidletActivity, ProgressCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MidletActivity, ProgressCanvas),
     This.
 
@@ -42,8 +42,8 @@ new(MidletActivity, ProgressCanvas) ->
     'ARunnable':'$init'(This),
     init_fields(This),
         MidletActivity2 = MidletActivity,
-        put({This, midletActivity}, MidletActivity2),
-        put({This, progressCanvas}, ProgressCanvas).
+        erlang:put({This, midletActivity}, MidletActivity2),
+        erlang:put({This, progressCanvas}, ProgressCanvas).
 
 run(This) ->
         ok.

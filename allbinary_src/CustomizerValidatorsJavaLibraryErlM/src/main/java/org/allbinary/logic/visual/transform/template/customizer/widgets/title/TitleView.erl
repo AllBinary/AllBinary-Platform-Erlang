@@ -34,12 +34,12 @@
 -allbinary_implements(['DomNodeInterface']).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "None"),
+    erlang:put({?MODULE, 'NAME'}, "None"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, title, undefined),
     ok.
 
@@ -47,34 +47,34 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, title}, get(allbinary_java:static_key('TitleView', 'NAME'))).
+        erlang:put({This, title}, erlang:get(allbinary_java:static_key('TitleView', 'NAME'))).
 
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        TitleTextNode = 'DomSearchHelper':getNode(get({'TitleData':getInstance(), 'TEXT'}), (get({Node, '$class'})):getChildNodes(Node)),
-        ValueNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DomData', 'VALUE')), (get({TitleTextNode, '$class'})):getChildNodes(TitleTextNode)),
-        put({This, title}, 'DomNodeHelper':getTextNodeValue(ValueNode)),
-        case (fun(Target_N66521) -> (get({Target_N66521, '$class'})):isEmpty(Target_N66521, get({This, title})) end)('StringValidationUtil':getInstance()) of
+        TitleTextNode = 'DomSearchHelper':getNode(erlang:get({'TitleData':getInstance(), 'TEXT'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
+        ValueNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DomData', 'VALUE')), (erlang:get({TitleTextNode, '$class'})):getChildNodes(TitleTextNode)),
+        erlang:put({This, title}, 'DomNodeHelper':getTextNodeValue(ValueNode)),
+        case (fun(Target_N66521) -> (erlang:get({Target_N66521, '$class'})):isEmpty(Target_N66521, erlang:get({This, title})) end)('StringValidationUtil':getInstance()) of
             true ->
-            put({This, title}, get(allbinary_java:static_key('TitleView', 'NAME')));
+            erlang:put({This, title}, erlang:get(allbinary_java:static_key('TitleView', 'NAME')));
             false -> ok
         end,
-        case (fun(Target_N66606) -> (get({Target_N66606, '$class'})):contains(Target_N66606, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66606) -> (erlang:get({Target_N66606, '$class'})):contains(Target_N66606, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Title: ", (get({This, '$class'})):getTitle(This)]), This, "Consructor()");
+            (fun(Target_N66665) -> (erlang:get({Target_N66665, '$class'})):putF(Target_N66665, allbinary_java:string_concat(["Title: ", (erlang:get({This, '$class'})):getTitle(This)]), This, "Consructor()") end)(erlang:get({This, logUtil}));
             false -> ok
         end
 % unreachable Java constructor overload with the same guards as an earlier clause
@@ -82,28 +82,28 @@ new(Node) ->
 
 
 getTitle(This) ->
-        get({This, title}).
+        erlang:get({This, title}).
 
 getFormData(This, HashMap) ->
-        put({This, title}, (get({HashMap, '$class'})):get(HashMap, get({'TitleData':getInstance(), 'TEXT'}))),
-        case (fun(Target_N67097) -> (get({Target_N67097, '$class'})):isEmpty(Target_N67097, get({This, title})) end)('StringValidationUtil':getInstance()) of
+        erlang:put({This, title}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'TitleData':getInstance(), 'TEXT'}))),
+        case (fun(Target_N67097) -> (erlang:get({Target_N67097, '$class'})):isEmpty(Target_N67097, erlang:get({This, title})) end)('StringValidationUtil':getInstance()) of
             true ->
-            put({This, title}, get(allbinary_java:static_key('TitleView', 'NAME')));
+            erlang:put({This, title}, erlang:get(allbinary_java:static_key('TitleView', 'NAME')));
             false -> ok
         end.
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N67235) -> (get({Target_N67235, '$class'})):createHashMap(Target_N67235) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'TitleData':getInstance(), 'TEXT'}), (get({This, '$class'})):getTitle(This)),
+        HashMap = (fun(Target_N67235) -> (erlang:get({Target_N67235, '$class'})):createHashMap(Target_N67235) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'TitleData':getInstance(), 'TEXT'}), (erlang:get({This, '$class'})):getTitle(This)),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        HashMap = (get({This, '$class'})):toHashMap(This),
-        case (fun(Target_N67416) -> (get({Target_N67416, '$class'})):contains(Target_N67416, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        HashMap = (erlang:get({This, '$class'})):toHashMap(This),
+        case (fun(Target_N67416) -> (erlang:get({Target_N67416, '$class'})):contains(Target_N67416, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["TitleView HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode()");
+            (fun(Target_N67475) -> (erlang:get({Target_N67475, '$class'})):putF(Target_N67475, allbinary_java:string_concat(["TitleView HashMap: ", (erlang:get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        'ModDomHelper':createNameValueNodes(Document, get({'TitleData':getInstance(), 'NAME'}), HashMap).
+        'ModDomHelper':createNameValueNodes(Document, erlang:get({'TitleData':getInstance(), 'NAME'}), HashMap).
 

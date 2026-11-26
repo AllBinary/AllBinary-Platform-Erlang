@@ -23,7 +23,7 @@
 -allbinary_implements(['GeographicMapCellPositionAreaInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE'}, 'GeographicMapCellPositionAreaBase':new()),
+    erlang:put({?MODULE, 'NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE'}, 'GeographicMapCellPositionAreaBase':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

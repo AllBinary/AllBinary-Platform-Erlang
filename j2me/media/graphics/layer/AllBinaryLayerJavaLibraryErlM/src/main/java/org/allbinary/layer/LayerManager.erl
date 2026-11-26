@@ -14,49 +14,49 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, systemWrapper}, 'ABSystemWrapper':getInstance()),
-    put({This, tsUtil}, 'TsUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, systemWrapper}, 'ABSystemWrapper':getInstance()),
+    erlang:put({This, tsUtil}, 'TsUtil':getInstance()),
     allbinary_java:init_field(This, layerManagerLogging, undefined),
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, anyType}, 'SynchObject':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, anyType}, 'SynchObject':new()),
     ok.
 
 
 new(LayerManagerLogging) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayerManagerLogging),
     This.
 
 '$init'(This, LayerManagerLogging) ->
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, layerManagerLogging}, LayerManagerLogging).
+        (fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):putF(Target_N66116, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, layerManagerLogging}, LayerManagerLogging).
 
 contains(This, LayerInterface) ->
-        (get({get({This, list}), '$class'})):contains(get({This, list}), LayerInterface).
+        (fun(Target_N66260) -> (erlang:get({Target_N66260, '$class'})):contains(Target_N66260, LayerInterface) end)(erlang:get({This, list})).
 
 % throws Exception
 update(This, LayerInterface) ->
         try
-        Had = (get({get({This, list}), '$class'})):remove(get({This, list}), LayerInterface),
+        Had = (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):remove(Target_N66355, LayerInterface) end)(erlang:get({This, list})),
         case Had of
             true ->
-            put({local, nextLayerInterface}, undefined),
-            Size = (get({get({This, list}), '$class'})):size(get({This, list})),
+            erlang:put({local, ?MODULE, 'N66336', nextLayerInterface}, undefined),
+            Size = (fun(Target_N66458) -> (erlang:get({Target_N66458, '$class'})):size(Target_N66458) end)(erlang:get({This, list})),
             lists:foreach(fun(Index) ->
-                put({local, nextLayerInterface}, (get({get({This, list}), '$class'})):get(get({This, list}), Index)),
-                case ((get({LayerInterface, '$class'})):getZP(LayerInterface) > (get({get({local, nextLayerInterface}), '$class'})):getZP(get({local, nextLayerInterface}))) of
+                erlang:put({local, ?MODULE, 'N66336', nextLayerInterface}, (fun(Target_N66515) -> (erlang:get({Target_N66515, '$class'})):get(Target_N66515, Index) end)(erlang:get({This, list}))),
+                case ((erlang:get({LayerInterface, '$class'})):getZP(LayerInterface) > (fun(Target_N66579) -> (erlang:get({Target_N66579, '$class'})):getZP(Target_N66579) end)(erlang:get({local, ?MODULE, 'N66336', nextLayerInterface}))) of
                     true ->
-                    (get({get({This, list}), '$class'})):addAt(get({This, list}), Index, LayerInterface),
+                    (fun(Target_N66604) -> (erlang:get({Target_N66604, '$class'})):addAt(Target_N66604, Index, LayerInterface) end)(erlang:get({This, list})),
                     throw({'$return', ok});
                     false -> ok
                 end
             end, lists:seq(0, Size - 1)),
-            (get({get({This, list}), '$class'})):add(get({This, list}), LayerInterface);
+            (fun(Target_N66718) -> (erlang:get({Target_N66718, '$class'})):add(Target_N66718, LayerInterface) end)(erlang:get({This, list}));
             false -> ok
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -64,62 +64,62 @@ update(This, LayerInterface) ->
 % throws Exception
 insert(This, LayerInterface) ->
         try
-        put({local, nextLayerInterface}, undefined),
-        Size = (get({get({This, list}), '$class'})):size(get({This, list})),
+        erlang:put({local, ?MODULE, 'N66807', nextLayerInterface}, undefined),
+        Size = (fun(Target_N66860) -> (erlang:get({Target_N66860, '$class'})):size(Target_N66860) end)(erlang:get({This, list})),
         lists:foreach(fun(Index) ->
-            put({local, nextLayerInterface}, (get({get({This, list}), '$class'})):get(get({This, list}), Index)),
-            case ((get({LayerInterface, '$class'})):getZP(LayerInterface) > (get({get({local, nextLayerInterface}), '$class'})):getZP(get({local, nextLayerInterface}))) of
+            erlang:put({local, ?MODULE, 'N66807', nextLayerInterface}, (fun(Target_N66917) -> (erlang:get({Target_N66917, '$class'})):get(Target_N66917, Index) end)(erlang:get({This, list}))),
+            case ((erlang:get({LayerInterface, '$class'})):getZP(LayerInterface) > (fun(Target_N66981) -> (erlang:get({Target_N66981, '$class'})):getZP(Target_N66981) end)(erlang:get({local, ?MODULE, 'N66807', nextLayerInterface}))) of
                 true ->
-                (get({This, '$class'})):appendAt(This, LayerInterface, Index),
+                (erlang:get({This, '$class'})):appendAt(This, LayerInterface, Index),
                 throw({'$return', ok});
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):append(This, LayerInterface)
+        (erlang:get({This, '$class'})):append(This, LayerInterface)
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 append(This, LayerInterface) ->
-        (get({get({This, layerManagerLogging}), '$class'})):append(get({This, layerManagerLogging}), LayerInterface),
-        (get({get({This, list}), '$class'})):add(get({This, list}), LayerInterface).
+        (fun(Target_N67201) -> (erlang:get({Target_N67201, '$class'})):append(Target_N67201, LayerInterface) end)(erlang:get({This, layerManagerLogging})),
+        (fun(Target_N67235) -> (erlang:get({Target_N67235, '$class'})):add(Target_N67235, LayerInterface) end)(erlang:get({This, list})).
 
 % throws Exception
 appendAt(This, LayerInterface, Index) when is_integer(Index) ->
-        (get({get({This, layerManagerLogging}), '$class'})):appendAt(get({This, layerManagerLogging}), LayerInterface, Index),
-        (get({get({This, list}), '$class'})):addAt(get({This, list}), Index, LayerInterface).
+        (fun(Target_N67332) -> (erlang:get({Target_N67332, '$class'})):appendAt(Target_N67332, LayerInterface, Index) end)(erlang:get({This, layerManagerLogging})),
+        (fun(Target_N67374) -> (erlang:get({Target_N67374, '$class'})):addAt(Target_N67374, Index, LayerInterface) end)(erlang:get({This, list})).
 
 % throws Exception
 remove(This, LayerInterface) ->
         begin % synchronized
-            (get({get({This, layerManagerLogging}), '$class'})):remove(get({This, layerManagerLogging}), LayerInterface),
-            Result = (get({get({This, list}), '$class'})):remove(get({This, list}), LayerInterface),
-            (get({get({This, layerManagerLogging}), '$class'})):removeResult(get({This, layerManagerLogging}), This, LayerInterface, Result)
+            (fun(Target_N67507) -> (erlang:get({Target_N67507, '$class'})):remove(Target_N67507, LayerInterface) end)(erlang:get({This, layerManagerLogging})),
+            Result = (fun(Target_N67556) -> (erlang:get({Target_N67556, '$class'})):remove(Target_N67556, LayerInterface) end)(erlang:get({This, list})),
+            (fun(Target_N67601) -> (erlang:get({Target_N67601, '$class'})):removeResult(Target_N67601, This, LayerInterface, Result) end)(erlang:get({This, layerManagerLogging}))
         end.
 
 getLayerAt(This, Index) when is_integer(Index) ->
-        array:get(Index, get({get({This, list}), objectArray})).
+        array:get(Index, erlang:get({erlang:get({This, list}), objectArray})).
 
 getSize(This) ->
-        (get({get({This, list}), '$class'})):size(get({This, list})).
+        (fun(Target_N67823) -> (erlang:get({Target_N67823, '$class'})):size(Target_N67823) end)(erlang:get({This, list})).
 
 % throws Exception
 cleanup(This) ->
         begin % synchronized
-            (get({get({This, list}), '$class'})):clear(get({This, list})),
-            (get({get({This, layerManagerLogging}), '$class'})):clear(get({This, layerManagerLogging})),
-            (get({get({This, tsUtil}), '$class'})):gc(get({This, tsUtil})),
-            (get({get({This, tsUtil}), '$class'})):gc(get({This, tsUtil}))
+            (fun(Target_N67880) -> (erlang:get({Target_N67880, '$class'})):clear(Target_N67880) end)(erlang:get({This, list})),
+            (fun(Target_N67903) -> (erlang:get({Target_N67903, '$class'})):clear(Target_N67903) end)(erlang:get({This, layerManagerLogging})),
+            (fun(Target_N67926) -> (erlang:get({Target_N67926, '$class'})):gc(Target_N67926) end)(erlang:get({This, tsUtil})),
+            (fun(Target_N67949) -> (erlang:get({Target_N67949, '$class'})):gc(Target_N67949) end)(erlang:get({This, tsUtil}))
         end.
 
 paint(This, G, X, Y) when is_integer(X), is_integer(Y) ->
         begin % synchronized
-            put({local, comp}, undefined),
-            put({local, index}, (get({get({This, list}), '$class'})):size(get({This, list}))),
-            (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-                put({local, comp}, array:get(get({local, index}), get({get({This, list}), objectArray}))),
-                case ((get({local, comp}) =/= undefined) andalso (get({get({local, comp}), '$class'})):isVisible(get({local, comp}))) of
+            erlang:put({local, ?MODULE, 'N68015', comp}, undefined),
+            erlang:put({local, ?MODULE, 'N68015', index}, (fun(Target_N68247) -> (erlang:get({Target_N68247, '$class'})):size(Target_N68247) end)(erlang:get({This, list}))),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N68015', index}, erlang:get({local, ?MODULE, 'N68015', index}) - 1), erlang:get({local, ?MODULE, 'N68015', index}) end >= 0) of true ->
+                erlang:put({local, ?MODULE, 'N68015', comp}, array:get(erlang:get({local, ?MODULE, 'N68015', index}), erlang:get({erlang:get({This, list}), objectArray}))),
+                case ((erlang:get({local, ?MODULE, 'N68015', comp}) =/= undefined) andalso (fun(Target_N68153) -> (erlang:get({Target_N68153, '$class'})):isVisible(Target_N68153) end)(erlang:get({local, ?MODULE, 'N68015', comp}))) of
                     true ->
-                    (get({get({local, comp}), '$class'})):paint(get({local, comp}), G);
+                    (fun(Target_N68178) -> (erlang:get({Target_N68178, '$class'})):paint(Target_N68178, G) end)(erlang:get({local, ?MODULE, 'N68015', comp}));
                     false -> ok
                 end,
                 Loop();

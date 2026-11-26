@@ -35,38 +35,38 @@ init_fields(This) ->
 new(Name, JPanel, HelpSet) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, JPanel, HelpSet),
     This.
 
 '$init'(This, Name, JPanel, HelpSet) when (is_list(Name) orelse Name =:= undefined) ->
     'InputAutomationModuleFactoryInterface':'$init'(This),
     init_fields(This),
-        put({This, name}, Name),
-        put({This, jPanel}, JPanel),
-        put({This, helpSet}, HelpSet).
+        erlang:put({This, name}, Name),
+        erlang:put({This, jPanel}, JPanel),
+        erlang:put({This, helpSet}, HelpSet).
 
 new(Name, JPanel) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, JPanel),
     This.
 
 '$init'(This, Name, JPanel) when (is_list(Name) orelse Name =:= undefined) ->
     'InputAutomationModuleFactoryInterface':'$init'(This),
     init_fields(This),
-        put({This, name}, Name),
-        put({This, jPanel}, JPanel),
-        Url = (get({get({This, '$class'}), '$class'})):getResource(get({This, '$class'}), "/help/Help.hs"),
-        put({This, helpSet}, (fun(Target_N66075) -> (get({Target_N66075, '$class'})):getHelpSet(Target_N66075, Url) end)('JavaHelpUtil':getInstance())).
+        erlang:put({This, name}, Name),
+        erlang:put({This, jPanel}, JPanel),
+        Url = (fun(Target_N66015) -> (erlang:get({Target_N66015, '$class'})):getResource(Target_N66015, "/help/Help.hs") end)(erlang:get({This, '$class'})),
+        erlang:put({This, helpSet}, (fun(Target_N66075) -> (erlang:get({Target_N66075, '$class'})):getHelpSet(Target_N66075, Url) end)('JavaHelpUtil':getInstance())).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getConfigurationJPanel(This) ->
-        get({This, jPanel}).
+        erlang:get({This, jPanel}).
 
 getHelpSet(This) ->
-        get({This, helpSet}).
+        erlang:get({This, helpSet}).
 

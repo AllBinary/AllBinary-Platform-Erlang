@@ -26,23 +26,23 @@ init_fields(This) ->
 new(TouchButtonRecognizer) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TouchButtonRecognizer),
     This.
 
 '$init'(This, TouchButtonRecognizer) ->
     init_fields(This),
-        put({This, touchButtonRecognizer}, TouchButtonRecognizer).
+        erlang:put({This, touchButtonRecognizer}, TouchButtonRecognizer).
 
 % throws Exception
 release(This, TouchButtonInput, DeviceId) when is_integer(DeviceId) ->
-        put({local, nextTouchButtonInput}, undefined),
-        put({local, gameKeyEvent}, undefined),
+        erlang:put({local, ?MODULE, 'N65734', nextTouchButtonInput}, undefined),
+        erlang:put({local, ?MODULE, 'N65734', gameKeyEvent}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, nextTouchButtonInput}, (get({get({get({This, touchButtonRecognizer}), currentlyPressedTouchButtonSingleton}), '$class'})):get(get({get({This, touchButtonRecognizer}), currentlyPressedTouchButtonSingleton}), Index)),
-            put({local, gameKeyEvent}, (get({get({local, nextTouchButtonInput}), '$class'})):getGameKeyEvent(get({local, nextTouchButtonInput}))),
-            (get({get({get({This, touchButtonRecognizer}), upGameKeyEventHandler}), '$class'})):fireEvent(get({get({This, touchButtonRecognizer}), upGameKeyEventHandler}), get({local, gameKeyEvent})),
-            (fun(Target_N65937) -> (get({Target_N65937, '$class'})):fireEvent(Target_N65937, get({local, gameKeyEvent})) end)((get({get({get({This, touchButtonRecognizer}), upGameKeyEventHandler}), '$class'})):getInstanceForDevice(get({get({This, touchButtonRecognizer}), upGameKeyEventHandler}), DeviceId)),
-            (get({get({get({This, touchButtonRecognizer}), currentlyPressedTouchButtonSingleton}), '$class'})):removeAt(get({get({This, touchButtonRecognizer}), currentlyPressedTouchButtonSingleton}), Index)
-        end, lists:seq(((get({get({get({This, touchButtonRecognizer}), currentlyPressedTouchButtonSingleton}), '$class'})):size(get({get({This, touchButtonRecognizer}), currentlyPressedTouchButtonSingleton})) - 1), 0, -1)).
+            erlang:put({local, ?MODULE, 'N65734', nextTouchButtonInput}, (fun(Target_N65819) -> (erlang:get({Target_N65819, '$class'})):get(Target_N65819, Index) end)(erlang:get({erlang:get({This, touchButtonRecognizer}), currentlyPressedTouchButtonSingleton}))),
+            erlang:put({local, ?MODULE, 'N65734', gameKeyEvent}, (fun(Target_N65874) -> (erlang:get({Target_N65874, '$class'})):getGameKeyEvent(Target_N65874) end)(erlang:get({local, ?MODULE, 'N65734', nextTouchButtonInput}))),
+            (fun(Target_N65895) -> (erlang:get({Target_N65895, '$class'})):fireEvent(Target_N65895, erlang:get({local, ?MODULE, 'N65734', gameKeyEvent})) end)(erlang:get({erlang:get({This, touchButtonRecognizer}), upGameKeyEventHandler})),
+            (fun(Target_N65937) -> (erlang:get({Target_N65937, '$class'})):fireEvent(Target_N65937, erlang:get({local, ?MODULE, 'N65734', gameKeyEvent})) end)((fun(Target_N65944) -> (erlang:get({Target_N65944, '$class'})):getInstanceForDevice(Target_N65944, DeviceId) end)(erlang:get({erlang:get({This, touchButtonRecognizer}), upGameKeyEventHandler}))),
+            (fun(Target_N65998) -> (erlang:get({Target_N65998, '$class'})):removeAt(Target_N65998, Index) end)(erlang:get({erlang:get({This, touchButtonRecognizer}), currentlyPressedTouchButtonSingleton}))
+        end, lists:seq(((fun(Target_N66070) -> (erlang:get({Target_N66070, '$class'})):size(Target_N66070) end)(erlang:get({erlang:get({This, touchButtonRecognizer}), currentlyPressedTouchButtonSingleton})) - 1), 0, -1)).
 

@@ -19,22 +19,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FilePathData':new()),
+    erlang:put({?MODULE, instance}, 'FilePathData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'SEPARATORCHAR'}, 'JavaFile':separatorChar()),
-    put({This, 'PATH_START'}, 'JavaFile':separator()),
+    erlang:put({This, 'SEPARATORCHAR'}, 'JavaFile':separatorChar()),
+    erlang:put({This, 'PATH_START'}, 'JavaFile':separator()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FilePathData', instance)).
+        erlang:get(allbinary_java:static_key('FilePathData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,7 +42,7 @@ new() ->
     init_fields(This),
         case ('JavaFile':separatorChar() =:= $\\) of
             true ->
-            put({This, 'PATH_START'}, ('JavaFile':separator() + 'JavaFile':separator()));
+            erlang:put({This, 'PATH_START'}, ('JavaFile':separator() + 'JavaFile':separator()));
             false -> ok
         end.
 

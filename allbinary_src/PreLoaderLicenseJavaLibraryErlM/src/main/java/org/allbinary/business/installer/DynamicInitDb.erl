@@ -32,24 +32,24 @@ init_fields(This) ->
 new(AbeClientInformation) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation),
     This.
 
 '$init'(This, AbeClientInformation) ->
     'InitDb':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setHelper(This, 'InitDbHelperFactory':getInstance(AbeClientInformation)).
+        (erlang:get({This, '$class'})):setHelper(This, 'InitDbHelperFactory':getInstance(AbeClientInformation)).
 
 new(AbeClientInformation, DatabaseConnectionInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, DatabaseConnectionInfoInterface),
     This.
 
 '$init'(This, AbeClientInformation, DatabaseConnectionInfoInterface) ->
     'InitDb':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setHelper(This, 'InitDbHelperFactory':getInstance(AbeClientInformation, DatabaseConnectionInfoInterface)).
+        (erlang:get({This, '$class'})):setHelper(This, 'InitDbHelperFactory':getInstance(AbeClientInformation, DatabaseConnectionInfoInterface)).
 

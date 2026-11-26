@@ -28,41 +28,41 @@ init_fields(This) ->
 new(P1, P2) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, P1, P2),
     This.
 
 '$init'(This, P1, P2) ->
     init_fields(This),
-        put({This, p1}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
-        put({This, p2}, get({This, p1})),
-        (get({This, '$class'})):setP1(This, P1),
-        (get({This, '$class'})):setP2(This, P2).
+        erlang:put({This, p1}, erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
+        erlang:put({This, p2}, erlang:get({This, p1})),
+        (erlang:get({This, '$class'})):setP1(This, P1),
+        (erlang:get({This, '$class'})):setP2(This, P2).
 
 getGradient(This) ->
-        ((get({This, '$class'})):getDeltaY(This) / (get({This, '$class'})):getDeltaX(This)).
+        ((erlang:get({This, '$class'})):getDeltaY(This) / (erlang:get({This, '$class'})):getDeltaX(This)).
 
 update(This) ->
-        put({This, deltaX}, (float((fun(Target_N65976) -> (get({Target_N65976, '$class'})):getX(Target_N65976) end)((get({This, '$class'})):getP1(This))) - (fun(Target_N66000) -> (get({Target_N66000, '$class'})):getX(Target_N66000) end)((get({This, '$class'})):getP2(This)))),
-        put({This, deltaY}, (float((fun(Target_N66047) -> (get({Target_N66047, '$class'})):getY(Target_N66047) end)((get({This, '$class'})):getP1(This))) - (fun(Target_N66071) -> (get({Target_N66071, '$class'})):getY(Target_N66071) end)((get({This, '$class'})):getP2(This)))).
+        erlang:put({This, deltaX}, (float((fun(Target_N65976) -> (erlang:get({Target_N65976, '$class'})):getX(Target_N65976) end)((erlang:get({This, '$class'})):getP1(This))) - (fun(Target_N66000) -> (erlang:get({Target_N66000, '$class'})):getX(Target_N66000) end)((erlang:get({This, '$class'})):getP2(This)))),
+        erlang:put({This, deltaY}, (float((fun(Target_N66047) -> (erlang:get({Target_N66047, '$class'})):getY(Target_N66047) end)((erlang:get({This, '$class'})):getP1(This))) - (fun(Target_N66071) -> (erlang:get({Target_N66071, '$class'})):getY(Target_N66071) end)((erlang:get({This, '$class'})):getP2(This)))).
 
 getDeltaX(This) ->
-        get({This, deltaX}).
+        erlang:get({This, deltaX}).
 
 getDeltaY(This) ->
-        get({This, deltaY}).
+        erlang:get({This, deltaY}).
 
 getP1(This) ->
-        get({This, p1}).
+        erlang:get({This, p1}).
 
 getP2(This) ->
-        get({This, p2}).
+        erlang:get({This, p2}).
 
 setP1(This, P1) ->
-        put({This, p1}, P1),
-        (get({This, '$class'})):update(This).
+        erlang:put({This, p1}, P1),
+        (erlang:get({This, '$class'})):update(This).
 
 setP2(This, P2) ->
-        put({This, p2}, P2),
-        (get({This, '$class'})):update(This).
+        erlang:put({This, p2}, P2),
+        (erlang:get({This, '$class'})):update(This).
 

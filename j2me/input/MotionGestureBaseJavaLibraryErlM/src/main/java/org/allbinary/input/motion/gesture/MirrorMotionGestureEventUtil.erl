@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MirrorMotionGestureEventUtil':new()),
+    erlang:put({?MODULE, instance}, 'MirrorMotionGestureEventUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -33,36 +33,36 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, motionEventCircularPool}, 'MotionEventCircularPool':createPool('Integer':'MAX_VALUE'())).
+        erlang:put({This, motionEventCircularPool}, 'MotionEventCircularPool':createPool('Integer':'MAX_VALUE'())).
 
 % throws Exception
 mirrorVerticle(This, MotionGestureEvent, HalfWidth) when is_integer(HalfWidth) ->
-        Event = (get({get({This, motionEventCircularPool}), '$class'})):getInstance(get({This, motionEventCircularPool}), (get({MotionGestureEvent, '$class'})):getMotionGesture(MotionGestureEvent)),
-        PreviousNewX = (get({This, '$class'})):getNewX(This, (fun(Target_N65989) -> (get({Target_N65989, '$class'})):getX(Target_N65989) end)((get({MotionGestureEvent, '$class'})):getPreviousPoint(MotionGestureEvent)), HalfWidth),
-        CurrentNewX = (get({This, '$class'})):getNewX(This, (fun(Target_N66065) -> (get({Target_N66065, '$class'})):getX(Target_N66065) end)((get({MotionGestureEvent, '$class'})):getCurrentPoint(MotionGestureEvent)), HalfWidth),
+        Event = (fun(Target_N65905) -> (erlang:get({Target_N65905, '$class'})):getInstance(Target_N65905, (erlang:get({MotionGestureEvent, '$class'})):getMotionGesture(MotionGestureEvent)) end)(erlang:get({This, motionEventCircularPool})),
+        PreviousNewX = (erlang:get({This, '$class'})):getNewX(This, (fun(Target_N65989) -> (erlang:get({Target_N65989, '$class'})):getX(Target_N65989) end)((erlang:get({MotionGestureEvent, '$class'})):getPreviousPoint(MotionGestureEvent)), HalfWidth),
+        CurrentNewX = (erlang:get({This, '$class'})):getNewX(This, (fun(Target_N66065) -> (erlang:get({Target_N66065, '$class'})):getX(Target_N66065) end)((erlang:get({MotionGestureEvent, '$class'})):getCurrentPoint(MotionGestureEvent)), HalfWidth),
         PointFactory = 'PointFactory':getInstance(),
-        MirroredPreviousPoint = (get({PointFactory, '$class'})):createXY(PointFactory, PreviousNewX, (fun(Target_N66204) -> (get({Target_N66204, '$class'})):getY(Target_N66204) end)((get({MotionGestureEvent, '$class'})):getPreviousPoint(MotionGestureEvent))),
-        MirroredCurrentPoint = (get({PointFactory, '$class'})):createXY(PointFactory, CurrentNewX, (fun(Target_N66289) -> (get({Target_N66289, '$class'})):getY(Target_N66289) end)((get({MotionGestureEvent, '$class'})):getCurrentPoint(MotionGestureEvent))),
-        (get({Event, '$class'})):setPreviousPoint(Event, MirroredPreviousPoint),
-        (get({Event, '$class'})):setCurrentPoint(Event, MirroredCurrentPoint),
+        MirroredPreviousPoint = (erlang:get({PointFactory, '$class'})):createXY(PointFactory, PreviousNewX, (fun(Target_N66204) -> (erlang:get({Target_N66204, '$class'})):getY(Target_N66204) end)((erlang:get({MotionGestureEvent, '$class'})):getPreviousPoint(MotionGestureEvent))),
+        MirroredCurrentPoint = (erlang:get({PointFactory, '$class'})):createXY(PointFactory, CurrentNewX, (fun(Target_N66289) -> (erlang:get({Target_N66289, '$class'})):getY(Target_N66289) end)((erlang:get({MotionGestureEvent, '$class'})):getCurrentPoint(MotionGestureEvent))),
+        (erlang:get({Event, '$class'})):setPreviousPoint(Event, MirroredPreviousPoint),
+        (erlang:get({Event, '$class'})):setCurrentPoint(Event, MirroredCurrentPoint),
         Event.
 
 getNewX(This, X, HalfWidth) when is_integer(X), is_integer(HalfWidth) ->
-        put({local, newX}, 0),
+        erlang:put({local, ?MODULE, 'N66485', newX}, 0),
         case (X > HalfWidth) of
             true ->
-            put({local, newX}, (HalfWidth - ((X - HalfWidth))));
+            erlang:put({local, ?MODULE, 'N66485', newX}, (HalfWidth - ((X - HalfWidth))));
             false ->
-            put({local, newX}, (HalfWidth + ((HalfWidth - X))))
+            erlang:put({local, ?MODULE, 'N66485', newX}, (HalfWidth + ((HalfWidth - X))))
         end,
-        get({local, newX}).
+        erlang:get({local, ?MODULE, 'N66485', newX}).
 
 getInstance() ->
-        get(allbinary_java:static_key('MirrorMotionGestureEventUtil', instance)).
+        erlang:get(allbinary_java:static_key('MirrorMotionGestureEventUtil', instance)).
 

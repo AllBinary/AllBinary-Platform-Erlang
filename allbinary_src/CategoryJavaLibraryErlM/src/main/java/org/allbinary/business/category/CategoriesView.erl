@@ -30,23 +30,23 @@ init_fields(This) ->
 new(CategoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryInterface),
     This.
 
 '$init'(This, CategoryInterface) ->
     init_fields(This),
-        put({This, categoryInterface}, CategoryInterface).
+        erlang:put({This, categoryInterface}, CategoryInterface).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (fun(Target_N65798) -> (get({Target_N65798, '$class'})):toXmlNode(Target_N65798, Document) end)('CategoryView':new(get({This, categoryInterface}))),
-        ChildArray = (fun(Target_N65870) -> (get({Target_N65870, '$class'})):toArray(Target_N65870) end)((get({get({This, categoryInterface}), '$class'})):getChildNodes(get({This, categoryInterface}))),
+        Node = (fun(Target_N65798) -> (erlang:get({Target_N65798, '$class'})):toXmlNode(Target_N65798, Document) end)('CategoryView':new(erlang:get({This, categoryInterface}))),
+        ChildArray = (fun(Target_N65870) -> (erlang:get({Target_N65870, '$class'})):toArray(Target_N65870) end)((fun(Target_N65877) -> (erlang:get({Target_N65877, '$class'})):getChildNodes(Target_N65877) end)(erlang:get({This, categoryInterface}))),
         Size = array:size(ChildArray),
         lists:foreach(fun(I) ->
             ChildCategoryInterface = array:get(I, ChildArray),
-            ChildCategoryNode = (fun(Target_N66035) -> (get({Target_N66035, '$class'})):toXmlNode(Target_N66035, Document) end)('CategoriesView':new(ChildCategoryInterface)),
-            (get({Node, '$class'})):appendChild(Node, ChildCategoryNode)
+            ChildCategoryNode = (fun(Target_N66035) -> (erlang:get({Target_N66035, '$class'})):toXmlNode(Target_N66035, Document) end)('CategoriesView':new(ChildCategoryInterface)),
+            (erlang:get({Node, '$class'})):appendChild(Node, ChildCategoryNode)
         end, lists:seq(0, Size - 1)),
         Node.
 

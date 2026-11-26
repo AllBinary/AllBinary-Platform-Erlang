@@ -34,7 +34,7 @@ init_fields(This) ->
 new(PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
     This.
 
@@ -44,5 +44,5 @@ new(PropertiesHashMap, PageContext) ->
 
 % throws Exception
 getStoreName(This) ->
-        (fun(Target_N65828) -> (get({Target_N65828, '$class'})):get(Target_N65828, get({'StoreFrontData':getInstance(), 'NAME'})) end)((get({This, '$class'})):getPropertiesHashMap(This)).
+        (fun(Target_N65828) -> (erlang:get({Target_N65828, '$class'})):get(Target_N65828, erlang:get({'StoreFrontData':getInstance(), 'NAME'})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This)).
 

@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,9 +44,9 @@ new() ->
 % throws Exception
 processAt(This, AllBinaryLayerManager, LayerInterface, Index) when is_integer(Index) ->
         CollidableInterfaceCompositeInterface = LayerInterface,
-        case (fun(Target_N65838) -> (get({Target_N65838, '$class'})):isCollidable(Target_N65838, CollidableInterfaceCompositeInterface) end)((get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)) of
+        case (fun(Target_N65838) -> (erlang:get({Target_N65838, '$class'})):isCollidable(Target_N65838, CollidableInterfaceCompositeInterface) end)((erlang:get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)) of
             true ->
-            (fun(Target_N65893) -> (get({Target_N65893, '$class'})):process(Target_N65893, (get({This, '$class'})):getLayerManager(This), CollidableInterfaceCompositeInterface, Index) end)('AllBinaryCollisionManager':getInstance());
+            (fun(Target_N65893) -> (erlang:get({Target_N65893, '$class'})):process(Target_N65893, (erlang:get({This, '$class'})):getLayerManager(This), CollidableInterfaceCompositeInterface, Index) end)('AllBinaryCollisionManager':getInstance());
             false -> ok
         end;
 processAt(This, Argument1, Argument2, Argument3) ->
@@ -54,7 +54,7 @@ processAt(This, Argument1, Argument2, Argument3) ->
 
 isProcessorLayer(This, LayerInterface) ->
         try
-        case (get({LayerInterface, '$class'})):implmentsCollidableInterface(LayerInterface) of
+        case (erlang:get({LayerInterface, '$class'})):implmentsCollidableInterface(LayerInterface) of
             true ->
             throw({'$return', true});
             false ->

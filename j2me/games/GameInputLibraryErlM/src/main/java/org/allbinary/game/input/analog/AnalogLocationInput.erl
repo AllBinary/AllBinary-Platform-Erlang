@@ -7,7 +7,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_ANALOG_LOCATION_INPUT'}, 'AnalogLocationInput':new((-1))),
+    erlang:put({?MODULE, 'NULL_ANALOG_LOCATION_INPUT'}, 'AnalogLocationInput':new((-1))),
     ok.
 
 init_fields(This) ->
@@ -22,36 +22,36 @@ init_fields(This) ->
 new(PlayerId) when is_integer(PlayerId) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PlayerId),
     This.
 
 '$init'(This, PlayerId) when is_integer(PlayerId) ->
     init_fields(This),
-        put({This, playerId}, PlayerId),
-        put({This, customGPoint}, 'CustomGPoint':new(0, 0, 0)).
+        erlang:put({This, playerId}, PlayerId),
+        erlang:put({This, customGPoint}, 'CustomGPoint':new(0, 0, 0)).
 
 getPlayerId(This) ->
-        get({This, playerId}).
+        erlang:get({This, playerId}).
 
 getCustomGPoint(This) ->
-        get({This, customGPoint}).
+        erlang:get({This, customGPoint}).
 
 getRz(This) ->
-        get({This, rz}).
+        erlang:get({This, rz}).
 
 setRz(This, Rz) when is_integer(Rz) ->
-        put({This, rz}, Rz).
+        erlang:put({This, rz}, Rz).
 
 getRightTrigger(This) ->
-        get({This, rightTrigger}).
+        erlang:get({This, rightTrigger}).
 
 setRightTrigger(This, RightTrigger) when is_integer(RightTrigger) ->
-        put({This, rightTrigger}, RightTrigger).
+        erlang:put({This, rightTrigger}, RightTrigger).
 
 getLeftTrigger(This) ->
-        get({This, leftTrigger}).
+        erlang:get({This, leftTrigger}).
 
 setLeftTrigger(This, LeftTrigger) when is_integer(LeftTrigger) ->
-        put({This, leftTrigger}, LeftTrigger).
+        erlang:put({This, leftTrigger}, LeftTrigger).
 

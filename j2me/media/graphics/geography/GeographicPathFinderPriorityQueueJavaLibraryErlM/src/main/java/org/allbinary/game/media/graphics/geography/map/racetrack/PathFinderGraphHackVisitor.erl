@@ -30,7 +30,7 @@ init_fields(This) ->
 new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight),
     This.
 
@@ -40,9 +40,9 @@ new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_i
 
 % throws Exception
 visit(This, Graph, StartPathFindingNodeList, EndPathFindingNodeList) ->
-        (get({This, '$class'})):fixStart(This, Graph, StartPathFindingNodeList),
-        (get({This, '$class'})):fixEnd(This, Graph, EndPathFindingNodeList),
-        (get({This, '$class'})):fixOverPassEdges(This, Graph).
+        (erlang:get({This, '$class'})):fixStart(This, Graph, StartPathFindingNodeList),
+        (erlang:get({This, '$class'})):fixEnd(This, Graph, EndPathFindingNodeList),
+        (erlang:get({This, '$class'})):fixOverPassEdges(This, Graph).
 
 % throws Exception
 fixStart(This, Graph, StartPathFindingNodeList) ->

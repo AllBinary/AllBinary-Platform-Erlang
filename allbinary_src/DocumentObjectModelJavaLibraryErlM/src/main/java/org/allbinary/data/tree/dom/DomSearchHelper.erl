@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,10 +38,10 @@ new() ->
 
 getNodeNoThrow(NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefined) ->
         try
-        NumberOfNodes = (get({NodeList, '$class'})):getLength(NodeList),
+        NumberOfNodes = (erlang:get({NodeList, '$class'})):getLength(NodeList),
         lists:foreach(fun(Index) ->
-            Node = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N65844) -> (get({Target_N65844, '$class'})):compareTo(Target_N65844, NodeName) end)((get({Node, '$class'})):getNodeName(Node)) =:= 0) of
+            Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            case ((fun(Target_N65844) -> (erlang:get({Target_N65844, '$class'})):compareTo(Target_N65844, NodeName) end)((erlang:get({Node, '$class'})):getNodeName(Node)) =:= 0) of
                 true ->
                 throw({'$return', Node});
                 false -> ok
@@ -65,7 +65,7 @@ getNode(NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefine
 % throws Exception
 getChildNodeList(NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefined) ->
         Node = 'DomSearchHelper':getNode(NodeName, NodeList),
-        (get({Node, '$class'})):getChildNodes(Node).
+        (erlang:get({Node, '$class'})):getChildNodes(Node).
 
 % throws Exception
 getAllNodes(NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefined) ->
@@ -81,12 +81,12 @@ getAllNodes(NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= unde
 
 getAllNodesNoThrow(NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefined) ->
         NodeVector = 'BasicArrayListD':new(),
-        NumberOfNodes = (get({NodeList, '$class'})):getLength(NodeList),
+        NumberOfNodes = (erlang:get({NodeList, '$class'})):getLength(NodeList),
         lists:foreach(fun(Index) ->
-            Node = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N66823) -> (get({Target_N66823, '$class'})):compareTo(Target_N66823, NodeName) end)((get({Node, '$class'})):getNodeName(Node)) =:= 0) of
+            Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            case ((fun(Target_N66823) -> (erlang:get({Target_N66823, '$class'})):compareTo(Target_N66823, NodeName) end)((erlang:get({Node, '$class'})):getNodeName(Node)) =:= 0) of
                 true ->
-                (get({NodeVector, '$class'})):add(NodeVector, Node);
+                (erlang:get({NodeVector, '$class'})):add(NodeVector, Node);
                 false -> ok
             end
         end, lists:seq(0, NumberOfNodes - 1)),

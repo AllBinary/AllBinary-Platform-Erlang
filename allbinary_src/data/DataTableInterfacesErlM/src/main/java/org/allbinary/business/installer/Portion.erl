@@ -27,18 +27,18 @@ init_fields(This) ->
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        put({This, current}, (get({HashMap, '$class'})):get(HashMap, "current")),
-        put({This, total}, (get({HashMap, '$class'})):get(HashMap, "total")).
+        erlang:put({This, current}, (erlang:get({HashMap, '$class'})):get(HashMap, "current")),
+        erlang:put({This, total}, (erlang:get({HashMap, '$class'})):get(HashMap, "total")).
 
 getCurrent(This) ->
-        get({This, current}).
+        erlang:get({This, current}).
 
 getTotal(This) ->
-        get({This, total}).
+        erlang:get({This, total}).
 

@@ -26,38 +26,38 @@ init_fields(This) ->
 new(InitTotal) when is_integer(InitTotal) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, InitTotal),
     This.
 
 '$init'(This, InitTotal) when is_integer(InitTotal) ->
     init_fields(This),
-        put({This, initTotal}, InitTotal),
-        (get({This, '$class'})):init(This).
+        erlang:put({This, initTotal}, InitTotal),
+        (erlang:get({This, '$class'})):init(This).
 
 init(This) ->
-        (get({This, '$class'})):setTotal(This, get({This, initTotal})).
+        (erlang:get({This, '$class'})):setTotal(This, erlang:get({This, initTotal})).
 
 add(This, Value) when is_integer(Value) ->
         Max = 'Integer':'MAX_VALUE'(),
-        case (((get({This, '$class'})):getTotal(This) + Value) > Max) of
+        case (((erlang:get({This, '$class'})):getTotal(This) + Value) > Max) of
             true ->
-            (get({This, '$class'})):setTotal(This, Max);
+            (erlang:get({This, '$class'})):setTotal(This, Max);
             false ->
-            (get({This, '$class'})):setTotal(This, ((get({This, '$class'})):getTotal(This) + Value))
+            (erlang:get({This, '$class'})):setTotal(This, ((erlang:get({This, '$class'})):getTotal(This) + Value))
         end.
 
 remove(This, Value) when is_integer(Value) ->
-        case (((get({This, '$class'})):getTotal(This) - Value) < 0) of
+        case (((erlang:get({This, '$class'})):getTotal(This) - Value) < 0) of
             true ->
-            (get({This, '$class'})):setTotal(This, 0);
+            (erlang:get({This, '$class'})):setTotal(This, 0);
             false ->
-            (get({This, '$class'})):setTotal(This, ((get({This, '$class'})):getTotal(This) - Value))
+            (erlang:get({This, '$class'})):setTotal(This, ((erlang:get({This, '$class'})):getTotal(This) - Value))
         end.
 
 getTotal(This) ->
-        get({This, total}).
+        erlang:get({This, total}).
 
 setTotal(This, Total) when is_integer(Total) ->
-        put({This, total}, Total).
+        erlang:put({This, total}, Total).
 

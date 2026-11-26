@@ -32,18 +32,18 @@ init_fields(This) ->
 new(CurrentPoints, BasicColor, Dx, Dy, AnimationBehavior) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CurrentPoints, BasicColor, Dx, Dy, AnimationBehavior),
     This.
 
 '$init'(This, CurrentPoints, BasicColor, Dx, Dy, AnimationBehavior) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined), is_integer(Dx), is_integer(Dy) ->
         'VectorAnimation':'$init'(This, CurrentPoints, BasicColor, AnimationBehavior),
         init_fields(This),
-        put({This, dx}, Dx),
-        put({This, dy}, Dy).
+        erlang:put({This, dx}, Dx),
+        erlang:put({This, dy}, Dy).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'VectorAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy})));
+        'VectorAnimation':paintXY(This, Graphics, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy})));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'VectorAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

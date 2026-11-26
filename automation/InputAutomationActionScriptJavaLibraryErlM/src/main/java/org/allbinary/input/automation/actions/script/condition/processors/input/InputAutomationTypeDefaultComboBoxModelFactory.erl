@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,11 +38,11 @@ new() ->
 % throws Exception
 getInstance() ->
         DefaultComboBoxModel = 'DefaultComboBoxModel':new(),
-        Set = (fun(Target_N65755) -> (get({Target_N65755, '$class'})):keySet(Target_N65755) end)((fun(Target_N65762) -> (get({Target_N65762, '$class'})):get(Target_N65762) end)('InputRobotFactory':getInstance())),
-        NameArray = (get({Set, '$class'})):toArray(Set),
+        Set = (fun(Target_N65755) -> (erlang:get({Target_N65755, '$class'})):keySet(Target_N65755) end)((fun(Target_N65762) -> (erlang:get({Target_N65762, '$class'})):get(Target_N65762) end)('InputRobotFactory':getInstance())),
+        NameArray = (erlang:get({Set, '$class'})):toArray(Set),
         Size = array:size(NameArray),
         lists:foreach(fun(Index) ->
-            (get({DefaultComboBoxModel, '$class'})):addElement(DefaultComboBoxModel, array:get(Index, NameArray))
+            (erlang:get({DefaultComboBoxModel, '$class'})):addElement(DefaultComboBoxModel, array:get(Index, NameArray))
         end, lists:seq(0, Size - 1)),
         DefaultComboBoxModel.
 

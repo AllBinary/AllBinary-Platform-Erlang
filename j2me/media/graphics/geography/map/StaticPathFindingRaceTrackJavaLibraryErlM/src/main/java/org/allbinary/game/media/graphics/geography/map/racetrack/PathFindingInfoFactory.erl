@@ -30,7 +30,7 @@
     apply('BasePathFindingInfoFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'PathFindingInfoFactory':new()),
+    erlang:put({?MODULE, instance}, 'PathFindingInfoFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -38,12 +38,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PathFindingInfoFactory', instance)).
+        erlang:get(allbinary_java:static_key('PathFindingInfoFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -55,10 +55,10 @@ new() ->
 % throws Exception
 getInstancePathFindingInfo(This, GeographicMapInterface, GraphArray) when (is_tuple(GraphArray) orelse GraphArray =:= undefined) ->
         CommonStrings = 'CommonStrings':getInstance(),
-        'PreLogUtil':put(get({CommonStrings, 'START'}), This, get({CommonStrings, 'GET_INSTANCE'})),
+        'PreLogUtil':put(erlang:get({CommonStrings, 'START'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'})),
         PathFindingInfo = 'PathFindingInfo':new('PathFindingNodeCostInfoFactoryBase':new(), 'BasicArrayListS':new(1), 'BasicArrayListS':new(1)),
-        (fun(Target_N66261) -> (get({Target_N66261, '$class'})):init(Target_N66261) end)('RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance()),
-        (get({This, '$class'})):init(This, GeographicMapInterface, PathFindingInfo, GraphArray),
+        (fun(Target_N66261) -> (erlang:get({Target_N66261, '$class'})):init(Target_N66261) end)('RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance()),
+        (erlang:get({This, '$class'})):init(This, GeographicMapInterface, PathFindingInfo, GraphArray),
         PathFindingInfo;
 getInstancePathFindingInfo(This, Argument1, Argument2) ->
     'BasePathFindingInfoFactory':getInstancePathFindingInfo(This, Argument1, Argument2).

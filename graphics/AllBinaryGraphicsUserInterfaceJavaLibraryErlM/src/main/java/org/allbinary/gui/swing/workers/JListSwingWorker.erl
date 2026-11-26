@@ -33,31 +33,31 @@ init_fields(This) ->
 new(JList, ListModel) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, JList, ListModel),
     This.
 
 '$init'(This, JList, ListModel) ->
     'SwingWorker':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setJList(This, JList),
-        (get({This, '$class'})):setListModel(This, ListModel).
+        (erlang:get({This, '$class'})):setJList(This, JList),
+        (erlang:get({This, '$class'})):setListModel(This, ListModel).
 
 doInBackground(This) ->
         undefined.
 
 done(This) ->
-        (fun(Target_N65864) -> (get({Target_N65864, '$class'})):setModel(Target_N65864, (get({This, '$class'})):getListModel(This)) end)((get({This, '$class'})):getJList(This)).
+        (fun(Target_N65864) -> (erlang:get({Target_N65864, '$class'})):setModel(Target_N65864, (erlang:get({This, '$class'})):getListModel(This)) end)((erlang:get({This, '$class'})):getJList(This)).
 
 getJList(This) ->
-        get({This, jList}).
+        erlang:get({This, jList}).
 
 setJList(This, JList) ->
-        put({This, jList}, JList).
+        erlang:put({This, jList}, JList).
 
 getListModel(This) ->
-        get({This, listModel}).
+        erlang:get({This, listModel}).
 
 setListModel(This, ListModel) ->
-        put({This, listModel}, ListModel).
+        erlang:put({This, listModel}, ListModel).
 

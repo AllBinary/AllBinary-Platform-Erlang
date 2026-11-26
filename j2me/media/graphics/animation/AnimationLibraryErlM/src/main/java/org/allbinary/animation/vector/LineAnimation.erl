@@ -31,50 +31,50 @@
     apply('Animation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, newLine}, array:new(2, {default, array:new(2, {default, 0})})),
-    put({This, tempLine}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'})),
-    put({This, line}, array:new(2, {default, array:new(2, {default, 0})})),
+    erlang:put({This, newLine}, array:new(2, {default, array:new(2, {default, 0})})),
+    erlang:put({This, tempLine}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'})),
+    erlang:put({This, line}, array:new(2, {default, array:new(2, {default, 0})})),
     ok.
 
 
 new(BasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),
     This.
 
 '$init'(This, BasicColor) ->
     'Animation':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setBasicColorP(This, BasicColor).
+        (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor).
 
 init(This, X, Y) when is_integer(X), is_integer(Y) ->
-        put({This, newLine}, array:set(0, array:set(0, X, array:get(0, get({This, newLine}))), get({This, newLine}))),
-        put({This, newLine}, array:set(0, array:set(1, Y, array:get(0, get({This, newLine}))), get({This, newLine}))),
-        put({This, newLine}, array:set(1, array:set(0, X, array:get(1, get({This, newLine}))), get({This, newLine}))),
-        put({This, newLine}, array:set(1, array:set(1, Y, array:get(1, get({This, newLine}))), get({This, newLine}))),
-        put({This, tempLine}, get({This, line})),
-        put({This, line}, get({This, newLine})),
-        put({This, newLine}, get({This, tempLine}));
+        erlang:put({This, newLine}, array:set(0, array:set(0, X, array:get(0, erlang:get({This, newLine}))), erlang:get({This, newLine}))),
+        erlang:put({This, newLine}, array:set(0, array:set(1, Y, array:get(0, erlang:get({This, newLine}))), erlang:get({This, newLine}))),
+        erlang:put({This, newLine}, array:set(1, array:set(0, X, array:get(1, erlang:get({This, newLine}))), erlang:get({This, newLine}))),
+        erlang:put({This, newLine}, array:set(1, array:set(1, Y, array:get(1, erlang:get({This, newLine}))), erlang:get({This, newLine}))),
+        erlang:put({This, tempLine}, erlang:get({This, line})),
+        erlang:put({This, line}, erlang:get({This, newLine})),
+        erlang:put({This, newLine}, erlang:get({This, tempLine}));
 init(This, Argument1, Argument2) ->
     'Animation':init(This, Argument1, Argument2).
 
 setPosition(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        put({This, newLine}, array:set(0, array:set(0, array:get(0, array:get(1, get({This, line}))), array:get(0, get({This, newLine}))), get({This, newLine}))),
-        put({This, newLine}, array:set(0, array:set(1, array:get(1, array:get(1, get({This, line}))), array:get(0, get({This, newLine}))), get({This, newLine}))),
-        put({This, newLine}, array:set(1, array:set(0, X, array:get(1, get({This, newLine}))), get({This, newLine}))),
-        put({This, newLine}, array:set(1, array:set(1, Y, array:get(1, get({This, newLine}))), get({This, newLine}))),
-        put({This, tempLine}, get({This, line})),
-        put({This, line}, get({This, newLine})),
-        put({This, newLine}, get({This, tempLine}));
+        erlang:put({This, newLine}, array:set(0, array:set(0, array:get(0, array:get(1, erlang:get({This, line}))), array:get(0, erlang:get({This, newLine}))), erlang:get({This, newLine}))),
+        erlang:put({This, newLine}, array:set(0, array:set(1, array:get(1, array:get(1, erlang:get({This, line}))), array:get(0, erlang:get({This, newLine}))), erlang:get({This, newLine}))),
+        erlang:put({This, newLine}, array:set(1, array:set(0, X, array:get(1, erlang:get({This, newLine}))), erlang:get({This, newLine}))),
+        erlang:put({This, newLine}, array:set(1, array:set(1, Y, array:get(1, erlang:get({This, newLine}))), erlang:get({This, newLine}))),
+        erlang:put({This, tempLine}, erlang:get({This, line})),
+        erlang:put({This, line}, erlang:get({This, newLine})),
+        erlang:put({This, newLine}, erlang:get({This, tempLine}));
 setPosition(This, Argument1, Argument2, Argument3) ->
     'Animation':setPosition(This, Argument1, Argument2, Argument3).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        CurrentLine = get({This, line}),
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):drawLine(Graphics, array:get(0, array:get(0, CurrentLine)), array:get(1, array:get(0, CurrentLine)), array:get(0, array:get(1, CurrentLine)), array:get(1, array:get(1, CurrentLine)));
+        CurrentLine = erlang:get({This, line}),
+        (fun(Target_N66797) -> (erlang:get({Target_N66797, '$class'})):setBasicColorP3(Target_N66797, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This), (erlang:get({This, '$class'})):getColor(This)) end)(erlang:get({This, basicSetColorUtil})),
+        (erlang:get({Graphics, '$class'})):drawLine(Graphics, array:get(0, array:get(0, CurrentLine)), array:get(1, array:get(0, CurrentLine)), array:get(0, array:get(1, CurrentLine)), array:get(1, array:get(1, CurrentLine)));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'Animation':paintXY(This, Argument1, Argument2, Argument3).
 

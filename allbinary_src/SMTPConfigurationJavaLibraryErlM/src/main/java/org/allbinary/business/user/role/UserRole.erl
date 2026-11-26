@@ -30,28 +30,28 @@ init_fields(This) ->
 new(ABasicUserRole, AUserFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ABasicUserRole, AUserFactoryInterface),
     This.
 
 '$init'(This, ABasicUserRole, AUserFactoryInterface) ->
     init_fields(This),
-        put({This, basicUserRole}, ABasicUserRole),
-        put({This, userFactoryInterface}, AUserFactoryInterface).
+        erlang:put({This, basicUserRole}, ABasicUserRole),
+        erlang:put({This, userFactoryInterface}, AUserFactoryInterface).
 
 toString(This) ->
-        (get({get({This, basicUserRole}), '$class'})):toString(get({This, basicUserRole})).
+        (fun(Target_N65835) -> (erlang:get({Target_N65835, '$class'})):toString(Target_N65835) end)(erlang:get({This, basicUserRole})).
 
 getBasicUserRole(This) ->
-        get({This, basicUserRole}).
+        erlang:get({This, basicUserRole}).
 
 % throws Exception
 getUserFactory(This) ->
-        get({This, userFactoryInterface}).
+        erlang:get({This, userFactoryInterface}).
 
 getSessionTimeout(This) ->
-        (get({get({This, basicUserRole}), '$class'})):getSessionTimeout(get({This, basicUserRole})).
+        (fun(Target_N65989) -> (erlang:get({Target_N65989, '$class'})):getSessionTimeout(Target_N65989) end)(erlang:get({This, basicUserRole})).
 
 getSessionInactivityTimeout(This) ->
-        (get({get({This, basicUserRole}), '$class'})):getSessionInactivityTimeout(get({This, basicUserRole})).
+        (fun(Target_N66038) -> (erlang:get({Target_N66038, '$class'})):getSessionInactivityTimeout(Target_N66038) end)(erlang:get({This, basicUserRole})).
 

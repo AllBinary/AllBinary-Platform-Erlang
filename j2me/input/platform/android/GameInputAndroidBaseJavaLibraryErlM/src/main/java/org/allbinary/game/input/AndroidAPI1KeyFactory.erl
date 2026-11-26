@@ -11,7 +11,7 @@
     apply('AndroidKeyFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -19,17 +19,17 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('AndroidAPI1KeyFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('AndroidAPI1KeyFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('AndroidAPI1KeyFactory', instance), 'AndroidAPI1KeyFactory':new());
+            erlang:put(allbinary_java:static_key('AndroidAPI1KeyFactory', instance), 'AndroidAPI1KeyFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('AndroidAPI1KeyFactory', instance)).
+        erlang:get(allbinary_java:static_key('AndroidAPI1KeyFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

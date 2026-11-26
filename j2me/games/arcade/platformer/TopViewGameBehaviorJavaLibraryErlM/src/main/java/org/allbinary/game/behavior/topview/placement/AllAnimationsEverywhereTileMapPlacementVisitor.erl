@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,17 +38,18 @@ new() ->
 
 
 visit(This, LastMap, MapData) when (is_tuple(MapData) orelse MapData =:= undefined) ->
-        Size = array:size(MapData),
-        Size2 = (array:size(array:get(0, MapData)) - 7),
+        erlang:put({local, ?MODULE, 'N65633', mapData}, MapData),
+        Size = array:size(erlang:get({local, ?MODULE, 'N65633', mapData})),
+        Size2 = (array:size(array:get(0, erlang:get({local, ?MODULE, 'N65633', mapData}))) - 7),
         lists:foreach(fun(Index) ->
             lists:foreach(fun(Index2) ->
-                array:set(Index, array:set(Index2, 1, array:get(Index, MapData)), MapData),
-                array:set(Index, array:set((Index2 + 1), 17, array:get(Index, MapData)), MapData),
-                array:set(Index, array:set((Index2 + 2), 33, array:get(Index, MapData)), MapData),
-                array:set(Index, array:set((Index2 + 3), 49, array:get(Index, MapData)), MapData),
-                array:set(Index, array:set((Index2 + 4), 65, array:get(Index, MapData)), MapData),
-                array:set(Index, array:set((Index2 + 5), 81, array:get(Index, MapData)), MapData),
-                array:set(Index, array:set((Index2 + 6), 97, array:get(Index, MapData)), MapData)
+                erlang:put({local, ?MODULE, 'N65633', mapData}, array:set(Index, array:set(Index2, 1, array:get(Index, erlang:get({local, ?MODULE, 'N65633', mapData}))), erlang:get({local, ?MODULE, 'N65633', mapData}))),
+                erlang:put({local, ?MODULE, 'N65633', mapData}, array:set(Index, array:set((Index2 + 1), 17, array:get(Index, erlang:get({local, ?MODULE, 'N65633', mapData}))), erlang:get({local, ?MODULE, 'N65633', mapData}))),
+                erlang:put({local, ?MODULE, 'N65633', mapData}, array:set(Index, array:set((Index2 + 2), 33, array:get(Index, erlang:get({local, ?MODULE, 'N65633', mapData}))), erlang:get({local, ?MODULE, 'N65633', mapData}))),
+                erlang:put({local, ?MODULE, 'N65633', mapData}, array:set(Index, array:set((Index2 + 3), 49, array:get(Index, erlang:get({local, ?MODULE, 'N65633', mapData}))), erlang:get({local, ?MODULE, 'N65633', mapData}))),
+                erlang:put({local, ?MODULE, 'N65633', mapData}, array:set(Index, array:set((Index2 + 4), 65, array:get(Index, erlang:get({local, ?MODULE, 'N65633', mapData}))), erlang:get({local, ?MODULE, 'N65633', mapData}))),
+                erlang:put({local, ?MODULE, 'N65633', mapData}, array:set(Index, array:set((Index2 + 5), 81, array:get(Index, erlang:get({local, ?MODULE, 'N65633', mapData}))), erlang:get({local, ?MODULE, 'N65633', mapData}))),
+                erlang:put({local, ?MODULE, 'N65633', mapData}, array:set(Index, array:set((Index2 + 6), 97, array:get(Index, erlang:get({local, ?MODULE, 'N65633', mapData}))), erlang:get({local, ?MODULE, 'N65633', mapData})))
             end, lists:seq(0, Size2 - 1, 7))
         end, lists:seq(0, Size - 1));
 visit(This, Argument1, Argument2) ->

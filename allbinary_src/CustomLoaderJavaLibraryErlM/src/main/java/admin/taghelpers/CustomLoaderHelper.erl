@@ -26,15 +26,15 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
@@ -45,7 +45,7 @@ new(HashMap, PageContext) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -67,12 +67,12 @@ getWebappPath(This) ->
 setWebappPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
             UrlGlobals = 'AppUrlGlobals':new(),
-            (get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, Path),
+            (erlang:get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, Path),
             'URLGLOBALS':init(UrlGlobals)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66237) -> (get({Target_N66237, '$class'})):contains(Target_N66237, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66237) -> (erlang:get({Target_N66237, '$class'})):contains(Target_N66237, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setWebappPath()", E);
+                (fun(Target_N66296) -> (erlang:get({Target_N66296, '$class'})):put(Target_N66296, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "setWebappPath()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end.

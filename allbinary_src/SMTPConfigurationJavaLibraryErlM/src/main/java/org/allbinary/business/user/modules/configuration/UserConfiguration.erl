@@ -35,44 +35,44 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, userEmailConfigurationInterface}, 'UserEmailConfiguration':new()),
-        put({This, timeCreated}, 'TimeCreated':new(0)),
-        put({This, timeLastModified}, 'TimeLastModified':new(0)).
+        erlang:put({This, userEmailConfigurationInterface}, 'UserEmailConfiguration':new()),
+        erlang:put({This, timeCreated}, 'TimeCreated':new(0)),
+        erlang:put({This, timeLastModified}, 'TimeLastModified':new(0)).
 
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        put({This, userEmailConfigurationInterface}, 'UserEmailConfiguration':new(HashMap)),
-        put({This, timeCreated}, 'TimeCreated':new((get({HashMap, '$class'})):get(HashMap, get({'EntryData':getInstance(), 'TIMECREATED'})))),
-        put({This, timeLastModified}, 'TimeLastModified':new((get({HashMap, '$class'})):get(HashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'})))).
+        erlang:put({This, userEmailConfigurationInterface}, 'UserEmailConfiguration':new(HashMap)),
+        erlang:put({This, timeCreated}, 'TimeCreated':new((erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'EntryData':getInstance(), 'TIMECREATED'})))),
+        erlang:put({This, timeLastModified}, 'TimeLastModified':new((erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'})))).
 
 getUserEmailConfigurationInterface(This) ->
-        get({This, userEmailConfigurationInterface}).
+        erlang:get({This, userEmailConfigurationInterface}).
 
 setUserEmailConfigurationInterface(This, UserEmailConfigurationInterface) ->
-        put({This, userEmailConfigurationInterface}, UserEmailConfigurationInterface).
+        erlang:put({This, userEmailConfigurationInterface}, UserEmailConfigurationInterface).
 
 getTimeCreated(This) ->
-        get({This, timeCreated}).
+        erlang:get({This, timeCreated}).
 
 getTimeLastModified(This) ->
-        get({This, timeLastModified}).
+        erlang:get({This, timeLastModified}).
 
 setTimeCreated(This, TimeCreated) ->
-        put({This, timeCreated}, TimeCreated).
+        erlang:put({This, timeCreated}, TimeCreated).
 
 setTimeLastModified(This, TimeLastModified) ->
-        put({This, timeLastModified}, TimeLastModified).
+        erlang:put({This, timeLastModified}, TimeLastModified).
 

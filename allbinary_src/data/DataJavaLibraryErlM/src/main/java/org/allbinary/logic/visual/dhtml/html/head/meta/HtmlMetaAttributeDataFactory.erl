@@ -18,23 +18,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HtmlMetaAttributeDataFactory':new()),
+    erlang:put({?MODULE, instance}, 'HtmlMetaAttributeDataFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, 'HtmlMetaAttributeData':new(0, "HTMLMETA_ATTRIBUTE_NAME")),
-    put({This, 'HTTP_EQUIV'}, 'HtmlMetaAttributeData':new(1, "HTMLMETA_ATTRIBUTE_HTTPEQUIV")),
-    put({This, 'CONTENT'}, 'HtmlMetaAttributeData':new(2, "HTMLMETA_ATTRIBUTE_CONTENT")),
+    erlang:put({This, 'NAME'}, 'HtmlMetaAttributeData':new(0, "HTMLMETA_ATTRIBUTE_NAME")),
+    erlang:put({This, 'HTTP_EQUIV'}, 'HtmlMetaAttributeData':new(1, "HTMLMETA_ATTRIBUTE_HTTPEQUIV")),
+    erlang:put({This, 'CONTENT'}, 'HtmlMetaAttributeData':new(2, "HTMLMETA_ATTRIBUTE_CONTENT")),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HtmlMetaAttributeDataFactory', instance)).
+        erlang:get(allbinary_java:static_key('HtmlMetaAttributeDataFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

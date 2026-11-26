@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -34,11 +34,11 @@ new() ->
         ok.
 
 convertNull(Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({local, value}, Value),
-        case (get({local, value}) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N65636', value}, Value),
+        case (erlang:get({local, ?MODULE, 'N65636', value}) =:= undefined) of
             true ->
-            put({local, value}, get({'StringUtil':getInstance(), 'NULL_STRING'}));
+            erlang:put({local, ?MODULE, 'N65636', value}, erlang:get({'StringUtil':getInstance(), 'NULL_STRING'}));
             false -> ok
         end,
-        get({local, value}).
+        erlang:get({local, ?MODULE, 'N65636', value}).
 

@@ -12,35 +12,35 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, androidMediaPlayerWrapper}, get(allbinary_java:static_key('AndroidMediaPlayerWrapper', 'NULL_ANDROID_MEDIA_PLAYER_WRAPPER'))),
-    put({This, mOnBufferingUpdateListener}, 'AndroidMediaPlayerOnBufferingUpdateListener':new(This)),
-    put({This, mOnPreparedListener}, 'AndroidMediaPlayerOnPreparedListener':new(This)),
-    put({This, mOnErrorListener}, 'AndroidMediaPlayerOnErrorListener':new(This)),
-    put({This, mOnCompletionListener}, 'AndroidMediaPlayerOnCompletionListener':new(This)),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, androidMediaPlayerWrapper}, erlang:get(allbinary_java:static_key('AndroidMediaPlayerWrapper', 'NULL_ANDROID_MEDIA_PLAYER_WRAPPER'))),
+    erlang:put({This, mOnBufferingUpdateListener}, 'AndroidMediaPlayerOnBufferingUpdateListener':new(This)),
+    erlang:put({This, mOnPreparedListener}, 'AndroidMediaPlayerOnPreparedListener':new(This)),
+    erlang:put({This, mOnErrorListener}, 'AndroidMediaPlayerOnErrorListener':new(This)),
+    erlang:put({This, mOnCompletionListener}, 'AndroidMediaPlayerOnCompletionListener':new(This)),
     ok.
 
 
 new(AndroidMediaPlayerWrapper) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AndroidMediaPlayerWrapper),
     This.
 
 '$init'(This, AndroidMediaPlayerWrapper) ->
     init_fields(This),
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            put({This, androidMediaPlayerWrapper}, AndroidMediaPlayerWrapper),
-            MediaPlayer = (get({AndroidMediaPlayerWrapper, '$class'})):getMediaPlayer(AndroidMediaPlayerWrapper),
-            (get({MediaPlayer, '$class'})):setOnCompletionListener(MediaPlayer, get({This, mOnCompletionListener})),
-            (get({MediaPlayer, '$class'})):setOnBufferingUpdateListener(MediaPlayer, get({This, mOnBufferingUpdateListener})),
-            (get({MediaPlayer, '$class'})):setOnPreparedListener(MediaPlayer, get({This, mOnPreparedListener})),
-            (get({MediaPlayer, '$class'})):setOnErrorListener(MediaPlayer, get({This, mOnErrorListener}))
+            (fun(Target_N65904) -> (erlang:get({Target_N65904, '$class'})):putF(Target_N65904, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+            erlang:put({This, androidMediaPlayerWrapper}, AndroidMediaPlayerWrapper),
+            MediaPlayer = (erlang:get({AndroidMediaPlayerWrapper, '$class'})):getMediaPlayer(AndroidMediaPlayerWrapper),
+            (erlang:get({MediaPlayer, '$class'})):setOnCompletionListener(MediaPlayer, erlang:get({This, mOnCompletionListener})),
+            (erlang:get({MediaPlayer, '$class'})):setOnBufferingUpdateListener(MediaPlayer, erlang:get({This, mOnBufferingUpdateListener})),
+            (erlang:get({MediaPlayer, '$class'})):setOnPreparedListener(MediaPlayer, erlang:get({This, mOnPreparedListener})),
+            (erlang:get({MediaPlayer, '$class'})):setOnErrorListener(MediaPlayer, erlang:get({This, mOnErrorListener}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
+            (fun(Target_N66197) -> (erlang:get({Target_N66197, '$class'})):put(Target_N66197, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 % Java nested class MediaPlayerOnBufferingUpdateListener: move it to its own module 'MediaPlayerOnBufferingUpdateListener'
 % Java nested class MediaPlayerOnPreparedListener: move it to its own module 'MediaPlayerOnPreparedListener'

@@ -19,30 +19,30 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, index}, 0),
-    put({This, 'NO_GAME_STATE'}, (get({This, '$class'})):createGameState(This, "NO_GAME_STATE")),
-    put({This, 'PLAYING_GAME_STATE'}, (get({This, '$class'})):createGameState(This, "PLAYING_GAME_STATE")),
-    put({This, 'SHOW_END_RESULT_GAME_STATE'}, (get({This, '$class'})):createGameState(This, "SHOW_END_RESULT_GAME_STATE")),
-    put({This, 'SHOW_HIGH_SCORE_GAME_STATE'}, (get({This, '$class'})):createGameState(This, "SHOW_HIGH_SCORE_GAME_STATE")),
+    erlang:put({This, index}, 0),
+    erlang:put({This, 'NO_GAME_STATE'}, (erlang:get({This, '$class'})):createGameState(This, "NO_GAME_STATE")),
+    erlang:put({This, 'PLAYING_GAME_STATE'}, (erlang:get({This, '$class'})):createGameState(This, "PLAYING_GAME_STATE")),
+    erlang:put({This, 'SHOW_END_RESULT_GAME_STATE'}, (erlang:get({This, '$class'})):createGameState(This, "SHOW_END_RESULT_GAME_STATE")),
+    erlang:put({This, 'SHOW_HIGH_SCORE_GAME_STATE'}, (erlang:get({This, '$class'})):createGameState(This, "SHOW_HIGH_SCORE_GAME_STATE")),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('GameStateFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('GameStateFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('GameStateFactory', instance), 'GameStateFactory':new());
+            erlang:put(allbinary_java:static_key('GameStateFactory', instance), 'GameStateFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('GameStateFactory', instance)).
+        erlang:get(allbinary_java:static_key('GameStateFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,5 +51,5 @@ new() ->
         ok.
 
 createGameState(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'GameState':new(Name, allbinary_java:first(get({This, index}), put({This, index}, get({This, index}) + 1))).
+        'GameState':new(Name, allbinary_java:first(erlang:get({This, index}), erlang:put({This, index}, erlang:get({This, index}) + 1))).
 

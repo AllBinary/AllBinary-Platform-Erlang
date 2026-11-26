@@ -18,15 +18,15 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SHIPPINGMETHODSORDERSUMMARIES'}, "SHIPPINGMETHODS_ORDERSUMMARIES"),
-    put({?MODULE, 'SHIPPINGMETHODORDERSUMMARY'}, "SHIPPINGMETHOD_ORDERSUMMARY"),
-    put({?MODULE, 'SHIPPINGMETHODS'}, "SHIPPINGMETHODS"),
-    put({?MODULE, 'NAME'}, "SHIPPINGMETHODS_NAME"),
-    put({?MODULE, 'SHIPPINGCOST'}, "SHIPPINGMETHOD_SHIPPINGCOST"),
-    put({?MODULE, 'TAXRATE'}, "SHIPPINGMETHOD_TAXRATE"),
-    put({?MODULE, 'SUBTOTAL'}, "SHIPPINGMETHOD_SUBTOTAL"),
-    put({?MODULE, 'TAX'}, "SHIPPINGMETHOD_TAX"),
-    put({?MODULE, 'TOTAL'}, "SHIPPINGMETHOD_TOTAL"),
+    erlang:put({?MODULE, 'SHIPPINGMETHODSORDERSUMMARIES'}, "SHIPPINGMETHODS_ORDERSUMMARIES"),
+    erlang:put({?MODULE, 'SHIPPINGMETHODORDERSUMMARY'}, "SHIPPINGMETHOD_ORDERSUMMARY"),
+    erlang:put({?MODULE, 'SHIPPINGMETHODS'}, "SHIPPINGMETHODS"),
+    erlang:put({?MODULE, 'NAME'}, "SHIPPINGMETHODS_NAME"),
+    erlang:put({?MODULE, 'SHIPPINGCOST'}, "SHIPPINGMETHOD_SHIPPINGCOST"),
+    erlang:put({?MODULE, 'TAXRATE'}, "SHIPPINGMETHOD_TAXRATE"),
+    erlang:put({?MODULE, 'SUBTOTAL'}, "SHIPPINGMETHOD_SUBTOTAL"),
+    erlang:put({?MODULE, 'TAX'}, "SHIPPINGMETHOD_TAX"),
+    erlang:put({?MODULE, 'TOTAL'}, "SHIPPINGMETHOD_TOTAL"),
     ok.
 
 init_fields(This) ->
@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

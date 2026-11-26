@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GameKeyUtil':new()),
+    erlang:put({?MODULE, instance}, 'GameKeyUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,7 +38,7 @@ new() ->
 
 isDirectionKey(This, Key) when is_integer(Key) ->
         try
-        case ((((Key =:= get(allbinary_java:static_key('Canvas', 'UP'))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'DOWN')))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'LEFT')))) orelse (Key =:= get(allbinary_java:static_key('Canvas', 'RIGHT')))) of
+        case ((((Key =:= erlang:get(allbinary_java:static_key('Canvas', 'UP'))) orelse (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'DOWN')))) orelse (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'LEFT')))) orelse (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')))) of
             true ->
             throw({'$return', true});
             false ->
@@ -47,5 +47,5 @@ isDirectionKey(This, Key) when is_integer(Key) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getInstance() ->
-        get(allbinary_java:static_key('GameKeyUtil', instance)).
+        erlang:get(allbinary_java:static_key('GameKeyUtil', instance)).
 

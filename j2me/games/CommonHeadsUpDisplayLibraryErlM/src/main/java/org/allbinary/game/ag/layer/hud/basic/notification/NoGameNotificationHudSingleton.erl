@@ -22,22 +22,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'NoGameNotificationHudSingleton':new()),
+    erlang:put({?MODULE, instance}, 'NoGameNotificationHudSingleton':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, gameNotificationHud}, get(allbinary_java:static_key('GameNotificationHud', 'NULL_GAME_NOTIFICATION'))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, gameNotificationHud}, erlang:get(allbinary_java:static_key('GameNotificationHud', 'NULL_GAME_NOTIFICATION'))),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NoGameNotificationHudSingleton', instance)).
+        erlang:get(allbinary_java:static_key('NoGameNotificationHudSingleton', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,12 +45,12 @@ new() ->
     init_fields(This),
         try
             BasicHudFactory = 'BasicHudFactory':getInstance(),
-            put({This, gameNotificationHud}, 'NoGameGameNotificationHud':new())
+            erlang:put({This, gameNotificationHud}, 'NoGameGameNotificationHud':new())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'CONSTRUCTOR'}), E)
+            (fun(Target_N66091) -> (erlang:get({Target_N66091, '$class'})):put(Target_N66091, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getGameNotificationHud(This) ->
-        get({This, gameNotificationHud}).
+        erlang:get({This, gameNotificationHud}).
 

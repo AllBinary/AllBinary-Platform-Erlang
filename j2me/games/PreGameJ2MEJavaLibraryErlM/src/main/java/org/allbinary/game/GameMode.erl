@@ -19,33 +19,33 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NONE'}, 'GameMode':new(get({'StringUtil':getInstance(), 'NULL_STRING'}))),
-    put({?MODULE, 'SERVER'}, 'GameMode':new("Server")),
-    put({?MODULE, 'CLIENT'}, 'GameMode':new("Client")),
+    erlang:put({?MODULE, 'NONE'}, 'GameMode':new(erlang:get({'StringUtil':getInstance(), 'NULL_STRING'}))),
+    erlang:put({?MODULE, 'SERVER'}, 'GameMode':new("Server")),
+    erlang:put({?MODULE, 'CLIENT'}, 'GameMode':new("Client")),
     ok.
 
 init_fields(This) ->
-    put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, name}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):setName(This, Name).
+        (erlang:get({This, '$class'})):setName(This, Name).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
+        erlang:put({This, name}, Name).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 toString(This) ->
-        (get({This, '$class'})):getName(This).
+        (erlang:get({This, '$class'})):getName(This).
 

@@ -19,31 +19,31 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HttpData':new()),
+    erlang:put({?MODULE, instance}, 'HttpData':new()),
     ok.
 
 init_fields(This) ->
     allbinary_java:init_field(This, 'EQUALS', undefined),
     allbinary_java:init_field(This, 'PARAM_SEP', undefined),
     allbinary_java:init_field(This, 'URL_PARAM_SEP', undefined),
-    put({This, 'URL_LABEL'}, "Url: "),
+    erlang:put({This, 'URL_LABEL'}, "Url: "),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HttpData', instance)).
+        erlang:get(allbinary_java:static_key('HttpData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         CommonSeps = 'CommonSeps':getInstance(),
-        put({This, 'EQUALS'}, get({CommonSeps, 'EQUALS'})),
-        put({This, 'PARAM_SEP'}, get({CommonSeps, 'AMPERSAND'})),
-        put({This, 'URL_PARAM_SEP'}, get({CommonSeps, 'QUESTION'})).
+        erlang:put({This, 'EQUALS'}, erlang:get({CommonSeps, 'EQUALS'})),
+        erlang:put({This, 'PARAM_SEP'}, erlang:get({CommonSeps, 'AMPERSAND'})),
+        erlang:put({This, 'URL_PARAM_SEP'}, erlang:get({CommonSeps, 'QUESTION'})).
 

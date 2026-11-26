@@ -18,29 +18,29 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'EntryData':new()),
+    erlang:put({?MODULE, instance}, 'EntryData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'ID'}, "ENTRY_ID"),
-    put({This, 'ENCRYPTION'}, "ENTRY_ENCRYPTION"),
-    put({This, 'TIMECREATED'}, "ENTRY_TIMECREATED"),
-    put({This, 'LASTMODIFIED'}, "ENTRY_LASTMODIFIED"),
-    put({This, 'DEFAULT'}, "ENTRY_DEFAULT"),
-    put({This, 'SPECIAL'}, "ENTRY_SPECIAL"),
-    put({This, 'ENABLE'}, "ENTRY_ENABLE"),
-    put({This, 'YES'}, "Yes"),
-    put({This, 'NO'}, "No"),
+    erlang:put({This, 'ID'}, "ENTRY_ID"),
+    erlang:put({This, 'ENCRYPTION'}, "ENTRY_ENCRYPTION"),
+    erlang:put({This, 'TIMECREATED'}, "ENTRY_TIMECREATED"),
+    erlang:put({This, 'LASTMODIFIED'}, "ENTRY_LASTMODIFIED"),
+    erlang:put({This, 'DEFAULT'}, "ENTRY_DEFAULT"),
+    erlang:put({This, 'SPECIAL'}, "ENTRY_SPECIAL"),
+    erlang:put({This, 'ENABLE'}, "ENTRY_ENABLE"),
+    erlang:put({This, 'YES'}, "Yes"),
+    erlang:put({This, 'NO'}, "No"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('EntryData', instance)).
+        erlang:get(allbinary_java:static_key('EntryData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

@@ -49,36 +49,36 @@
     apply('ImageCacheBase', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_IMAGE_CACHE'}, 'ImageCache':new()),
+    erlang:put({?MODULE, 'NULL_IMAGE_CACHE'}, 'ImageCache':new()),
     ok.
 
 init_fields(This) ->
-    put({This, tsUtil}, 'TsUtil':getInstance()),
-    put({This, concurrentImageLoadingProcessor}, 'ConcurrentImageLoadingProcessor':new(This)),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, resourceUtil}, 'ResourceUtil':getInstance()),
-    put({This, gameGlobalsFactory}, 'GameGlobalsFactory':getInstance()),
-    put({This, gdResources}, 'GDResources':getInstance()),
-    put({This, loadNowList}, 'BasicArrayListD':new()),
-    put({This, loadSoonList}, 'BasicArrayListD':new()),
-    put({This, loadList}, 'BasicArrayListD':new()),
-    put({This, loadAfterList}, 'BasicArrayListD':new()),
-    put({This, lock}, 'SynchObject':new()),
-    put({This, firstTime}, true),
-    put({This, totalLoaded}, 0),
-    put({This, progressEnded}, false),
-    put({This, hasAnyLazyAnimationFactories}, false),
-    put({This, processor}, 'FirstProcessor':new()),
-    put({This, endProcessor}, 'Processor':getInstance()),
-    put({This, 'LOAD_IMAGE_FOR_ANIMATION'}, "Load Image Animation"),
+    erlang:put({This, tsUtil}, 'TsUtil':getInstance()),
+    erlang:put({This, concurrentImageLoadingProcessor}, 'ConcurrentImageLoadingProcessor':new(This)),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonSeps}, 'CommonSeps':getInstance()),
+    erlang:put({This, resourceUtil}, 'ResourceUtil':getInstance()),
+    erlang:put({This, gameGlobalsFactory}, 'GameGlobalsFactory':getInstance()),
+    erlang:put({This, gdResources}, 'GDResources':getInstance()),
+    erlang:put({This, loadNowList}, 'BasicArrayListD':new()),
+    erlang:put({This, loadSoonList}, 'BasicArrayListD':new()),
+    erlang:put({This, loadList}, 'BasicArrayListD':new()),
+    erlang:put({This, loadAfterList}, 'BasicArrayListD':new()),
+    erlang:put({This, lock}, 'SynchObject':new()),
+    erlang:put({This, firstTime}, true),
+    erlang:put({This, totalLoaded}, 0),
+    erlang:put({This, progressEnded}, false),
+    erlang:put({This, hasAnyLazyAnimationFactories}, false),
+    erlang:put({This, processor}, 'FirstProcessor':new()),
+    erlang:put({This, endProcessor}, 'Processor':getInstance()),
+    erlang:put({This, 'LOAD_IMAGE_FOR_ANIMATION'}, "Load Image Animation"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -92,15 +92,15 @@ firstProcess(This) ->
         IsHTML = 'J2MEUtil':isHTML(),
         case IsHTML of
             true ->
-            put({This, processor}, 'Processor':getInstance()),
-            put({This, endProcessor}, 'HTMLEndProcessor':new());
+            erlang:put({This, processor}, 'Processor':getInstance()),
+            erlang:put({This, endProcessor}, 'HTMLEndProcessor':new());
             false ->
-            put({This, processor}, 'NotHTMLProcessor':new()),
-            put({This, endProcessor}, 'NotHTMLEndProcessor':new()),
+            erlang:put({This, processor}, 'NotHTMLProcessor':new()),
+            erlang:put({This, endProcessor}, 'NotHTMLEndProcessor':new()),
             try
-                (get({This, '$class'})):runTask(This)
+                (erlang:get({This, '$class'})):runTask(This)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({LogUtil, '$class'})):putF(LogUtil, get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'END_METHOD_NAME'}))
+                (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'END_METHOD_NAME'}))
             end
         end.
 
@@ -109,76 +109,76 @@ addListener(This, Renderer) ->
 
 % throws Exception
 waitForLoadNow(This) ->
-        case get({This, firstTime}) of
+        case erlang:get({This, firstTime}) of
             true ->
             AbToGBUtil = 'ABToGBUtil':getInstance(),
-            AbCanvas = get({AbToGBUtil, abCanvas}),
-            (fun Loop() -> case (((get({get({This, loadNowList}), '$class'})):isEmpty(get({This, loadNowList})) andalso (((not (get({AbCanvas, '$class'})):isInitialized(AbCanvas)) orelse (((get({AbCanvas, '$class'})):isInitialized(AbCanvas) andalso get({This, hasAnyLazyAnimationFactories})))))) andalso (not get({This, progressEnded}))) of true ->
+            AbCanvas = erlang:get({AbToGBUtil, abCanvas}),
+            (fun Loop() -> case (((fun(Target_N68533) -> (erlang:get({Target_N68533, '$class'})):isEmpty(Target_N68533) end)(erlang:get({This, loadNowList})) andalso (((not (erlang:get({AbCanvas, '$class'})):isInitialized(AbCanvas)) orelse (((erlang:get({AbCanvas, '$class'})):isInitialized(AbCanvas) andalso erlang:get({This, hasAnyLazyAnimationFactories})))))) andalso (not erlang:get({This, progressEnded}))) of true ->
                 timer:sleep(120),
                 Loop();
             false -> ok end end)(),
-            put({This, firstTime}, false);
+            erlang:put({This, firstTime}, false);
             false -> ok
         end.
 
 % throws Exception
 loadImageForAnimation(This) ->
         try
-        put({local, lazyImageRotationAnimation}, undefined),
+        erlang:put({local, ?MODULE, 'N68734', lazyImageRotationAnimation}, undefined),
         begin % synchronized
-            case (get({get({This, loadNowList}), '$class'})):isEmpty(get({This, loadNowList})) of
+            case (fun(Target_N68783) -> (erlang:get({Target_N68783, '$class'})):isEmpty(Target_N68783) end)(erlang:get({This, loadNowList})) of
                 true ->
-                (get({get({This, endProcessor}), '$class'})):process(get({This, endProcessor})),
-                case (get({get({This, loadSoonList}), '$class'})):isEmpty(get({This, loadSoonList})) of
+                (fun(Target_N68810) -> (erlang:get({Target_N68810, '$class'})):process(Target_N68810) end)(erlang:get({This, endProcessor})),
+                case (fun(Target_N68833) -> (erlang:get({Target_N68833, '$class'})):isEmpty(Target_N68833) end)(erlang:get({This, loadSoonList})) of
                     true ->
-                    case (get({get({This, loadAfterList}), '$class'})):isEmpty(get({This, loadAfterList})) of
+                    case (fun(Target_N68997) -> (erlang:get({Target_N68997, '$class'})):isEmpty(Target_N68997) end)(erlang:get({This, loadAfterList})) of
                         true ->
-                        case get({This, firstTime}) of
+                        case erlang:get({This, firstTime}) of
                             true ->
                             ok;
                             false ->
-                            case get({get({This, gameGlobalsFactory}), newCanvas}) of
+                            case erlang:get({erlang:get({This, gameGlobalsFactory}), newCanvas}) of
                             true ->
                             ok;
                             false ->
-                            (get({This, '$class'})):loadNextImage(This)
+                            (erlang:get({This, '$class'})):loadNextImage(This)
                         end
                         end,
                         throw({'$return', ok});
                         false ->
-                        put({local, lazyImageRotationAnimation}, (get({get({This, loadAfterList}), '$class'})):get(get({This, loadAfterList}), 0)),
-                        case (get({This, '$class'})):loadImageForLazyAnimation(This, get({local, lazyImageRotationAnimation})) of
+                        erlang:put({local, ?MODULE, 'N68734', lazyImageRotationAnimation}, (fun(Target_N69039) -> (erlang:get({Target_N69039, '$class'})):get(Target_N69039, 0) end)(erlang:get({This, loadAfterList}))),
+                        case (erlang:get({This, '$class'})):loadImageForLazyAnimation(This, erlang:get({local, ?MODULE, 'N68734', lazyImageRotationAnimation})) of
                             true ->
-                            (get({get({This, loadAfterList}), '$class'})):remove(get({This, loadAfterList}), get({local, lazyImageRotationAnimation}));
+                            (fun(Target_N69109) -> (erlang:get({Target_N69109, '$class'})):remove(Target_N69109, erlang:get({local, ?MODULE, 'N68734', lazyImageRotationAnimation})) end)(erlang:get({This, loadAfterList}));
                             false -> ok
                         end
                     end;
                     false ->
-                    put({local, lazyImageRotationAnimation}, (get({get({This, loadSoonList}), '$class'})):get(get({This, loadSoonList}), 0)),
-                    case (get({This, '$class'})):loadImageForLazyAnimation(This, get({local, lazyImageRotationAnimation})) of
+                    erlang:put({local, ?MODULE, 'N68734', lazyImageRotationAnimation}, (fun(Target_N68875) -> (erlang:get({Target_N68875, '$class'})):get(Target_N68875, 0) end)(erlang:get({This, loadSoonList}))),
+                    case (erlang:get({This, '$class'})):loadImageForLazyAnimation(This, erlang:get({local, ?MODULE, 'N68734', lazyImageRotationAnimation})) of
                         true ->
-                        (get({get({This, loadSoonList}), '$class'})):remove(get({This, loadSoonList}), get({local, lazyImageRotationAnimation}));
+                        (fun(Target_N68945) -> (erlang:get({Target_N68945, '$class'})):remove(Target_N68945, erlang:get({local, ?MODULE, 'N68734', lazyImageRotationAnimation})) end)(erlang:get({This, loadSoonList}));
                         false -> ok
                     end
                 end,
                 throw({'$return', ok});
                 false -> ok
             end,
-            put({local, lazyImageRotationAnimation}, (get({get({This, loadNowList}), '$class'})):get(get({This, loadNowList}), 0))
+            erlang:put({local, ?MODULE, 'N68734', lazyImageRotationAnimation}, (fun(Target_N69261) -> (erlang:get({Target_N69261, '$class'})):get(Target_N69261, 0) end)(erlang:get({This, loadNowList})))
         end,
-        case (get({This, '$class'})):loadImageForLazyAnimation(This, get({local, lazyImageRotationAnimation})) of
+        case (erlang:get({This, '$class'})):loadImageForLazyAnimation(This, erlang:get({local, ?MODULE, 'N68734', lazyImageRotationAnimation})) of
             true ->
             begin % synchronized
-                (get({get({This, loadNowList}), '$class'})):remove(get({This, loadNowList}), get({local, lazyImageRotationAnimation}))
+                (fun(Target_N69353) -> (erlang:get({Target_N69353, '$class'})):remove(Target_N69353, erlang:get({local, ?MODULE, 'N68734', lazyImageRotationAnimation})) end)(erlang:get({This, loadNowList}))
             end,
-            case (get({get({local, lazyImageRotationAnimation}), layoutIndex}) =/= 0) of
+            case (erlang:get({erlang:get({local, ?MODULE, 'N68734', lazyImageRotationAnimation}), layoutIndex}) =/= 0) of
                 true ->
-                List = (get({This, '$class'})):getAssociated(This, get({local, lazyImageRotationAnimation})),
+                List = (erlang:get({This, '$class'})):getAssociated(This, erlang:get({local, ?MODULE, 'N68734', lazyImageRotationAnimation})),
                 begin % synchronized
-                    Size = (get({List, '$class'})):size(List),
+                    Size = (erlang:get({List, '$class'})):size(List),
                     case (Size > 0) of
                         true ->
-                        (get({get({This, loadSoonList}), '$class'})):addAllList(get({This, loadSoonList}), List);
+                        (fun(Target_N69573) -> (erlang:get({Target_N69573, '$class'})):addAllList(Target_N69573, List) end)(erlang:get({This, loadSoonList}));
                         false -> ok
                     end
                 end;
@@ -186,13 +186,13 @@ loadImageForAnimation(This) ->
             end,
             ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
             IsHTML = 'J2MEUtil':isHTML(),
-            case ((get({get({This, loadNowList}), '$class'})):isEmpty(get({This, loadNowList})) andalso (((not IsHTML) orelse get({This, firstTime})))) of
+            case ((fun(Target_N69739) -> (erlang:get({Target_N69739, '$class'})):isEmpty(Target_N69739) end)(erlang:get({This, loadNowList})) andalso (((not IsHTML) orelse erlang:get({This, firstTime})))) of
                 true ->
-                (get({ProgressCanvas, '$class'})):endFromInitialLazyLoadingComplete(ProgressCanvas);
+                (erlang:get({ProgressCanvas, '$class'})):endFromInitialLazyLoadingComplete(ProgressCanvas);
                 false ->
-                case ((get({This, totalLoaded}) rem 10) =:= 0) of
+                case ((erlang:get({This, totalLoaded}) rem 10) =:= 0) of
                     true ->
-                    (get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 1, get({This, 'LOAD_IMAGE_FOR_ANIMATION'}));
+                    (erlang:get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 1, erlang:get({This, 'LOAD_IMAGE_FOR_ANIMATION'}));
                     false -> ok
                 end
             end;
@@ -202,37 +202,37 @@ loadImageForAnimation(This) ->
 
 % throws Exception
 loadImages(This) ->
-        (fun Loop() -> case ((not (get({get({This, loadList}), '$class'})):isEmpty(get({This, loadList}))) orelse (not (get({get({This, loadNowList}), '$class'})):isEmpty(get({This, loadNowList})))) of true ->
-            (get({This, '$class'})):loadImageForAnimations(This),
-            (get({This, '$class'})):loadNextImage(This),
+        (fun Loop() -> case ((not (fun(Target_N70000) -> (erlang:get({Target_N70000, '$class'})):isEmpty(Target_N70000) end)(erlang:get({This, loadList}))) orelse (not (fun(Target_N70024) -> (erlang:get({Target_N70024, '$class'})):isEmpty(Target_N70024) end)(erlang:get({This, loadNowList})))) of true ->
+            (erlang:get({This, '$class'})):loadImageForAnimations(This),
+            (erlang:get({This, '$class'})):loadNextImage(This),
             Loop();
         false -> ok end end)().
 
 % throws Exception
 loadImageForAnimations(This) ->
-        (fun Loop() -> case (not (get({get({This, loadNowList}), '$class'})):isEmpty(get({This, loadNowList}))) of true ->
-            (get({This, '$class'})):loadImageForAnimation(This),
+        (fun Loop() -> case (not (fun(Target_N70119) -> (erlang:get({Target_N70119, '$class'})):isEmpty(Target_N70119) end)(erlang:get({This, loadNowList}))) of true ->
+            (erlang:get({This, '$class'})):loadImageForAnimation(This),
             Loop();
         false -> ok end end)().
 
 % throws Exception
 loadRemainingAnimations(This) ->
-        (fun Loop() -> case ((not (get({get({This, loadAfterList}), '$class'})):isEmpty(get({This, loadAfterList}))) orelse (not (get({get({This, loadNowList}), '$class'})):isEmpty(get({This, loadNowList})))) of true ->
-            (fun Loop() -> case (not (get({get({This, loadNowList}), '$class'})):isEmpty(get({This, loadNowList}))) of true ->
-                (get({This, '$class'})):loadImageForAnimation(This),
+        (fun Loop() -> case ((not (fun(Target_N70440) -> (erlang:get({Target_N70440, '$class'})):isEmpty(Target_N70440) end)(erlang:get({This, loadAfterList}))) orelse (not (fun(Target_N70464) -> (erlang:get({Target_N70464, '$class'})):isEmpty(Target_N70464) end)(erlang:get({This, loadNowList})))) of true ->
+            (fun Loop() -> case (not (fun(Target_N70217) -> (erlang:get({Target_N70217, '$class'})):isEmpty(Target_N70217) end)(erlang:get({This, loadNowList}))) of true ->
+                (erlang:get({This, '$class'})):loadImageForAnimation(This),
                 Loop();
             false -> ok end end)(),
-            put({local, lazyImageRotationAnimation}, undefined),
+            erlang:put({local, ?MODULE, 'N70168', lazyImageRotationAnimation}, undefined),
             begin % synchronized
-                case (not (get({get({This, loadAfterList}), '$class'})):isEmpty(get({This, loadAfterList}))) of
+                case (not (fun(Target_N70283) -> (erlang:get({Target_N70283, '$class'})):isEmpty(Target_N70283) end)(erlang:get({This, loadAfterList}))) of
                     true ->
-                    put({local, lazyImageRotationAnimation}, (get({get({This, loadAfterList}), '$class'})):removeAt(get({This, loadAfterList}), 0));
+                    erlang:put({local, ?MODULE, 'N70168', lazyImageRotationAnimation}, (fun(Target_N70321) -> (erlang:get({Target_N70321, '$class'})):removeAt(Target_N70321, 0) end)(erlang:get({This, loadAfterList})));
                     false -> ok
                 end
             end,
-            case (get({local, lazyImageRotationAnimation}) =/= undefined) of
+            case (erlang:get({local, ?MODULE, 'N70168', lazyImageRotationAnimation}) =/= undefined) of
                 true ->
-                (get({This, '$class'})):loadImageForLazyAnimation(This, get({local, lazyImageRotationAnimation}));
+                (erlang:get({This, '$class'})):loadImageForLazyAnimation(This, erlang:get({local, ?MODULE, 'N70168', lazyImageRotationAnimation}));
                 false -> ok
             end,
             Loop();
@@ -241,10 +241,10 @@ loadRemainingAnimations(This) ->
 % throws Exception
 loadImageForLazyAnimation(This, LazyImageRotationAnimation) ->
         try
-        Image = (get({get({LazyImageRotationAnimation, animationInterfaceFactoryInterface}), '$class'})):getImage(get({LazyImageRotationAnimation, animationInterfaceFactoryInterface})),
-        case (get({This, '$class'})):loadImage(This, Image) of
+        Image = (fun(Target_N70544) -> (erlang:get({Target_N70544, '$class'})):getImage(Target_N70544) end)(erlang:get({LazyImageRotationAnimation, animationInterfaceFactoryInterface})),
+        case (erlang:get({This, '$class'})):loadImage(This, Image) of
             true ->
-            (get({LazyImageRotationAnimation, '$class'})):setRealAnimation(LazyImageRotationAnimation),
+            (erlang:get({LazyImageRotationAnimation, '$class'})):setRealAnimation(LazyImageRotationAnimation),
             throw({'$return', true});
             false -> ok
         end,
@@ -254,46 +254,46 @@ loadImageForLazyAnimation(This, LazyImageRotationAnimation) ->
 % throws Exception
 loadNextImage(This) ->
         try
-        put({local, image}, undefined),
+        erlang:put({local, ?MODULE, 'N70713', image}, undefined),
         begin % synchronized
-            case ((get({get({This, loadList}), '$class'})):size(get({This, loadList})) =:= 0) of
+            case ((fun(Target_N70766) -> (erlang:get({Target_N70766, '$class'})):size(Target_N70766) end)(erlang:get({This, loadList})) =:= 0) of
                 true ->
                 throw({'$return', ok});
                 false -> ok
             end,
-            put({local, image}, (get({get({This, loadList}), '$class'})):removeAt(get({This, loadList}), 0))
+            erlang:put({local, ?MODULE, 'N70713', image}, (fun(Target_N70819) -> (erlang:get({Target_N70819, '$class'})):removeAt(Target_N70819, 0) end)(erlang:get({This, loadList})))
         end,
-        (get({This, '$class'})):loadImage(This, get({local, image}))
+        (erlang:get({This, '$class'})):loadImage(This, erlang:get({local, ?MODULE, 'N70713', image}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 loadImage(This, Image) ->
         try
-        case (get({Image, '$class'})):isReady(Image) of
+        case (erlang:get({Image, '$class'})):isReady(Image) of
             true ->
             throw({'$return', true});
             false ->
-            case ((get({Image, '$class'})):getImage(Image) =/= undefined) of
+            case ((erlang:get({Image, '$class'})):getImage(Image) =/= undefined) of
                 true ->
-                case (get({Image, '$class'})):setReady(Image) of
+                case (erlang:get({Image, '$class'})):setReady(Image) of
                     true ->
-                    case (get({Image, '$class'})):isReady(Image) of
+                    case (erlang:get({Image, '$class'})):isReady(Image) of
                         true ->
-                        put({This, totalLoaded}, get({This, totalLoaded}) + 1),
+                        erlang:put({This, totalLoaded}, erlang:get({This, totalLoaded}) + 1),
                         throw({'$return', true});
                         false -> ok
                     end;
                     false -> ok
                 end;
                 false ->
-                Key = (get({Image, '$class'})):getName(Image),
-                Image2 = (get({This, '$class'})):creatImage(This, Key),
-                case (get({Image2, '$class'})):isReady(Image2) of
+                Key = (erlang:get({Image, '$class'})):getName(Image),
+                Image2 = (erlang:get({This, '$class'})):creatImage(This, Key),
+                case (erlang:get({Image2, '$class'})):isReady(Image2) of
                     true ->
-                    (get({This, '$class'})):init(This, Image, Image2),
+                    (erlang:get({This, '$class'})):init(This, Image, Image2),
                     throw({'$return', true});
                     false ->
-                    (get({Image, '$class'})):setImage(Image, (get({Image2, '$class'})):getImage(Image2))
+                    (erlang:get({Image, '$class'})):setImage(Image, (erlang:get({Image2, '$class'})):getImage(Image2))
                 end
             end
         end,
@@ -302,76 +302,76 @@ loadImage(This, Image) ->
 
 % throws Exception
 init(This, Image, Image2) ->
-        (get({Image, '$class'})):init(Image, (get({Image2, '$class'})):getImage(Image2)).
+        (erlang:get({Image, '$class'})):init(Image, (erlang:get({Image2, '$class'})):getImage(Image2)).
 
 % throws Exception
 creatImage(This, Key) when (is_list(Key) orelse Key =:= undefined) ->
-        InputStream = (get({get({This, resourceUtil}), '$class'})):getResourceAsStream(get({This, resourceUtil}), Key),
-        Image = (fun(Target_N71627) -> (get({Target_N71627, '$class'})):createImageFromInputStream(Target_N71627, InputStream) end)('ImageFactory':getInstance()),
-        (get({Image, '$class'})):setName(Image, Key),
+        InputStream = (fun(Target_N71563) -> (erlang:get({Target_N71563, '$class'})):getResourceAsStream(Target_N71563, Key) end)(erlang:get({This, resourceUtil})),
+        Image = (fun(Target_N71627) -> (erlang:get({Target_N71627, '$class'})):createImageFromInputStream(Target_N71627, InputStream) end)('ImageFactory':getInstance()),
+        (erlang:get({Image, '$class'})):setName(Image, Key),
         Image;
 creatImage(This, Argument1) ->
     'ImageCacheBase':creatImage(This, Argument1).
 
 % throws Exception
 get(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:= undefined), is_integer(Width), is_integer(Height) ->
-        put({local, foundIndex}, (get({This, '$class'})):getIndexWH(This, Width, Height)),
-        put({local, image}, (get({This, '$class'})):getFromAvailable(This, get({local, foundIndex}), Width, Height)),
-        case (get({local, image}) =:= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
+        erlang:put({local, ?MODULE, 'N71781', foundIndex}, (erlang:get({This, '$class'})):getIndexWH(This, Width, Height)),
+        erlang:put({local, ?MODULE, 'N71781', image}, (erlang:get({This, '$class'})):getFromAvailable(This, erlang:get({local, ?MODULE, 'N71781', foundIndex}), Width, Height)),
+        case (erlang:get({local, ?MODULE, 'N71781', image}) =:= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
-            put({This, volume}, (get({This, volume}) + (Width * Height))),
-            case (get({This, volume}) > 32000) of
+            erlang:put({This, volume}, (erlang:get({This, volume}) + (Width * Height))),
+            case (erlang:get({This, volume}) > 32000) of
                 true ->
-                (get({get({This, tsUtil}), '$class'})):gc(get({This, tsUtil})),
-                put({This, volume}, 0);
+                (fun(Target_N72016) -> (erlang:get({Target_N72016, '$class'})):gc(Target_N72016) end)(erlang:get({This, tsUtil})),
+                erlang:put({This, volume}, 0);
                 false -> ok
             end,
-            put({local, image}, (get({This, '$class'})):createImage(This, Caller, Width, Height)),
-            case (get({This, nextIndex}) > (array:size(get({This, widths})) - 1)) of
+            erlang:put({local, ?MODULE, 'N71781', image}, (erlang:get({This, '$class'})):createImage(This, Caller, Width, Height)),
+            case (erlang:get({This, nextIndex}) > (array:size(erlang:get({This, widths})) - 1)) of
                 true ->
-                case (get({local, foundIndex}) =:= (-1)) of
+                case (erlang:get({local, ?MODULE, 'N71781', foundIndex}) =:= (-1)) of
                     true ->
-                    put({local, foundIndex}, get({This, nextIndex})),
-                    put({This, widths}, array:set(get({This, nextIndex}), Width, get({This, widths}))),
-                    put({This, heights}, array:set(get({This, nextIndex}), Height, get({This, heights}))),
-                    put({This, nextIndex}, get({This, nextIndex}) + 1);
+                    erlang:put({local, ?MODULE, 'N71781', foundIndex}, erlang:get({This, nextIndex})),
+                    erlang:put({This, widths}, array:set(erlang:get({This, nextIndex}), Width, erlang:get({This, widths}))),
+                    erlang:put({This, heights}, array:set(erlang:get({This, nextIndex}), Height, erlang:get({This, heights}))),
+                    erlang:put({This, nextIndex}, erlang:get({This, nextIndex}) + 1);
                     false -> ok
                 end,
-                (fun(Target_N72348) -> (get({Target_N72348, '$class'})):add(Target_N72348, get({local, image})) end)(array:get(get({local, foundIndex}), get({This, listOfList})));
+                (fun(Target_N72348) -> (erlang:get({Target_N72348, '$class'})):add(Target_N72348, erlang:get({local, ?MODULE, 'N71781', image})) end)(array:get(erlang:get({local, ?MODULE, 'N71781', foundIndex}), erlang:get({This, listOfList})));
                 false -> ok
             end;
             false -> ok
         end,
-        get({local, image});
+        erlang:get({local, ?MODULE, 'N71781', image});
 get(This, Argument1, Argument2, Argument3) ->
     'ImageCacheBase':get(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 getWithKey(This, Key) ->
-        put({local, image}, (get({This, '$class'})):getImage(This, Key)),
-        case (get({local, image}) =:= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
+        erlang:put({local, ?MODULE, 'N72524', image}, (erlang:get({This, '$class'})):getImage(This, Key)),
+        case (erlang:get({local, ?MODULE, 'N72524', image}) =:= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
             InputStream = undefined,
             try
-                put({local, image}, (get({This, '$class'})):createImageFromInputStream(This, Key, InputStream))
+                erlang:put({local, ?MODULE, 'N72524', image}, (erlang:get({This, '$class'})):createImageFromInputStream(This, Key, InputStream))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Exception: Trying Again After GC", This, get({get({This, commonStrings}), 'GET'}), E),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N72817) -> (get({Target_N72817, '$class'})):toString(Target_N72817) end)((fun(Target_N72824) -> (get({Target_N72824, '$class'})):append(Target_N72824, (fun(Target_N72860) -> (get({Target_N72860, '$class'})):toString(Target_N72860, InputStream) end)('StringUtil':getInstance())) end)((fun(Target_N72831) -> (get({Target_N72831, '$class'})):append(Target_N72831, "InputStream: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'GET'})),
-                (get({get({This, tsUtil}), '$class'})):gc(get({This, tsUtil})),
-                (get({get({This, tsUtil}), '$class'})):gc(get({This, tsUtil})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), 'Memory':getInfo(), This, get({get({This, commonStrings}), 'GET'})),
+                (fun(Target_N72737) -> (erlang:get({Target_N72737, '$class'})):put(Target_N72737, "Exception: Trying Again After GC", This, erlang:get({erlang:get({This, commonStrings}), 'GET'}), E) end)(erlang:get({This, logUtil})),
+                (fun(Target_N72797) -> (erlang:get({Target_N72797, '$class'})):putF(Target_N72797, (fun(Target_N72817) -> (erlang:get({Target_N72817, '$class'})):toString(Target_N72817) end)((fun(Target_N72824) -> (erlang:get({Target_N72824, '$class'})):append(Target_N72824, (fun(Target_N72860) -> (erlang:get({Target_N72860, '$class'})):toString(Target_N72860, InputStream) end)('StringUtil':getInstance())) end)((fun(Target_N72831) -> (erlang:get({Target_N72831, '$class'})):append(Target_N72831, "InputStream: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
+                (fun(Target_N72926) -> (erlang:get({Target_N72926, '$class'})):gc(Target_N72926) end)(erlang:get({This, tsUtil})),
+                (fun(Target_N72949) -> (erlang:get({Target_N72949, '$class'})):gc(Target_N72949) end)(erlang:get({This, tsUtil})),
+                (fun(Target_N72972) -> (erlang:get({Target_N72972, '$class'})):putF(Target_N72972, 'Memory':getInfo(), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
                 timer:sleep(100),
-                put({local, image}, (get({This, '$class'})):createImageFromInputStream(This, Key, InputStream))
+                erlang:put({local, ?MODULE, 'N72524', image}, (erlang:get({This, '$class'})):createImageFromInputStream(This, Key, InputStream))
             end,
-            (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), Key, get({local, image}));
+            (fun(Target_N73132) -> (erlang:get({Target_N73132, '$class'})):put(Target_N73132, Key, erlang:get({local, ?MODULE, 'N72524', image})) end)(erlang:get({This, hashtable}));
             false -> ok
         end,
-        get({local, image}).
+        erlang:get({local, ?MODULE, 'N72524', image}).
 
 getIndex(This, Key) ->
         try
         GdResources = 'GDResources':getInstance(),
-        ResourceStringArray = get({GdResources, resourceStringArray}),
+        ResourceStringArray = erlang:get({GdResources, resourceStringArray}),
         Size = array:size(ResourceStringArray),
         lists:foreach(fun(Index) ->
             case (array:get(Index, ResourceStringArray) =:= Key) of
@@ -380,7 +380,7 @@ getIndex(This, Key) ->
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N73577) -> (get({Target_N73577, '$class'})):toString(Target_N73577) end)((fun(Target_N73584) -> (get({Target_N73584, '$class'})):append(Target_N73584, (fun(Target_N73620) -> (get({Target_N73620, '$class'})):toString(Target_N73620, Key) end)('StringUtil':getInstance())) end)((fun(Target_N73591) -> (get({Target_N73591, '$class'})):append(Target_N73591, "unable to find key: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'RUN'})),
+        (fun(Target_N73557) -> (erlang:get({Target_N73557, '$class'})):putF(Target_N73557, (fun(Target_N73577) -> (erlang:get({Target_N73577, '$class'})):toString(Target_N73577) end)((fun(Target_N73584) -> (erlang:get({Target_N73584, '$class'})):append(Target_N73584, (fun(Target_N73620) -> (erlang:get({Target_N73620, '$class'})):toString(Target_N73620, Key) end)('StringUtil':getInstance())) end)((fun(Target_N73591) -> (erlang:get({Target_N73591, '$class'})):append(Target_N73591, "unable to find key: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
         erlang:error({'RuntimeException'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -388,22 +388,22 @@ getIndex(This, Key) ->
 createImageFromInputStream(This, Key, InputStream) ->
         try
         GdLazyResources = 'GDLazyResources':getInstance(),
-        ResourceStringArray = get({GdLazyResources, requiredResourcesBeforeLoadingArray}),
+        ResourceStringArray = erlang:get({GdLazyResources, requiredResourcesBeforeLoadingArray}),
         Size = array:size(ResourceStringArray),
         lists:foreach(fun(Index) ->
             case (Key =:= array:get(Index, ResourceStringArray)) of
                 true ->
-                throw({'$return', (get({This, '$class'})):creatImage(This, Key)});
+                throw({'$return', (erlang:get({This, '$class'})):creatImage(This, Key)});
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):runTask(This),
-        put({local, index}, (get({This, '$class'})):getIndex(This, Key)),
-        Width = array:get(get({local, index}), get({GdLazyResources, imageResourceWidthArray})),
-        Height = array:get(get({local, index}), get({GdLazyResources, imageResourceHeightArray})),
-        Image = (get({This, '$class'})):createImageLater(This, Key, Width, Height),
+        (erlang:get({This, '$class'})):runTask(This),
+        erlang:put({local, ?MODULE, 'N73744', index}, (erlang:get({This, '$class'})):getIndex(This, Key)),
+        Width = array:get(erlang:get({local, ?MODULE, 'N73744', index}), erlang:get({GdLazyResources, imageResourceWidthArray})),
+        Height = array:get(erlang:get({local, ?MODULE, 'N73744', index}), erlang:get({GdLazyResources, imageResourceHeightArray})),
+        Image = (erlang:get({This, '$class'})):createImageLater(This, Key, Width, Height),
         begin % synchronized
-            (get({get({This, loadList}), '$class'})):add(get({This, loadList}), Image)
+            (fun(Target_N74338) -> (erlang:get({Target_N74338, '$class'})):add(Target_N74338, Image) end)(erlang:get({This, loadList}))
         end,
         Image
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -417,52 +417,52 @@ createImageLater(This, Argument1, Argument2, Argument3) ->
 getAssociated(This, LazyImageRotationAnimation) ->
         List = 'BasicArrayListD':new(),
         begin % synchronized
-            put({local, lazyImageRotationAnimation2}, undefined),
-            Size = (get({get({This, loadAfterList}), '$class'})):size(get({This, loadAfterList})),
+            erlang:put({local, ?MODULE, 'N74649', lazyImageRotationAnimation2}, undefined),
+            Size = (fun(Target_N74759) -> (erlang:get({Target_N74759, '$class'})):size(Target_N74759) end)(erlang:get({This, loadAfterList})),
             lists:foreach(fun(Index) ->
-                put({local, lazyImageRotationAnimation2}, (get({get({This, loadAfterList}), '$class'})):get(get({This, loadAfterList}), Index)),
-                case (get({get({local, lazyImageRotationAnimation2}), instanceId}) =:= get({LazyImageRotationAnimation, instanceId})) of
+                erlang:put({local, ?MODULE, 'N74649', lazyImageRotationAnimation2}, (fun(Target_N74816) -> (erlang:get({Target_N74816, '$class'})):get(Target_N74816, Index) end)(erlang:get({This, loadAfterList}))),
+                case (erlang:get({erlang:get({local, ?MODULE, 'N74649', lazyImageRotationAnimation2}), instanceId}) =:= erlang:get({LazyImageRotationAnimation, instanceId})) of
                     true ->
-                    (get({List, '$class'})):add(List, get({local, lazyImageRotationAnimation2}));
+                    (erlang:get({List, '$class'})):add(List, erlang:get({local, ?MODULE, 'N74649', lazyImageRotationAnimation2}));
                     false -> ok
                 end
             end, lists:seq(0, Size - 1)),
-            Size2 = (get({List, '$class'})):size(List),
+            Size2 = (erlang:get({List, '$class'})):size(List),
             lists:foreach(fun(Index) ->
-                (get({get({This, loadAfterList}), '$class'})):remove(get({This, loadAfterList}), (get({List, '$class'})):get(List, Index))
+                (fun(Target_N75059) -> (erlang:get({Target_N75059, '$class'})):remove(Target_N75059, (erlang:get({List, '$class'})):get(List, Index)) end)(erlang:get({This, loadAfterList}))
             end, lists:seq(0, Size2 - 1))
         end,
         List.
 
 add(This, LazyImageRotationAnimation) ->
         begin % synchronized
-            (get({get({This, loadAfterList}), '$class'})):add(get({This, loadAfterList}), LazyImageRotationAnimation)
+            (fun(Target_N75269) -> (erlang:get({Target_N75269, '$class'})):add(Target_N75269, LazyImageRotationAnimation) end)(erlang:get({This, loadAfterList}))
         end.
 
 % throws Exception
 insertFirst(This, LazyImageRotationAnimation) ->
-        case (get({get({This, loadNowList}), '$class'})):contains(get({This, loadNowList}), LazyImageRotationAnimation) of
+        case (fun(Target_N75373) -> (erlang:get({Target_N75373, '$class'})):contains(Target_N75373, LazyImageRotationAnimation) end)(erlang:get({This, loadNowList})) of
             true ->
             ok;
             false ->
             begin % synchronized
-                (get({get({This, loadNowList}), '$class'})):add(get({This, loadNowList}), LazyImageRotationAnimation),
-                (get({get({This, loadAfterList}), '$class'})):remove(get({This, loadAfterList}), LazyImageRotationAnimation)
+                (fun(Target_N75419) -> (erlang:get({Target_N75419, '$class'})):add(Target_N75419, LazyImageRotationAnimation) end)(erlang:get({This, loadNowList})),
+                (fun(Target_N75453) -> (erlang:get({Target_N75453, '$class'})):remove(Target_N75453, LazyImageRotationAnimation) end)(erlang:get({This, loadAfterList}))
             end
         end,
-        (get({This, '$class'})):runTask(This).
+        (erlang:get({This, '$class'})):runTask(This).
 
 progressEnded(This) ->
-        put({This, progressEnded}, true).
+        erlang:put({This, progressEnded}, true).
 
 % throws Exception
 runTask(This) ->
-        (get({get({This, processor}), '$class'})):process(get({This, processor})).
+        (fun(Target_N75642) -> (erlang:get({Target_N75642, '$class'})):process(Target_N75642) end)(erlang:get({This, processor})).
 
 initProgress(This) ->
-        case get({This, firstTime}) of
+        case erlang:get({This, firstTime}) of
             true ->
-            put({This, firstTime}, false);
+            erlang:put({This, firstTime}, false);
             false -> ok
         end.
 

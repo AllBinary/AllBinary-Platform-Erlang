@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CommonButtons':new()),
+    erlang:put({?MODULE, instance}, 'CommonButtons':new()),
     ok.
 
 init_fields(This) ->
@@ -32,37 +32,37 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CommonButtons', instance)).
+        erlang:get(allbinary_java:static_key('CommonButtons', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        put({local, commonButtonSize}, 128),
-        try (fun Loop() -> case (get({local, commonButtonSize}) > 64) of true ->
-            TotalColumns = ((get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) / get({local, commonButtonSize})),
-            TotalRows = ((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) / get({local, commonButtonSize})),
-            put({local, max}, TotalColumns),
-            case (TotalRows > get({local, max})) of
+        erlang:put({local, ?MODULE, 'N65874', commonButtonSize}, 128),
+        try (fun Loop() -> case (erlang:get({local, ?MODULE, 'N65874', commonButtonSize}) > 64) of true ->
+            TotalColumns = allbinary_java:divide((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo), erlang:get({local, ?MODULE, 'N65874', commonButtonSize})),
+            TotalRows = allbinary_java:divide((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo), erlang:get({local, ?MODULE, 'N65874', commonButtonSize})),
+            erlang:put({local, ?MODULE, 'N65874', max}, TotalColumns),
+            case (TotalRows > erlang:get({local, ?MODULE, 'N65874', max})) of
                 true ->
-                put({local, max}, TotalRows);
+                erlang:put({local, ?MODULE, 'N65874', max}, TotalRows);
                 false -> ok
             end,
-            case (get({local, max}) > 9) of
+            case (erlang:get({local, ?MODULE, 'N65874', max}) > 9) of
                 true ->
                 throw('$break');
                 false -> ok
             end,
-            put({local, commonButtonSize}, (get({local, commonButtonSize}) bsr 1)),
+            erlang:put({local, ?MODULE, 'N65874', commonButtonSize}, (erlang:get({local, ?MODULE, 'N65874', commonButtonSize}) bsr 1)),
             Loop();
         false -> ok end end)() catch throw:'$break' -> ok end,
-        put({This, 'STANDARD_BUTTON_SIZE'}, get({local, commonButtonSize})),
-        put({This, 'NORMAL_BUTTON'}, 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), get({This, 'STANDARD_BUTTON_SIZE'}), get({This, 'STANDARD_BUTTON_SIZE'}))),
-        put({This, 'LARGE_BUTTON'}, 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), (get({This, 'STANDARD_BUTTON_SIZE'}) bsl 1), (get({This, 'STANDARD_BUTTON_SIZE'}) bsl 1))).
+        erlang:put({This, 'STANDARD_BUTTON_SIZE'}, erlang:get({local, ?MODULE, 'N65874', commonButtonSize})),
+        erlang:put({This, 'NORMAL_BUTTON'}, 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), erlang:get({This, 'STANDARD_BUTTON_SIZE'}), erlang:get({This, 'STANDARD_BUTTON_SIZE'}))),
+        erlang:put({This, 'LARGE_BUTTON'}, 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), (erlang:get({This, 'STANDARD_BUTTON_SIZE'}) bsl 1), (erlang:get({This, 'STANDARD_BUTTON_SIZE'}) bsl 1))).
 

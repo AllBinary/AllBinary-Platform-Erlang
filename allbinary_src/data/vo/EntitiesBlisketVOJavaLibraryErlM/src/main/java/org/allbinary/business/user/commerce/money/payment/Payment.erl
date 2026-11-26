@@ -48,42 +48,42 @@ init_fields(This) ->
     allbinary_java:init_field(This, checkType, undefined),
     allbinary_java:init_field(This, driversLicense, undefined),
     allbinary_java:init_field(This, magneticInkCheckReader, undefined),
-    put({This, isDefault}, false),
+    erlang:put({This, isDefault}, false),
     ok.
 
 
 new(Payment) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Payment),
     This.
 
 '$init'(This, Payment) ->
     init_fields(This),
-        put({This, name}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'NAME')))),
-        put({This, type}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'TYPE')))),
-        put({This, expiration}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'EXPIRATION')))),
-        put({This, encryption}, (get({Payment, '$class'})):get(Payment, get({'EntryData':getInstance(), 'ENCRYPTION'}))),
-        put({This, number}, (fun(Target_N66762) -> (get({Target_N66762, '$class'})):decrypt(Target_N66762, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'NUMBER')))) end)('SuperCrypt':new((get({get({This, encryption}), '$class'})):intValue(get({This, encryption}))))),
-        put({This, id}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'ID')))),
-        Def = (get({Payment, '$class'})):get(Payment, get({'EntryData':getInstance(), 'DEFAULT'})),
-        case ((Def =/= undefined) andalso ((get({Def, '$class'})):compareTo(Def, get({'EntryData':getInstance(), 'DEFAULT'})) =:= 0)) of
+        erlang:put({This, name}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'NAME')))),
+        erlang:put({This, type}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'TYPE')))),
+        erlang:put({This, expiration}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'EXPIRATION')))),
+        erlang:put({This, encryption}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get({'EntryData':getInstance(), 'ENCRYPTION'}))),
+        erlang:put({This, number}, (fun(Target_N66762) -> (erlang:get({Target_N66762, '$class'})):decrypt(Target_N66762, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'NUMBER')))) end)('SuperCrypt':new((fun(Target_N66782) -> (erlang:get({Target_N66782, '$class'})):intValue(Target_N66782) end)(erlang:get({This, encryption}))))),
+        erlang:put({This, id}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'ID')))),
+        Def = (erlang:get({Payment, '$class'})):get(Payment, erlang:get({'EntryData':getInstance(), 'DEFAULT'})),
+        case ((Def =/= undefined) andalso ((erlang:get({Def, '$class'})):compareTo(Def, erlang:get({'EntryData':getInstance(), 'DEFAULT'})) =:= 0)) of
             true ->
-            put({This, isDefault}, true);
+            erlang:put({This, isDefault}, true);
             false ->
-            put({This, isDefault}, false)
+            erlang:put({This, isDefault}, false)
         end,
-        put({This, tenderType}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'TENDERTYPE')))),
-        put({This, transactionType}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'TRANSACTIONTYPE')))),
-        put({This, aba}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'ABA')))),
-        put({This, account}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'ACCOUNT')))),
-        put({This, accountType}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'ACCOUNTTYPE')))),
-        put({This, authorizationCode}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'AUTHORIZATIONCODE')))),
-        put({This, checkNumber}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'CHECKNUMBER')))),
-        put({This, checkType}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'CHECKTYPE')))),
-        put({This, driversLicense}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'DRIVERSLICENSE')))),
-        put({This, magneticInkCheckReader}, (get({Payment, '$class'})):get(Payment, get(allbinary_java:static_key('PaymentData', 'MAGNETICINKCHECKREADER'))))
+        erlang:put({This, tenderType}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'TENDERTYPE')))),
+        erlang:put({This, transactionType}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'TRANSACTIONTYPE')))),
+        erlang:put({This, aba}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'ABA')))),
+        erlang:put({This, account}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'ACCOUNT')))),
+        erlang:put({This, accountType}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'ACCOUNTTYPE')))),
+        erlang:put({This, authorizationCode}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'AUTHORIZATIONCODE')))),
+        erlang:put({This, checkNumber}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'CHECKNUMBER')))),
+        erlang:put({This, checkType}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'CHECKTYPE')))),
+        erlang:put({This, driversLicense}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'DRIVERSLICENSE')))),
+        erlang:put({This, magneticInkCheckReader}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'MAGNETICINKCHECKREADER'))))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
@@ -91,7 +91,7 @@ new(Payment) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -103,27 +103,27 @@ isValid(This) ->
         try
         StringUtil = 'StringUtil':getInstance(),
         AFalse = false,
-        case ((get({This, name}) =:= undefined) orelse ((get({get({This, name}), '$class'})):compareTo(get({This, name}), get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
+        case ((erlang:get({This, name}) =:= undefined) orelse ((fun(Target_N68833) -> (erlang:get({Target_N68833, '$class'})):compareTo(Target_N68833, erlang:get({StringUtil, 'EMPTY_STRING'})) end)(erlang:get({This, name})) =:= 0)) of
             true ->
             throw({'$return', AFalse});
             false -> ok
         end,
-        case ((get({This, type}) =:= undefined) orelse ((get({get({This, type}), '$class'})):compareTo(get({This, type}), get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
+        case ((erlang:get({This, type}) =:= undefined) orelse ((fun(Target_N68927) -> (erlang:get({Target_N68927, '$class'})):compareTo(Target_N68927, erlang:get({StringUtil, 'EMPTY_STRING'})) end)(erlang:get({This, type})) =:= 0)) of
             true ->
             throw({'$return', AFalse});
             false -> ok
         end,
-        case ((get({This, expiration}) =:= undefined) orelse ((get({get({This, expiration}), '$class'})):compareTo(get({This, expiration}), get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
+        case ((erlang:get({This, expiration}) =:= undefined) orelse ((fun(Target_N69021) -> (erlang:get({Target_N69021, '$class'})):compareTo(Target_N69021, erlang:get({StringUtil, 'EMPTY_STRING'})) end)(erlang:get({This, expiration})) =:= 0)) of
             true ->
             throw({'$return', AFalse});
             false -> ok
         end,
-        case ((get({This, number}) =:= undefined) orelse ((get({get({This, number}), '$class'})):compareTo(get({This, number}), get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
+        case ((erlang:get({This, number}) =:= undefined) orelse ((fun(Target_N69115) -> (erlang:get({Target_N69115, '$class'})):compareTo(Target_N69115, erlang:get({StringUtil, 'EMPTY_STRING'})) end)(erlang:get({This, number})) =:= 0)) of
             true ->
             throw({'$return', AFalse});
             false -> ok
         end,
-        case (string:length(get({This, number})) > get(allbinary_java:static_key('CreditCardType', 'MAXLEN'))) of
+        case (string:length(erlang:get({This, number})) > erlang:get(allbinary_java:static_key('CreditCardType', 'MAXLEN'))) of
             true ->
             throw({'$return', AFalse});
             false -> ok
@@ -132,132 +132,132 @@ isValid(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setTenderType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, tenderType}, Value).
+        erlang:put({This, tenderType}, Value).
 
 setTransactionType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, transactionType}, Value).
+        erlang:put({This, transactionType}, Value).
 
 setAuthorizationCode(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, authorizationCode}, Value).
+        erlang:put({This, authorizationCode}, Value).
 
 setCheckType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, checkType}, Value).
+        erlang:put({This, checkType}, Value).
 
 setCheckNumber(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, checkNumber}, Value).
+        erlang:put({This, checkNumber}, Value).
 
 setDriversLicense(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, driversLicense}, Value).
+        erlang:put({This, driversLicense}, Value).
 
 setMagneticInkCheckReader(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, magneticInkCheckReader}, Value).
+        erlang:put({This, magneticInkCheckReader}, Value).
 
 setAba(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, aba}, Value).
+        erlang:put({This, aba}, Value).
 
 setAccountType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, accountType}, Value).
+        erlang:put({This, accountType}, Value).
 
 setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value).
+        erlang:put({This, name}, Value).
 
 setType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, type}, Value).
+        erlang:put({This, type}, Value).
 
 setExpiration(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, expiration}, Value).
+        erlang:put({This, expiration}, Value).
 
 setNumber(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, number}, Value).
+        erlang:put({This, number}, Value).
 
 getId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getType(This) ->
-        get({This, type}).
+        erlang:get({This, type}).
 
 getExpiration(This) ->
-        get({This, expiration}).
+        erlang:get({This, expiration}).
 
 getEncryption(This) ->
-        get({This, encryption}).
+        erlang:get({This, encryption}).
 
 getNumber(This) ->
-        get({This, number}).
+        erlang:get({This, number}).
 
 getTenderType(This) ->
-        get({This, tenderType}).
+        erlang:get({This, tenderType}).
 
 getTransactionType(This) ->
-        get({This, transactionType}).
+        erlang:get({This, transactionType}).
 
 getAba(This) ->
-        get({This, aba}).
+        erlang:get({This, aba}).
 
 getAccount(This) ->
-        get({This, account}).
+        erlang:get({This, account}).
 
 getAccountType(This) ->
-        get({This, accountType}).
+        erlang:get({This, accountType}).
 
 getAuthorizationCode(This) ->
-        get({This, authorizationCode}).
+        erlang:get({This, authorizationCode}).
 
 getCheckNumber(This) ->
-        get({This, checkNumber}).
+        erlang:get({This, checkNumber}).
 
 getCheckType(This) ->
-        get({This, checkType}).
+        erlang:get({This, checkType}).
 
 getDriversLicense(This) ->
-        get({This, driversLicense}).
+        erlang:get({This, driversLicense}).
 
 getMagneticInkCheckReader(This) ->
-        get({This, magneticInkCheckReader}).
+        erlang:get({This, magneticInkCheckReader}).
 
 getLastFour(This) ->
         try
-        case ((string:length(get({This, number})) > get(allbinary_java:static_key('PaymentData', 'MIN'))) andalso (string:length(get({This, number})) =< get(allbinary_java:static_key('PaymentData', 'MAX')))) of
+        case ((string:length(erlang:get({This, number})) > erlang:get(allbinary_java:static_key('PaymentData', 'MIN'))) andalso (string:length(erlang:get({This, number})) =< erlang:get(allbinary_java:static_key('PaymentData', 'MAX')))) of
             true ->
-            throw({'$return', string:slice(get({This, number}), (string:length(get({This, number})) - 4))});
+            throw({'$return', string:slice(erlang:get({This, number}), (string:length(erlang:get({This, number})) - 4))});
             false ->
             throw({'$return', "Invalid #"})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isDefault(This) ->
-        get({This, isDefault}).
+        erlang:get({This, isDefault}).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N71216) -> (get({Target_N71216, '$class'})):createHashMap(Target_N71216) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'NAME')), get({This, name})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'TYPE')), get({This, type})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'EXPIRATION')), get({This, expiration})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'NUMBER')), (get({This, '$class'})):getLastFour(This)),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'TENDERTYPE')), get({This, tenderType})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'TRANSACTIONTYPE')), get({This, transactionType})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'ABA')), get({This, aba})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'ACCOUNT')), get({This, account})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'ACCOUNTTYPE')), get({This, accountType})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'AUTHORIZATIONCODE')), get({This, authorizationCode})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'CHECKNUMBER')), get({This, checkNumber})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'DRIVERSLICENSE')), get({This, driversLicense})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'MAGNETICINKCHECKREADER')), get({This, magneticInkCheckReader})),
-        case get({This, isDefault}) of
+        HashMap = (fun(Target_N71216) -> (erlang:get({Target_N71216, '$class'})):createHashMap(Target_N71216) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'NAME')), erlang:get({This, name})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'TYPE')), erlang:get({This, type})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'EXPIRATION')), erlang:get({This, expiration})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'NUMBER')), (erlang:get({This, '$class'})):getLastFour(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'TENDERTYPE')), erlang:get({This, tenderType})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'TRANSACTIONTYPE')), erlang:get({This, transactionType})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'ABA')), erlang:get({This, aba})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'ACCOUNT')), erlang:get({This, account})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'ACCOUNTTYPE')), erlang:get({This, accountType})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'AUTHORIZATIONCODE')), erlang:get({This, authorizationCode})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'CHECKNUMBER')), erlang:get({This, checkNumber})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'DRIVERSLICENSE')), erlang:get({This, driversLicense})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'MAGNETICINKCHECKREADER')), erlang:get({This, magneticInkCheckReader})),
+        case erlang:get({This, isDefault}) of
             true ->
-            (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'DEFAULT'}), get({'EntryData':getInstance(), 'DEFAULT'}));
+            (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'EntryData':getInstance(), 'DEFAULT'}), erlang:get({'EntryData':getInstance(), 'DEFAULT'}));
             false ->
-            (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'DEFAULT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
+            (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'EntryData':getInstance(), 'DEFAULT'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
         end,
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        HashMap = (get({This, '$class'})):toHashMap(This),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('PaymentData', 'PAYMENT')), HashMap),
+        HashMap = (erlang:get({This, '$class'})):toHashMap(This),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('PaymentData', 'PAYMENT')), HashMap),
         Node.
 
 toXmlDoc(This) ->

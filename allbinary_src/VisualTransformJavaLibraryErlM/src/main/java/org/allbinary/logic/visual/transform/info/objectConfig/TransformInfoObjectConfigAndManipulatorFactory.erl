@@ -32,21 +32,21 @@
     apply('TransformInfoObjectConfigAndManipulatorFactoryBase', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'TransformInfoObjectConfigAndManipulatorFactory':new()),
+    erlang:put({?MODULE, instance}, 'TransformInfoObjectConfigAndManipulatorFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TransformInfoObjectConfigAndManipulatorFactory', instance)).
+        erlang:get(allbinary_java:static_key('TransformInfoObjectConfigAndManipulatorFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -59,12 +59,12 @@ new() ->
 getInstance(This, AbeClientInformation, TransformInfoInterface, ObjectConfigFileAbPath) ->
         try
         try
-            Data = (fun(Target_N66187) -> (get({Target_N66187, '$class'})):get(Target_N66187, ObjectConfigFileAbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
-            throw({'$return', (get({This, '$class'})):getInstance(This, AbeClientInformation, TransformInfoInterface, 'DomDocumentHelper':create(Data))})
+            Data = (fun(Target_N66187) -> (erlang:get({Target_N66187, '$class'})):get(Target_N66187, ObjectConfigFileAbPath) end)('CryptFileReader':new(erlang:get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), erlang:get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
+            throw({'$return', (erlang:get({This, '$class'})):getInstance(This, AbeClientInformation, TransformInfoInterface, 'DomDocumentHelper':create(Data))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66361) -> (get({Target_N66361, '$class'})):contains(Target_N66361, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66361) -> (erlang:get({Target_N66361, '$class'})):contains(Target_N66361, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Could Not Load Object Config", getInstance(), get({get({This, commonStrings}), 'GET_INSTANCE'}), E);
+                (fun(Target_N66420) -> (erlang:get({Target_N66420, '$class'})):put(Target_N66420, "Could Not Load Object Config", getInstance(), erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -77,12 +77,12 @@ getInstance(This, AbeClientInformation, TransformInfoInterface, ObjectConfigFile
 getInstance__LAbeClientInformationInterface_2LTransformInfoInterface_2LAbPath_2(This, AbeClientInformation, TransformInfoInterface, ObjectConfigFileAbPath) ->
         try
         try
-            Data = (fun(Target_N66187) -> (get({Target_N66187, '$class'})):get(Target_N66187, ObjectConfigFileAbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
-            throw({'$return', (get({This, '$class'})):getInstance(This, AbeClientInformation, TransformInfoInterface, 'DomDocumentHelper':create(Data))})
+            Data = (fun(Target_N66187) -> (erlang:get({Target_N66187, '$class'})):get(Target_N66187, ObjectConfigFileAbPath) end)('CryptFileReader':new(erlang:get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), erlang:get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
+            throw({'$return', (erlang:get({This, '$class'})):getInstance(This, AbeClientInformation, TransformInfoInterface, 'DomDocumentHelper':create(Data))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66361) -> (get({Target_N66361, '$class'})):contains(Target_N66361, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66361) -> (erlang:get({Target_N66361, '$class'})):contains(Target_N66361, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Could Not Load Object Config", getInstance(), get({get({This, commonStrings}), 'GET_INSTANCE'}), E);
+                (fun(Target_N66420) -> (erlang:get({Target_N66420, '$class'})):put(Target_N66420, "Could Not Load Object Config", getInstance(), erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -94,22 +94,22 @@ getInstance__LAbeClientInformationInterface_2LTransformInfoInterface_2LDocument_
         try
         try
             StringValidationUtil = 'StringValidationUtil':getInstance(),
-            case ((TransformInfoInterface =/= undefined) andalso (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({TransformInfoInterface, '$class'})):getStoreName(TransformInfoInterface)))) of
+            case ((TransformInfoInterface =/= undefined) andalso (not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (erlang:get({TransformInfoInterface, '$class'})):getStoreName(TransformInfoInterface)))) of
                 true ->
                 throw({'$return', 'GenericStoreTransformInfoObjectConfig':new(AbeClientInformation, TransformInfoInterface, Document)});
                 false ->
                 throw({'$return', 'TransformInfoObjectConfig':new(TransformInfoInterface, Document)})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, error}, "Failed To Get Instance: "),
+            erlang:put({local, ?MODULE, 'N67222', error}, "Failed To Get Instance: "),
             case (TransformInfoInterface =/= undefined) of
                 true ->
-                put({local, error}, allbinary_java:string_concat([get({local, error}), (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]));
+                erlang:put({local, ?MODULE, 'N67222', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67222', error}), (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]));
                 false -> ok
             end,
-            case (fun(Target_N67585) -> (get({Target_N67585, '$class'})):contains(Target_N67585, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67585) -> (erlang:get({Target_N67585, '$class'})):contains(Target_N67585, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "getInstance(document)", E);
+                (fun(Target_N67644) -> (erlang:get({Target_N67644, '$class'})):put(Target_N67644, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "getInstance(document)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -121,22 +121,22 @@ getInstance(This, AbeClientInformation, TransformInfoInterface) ->
         try
         try
             StringValidationUtil = 'StringValidationUtil':getInstance(),
-            case ((TransformInfoInterface =/= undefined) andalso (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({TransformInfoInterface, '$class'})):getStoreName(TransformInfoInterface)))) of
+            case ((TransformInfoInterface =/= undefined) andalso (not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (erlang:get({TransformInfoInterface, '$class'})):getStoreName(TransformInfoInterface)))) of
                 true ->
                 throw({'$return', 'GenericStoreTransformInfoObjectConfig':new(AbeClientInformation, TransformInfoInterface)});
                 false ->
                 throw({'$return', 'TransformInfoObjectConfig':new(TransformInfoInterface)})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, error}, "Failed To Get Instance: "),
+            erlang:put({local, ?MODULE, 'N66627', error}, "Failed To Get Instance: "),
             case (TransformInfoInterface =/= undefined) of
                 true ->
-                put({local, error}, allbinary_java:string_concat([get({local, error}), (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]));
+                erlang:put({local, ?MODULE, 'N66627', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66627', error}), (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]));
                 false -> ok
             end,
-            case (fun(Target_N66978) -> (get({Target_N66978, '$class'})):contains(Target_N66978, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66978) -> (erlang:get({Target_N66978, '$class'})):contains(Target_N66978, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), get({get({This, commonStrings}), 'GET_INSTANCE'}), E);
+                (fun(Target_N67037) -> (erlang:get({Target_N67037, '$class'})):put(Target_N67037, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), getInstance(), erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

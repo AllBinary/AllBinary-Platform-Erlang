@@ -35,28 +35,28 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        put({This, contextConfigurationInterface}, 'ContextConfiguration':new()),
-        EmailConfigurationNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('EmailServerConfigurationData', 'NAME')), ChildNodeList),
+        ChildNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
+        erlang:put({This, contextConfigurationInterface}, 'ContextConfiguration':new()),
+        EmailConfigurationNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('EmailServerConfigurationData', 'NAME')), ChildNodeList),
         EmailServerConfigurationView = 'EmailServerConfigurationView':new(EmailConfigurationNode),
-        (get({get({This, contextConfigurationInterface}), '$class'})):setEmailServerConfigurationInterface(get({This, contextConfigurationInterface}), (get({EmailServerConfigurationView, '$class'})):getEmailConfigurationInterface(EmailServerConfigurationView))
+        (fun(Target_N66115) -> (erlang:get({Target_N66115, '$class'})):setEmailServerConfigurationInterface(Target_N66115, (erlang:get({EmailServerConfigurationView, '$class'})):getEmailConfigurationInterface(EmailServerConfigurationView)) end)(erlang:get({This, contextConfigurationInterface}))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 getContextConfigurationInterface(This) ->
-        get({This, contextConfigurationInterface}).
+        erlang:get({This, contextConfigurationInterface}).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'ContextConfigurationData':getInstance(), 'NAME'})),
-        EmailServerConfigurationView = 'EmailServerConfigurationView':new((fun(Target_N66428) -> (get({Target_N66428, '$class'})):getEmailServerConfigurationInterface(Target_N66428) end)((get({This, '$class'})):getContextConfigurationInterface(This))),
-        (get({Node, '$class'})):appendChild(Node, (get({EmailServerConfigurationView, '$class'})):toXmlNode(EmailServerConfigurationView, Document)),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'ContextConfigurationData':getInstance(), 'NAME'})),
+        EmailServerConfigurationView = 'EmailServerConfigurationView':new((fun(Target_N66428) -> (erlang:get({Target_N66428, '$class'})):getEmailServerConfigurationInterface(Target_N66428) end)((erlang:get({This, '$class'})):getContextConfigurationInterface(This))),
+        (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({EmailServerConfigurationView, '$class'})):toXmlNode(EmailServerConfigurationView, Document)),
         Node.
 

@@ -24,7 +24,7 @@
     apply('ObjectThreedOpenGLProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'TextureAttributePointerVBOOpenGLProcessor':new()),
+    erlang:put({?MODULE, instance}, 'TextureAttributePointerVBOOpenGLProcessor':new()),
     ok.
 
 init_fields(This) ->
@@ -32,12 +32,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TextureAttributePointerVBOOpenGLProcessor', instance)).
+        erlang:get(allbinary_java:static_key('TextureAttributePointerVBOOpenGLProcessor', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

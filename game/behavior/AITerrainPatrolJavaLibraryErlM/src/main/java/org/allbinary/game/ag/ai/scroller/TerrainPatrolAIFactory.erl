@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,6 +41,6 @@ new() ->
 
 % throws Exception
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
-        (get({Hashtable, '$class'})):put(Hashtable, get(allbinary_java:static_key('BasePatrolAI', 'MAX_DISTANCE')), (fun(Target_N65813) -> (get({Target_N65813, '$class'})):getAt(Target_N65813, 220) end)('SmallIntegerSingletonFactory':getInstance())),
+        (erlang:get({Hashtable, '$class'})):put(Hashtable, erlang:get(allbinary_java:static_key('BasePatrolAI', 'MAX_DISTANCE')), (fun(Target_N65813) -> (erlang:get({Target_N65813, '$class'})):getAt(Target_N65813, 220) end)('SmallIntegerSingletonFactory':getInstance())),
         'TerrainPatrolAI':new(Hashtable, OwnerLayerInterface, GameInput).
 

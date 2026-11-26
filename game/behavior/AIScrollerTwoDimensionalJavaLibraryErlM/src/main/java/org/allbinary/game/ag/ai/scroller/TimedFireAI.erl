@@ -30,11 +30,11 @@
     apply('BasicAI', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'TIME'}, (fun(Target_N65842) -> (get({Target_N65842, '$class'})):getAt(Target_N65842, 1) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'TIME'}, (fun(Target_N65842) -> (erlang:get({Target_N65842, '$class'})):getAt(Target_N65842, 1) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, maxFireDelayTimeHelper}, 'TimeDelayHelper':new(0)),
+    erlang:put({This, maxFireDelayTimeHelper}, 'TimeDelayHelper':new(0)),
     allbinary_java:init_field(This, delay, 0),
     ok.
 
@@ -42,22 +42,22 @@ init_fields(This) ->
 new(Delay, OwnerLayerInterface, GameInput) when is_integer(Delay) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Delay, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, Delay, OwnerLayerInterface, GameInput) when is_integer(Delay) ->
         'BasicAI':'$init'(This, OwnerLayerInterface, GameInput),
         init_fields(This),
-        put({This, delay}, Delay).
+        erlang:put({This, delay}, Delay).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        TimeFiredInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        case ((get({get({This, maxFireDelayTimeHelper}), '$class'})):isTime(get({This, maxFireDelayTimeHelper}), get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) andalso (((get({TimeFiredInterface, '$class'})):getLastFireTime(TimeFiredInterface) + get({get({This, maxFireDelayTimeHelper}), delay})) < (get({get({This, maxFireDelayTimeHelper}), '$class'})):getStartTime(get({This, maxFireDelayTimeHelper})))) of
+        TimeFiredInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        case ((fun(Target_N66171) -> (erlang:get({Target_N66171, '$class'})):isTime(Target_N66171, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, maxFireDelayTimeHelper})) andalso (((erlang:get({TimeFiredInterface, '$class'})):getLastFireTime(TimeFiredInterface) + erlang:get({erlang:get({This, maxFireDelayTimeHelper}), delay})) < (fun(Target_N66261) -> (erlang:get({Target_N66261, '$class'})):getStartTime(Target_N66261) end)(erlang:get({This, maxFireDelayTimeHelper})))) of
             true ->
-            'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
-            put({get({This, maxFireDelayTimeHelper}), delay}, get({This, delay}));
+            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
+            erlang:put({erlang:get({This, maxFireDelayTimeHelper}), delay}, erlang:get({This, delay}));
             false -> ok
         end.
 

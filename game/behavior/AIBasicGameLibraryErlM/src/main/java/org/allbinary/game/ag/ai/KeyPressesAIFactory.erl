@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,7 +42,7 @@ new() ->
 % throws Exception
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
         try
-        IsSingleKeyProcessing = (fun(Target_N65795) -> (get({Target_N65795, '$class'})):isSingleKeyProcessing(Target_N65795) end)('InputFeatureFactory':getInstance()),
+        IsSingleKeyProcessing = (fun(Target_N65795) -> (erlang:get({Target_N65795, '$class'})):isSingleKeyProcessing(Target_N65795) end)('InputFeatureFactory':getInstance()),
         case IsSingleKeyProcessing of
             true ->
             throw({'$return', 'KeyPressesAI':new(Hashtable, OwnerLayerInterface, GameInput)});

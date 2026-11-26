@@ -36,23 +36,23 @@ init_fields(This) ->
 new(Width, Height, BasicColor) when is_integer(Width), is_integer(Height) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height, BasicColor),
     This.
 
 '$init'(This, Width, Height, BasicColor) when is_integer(Width), is_integer(Height) ->
         'Animation':'$init'(This),
         init_fields(This),
-        put({This, width}, Width),
-        put({This, height}, Height),
-        (get({This, '$class'})):setBasicColorP(This, BasicColor).
+        erlang:put({This, width}, Width),
+        erlang:put({This, height}, Height),
+        (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor).
 
 nextFrame(This) ->
         ok.
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):fillRect(Graphics, X, Y, get({This, width}), get({This, height}));
+        (fun(Target_N65985) -> (erlang:get({Target_N65985, '$class'})):setBasicColorP3(Target_N65985, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This), (erlang:get({This, '$class'})):getColor(This)) end)(erlang:get({This, basicSetColorUtil})),
+        (erlang:get({Graphics, '$class'})):fillRect(Graphics, X, Y, erlang:get({This, width}), erlang:get({This, height}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'Animation':paintXY(This, Argument1, Argument2, Argument3).
 

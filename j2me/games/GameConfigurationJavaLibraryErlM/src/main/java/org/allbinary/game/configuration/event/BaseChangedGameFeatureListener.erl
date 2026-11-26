@@ -31,16 +31,16 @@
 -allbinary_implements(['GameFeatureListenerInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, gameFeatureUtil}, 'GameFeatureUtil':getInstance()),
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, changed}, true),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, gameFeatureUtil}, 'GameFeatureUtil':getInstance()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, changed}, true),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,39 +49,39 @@ new() ->
 
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'}), This).
+        'ForcedLogUtil':log(erlang:get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'}), This).
 
 onGameFeatureChange(This, GameFeatureEvent) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66264) -> (get({Target_N66264, '$class'})):toString(Target_N66264) end)((fun(Target_N66271) -> (get({Target_N66271, '$class'})):append(Target_N66271, (get({GameFeatureEvent, '$class'})):getWhatChanged(GameFeatureEvent)) end)((fun(Target_N66278) -> (get({Target_N66278, '$class'})):append(Target_N66278, get({get({This, gameFeatureUtil}), 'GAME_FEATURE_CHANGED'})) end)('StringMaker':new()))), This, get({get({This, gameFeatureUtil}), 'ON_GAME_FEATURE_CHANGE'})),
-        (get({get({This, list}), '$class'})):add(get({This, list}), (get({GameFeatureEvent, '$class'})):getGameOption(GameFeatureEvent)),
-        (get({This, '$class'})):setChanged(This, true).
+        (fun(Target_N66244) -> (erlang:get({Target_N66244, '$class'})):putF(Target_N66244, (fun(Target_N66264) -> (erlang:get({Target_N66264, '$class'})):toString(Target_N66264) end)((fun(Target_N66271) -> (erlang:get({Target_N66271, '$class'})):append(Target_N66271, (erlang:get({GameFeatureEvent, '$class'})):getWhatChanged(GameFeatureEvent)) end)((fun(Target_N66278) -> (erlang:get({Target_N66278, '$class'})):append(Target_N66278, erlang:get({erlang:get({This, gameFeatureUtil}), 'GAME_FEATURE_CHANGED'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameFeatureUtil}), 'ON_GAME_FEATURE_CHANGE'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N66369) -> (erlang:get({Target_N66369, '$class'})):add(Target_N66369, (erlang:get({GameFeatureEvent, '$class'})):getGameOption(GameFeatureEvent)) end)(erlang:get({This, list})),
+        (erlang:get({This, '$class'})):setChanged(This, true).
 
 add(This, GameFeature) ->
-        (get({get({This, list}), '$class'})):add(get({This, list}), GameFeature).
+        (fun(Target_N66496) -> (erlang:get({Target_N66496, '$class'})):add(Target_N66496, GameFeature) end)(erlang:get({This, list})).
 
 remove(This, GameFeature) ->
-        (get({get({This, list}), '$class'})):remove(get({This, list}), GameFeature).
+        (fun(Target_N66582) -> (erlang:get({Target_N66582, '$class'})):remove(Target_N66582, GameFeature) end)(erlang:get({This, list})).
 
 setChanged(This, Initialized) when is_boolean(Initialized) ->
-        put({This, changed}, Initialized),
-        case (not (get({This, '$class'})):isChanged(This)) of
+        erlang:put({This, changed}, Initialized),
+        case (not (erlang:get({This, '$class'})):isChanged(This)) of
             true ->
-            (get({get({This, list}), '$class'})):clear(get({This, list}));
+            (fun(Target_N66720) -> (erlang:get({Target_N66720, '$class'})):clear(Target_N66720) end)(erlang:get({This, list}));
             false -> ok
         end.
 
 isChangedFeature(This, GameFeature) ->
-        IsChanged = (get({get({This, list}), '$class'})):contains(get({This, list}), GameFeature),
+        IsChanged = (fun(Target_N66809) -> (erlang:get({Target_N66809, '$class'})):contains(Target_N66809, GameFeature) end)(erlang:get({This, list})),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "GameFeature: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66944) -> (get({Target_N66944, '$class'})):toString(Target_N66944, GameFeature) end)('StringUtil':getInstance())),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " isFeature: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (fun(Target_N67029) -> (get({Target_N67029, '$class'})):isFeature(Target_N67029, GameFeature) end)('Features':getInstance())),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " isChanged: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsChanged),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "isChanged"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "GameFeature: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66944) -> (erlang:get({Target_N66944, '$class'})):toString(Target_N66944, GameFeature) end)('StringUtil':getInstance())),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " isFeature: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (fun(Target_N67029) -> (erlang:get({Target_N67029, '$class'})):isFeature(Target_N67029, GameFeature) end)('Features':getInstance())),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " isChanged: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsChanged),
+        (fun(Target_N67128) -> (erlang:get({Target_N67128, '$class'})):putF(Target_N67128, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "isChanged") end)(erlang:get({This, logUtil})),
         IsChanged.
 
 isChanged(This) ->
-        get({This, changed}).
+        erlang:get({This, changed}).
 

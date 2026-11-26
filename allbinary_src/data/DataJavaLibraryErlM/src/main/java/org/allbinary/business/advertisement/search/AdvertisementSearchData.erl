@@ -18,24 +18,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AdvertisementSearchData':new()),
+    erlang:put({?MODULE, instance}, 'AdvertisementSearchData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'TITLE'}, "AFFILIATE_TITLE"),
-    put({This, 'PRICE'}, "AFFILIATE_PRICE"),
-    put({This, 'RELEVANCY'}, "AFFILIATE_RELEVANCY"),
-    put({This, 'POPULARITY'}, "AFFILIATE_POPULARITY"),
+    erlang:put({This, 'TITLE'}, "AFFILIATE_TITLE"),
+    erlang:put({This, 'PRICE'}, "AFFILIATE_PRICE"),
+    erlang:put({This, 'RELEVANCY'}, "AFFILIATE_RELEVANCY"),
+    erlang:put({This, 'POPULARITY'}, "AFFILIATE_POPULARITY"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AdvertisementSearchData', instance)).
+        erlang:get(allbinary_java:static_key('AdvertisementSearchData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

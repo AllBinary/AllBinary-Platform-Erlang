@@ -27,27 +27,27 @@ init_fields(This) ->
 new(StartTime) when is_integer(StartTime) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StartTime),
     This.
 
 '$init'(This, StartTime) when is_integer(StartTime) ->
     init_fields(This),
-        put({This, startTime}, StartTime),
-        put({This, lastStartTime}, 0).
+        erlang:put({This, startTime}, StartTime),
+        erlang:put({This, lastStartTime}, 0).
 
 setStartTime(This) ->
-        put({This, startTime}, erlang:system_time(millisecond)),
-        get({This, startTime}).
+        erlang:put({This, startTime}, erlang:system_time(millisecond)),
+        erlang:get({This, startTime}).
 
 loop(This) ->
-        case (get({This, lastStartTime}) =:= 'Long':'MIN_VALUE'()) of
+        case (erlang:get({This, lastStartTime}) =:= 'Long':'MIN_VALUE'()) of
             true ->
-            put({This, timeDelta}, 0);
+            erlang:put({This, timeDelta}, 0);
             false ->
-            put({This, timeDelta}, (erlang:system_time(millisecond) - get({This, lastStartTime})))
+            erlang:put({This, timeDelta}, (erlang:system_time(millisecond) - erlang:get({This, lastStartTime})))
         end.
 
 getTimeFromStart(This) ->
-        (get({This, startTime}) - get({This, lastStartTime})).
+        (erlang:get({This, startTime}) - erlang:get({This, lastStartTime})).
 

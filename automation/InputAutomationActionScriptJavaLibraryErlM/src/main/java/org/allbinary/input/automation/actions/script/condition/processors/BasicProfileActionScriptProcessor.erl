@@ -36,7 +36,7 @@ init_fields(This) ->
 new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Node),
     This.
 
@@ -47,7 +47,7 @@ new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
 new(Label) when (is_list(Label) orelse Label =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label),
     This.
 
@@ -57,13 +57,13 @@ new(Label) when (is_list(Label) orelse Label =:= undefined) ->
 
 actionPerformed(This, ActionEvent) ->
         'ProfileActionScriptItem':actionPerformed(This, ActionEvent),
-        case ((fun(Target_N66029) -> (get({Target_N66029, '$class'})):compareTo(Target_N66029, get(allbinary_java:static_key('ProfileActionScriptItem', 'DELETE'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+        case ((fun(Target_N66029) -> (erlang:get({Target_N66029, '$class'})):compareTo(Target_N66029, erlang:get(allbinary_java:static_key('ProfileActionScriptItem', 'DELETE'))) end)((erlang:get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
             true ->
-            case allbinary_java:instance_of((get({This, '$class'})):getParent(This), 'ProfileActionScriptConditionInterface') of
+            case allbinary_java:instance_of((erlang:get({This, '$class'})):getParent(This), 'ProfileActionScriptConditionInterface') of
                 true ->
-                ProfileActionScriptConditionInterface = (get({This, '$class'})):getParent(This),
-                (get({ProfileActionScriptConditionInterface, '$class'})):removeProcessor(ProfileActionScriptConditionInterface, This),
-                (fun(Target_N66196) -> (get({Target_N66196, '$class'})):updateJTree(Target_N66196) end)((fun(Target_N66203) -> (get({Target_N66203, '$class'})):getJTreeInterface(Target_N66203) end)('JTreeInterfaceFactory':getInstance()));
+                ProfileActionScriptConditionInterface = (erlang:get({This, '$class'})):getParent(This),
+                (erlang:get({ProfileActionScriptConditionInterface, '$class'})):removeProcessor(ProfileActionScriptConditionInterface, This),
+                (fun(Target_N66196) -> (erlang:get({Target_N66196, '$class'})):updateJTree(Target_N66196) end)((fun(Target_N66203) -> (erlang:get({Target_N66203, '$class'})):getJTreeInterface(Target_N66203) end)('JTreeInterfaceFactory':getInstance()));
                 false -> ok
             end;
             false -> ok
@@ -71,6 +71,6 @@ actionPerformed(This, ActionEvent) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('GenericProfileActionScriptProcessorData', 'NAME'))),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('GenericProfileActionScriptProcessorData', 'NAME'))),
         Node.
 

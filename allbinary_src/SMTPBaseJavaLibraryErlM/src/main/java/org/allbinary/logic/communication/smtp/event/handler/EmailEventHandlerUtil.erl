@@ -33,21 +33,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'EmailEventHandlerUtil':new()),
+    erlang:put({?MODULE, instance}, 'EmailEventHandlerUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('EmailEventHandlerUtil', instance)).
+        erlang:get(allbinary_java:static_key('EmailEventHandlerUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -57,32 +57,32 @@ new() ->
 
 % throws Exception
 getEventHandler(This, AbeClientInformation, UserEmailEventNameData, UserVector) ->
-        case (fun(Target_N66346) -> (get({Target_N66346, '$class'})):contains(Target_N66346, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66346) -> (erlang:get({Target_N66346, '$class'})):contains(Target_N66346, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Returning UserEmailEventHandler for "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({UserVector, '$class'})):size(UserVector)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " users."),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "getEventHandler");
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Returning UserEmailEventHandler for "),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({UserVector, '$class'})):size(UserVector)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " users."),
+            (fun(Target_N66544) -> (erlang:get({Target_N66544, '$class'})):putF(Target_N66544, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "getEventHandler") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         UserEmailEventHandler = 'UserEmailEventHandler':new(),
-        (get({UserEmailEventHandler, '$class'})):addListener(UserEmailEventHandler, 'LogUserEmailEventListenerModule':new()),
-        Size = (get({UserVector, '$class'})):size(UserVector),
+        (erlang:get({UserEmailEventHandler, '$class'})):addListener(UserEmailEventHandler, 'LogUserEmailEventListenerModule':new()),
+        Size = (erlang:get({UserVector, '$class'})):size(UserVector),
         lists:foreach(fun(Index) ->
-            UserInterface = (get({UserVector, '$class'})):get(UserVector, Index),
+            UserInterface = (erlang:get({UserVector, '$class'})):get(UserVector, Index),
             Vector = 'EmailEventHandlerUtil':getUserEmailEventListenerVector(AbeClientInformation, UserEmailEventNameData, UserInterface),
-            (get({UserEmailEventHandler, '$class'})):addListener(UserEmailEventHandler, Vector)
+            (erlang:get({UserEmailEventHandler, '$class'})):addListener(UserEmailEventHandler, Vector)
         end, lists:seq(0, Size - 1)),
         UserEmailEventHandler.
 
 % throws Exception
 getUserEmailEventListenerVector(AbeClientInformation, UserEmailEventNameData, UserInterface) ->
-        UserConfigurationInterface = (get({UserInterface, '$class'})):getUserConfigurationInterface(UserInterface),
-        UserEmailConfigurationInterface = (get({UserConfigurationInterface, '$class'})):getUserEmailConfigurationInterface(UserConfigurationInterface),
-        UserEmailEventsConfigurationInterface = (get({UserEmailConfigurationInterface, '$class'})):getUserEmailEventsConfigurationInterface(UserEmailConfigurationInterface),
-        UserEmailEventListenerInterface = (get({UserEmailEventsConfigurationInterface, '$class'})):getEventListener(UserEmailEventsConfigurationInterface, AbeClientInformation, UserEmailEventNameData, UserInterface),
+        UserConfigurationInterface = (erlang:get({UserInterface, '$class'})):getUserConfigurationInterface(UserInterface),
+        UserEmailConfigurationInterface = (erlang:get({UserConfigurationInterface, '$class'})):getUserEmailConfigurationInterface(UserConfigurationInterface),
+        UserEmailEventsConfigurationInterface = (erlang:get({UserEmailConfigurationInterface, '$class'})):getUserEmailEventsConfigurationInterface(UserEmailConfigurationInterface),
+        UserEmailEventListenerInterface = (erlang:get({UserEmailEventsConfigurationInterface, '$class'})):getEventListener(UserEmailEventsConfigurationInterface, AbeClientInformation, UserEmailEventNameData, UserInterface),
         Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, UserEmailEventListenerInterface),
+        (erlang:get({Vector, '$class'})):add(Vector, UserEmailEventListenerInterface),
         Vector.
 

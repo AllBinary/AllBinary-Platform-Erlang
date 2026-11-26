@@ -23,7 +23,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbXslHelper':new()),
+    erlang:put({?MODULE, instance}, 'AbXslHelper':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,38 +41,38 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbXslHelper', instance)).
+        erlang:get(allbinary_java:static_key('AbXslHelper', instance)).
 
 % throws Exception
 translate(This, XsltFilePath, XmlFilePath) when (is_list(XsltFilePath) orelse XsltFilePath =:= undefined), (is_list(XmlFilePath) orelse XmlFilePath =:= undefined) ->
         try
         try
             OutputStream = 'ByteArrayOutputStream':new(),
-            throw({'$return', (fun(Target_N66199) -> (get({Target_N66199, '$class'})):toString(Target_N66199) end)((fun(Target_N66206) -> (get({Target_N66206, '$class'})):translate(Target_N66206, 'StreamSource':new(XsltFilePath), 'StreamSource':new(XmlFilePath), 'StreamResult':new(OutputStream)) end)('XslHelper':getInstance()))})
+            throw({'$return', (fun(Target_N66199) -> (erlang:get({Target_N66199, '$class'})):toString(Target_N66199) end)((fun(Target_N66206) -> (erlang:get({Target_N66206, '$class'})):translate(Target_N66206, 'StreamSource':new(XsltFilePath), 'StreamSource':new(XmlFilePath), 'StreamResult':new(OutputStream)) end)('XslHelper':getInstance()))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 % throws Exception
 translate(This, XslFile, XmlFile) ->
-        (get({This, '$class'})):translate(This, (get({XslFile, '$class'})):getAbsolutePath(XslFile), (get({XmlFile, '$class'})):getAbsolutePath(XmlFile))
+        (erlang:get({This, '$class'})):translate(This, (erlang:get({XslFile, '$class'})):getAbsolutePath(XslFile), (erlang:get({XmlFile, '$class'})):getAbsolutePath(XmlFile))
 % unreachable Java overload translate(AbPath xslPath, AbPath xmlPath) has the same guards as an earlier clause
 .
 
 % throws Exception
 translate__LAbFile_2LAbFile_2(This, XslFile, XmlFile) ->
-        (get({This, '$class'})):translate(This, (get({XslFile, '$class'})):getAbsolutePath(XslFile), (get({XmlFile, '$class'})):getAbsolutePath(XmlFile)).
+        (erlang:get({This, '$class'})):translate(This, (erlang:get({XslFile, '$class'})):getAbsolutePath(XslFile), (erlang:get({XmlFile, '$class'})):getAbsolutePath(XmlFile)).
 
 % throws Exception
 translate__LAbPath_2LAbPath_2(This, XslPath, XmlPath) ->
-        (get({This, '$class'})):translate(This, (get({XslPath, '$class'})):getPath(XslPath), (get({XmlPath, '$class'})):getPath(XmlPath)).
+        (erlang:get({This, '$class'})):translate(This, (erlang:get({XslPath, '$class'})):getPath(XslPath), (erlang:get({XmlPath, '$class'})):getPath(XmlPath)).
 
 % throws Exception
 translate__LString_2LString_2(This, XsltFilePath, XmlFilePath) when (is_list(XsltFilePath) orelse XsltFilePath =:= undefined), (is_list(XmlFilePath) orelse XmlFilePath =:= undefined) ->
         try
         try
             OutputStream = 'ByteArrayOutputStream':new(),
-            throw({'$return', (fun(Target_N66199) -> (get({Target_N66199, '$class'})):toString(Target_N66199) end)((fun(Target_N66206) -> (get({Target_N66206, '$class'})):translate(Target_N66206, 'StreamSource':new(XsltFilePath), 'StreamSource':new(XmlFilePath), 'StreamResult':new(OutputStream)) end)('XslHelper':getInstance()))})
+            throw({'$return', (fun(Target_N66199) -> (erlang:get({Target_N66199, '$class'})):toString(Target_N66199) end)((fun(Target_N66206) -> (erlang:get({Target_N66206, '$class'})):translate(Target_N66206, 'StreamSource':new(XsltFilePath), 'StreamSource':new(XmlFilePath), 'StreamResult':new(OutputStream)) end)('XslHelper':getInstance()))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end

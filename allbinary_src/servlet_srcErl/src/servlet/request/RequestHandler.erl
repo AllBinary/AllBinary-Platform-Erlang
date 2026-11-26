@@ -33,13 +33,13 @@
     apply('HttpServlet', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -58,32 +58,32 @@ destroy(This) ->
 % throws ServletException, IOException
 processRequest(This, Request, Response) ->
         try
-            (get({Response, '$class'})):setContentType(Response, "text/html"),
-            Out = (get({Response, '$class'})):getWriter(Response),
-            WorkflowInterface = 'RequestWorkFlowFactory':getInstance(Request, Response, (get({This, '$class'})):getServletConfig(This), (get({This, '$class'})):getServletContext(This)),
+            (erlang:get({Response, '$class'})):setContentType(Response, "text/html"),
+            Out = (erlang:get({Response, '$class'})):getWriter(Response),
+            WorkflowInterface = 'RequestWorkFlowFactory':getInstance(Request, Response, (erlang:get({This, '$class'})):getServletConfig(This), (erlang:get({This, '$class'})):getServletContext(This)),
             case (WorkflowInterface =/= undefined) of
                 true ->
-                (get({Out, '$class'})):print(Out, (get({WorkflowInterface, '$class'})):process(WorkflowInterface));
+                (erlang:get({Out, '$class'})):print(Out, (erlang:get({WorkflowInterface, '$class'})):process(WorkflowInterface));
                 false -> ok
             end,
-            (get({Out, '$class'})):flush(Out),
-            (get({Out, '$class'})):close(Out)
+            (erlang:get({Out, '$class'})):flush(Out),
+            (erlang:get({Out, '$class'})):close(Out)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66368) -> (get({Target_N66368, '$class'})):contains(Target_N66368, get({'LogConfigTypeFactory':getInstance(), 'SERVLETERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66368) -> (erlang:get({Target_N66368, '$class'})):contains(Target_N66368, erlang:get({'LogConfigTypeFactory':getInstance(), 'SERVLETERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Servlet LicensingException", This, "processRequest()", E);
+                (fun(Target_N66427) -> (erlang:get({Target_N66427, '$class'})):put(Target_N66427, "Servlet LicensingException", This, "processRequest()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            (get({Response, '$class'})):sendRedirect(Response, get({get({get({get({This, abcs}), globals}), 'URLGLOBALS'}), 'LICENSEERRORPAGE'}))
+            (erlang:get({Response, '$class'})):sendRedirect(Response, erlang:get({erlang:get({erlang:get({erlang:get({This, abcs}), globals}), 'URLGLOBALS'}), 'LICENSEERRORPAGE'}))
         end.
 
 % throws ServletException, IOException
 doGet(This, Request, Response) ->
-        (get({This, '$class'})):processRequest(This, Request, Response).
+        (erlang:get({This, '$class'})):processRequest(This, Request, Response).
 
 % throws ServletException, IOException
 doPost(This, Request, Response) ->
-        (get({This, '$class'})):processRequest(This, Request, Response).
+        (erlang:get({This, '$class'})):processRequest(This, Request, Response).
 
 getServletInfo(This) ->
         "WorkFlow Request Handler".

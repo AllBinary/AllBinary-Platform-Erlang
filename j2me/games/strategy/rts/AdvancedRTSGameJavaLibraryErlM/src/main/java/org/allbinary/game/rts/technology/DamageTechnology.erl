@@ -29,13 +29,13 @@ init_fields(This) ->
 new(MaxLevel) when is_integer(MaxLevel) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MaxLevel),
     This.
 
 '$init'(This, MaxLevel) when is_integer(MaxLevel) ->
     init_fields(This),
-        put({This, maxLevel}, MaxLevel).
+        erlang:put({This, maxLevel}, MaxLevel).
 
 isCompleted(This) ->
         false.
@@ -44,10 +44,10 @@ getPercentComplete(This) ->
         0.
 
 getLevel(This) ->
-        get({This, level}).
+        erlang:get({This, level}).
 
 getMaxLevel(This) ->
-        get({This, maxLevel}).
+        erlang:get({This, maxLevel}).
 
 getCost(This) ->
         0.
@@ -62,11 +62,11 @@ isDowngradeable(This) ->
         false.
 
 getUpgradeCost(This) ->
-        ((((get({This, '$class'})):getLevel(This) * (get({This, '$class'})):getLevel(This))) * 1000).
+        ((((erlang:get({This, '$class'})):getLevel(This) * (erlang:get({This, '$class'})):getLevel(This))) * 1000).
 
 isUpgradeable(This) ->
         try
-        case ((get({This, '$class'})):getLevel(This) < (get({This, '$class'})):getMaxLevel(This)) of
+        case ((erlang:get({This, '$class'})):getLevel(This) < (erlang:get({This, '$class'})):getMaxLevel(This)) of
             true ->
             throw({'$return', true});
             false ->
@@ -75,9 +75,9 @@ isUpgradeable(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 upgrade(This) ->
-        put({This, level}, get({This, level}) + 1),
+        erlang:put({This, level}, erlang:get({This, level}) + 1),
         UnitTechnologySingletonFactory = 'UnitTechnologySingletonFactory':getInstance(),
-        (get({UnitTechnologySingletonFactory, '$class'})):setDamage(UnitTechnologySingletonFactory, ((get({UnitTechnologySingletonFactory, '$class'})):getDamage(UnitTechnologySingletonFactory) + (((get({This, '$class'})):getLevel(This) * 100)))).
+        (erlang:get({UnitTechnologySingletonFactory, '$class'})):setDamage(UnitTechnologySingletonFactory, ((erlang:get({UnitTechnologySingletonFactory, '$class'})):getDamage(UnitTechnologySingletonFactory) + (((erlang:get({This, '$class'})):getLevel(This) * 100)))).
 
 isSelfUpgradeable(This) ->
         false.

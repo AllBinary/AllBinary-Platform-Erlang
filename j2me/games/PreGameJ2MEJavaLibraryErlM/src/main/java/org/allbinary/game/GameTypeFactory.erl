@@ -19,21 +19,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GameTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'GameTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NULL_GAME_TYPE_ARRAY'}, array:new(0, {default, undefined})),
-    put({This, 'NONE'}, 'GameType':new(get({'StringUtil':getInstance(), 'NULL_STRING'}))),
-    put({This, 'SINGLE_PLAYER'}, 'GameType':new("Single Player")),
-    put({This, 'MULTI_PLAYER'}, 'GameType':new("Multi Player")),
-    put({This, 'BOT'}, 'GameType':new("Artificial Player")),
+    erlang:put({This, 'NULL_GAME_TYPE_ARRAY'}, array:new(0, {default, undefined})),
+    erlang:put({This, 'NONE'}, 'GameType':new(erlang:get({'StringUtil':getInstance(), 'NULL_STRING'}))),
+    erlang:put({This, 'SINGLE_PLAYER'}, 'GameType':new("Single Player")),
+    erlang:put({This, 'MULTI_PLAYER'}, 'GameType':new("Multi Player")),
+    erlang:put({This, 'BOT'}, 'GameType':new("Artificial Player")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,5 +42,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GameTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('GameTypeFactory', instance)).
 

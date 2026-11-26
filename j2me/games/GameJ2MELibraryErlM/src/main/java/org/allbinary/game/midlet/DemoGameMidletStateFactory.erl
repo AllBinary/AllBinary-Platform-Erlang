@@ -18,21 +18,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'STATE'}, 'DemoGameMidletStateFactory':new()),
+    erlang:put({?MODULE, 'STATE'}, 'DemoGameMidletStateFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NONE'}, 'DemoGameMidletState':new()),
-    put({This, 'START_DEMO'}, 'DemoGameMidletState':new()),
-    put({This, 'START_GAME'}, 'DemoGameMidletState':new()),
-    put({This, 'START_INPUT_MAPPING'}, 'DemoGameMidletState':new()),
+    erlang:put({This, 'NONE'}, 'DemoGameMidletState':new()),
+    erlang:put({This, 'START_DEMO'}, 'DemoGameMidletState':new()),
+    erlang:put({This, 'START_GAME'}, 'DemoGameMidletState':new()),
+    erlang:put({This, 'START_INPUT_MAPPING'}, 'DemoGameMidletState':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,5 +41,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('DemoGameMidletStateFactory', 'STATE')).
+        erlang:get(allbinary_java:static_key('DemoGameMidletStateFactory', 'STATE')).
 

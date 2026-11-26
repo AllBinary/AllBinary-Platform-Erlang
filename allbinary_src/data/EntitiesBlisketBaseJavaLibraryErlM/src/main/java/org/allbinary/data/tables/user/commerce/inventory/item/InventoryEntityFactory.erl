@@ -22,21 +22,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'InventoryEntityFactory':new()),
+    erlang:put({?MODULE, instance}, 'InventoryEntityFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('InventoryEntityFactory', instance)).
+        erlang:get(allbinary_java:static_key('InventoryEntityFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,9 +50,9 @@ getInventoryEntityInstance(This) ->
             throw({'$return', 'InventoryEntity':new()})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (fun(Target_N66034) -> (get({Target_N66034, '$class'})):contains(Target_N66034, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66034) -> (erlang:get({Target_N66034, '$class'})):contains(Target_N66034, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getInventoryEntityInstance()", E);
+                (fun(Target_N66093) -> (erlang:get({Target_N66093, '$class'})):put(Target_N66093, erlang:get({CommonStrings, 'EXCEPTION'}), This, "getInventoryEntityInstance()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})

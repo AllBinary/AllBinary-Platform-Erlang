@@ -26,17 +26,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LockedFeatureNotificationUtil':new()),
+    erlang:put({?MODULE, instance}, 'LockedFeatureNotificationUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, gameNotificationEvent}, 'GameNotificationEvent':new(This, get({'LicenseStrings':getInstance(), 'LOCKED'}), (fun(Target_N66021) -> (get({Target_N66021, '$class'})):getAt(Target_N66021, 3) end)('SmallIntegerSingletonFactory':getInstance()), get({'BasicColorFactory':getInstance(), 'RED'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
+    erlang:put({This, gameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'LicenseStrings':getInstance(), 'LOCKED'}), (fun(Target_N66021) -> (erlang:get({Target_N66021, '$class'})):getAt(Target_N66021, 3) end)('SmallIntegerSingletonFactory':getInstance()), erlang:get({'BasicColorFactory':getInstance(), 'RED'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,16 +45,16 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LockedFeatureNotificationUtil', instance)).
+        erlang:get(allbinary_java:static_key('LockedFeatureNotificationUtil', instance)).
 
 % throws Exception
 fire(This) ->
-        (fun(Target_N66128) -> (get({Target_N66128, '$class'})):add(Target_N66128, 'ErrorSound':getInstance()) end)('PrimaryPlayerQueueFactory':getInstance()),
-        (fun(Target_N66175) -> (get({Target_N66175, '$class'})):fireEvent(Target_N66175, get({This, gameNotificationEvent})) end)('GameNotificationEventHandler':getInstance()).
+        (fun(Target_N66128) -> (erlang:get({Target_N66128, '$class'})):add(Target_N66128, 'ErrorSound':getInstance()) end)('PrimaryPlayerQueueFactory':getInstance()),
+        (fun(Target_N66175) -> (erlang:get({Target_N66175, '$class'})):fireEvent(Target_N66175, erlang:get({This, gameNotificationEvent})) end)('GameNotificationEventHandler':getInstance()).
 
 % throws Exception
 fireWithColor(This, BasicColor) ->
-        (fun(Target_N66253) -> (get({Target_N66253, '$class'})):add(Target_N66253, 'ErrorSound':getInstance()) end)('PrimaryPlayerQueueFactory':getInstance()),
-        (get({get({This, gameNotificationEvent}), '$class'})):setBasicColorP(get({This, gameNotificationEvent}), BasicColor),
-        (fun(Target_N66334) -> (get({Target_N66334, '$class'})):fireEvent(Target_N66334, get({This, gameNotificationEvent})) end)('GameNotificationEventHandler':getInstance()).
+        (fun(Target_N66253) -> (erlang:get({Target_N66253, '$class'})):add(Target_N66253, 'ErrorSound':getInstance()) end)('PrimaryPlayerQueueFactory':getInstance()),
+        (fun(Target_N66300) -> (erlang:get({Target_N66300, '$class'})):setBasicColorP(Target_N66300, BasicColor) end)(erlang:get({This, gameNotificationEvent})),
+        (fun(Target_N66334) -> (erlang:get({Target_N66334, '$class'})):fireEvent(Target_N66334, erlang:get({This, gameNotificationEvent})) end)('GameNotificationEventHandler':getInstance()).
 

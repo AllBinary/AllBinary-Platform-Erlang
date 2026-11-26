@@ -24,8 +24,8 @@
 -allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.AuthenticationRequestHelper"),
-    put({?MODULE, 'FACTORYNAME'}, "AuthenticationRequestHelperFactory"),
+    erlang:put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.AuthenticationRequestHelper"),
+    erlang:put({?MODULE, 'FACTORYNAME'}, "AuthenticationRequestHelperFactory"),
     ok.
 
 init_fields(This) ->
@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,16 +45,16 @@ new() ->
 
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
-        'HelperFactory':getInstance(get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'CLASSNAME')), HashMap, PageContext)
+        'HelperFactory':getInstance(erlang:get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'CLASSNAME')), HashMap, PageContext)
 % unreachable Java overload getInstance(HashMap hashMap, HttpServletRequest httpServletRequest) has the same guards as an earlier clause
 .
 
 % throws LicensingException
 getInstance__LHashMap_2LPageContext_2(This, HashMap, PageContext) ->
-        'HelperFactory':getInstance(get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'CLASSNAME')), HashMap, PageContext).
+        'HelperFactory':getInstance(erlang:get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 
 % throws LicensingException
 getInstance__LHashMap_2LHttpServletRequest_2(This, HashMap, HttpServletRequest) ->
-        'HelperFactory':getInstance(get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'CLASSNAME')), HashMap, HttpServletRequest).
+        'HelperFactory':getInstance(erlang:get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('AuthenticationRequestHelperFactory', 'CLASSNAME')), HashMap, HttpServletRequest).
 
 

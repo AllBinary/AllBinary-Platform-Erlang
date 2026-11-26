@@ -32,24 +32,24 @@ init_fields(This) ->
 
 % throws Exception
 getInstance(Maxscore, Location, Direction) when is_integer(Maxscore), is_integer(Location), is_integer(Direction) ->
-        'ScoreHudWidget':new(Maxscore, Location, Direction, 2, get({'BasicColorFactory':getInstance(), 'GREY'}));
+        'ScoreHudWidget':new(Maxscore, Location, Direction, 2, erlang:get({'BasicColorFactory':getInstance(), 'GREY'}));
 getInstance(Argument1, Argument2, Argument3) ->
     'NumberStringHud':getInstance(Argument1, Argument2, Argument3).
 
 new(Maxscore, Location, Direction, BufferZone, BasicColor) when is_integer(Maxscore), is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Maxscore, Location, Direction, BufferZone, BasicColor),
     This.
 
 '$init'(This, Maxscore, Location, Direction, BufferZone, BasicColor) when is_integer(Maxscore), is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
         'NumberStringHud':'$init'(This, "Pts ", Maxscore, Location, Direction, BufferZone, BasicColor),
         init_fields(This),
-        put({This, updateMaxHeight}, 14).
+        erlang:put({This, updateMaxHeight}, 14).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, updateMaxWidth}, ((get({Font, '$class'})):getSize(Font) * 5)),
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, updateMaxWidth}, ((erlang:get({Font, '$class'})):getSize(Font) * 5)),
         'NumberStringHud':updateMeasurement(This, Graphics).
 

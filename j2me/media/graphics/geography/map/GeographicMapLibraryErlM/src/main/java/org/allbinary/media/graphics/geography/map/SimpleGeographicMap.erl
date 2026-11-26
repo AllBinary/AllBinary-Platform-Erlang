@@ -22,69 +22,69 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, id, undefined),
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, cellTypeIdToGeographicMapCellType, undefined),
     allbinary_java:init_field(This, tiledLayer, undefined),
-    put({This, foregroundBasicColor}, get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
-    put({This, backgroundBasicColor}, get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
-    put({This, geographicMapCellTypeFactory}, 'GeographicMapCellTypeFactory':getInstance()),
+    erlang:put({This, foregroundBasicColor}, erlang:get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
+    erlang:put({This, backgroundBasicColor}, erlang:get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
+    erlang:put({This, geographicMapCellTypeFactory}, 'GeographicMapCellTypeFactory':getInstance()),
     ok.
 
 
 new(Id, Name, CellTypeIdToGeographicMapCellType, TiledLayer, ForegroundBasicColor, BackgroundBasicColor) when (is_list(Name) orelse Name =:= undefined), (is_tuple(CellTypeIdToGeographicMapCellType) orelse CellTypeIdToGeographicMapCellType =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Name, CellTypeIdToGeographicMapCellType, TiledLayer, ForegroundBasicColor, BackgroundBasicColor),
     This.
 
 '$init'(This, Id, Name, CellTypeIdToGeographicMapCellType, TiledLayer, ForegroundBasicColor, BackgroundBasicColor) when (is_list(Name) orelse Name =:= undefined), (is_tuple(CellTypeIdToGeographicMapCellType) orelse CellTypeIdToGeographicMapCellType =:= undefined) ->
     init_fields(This),
-        put({This, id}, Id),
-        put({This, name}, Name),
-        put({This, cellTypeIdToGeographicMapCellType}, CellTypeIdToGeographicMapCellType),
-        put({This, tiledLayer}, TiledLayer),
-        (get({This, '$class'})):setBackgroundBasicColor(This, BackgroundBasicColor),
-        (get({This, '$class'})):setForegroundBasicColor(This, ForegroundBasicColor).
+        erlang:put({This, id}, Id),
+        erlang:put({This, name}, Name),
+        erlang:put({This, cellTypeIdToGeographicMapCellType}, CellTypeIdToGeographicMapCellType),
+        erlang:put({This, tiledLayer}, TiledLayer),
+        (erlang:get({This, '$class'})):setBackgroundBasicColor(This, BackgroundBasicColor),
+        (erlang:get({This, '$class'})):setForegroundBasicColor(This, ForegroundBasicColor).
 
 getId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 reset(This) ->
         ok.
 
 getAllBinaryTiledLayer(This) ->
-        get({This, tiledLayer}).
+        erlang:get({This, tiledLayer}).
 
 % throws Exception
 getCellTypeAt(This, CellPosition) ->
-        I_column = (get({CellPosition, '$class'})):getColumn(CellPosition),
-        I_row = (get({CellPosition, '$class'})):getRow(CellPosition),
-        put({local, cellTypeId}, (get({get({This, tiledLayer}), '$class'})):getCell(get({This, tiledLayer}), I_column, I_row)),
-        case (get({local, cellTypeId}) < 0) of
+        I_column = (erlang:get({CellPosition, '$class'})):getColumn(CellPosition),
+        I_row = (erlang:get({CellPosition, '$class'})):getRow(CellPosition),
+        erlang:put({local, ?MODULE, 'N66554', cellTypeId}, (fun(Target_N66665) -> (erlang:get({Target_N66665, '$class'})):getCell(Target_N66665, I_column, I_row) end)(erlang:get({This, tiledLayer}))),
+        case (erlang:get({local, ?MODULE, 'N66554', cellTypeId}) < 0) of
             true ->
-            put({local, cellTypeId}, (get({get({This, tiledLayer}), '$class'})):getAnimatedTile(get({This, tiledLayer}), get({local, cellTypeId})));
+            erlang:put({local, ?MODULE, 'N66554', cellTypeId}, (fun(Target_N66755) -> (erlang:get({Target_N66755, '$class'})):getAnimatedTile(Target_N66755, erlang:get({local, ?MODULE, 'N66554', cellTypeId})) end)(erlang:get({This, tiledLayer})));
             false -> ok
         end,
-        (get({get({This, geographicMapCellTypeFactory}), '$class'})):get(get({This, geographicMapCellTypeFactory}), array:get(get({local, cellTypeId}), get({This, cellTypeIdToGeographicMapCellType}))).
+        (fun(Target_N66793) -> (erlang:get({Target_N66793, '$class'})):get(Target_N66793, array:get(erlang:get({local, ?MODULE, 'N66554', cellTypeId}), erlang:get({This, cellTypeIdToGeographicMapCellType}))) end)(erlang:get({This, geographicMapCellTypeFactory})).
 
 getCellTypeFromMapCellTypeInt(This, CellTypeId) when is_integer(CellTypeId) ->
-        array:get(CellTypeId, get({This, cellTypeIdToGeographicMapCellType})).
+        array:get(CellTypeId, erlang:get({This, cellTypeIdToGeographicMapCellType})).
 
 getForegroundBasicColor(This) ->
-        get({This, foregroundBasicColor}).
+        erlang:get({This, foregroundBasicColor}).
 
 setForegroundBasicColor(This, ForegroundBasicColor) ->
-        put({This, foregroundBasicColor}, ForegroundBasicColor).
+        erlang:put({This, foregroundBasicColor}, ForegroundBasicColor).
 
 getBackgroundBasicColor(This) ->
-        get({This, backgroundBasicColor}).
+        erlang:get({This, backgroundBasicColor}).
 
 setBackgroundBasicColor(This, BackgroundBasicColor) ->
-        put({This, backgroundBasicColor}, BackgroundBasicColor).
+        erlang:put({This, backgroundBasicColor}, BackgroundBasicColor).
 

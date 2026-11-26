@@ -32,7 +32,7 @@ init_fields(This) ->
 new(AllbinaryLayerFactoryInterface, Total) when is_integer(Total) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AllbinaryLayerFactoryInterface, Total),
     This.
 
@@ -43,7 +43,7 @@ new(AllbinaryLayerFactoryInterface, Total) when is_integer(Total) ->
 
 % throws Exception
 visit(This, SourceLayerInterface) ->
-        PointsLayer = (get({This, '$class'})):getNextInstance(This),
+        PointsLayer = (erlang:get({This, '$class'})):getNextInstance(This),
         ScoreableInterface = SourceLayerInterface,
-        (get({PointsLayer, '$class'})):visit(PointsLayer, ScoreableInterface).
+        (erlang:get({PointsLayer, '$class'})):visit(PointsLayer, ScoreableInterface).
 

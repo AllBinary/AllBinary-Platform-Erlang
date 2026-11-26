@@ -20,41 +20,41 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StoreRoleFactory':new()),
+    erlang:put({?MODULE, instance}, 'StoreRoleFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, roles}, 'BasicArrayListD':new()),
-    put({This, subscriberRoles}, 'BasicArrayListD':new()),
-    put({This, wholesaleRoles}, 'BasicArrayListD':new()),
+    erlang:put({This, roles}, 'BasicArrayListD':new()),
+    erlang:put({This, subscriberRoles}, 'BasicArrayListD':new()),
+    erlang:put({This, wholesaleRoles}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StoreRoleFactory', instance)).
+        erlang:get(allbinary_java:static_key('StoreRoleFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         BasicUserRoleFactory = 'BasicUserRoleFactory':getInstance(),
-        (get({get({This, roles}), '$class'})):add(get({This, roles}), get({BasicUserRoleFactory, 'CUSTOMER'})),
-        (get({get({This, roles}), '$class'})):add(get({This, roles}), get({BasicUserRoleFactory, 'SUBSCRIBERCUSTOMER'})),
-        (get({get({This, roles}), '$class'})):add(get({This, roles}), get({BasicUserRoleFactory, 'WHOLESALECUSTOMER'})),
-        (get({get({This, subscriberRoles}), '$class'})):add(get({This, subscriberRoles}), get({BasicUserRoleFactory, 'SUBSCRIBERCUSTOMER'})),
-        (get({get({This, wholesaleRoles}), '$class'})):add(get({This, wholesaleRoles}), get({BasicUserRoleFactory, 'WHOLESALECUSTOMER'})).
+        (fun(Target_N65949) -> (erlang:get({Target_N65949, '$class'})):add(Target_N65949, erlang:get({BasicUserRoleFactory, 'CUSTOMER'})) end)(erlang:get({This, roles})),
+        (fun(Target_N65991) -> (erlang:get({Target_N65991, '$class'})):add(Target_N65991, erlang:get({BasicUserRoleFactory, 'SUBSCRIBERCUSTOMER'})) end)(erlang:get({This, roles})),
+        (fun(Target_N66033) -> (erlang:get({Target_N66033, '$class'})):add(Target_N66033, erlang:get({BasicUserRoleFactory, 'WHOLESALECUSTOMER'})) end)(erlang:get({This, roles})),
+        (fun(Target_N66075) -> (erlang:get({Target_N66075, '$class'})):add(Target_N66075, erlang:get({BasicUserRoleFactory, 'SUBSCRIBERCUSTOMER'})) end)(erlang:get({This, subscriberRoles})),
+        (fun(Target_N66117) -> (erlang:get({Target_N66117, '$class'})):add(Target_N66117, erlang:get({BasicUserRoleFactory, 'WHOLESALECUSTOMER'})) end)(erlang:get({This, wholesaleRoles})).
 
 getRoles(This) ->
-        get({This, roles}).
+        erlang:get({This, roles}).
 
 getSubscriberRoles(This) ->
-        get({This, subscriberRoles}).
+        erlang:get({This, subscriberRoles}).
 
 getWholesaleRoles(This) ->
-        get({This, wholesaleRoles}).
+        erlang:get({This, wholesaleRoles}).
 

@@ -32,14 +32,14 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
         'ImageComparatorConstraints':'$init'(This, 1),
         init_fields(This),
-        (get({This, '$class'})):setMaxNonMatchingPixelDeltas(This, 'Integer':'MAX_VALUE'()).
+        (erlang:get({This, '$class'})):setMaxNonMatchingPixelDeltas(This, 'Integer':'MAX_VALUE'()).
 
 isColorAllowed(This, Frame, Point, Color) when is_integer(Frame) ->
         true;

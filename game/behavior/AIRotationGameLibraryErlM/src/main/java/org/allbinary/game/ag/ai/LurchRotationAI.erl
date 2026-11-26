@@ -36,35 +36,35 @@ init_fields(This) ->
 new(OwnerLayerInterface, GameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, OwnerLayerInterface, GameInput) ->
         'LurchAI':'$init'(This, OwnerLayerInterface, GameInput),
         init_fields(This),
-        RotationAnimationInterfaceCompositeInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        put({This, rotationAnimationInterface}, (get({RotationAnimationInterfaceCompositeInterface, '$class'})):getRotationAnimationInterface(RotationAnimationInterfaceCompositeInterface)),
-        (get({This, '$class'})):update(This).
+        RotationAnimationInterfaceCompositeInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        erlang:put({This, rotationAnimationInterface}, (erlang:get({RotationAnimationInterfaceCompositeInterface, '$class'})):getRotationAnimationInterface(RotationAnimationInterfaceCompositeInterface)),
+        (erlang:get({This, '$class'})):update(This).
 
 reverse(This) ->
         'LurchAI':reverse(This),
-        (get({This, '$class'})):update(This).
+        (erlang:get({This, '$class'})):update(This).
 
 update(This) ->
-        case (get({This, currentRelativeAngle}) =:= 0) of
+        case (erlang:get({This, currentRelativeAngle}) =:= 0) of
             true ->
-            put({local, rotationAnimationInterface}, get({This, rotationAnimationInterface})),
-            put({local, angleIncrementInfo}, (fun(Target_N66442) -> (get({Target_N66442, '$class'})):getAngleIncrementInfo(Target_N66442) end)((get({get({local, rotationAnimationInterface}), '$class'})):getAngleInfoP(get({local, rotationAnimationInterface})))),
-            put({local, rotationAnimationInterfaceCompositeInterface}, (get({This, '$class'})):getOwnerLayerInterface(This)),
-            (get({get({local, rotationAnimationInterfaceCompositeInterface}), '$class'})):setFrame(get({local, rotationAnimationInterfaceCompositeInterface}), (get({get({get({local, angleIncrementInfo}), 'RIGHT_FRAME'}), '$class'})):intValue(get({get({local, angleIncrementInfo}), 'RIGHT_FRAME'})));
+            erlang:put({local, ?MODULE, 'N66081', rotationAnimationInterface}, erlang:get({This, rotationAnimationInterface})),
+            erlang:put({local, ?MODULE, 'N66081', angleIncrementInfo}, (fun(Target_N66442) -> (erlang:get({Target_N66442, '$class'})):getAngleIncrementInfo(Target_N66442) end)((fun(Target_N66449) -> (erlang:get({Target_N66449, '$class'})):getAngleInfoP(Target_N66449) end)(erlang:get({local, ?MODULE, 'N66081', rotationAnimationInterface})))),
+            erlang:put({local, ?MODULE, 'N66081', rotationAnimationInterfaceCompositeInterface}, (erlang:get({This, '$class'})):getOwnerLayerInterface(This)),
+            (fun(Target_N66542) -> (erlang:get({Target_N66542, '$class'})):setFrame(Target_N66542, (fun(Target_N66559) -> (erlang:get({Target_N66559, '$class'})):intValue(Target_N66559) end)(erlang:get({erlang:get({local, ?MODULE, 'N66081', angleIncrementInfo}), 'RIGHT_FRAME'}))) end)(erlang:get({local, ?MODULE, 'N66081', rotationAnimationInterfaceCompositeInterface}));
             false ->
-            case (get({This, currentRelativeAngle}) =:= 180) of
+            case (erlang:get({This, currentRelativeAngle}) =:= 180) of
             true ->
-            put({local, rotationAnimationInterface}, get({This, rotationAnimationInterface})),
-            put({local, angleIncrementInfo}, (fun(Target_N66215) -> (get({Target_N66215, '$class'})):getAngleIncrementInfo(Target_N66215) end)((get({get({local, rotationAnimationInterface}), '$class'})):getAngleInfoP(get({local, rotationAnimationInterface})))),
-            put({local, rotationAnimationInterfaceCompositeInterface}, (get({This, '$class'})):getOwnerLayerInterface(This)),
-            (get({get({local, rotationAnimationInterfaceCompositeInterface}), '$class'})):setFrame(get({local, rotationAnimationInterfaceCompositeInterface}), (get({get({get({local, angleIncrementInfo}), 'LEFT_FRAME'}), '$class'})):intValue(get({get({local, angleIncrementInfo}), 'LEFT_FRAME'})));
+            erlang:put({local, ?MODULE, 'N66081', rotationAnimationInterface}, erlang:get({This, rotationAnimationInterface})),
+            erlang:put({local, ?MODULE, 'N66081', angleIncrementInfo}, (fun(Target_N66215) -> (erlang:get({Target_N66215, '$class'})):getAngleIncrementInfo(Target_N66215) end)((fun(Target_N66222) -> (erlang:get({Target_N66222, '$class'})):getAngleInfoP(Target_N66222) end)(erlang:get({local, ?MODULE, 'N66081', rotationAnimationInterface})))),
+            erlang:put({local, ?MODULE, 'N66081', rotationAnimationInterfaceCompositeInterface}, (erlang:get({This, '$class'})):getOwnerLayerInterface(This)),
+            (fun(Target_N66315) -> (erlang:get({Target_N66315, '$class'})):setFrame(Target_N66315, (fun(Target_N66332) -> (erlang:get({Target_N66332, '$class'})):intValue(Target_N66332) end)(erlang:get({erlang:get({local, ?MODULE, 'N66081', angleIncrementInfo}), 'LEFT_FRAME'}))) end)(erlang:get({local, ?MODULE, 'N66081', rotationAnimationInterfaceCompositeInterface}));
             false -> ok
         end
         end.

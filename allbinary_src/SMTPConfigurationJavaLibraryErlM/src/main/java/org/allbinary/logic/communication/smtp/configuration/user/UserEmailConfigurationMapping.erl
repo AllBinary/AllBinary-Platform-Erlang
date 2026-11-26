@@ -32,21 +32,21 @@ init_fields(This) ->
 new(UserEmailConfigurationInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UserEmailConfigurationInterface),
     This.
 
 '$init'(This, UserEmailConfigurationInterface) ->
     init_fields(This),
-        put({This, userEmailConfigurationInterface}, UserEmailConfigurationInterface).
+        erlang:put({This, userEmailConfigurationInterface}, UserEmailConfigurationInterface).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N65853) -> (get({Target_N65853, '$class'})):createHashMap(Target_N65853) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N65853) -> (erlang:get({Target_N65853, '$class'})):createHashMap(Target_N65853) end)('StdUtil':getInstance()),
         HashMap.
 
 % throws Exception
 getKey(This) ->
-        get(allbinary_java:static_key('UserEmailConfigurationData', 'NAME')).
+        erlang:get(allbinary_java:static_key('UserEmailConfigurationData', 'NAME')).
 
 % throws Exception
 toVector(This) ->

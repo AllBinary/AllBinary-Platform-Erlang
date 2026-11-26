@@ -24,17 +24,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'NullUtil':getInstance()),
+    erlang:put({?MODULE, instance}, 'NullUtil':getInstance()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NULL_NUMBER_STRING_HUD'}, (get({This, '$class'})):createHud(This)),
+    erlang:put({This, 'NULL_NUMBER_STRING_HUD'}, (erlang:get({This, '$class'})):createHud(This)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,21 +43,21 @@ new() ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('NumberStringHudFactory', instance)) =:= 'NullUtil':getInstance()) of
+        case (erlang:get(allbinary_java:static_key('NumberStringHudFactory', instance)) =:= 'NullUtil':getInstance()) of
             true ->
-            put(allbinary_java:static_key('NumberStringHudFactory', instance), 'NumberStringHudFactory':new());
+            erlang:put(allbinary_java:static_key('NumberStringHudFactory', instance), 'NumberStringHudFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('NumberStringHudFactory', instance)).
+        erlang:get(allbinary_java:static_key('NumberStringHudFactory', instance)).
 
 createHud(This) ->
         try
         try
-            throw({'$return', 'NumberStringHud':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 9, get({'BasicHudFactory':getInstance(), 'ABSOLUTE'}), 1, 0, get({'BasicColorFactory':getInstance(), 'NULL_COLOR'}))})
+            throw({'$return', 'NumberStringHud':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 9, erlang:get({'BasicHudFactory':getInstance(), 'ABSOLUTE'}), 1, 0, erlang:get({'BasicColorFactory':getInstance(), 'NULL_COLOR'}))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             LogUtil = 'LogUtil':getInstance(),
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'CONSTRUCTOR'}), E),
+            (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'}), E),
             erlang:error({'RuntimeException'})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

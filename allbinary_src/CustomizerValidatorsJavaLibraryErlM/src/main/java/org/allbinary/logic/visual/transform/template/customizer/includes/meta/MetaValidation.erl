@@ -39,7 +39,7 @@
     apply('Validation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, label, undefined),
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, httpEquiv, undefined),
@@ -50,37 +50,37 @@ init_fields(This) ->
 new(HtmlMetaAttributeData, Label, AttributeValue, ContentValue) when (is_list(Label) orelse Label =:= undefined), (is_list(AttributeValue) orelse AttributeValue =:= undefined), (is_list(ContentValue) orelse ContentValue =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HtmlMetaAttributeData, Label, AttributeValue, ContentValue),
     This.
 
 '$init'(This, HtmlMetaAttributeData, Label, AttributeValue, ContentValue) when (is_list(Label) orelse Label =:= undefined), (is_list(AttributeValue) orelse AttributeValue =:= undefined), (is_list(ContentValue) orelse ContentValue =:= undefined) ->
     'Validation':'$init'(This),
     init_fields(This),
-        put({This, label}, Label),
-        case (get({HtmlMetaAttributeData, '$class'})):equals(HtmlMetaAttributeData, get({'HtmlMetaAttributeDataFactory':getInstance(), 'HTTP_EQUIV'})) of
+        erlang:put({This, label}, Label),
+        case (erlang:get({HtmlMetaAttributeData, '$class'})):equals(HtmlMetaAttributeData, erlang:get({'HtmlMetaAttributeDataFactory':getInstance(), 'HTTP_EQUIV'})) of
             true ->
-            put({This, httpEquiv}, AttributeValue);
+            erlang:put({This, httpEquiv}, AttributeValue);
             false ->
-            case (get({HtmlMetaAttributeData, '$class'})):equals(HtmlMetaAttributeData, get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'})) of
+            case (erlang:get({HtmlMetaAttributeData, '$class'})):equals(HtmlMetaAttributeData, erlang:get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'})) of
             true ->
-            put({This, name}, AttributeValue);
+            erlang:put({This, name}, AttributeValue);
             false -> ok
         end
         end,
-        put({This, content}, ContentValue).
+        erlang:put({This, content}, ContentValue).
 
 new(Document) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Document),
     This.
 
 '$init'(This, Document) ->
     'Validation':'$init'(This),
     init_fields(This),
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
 
 isValid(This) ->
         try
@@ -88,9 +88,9 @@ isValid(This) ->
             Valid = true,
             throw({'$return', Valid})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66837) -> (get({Target_N66837, '$class'})):contains(Target_N66837, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66837) -> (erlang:get({Target_N66837, '$class'})):contains(Target_N66837, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N66896) -> (erlang:get({Target_N66896, '$class'})):put(Target_N66896, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -101,11 +101,11 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67118) -> (get({Target_N67118, '$class'})):contains(Target_N67118, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67118) -> (erlang:get({Target_N67118, '$class'})):contains(Target_N67118, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N67177) -> (erlang:get({Target_N67177, '$class'})):put(Target_N67177, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})
@@ -119,16 +119,16 @@ toValidationInfoNode(This, Document) ->
         undefined.
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N67387) -> (get({Target_N67387, '$class'})):createHashMap(Target_N67387) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N67387) -> (erlang:get({Target_N67387, '$class'})):createHashMap(Target_N67387) end)('StdUtil':getInstance()),
         HtmlMetaAttributeDataFactory = 'HtmlMetaAttributeDataFactory':getInstance(),
-        (get({HashMap, '$class'})):put(HashMap, (fun(Target_N67490) -> (get({Target_N67490, '$class'})):toString(Target_N67490) end)(get({'HtmlMetaData':getInstance(), 'LABEL'})), get({This, label})),
-        (get({HashMap, '$class'})):put(HashMap, (get({get({HtmlMetaAttributeDataFactory, 'NAME'}), '$class'})):toString(get({HtmlMetaAttributeDataFactory, 'NAME'})), get({This, name})),
-        (get({HashMap, '$class'})):put(HashMap, (get({get({HtmlMetaAttributeDataFactory, 'HTTP_EQUIV'}), '$class'})):toString(get({HtmlMetaAttributeDataFactory, 'HTTP_EQUIV'})), get({This, httpEquiv})),
-        (get({HashMap, '$class'})):put(HashMap, (get({get({HtmlMetaAttributeDataFactory, 'CONTENT'}), '$class'})):toString(get({HtmlMetaAttributeDataFactory, 'CONTENT'})), get({This, content})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, (fun(Target_N67490) -> (erlang:get({Target_N67490, '$class'})):toString(Target_N67490) end)(erlang:get({'HtmlMetaData':getInstance(), 'LABEL'})), erlang:get({This, label})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, (fun(Target_N67556) -> (erlang:get({Target_N67556, '$class'})):toString(Target_N67556) end)(erlang:get({HtmlMetaAttributeDataFactory, 'NAME'})), erlang:get({This, name})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, (fun(Target_N67614) -> (erlang:get({Target_N67614, '$class'})):toString(Target_N67614) end)(erlang:get({HtmlMetaAttributeDataFactory, 'HTTP_EQUIV'})), erlang:get({This, httpEquiv})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, (fun(Target_N67672) -> (erlang:get({Target_N67672, '$class'})):toString(Target_N67672) end)(erlang:get({HtmlMetaAttributeDataFactory, 'CONTENT'})), erlang:get({This, content})),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNameValueNodes(Document, (fun(Target_N67788) -> (get({Target_N67788, '$class'})):toString(Target_N67788) end)(get({'HtmlMetaData':getInstance(), 'NAME'})), (get({This, '$class'})):toHashMap(This)),
+        Node = 'ModDomHelper':createNameValueNodes(Document, (fun(Target_N67788) -> (erlang:get({Target_N67788, '$class'})):toString(Target_N67788) end)(erlang:get({'HtmlMetaData':getInstance(), 'NAME'})), (erlang:get({This, '$class'})):toHashMap(This)),
         Node.
 

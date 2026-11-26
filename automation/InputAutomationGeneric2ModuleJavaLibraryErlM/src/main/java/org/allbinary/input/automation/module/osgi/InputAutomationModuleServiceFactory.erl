@@ -27,8 +27,8 @@
 -allbinary_implements(['ServiceFactory']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, inputAutomationModuleInterfaceArray, undefined),
     ok.
 
@@ -36,7 +36,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,15 +45,15 @@ new() ->
         ok.
 
 getService(This, Bundle, Registration) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getService"),
-        'InputAutomationModuleService':new((get({This, '$class'})):getInputAutomationModuleInterfaceArray(This)).
+        (fun(Target_N65968) -> (erlang:get({Target_N65968, '$class'})):putF(Target_N65968, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "getService") end)(erlang:get({This, logUtil})),
+        'InputAutomationModuleService':new((erlang:get({This, '$class'})):getInputAutomationModuleInterfaceArray(This)).
 
 ungetService(This, Bundle, Registration, Service) ->
         ok.
 
 getInputAutomationModuleInterfaceArray(This) ->
-        get({This, inputAutomationModuleInterfaceArray}).
+        erlang:get({This, inputAutomationModuleInterfaceArray}).
 
 setInputAutomationModuleInterfaceArray(This, InputAutomationModuleInterfaceArray) when (is_tuple(InputAutomationModuleInterfaceArray) orelse InputAutomationModuleInterfaceArray =:= undefined) ->
-        put({This, inputAutomationModuleInterfaceArray}, InputAutomationModuleInterfaceArray).
+        erlang:put({This, inputAutomationModuleInterfaceArray}, InputAutomationModuleInterfaceArray).
 

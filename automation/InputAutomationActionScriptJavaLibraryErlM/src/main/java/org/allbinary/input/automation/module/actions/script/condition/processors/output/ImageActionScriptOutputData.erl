@@ -18,11 +18,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "IMAGE_ACTION_OUTPUT_NAME"),
-    put({?MODULE, 'SAVE'}, "SAVE_IMAGE_ACTION_OUTPUT_NAME"),
-    put({?MODULE, 'DISPLAY'}, "DISPLAY_IMAGE_ACTION_OUTPUT_NAME"),
-    put({?MODULE, 'TYPE'}, "TYPE_IMAGE_ACTION_OUTPUT_NAME"),
-    put({?MODULE, 'TYPES'}, "TYPES_IMAGE_ACTION_OUTPUT_NAME"),
+    erlang:put({?MODULE, 'NAME'}, "IMAGE_ACTION_OUTPUT_NAME"),
+    erlang:put({?MODULE, 'SAVE'}, "SAVE_IMAGE_ACTION_OUTPUT_NAME"),
+    erlang:put({?MODULE, 'DISPLAY'}, "DISPLAY_IMAGE_ACTION_OUTPUT_NAME"),
+    erlang:put({?MODULE, 'TYPE'}, "TYPE_IMAGE_ACTION_OUTPUT_NAME"),
+    erlang:put({?MODULE, 'TYPES'}, "TYPES_IMAGE_ACTION_OUTPUT_NAME"),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

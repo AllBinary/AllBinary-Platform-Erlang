@@ -6,17 +6,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PoolTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'PoolTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'VECTOR_POOL'}, 'PoolType':new(get({'CacheTypeFactory':getInstance(), 'NO_CACHE'}))),
+    erlang:put({This, 'VECTOR_POOL'}, 'PoolType':new(erlang:get({'CacheTypeFactory':getInstance(), 'NO_CACHE'}))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -25,5 +25,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PoolTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('PoolTypeFactory', instance)).
 

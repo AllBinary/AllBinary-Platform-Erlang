@@ -18,19 +18,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FileUploadData':new()),
+    erlang:put({?MODULE, instance}, 'FileUploadData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'FILE'}, "download_file_permissions.xml"),
-    put({This, 'UPLOAD_TO_FILE_PATH'}, "FILE_UPLOAD_UPLOAD_TO_FILE_PATH"),
-    put({This, 'FILE_DATA'}, "FILE_UPLOAD_FILE_DATA"),
+    erlang:put({This, 'FILE'}, "download_file_permissions.xml"),
+    erlang:put({This, 'UPLOAD_TO_FILE_PATH'}, "FILE_UPLOAD_UPLOAD_TO_FILE_PATH"),
+    erlang:put({This, 'FILE_DATA'}, "FILE_UPLOAD_FILE_DATA"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FileUploadData', instance)).
+        erlang:get(allbinary_java:static_key('FileUploadData', instance)).
 

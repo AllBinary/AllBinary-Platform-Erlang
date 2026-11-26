@@ -23,23 +23,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'SystemHardwareFactory':new()),
+    erlang:put({?MODULE, instance}, 'SystemHardwareFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, hardwareInterface}, 'NoHardware':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, hardwareInterface}, 'NoHardware':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SystemHardwareFactory', instance)).
+        erlang:get(allbinary_java:static_key('SystemHardwareFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,26 +49,26 @@ new() ->
 
 getInstance(This, OperatingSystemInterface) ->
         try
-            case (get({This, hardwareInterface}) =:= 'NoHardware':getInstance()) of
+            case (erlang:get({This, hardwareInterface}) =:= 'NoHardware':getInstance()) of
                 true ->
-                put({This, hardwareInterface}, (fun(Target_N66093) -> (get({Target_N66093, '$class'})):getInstance(Target_N66093, OperatingSystemInterface) end)('HardwareFactory':getInstance()));
+                erlang:put({This, hardwareInterface}, (fun(Target_N66093) -> (erlang:get({Target_N66093, '$class'})):getInstance(Target_N66093, OperatingSystemInterface) end)('HardwareFactory':getInstance()));
                 false -> ok
             end,
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Found Hardware", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}))
+            (fun(Target_N66136) -> (erlang:get({Target_N66136, '$class'})):putF(Target_N66136, "Found Hardware", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
+            (fun(Target_N66204) -> (erlang:get({Target_N66204, '$class'})):put(Target_N66204, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end,
-        get({This, hardwareInterface}).
+        erlang:get({This, hardwareInterface}).
 
 static_toString() ->
         SystemHardwareFactory = 'SystemHardwareFactory':getInstance(),
         OsBuffer = 'StringMaker':new(),
-        (get({OsBuffer, '$class'})):append(OsBuffer, "Hardware Info: \n"),
-        case (get({SystemHardwareFactory, hardwareInterface}) =/= undefined) of
+        (erlang:get({OsBuffer, '$class'})):append(OsBuffer, "Hardware Info: \n"),
+        case (erlang:get({SystemHardwareFactory, hardwareInterface}) =/= undefined) of
             true ->
-            (get({OsBuffer, '$class'})):append(OsBuffer, (get({get({SystemHardwareFactory, hardwareInterface}), '$class'})):toString(get({SystemHardwareFactory, hardwareInterface})));
+            (erlang:get({OsBuffer, '$class'})):append(OsBuffer, (fun(Target_N66596) -> (erlang:get({Target_N66596, '$class'})):toString(Target_N66596) end)(erlang:get({SystemHardwareFactory, hardwareInterface})));
             false ->
-            (get({OsBuffer, '$class'})):append(OsBuffer, get({'StringUtil':getInstance(), 'NULL_STRING'}))
+            (erlang:get({OsBuffer, '$class'})):append(OsBuffer, erlang:get({'StringUtil':getInstance(), 'NULL_STRING'}))
         end,
-        (get({OsBuffer, '$class'})):toString(OsBuffer).
+        (erlang:get({OsBuffer, '$class'})):toString(OsBuffer).
 

@@ -22,17 +22,17 @@ init_fields(This) ->
 new(Canvas, Visitor, Label, Value, MaxSize, Layout, AltText, Font, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), (is_list(Value) orelse Value =:= undefined), is_integer(MaxSize), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Canvas, Visitor, Label, Value, MaxSize, Layout, AltText, Font, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, Canvas, Visitor, Label, Value, MaxSize, Layout, AltText, Font, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), (is_list(Value) orelse Value =:= undefined), is_integer(MaxSize), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
         'ABTextItem':'$init'(This, Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),
         init_fields(This),
-        put({This, font}, Font).
+        erlang:put({This, font}, Font).
 
 getLabel(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 setLabel(This, Label) when (is_list(Label) orelse Label =:= undefined) ->
         ok;
@@ -40,7 +40,7 @@ setLabel(This, Argument1) ->
     'ABTextItem':setLabel(This, Argument1).
 
 getString(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 setString(This, String) when (is_list(String) orelse String =:= undefined) ->
         ok;
@@ -53,7 +53,7 @@ setFocus(This, Argument1) ->
     'ABTextItem':setFocus(This, Argument1).
 
 getFontHeight(This) ->
-        (get({get({This, font}), '$class'})):getHeight(get({This, font})).
+        (fun(Target_N66308) -> (erlang:get({Target_N66308, '$class'})):getHeight(Target_N66308) end)(erlang:get({This, font})).
 
 setBackgroundBasicColorP(This, BasicColor) ->
         ok.

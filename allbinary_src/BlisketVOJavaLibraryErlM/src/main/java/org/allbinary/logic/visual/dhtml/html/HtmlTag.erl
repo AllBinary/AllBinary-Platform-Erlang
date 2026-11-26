@@ -27,14 +27,14 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, otherAttributes}, (fun(Target_N65694) -> (get({Target_N65694, '$class'})):createHashMap(Target_N65694) end)('StdUtil':getInstance())).
+        erlang:put({This, otherAttributes}, (fun(Target_N65694) -> (erlang:get({Target_N65694, '$class'})):createHashMap(Target_N65694) end)('StdUtil':getInstance())).
 
 addAttribute(This, Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        (get({get({This, otherAttributes}), '$class'})):put(get({This, otherAttributes}), Key, Value).
+        (fun(Target_N65745) -> (erlang:get({Target_N65745, '$class'})):put(Target_N65745, Key, Value) end)(erlang:get({This, otherAttributes})).
 

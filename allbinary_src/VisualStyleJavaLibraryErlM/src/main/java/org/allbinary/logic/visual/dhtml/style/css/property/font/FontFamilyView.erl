@@ -31,18 +31,18 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'CssPropertyView':'$init'(This, 'CssProperty':new(get({'FontFamilyData':getInstance(), 'VALUE'}))),
+        'CssPropertyView':'$init'(This, 'CssProperty':new(erlang:get({'FontFamilyData':getInstance(), 'VALUE'}))),
         init_fields(This).
 
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 

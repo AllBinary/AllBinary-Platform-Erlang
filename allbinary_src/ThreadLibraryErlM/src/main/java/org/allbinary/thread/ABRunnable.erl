@@ -20,13 +20,13 @@
 -allbinary_implements(['RunnableInterface']).
 
 init_fields(This) ->
-    put({This, running}, false),
+    erlang:put({This, running}, false),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,10 +38,10 @@ setThread(This, Thread) ->
         ok.
 
 isRunning(This) ->
-        get({This, running}).
+        erlang:get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+        erlang:put({This, running}, Running).
 
 run(This) ->
         ok.

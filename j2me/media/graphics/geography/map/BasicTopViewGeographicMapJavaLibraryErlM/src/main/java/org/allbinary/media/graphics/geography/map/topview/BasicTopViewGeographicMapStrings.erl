@@ -18,24 +18,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BasicTopViewGeographicMapStrings':new()),
+    erlang:put({?MODULE, instance}, 'BasicTopViewGeographicMapStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'DEFAULT'}, "Default"),
-    put({This, 'OTHER'}, "Other"),
-    put({This, 'WALL'}, "Wall"),
-    put({This, 'OFF_MAP'}, "OffMap"),
-    put({This, 'FLOOR'}, "Floor"),
-    put({This, 'DOOR'}, "Door"),
-    put({This, 'STAIRS_UP'}, "StairsUp"),
-    put({This, 'STAIRS_DOWN'}, "StairsDown"),
+    erlang:put({This, 'DEFAULT'}, "Default"),
+    erlang:put({This, 'OTHER'}, "Other"),
+    erlang:put({This, 'WALL'}, "Wall"),
+    erlang:put({This, 'OFF_MAP'}, "OffMap"),
+    erlang:put({This, 'FLOOR'}, "Floor"),
+    erlang:put({This, 'DOOR'}, "Door"),
+    erlang:put({This, 'STAIRS_UP'}, "StairsUp"),
+    erlang:put({This, 'STAIRS_DOWN'}, "StairsDown"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,5 +44,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BasicTopViewGeographicMapStrings', instance)).
+        erlang:get(allbinary_java:static_key('BasicTopViewGeographicMapStrings', instance)).
 

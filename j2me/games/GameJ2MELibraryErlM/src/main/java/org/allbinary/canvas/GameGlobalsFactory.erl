@@ -20,19 +20,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GameGlobalsFactory':new()),
+    erlang:put({?MODULE, instance}, 'GameGlobalsFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, newCanvas}, true),
-    put({This, newDisplaybleTime}, trunc('Integer':'MIN_VALUE'())),
-    put({This, point}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
+    erlang:put({This, newCanvas}, true),
+    erlang:put({This, newDisplaybleTime}, trunc('Integer':'MIN_VALUE'())),
+    erlang:put({This, point}, erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,5 +41,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GameGlobalsFactory', instance)).
+        erlang:get(allbinary_java:static_key('GameGlobalsFactory', instance)).
 

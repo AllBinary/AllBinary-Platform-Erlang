@@ -26,14 +26,14 @@
     apply('RTSLayerCompositePaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, cost}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, cost}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(UpgradableRTSLayerHudPaintable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UpgradableRTSLayerHudPaintable),
     This.
 
@@ -43,16 +43,16 @@ new(UpgradableRTSLayerHudPaintable) ->
 
 update(This, RtsLayer) ->
         'RTSLayerCompositePaintable':update(This, RtsLayer),
-        (get({This, '$class'})):setCost(This, (fun(Target_N65865) -> (get({Target_N65865, '$class'})):toString(Target_N65865) end)((fun(Target_N65872) -> (get({Target_N65872, '$class'})):append(Target_N65872, (get({This, '$class'})):getDownGradeCost(This)) end)((fun(Target_N65879) -> (get({Target_N65879, '$class'})):append(Target_N65879, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N65886) -> (get({Target_N65886, '$class'})):append(Target_N65886, (get({This, '$class'})):getUpgradeCost(This)) end)('StringMaker':new()))))).
+        (erlang:get({This, '$class'})):setCost(This, (fun(Target_N65865) -> (erlang:get({Target_N65865, '$class'})):toString(Target_N65865) end)((fun(Target_N65872) -> (erlang:get({Target_N65872, '$class'})):append(Target_N65872, (erlang:get({This, '$class'})):getDownGradeCost(This)) end)((fun(Target_N65879) -> (erlang:get({Target_N65879, '$class'})):append(Target_N65879, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N65886) -> (erlang:get({Target_N65886, '$class'})):append(Target_N65886, (erlang:get({This, '$class'})):getUpgradeCost(This)) end)('StringMaker':new()))))).
 
 paint(This, Graphics) ->
-        (get({Graphics, '$class'})):drawString(Graphics, (get({This, '$class'})):getCost(This), get({get({This, upgradableRTSLayerHudPaintable}), textX}), get({get({This, upgradableRTSLayerHudPaintable}), costY}), 0).
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, (erlang:get({This, '$class'})):getCost(This), erlang:get({erlang:get({This, upgradableRTSLayerHudPaintable}), textX}), erlang:get({erlang:get({This, upgradableRTSLayerHudPaintable}), costY}), 0).
 
 setCost(This, Cost) when (is_list(Cost) orelse Cost =:= undefined) ->
-        put({This, cost}, Cost);
+        erlang:put({This, cost}, Cost);
 setCost(This, Argument1) ->
     'RTSLayerCompositePaintable':setCost(This, Argument1).
 
 getCost(This) ->
-        get({This, cost}).
+        erlang:get({This, cost}).
 

@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AngleIncrementInfoFactory':new()),
+    erlang:put({?MODULE, instance}, 'AngleIncrementInfoFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, angleIncrementInfo}, array:new(trunc(get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})), {default, undefined})),
+    erlang:put({This, angleIncrementInfo}, array:new(trunc(erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})), {default, undefined})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,21 +37,21 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AngleIncrementInfoFactory', instance)).
+        erlang:get(allbinary_java:static_key('AngleIncrementInfoFactory', instance)).
 
 getAt(This, AngleIncrement) when is_integer(AngleIncrement) ->
         try
         HalfAngleIncrement = ((AngleIncrement bsr 1)),
-        put({local, angleIncrementInfo}, undefined),
-        AngleIncrementInfoCanBeNull = array:get(HalfAngleIncrement, get({This, angleIncrementInfo})),
+        erlang:put({local, ?MODULE, 'N65769', angleIncrementInfo}, undefined),
+        AngleIncrementInfoCanBeNull = array:get(HalfAngleIncrement, erlang:get({This, angleIncrementInfo})),
         case (AngleIncrementInfoCanBeNull =:= undefined) of
             true ->
-            put({local, angleIncrementInfo}, 'AngleIncrementInfo':new(AngleIncrement)),
-            put({This, angleIncrementInfo}, array:set(HalfAngleIncrement, get({local, angleIncrementInfo}), get({This, angleIncrementInfo}))),
-            throw({'$return', get({local, angleIncrementInfo})});
+            erlang:put({local, ?MODULE, 'N65769', angleIncrementInfo}, 'AngleIncrementInfo':new(AngleIncrement)),
+            erlang:put({This, angleIncrementInfo}, array:set(HalfAngleIncrement, erlang:get({local, ?MODULE, 'N65769', angleIncrementInfo}), erlang:get({This, angleIncrementInfo}))),
+            throw({'$return', erlang:get({local, ?MODULE, 'N65769', angleIncrementInfo})});
             false ->
-            put({local, angleIncrementInfo}, AngleIncrementInfoCanBeNull)
+            erlang:put({local, ?MODULE, 'N65769', angleIncrementInfo}, AngleIncrementInfoCanBeNull)
         end,
-        get({local, angleIncrementInfo})
+        erlang:get({local, ?MODULE, 'N65769', angleIncrementInfo})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

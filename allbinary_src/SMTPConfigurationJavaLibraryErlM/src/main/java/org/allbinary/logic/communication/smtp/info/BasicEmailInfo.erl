@@ -25,7 +25,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, subject, undefined),
     allbinary_java:init_field(This, textBody, undefined),
     allbinary_java:init_field(This, emailServerConfigurationInterface, undefined),
@@ -35,42 +35,42 @@ init_fields(This) ->
 new(Subject, TextBody) when (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Subject, TextBody),
     This.
 
 '$init'(This, Subject, TextBody) when (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined) ->
     init_fields(This),
-        case (fun(Target_N65994) -> (get({Target_N65994, '$class'})):contains(Target_N65994, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N65994) -> (erlang:get({Target_N65994, '$class'})):contains(Target_N65994, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
+            (fun(Target_N66103) -> (erlang:get({Target_N66103, '$class'})):putF(Target_N66103, erlang:get({CommonStrings, 'START'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, subject}, Subject),
-        put({This, textBody}, TextBody).
+        erlang:put({This, subject}, Subject),
+        erlang:put({This, textBody}, TextBody).
 
 getSubject(This) ->
-        get({This, subject}).
+        erlang:get({This, subject}).
 
 getTextBody(This) ->
-        get({This, textBody}).
+        erlang:get({This, textBody}).
 
 getEmailServerConfigurationInterface(This) ->
-        get({This, emailServerConfigurationInterface}).
+        erlang:get({This, emailServerConfigurationInterface}).
 
 setEmailServerConfigurationInterface(This, EmailServerConfigurationInterface) ->
-        put({This, emailServerConfigurationInterface}, EmailServerConfigurationInterface).
+        erlang:put({This, emailServerConfigurationInterface}, EmailServerConfigurationInterface).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66553) -> (get({Target_N66553, '$class'})):toString(Target_N66553) end)((get({This, '$class'})):getEmailServerConfigurationInterface(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Subject: \n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getSubject(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\nText Body: \n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getTextBody(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66553) -> (erlang:get({Target_N66553, '$class'})):toString(Target_N66553) end)((erlang:get({This, '$class'})):getEmailServerConfigurationInterface(This))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Subject: \n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getSubject(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\nText Body: \n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getTextBody(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 % throws Exception
 init(This) ->

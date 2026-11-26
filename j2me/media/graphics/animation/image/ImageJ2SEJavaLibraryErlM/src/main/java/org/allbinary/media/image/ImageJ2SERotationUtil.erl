@@ -21,23 +21,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageJ2SERotationUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageJ2SERotationUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, imageUtil}, 'ImageUtil':getInstance()),
-    put({This, imageJ2SEUtil}, 'ImageJ2SEUtil':getInstance()),
-    put({This, 'TWO_PIE'}, (2 * get(allbinary_java:static_key('Math', 'PI')))),
+    erlang:put({This, imageUtil}, 'ImageUtil':getInstance()),
+    erlang:put({This, imageJ2SEUtil}, 'ImageJ2SEUtil':getInstance()),
+    erlang:put({This, 'TWO_PIE'}, (2 * erlang:get(allbinary_java:static_key('Math', 'PI')))),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageJ2SERotationUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageJ2SERotationUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,70 +46,70 @@ new() ->
         ok.
 
 getRotatedImage(This, BufferedImage, TotalAngle) when is_integer(TotalAngle) ->
-        (get({This, '$class'})):getRotatedImageRadians(This, BufferedImage, ((get({This, 'TWO_PIE'}) * float(TotalAngle)) / 360.0)).
+        (erlang:get({This, '$class'})):getRotatedImageRadians(This, BufferedImage, ((erlang:get({This, 'TWO_PIE'}) * float(TotalAngle)) / 360.0)).
 
 getRotatedImageRadians(This, BufferedImage, Radians) when is_number(Radians) ->
-        NewBufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), (get({BufferedImage, '$class'})):getWidth(BufferedImage, undefined), (get({BufferedImage, '$class'})):getHeight(BufferedImage, undefined)),
-        (get({This, '$class'})):drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage), Radians).
+        NewBufferedImage = (fun(Target_N66033) -> (erlang:get({Target_N66033, '$class'})):create(Target_N66033, (erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage, undefined), (erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage, undefined)) end)(erlang:get({This, imageUtil})),
+        (erlang:get({This, '$class'})):drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, (erlang:get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage), Radians).
 
 drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, G, Radians) when is_number(Radians) ->
-        (get({G, '$class'})):rotate(G, Radians, ((get({NewBufferedImage, '$class'})):getWidth(NewBufferedImage, undefined) / 2), ((get({NewBufferedImage, '$class'})):getHeight(NewBufferedImage, undefined) / 2)),
-        (get({G, '$class'})):drawImage(G, BufferedImage, 0, 0, (get({BufferedImage, '$class'})):getWidth(BufferedImage, undefined), (get({BufferedImage, '$class'})):getHeight(BufferedImage, undefined), undefined),
-        (get({G, '$class'})):dispose(G),
+        (erlang:get({G, '$class'})):rotate(G, Radians, allbinary_java:divide((erlang:get({NewBufferedImage, '$class'})):getWidth(NewBufferedImage, undefined), 2), allbinary_java:divide((erlang:get({NewBufferedImage, '$class'})):getHeight(NewBufferedImage, undefined), 2)),
+        (erlang:get({G, '$class'})):drawImage(G, BufferedImage, 0, 0, (erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage, undefined), (erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage, undefined), undefined),
+        (erlang:get({G, '$class'})):dispose(G),
         NewBufferedImage.
 
 rotateImage(This, BufferedImage, NewBufferedImage, TotalAngle) when is_integer(TotalAngle) ->
-        G = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
-        (get({G, '$class'})):setBackground(G, get({get({This, imageJ2SEUtil}), 'TRANSPARENT_COLOR'})),
-        (get({G, '$class'})):clearRect(G, 0, 0, (get({NewBufferedImage, '$class'})):getWidth(NewBufferedImage), (get({NewBufferedImage, '$class'})):getHeight(NewBufferedImage)),
-        (get({This, '$class'})):drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, G, ((get({This, 'TWO_PIE'}) * float(TotalAngle)) / 360.0)).
+        G = (erlang:get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
+        (erlang:get({G, '$class'})):setBackground(G, erlang:get({erlang:get({This, imageJ2SEUtil}), 'TRANSPARENT_COLOR'})),
+        (erlang:get({G, '$class'})):clearRect(G, 0, 0, (erlang:get({NewBufferedImage, '$class'})):getWidth(NewBufferedImage), (erlang:get({NewBufferedImage, '$class'})):getHeight(NewBufferedImage)),
+        (erlang:get({This, '$class'})):drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, G, ((erlang:get({This, 'TWO_PIE'}) * float(TotalAngle)) / 360.0)).
 
 createRotatedImage(This, BufferedImage, NewBufferedImage, TotalAngle) when is_integer(TotalAngle) ->
-        G = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
-        (get({This, '$class'})):drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, G, ((get({This, 'TWO_PIE'}) * float(TotalAngle)) / 360.0)).
+        G = (erlang:get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
+        (erlang:get({This, '$class'})):drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, G, ((erlang:get({This, 'TWO_PIE'}) * float(TotalAngle)) / 360.0)).
 
 getRotatedImages(This, BufferedImage, NumberOfFrames, TotalAngle) when is_integer(NumberOfFrames), is_integer(TotalAngle) ->
-        BufferedImageArray = array:new(NumberOfFrames, {default, undefined}),
-        Arc = (((get({This, 'TWO_PIE'})) * float(TotalAngle)) / 360.0),
-        Size = array:size(BufferedImageArray),
+        erlang:put({local, ?MODULE, 'N67192', bufferedImageArray}, array:new(NumberOfFrames, {default, undefined})),
+        Arc = (((erlang:get({This, 'TWO_PIE'})) * float(TotalAngle)) / 360.0),
+        Size = array:size(erlang:get({local, ?MODULE, 'N67192', bufferedImageArray})),
         lists:foreach(fun(Index) ->
             Radians = (((Arc / float(Size))) * float(Index)),
-            array:set(Index, (get({This, '$class'})):getRotatedImageRadians(This, BufferedImage, Radians), BufferedImageArray)
+            erlang:put({local, ?MODULE, 'N67192', bufferedImageArray}, array:set(Index, (erlang:get({This, '$class'})):getRotatedImageRadians(This, BufferedImage, Radians), erlang:get({local, ?MODULE, 'N67192', bufferedImageArray})))
         end, lists:seq(0, Size - 1)),
-        BufferedImageArray.
+        erlang:get({local, ?MODULE, 'N67192', bufferedImageArray}).
 
 createSpriteImage(This, BufferedImageArray) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined) ->
-        put({local, columns}, 9),
-        put({local, rows}, 0),
+        erlang:put({local, ?MODULE, 'N67686', columns}, 9),
+        erlang:put({local, ?MODULE, 'N67686', rows}, 0),
         Size = array:size(BufferedImageArray),
-        case (Size < get({local, columns})) of
+        case (Size < erlang:get({local, ?MODULE, 'N67686', columns})) of
             true ->
-            put({local, columns}, Size);
+            erlang:put({local, ?MODULE, 'N67686', columns}, Size);
             false -> ok
         end,
-        put({local, rows}, ((Size div get({local, columns})))),
-        case ((Size rem get({local, columns})) =/= 0) of
+        erlang:put({local, ?MODULE, 'N67686', rows}, ((Size div erlang:get({local, ?MODULE, 'N67686', columns})))),
+        case ((Size rem erlang:get({local, ?MODULE, 'N67686', columns})) =/= 0) of
             true ->
-            put({local, rows}, get({local, rows}) + 1);
+            erlang:put({local, ?MODULE, 'N67686', rows}, erlang:get({local, ?MODULE, 'N67686', rows}) + 1);
             false -> ok
         end,
         FirstBufferedImage = array:get(0, BufferedImageArray),
-        BufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), ((get({FirstBufferedImage, '$class'})):getWidth(FirstBufferedImage, undefined) * get({local, columns})), ((get({FirstBufferedImage, '$class'})):getHeight(FirstBufferedImage, undefined) * get({local, rows}))),
-        G = (get({BufferedImage, '$class'})):createGraphics(BufferedImage),
-        put({local, columnIndex}, 0),
-        put({local, rowIndex}, 0),
-        put({local, nextBufferedImage}, undefined),
+        BufferedImage = (fun(Target_N68023) -> (erlang:get({Target_N68023, '$class'})):create(Target_N68023, ((erlang:get({FirstBufferedImage, '$class'})):getWidth(FirstBufferedImage, undefined) * erlang:get({local, ?MODULE, 'N67686', columns})), ((erlang:get({FirstBufferedImage, '$class'})):getHeight(FirstBufferedImage, undefined) * erlang:get({local, ?MODULE, 'N67686', rows}))) end)(erlang:get({This, imageUtil})),
+        G = (erlang:get({BufferedImage, '$class'})):createGraphics(BufferedImage),
+        erlang:put({local, ?MODULE, 'N67686', columnIndex}, 0),
+        erlang:put({local, ?MODULE, 'N67686', rowIndex}, 0),
+        erlang:put({local, ?MODULE, 'N67686', nextBufferedImage}, undefined),
         lists:foreach(fun(Index) ->
             case (((Index div 9) =/= 0) andalso ((Index rem 9) =:= 0)) of
                 true ->
-                put({local, rowIndex}, get({local, rowIndex}) + 1),
-                put({local, columnIndex}, 0);
+                erlang:put({local, ?MODULE, 'N67686', rowIndex}, erlang:get({local, ?MODULE, 'N67686', rowIndex}) + 1),
+                erlang:put({local, ?MODULE, 'N67686', columnIndex}, 0);
                 false -> ok
             end,
-            put({local, nextBufferedImage}, array:get(Index, BufferedImageArray)),
-            (get({G, '$class'})):drawImage(G, get({local, nextBufferedImage}), ((get({get({local, nextBufferedImage}), '$class'})):getWidth(get({local, nextBufferedImage}), undefined) * get({local, columnIndex})), ((get({get({local, nextBufferedImage}), '$class'})):getHeight(get({local, nextBufferedImage}), undefined) * get({local, rowIndex})), (get({get({local, nextBufferedImage}), '$class'})):getWidth(get({local, nextBufferedImage}), undefined), (get({get({local, nextBufferedImage}), '$class'})):getHeight(get({local, nextBufferedImage}), undefined), undefined),
-            put({local, columnIndex}, get({local, columnIndex}) + 1)
+            erlang:put({local, ?MODULE, 'N67686', nextBufferedImage}, array:get(Index, BufferedImageArray)),
+            (erlang:get({G, '$class'})):drawImage(G, erlang:get({local, ?MODULE, 'N67686', nextBufferedImage}), ((fun(Target_N68449) -> (erlang:get({Target_N68449, '$class'})):getWidth(Target_N68449, undefined) end)(erlang:get({local, ?MODULE, 'N67686', nextBufferedImage})) * erlang:get({local, ?MODULE, 'N67686', columnIndex})), ((fun(Target_N68484) -> (erlang:get({Target_N68484, '$class'})):getHeight(Target_N68484, undefined) end)(erlang:get({local, ?MODULE, 'N67686', nextBufferedImage})) * erlang:get({local, ?MODULE, 'N67686', rowIndex})), (fun(Target_N68515) -> (erlang:get({Target_N68515, '$class'})):getWidth(Target_N68515, undefined) end)(erlang:get({local, ?MODULE, 'N67686', nextBufferedImage})), (fun(Target_N68537) -> (erlang:get({Target_N68537, '$class'})):getHeight(Target_N68537, undefined) end)(erlang:get({local, ?MODULE, 'N67686', nextBufferedImage})), undefined),
+            erlang:put({local, ?MODULE, 'N67686', columnIndex}, erlang:get({local, ?MODULE, 'N67686', columnIndex}) + 1)
         end, lists:seq(0, Size - 1)),
-        (get({G, '$class'})):dispose(G),
+        (erlang:get({G, '$class'})):dispose(G),
         BufferedImage.
 

@@ -23,7 +23,7 @@
     apply('AllBinaryVibrationME', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'VIBRATION'}, get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION'))),
+    erlang:put({?MODULE, 'VIBRATION'}, erlang:get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION'))),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,14 +43,14 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION')).
+        erlang:get(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION')).
 
 init() ->
-        case ((fun(Target_N65756) -> (get({Target_N65756, '$class'})):intValue(Target_N65756) end)((fun(Target_N65763) -> (get({Target_N65763, '$class'})):getValue(Target_N65763) end)(get({'GameConfigurationCentral':getInstance(), 'VIBRATION'}))) =:= 0) of
+        case ((fun(Target_N65756) -> (erlang:get({Target_N65756, '$class'})):intValue(Target_N65756) end)((fun(Target_N65763) -> (erlang:get({Target_N65763, '$class'})):getValue(Target_N65763) end)(erlang:get({'GameConfigurationCentral':getInstance(), 'VIBRATION'}))) =:= 0) of
             true ->
-            put(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION'), get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION')));
+            erlang:put(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION'), erlang:get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION')));
             false ->
-            put(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION'), 'AllBinaryVibration':new())
+            erlang:put(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION'), 'AllBinaryVibration':new())
         end.
 
 vibrate(This, Duration, Type, Volume) when is_integer(Duration), is_integer(Type), is_integer(Volume) ->

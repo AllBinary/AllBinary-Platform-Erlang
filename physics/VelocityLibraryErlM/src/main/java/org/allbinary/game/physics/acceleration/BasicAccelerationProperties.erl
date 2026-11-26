@@ -26,24 +26,24 @@ init_fields(This) ->
 new(Forward, Reverse) when is_integer(Forward), is_integer(Reverse) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Forward, Reverse),
     This.
 
 '$init'(This, Forward, Reverse) when is_integer(Forward), is_integer(Reverse) ->
     init_fields(This),
-        (get({This, '$class'})):setForward(This, Forward),
-        (get({This, '$class'})):setReverse(This, Reverse).
+        (erlang:get({This, '$class'})):setForward(This, Forward),
+        (erlang:get({This, '$class'})):setReverse(This, Reverse).
 
 setReverse(This, Reverse) when is_integer(Reverse) ->
-        put({This, reverse}, Reverse).
+        erlang:put({This, reverse}, Reverse).
 
 getReverse(This) ->
-        get({This, reverse}).
+        erlang:get({This, reverse}).
 
 setForward(This, Forward) when is_integer(Forward) ->
-        put({This, forward}, Forward).
+        erlang:put({This, forward}, Forward).
 
 getForward(This) ->
-        get({This, forward}).
+        erlang:get({This, forward}).
 

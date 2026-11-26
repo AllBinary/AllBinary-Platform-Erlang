@@ -26,14 +26,14 @@
     apply('ViewPosition', Function, Arguments).
 
 init_fields(This) ->
-    put({This, tiledLayer}, 'NullLayer':getInstance()),
+    erlang:put({This, tiledLayer}, 'NullLayer':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,14 +42,14 @@ new() ->
         init_fields(This).
 
 getX(This) ->
-        ('ViewPosition':getX(This) - (get({get({This, tiledLayer}), '$class'})):getXP(get({This, tiledLayer}))).
+        ('ViewPosition':getX(This) - (fun(Target_N65821) -> (erlang:get({Target_N65821, '$class'})):getXP(Target_N65821) end)(erlang:get({This, tiledLayer}))).
 
 getY(This) ->
-        ('ViewPosition':getY(This) - (get({get({This, tiledLayer}), '$class'})):getYP(get({This, tiledLayer}))).
+        ('ViewPosition':getY(This) - (fun(Target_N65897) -> (erlang:get({Target_N65897, '$class'})):getYP(Target_N65897) end)(erlang:get({This, tiledLayer}))).
 
 getZ(This) ->
-        ('ViewPosition':getZ(This) - (get({get({This, tiledLayer}), '$class'})):getZP(get({This, tiledLayer}))).
+        ('ViewPosition':getZ(This) - (fun(Target_N65973) -> (erlang:get({Target_N65973, '$class'})):getZP(Target_N65973) end)(erlang:get({This, tiledLayer}))).
 
 setTiledLayer(This, TiledLayer) ->
-        put({This, tiledLayer}, TiledLayer).
+        erlang:put({This, tiledLayer}, TiledLayer).
 

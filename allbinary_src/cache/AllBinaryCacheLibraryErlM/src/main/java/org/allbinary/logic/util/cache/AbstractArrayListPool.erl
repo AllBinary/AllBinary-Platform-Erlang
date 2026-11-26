@@ -23,8 +23,8 @@
 -allbinary_implements(['PoolInterface']).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, buffers}, 'BasicArrayListD':new()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, buffers}, 'BasicArrayListD':new()),
     allbinary_java:init_field(This, cacheableInterfaceFactoryInterface, undefined),
     ok.
 
@@ -32,29 +32,29 @@ init_fields(This) ->
 new(CacheableInterfaceFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CacheableInterfaceFactoryInterface),
     This.
 
 '$init'(This, CacheableInterfaceFactoryInterface) ->
     init_fields(This),
-        put({This, cacheableInterfaceFactoryInterface}, CacheableInterfaceFactoryInterface).
+        erlang:put({This, cacheableInterfaceFactoryInterface}, CacheableInterfaceFactoryInterface).
 
 % throws Exception
 clear(This) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 % throws Exception
 remove(This, Key) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 % throws Exception
 add(This, CacheableInterface) ->
-        (get({get({This, buffers}), '$class'})):add(get({This, buffers}), CacheableInterface).
+        (fun(Target_N66076) -> (erlang:get({Target_N66076, '$class'})):add(Target_N66076, CacheableInterface) end)(erlang:get({This, buffers})).
 
 % throws Exception
 addArray(This, CacheableInterfaces) when (is_tuple(CacheableInterfaces) orelse CacheableInterfaces =:= undefined) ->
         lists:foreach(fun(Index) ->
-            (get({get({This, buffers}), '$class'})):add(get({This, buffers}), array:get(Index, CacheableInterfaces))
+            (fun(Target_N66189) -> (erlang:get({Target_N66189, '$class'})):add(Target_N66189, array:get(Index, CacheableInterfaces)) end)(erlang:get({This, buffers}))
         end, lists:seq(0, array:size(CacheableInterfaces) - 1)).
 

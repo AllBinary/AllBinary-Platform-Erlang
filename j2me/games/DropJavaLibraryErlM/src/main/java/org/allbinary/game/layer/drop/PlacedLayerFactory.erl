@@ -10,19 +10,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PlacedLayerFactory':new()),
+    erlang:put({?MODULE, instance}, 'PlacedLayerFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -31,17 +31,17 @@ new() ->
         ok.
 
 clear(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})).
+        (fun(Target_N65809) -> (erlang:get({Target_N65809, '$class'})):clear(Target_N65809) end)(erlang:get({This, list})).
 
 getInstance() ->
-        get(allbinary_java:static_key('PlacedLayerFactory', instance)).
+        erlang:get(allbinary_java:static_key('PlacedLayerFactory', instance)).
 
 getSize(This) ->
-        (get({get({This, list}), '$class'})):size(get({This, list})).
+        (fun(Target_N65911) -> (erlang:get({Target_N65911, '$class'})):size(Target_N65911) end)(erlang:get({This, list})).
 
 getRandomInstance(This) ->
-        (get({get({This, basicArrayListUtil}), '$class'})):getRandom(get({This, basicArrayListUtil}), get({This, list})).
+        (fun(Target_N66013) -> (erlang:get({Target_N66013, '$class'})):getRandom(Target_N66013, erlang:get({This, list})) end)(erlang:get({This, basicArrayListUtil})).
 
 add(This, LayerInterfaceFactoryInterface) ->
-        (get({get({This, list}), '$class'})):add(get({This, list}), LayerInterfaceFactoryInterface).
+        (fun(Target_N66089) -> (erlang:get({Target_N66089, '$class'})):add(Target_N66089, LayerInterfaceFactoryInterface) end)(erlang:get({This, list})).
 

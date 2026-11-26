@@ -22,7 +22,7 @@
     apply('InitUpdatePaintable', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'NullInitUpdatePaintable':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'NullInitUpdatePaintable':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,5 +42,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('NullInitUpdatePaintable', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('NullInitUpdatePaintable', 'SINGLETON')).
 

@@ -33,17 +33,17 @@
 -allbinary_implements(['PartInterface', 'UpdateMyFontInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'}, 'CountedLayerInterfaceFactoryPart':new(0, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')))),
+    erlang:put({?MODULE, 'NULL_COUNTED_LAYER_INTERFACE_FACTORY'}, 'CountedLayerInterfaceFactoryPart':new(0, erlang:get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')))),
     ok.
 
 init_fields(This) ->
-    put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-    put({This, animationInterface}, (fun(Target_N66113) -> (get({Target_N66113, '$class'})):getInstance(Target_N66113, 0) end)('NullAnimationFactory':getFactoryInstance())),
+    erlang:put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
+    erlang:put({This, animationInterface}, (fun(Target_N66113) -> (erlang:get({Target_N66113, '$class'})):getInstance(Target_N66113, 0) end)('NullAnimationFactory':getFactoryInstance())),
     allbinary_java:init_field(This, total, 0),
-    put({This, totalString}, get({'NullUtil':getInstance(), 'NULL_CHAR_ARRAY'})),
+    erlang:put({This, totalString}, erlang:get({'NullUtil':getInstance(), 'NULL_CHAR_ARRAY'})),
     allbinary_java:init_field(This, xOffset, 0),
-    put({This, countedPickedUpLayerInterfaceFactory}, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
+    erlang:put({This, countedPickedUpLayerInterfaceFactory}, erlang:get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
     allbinary_java:init_field(This, primitiveLongUtil, undefined),
     ok.
 
@@ -51,68 +51,68 @@ init_fields(This) ->
 new(Total, CountedPickedUpLayerInterfaceFactory) when is_integer(Total) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Total, CountedPickedUpLayerInterfaceFactory),
     This.
 
 '$init'(This, Total, CountedPickedUpLayerInterfaceFactory) when is_integer(Total) ->
     init_fields(This),
-        put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(1000)),
-        (get({This, '$class'})):init(This, Total, CountedPickedUpLayerInterfaceFactory).
+        erlang:put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(1000)),
+        (erlang:get({This, '$class'})):init(This, Total, CountedPickedUpLayerInterfaceFactory).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        (get({This, '$class'})):setXOffset(This, ((get({Font, '$class'})):charsWidth(Font, get({This, totalString}), 0, (get({get({This, primitiveLongUtil}), '$class'})):getCurrentTotalDigits(get({This, primitiveLongUtil}))) + (((get({Font, '$class'})):getSize(Font) bsr 1)))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        (erlang:get({This, '$class'})):setXOffset(This, ((erlang:get({Font, '$class'})):charsWidth(Font, erlang:get({This, totalString}), 0, (fun(Target_N66605) -> (erlang:get({Target_N66605, '$class'})):getCurrentTotalDigits(Target_N66605) end)(erlang:get({This, primitiveLongUtil}))) + (((erlang:get({Font, '$class'})):getSize(Font) bsr 1)))),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 init(This, Total, CountedPickedUpLayerInterfaceFactory) when is_integer(Total) ->
-        (get({This, '$class'})):setCountedPickedUpLayerInterfaceFactory(This, CountedPickedUpLayerInterfaceFactory),
-        put({This, total}, Total).
+        (erlang:get({This, '$class'})):setCountedPickedUpLayerInterfaceFactory(This, CountedPickedUpLayerInterfaceFactory),
+        erlang:put({This, total}, Total).
 
 % throws Exception
 getInstance(This, Hashtable, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         try
-        case (get({This, total}) > 0) of
+        case (erlang:get({This, total}) > 0) of
             true ->
-            (get({This, '$class'})):setTotal(This, (get({This, total}) - 1)),
-            throw({'$return', (fun(Target_N66983) -> (get({Target_N66983, '$class'})):getNextInstance(Target_N66983, Hashtable, X, Y, Z) end)((get({This, '$class'})):getCountedPickedUpLayerInterfaceFactory(This))});
+            (erlang:get({This, '$class'})):setTotal(This, (erlang:get({This, total}) - 1)),
+            throw({'$return', (fun(Target_N66983) -> (erlang:get({Target_N66983, '$class'})):getNextInstance(Target_N66983, Hashtable, X, Y, Z) end)((erlang:get({This, '$class'})):getCountedPickedUpLayerInterfaceFactory(This))});
             false ->
             erlang:error({'Exception', "No more left. Could use a listener to automatically remove"})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTotal(This) ->
-        get({This, total}).
+        erlang:get({This, total}).
 
 setTotal(This, Total) when is_integer(Total) ->
-        put({This, total}, Total),
-        put({This, totalString}, (get({get({This, primitiveLongUtil}), '$class'})):getCharArray(get({This, primitiveLongUtil}), Total)),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})).
+        erlang:put({This, total}, Total),
+        erlang:put({This, totalString}, (fun(Target_N67275) -> (erlang:get({Target_N67275, '$class'})):getCharArray(Target_N67275, Total) end)(erlang:get({This, primitiveLongUtil}))),
+        erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics).
+        (fun(Target_N67397) -> (erlang:get({Target_N67397, '$class'})):process(Target_N67397, Graphics) end)(erlang:get({This, myFontProcessor})).
 
 paintThreed(This, Graphics) ->
         ok.
 
 getAnimationInterface(This) ->
-        get({This, animationInterface}).
+        erlang:get({This, animationInterface}).
 
 setAnimationInterface(This, AnimationInterface) ->
-        put({This, animationInterface}, AnimationInterface).
+        erlang:put({This, animationInterface}, AnimationInterface).
 
 getXOffset(This) ->
-        get({This, xOffset}).
+        erlang:get({This, xOffset}).
 
 setXOffset(This, TotalStringWidth) when is_integer(TotalStringWidth) ->
-        put({This, xOffset}, TotalStringWidth).
+        erlang:put({This, xOffset}, TotalStringWidth).
 
 getTotalString(This) ->
-        get({This, totalString}).
+        erlang:get({This, totalString}).
 
 getCountedPickedUpLayerInterfaceFactory(This) ->
-        get({This, countedPickedUpLayerInterfaceFactory}).
+        erlang:get({This, countedPickedUpLayerInterfaceFactory}).
 
 setCountedPickedUpLayerInterfaceFactory(This, CountedPickedUpLayerInterfaceFactory) ->
-        put({This, countedPickedUpLayerInterfaceFactory}, CountedPickedUpLayerInterfaceFactory).
+        erlang:put({This, countedPickedUpLayerInterfaceFactory}, CountedPickedUpLayerInterfaceFactory).
 

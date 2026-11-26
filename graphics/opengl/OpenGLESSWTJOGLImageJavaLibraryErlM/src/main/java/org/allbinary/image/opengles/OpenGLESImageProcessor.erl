@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLESImageProcessor':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLESImageProcessor':new()),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,16 +37,16 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLESImageProcessor', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLESImageProcessor', instance)).
 
 translate(This, Gl, TranslateX, TranslateY) when is_number(TranslateX), is_number(TranslateY) ->
-        (get({Gl, '$class'})):glTranslatef(Gl, TranslateX, TranslateY, 0).
+        (erlang:get({Gl, '$class'})):glTranslatef(Gl, TranslateX, TranslateY, 0).
 
 rotate(This, Gl, Angle) when is_number(Angle) ->
-        (get({Gl, '$class'})):glRotatef(Gl, (-Angle), 0, 0, 1).
+        (erlang:get({Gl, '$class'})):glRotatef(Gl, (-Angle), 0, 0, 1).
 
 scale(This, Gl, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
-        (get({Gl, '$class'})):glScalef(Gl, ScaleX, ScaleY, 1).
+        (erlang:get({Gl, '$class'})):glScalef(Gl, ScaleX, ScaleY, 1).
 
 colorMask(This, Gl, Red, Green, Blue, Alpha) when is_number(Red), is_number(Green), is_number(Blue), is_number(Alpha) ->
         ok.

@@ -36,15 +36,15 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
-    put({This, 'PRESS_START'}, "Press Screen To Start"),
-    put({This, 'KEY_START'}, "Press or Click F2 To Begin"),
-    put({This, 'MENU_START'}, "Press Start From The Menu To Begin"),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, startString}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(1100)),
+    erlang:put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, 'PRESS_START'}, "Press Screen To Start"),
+    erlang:put({This, 'KEY_START'}, "Press or Click F2 To Begin"),
+    erlang:put({This, 'MENU_START'}, "Press Start From The Menu To Begin"),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, startString}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(1100)),
     allbinary_java:init_field(This, flash, false),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     allbinary_java:init_field(This, beginWidth, 0),
     allbinary_java:init_field(This, line, 0),
     ok.
@@ -53,54 +53,54 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        case (fun(Target_N66296) -> (get({Target_N66296, '$class'})):isTouch(Target_N66296) end)('TouchScreenFactory':getInstance()) of
+        case (fun(Target_N66296) -> (erlang:get({Target_N66296, '$class'})):isTouch(Target_N66296) end)('TouchScreenFactory':getInstance()) of
             true ->
-            put({This, startString}, get({This, 'PRESS_START'}));
+            erlang:put({This, startString}, erlang:get({This, 'PRESS_START'}));
             false ->
             case 'AppletUtil':isAppletLoader(This) of
             true ->
-            put({This, startString}, get({This, 'KEY_START'}));
+            erlang:put({This, startString}, erlang:get({This, 'KEY_START'}));
             false ->
-            put({This, startString}, get({This, 'MENU_START'}))
+            erlang:put({This, startString}, erlang:get({This, 'MENU_START'}))
         end
         end.
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, beginWidth}, (((fun(Target_N66652) -> (get({Target_N66652, '$class'})):stringWidth(Target_N66652, get({This, startString})) end)((get({Graphics, '$class'})):getFont(Graphics)) bsr 1))),
-        put({This, line}, (((4 * 'MyFontProcessor':defaultCharWidth(Font))) + (((get({Font, '$class'})):getHeight(Font) bsr 1)))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, beginWidth}, (((fun(Target_N66652) -> (erlang:get({Target_N66652, '$class'})):stringWidth(Target_N66652, erlang:get({This, startString})) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1))),
+        erlang:put({This, line}, (((4 * 'MyFontProcessor':defaultCharWidth(Font))) + (((erlang:get({Font, '$class'})):getHeight(Font) bsr 1)))),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics) ->
-        case (get({get({This, timeDelayHelper}), '$class'})):isTimeTNT(get({This, timeDelayHelper})) of
+        case (fun(Target_N66894) -> (erlang:get({Target_N66894, '$class'})):isTimeTNT(Target_N66894) end)(erlang:get({This, timeDelayHelper})) of
             true ->
-            case (get({This, '$class'})):isFlash(This) of
+            case (erlang:get({This, '$class'})):isFlash(This) of
                 true ->
-                (get({This, '$class'})):setFlash(This, false);
+                (erlang:get({This, '$class'})):setFlash(This, false);
                 false ->
-                (get({This, '$class'})):setFlash(This, true)
+                (erlang:get({This, '$class'})):setFlash(This, true)
             end;
             false -> ok
         end,
-        case (get({This, '$class'})):isFlash(This) of
+        case (erlang:get({This, '$class'})):isFlash(This) of
             true ->
-            (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-            (get({Graphics, '$class'})):drawString(Graphics, get({This, startString}), ((get({get({This, displayInfo}), '$class'})):getLastHalfWidth(get({This, displayInfo})) - get({This, beginWidth})), ((get({get({This, displayInfo}), '$class'})):getLastHeight(get({This, displayInfo})) - get({This, line})), get({This, anchor}));
+            (fun(Target_N67016) -> (erlang:get({Target_N67016, '$class'})):process(Target_N67016, Graphics) end)(erlang:get({This, myFontProcessor})),
+            (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, startString}), ((fun(Target_N67082) -> (erlang:get({Target_N67082, '$class'})):getLastHalfWidth(Target_N67082) end)(erlang:get({This, displayInfo})) - erlang:get({This, beginWidth})), ((fun(Target_N67111) -> (erlang:get({Target_N67111, '$class'})):getLastHeight(Target_N67111) end)(erlang:get({This, displayInfo})) - erlang:get({This, line})), erlang:get({This, anchor}));
             false -> ok
         end.
 
 setFlash(This, Flash) when is_boolean(Flash) ->
-        put({This, flash}, Flash);
+        erlang:put({This, flash}, Flash);
 setFlash(This, Argument1) ->
     'Paintable':setFlash(This, Argument1).
 
 isFlash(This) ->
-        get({This, flash}).
+        erlang:get({This, flash}).
 

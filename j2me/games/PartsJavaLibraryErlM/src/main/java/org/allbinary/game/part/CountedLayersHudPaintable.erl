@@ -30,17 +30,17 @@
 -allbinary_implements(['PaintableInterface', 'UpdateMyFontInterface']).
 
 static_init() ->
-    put({?MODULE, 'XXStringWidth'}, 0),
+    erlang:put({?MODULE, 'XXStringWidth'}, 0),
     ok.
 
 init_fields(This) ->
-    put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
     allbinary_java:init_field(This, partInterfaceArray, undefined),
     allbinary_java:init_field(This, countedTotalStringColor, 0),
     allbinary_java:init_field(This, countedPartsBorder, 0),
     allbinary_java:init_field(This, startIndex, 0),
     allbinary_java:init_field(This, dropSize, 0),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     allbinary_java:init_field(This, height, 0),
     ok.
 
@@ -48,66 +48,66 @@ init_fields(This) ->
 new(PartInterfaceArray, DropSize, StartIndex, CountedTotalStringColor, CountedPartsBorder) when (is_tuple(PartInterfaceArray) orelse PartInterfaceArray =:= undefined), is_integer(DropSize), is_integer(StartIndex), is_integer(CountedTotalStringColor), is_integer(CountedPartsBorder) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PartInterfaceArray, DropSize, StartIndex, CountedTotalStringColor, CountedPartsBorder),
     This.
 
 '$init'(This, PartInterfaceArray, DropSize, StartIndex, CountedTotalStringColor, CountedPartsBorder) when (is_tuple(PartInterfaceArray) orelse PartInterfaceArray =:= undefined), is_integer(DropSize), is_integer(StartIndex), is_integer(CountedTotalStringColor), is_integer(CountedPartsBorder) ->
     init_fields(This),
-        put({This, partInterfaceArray}, PartInterfaceArray),
-        put({This, startIndex}, StartIndex),
-        put({This, countedTotalStringColor}, CountedTotalStringColor),
-        put({This, countedPartsBorder}, CountedPartsBorder),
-        put({This, dropSize}, DropSize).
+        erlang:put({This, partInterfaceArray}, PartInterfaceArray),
+        erlang:put({This, startIndex}, StartIndex),
+        erlang:put({This, countedTotalStringColor}, CountedTotalStringColor),
+        erlang:put({This, countedPartsBorder}, CountedPartsBorder),
+        erlang:put({This, dropSize}, DropSize).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, height}, (get({Font, '$class'})):getHeight(Font)),
-        case (get({This, dropSize}) > (get({Font, '$class'})):getHeight(Font)) of
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, height}, (erlang:get({Font, '$class'})):getHeight(Font)),
+        case (erlang:get({This, dropSize}) > (erlang:get({Font, '$class'})):getHeight(Font)) of
             true ->
-            put({This, height}, get({This, dropSize}));
+            erlang:put({This, height}, erlang:get({This, dropSize}));
             false -> ok
         end,
-        case (get(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth')) =:= 0) of
+        case (erlang:get(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth')) =:= 0) of
             true ->
             XXString = "XX",
-            put(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth'), (get({Font, '$class'})):stringWidth(Font, XXString));
+            erlang:put(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth'), (erlang:get({Font, '$class'})):stringWidth(Font, XXString));
             false -> ok
         end,
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        LastWidth = (get({get({This, displayInfoSingleton}), '$class'})):getLastWidth(get({This, displayInfoSingleton})),
-        WidthEdge = (LastWidth - get({This, dropSize})),
-        Size = array:size(get({This, partInterfaceArray})),
-        put({local, count}, 0),
-        put({local, y}, 0),
-        put({local, countedLayerInterfaceFactory}, undefined),
-        put({local, pickedUpLayerInterfaceFactoryInterface}, undefined),
-        put({local, layerInterface}, undefined),
-        put({local, charArray}, undefined),
+        (fun(Target_N66818) -> (erlang:get({Target_N66818, '$class'})):process(Target_N66818, Graphics) end)(erlang:get({This, myFontProcessor})),
+        LastWidth = (fun(Target_N66867) -> (erlang:get({Target_N66867, '$class'})):getLastWidth(Target_N66867) end)(erlang:get({This, displayInfoSingleton})),
+        WidthEdge = (LastWidth - erlang:get({This, dropSize})),
+        Size = array:size(erlang:get({This, partInterfaceArray})),
+        erlang:put({local, ?MODULE, 'N66807', count}, 0),
+        erlang:put({local, ?MODULE, 'N66807', y}, 0),
+        erlang:put({local, ?MODULE, 'N66807', countedLayerInterfaceFactory}, undefined),
+        erlang:put({local, ?MODULE, 'N66807', pickedUpLayerInterfaceFactoryInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N66807', layerInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N66807', charArray}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, countedLayerInterfaceFactory}, array:get(Index, get({This, partInterfaceArray}))),
-            case ((get({get({local, countedLayerInterfaceFactory}), '$class'})):getTotal(get({local, countedLayerInterfaceFactory})) > 0) of
+            erlang:put({local, ?MODULE, 'N66807', countedLayerInterfaceFactory}, array:get(Index, erlang:get({This, partInterfaceArray}))),
+            case ((fun(Target_N67227) -> (erlang:get({Target_N67227, '$class'})):getTotal(Target_N67227) end)(erlang:get({local, ?MODULE, 'N66807', countedLayerInterfaceFactory})) > 0) of
                 true ->
-                put({local, pickedUpLayerInterfaceFactoryInterface}, (get({get({local, countedLayerInterfaceFactory}), '$class'})):getCountedPickedUpLayerInterfaceFactory(get({local, countedLayerInterfaceFactory}))),
-                put({local, layerInterface}, (get({get({local, pickedUpLayerInterfaceFactoryInterface}), '$class'})):getIconLayer(get({local, pickedUpLayerInterfaceFactoryInterface}))),
-                put({local, y}, (40 + ((get({local, count}) * get({This, height}))))),
-                (get({get({local, layerInterface}), '$class'})):setPosition(get({local, layerInterface}), WidthEdge, get({local, y}), (get({get({local, layerInterface}), '$class'})):getZP(get({local, layerInterface}))),
-                (get({get({local, layerInterface}), '$class'})):paint(get({local, layerInterface}), Graphics),
-                (get({Graphics, '$class'})):setColor(Graphics, get({This, countedTotalStringColor})),
-                (get({get({local, countedLayerInterfaceFactory}), '$class'})):paint(get({local, countedLayerInterfaceFactory}), Graphics),
-                put({local, charArray}, (get({get({local, countedLayerInterfaceFactory}), '$class'})):getTotalString(get({local, countedLayerInterfaceFactory}))),
-                (get({Graphics, '$class'})):drawChars(Graphics, get({local, charArray}), 0, array:size(get({local, charArray})), (WidthEdge - (get({get({local, countedLayerInterfaceFactory}), '$class'})):getXOffset(get({local, countedLayerInterfaceFactory}))), get({local, y}), 0),
-                put({local, count}, get({local, count}) + 1);
+                erlang:put({local, ?MODULE, 'N66807', pickedUpLayerInterfaceFactoryInterface}, (fun(Target_N67268) -> (erlang:get({Target_N67268, '$class'})):getCountedPickedUpLayerInterfaceFactory(Target_N67268) end)(erlang:get({local, ?MODULE, 'N66807', countedLayerInterfaceFactory}))),
+                erlang:put({local, ?MODULE, 'N66807', layerInterface}, (fun(Target_N67305) -> (erlang:get({Target_N67305, '$class'})):getIconLayer(Target_N67305) end)(erlang:get({local, ?MODULE, 'N66807', pickedUpLayerInterfaceFactoryInterface}))),
+                erlang:put({local, ?MODULE, 'N66807', y}, (40 + ((erlang:get({local, ?MODULE, 'N66807', count}) * erlang:get({This, height}))))),
+                (fun(Target_N67380) -> (erlang:get({Target_N67380, '$class'})):setPosition(Target_N67380, WidthEdge, erlang:get({local, ?MODULE, 'N66807', y}), (fun(Target_N67413) -> (erlang:get({Target_N67413, '$class'})):getZP(Target_N67413) end)(erlang:get({local, ?MODULE, 'N66807', layerInterface}))) end)(erlang:get({local, ?MODULE, 'N66807', layerInterface})),
+                (fun(Target_N67435) -> (erlang:get({Target_N67435, '$class'})):paint(Target_N67435, Graphics) end)(erlang:get({local, ?MODULE, 'N66807', layerInterface})),
+                (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, countedTotalStringColor})),
+                (fun(Target_N67500) -> (erlang:get({Target_N67500, '$class'})):paint(Target_N67500, Graphics) end)(erlang:get({local, ?MODULE, 'N66807', countedLayerInterfaceFactory})),
+                erlang:put({local, ?MODULE, 'N66807', charArray}, (fun(Target_N67543) -> (erlang:get({Target_N67543, '$class'})):getTotalString(Target_N67543) end)(erlang:get({local, ?MODULE, 'N66807', countedLayerInterfaceFactory}))),
+                (erlang:get({Graphics, '$class'})):drawChars(Graphics, erlang:get({local, ?MODULE, 'N66807', charArray}), 0, array:size(erlang:get({local, ?MODULE, 'N66807', charArray})), (WidthEdge - (fun(Target_N67625) -> (erlang:get({Target_N67625, '$class'})):getXOffset(Target_N67625) end)(erlang:get({local, ?MODULE, 'N66807', countedLayerInterfaceFactory}))), erlang:get({local, ?MODULE, 'N66807', y}), 0),
+                erlang:put({local, ?MODULE, 'N66807', count}, erlang:get({local, ?MODULE, 'N66807', count}) + 1);
                 false -> ok
             end
-        end, lists:seq(get({This, startIndex}), Size - 1)),
-        case (get({local, count}) > 0) of
+        end, lists:seq(erlang:get({This, startIndex}), Size - 1)),
+        case (erlang:get({local, ?MODULE, 'N66807', count}) > 0) of
             true ->
-            (get({Graphics, '$class'})):setColor(Graphics, get({This, countedPartsBorder})),
-            (get({Graphics, '$class'})):drawRect(Graphics, (LastWidth - ((get(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth')) + get({This, dropSize})))), 40, (get(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth')) + get({This, dropSize})), (((get({local, count}) * get({This, height}))) + 3));
+            (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, countedPartsBorder})),
+            (erlang:get({Graphics, '$class'})):drawRect(Graphics, (LastWidth - ((erlang:get(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth')) + erlang:get({This, dropSize})))), 40, (erlang:get(allbinary_java:static_key('CountedLayersHudPaintable', 'XXStringWidth')) + erlang:get({This, dropSize})), (((erlang:get({local, ?MODULE, 'N66807', count}) * erlang:get({This, height}))) + 3));
             false -> ok
         end.
 

@@ -25,7 +25,7 @@
 -allbinary_implements(['VisitorInterface']).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, filterStringBasicArrayList, undefined),
     ok.
 
@@ -33,31 +33,31 @@ init_fields(This) ->
 new(FilterStringBasicArrayList) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FilterStringBasicArrayList),
     This.
 
 '$init'(This, FilterStringBasicArrayList) ->
     init_fields(This),
-        (get({This, '$class'})):setFilterStringBasicArrayList(This, FilterStringBasicArrayList),
-        'PreLogUtil':put(allbinary_java:string_concat(["Filter BasicArrayList: ", (fun(Target_N65905) -> (get({Target_N65905, '$class'})):toString(Target_N65905) end)((get({This, '$class'})):getFilterStringBasicArrayList(This))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        (erlang:get({This, '$class'})):setFilterStringBasicArrayList(This, FilterStringBasicArrayList),
+        'PreLogUtil':put(allbinary_java:string_concat(["Filter BasicArrayList: ", (fun(Target_N65905) -> (erlang:get({Target_N65905, '$class'})):toString(Target_N65905) end)((erlang:get({This, '$class'})):getFilterStringBasicArrayList(This))]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})).
 
 visit(This, AnyType) ->
-        (get({This, '$class'})):visit(This, AnyType)
+        (erlang:get({This, '$class'})):visit(This, AnyType)
 % unreachable Java overload visit(AbFile file) has the same guards as an earlier clause
 .
 
 visit__LAny_2(This, AnyType) ->
-        (get({This, '$class'})):visit(This, AnyType).
+        (erlang:get({This, '$class'})):visit(This, AnyType).
 
 visit__LAbFile_2(This, File) ->
         try
-        List = (get({This, '$class'})):getFilterStringBasicArrayList(This),
-        Size = (get({List, '$class'})):size(List),
-        put({local, nextFileFilterString}, undefined),
+        List = (erlang:get({This, '$class'})):getFilterStringBasicArrayList(This),
+        Size = (erlang:get({List, '$class'})):size(List),
+        erlang:put({local, ?MODULE, 'N66095', nextFileFilterString}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, nextFileFilterString}, (get({List, '$class'})):get(List, Index)),
-            case (fun(Target_N66288) -> (get({Target_N66288, '$class'})):booleanValue(Target_N66288) end)((get({This, '$class'})):visit(This, File, get({local, nextFileFilterString}))) of
+            erlang:put({local, ?MODULE, 'N66095', nextFileFilterString}, (erlang:get({List, '$class'})):get(List, Index)),
+            case (fun(Target_N66288) -> (erlang:get({Target_N66288, '$class'})):booleanValue(Target_N66288) end)((erlang:get({This, '$class'})):visit(This, File, erlang:get({local, ?MODULE, 'N66095', nextFileFilterString}))) of
                 true ->
                 throw({'$return', true});
                 false -> ok
@@ -68,10 +68,10 @@ visit__LAbFile_2(This, File) ->
 
 
 getFilterStringBasicArrayList(This) ->
-        get({This, filterStringBasicArrayList}).
+        erlang:get({This, filterStringBasicArrayList}).
 
 setFilterStringBasicArrayList(This, FilterStringBasicArrayList) ->
-        put({This, filterStringBasicArrayList}, FilterStringBasicArrayList).
+        erlang:put({This, filterStringBasicArrayList}, FilterStringBasicArrayList).
 
 visit(This, File, FileNameString) when (is_list(FileNameString) orelse FileNameString =:= undefined) ->
         false.

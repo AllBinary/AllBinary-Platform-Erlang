@@ -23,26 +23,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'AbeLicenseInterfaceFactory':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'AbeLicenseInterfaceFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, time}, 0),
-    put({This, check}, false),
-    put({This, checkPeriod}, 36000000),
-    put({This, abeLicenseInterface}, undefined),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, time}, 0),
+    erlang:put({This, check}, false),
+    erlang:put({This, checkPeriod}, 36000000),
+    erlang:put({This, abeLicenseInterface}, undefined),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbeLicenseInterfaceFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('AbeLicenseInterfaceFactory', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -53,11 +53,11 @@ new() ->
 % throws LicensingException
 getLicenseInstance(This, AbeClientInformation) ->
         try
-        case (get({This, '$class'})):isTimeToGetKey(This) of
+        case (erlang:get({This, '$class'})):isTimeToGetKey(This) of
             true ->
-            throw({'$return', (get({This, '$class'})):get(This, AbeClientInformation)});
+            throw({'$return', (erlang:get({This, '$class'})):get(This, AbeClientInformation)});
             false ->
-            throw({'$return', get({This, abeLicenseInterface})})
+            throw({'$return', erlang:get({This, abeLicenseInterface})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -65,18 +65,18 @@ getLicenseInstance(This, AbeClientInformation) ->
 get(This, AbeClientInformation) ->
         try
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Getting Keys", This, get({get({This, commonStrings}), 'GET'})),
-            put({This, abeLicenseInterface}, 'AbeNoLicense':getInstance()),
+            (fun(Target_N66245) -> (erlang:get({Target_N66245, '$class'})):putF(Target_N66245, "Getting Keys", This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
+            erlang:put({This, abeLicenseInterface}, 'AbeNoLicense':getInstance()),
             LicenseClient = 'AbeLicenseClient':new(),
-            put({This, abeLicenseInterface}, (get({LicenseClient, '$class'})):get(LicenseClient, AbeClientInformation)),
-            case (get({This, abeLicenseInterface}) =/= undefined) of
+            erlang:put({This, abeLicenseInterface}, (erlang:get({LicenseClient, '$class'})):get(LicenseClient, AbeClientInformation)),
+            case (erlang:get({This, abeLicenseInterface}) =/= undefined) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Default Key: ", (get({get({This, abeLicenseInterface}), '$class'})):getKey(get({This, abeLicenseInterface}), get({'AbeClientInformationData':getInstance(), 'KEY'}))]), This, get({get({This, commonStrings}), 'GET'}));
+                (fun(Target_N66454) -> (erlang:get({Target_N66454, '$class'})):putF(Target_N66454, allbinary_java:string_concat(["Default Key: ", (fun(Target_N66482) -> (erlang:get({Target_N66482, '$class'})):getKey(Target_N66482, erlang:get({'AbeClientInformationData':getInstance(), 'KEY'})) end)(erlang:get({This, abeLicenseInterface}))]), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', get({This, abeLicenseInterface})})
+            throw({'$return', erlang:get({This, abeLicenseInterface})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Licensing IO Error", This, get({get({This, commonStrings}), 'GET'}), E),
+            (fun(Target_N66595) -> (erlang:get({Target_N66595, '$class'})):put(Target_N66595, "Licensing IO Error", This, erlang:get({erlang:get({This, commonStrings}), 'GET'}), E) end)(erlang:get({This, logUtil})),
             erlang:error({'LicensingException', "License Server Connection Error"})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -84,11 +84,11 @@ get(This, AbeClientInformation) ->
 isTimeToGetKey(This) ->
         try
         Calendar = 'JavaCalendar':getInstance(),
-        CurrentTime = (get({Calendar, '$class'})):getTimeInMillis(Calendar),
-        case (((((get({This, abeLicenseInterface}) =:= undefined) orelse (get({This, abeLicenseInterface}) =:= 'AbeNoLicense':getInstance())) orelse (not (get({get({This, abeLicenseInterface}), '$class'})):hasKey(get({This, abeLicenseInterface})))) orelse (get({This, '$class'})):isCheck(This)) orelse ((CurrentTime - get({This, checkPeriod})) > get({This, time}))) of
+        CurrentTime = (erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar),
+        case (((((erlang:get({This, abeLicenseInterface}) =:= undefined) orelse (erlang:get({This, abeLicenseInterface}) =:= 'AbeNoLicense':getInstance())) orelse (not (fun(Target_N67077) -> (erlang:get({Target_N67077, '$class'})):hasKey(Target_N67077) end)(erlang:get({This, abeLicenseInterface})))) orelse (erlang:get({This, '$class'})):isCheck(This)) orelse ((CurrentTime - erlang:get({This, checkPeriod})) > erlang:get({This, time}))) of
             true ->
-            put({This, abeLicenseInterface}, undefined),
-            put({This, time}, CurrentTime),
+            erlang:put({This, abeLicenseInterface}, undefined),
+            erlang:put({This, time}, CurrentTime),
             throw({'$return', true});
             false ->
             throw({'$return', false})
@@ -96,8 +96,8 @@ isTimeToGetKey(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setCheck(This, Check) when is_boolean(Check) ->
-        put({This, check}, Check).
+        erlang:put({This, check}, Check).
 
 isCheck(This) ->
-        get({This, check}).
+        erlang:get({This, check}).
 

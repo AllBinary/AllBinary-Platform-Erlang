@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ABSystemWrapper':new()),
+    erlang:put({?MODULE, instance}, 'ABSystemWrapper':new()),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,10 +37,10 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ABSystemWrapper', instance)).
+        erlang:get(allbinary_java:static_key('ABSystemWrapper', instance)).
 
 arraycopy(This, Src, SrcPos, Dest, DestPos, Length) when is_integer(SrcPos), is_integer(DestPos), is_integer(Length) ->
-        put({local, dest}, allbinary_java:array_copy(Src, SrcPos, get({local, dest}), DestPos, Length)).
+        erlang:put({local, ?MODULE, 'N65710', dest}, allbinary_java:array_copy(Src, SrcPos, erlang:get({local, ?MODULE, 'N65710', dest}), DestPos, Length)).
 
 currentTimeMillis(This) ->
         erlang:system_time(millisecond).

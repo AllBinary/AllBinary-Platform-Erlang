@@ -28,23 +28,23 @@ init_fields(This) ->
 new(BasicAnimationInterfaceFactoryInterfaceArray) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicAnimationInterfaceFactoryInterfaceArray),
     This.
 
 '$init'(This, BasicAnimationInterfaceFactoryInterfaceArray) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
     init_fields(This),
-        put({This, basicAnimationInterfaceFactoryInterfaceArray}, BasicAnimationInterfaceFactoryInterfaceArray).
+        erlang:put({This, basicAnimationInterfaceFactoryInterfaceArray}, BasicAnimationInterfaceFactoryInterfaceArray).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        (fun(Target_N65735) -> (get({Target_N65735, '$class'})):getInstance(Target_N65735, 0) end)('NullAnimationFactory':getFactoryInstance()).
+        (fun(Target_N65735) -> (erlang:get({Target_N65735, '$class'})):getInstance(Target_N65735, 0) end)('NullAnimationFactory':getFactoryInstance()).
 
 getBasicAnimationInterfaceFactoryInterfaceArray(This) ->
-        get({This, basicAnimationInterfaceFactoryInterfaceArray}).
+        erlang:get({This, basicAnimationInterfaceFactoryInterfaceArray}).
 
 setBasicAnimationInterfaceFactoryInterfaceArray(This, BasicAnimationInterfaceFactoryInterfaceArray) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
-        put({This, basicAnimationInterfaceFactoryInterfaceArray}, BasicAnimationInterfaceFactoryInterfaceArray).
+        erlang:put({This, basicAnimationInterfaceFactoryInterfaceArray}, BasicAnimationInterfaceFactoryInterfaceArray).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

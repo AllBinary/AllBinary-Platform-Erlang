@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,23 +45,23 @@ new() ->
 doStartTag(This) ->
         try
         try
-            (get({This, '$class'})):setName(This, "Basic Basket View"),
-            (get({This, '$class'})):setObjectFile(This, "views.generic.basket.ValidationView"),
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            (erlang:get({This, '$class'})):setName(This, "Basic Basket View"),
+            (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.basket.ValidationView"),
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N65806) -> (get({Target_N65806, '$class'})):compareTo(Target_N65806, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N65806) -> (erlang:get({Target_N65806, '$class'})):compareTo(Target_N65806, erlang:get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     ok;
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (erlang:get({This, '$class'})):getCommand(This)])})
                 end,
                 throw({'$return', 'StoreValidationTransformTag':doStartTag(This)});
                 false -> ok
             end,
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -39,7 +39,7 @@
     apply('Validation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, title, undefined),
     allbinary_java:init_field(This, logo, undefined),
     ok.
@@ -48,77 +48,77 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'Validation':'$init'(This),
     init_fields(This),
-        put({This, title}, 'TitleValidation':new()),
-        put({This, logo}, 'LogoValidation':new()).
+        erlang:put({This, title}, 'TitleValidation':new()),
+        erlang:put({This, logo}, 'LogoValidation':new()).
 
 new(Document) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Document),
     This.
 
 '$init'(This, Document) ->
     'Validation':'$init'(This),
     init_fields(This),
-        HeadingNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get(allbinary_java:static_key('HeadingData', 'NAME'))),
-        TitleNode = 'DomSearchHelper':getNode(get({'TitleData':getInstance(), 'NAME'}), (fun(Target_N66523) -> (get({Target_N66523, '$class'})):getChildNodes(Target_N66523) end)((get({HeadingNodeList, '$class'})):item(HeadingNodeList, 0))),
-        LogoNode = 'DomSearchHelper':getNode(get({'LogoData':getInstance(), 'NAME'}), (fun(Target_N66624) -> (get({Target_N66624, '$class'})):getChildNodes(Target_N66624) end)((get({HeadingNodeList, '$class'})):item(HeadingNodeList, 0))),
-        put({This, title}, 'TitleValidation':new(TitleNode)),
-        put({This, logo}, 'LogoValidation':new(LogoNode))
+        HeadingNodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get(allbinary_java:static_key('HeadingData', 'NAME'))),
+        TitleNode = 'DomSearchHelper':getNode(erlang:get({'TitleData':getInstance(), 'NAME'}), (fun(Target_N66523) -> (erlang:get({Target_N66523, '$class'})):getChildNodes(Target_N66523) end)((erlang:get({HeadingNodeList, '$class'})):item(HeadingNodeList, 0))),
+        LogoNode = 'DomSearchHelper':getNode(erlang:get({'LogoData':getInstance(), 'NAME'}), (fun(Target_N66624) -> (erlang:get({Target_N66624, '$class'})):getChildNodes(Target_N66624) end)((erlang:get({HeadingNodeList, '$class'})):item(HeadingNodeList, 0))),
+        erlang:put({This, title}, 'TitleValidation':new(TitleNode)),
+        erlang:put({This, logo}, 'LogoValidation':new(LogoNode))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 % throws Exception
 getFormData(This, HashMap) ->
-        put({This, title}, 'TitleValidation':new(HashMap)),
-        put({This, logo}, 'LogoValidation':new(HashMap)).
+        erlang:put({This, title}, 'TitleValidation':new(HashMap)),
+        erlang:put({This, logo}, 'LogoValidation':new(HashMap)).
 
 isValid(This) ->
         try
         try
-            put({local, valid}, true),
-            put({local, titleValid}, true),
-            put({local, logoValid}, true),
-            case (fun(Target_N67173) -> (get({Target_N67173, '$class'})):contains(Target_N67173, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({local, ?MODULE, 'N67025', valid}, true),
+            erlang:put({local, ?MODULE, 'N67025', titleValid}, true),
+            erlang:put({local, ?MODULE, 'N67025', logoValid}, true),
+            case (fun(Target_N67173) -> (erlang:get({Target_N67173, '$class'})):contains(Target_N67173, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N67232) -> (erlang:get({Target_N67232, '$class'})):putF(Target_N67232, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            case (not (fun(Target_N67306) -> (get({Target_N67306, '$class'})):booleanValue(Target_N67306) end)((get({get({This, title}), '$class'})):isValid(get({This, title})))) of
+            case (not (fun(Target_N67306) -> (erlang:get({Target_N67306, '$class'})):booleanValue(Target_N67306) end)((fun(Target_N67313) -> (erlang:get({Target_N67313, '$class'})):isValid(Target_N67313) end)(erlang:get({This, title})))) of
                 true ->
-                put({local, titleValid}, false);
+                erlang:put({local, ?MODULE, 'N67025', titleValid}, false);
                 false -> ok
             end,
-            case (not (fun(Target_N67382) -> (get({Target_N67382, '$class'})):booleanValue(Target_N67382) end)((get({get({This, logo}), '$class'})):isValid(get({This, logo})))) of
+            case (not (fun(Target_N67382) -> (erlang:get({Target_N67382, '$class'})):booleanValue(Target_N67382) end)((fun(Target_N67389) -> (erlang:get({Target_N67389, '$class'})):isValid(Target_N67389) end)(erlang:get({This, logo})))) of
                 true ->
-                put({local, logoValid}, false);
+                erlang:put({local, ?MODULE, 'N67025', logoValid}, false);
                 false ->
-                (get({get({This, logo}), '$class'})):processLogoFile(get({This, logo}))
+                (fun(Target_N67418) -> (erlang:get({Target_N67418, '$class'})):processLogoFile(Target_N67418) end)(erlang:get({This, logo}))
             end,
-            case ((not (get({get({local, titleValid}), '$class'})):booleanValue(get({local, titleValid}))) andalso (not (get({get({local, logoValid}), '$class'})):booleanValue(get({local, logoValid})))) of
+            case ((not (fun(Target_N67492) -> (erlang:get({Target_N67492, '$class'})):booleanValue(Target_N67492) end)(erlang:get({local, ?MODULE, 'N67025', titleValid}))) andalso (not (fun(Target_N67513) -> (erlang:get({Target_N67513, '$class'})):booleanValue(Target_N67513) end)(erlang:get({local, ?MODULE, 'N67025', logoValid})))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N67025', valid}, false);
                 false -> ok
             end,
-            case (fun(Target_N67575) -> (get({Target_N67575, '$class'})):contains(Target_N67575, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67575) -> (erlang:get({Target_N67575, '$class'})):contains(Target_N67575, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HeadingValidation: ", get({local, valid})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N67634) -> (erlang:get({Target_N67634, '$class'})):putF(Target_N67634, allbinary_java:string_concat(["HeadingValidation: ", erlang:get({local, ?MODULE, 'N67025', valid})]), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', get({local, valid})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N67025', valid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67726) -> (get({Target_N67726, '$class'})):contains(Target_N67726, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67726) -> (erlang:get({Target_N67726, '$class'})):contains(Target_N67726, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N67785) -> (erlang:get({Target_N67785, '$class'})):put(Target_N67785, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -128,35 +128,35 @@ isValid(This) ->
 validationInfo(This) ->
         try
         try
-            put({local, valid}, true),
-            put({local, titleValid}, true),
-            put({local, logoValid}, true),
+            erlang:put({local, ?MODULE, 'N67909', valid}, true),
+            erlang:put({local, ?MODULE, 'N67909', titleValid}, true),
+            erlang:put({local, ?MODULE, 'N67909', logoValid}, true),
             StringBuffer = 'StringMaker':new(),
-            case (not (fun(Target_N68100) -> (get({Target_N68100, '$class'})):booleanValue(Target_N68100) end)((get({get({This, title}), '$class'})):isValid(get({This, title})))) of
+            case (not (fun(Target_N68100) -> (erlang:get({Target_N68100, '$class'})):booleanValue(Target_N68100) end)((fun(Target_N68107) -> (erlang:get({Target_N68107, '$class'})):isValid(Target_N68107) end)(erlang:get({This, title})))) of
                 true ->
-                put({local, titleValid}, false);
+                erlang:put({local, ?MODULE, 'N67909', titleValid}, false);
                 false -> ok
             end,
-            case (not (fun(Target_N68176) -> (get({Target_N68176, '$class'})):booleanValue(Target_N68176) end)((get({get({This, logo}), '$class'})):isValid(get({This, logo})))) of
+            case (not (fun(Target_N68176) -> (erlang:get({Target_N68176, '$class'})):booleanValue(Target_N68176) end)((fun(Target_N68183) -> (erlang:get({Target_N68183, '$class'})):isValid(Target_N68183) end)(erlang:get({This, logo})))) of
                 true ->
-                put({local, logoValid}, false);
+                erlang:put({local, ?MODULE, 'N67909', logoValid}, false);
                 false -> ok
             end,
-            case ((not (get({get({local, titleValid}), '$class'})):booleanValue(get({local, titleValid}))) andalso (not (get({get({local, logoValid}), '$class'})):booleanValue(get({local, logoValid})))) of
+            case ((not (fun(Target_N68256) -> (erlang:get({Target_N68256, '$class'})):booleanValue(Target_N68256) end)(erlang:get({local, ?MODULE, 'N67909', titleValid}))) andalso (not (fun(Target_N68277) -> (erlang:get({Target_N68277, '$class'})):booleanValue(Target_N68277) end)(erlang:get({local, ?MODULE, 'N67909', logoValid})))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N67909', valid}, false);
                 false -> ok
             end,
-            case (not (get({get({local, valid}), '$class'})):booleanValue(get({local, valid}))) of
+            case (not (fun(Target_N68343) -> (erlang:get({Target_N68343, '$class'})):booleanValue(Target_N68343) end)(erlang:get({local, ?MODULE, 'N67909', valid}))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Include a title and/or logo for the header.");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Include a title and/or logo for the header.");
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68430) -> (get({Target_N68430, '$class'})):contains(Target_N68430, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68430) -> (erlang:get({Target_N68430, '$class'})):contains(Target_N68430, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N68489) -> (erlang:get({Target_N68489, '$class'})):put(Target_N68489, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})
@@ -171,8 +171,8 @@ toValidationInfoNode(This, Document) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('HeadingData', 'NAME'))),
-        (get({Node, '$class'})):appendChild(Node, (get({get({This, logo}), '$class'})):toXmlNode(get({This, logo}), Document)),
-        (get({Node, '$class'})):appendChild(Node, (get({get({This, title}), '$class'})):toXmlNode(get({This, title}), Document)),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('HeadingData', 'NAME'))),
+        (erlang:get({Node, '$class'})):appendChild(Node, (fun(Target_N68770) -> (erlang:get({Target_N68770, '$class'})):toXmlNode(Target_N68770, Document) end)(erlang:get({This, logo}))),
+        (erlang:get({Node, '$class'})):appendChild(Node, (fun(Target_N68823) -> (erlang:get({Target_N68823, '$class'})):toXmlNode(Target_N68823, Document) end)(erlang:get({This, title}))),
         Node.
 

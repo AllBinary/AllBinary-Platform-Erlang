@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'IMAGE_CACHE'}, get(allbinary_java:static_key('ImageCache', 'NULL_IMAGE_CACHE'))),
+    erlang:put({?MODULE, 'IMAGE_CACHE'}, erlang:get(allbinary_java:static_key('ImageCache', 'NULL_IMAGE_CACHE'))),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,10 +37,10 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLImageCacheFactory', 'IMAGE_CACHE')).
+        erlang:get(allbinary_java:static_key('OpenGLImageCacheFactory', 'IMAGE_CACHE')).
 
 init() ->
-        case (get(allbinary_java:static_key('OpenGLImageCacheFactory', 'IMAGE_CACHE')) =:= undefined) of
+        case (erlang:get(allbinary_java:static_key('OpenGLImageCacheFactory', 'IMAGE_CACHE')) =:= undefined) of
             true ->
             ok;
             false -> ok

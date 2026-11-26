@@ -35,178 +35,178 @@
     apply('InputMapping', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, gameKeyFactory}, 'GameKeyFactory':getInstance()),
-    put({This, mappedGameKeys}, array:from_list([get({get({This, gameKeyFactory}), 'UP'}), get({get({This, gameKeyFactory}), 'DOWN'}), get({get({This, gameKeyFactory}), 'LEFT'}), get({get({This, gameKeyFactory}), 'RIGHT'})])),
-    put({This, platformToGameKeyMapping}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
-    put({This, negativePlatformToGameKeyMapping}, array:new(0, {default, undefined})),
+    erlang:put({This, gameKeyFactory}, 'GameKeyFactory':getInstance()),
+    erlang:put({This, mappedGameKeys}, array:from_list([erlang:get({erlang:get({This, gameKeyFactory}), 'UP'}), erlang:get({erlang:get({This, gameKeyFactory}), 'DOWN'}), erlang:get({erlang:get({This, gameKeyFactory}), 'LEFT'}), erlang:get({erlang:get({This, gameKeyFactory}), 'RIGHT'})])),
+    erlang:put({This, platformToGameKeyMapping}, array:new(erlang:get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
+    erlang:put({This, negativePlatformToGameKeyMapping}, array:new(0, {default, undefined})),
     ok.
 
 
 getNullInstance() ->
-        case (get(allbinary_java:static_key('InputToGameKeyMapping', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('InputToGameKeyMapping', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('InputToGameKeyMapping', instance), 'InputToGameKeyMapping':new());
+            erlang:put(allbinary_java:static_key('InputToGameKeyMapping', instance), 'InputToGameKeyMapping':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('InputToGameKeyMapping', instance)).
+        erlang:get(allbinary_java:static_key('InputToGameKeyMapping', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'InputMapping':'$init'(This),
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):clear(This).
+        (fun(Target_N66508) -> (erlang:get({Target_N66508, '$class'})):putF(Target_N66508, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):clear(This).
 
 clear(This) ->
         lists:foreach(fun(Index) ->
-            put({This, platformToGameKeyMapping}, array:set(Index, get({get({This, gameKeyFactory}), 'NONE'}), get({This, platformToGameKeyMapping})))
-        end, lists:seq((array:size(get({This, platformToGameKeyMapping})) - 1), 0, -1)).
+            erlang:put({This, platformToGameKeyMapping}, array:set(Index, erlang:get({erlang:get({This, gameKeyFactory}), 'NONE'}), erlang:get({This, platformToGameKeyMapping})))
+        end, lists:seq((array:size(erlang:get({This, platformToGameKeyMapping})) - 1), 0, -1)).
 
 removeAll(This) ->
         'InputMapping':removeAll(This),
-        (get({This, '$class'})):clear(This).
+        (erlang:get({This, '$class'})):clear(This).
 
 addMapping(This, InputToGameKeyMapping) ->
         lists:foreach(fun(Index) ->
-            Input = (get({InputToGameKeyMapping, '$class'})):getInstance(InputToGameKeyMapping, Index),
-            case (Input =/= get({get({This, gameKeyFactory}), 'NONE'})) of
+            Input = (erlang:get({InputToGameKeyMapping, '$class'})):getInstance(InputToGameKeyMapping, Index),
+            case (Input =/= erlang:get({erlang:get({This, gameKeyFactory}), 'NONE'})) of
                 true ->
-                (get({This, '$class'})):addAll(This, Input, (get({InputToGameKeyMapping, '$class'})):getMappedInput(InputToGameKeyMapping, Input));
+                (erlang:get({This, '$class'})):addAll(This, Input, (erlang:get({InputToGameKeyMapping, '$class'})):getMappedInput(InputToGameKeyMapping, Input));
                 false -> ok
             end
-        end, lists:seq(((get({InputToGameKeyMapping, '$class'})):getMaxMappable(InputToGameKeyMapping) - 1), 0, -1)).
+        end, lists:seq(((erlang:get({InputToGameKeyMapping, '$class'})):getMaxMappable(InputToGameKeyMapping) - 1), 0, -1)).
 
 addAll(This, Input, List) ->
         lists:foreach(fun(Index) ->
-            MappedToInput = array:get(Index, get({List, objectArray})),
-            (get({This, '$class'})):add(This, Input, MappedToInput)
-        end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)).
+            MappedToInput = array:get(Index, erlang:get({List, objectArray})),
+            (erlang:get({This, '$class'})):add(This, Input, MappedToInput)
+        end, lists:seq(((erlang:get({List, '$class'})):size(List) - 1), 0, -1)).
 
 add(This, Input, MappedToInput) ->
         'InputMapping':add(This, Input, MappedToInput),
-        (get({This, '$class'})):set(This, Input, MappedToInput).
+        (erlang:get({This, '$class'})):set(This, Input, MappedToInput).
 
 remove(This, Input, MappedToInput) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67594) -> (get({Target_N67594, '$class'})):toString(Target_N67594) end)((fun(Target_N67601) -> (get({Target_N67601, '$class'})):append(Target_N67601, (fun(Target_N67718) -> (get({Target_N67718, '$class'})):toString(Target_N67718, MappedToInput) end)('StringUtil':getInstance())) end)((fun(Target_N67608) -> (get({Target_N67608, '$class'})):append(Target_N67608, " == ") end)((fun(Target_N67615) -> (get({Target_N67615, '$class'})):append(Target_N67615, (fun(Target_N67671) -> (get({Target_N67671, '$class'})):toString(Target_N67671, Input) end)('StringUtil':getInstance())) end)((fun(Target_N67622) -> (get({Target_N67622, '$class'})):append(Target_N67622, get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))))), This, "InputToGameKeyMapping::remove"),
+        (fun(Target_N67574) -> (erlang:get({Target_N67574, '$class'})):putF(Target_N67574, (fun(Target_N67594) -> (erlang:get({Target_N67594, '$class'})):toString(Target_N67594) end)((fun(Target_N67601) -> (erlang:get({Target_N67601, '$class'})):append(Target_N67601, (fun(Target_N67718) -> (erlang:get({Target_N67718, '$class'})):toString(Target_N67718, MappedToInput) end)('StringUtil':getInstance())) end)((fun(Target_N67608) -> (erlang:get({Target_N67608, '$class'})):append(Target_N67608, " == ") end)((fun(Target_N67615) -> (erlang:get({Target_N67615, '$class'})):append(Target_N67615, (fun(Target_N67671) -> (erlang:get({Target_N67671, '$class'})):toString(Target_N67671, Input) end)('StringUtil':getInstance())) end)((fun(Target_N67622) -> (erlang:get({Target_N67622, '$class'})):append(Target_N67622, erlang:get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))))), This, "InputToGameKeyMapping::remove") end)(erlang:get({This, logUtil})),
         'InputMapping':remove(This, Input, MappedToInput),
-        (get({This, '$class'})):set(This, Input, get({get({This, gameKeyFactory}), 'NONE'})).
+        (erlang:get({This, '$class'})):set(This, Input, erlang:get({erlang:get({This, gameKeyFactory}), 'NONE'})).
 
 set(This, Input, MappedToInput) ->
-        Id = (get({MappedToInput, '$class'})):getId(MappedToInput),
-        case ((Id >= 0) andalso (Id < array:size(get({This, platformToGameKeyMapping})))) of
+        Id = (erlang:get({MappedToInput, '$class'})):getId(MappedToInput),
+        case ((Id >= 0) andalso (Id < array:size(erlang:get({This, platformToGameKeyMapping})))) of
             true ->
-            put({This, platformToGameKeyMapping}, array:set(Id, Input, get({This, platformToGameKeyMapping})));
+            erlang:put({This, platformToGameKeyMapping}, array:set(Id, Input, erlang:get({This, platformToGameKeyMapping})));
             false -> ok
         end.
 
 getMaxMappable(This) ->
-        array:size(get({This, platformToGameKeyMapping})).
+        array:size(erlang:get({This, platformToGameKeyMapping})).
 
 getReverseInstance(This, Id) when is_integer(Id) ->
         List = 'BasicArrayListD':new(),
         InputFactory = 'InputFactory':getInstance(),
         lists:foreach(fun(Index) ->
-            case ((fun(Target_N68293) -> (get({Target_N68293, '$class'})):getId(Target_N68293) end)(array:get(Index, get({This, platformToGameKeyMapping}))) =:= Id) of
+            case ((fun(Target_N68293) -> (erlang:get({Target_N68293, '$class'})):getId(Target_N68293) end)(array:get(Index, erlang:get({This, platformToGameKeyMapping}))) =:= Id) of
                 true ->
-                Input = (get({InputFactory, '$class'})):getInstanceById(InputFactory, Index),
+                Input = (erlang:get({InputFactory, '$class'})):getInstanceById(InputFactory, Index),
                 case (Input =/= undefined) of
                     true ->
-                    (get({List, '$class'})):add(List, Input);
+                    (erlang:get({List, '$class'})):add(List, Input);
                     false -> ok
                 end;
                 false -> ok
             end
-        end, lists:seq(0, array:size(get({This, platformToGameKeyMapping})) - 1)),
+        end, lists:seq(0, array:size(erlang:get({This, platformToGameKeyMapping})) - 1)),
         List;
 getReverseInstance(This, Argument1) ->
     'InputMapping':getReverseInstance(This, Argument1).
 
 % throws Exception
 initGameKey(This, Canvas, GameKey) ->
-        Key = (get({Canvas, '$class'})):getKeyCode(Canvas, (get({GameKey, '$class'})):getId(GameKey)),
-        case ((Key < 0) andalso ((-Key) < array:size(get({This, negativePlatformToGameKeyMapping})))) of
+        Key = (erlang:get({Canvas, '$class'})):getKeyCode(Canvas, (erlang:get({GameKey, '$class'})):getId(GameKey)),
+        case ((Key < 0) andalso ((-Key) < array:size(erlang:get({This, negativePlatformToGameKeyMapping})))) of
             true ->
-            put({This, negativePlatformToGameKeyMapping}, array:set((-Key), GameKey, get({This, negativePlatformToGameKeyMapping})));
+            erlang:put({This, negativePlatformToGameKeyMapping}, array:set((-Key), GameKey, erlang:get({This, negativePlatformToGameKeyMapping})));
             false ->
             case (Key > 0) of
             true ->
-            case (array:get(Key, get({This, platformToGameKeyMapping})) =:= get({get({This, gameKeyFactory}), 'NONE'})) of
+            case (array:get(Key, erlang:get({This, platformToGameKeyMapping})) =:= erlang:get({erlang:get({This, gameKeyFactory}), 'NONE'})) of
                 true ->
-                put({This, platformToGameKeyMapping}, array:set(Key, GameKey, get({This, platformToGameKeyMapping})));
+                erlang:put({This, platformToGameKeyMapping}, array:set(Key, GameKey, erlang:get({This, platformToGameKeyMapping})));
                 false -> ok
             end;
             false ->
-            'PreLogUtil':putOE((fun(Target_N68757) -> (get({Target_N68757, '$class'})):toString(Target_N68757) end)((fun(Target_N68764) -> (get({Target_N68764, '$class'})):appendint(Target_N68764, Key) end)((fun(Target_N68771) -> (get({Target_N68771, '$class'})):append(Target_N68771, get({'CommonSeps':getInstance(), 'COLON_SEP'})) end)((fun(Target_N68778) -> (get({Target_N68778, '$class'})):append(Target_N68778, (get({GameKey, '$class'})):toString(GameKey)) end)('StringMaker':new())))), This, get({get({This, commonStrings}), 'INIT'}), {'Exception'})
+            'PreLogUtil':putOE((fun(Target_N68757) -> (erlang:get({Target_N68757, '$class'})):toString(Target_N68757) end)((fun(Target_N68764) -> (erlang:get({Target_N68764, '$class'})):appendint(Target_N68764, Key) end)((fun(Target_N68771) -> (erlang:get({Target_N68771, '$class'})):append(Target_N68771, erlang:get({'CommonSeps':getInstance(), 'COLON_SEP'})) end)((fun(Target_N68778) -> (erlang:get({Target_N68778, '$class'})):append(Target_N68778, (erlang:get({GameKey, '$class'})):toString(GameKey)) end)('StringMaker':new())))), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}), {'Exception'})
         end
         end.
 
 % throws Exception
 getSmallestCanvasGameKeyCode(This, Canvas) ->
-        put({local, nextKey}, 0),
-        put({local, smallestKey}, 0),
-        put({local, index}, array:size(get({This, mappedGameKeys}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, nextKey}, (get({Canvas, '$class'})):getKeyCode(Canvas, (fun(Target_N69227) -> (get({Target_N69227, '$class'})):getId(Target_N69227) end)(array:get(get({local, index}), get({This, mappedGameKeys}))))),
-            case (get({local, nextKey}) < get({local, smallestKey})) of
+        erlang:put({local, ?MODULE, 'N69125', nextKey}, 0),
+        erlang:put({local, ?MODULE, 'N69125', smallestKey}, 0),
+        erlang:put({local, ?MODULE, 'N69125', index}, array:size(erlang:get({This, mappedGameKeys}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N69125', index}, erlang:get({local, ?MODULE, 'N69125', index}) - 1), erlang:get({local, ?MODULE, 'N69125', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N69125', nextKey}, (erlang:get({Canvas, '$class'})):getKeyCode(Canvas, (fun(Target_N69227) -> (erlang:get({Target_N69227, '$class'})):getId(Target_N69227) end)(array:get(erlang:get({local, ?MODULE, 'N69125', index}), erlang:get({This, mappedGameKeys}))))),
+            case (erlang:get({local, ?MODULE, 'N69125', nextKey}) < erlang:get({local, ?MODULE, 'N69125', smallestKey})) of
                 true ->
-                put({local, smallestKey}, get({local, nextKey}));
+                erlang:put({local, ?MODULE, 'N69125', smallestKey}, erlang:get({local, ?MODULE, 'N69125', nextKey}));
                 false -> ok
             end,
             Loop();
         false -> ok end end)(),
-        get({local, smallestKey}).
+        erlang:get({local, ?MODULE, 'N69125', smallestKey}).
 
 init(This, Canvas) ->
         try
-            put({local, negativePlatformToGameKeyMapping}, array:new(0, {default, undefined})),
-            put({local, smallestKey}, (get({This, '$class'})):getSmallestCanvasGameKeyCode(This, Canvas)),
-            case (get({local, smallestKey}) < 0) of
+            erlang:put({local, ?MODULE, 'N69446', negativePlatformToGameKeyMapping}, array:new(0, {default, undefined})),
+            erlang:put({local, ?MODULE, 'N69446', smallestKey}, (erlang:get({This, '$class'})):getSmallestCanvasGameKeyCode(This, Canvas)),
+            case (erlang:get({local, ?MODULE, 'N69446', smallestKey}) < 0) of
                 true ->
-                put({local, smallestKey}, get({local, smallestKey}) - 1),
-                case (get({local, smallestKey}) < (-256)) of
+                erlang:put({local, ?MODULE, 'N69446', smallestKey}, erlang:get({local, ?MODULE, 'N69446', smallestKey}) - 1),
+                case (erlang:get({local, ?MODULE, 'N69446', smallestKey}) < (-256)) of
                     true ->
-                    put({local, smallestKey}, (-256));
+                    erlang:put({local, ?MODULE, 'N69446', smallestKey}, (-256));
                     false -> ok
                 end,
-                put({local, negativePlatformToGameKeyMapping}, array:new((-get({local, smallestKey})), {default, undefined})),
-                put({local, index}, array:size(get({local, negativePlatformToGameKeyMapping}))),
-                (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-                    put({local, negativePlatformToGameKeyMapping}, array:set(get({local, index}), get({get({This, gameKeyFactory}), 'NONE'}), get({local, negativePlatformToGameKeyMapping}))),
+                erlang:put({local, ?MODULE, 'N69446', negativePlatformToGameKeyMapping}, array:new((-erlang:get({local, ?MODULE, 'N69446', smallestKey})), {default, undefined})),
+                erlang:put({local, ?MODULE, 'N69446', index}, array:size(erlang:get({local, ?MODULE, 'N69446', negativePlatformToGameKeyMapping}))),
+                (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N69446', index}, erlang:get({local, ?MODULE, 'N69446', index}) - 1), erlang:get({local, ?MODULE, 'N69446', index}) end >= 0) of true ->
+                    erlang:put({local, ?MODULE, 'N69446', negativePlatformToGameKeyMapping}, array:set(erlang:get({local, ?MODULE, 'N69446', index}), erlang:get({erlang:get({This, gameKeyFactory}), 'NONE'}), erlang:get({local, ?MODULE, 'N69446', negativePlatformToGameKeyMapping}))),
                     Loop();
                 false -> ok end end)(),
-                put({This, negativePlatformToGameKeyMapping}, get({local, negativePlatformToGameKeyMapping}));
+                erlang:put({This, negativePlatformToGameKeyMapping}, erlang:get({local, ?MODULE, 'N69446', negativePlatformToGameKeyMapping}));
                 false -> ok
             end,
-            put({local, index}, array:size(get({This, mappedGameKeys}))),
-            (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-                (get({This, '$class'})):initGameKey(This, Canvas, array:get(get({local, index}), get({This, mappedGameKeys}))),
+            erlang:put({local, ?MODULE, 'N69446', index}, array:size(erlang:get({This, mappedGameKeys}))),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N69446', index}, erlang:get({local, ?MODULE, 'N69446', index}) - 1), erlang:get({local, ?MODULE, 'N69446', index}) end >= 0) of true ->
+                (erlang:get({This, '$class'})):initGameKey(This, Canvas, array:get(erlang:get({local, ?MODULE, 'N69446', index}), erlang:get({This, mappedGameKeys}))),
                 Loop();
             false -> ok end end)()
         catch _:T when T =/= '$break', T =/= '$continue', (not is_tuple(T) orelse element(1, T) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), T)
+            (fun(Target_N70000) -> (erlang:get({Target_N70000, '$class'})):put(Target_N70000, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}), T) end)(erlang:get({This, logUtil}))
         end.
 
 getInstanceForCanvas(This, Canvas, Id) when is_integer(Id) ->
         try
-        case ((Id >= 0) andalso (Id < array:size(get({This, platformToGameKeyMapping})))) of
+        case ((Id >= 0) andalso (Id < array:size(erlang:get({This, platformToGameKeyMapping})))) of
             true ->
-            throw({'$return', array:get(Id, get({This, platformToGameKeyMapping}))});
+            throw({'$return', array:get(Id, erlang:get({This, platformToGameKeyMapping}))});
             false ->
-            case ((Id < 0) andalso ((-Id) < array:size(get({This, negativePlatformToGameKeyMapping})))) of
+            case ((Id < 0) andalso ((-Id) < array:size(erlang:get({This, negativePlatformToGameKeyMapping})))) of
             true ->
-            throw({'$return', array:get((-Id), get({This, negativePlatformToGameKeyMapping}))});
+            throw({'$return', array:get((-Id), erlang:get({This, negativePlatformToGameKeyMapping}))});
             false ->
-            throw({'$return', get({get({This, gameKeyFactory}), 'NONE'})})
+            throw({'$return', erlang:get({erlang:get({This, gameKeyFactory}), 'NONE'})})
         end
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
@@ -215,15 +215,15 @@ getInstanceForCanvas(This, Argument1, Argument2) ->
 
 getInstance(This, Id) when is_integer(Id) ->
         try
-        case ((Id >= 0) andalso (Id < array:size(get({This, platformToGameKeyMapping})))) of
+        case ((Id >= 0) andalso (Id < array:size(erlang:get({This, platformToGameKeyMapping})))) of
             true ->
-            throw({'$return', array:get(Id, get({This, platformToGameKeyMapping}))});
+            throw({'$return', array:get(Id, erlang:get({This, platformToGameKeyMapping}))});
             false ->
-            case ((Id < 0) andalso ((-Id) < array:size(get({This, negativePlatformToGameKeyMapping})))) of
+            case ((Id < 0) andalso ((-Id) < array:size(erlang:get({This, negativePlatformToGameKeyMapping})))) of
             true ->
-            throw({'$return', array:get((-Id), get({This, negativePlatformToGameKeyMapping}))});
+            throw({'$return', array:get((-Id), erlang:get({This, negativePlatformToGameKeyMapping}))});
             false ->
-            throw({'$return', get({get({This, gameKeyFactory}), 'NONE'})})
+            throw({'$return', erlang:get({erlang:get({This, gameKeyFactory}), 'NONE'})})
         end
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;

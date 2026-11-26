@@ -23,20 +23,20 @@
 -allbinary_implements(['AllBinarySensorListener']).
 
 static_init() ->
-    put({?MODULE, 'NULL_ALLBINARY_SENSOR'}, 'AllBinarySensor':new()),
-    put({?MODULE, max}, 100),
+    erlang:put({?MODULE, 'NULL_ALLBINARY_SENSOR'}, 'AllBinarySensor':new()),
+    erlang:put({?MODULE, max}, 100),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,17 +52,17 @@ update(This) ->
         ok.
 
 setMax(Max) when is_integer(Max) ->
-        put(allbinary_java:static_key('AllBinarySensor', max), Max).
+        erlang:put(allbinary_java:static_key('AllBinarySensor', max), Max).
 
 getMax() ->
-        get(allbinary_java:static_key('AllBinarySensor', max)).
+        erlang:get(allbinary_java:static_key('AllBinarySensor', max)).
 
 getId(This) ->
         'AllBinarySensor':getMax().
 
 shutdown(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "shutdown").
+        (fun(Target_N66124) -> (erlang:get({Target_N66124, '$class'})):putF(Target_N66124, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "shutdown") end)(erlang:get({This, logUtil})).
 
 onSensorChange(This) ->
-        'ForcedLogUtil':log(get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This).
+        'ForcedLogUtil':log(erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This).
 

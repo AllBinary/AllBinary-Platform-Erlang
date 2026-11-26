@@ -24,21 +24,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StreamUtil':new()),
+    erlang:put({?MODULE, instance}, 'StreamUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StreamUtil', instance)).
+        erlang:get(allbinary_java:static_key('StreamUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,16 +48,16 @@ new() ->
 
 % throws Exception
 get(This, InputStream, OutputStream, Buffer) when (is_tuple(Buffer) orelse Buffer =:= undefined) ->
-        put({local, len}, 0),
+        erlang:put({local, ?MODULE, 'N65899', len}, 0),
         try (fun Loop() -> case true of true ->
-            put({local, len}, (get({InputStream, '$class'})):read(InputStream, Buffer, 0, array:size(Buffer))),
-            case (get({local, len}) =/= (-1)) of
+            erlang:put({local, ?MODULE, 'N65899', len}, (erlang:get({InputStream, '$class'})):read(InputStream, Buffer, 0, array:size(Buffer))),
+            case (erlang:get({local, ?MODULE, 'N65899', len}) =/= (-1)) of
                 true ->
                 ok;
                 false ->
                 throw('$break')
             end,
-            (get({OutputStream, '$class'})):write(OutputStream, Buffer, 0, get({local, len})),
+            (erlang:get({OutputStream, '$class'})):write(OutputStream, Buffer, 0, erlang:get({local, ?MODULE, 'N65899', len})),
             Loop();
         false -> ok end end)() catch throw:'$break' -> ok end,
         OutputStream.
@@ -67,12 +67,12 @@ getByteArray(This, InputStream, OutputStream2, ByteArray) when (is_tuple(ByteArr
         try
         OutputStream = OutputStream2,
         try
-            (get({This, '$class'})):get(This, InputStream, OutputStream, ByteArray),
-            throw({'$return', (get({OutputStream, '$class'})):toByteArray(OutputStream)})
+            (erlang:get({This, '$class'})):get(This, InputStream, OutputStream, ByteArray),
+            throw({'$return', (erlang:get({OutputStream, '$class'})):toByteArray(OutputStream)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         after
-            (get({This, '$class'})):close(This, OutputStream)
+            (erlang:get({This, '$class'})):close(This, OutputStream)
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -81,13 +81,13 @@ close(This, Closeable) ->
         try
             case (Closeable =/= undefined) of
                 true ->
-                (get({Closeable, '$class'})):close(Closeable);
+                (erlang:get({Closeable, '$class'})):close(Closeable);
                 false -> ok
             end,
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'CLOSE'}), E),
+            (fun(Target_N66674) -> (erlang:get({Target_N66674, '$class'})):put(Target_N66674, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'CLOSE'}), E) end)(erlang:get({This, logUtil})),
             throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

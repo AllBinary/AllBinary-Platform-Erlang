@@ -29,7 +29,7 @@
     apply('AbstractInputAutomationWorker', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, sleep, 0),
     ok.
 
@@ -37,15 +37,15 @@ init_fields(This) ->
 new(Sleep, InputAutomationActionInterface, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface) when is_integer(Sleep) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Sleep, InputAutomationActionInterface, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface),
     This.
 
 '$init'(This, Sleep, InputAutomationActionInterface, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface) when is_integer(Sleep) ->
         'AbstractInputAutomationWorker':'$init'(This, InputAutomationActionInterface),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "BasicTestAttackWorder", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, sleep}, Sleep).
+        (fun(Target_N65927) -> (erlang:get({Target_N65927, '$class'})):putF(Target_N65927, "BasicTestAttackWorder", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, sleep}, Sleep).
 
 % throws Exception
 processBetweenWorkers(This) ->
@@ -53,17 +53,17 @@ processBetweenWorkers(This) ->
 
 % throws Exception
 process(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'PROCESS'})),
-        Hashtable = (fun(Target_N66252) -> (get({Target_N66252, '$class'})):get(Target_N66252) end)('InputRobotFactory':getInstance()),
-        Set = (get({Hashtable, '$class'})):keySet(Hashtable),
-        InputTypeNameArray = (get({Set, '$class'})):toArray(Set),
+        (fun(Target_N66170) -> (erlang:get({Target_N66170, '$class'})):putF(Target_N66170, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'})) end)(erlang:get({This, logUtil})),
+        Hashtable = (fun(Target_N66252) -> (erlang:get({Target_N66252, '$class'})):get(Target_N66252) end)('InputRobotFactory':getInstance()),
+        Set = (erlang:get({Hashtable, '$class'})):keySet(Hashtable),
+        InputTypeNameArray = (erlang:get({Set, '$class'})):toArray(Set),
         Size = array:size(InputTypeNameArray),
         lists:foreach(fun(Index) ->
             InputTypeNameString = array:get(Index, InputTypeNameArray),
-            Robot = (get({Hashtable, '$class'})):get(Hashtable, InputTypeNameString),
-            case (get({This, sleep}) > 0) of
+            Robot = (erlang:get({Hashtable, '$class'})):get(Hashtable, InputTypeNameString),
+            case (erlang:get({This, sleep}) > 0) of
                 true ->
-                timer:sleep(get({This, sleep}));
+                timer:sleep(erlang:get({This, sleep}));
                 false -> ok
             end
         end, lists:seq(0, Size - 1)).

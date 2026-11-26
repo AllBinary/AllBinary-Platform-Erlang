@@ -25,8 +25,8 @@
 -allbinary_implements(['WorkFlowInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, anyType, undefined),
     ok.
 
@@ -34,30 +34,30 @@ init_fields(This) ->
 new(AnyType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
     This.
 
 '$init'(This, AnyType) ->
     init_fields(This),
-        put({This, anyType}, AnyType).
+        erlang:put({This, anyType}, AnyType).
 
 getWorkFlowObject(This) ->
-        get({This, anyType}).
+        erlang:get({This, anyType}).
 
 % throws Exception
 getName(This) ->
         try
         try
-            HelperClass = get({get({This, anyType}), '$class'}),
+            HelperClass = erlang:get({erlang:get({This, anyType}), '$class'}),
             Method = 'Class':getMethod(HelperClass, "getName", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, erlang:get({This, anyType}), undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Reflection Exception",
-            case (fun(Target_N66264) -> (get({Target_N66264, '$class'})):contains(Target_N66264, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66264) -> (erlang:get({Target_N66264, '$class'})):contains(Target_N66264, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getName()", E);
+                (fun(Target_N66323) -> (erlang:get({Target_N66323, '$class'})):put(Target_N66323, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getName()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error({'Exception', Error})
@@ -68,15 +68,15 @@ getName(This) ->
 getStoreName(This) ->
         try
         try
-            HelperClass = get({get({This, anyType}), '$class'}),
+            HelperClass = erlang:get({erlang:get({This, anyType}), '$class'}),
             Method = 'Class':getMethod(HelperClass, "getStoreName", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, erlang:get({This, anyType}), undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Reflection Exception",
-            case (fun(Target_N66710) -> (get({Target_N66710, '$class'})):contains(Target_N66710, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66710) -> (erlang:get({Target_N66710, '$class'})):contains(Target_N66710, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getStoreName()", E);
+                (fun(Target_N66769) -> (erlang:get({Target_N66769, '$class'})):put(Target_N66769, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getStoreName()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error({'Exception', Error})
@@ -87,15 +87,15 @@ getStoreName(This) ->
 process(This) ->
         try
         try
-            HelperClass = get({get({This, anyType}), '$class'}),
-            Method = 'Class':getMethod(HelperClass, get({get({This, commonStrings}), 'PROCESS'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
+            HelperClass = erlang:get({erlang:get({This, anyType}), '$class'}),
+            Method = 'Class':getMethod(HelperClass, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, erlang:get({This, anyType}), undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Reflection Exception",
-            case (fun(Target_N67171) -> (get({Target_N67171, '$class'})):contains(Target_N67171, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67171) -> (erlang:get({Target_N67171, '$class'})):contains(Target_N67171, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'PROCESS'}), E);
+                (fun(Target_N67230) -> (erlang:get({Target_N67230, '$class'})):put(Target_N67230, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error({'Exception', Error})

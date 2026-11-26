@@ -32,32 +32,32 @@ init_fields(This) ->
 new(FtpConfigurationInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FtpConfigurationInterface),
     This.
 
 '$init'(This, FtpConfigurationInterface) ->
     init_fields(This),
-        put({This, ftpConfigurationInterface}, FtpConfigurationInterface).
+        erlang:put({This, ftpConfigurationInterface}, FtpConfigurationInterface).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N65848) -> (get({Target_N65848, '$class'})):createHashMap(Target_N65848) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'SERVER')), (get({get({This, ftpConfigurationInterface}), '$class'})):getServer(get({This, ftpConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'USERNAME')), (get({get({This, ftpConfigurationInterface}), '$class'})):getUserName(get({This, ftpConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'PASSWORD')), (get({get({This, ftpConfigurationInterface}), '$class'})):getPassword(get({This, ftpConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'PATH')), (get({get({This, ftpConfigurationInterface}), '$class'})):getPath(get({This, ftpConfigurationInterface}))),
+        HashMap = (fun(Target_N65848) -> (erlang:get({Target_N65848, '$class'})):createHashMap(Target_N65848) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('FtpConfigurationData', 'SERVER')), (fun(Target_N65924) -> (erlang:get({Target_N65924, '$class'})):getServer(Target_N65924) end)(erlang:get({This, ftpConfigurationInterface}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('FtpConfigurationData', 'USERNAME')), (fun(Target_N65982) -> (erlang:get({Target_N65982, '$class'})):getUserName(Target_N65982) end)(erlang:get({This, ftpConfigurationInterface}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('FtpConfigurationData', 'PASSWORD')), (fun(Target_N66040) -> (erlang:get({Target_N66040, '$class'})):getPassword(Target_N66040) end)(erlang:get({This, ftpConfigurationInterface}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('FtpConfigurationData', 'PATH')), (fun(Target_N66098) -> (erlang:get({Target_N66098, '$class'})):getPath(Target_N66098) end)(erlang:get({This, ftpConfigurationInterface}))),
         HashMap.
 
 % throws Exception
 getKey(This) ->
-        get(allbinary_java:static_key('FtpConfigurationData', 'NAME')).
+        erlang:get(allbinary_java:static_key('FtpConfigurationData', 'NAME')).
 
 % throws Exception
 toVector(This) ->
         Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, (get({get({This, ftpConfigurationInterface}), '$class'})):getServer(get({This, ftpConfigurationInterface}))),
-        (get({Vector, '$class'})):add(Vector, (get({get({This, ftpConfigurationInterface}), '$class'})):getUserName(get({This, ftpConfigurationInterface}))),
-        (get({Vector, '$class'})):add(Vector, (get({get({This, ftpConfigurationInterface}), '$class'})):getPassword(get({This, ftpConfigurationInterface}))),
-        (get({Vector, '$class'})):add(Vector, (get({get({This, ftpConfigurationInterface}), '$class'})):getPath(get({This, ftpConfigurationInterface}))),
+        (erlang:get({Vector, '$class'})):add(Vector, (fun(Target_N66282) -> (erlang:get({Target_N66282, '$class'})):getServer(Target_N66282) end)(erlang:get({This, ftpConfigurationInterface}))),
+        (erlang:get({Vector, '$class'})):add(Vector, (fun(Target_N66324) -> (erlang:get({Target_N66324, '$class'})):getUserName(Target_N66324) end)(erlang:get({This, ftpConfigurationInterface}))),
+        (erlang:get({Vector, '$class'})):add(Vector, (fun(Target_N66366) -> (erlang:get({Target_N66366, '$class'})):getPassword(Target_N66366) end)(erlang:get({This, ftpConfigurationInterface}))),
+        (erlang:get({Vector, '$class'})):add(Vector, (fun(Target_N66408) -> (erlang:get({Target_N66408, '$class'})):getPath(Target_N66408) end)(erlang:get({This, ftpConfigurationInterface}))),
         Vector.
 

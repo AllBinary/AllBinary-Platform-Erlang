@@ -21,24 +21,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PositionStrings':new()),
+    erlang:put({?MODULE, instance}, 'PositionStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'X'}, "x"),
-    put({This, 'Y'}, "y"),
-    put({This, 'X_LABEL'}, "x: "),
-    put({This, 'Y_LABEL'}, "y: "),
-    put({This, 'Z_LABEL'}, "z: "),
-    put({This, 'DX_LABEL'}, "dx: "),
-    put({This, 'DY_LABEL'}, "dy: "),
-    put({This, 'DZ_LABEL'}, "dz: "),
+    erlang:put({This, 'X'}, "x"),
+    erlang:put({This, 'Y'}, "y"),
+    erlang:put({This, 'X_LABEL'}, "x: "),
+    erlang:put({This, 'Y_LABEL'}, "y: "),
+    erlang:put({This, 'Z_LABEL'}, "z: "),
+    erlang:put({This, 'DX_LABEL'}, "dx: "),
+    erlang:put({This, 'DY_LABEL'}, "dy: "),
+    erlang:put({This, 'DZ_LABEL'}, "dz: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,5 +47,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PositionStrings', instance)).
+        erlang:get(allbinary_java:static_key('PositionStrings', instance)).
 

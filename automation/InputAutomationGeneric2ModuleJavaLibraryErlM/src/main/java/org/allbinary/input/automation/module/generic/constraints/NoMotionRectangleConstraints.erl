@@ -32,17 +32,17 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'MotionRectangleConstraints':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setMinDimension(This, 'Dimension':new(0, 0)),
-        (get({This, '$class'})):setMinArea(This, 0),
-        (get({This, '$class'})):setMaxDimension(This, 'Dimension':new('Integer':'MAX_VALUE'(), 'Integer':'MAX_VALUE'())),
-        (get({This, '$class'})):setMaxMotionRectangles(This, 'Integer':'MAX_VALUE'()).
+        (erlang:get({This, '$class'})):setMinDimension(This, 'Dimension':new(0, 0)),
+        (erlang:get({This, '$class'})):setMinArea(This, 0),
+        (erlang:get({This, '$class'})):setMaxDimension(This, 'Dimension':new('Integer':'MAX_VALUE'(), 'Integer':'MAX_VALUE'())),
+        (erlang:get({This, '$class'})):setMaxMotionRectangles(This, 'Integer':'MAX_VALUE'()).
 
 isValid(This, Frame, BufferedImage, Rectangle) ->
         true.

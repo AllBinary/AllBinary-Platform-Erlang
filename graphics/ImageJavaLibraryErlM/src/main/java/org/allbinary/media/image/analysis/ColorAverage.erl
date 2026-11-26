@@ -29,44 +29,44 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({This, '$class'})):setAvgRed(This, 0),
-        (get({This, '$class'})):setAvgGreen(This, 0),
-        (get({This, '$class'})):setAvgBlue(This, 0).
+        (erlang:get({This, '$class'})):setAvgRed(This, 0),
+        (erlang:get({This, '$class'})):setAvgGreen(This, 0),
+        (erlang:get({This, '$class'})):setAvgBlue(This, 0).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "getAvgRed(): "),
-        (get({StringBuffer, '$class'})):appendfloat(StringBuffer, (get({This, '$class'})):getAvgRed(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "getAvgRed(): "),
-        (get({StringBuffer, '$class'})):appendfloat(StringBuffer, (get({This, '$class'})):getAvgRed(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "getAvgGreen(): "),
-        (get({StringBuffer, '$class'})):appendfloat(StringBuffer, (get({This, '$class'})):getAvgGreen(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "getAvgRed(): "),
+        (erlang:get({StringBuffer, '$class'})):appendfloat(StringBuffer, (erlang:get({This, '$class'})):getAvgRed(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "getAvgRed(): "),
+        (erlang:get({StringBuffer, '$class'})):appendfloat(StringBuffer, (erlang:get({This, '$class'})):getAvgRed(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "getAvgGreen(): "),
+        (erlang:get({StringBuffer, '$class'})):appendfloat(StringBuffer, (erlang:get({This, '$class'})):getAvgGreen(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getAvgRed(This) ->
-        get({This, avgRed}).
+        erlang:get({This, avgRed}).
 
 setAvgRed(This, AvgRed) when is_number(AvgRed) ->
-        put({This, avgRed}, AvgRed).
+        erlang:put({This, avgRed}, AvgRed).
 
 getAvgGreen(This) ->
-        get({This, avgGreen}).
+        erlang:get({This, avgGreen}).
 
 setAvgGreen(This, AvgGreen) when is_number(AvgGreen) ->
-        put({This, avgGreen}, AvgGreen).
+        erlang:put({This, avgGreen}, AvgGreen).
 
 getAvgBlue(This) ->
-        get({This, avgBlue}).
+        erlang:get({This, avgBlue}).
 
 setAvgBlue(This, AvgBlue) when is_number(AvgBlue) ->
-        put({This, avgBlue}, AvgBlue).
+        erlang:put({This, avgBlue}, AvgBlue).
 

@@ -24,7 +24,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -33,5 +33,5 @@ new() ->
 
 
 getInfo() ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 

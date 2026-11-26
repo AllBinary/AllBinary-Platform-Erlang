@@ -18,26 +18,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GameStrings':new()),
+    erlang:put({?MODULE, instance}, 'GameStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'PROCESS_TICK'}, "processTick"),
-    put({This, 'ON_GAME_INITIALIZED'}, "onGameInitialized"),
-    put({This, 'UPDATESURFACE'}, "updateSurface"),
-    put({This, 'ON_SET_DISPLAYABLE'}, "onSetDisplayable"),
-    put({This, 'UNPAUSE'}, "unPause"),
-    put({This, 'TOGGLE_MENU'}, "toggleMenu"),
-    put({This, 'SET_GAME_OVER'}, "setGameOver"),
-    put({This, 'GAME_STATE'}, "Game State: "),
-    put({This, 'SET_GAME_STATE'}, "setGameState"),
-    put({This, 'STOP_GAME_CANVAS_RUNNABLE_INTERFACE'}, "stopGameCanvasRunnableInterface"),
+    erlang:put({This, 'PROCESS_TICK'}, "processTick"),
+    erlang:put({This, 'ON_GAME_INITIALIZED'}, "onGameInitialized"),
+    erlang:put({This, 'UPDATESURFACE'}, "updateSurface"),
+    erlang:put({This, 'ON_SET_DISPLAYABLE'}, "onSetDisplayable"),
+    erlang:put({This, 'UNPAUSE'}, "unPause"),
+    erlang:put({This, 'TOGGLE_MENU'}, "toggleMenu"),
+    erlang:put({This, 'SET_GAME_OVER'}, "setGameOver"),
+    erlang:put({This, 'GAME_STATE'}, "Game State: "),
+    erlang:put({This, 'SET_GAME_STATE'}, "setGameState"),
+    erlang:put({This, 'STOP_GAME_CANVAS_RUNNABLE_INTERFACE'}, "stopGameCanvasRunnableInterface"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,5 +46,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GameStrings', instance)).
+        erlang:get(allbinary_java:static_key('GameStrings', instance)).
 

@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TransformInfosData':new()),
+    erlang:put({?MODULE, instance}, 'TransformInfosData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "TRANSFORM_INFOS_NAME"),
-    put({This, 'GROUP'}, "TRANSFORM_INFOS_GROUP"),
-    put({This, 'ALL'}, "TRANSFORM_INFOS_ALL"),
-    put({This, 'PREVIEW'}, "TRANSFORM_INFOS_PREVIEW"),
-    put({This, 'SMALL_PREVIEW'}, "TRANSFORM_INFOS_SMALL_PREVIEW"),
+    erlang:put({This, 'NAME'}, "TRANSFORM_INFOS_NAME"),
+    erlang:put({This, 'GROUP'}, "TRANSFORM_INFOS_GROUP"),
+    erlang:put({This, 'ALL'}, "TRANSFORM_INFOS_ALL"),
+    erlang:put({This, 'PREVIEW'}, "TRANSFORM_INFOS_PREVIEW"),
+    erlang:put({This, 'SMALL_PREVIEW'}, "TRANSFORM_INFOS_SMALL_PREVIEW"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,5 +42,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('TransformInfosData', instance)).
+        erlang:get(allbinary_java:static_key('TransformInfosData', instance)).
 

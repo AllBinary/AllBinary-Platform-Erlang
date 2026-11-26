@@ -28,12 +28,12 @@ init_fields(This) ->
 new(Action) when (is_list(Action) orelse Action =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Action),
     This.
 
 '$init'(This, Action) when (is_list(Action) orelse Action =:= undefined) ->
         'HtmlForm':'$init'(This, Action),
         init_fields(This),
-        (get({This, '$class'})):setPost(This).
+        (erlang:get({This, '$class'})):setPost(This).
 

@@ -32,8 +32,8 @@
 -allbinary_implements(['AdminConfigurationInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, contextConfigurationInterface, undefined),
     ok.
 
@@ -41,44 +41,44 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, contextConfigurationInterface}, (fun(Target_N66227) -> (get({Target_N66227, '$class'})):getInstance(Target_N66227, get(allbinary_java:static_key('AdminConfigurationData', 'CONTEXTNAME'))) end)('ContextConfigurationInterfaceFactory':getInstance())).
+        (fun(Target_N66145) -> (erlang:get({Target_N66145, '$class'})):putF(Target_N66145, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, contextConfigurationInterface}, (fun(Target_N66227) -> (erlang:get({Target_N66227, '$class'})):getInstance(Target_N66227, erlang:get(allbinary_java:static_key('AdminConfigurationData', 'CONTEXTNAME'))) end)('ContextConfigurationInterfaceFactory':getInstance())).
 
 new(Request) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Request),
     This.
 
 '$init'(This, Request) ->
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):getFormData(This, (fun(Target_N66387) -> (get({Target_N66387, '$class'})):toHashMap(Target_N66387) end)('RequestParams':new(Request)))
+        (fun(Target_N66308) -> (erlang:get({Target_N66308, '$class'})):putF(Target_N66308, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):getFormData(This, (fun(Target_N66387) -> (erlang:get({Target_N66387, '$class'})):toHashMap(Target_N66387) end)('RequestParams':new(Request)))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 % throws Exception
 getFormData(This, StoreHashMap) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getFormData"),
-        (get({This, '$class'})):setContextConfigurationInterface(This, 'ContextConfiguration':new(StoreHashMap)).
+        (fun(Target_N66623) -> (erlang:get({Target_N66623, '$class'})):putF(Target_N66623, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "getFormData") end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):setContextConfigurationInterface(This, 'ContextConfiguration':new(StoreHashMap)).
 
 % throws Exception
 write(This) ->
-        ContextConfigurationDomDocumentMapping = 'ContextConfigurationDomDocumentMapping':new((get({This, '$class'})):getContextConfigurationInterface(This)),
-        CryptFileWriter = 'CryptFileWriter':new(get({'ContextConfigurationData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'ContextConfigurationData':getInstance(), 'ENCRYPTED_EXTENSION'})),
-        (get({CryptFileWriter, '$class'})):write(CryptFileWriter, 'ContextConfigurationPathUtil':getAbPath(get(allbinary_java:static_key('AdminConfigurationData', 'CONTEXTNAME'))), (get({ContextConfigurationDomDocumentMapping, '$class'})):toXmlDoc(ContextConfigurationDomDocumentMapping)).
+        ContextConfigurationDomDocumentMapping = 'ContextConfigurationDomDocumentMapping':new((erlang:get({This, '$class'})):getContextConfigurationInterface(This)),
+        CryptFileWriter = 'CryptFileWriter':new(erlang:get({'ContextConfigurationData':getInstance(), 'UNCRYPTED_EXTENSION'}), erlang:get({'ContextConfigurationData':getInstance(), 'ENCRYPTED_EXTENSION'})),
+        (erlang:get({CryptFileWriter, '$class'})):write(CryptFileWriter, 'ContextConfigurationPathUtil':getAbPath(erlang:get(allbinary_java:static_key('AdminConfigurationData', 'CONTEXTNAME'))), (erlang:get({ContextConfigurationDomDocumentMapping, '$class'})):toXmlDoc(ContextConfigurationDomDocumentMapping)).
 
 getContextConfigurationInterface(This) ->
-        get({This, contextConfigurationInterface}).
+        erlang:get({This, contextConfigurationInterface}).
 
 setContextConfigurationInterface(This, ContextConfigurationInterface) ->
-        put({This, contextConfigurationInterface}, ContextConfigurationInterface).
+        erlang:put({This, contextConfigurationInterface}, ContextConfigurationInterface).
 

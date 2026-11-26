@@ -6,17 +6,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FixedPoint':new()),
+    erlang:put({?MODULE, instance}, 'FixedPoint':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'ONE'}, (1 bsl 16)),
+    erlang:put({This, 'ONE'}, (1 bsl 16)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -25,7 +25,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FixedPoint', instance)).
+        erlang:get(allbinary_java:static_key('FixedPoint', instance)).
 
 toFixed(This, Val) when is_number(Val) ->
         trunc(((Val * 65536.0)))

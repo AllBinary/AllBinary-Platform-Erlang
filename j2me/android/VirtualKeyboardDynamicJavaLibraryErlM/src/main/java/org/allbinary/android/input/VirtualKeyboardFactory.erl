@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, virtualKeyboard}, get(allbinary_java:static_key('VirtualKeyboard', 'NULL_VIRTUAL_KEYBOARD'))),
+    erlang:put({?MODULE, virtualKeyboard}, erlang:get(allbinary_java:static_key('VirtualKeyboard', 'NULL_VIRTUAL_KEYBOARD'))),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,14 +40,14 @@ new() ->
 
 
 init(Activity) ->
-        SDK_VERSION = (fun(Target_N65767) -> (get({Target_N65767, '$class'})):getVersion(Target_N65767) end)('AndroidInfoFactory':getInstance()),
+        SDK_VERSION = (fun(Target_N65767) -> (erlang:get({Target_N65767, '$class'})):getVersion(Target_N65767) end)('AndroidInfoFactory':getInstance()),
         case (SDK_VERSION =< 2) of
             true ->
-            put(allbinary_java:static_key('VirtualKeyboardFactory', virtualKeyboard), 'VirtualKeyboardAPI1':new(Activity));
+            erlang:put(allbinary_java:static_key('VirtualKeyboardFactory', virtualKeyboard), 'VirtualKeyboardAPI1':new(Activity));
             false ->
-            put(allbinary_java:static_key('VirtualKeyboardFactory', virtualKeyboard), 'VirtualKeyboardAPI3':new(Activity))
+            erlang:put(allbinary_java:static_key('VirtualKeyboardFactory', virtualKeyboard), 'VirtualKeyboardAPI3':new(Activity))
         end.
 
 getInstance() ->
-        get(allbinary_java:static_key('VirtualKeyboardFactory', virtualKeyboard)).
+        erlang:get(allbinary_java:static_key('VirtualKeyboardFactory', virtualKeyboard)).
 

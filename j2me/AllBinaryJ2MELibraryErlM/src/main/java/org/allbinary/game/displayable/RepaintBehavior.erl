@@ -25,18 +25,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'RepaintBehavior':new()),
+    erlang:put({?MODULE, instance}, 'RepaintBehavior':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'NAME'}, "RepaintBehavior"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'NAME'}, "RepaintBehavior"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,7 +45,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RepaintBehavior', instance)).
+        erlang:get(allbinary_java:static_key('RepaintBehavior', instance)).
 
 repaint(This, Canvas) ->
         ok.
@@ -53,11 +53,11 @@ repaint(This, Canvas) ->
 onChangeRepaint(This, Canvas) ->
         Features = 'Features':getInstance(),
         OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
-        case (get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL'})) of
+        case (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({OpenGLFeatureFactory, 'OPENGL'})) of
             true ->
-            (fun(Target_N66300) -> (get({Target_N66300, '$class'})):process(Target_N66300) end)('DisplayInfoSingleton':getInstance());
+            (fun(Target_N66300) -> (erlang:get({Target_N66300, '$class'})):process(Target_N66300) end)('DisplayInfoSingleton':getInstance());
             false ->
-            Thread = 'Thread':new('RepaintRunnable':new(Canvas), get({This, 'NAME'})),
-            (get({Thread, '$class'})):start(Thread)
+            Thread = 'Thread':new('RepaintRunnable':new(Canvas), erlang:get({This, 'NAME'})),
+            (erlang:get({Thread, '$class'})):start(Thread)
         end.
 

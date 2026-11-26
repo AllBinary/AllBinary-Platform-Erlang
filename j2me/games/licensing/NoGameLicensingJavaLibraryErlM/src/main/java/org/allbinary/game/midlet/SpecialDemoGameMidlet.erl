@@ -30,7 +30,7 @@ init_fields(This) ->
 new(ClientInformationFactory, LicenseLoadingType, DemoSetupFactory, LicenseCheckRunnableFactory) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ClientInformationFactory, LicenseLoadingType, DemoSetupFactory, LicenseCheckRunnableFactory),
     This.
 
@@ -42,5 +42,5 @@ initView(This) ->
         ok.
 
 preInit(This) ->
-        (fun(Target_N65843) -> (get({Target_N65843, '$class'})):init(Target_N65843) end)('LicenseServerInitFileUtil':new()).
+        (fun(Target_N65843) -> (erlang:get({Target_N65843, '$class'})):init(Target_N65843) end)('LicenseServerInitFileUtil':new()).
 

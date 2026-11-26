@@ -30,46 +30,46 @@
 -allbinary_implements(['GameInitializedListenerInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, swtJOGLProcessor}, 'SWTJOGLProcessor':getInstance()),
-    put({This, firstTime}, true),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, swtJOGLProcessor}, 'SWTJOGLProcessor':getInstance()),
+    erlang:put({This, firstTime}, true),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         GameInitializedEventHandler = 'GameInitializedEventHandler':getInstance(),
-        (get({GameInitializedEventHandler, '$class'})):removeAllListeners(GameInitializedEventHandler),
-        (get({GameInitializedEventHandler, '$class'})):addListenerInterface(GameInitializedEventHandler, This).
+        (erlang:get({GameInitializedEventHandler, '$class'})):removeAllListeners(GameInitializedEventHandler),
+        (erlang:get({GameInitializedEventHandler, '$class'})):addListenerInterface(GameInitializedEventHandler, This).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onGameInitialized(This, GameInitializedEvent) ->
         ON_GAME_INITIALIZED = "onGameInitialized",
         CommonStrings = 'CommonStrings':getInstance(),
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, ON_GAME_INITIALIZED),
-            (fun Loop() -> case (not (get({get({This, swtJOGLProcessor}), '$class'})):isHolderCreated(get({This, swtJOGLProcessor}))) of true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'UPDATE'}), This, ON_GAME_INITIALIZED),
+            (fun(Target_N66390) -> (erlang:get({Target_N66390, '$class'})):putF(Target_N66390, erlang:get({CommonStrings, 'START'}), This, ON_GAME_INITIALIZED) end)(erlang:get({This, logUtil})),
+            (fun Loop() -> case (not (fun(Target_N66534) -> (erlang:get({Target_N66534, '$class'})):isHolderCreated(Target_N66534) end)(erlang:get({This, swtJOGLProcessor}))) of true ->
+                (fun(Target_N66451) -> (erlang:get({Target_N66451, '$class'})):putF(Target_N66451, erlang:get({CommonStrings, 'UPDATE'}), This, ON_GAME_INITIALIZED) end)(erlang:get({This, logUtil})),
                 timer:sleep(20),
                 Loop();
             false -> ok end end)(),
-            (fun(Target_N66558) -> (get({Target_N66558, '$class'})):init(Target_N66558, (get({GameInitializedEvent, '$class'})):getLevel(GameInitializedEvent)) end)('FeatureResourceInitializationUtil':getInstance()),
-            case get({This, firstTime}) of
+            (fun(Target_N66558) -> (erlang:get({Target_N66558, '$class'})):init(Target_N66558, (erlang:get({GameInitializedEvent, '$class'})):getLevel(GameInitializedEvent)) end)('FeatureResourceInitializationUtil':getInstance()),
+            case erlang:get({This, firstTime}) of
                 true ->
-                put({This, firstTime}, false);
+                erlang:put({This, firstTime}, false);
                 false ->
-                (get({get({This, swtJOGLProcessor}), '$class'})):onSurfaceChanged(get({This, swtJOGLProcessor}))
+                (fun(Target_N66624) -> (erlang:get({Target_N66624, '$class'})):onSurfaceChanged(Target_N66624) end)(erlang:get({This, swtJOGLProcessor}))
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, ON_GAME_INITIALIZED, E)
+            (fun(Target_N66693) -> (erlang:get({Target_N66693, '$class'})):put(Target_N66693, erlang:get({CommonStrings, 'EXCEPTION'}), This, ON_GAME_INITIALIZED, E) end)(erlang:get({This, logUtil}))
         end.
 

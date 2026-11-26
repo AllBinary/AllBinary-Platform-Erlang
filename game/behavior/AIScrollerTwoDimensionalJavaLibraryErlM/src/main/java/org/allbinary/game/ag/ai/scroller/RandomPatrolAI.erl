@@ -28,38 +28,38 @@
     apply('BasePatrolAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, changedDirection}, true),
+    erlang:put({This, changedDirection}, true),
     ok.
 
 
 new(Hashtable, OwnerLayerInterface, GameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, Hashtable, OwnerLayerInterface, GameInput) ->
         'BasePatrolAI':'$init'(This, Hashtable, OwnerLayerInterface, GameInput),
         init_fields(This),
-        (get({This, '$class'})):updateRandomDistance(This).
+        (erlang:get({This, '$class'})):updateRandomDistance(This).
 
 updateRandomDistance(This) ->
-        put({This, currentDistance}, (fun(Target_N65994) -> (get({Target_N65994, '$class'})):getAbsoluteNextInt(Target_N65994, (get({get({This, maxDistance}), '$class'})):intValue(get({This, maxDistance}))) end)('MyRandomFactory':getInstance())).
+        erlang:put({This, currentDistance}, (fun(Target_N65994) -> (erlang:get({Target_N65994, '$class'})):getAbsoluteNextInt(Target_N65994, (fun(Target_N66019) -> (erlang:get({Target_N66019, '$class'})):intValue(Target_N66019) end)(erlang:get({This, maxDistance}))) end)('MyRandomFactory':getInstance())).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
         'BasePatrolAI':update(This),
-        'BasePatrolAI':processKeyAI(This, get({This, keyDirection})),
-        case get({This, changedDirection}) of
+        'BasePatrolAI':processKeyAI(This, erlang:get({This, keyDirection})),
+        case erlang:get({This, changedDirection}) of
             true ->
-            'BasePatrolAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
-            (get({This, '$class'})):updateRandomDistance(This),
-            put({This, changedDirection}, false);
+            'BasePatrolAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
+            (erlang:get({This, '$class'})):updateRandomDistance(This),
+            erlang:put({This, changedDirection}, false);
             false -> ok
         end.
 
 nextDirection(This) ->
         'BasePatrolAI':nextDirection(This),
-        put({This, changedDirection}, true).
+        erlang:put({This, changedDirection}, true).
 

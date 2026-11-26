@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,22 +37,22 @@ new() ->
 viewAll(MyClass, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
         Interfaces = 'Class':getInterfaces(MyClass),
-        (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Interfaces: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Interfaces: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Interface: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65914) -> (get({Target_N65914, '$class'})):getName(Target_N65914) end)(array:get(Index, Interfaces))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak)
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Interface: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65914) -> (erlang:get({Target_N65914, '$class'})):getName(Target_N65914) end)(array:get(Index, Interfaces))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak)
         end, lists:seq(0, array:size(Interfaces) - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getClass(InterfaceName, Interfaces) when (is_list(InterfaceName) orelse InterfaceName =:= undefined), (is_tuple(Interfaces) orelse Interfaces =:= undefined) ->
         try
         case (((InterfaceName =/= undefined) andalso (Interfaces =/= undefined)) andalso (array:size(Interfaces) > 0)) of
             true ->
             lists:foreach(fun(Index) ->
-                case ((fun(Target_N66245) -> (get({Target_N66245, '$class'})):indexOf(Target_N66245, InterfaceName) end)((fun(Target_N66252) -> (get({Target_N66252, '$class'})):getName(Target_N66252) end)(array:get(Index, Interfaces))) >= 0) of
+                case ((fun(Target_N66245) -> (erlang:get({Target_N66245, '$class'})):indexOf(Target_N66245, InterfaceName) end)((fun(Target_N66252) -> (erlang:get({Target_N66252, '$class'})):getName(Target_N66252) end)(array:get(Index, Interfaces))) >= 0) of
                     true ->
                     throw({'$return', array:get(Index, Interfaces)});
                     false -> ok
@@ -65,9 +65,9 @@ getClass(InterfaceName, Interfaces) when (is_list(InterfaceName) orelse Interfac
 
 isImplemented(ClassName, AnyType) when (is_list(ClassName) orelse ClassName =:= undefined) ->
         try
-        Classes = (get({get({AnyType, '$class'}), '$class'})):getInterfaces(get({AnyType, '$class'})),
+        Classes = (fun(Target_N66803) -> (erlang:get({Target_N66803, '$class'})):getInterfaces(Target_N66803) end)(erlang:get({AnyType, '$class'})),
         lists:foreach(fun(Index) ->
-            case ((fun(Target_N66863) -> (get({Target_N66863, '$class'})):indexOf(Target_N66863, ClassName) end)((fun(Target_N66870) -> (get({Target_N66870, '$class'})):getName(Target_N66870) end)(array:get(Index, Classes))) =:= 0) of
+            case ((fun(Target_N66863) -> (erlang:get({Target_N66863, '$class'})):indexOf(Target_N66863, ClassName) end)((fun(Target_N66870) -> (erlang:get({Target_N66870, '$class'})):getName(Target_N66870) end)(array:get(Index, Classes))) =:= 0) of
                 true ->
                 throw({'$return', true});
                 false -> ok
@@ -77,9 +77,9 @@ isImplemented(ClassName, AnyType) when (is_list(ClassName) orelse ClassName =:= 
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 isImplemented(Clazz, AnyType) ->
         try
-        Classes = (get({get({AnyType, '$class'}), '$class'})):getInterfaces(get({AnyType, '$class'})),
+        Classes = (fun(Target_N66514) -> (erlang:get({Target_N66514, '$class'})):getInterfaces(Target_N66514) end)(erlang:get({AnyType, '$class'})),
         lists:foreach(fun(Index) ->
-            case ((fun(Target_N66574) -> (get({Target_N66574, '$class'})):compareTo(Target_N66574, (fun(Target_N66599) -> (get({Target_N66599, '$class'})):getName(Target_N66599) end)(array:get(Index, Classes))) end)('Class':getName(Clazz)) =:= 0) of
+            case ((fun(Target_N66574) -> (erlang:get({Target_N66574, '$class'})):compareTo(Target_N66574, (fun(Target_N66599) -> (erlang:get({Target_N66599, '$class'})):getName(Target_N66599) end)(array:get(Index, Classes))) end)('Class':getName(Clazz)) =:= 0) of
                 true ->
                 throw({'$return', true});
                 false -> ok
@@ -91,14 +91,14 @@ isImplemented(Clazz, AnyType) ->
 
 isImplementedView(Clazz, AnyType) ->
         StringBuffer = 'StringMaker':new(),
-        Classes = (get({get({AnyType, '$class'}), '$class'})):getInterfaces(get({AnyType, '$class'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "isImplementedView: \n"),
+        Classes = (fun(Target_N67130) -> (erlang:get({Target_N67130, '$class'})):getInterfaces(Target_N67130) end)(erlang:get({AnyType, '$class'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "isImplementedView: \n"),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(Clazz)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " should be = "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67296) -> (get({Target_N67296, '$class'})):getName(Target_N67296) end)(array:get(Index, Classes))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67347) -> (get({Target_N67347, '$class'})):getName(Target_N67347) end)(array:get(Index, Classes))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'}))
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(Clazz)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " should be = "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67296) -> (erlang:get({Target_N67296, '$class'})):getName(Target_N67296) end)(array:get(Index, Classes))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67347) -> (erlang:get({Target_N67347, '$class'})):getName(Target_N67347) end)(array:get(Index, Classes))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'}))
         end, lists:seq(0, array:size(Classes) - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

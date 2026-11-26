@@ -41,63 +41,63 @@
     apply('Animation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(10000)),
-    put({This, 'DOLLAR'}, "$"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(10000)),
+    erlang:put({This, 'DOLLAR'}, "$"),
     allbinary_java:init_field(This, image, undefined),
     allbinary_java:init_field(This, layerInterfaceFactoryInterface, undefined),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, costString}, get({'NullUtil':getInstance(), 'NULL_CHAR_ARRAY'})),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, costString}, erlang:get({'NullUtil':getInstance(), 'NULL_CHAR_ARRAY'})),
     allbinary_java:init_field(This, len, 0),
     allbinary_java:init_field(This, adjustedCostX, 0),
-    put({This, fontHeight}, 0),
+    erlang:put({This, fontHeight}, 0),
     ok.
 
 
 new(Image, LayerInterfaceFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, LayerInterfaceFactoryInterface),
     This.
 
 '$init'(This, Image, LayerInterfaceFactoryInterface) ->
     'Animation':'$init'(This),
     init_fields(This),
-        put({This, image}, Image),
-        put({This, layerInterfaceFactoryInterface}, LayerInterfaceFactoryInterface),
-        (get({This, '$class'})):update(This).
+        erlang:put({This, image}, Image),
+        erlang:put({This, layerInterfaceFactoryInterface}, LayerInterfaceFactoryInterface),
+        (erlang:get({This, '$class'})):update(This).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, fontHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, adjustedCostX}, (get({Font, '$class'})):stringWidth(Font, get({This, 'DOLLAR'}))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, fontHeight}, (erlang:get({Font, '$class'})):getHeight(Font)),
+        erlang:put({This, adjustedCostX}, (erlang:get({Font, '$class'})):stringWidth(Font, erlang:get({This, 'DOLLAR'}))),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 onEvent(This, Event) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onTechEvent(This, Event) ->
         try
-            (get({This, '$class'})):update(This)
+            (erlang:get({This, '$class'})):update(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "onTechEvent", E)
+            (fun(Target_N67074) -> (erlang:get({Target_N67074, '$class'})):put(Target_N67074, erlang:get({CommonStrings, 'EXCEPTION'}), This, "onTechEvent", E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 update(This) ->
-        put({This, len}, 0),
-        put({This, costString}, (get({get({This, primitiveLongUtil}), '$class'})):getCharArray(get({This, primitiveLongUtil}), (get({get({This, layerInterfaceFactoryInterface}), '$class'})):getCost(get({This, layerInterfaceFactoryInterface})))),
-        put({This, len}, (get({get({This, primitiveLongUtil}), '$class'})):getCurrentTotalDigits(get({This, primitiveLongUtil}))).
+        erlang:put({This, len}, 0),
+        erlang:put({This, costString}, (fun(Target_N67248) -> (erlang:get({Target_N67248, '$class'})):getCharArray(Target_N67248, (fun(Target_N67268) -> (erlang:get({Target_N67268, '$class'})):getCost(Target_N67268) end)(erlang:get({This, layerInterfaceFactoryInterface}))) end)(erlang:get({This, primitiveLongUtil}))),
+        erlang:put({This, len}, (fun(Target_N67309) -> (erlang:get({Target_N67309, '$class'})):getCurrentTotalDigits(Target_N67309) end)(erlang:get({This, primitiveLongUtil}))).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
+        (fun(Target_N67369) -> (erlang:get({Target_N67369, '$class'})):process(Target_N67369, Graphics) end)(erlang:get({This, myFontProcessor})),
         'Animation':paintXY(This, Graphics, X, Y),
-        AdjustedCostY = ((get({get({This, image}), '$class'})):getHeight(get({This, image})) - get({This, fontHeight})),
+        AdjustedCostY = ((fun(Target_N67464) -> (erlang:get({Target_N67464, '$class'})):getHeight(Target_N67464) end)(erlang:get({This, image})) - erlang:get({This, fontHeight})),
         Xa = (X + 2),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'DOLLAR'}), Xa, (Y + AdjustedCostY), 0),
-        (get({Graphics, '$class'})):drawChars(Graphics, get({This, costString}), 0, get({This, len}), (X + get({This, adjustedCostX})), (Y + AdjustedCostY), 0);
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'DOLLAR'}), Xa, (Y + AdjustedCostY), 0),
+        (erlang:get({Graphics, '$class'})):drawChars(Graphics, erlang:get({This, costString}), 0, erlang:get({This, len}), (X + erlang:get({This, adjustedCostX})), (Y + AdjustedCostY), 0);
 paintXY(This, Argument1, Argument2, Argument3) ->
     'Animation':paintXY(This, Argument1, Argument2, Argument3).
 

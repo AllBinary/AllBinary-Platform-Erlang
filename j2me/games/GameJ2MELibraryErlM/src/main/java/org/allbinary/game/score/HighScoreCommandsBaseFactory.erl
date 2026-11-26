@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, 'HIGH_SCORE_COMMANDS', undefined),
     ok.
 
@@ -29,23 +29,23 @@ init_fields(This) ->
 new(HIGH_SCORE_COMMANDS) when (is_tuple(HIGH_SCORE_COMMANDS) orelse HIGH_SCORE_COMMANDS =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HIGH_SCORE_COMMANDS),
     This.
 
 '$init'(This, HIGH_SCORE_COMMANDS) when (is_tuple(HIGH_SCORE_COMMANDS) orelse HIGH_SCORE_COMMANDS =:= undefined) ->
     init_fields(This),
-        put({This, 'HIGH_SCORE_COMMANDS'}, HIGH_SCORE_COMMANDS).
+        erlang:put({This, 'HIGH_SCORE_COMMANDS'}, HIGH_SCORE_COMMANDS).
 
 isHighScoreCommand(This, Command) ->
         try
         lists:foreach(fun(Index) ->
-            case (Command =:= array:get(Index, get({This, 'HIGH_SCORE_COMMANDS'}))) of
+            case (Command =:= array:get(Index, erlang:get({This, 'HIGH_SCORE_COMMANDS'}))) of
                 true ->
                 throw({'$return', true});
                 false -> ok
             end
-        end, lists:seq((array:size(get({This, 'HIGH_SCORE_COMMANDS'})) - 1), 0, -1)),
+        end, lists:seq((array:size(erlang:get({This, 'HIGH_SCORE_COMMANDS'})) - 1), 0, -1)),
         false
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -53,12 +53,12 @@ isHighScoreCommand(This, Command) ->
 getIndex(This, Command) ->
         try
         lists:foreach(fun(Index) ->
-            case (Command =:= array:get(Index, get({This, 'HIGH_SCORE_COMMANDS'}))) of
+            case (Command =:= array:get(Index, erlang:get({This, 'HIGH_SCORE_COMMANDS'}))) of
                 true ->
                 throw({'$return', Index});
                 false -> ok
             end
-        end, lists:seq((array:size(get({This, 'HIGH_SCORE_COMMANDS'})) - 1), 0, -1)),
+        end, lists:seq((array:size(erlang:get({This, 'HIGH_SCORE_COMMANDS'})) - 1), 0, -1)),
         erlang:error({'Exception', "No Such Command"})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

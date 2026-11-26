@@ -31,86 +31,86 @@ init_fields(This) ->
 new(Name, AngleInfo) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, AngleInfo),
     This.
 
 '$init'(This, Name, AngleInfo) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name),
-        put({This, angleInfo}, AngleInfo).
+        erlang:put({This, name}, Name),
+        erlang:put({This, angleInfo}, AngleInfo).
 
 turnAI(This, Frame) when is_integer(Frame) ->
-        put({local, keyDirection}, (-1)),
-        DirectionAngle = (fun(Target_N65960) -> (get({Target_N65960, '$class'})):getFrameAngle(Target_N65960, Frame) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo}))),
-        Angle = (get({get({This, angleInfo}), '$class'})):getAngle(get({This, angleInfo})),
+        erlang:put({local, ?MODULE, 'N65902', keyDirection}, (-1)),
+        DirectionAngle = (fun(Target_N65960) -> (erlang:get({Target_N65960, '$class'})):getFrameAngle(Target_N65960, Frame) end)((fun(Target_N65967) -> (erlang:get({Target_N65967, '$class'})):getAngleIncrementInfo(Target_N65967) end)(erlang:get({This, angleInfo}))),
+        Angle = (fun(Target_N66032) -> (erlang:get({Target_N66032, '$class'})):getAngle(Target_N66032) end)(erlang:get({This, angleInfo})),
         Degrees = erlang:abs((DirectionAngle - Angle)),
         case (Degrees < 180) of
             true ->
             case (Angle > DirectionAngle) of
                 true ->
-                put({local, keyDirection}, get(allbinary_java:static_key('Canvas', 'LEFT')));
+                erlang:put({local, ?MODULE, 'N65902', keyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'LEFT')));
                 false ->
                 case (Angle < DirectionAngle) of
                 true ->
-                put({local, keyDirection}, get(allbinary_java:static_key('Canvas', 'RIGHT')));
+                erlang:put({local, ?MODULE, 'N65902', keyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')));
                 false -> ok
             end
             end;
             false ->
             case (Angle > DirectionAngle) of
                 true ->
-                put({local, keyDirection}, get(allbinary_java:static_key('Canvas', 'RIGHT')));
+                erlang:put({local, ?MODULE, 'N65902', keyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')));
                 false ->
                 case (Angle < DirectionAngle) of
                 true ->
-                put({local, keyDirection}, get(allbinary_java:static_key('Canvas', 'LEFT')));
+                erlang:put({local, ?MODULE, 'N65902', keyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'LEFT')));
                 false -> ok
             end
             end
         end,
-        get({local, keyDirection}).
+        erlang:get({local, ?MODULE, 'N65902', keyDirection}).
 
 getAIKeyPressed(This, Frame) ->
         try
-        Angle = trunc((fun(Target_N66507) -> (get({Target_N66507, '$class'})):getFrameAngle(Target_N66507, (get({Frame, '$class'})):intValue(Frame)) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo})))),
-        case ((get({get({This, angleInfo}), '$class'})):getAngle(get({This, angleInfo})) =/= Angle) of
+        Angle = trunc((fun(Target_N66507) -> (erlang:get({Target_N66507, '$class'})):getFrameAngle(Target_N66507, (erlang:get({Frame, '$class'})):intValue(Frame)) end)((fun(Target_N66514) -> (erlang:get({Target_N66514, '$class'})):getAngleIncrementInfo(Target_N66514) end)(erlang:get({This, angleInfo})))),
+        case ((fun(Target_N66581) -> (erlang:get({Target_N66581, '$class'})):getAngle(Target_N66581) end)(erlang:get({This, angleInfo})) =/= Angle) of
             true ->
-            throw({'$return', (get({This, '$class'})):turnAI(This, (get({Frame, '$class'})):intValue(Frame))});
+            throw({'$return', (erlang:get({This, '$class'})):turnAI(This, (erlang:get({Frame, '$class'})):intValue(Frame))});
             false ->
-            throw({'$return', get(allbinary_java:static_key('Canvas', 'UP'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('Canvas', 'UP'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getAIKeyPressedFromDirection(This, GeographicMapDirectionData) ->
-        put({local, keyDirection}, (-1)),
-        AngleIncrementInfo = (get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo})),
+        erlang:put({local, ?MODULE, 'N66731', keyDirection}, (-1)),
+        AngleIncrementInfo = (fun(Target_N66789) -> (erlang:get({Target_N66789, '$class'})):getAngleIncrementInfo(Target_N66789) end)(erlang:get({This, angleInfo})),
         DirectionFactory = 'DirectionFactory':getInstance(),
-        case (GeographicMapDirectionData =:= get({DirectionFactory, 'DOWN'})) of
+        case (GeographicMapDirectionData =:= erlang:get({DirectionFactory, 'DOWN'})) of
             true ->
-            put({local, keyDirection}, (get({This, '$class'})):getAIKeyPressed(This, get({AngleIncrementInfo, 'DOWN_FRAME'})));
+            erlang:put({local, ?MODULE, 'N66731', keyDirection}, (erlang:get({This, '$class'})):getAIKeyPressed(This, erlang:get({AngleIncrementInfo, 'DOWN_FRAME'})));
             false ->
-            case (GeographicMapDirectionData =:= get({DirectionFactory, 'UP'})) of
+            case (GeographicMapDirectionData =:= erlang:get({DirectionFactory, 'UP'})) of
             true ->
-            put({local, keyDirection}, (get({This, '$class'})):getAIKeyPressed(This, get({AngleIncrementInfo, 'UP_FRAME'})));
+            erlang:put({local, ?MODULE, 'N66731', keyDirection}, (erlang:get({This, '$class'})):getAIKeyPressed(This, erlang:get({AngleIncrementInfo, 'UP_FRAME'})));
             false ->
-            case (GeographicMapDirectionData =:= get({DirectionFactory, 'LEFT'})) of
+            case (GeographicMapDirectionData =:= erlang:get({DirectionFactory, 'LEFT'})) of
             true ->
-            put({local, keyDirection}, (get({This, '$class'})):getAIKeyPressed(This, get({AngleIncrementInfo, 'LEFT_FRAME'})));
+            erlang:put({local, ?MODULE, 'N66731', keyDirection}, (erlang:get({This, '$class'})):getAIKeyPressed(This, erlang:get({AngleIncrementInfo, 'LEFT_FRAME'})));
             false ->
-            case (GeographicMapDirectionData =:= get({DirectionFactory, 'RIGHT'})) of
+            case (GeographicMapDirectionData =:= erlang:get({DirectionFactory, 'RIGHT'})) of
             true ->
-            put({local, keyDirection}, (get({This, '$class'})):getAIKeyPressed(This, get({AngleIncrementInfo, 'RIGHT_FRAME'})));
+            erlang:put({local, ?MODULE, 'N66731', keyDirection}, (erlang:get({This, '$class'})):getAIKeyPressed(This, erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'})));
             false -> ok
         end
         end
         end
         end,
-        get({local, keyDirection}).
+        erlang:get({local, ?MODULE, 'N66731', keyDirection}).
 
 getAngleInfoP(This) ->
-        get({This, angleInfo}).
+        erlang:get({This, angleInfo}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

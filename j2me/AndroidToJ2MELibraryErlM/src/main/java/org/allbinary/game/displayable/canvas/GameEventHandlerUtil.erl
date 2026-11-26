@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -35,7 +35,7 @@ new() ->
 
 
 removeAllListeners() ->
-        (fun(Target_N65709) -> (get({Target_N65709, '$class'})):removeAllListeners(Target_N65709) end)('BasicMotionGesturesHandler':getInstance()),
-        (fun(Target_N65737) -> (get({Target_N65737, '$class'})):removeAllListeners(Target_N65737) end)('GameKeyEventHandler':getInstance()),
-        (fun(Target_N65769) -> (get({Target_N65769, '$class'})):addListener(Target_N65769) end)('GameInputMotionEventProcessorFactory':getInstance()).
+        (fun(Target_N65709) -> (erlang:get({Target_N65709, '$class'})):removeAllListeners(Target_N65709) end)('BasicMotionGesturesHandler':getInstance()),
+        (fun(Target_N65737) -> (erlang:get({Target_N65737, '$class'})):removeAllListeners(Target_N65737) end)('GameKeyEventHandler':getInstance()),
+        (fun(Target_N65769) -> (erlang:get({Target_N65769, '$class'})):addListener(Target_N65769) end)('GameInputMotionEventProcessorFactory':getInstance()).
 

@@ -19,33 +19,33 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CommonPhoneStrings':new()),
+    erlang:put({?MODULE, instance}, 'CommonPhoneStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'UP'}, "UP"),
-    put({This, 'DOWN'}, "DOWN"),
-    put({This, 'LEFT'}, "LEFT"),
-    put({This, 'RIGHT'}, "RIGHT"),
-    put({This, 'ZERO'}, "0"),
-    put({This, 'ONE'}, "1"),
-    put({This, 'TWO'}, "2"),
-    put({This, 'THREE'}, "3"),
-    put({This, 'FOUR'}, "4"),
-    put({This, 'FIVE'}, "5"),
-    put({This, 'SIX'}, "6"),
-    put({This, 'SEVEN'}, "7"),
-    put({This, 'EIGHT'}, "8"),
-    put({This, 'NINE'}, "9"),
-    put({This, 'POUND'}, "#"),
-    put({This, 'STAR'}, "*"),
-    put({This, 'FIRE'}, "FIRE"),
+    erlang:put({This, 'UP'}, "UP"),
+    erlang:put({This, 'DOWN'}, "DOWN"),
+    erlang:put({This, 'LEFT'}, "LEFT"),
+    erlang:put({This, 'RIGHT'}, "RIGHT"),
+    erlang:put({This, 'ZERO'}, "0"),
+    erlang:put({This, 'ONE'}, "1"),
+    erlang:put({This, 'TWO'}, "2"),
+    erlang:put({This, 'THREE'}, "3"),
+    erlang:put({This, 'FOUR'}, "4"),
+    erlang:put({This, 'FIVE'}, "5"),
+    erlang:put({This, 'SIX'}, "6"),
+    erlang:put({This, 'SEVEN'}, "7"),
+    erlang:put({This, 'EIGHT'}, "8"),
+    erlang:put({This, 'NINE'}, "9"),
+    erlang:put({This, 'POUND'}, "#"),
+    erlang:put({This, 'STAR'}, "*"),
+    erlang:put({This, 'FIRE'}, "FIRE"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,5 +54,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CommonPhoneStrings', instance)).
+        erlang:get(allbinary_java:static_key('CommonPhoneStrings', instance)).
 

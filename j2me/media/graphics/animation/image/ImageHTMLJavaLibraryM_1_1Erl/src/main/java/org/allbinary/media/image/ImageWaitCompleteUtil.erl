@@ -30,16 +30,16 @@
     apply('ImageCompleteUtil', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(18000)),
-    put({This, allTimeDelayHelper}, 'TimeDelayHelper':new(120000)),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(18000)),
+    erlang:put({This, allTimeDelayHelper}, 'TimeDelayHelper':new(120000)),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,14 +50,14 @@ new() ->
 
 % throws Exception
 waitForImage(This, Image, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, timeDelayHelper}), '$class'})):setStartTimeTNT(get({This, timeDelayHelper})),
-        (get({This, '$class'})):waitForATime(This, Image, Name, get({This, timeDelayHelper}));
+        (fun(Target_N66012) -> (erlang:get({Target_N66012, '$class'})):setStartTimeTNT(Target_N66012) end)(erlang:get({This, timeDelayHelper})),
+        (erlang:get({This, '$class'})):waitForATime(This, Image, Name, erlang:get({This, timeDelayHelper}));
 waitForImage(This, Argument1, Argument2) ->
     'ImageCompleteUtil':waitForImage(This, Argument1, Argument2).
 
 % throws Exception
 handleTimeout(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        case (get({get({This, timeDelayHelper}), '$class'})):isTimeTNT(get({This, timeDelayHelper})) of
+        case (fun(Target_N66178) -> (erlang:get({Target_N66178, '$class'})):isTimeTNT(Target_N66178) end)(erlang:get({This, timeDelayHelper})) of
             true ->
             erlang:error({'Exception', allbinary_java:string_concat(["isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ", Name])});
             false -> ok
@@ -68,18 +68,18 @@ handleTimeout(This, Argument1) ->
 % throws Exception
 waitForATime(This, Image, Name, TimeDelayHelper) when (is_list(Name) orelse Name =:= undefined) ->
         PlaynImage = Image,
-        PlaynCoreImage = (get({PlaynImage, '$class'})):getImage(PlaynImage),
-        (fun Loop() -> case ((not (get({PlaynCoreImage, '$class'})):isReady(PlaynCoreImage)) orelse (((get({PlaynCoreImage, '$class'})):width(PlaynCoreImage) + (get({PlaynCoreImage, '$class'})):height(PlaynCoreImage)) =< 0)) of true ->
-            case (get({TimeDelayHelper, '$class'})):isTimeTNT(TimeDelayHelper) of
+        PlaynCoreImage = (erlang:get({PlaynImage, '$class'})):getImage(PlaynImage),
+        (fun Loop() -> case ((not (erlang:get({PlaynCoreImage, '$class'})):isReady(PlaynCoreImage)) orelse (((erlang:get({PlaynCoreImage, '$class'})):width(PlaynCoreImage) + (erlang:get({PlaynCoreImage, '$class'})):height(PlaynCoreImage)) =< 0)) of true ->
+            case (erlang:get({TimeDelayHelper, '$class'})):isTimeTNT(TimeDelayHelper) of
                 true ->
                 erlang:error({'Exception', allbinary_java:string_concat(["waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ", Name])});
                 false -> ok
             end,
             Loop();
         false -> ok end end)(),
-        case (not (get({Image, '$class'})):isReady(Image)) of
+        case (not (erlang:get({Image, '$class'})):isReady(Image)) of
             true ->
-            (get({Image, '$class'})):init(Image, (get({Image, '$class'})):getImage(Image));
+            (erlang:get({Image, '$class'})):init(Image, (erlang:get({Image, '$class'})):getImage(Image));
             false -> ok
         end;
 waitForATime(This, Argument1, Argument2, Argument3) ->
@@ -87,12 +87,12 @@ waitForATime(This, Argument1, Argument2, Argument3) ->
 
 % throws Exception
 waitForAll(This) ->
-        (get({get({This, allTimeDelayHelper}), '$class'})):setStartTimeTNT(get({This, allTimeDelayHelper})),
-        Hashtable = (fun(Target_N66829) -> (get({Target_N66829, '$class'})):getHashtableP(Target_N66829) end)('GameFeatureImageCacheFactory':getInstance()),
-        ObjectArray = (fun(Target_N66906) -> (get({Target_N66906, '$class'})):getKeysAsArray(Target_N66906, Hashtable) end)('HashtableUtil':getInstance()),
+        (fun(Target_N66791) -> (erlang:get({Target_N66791, '$class'})):setStartTimeTNT(Target_N66791) end)(erlang:get({This, allTimeDelayHelper})),
+        Hashtable = (fun(Target_N66829) -> (erlang:get({Target_N66829, '$class'})):getHashtableP(Target_N66829) end)('GameFeatureImageCacheFactory':getInstance()),
+        ObjectArray = (fun(Target_N66906) -> (erlang:get({Target_N66906, '$class'})):getKeysAsArray(Target_N66906, Hashtable) end)('HashtableUtil':getInstance()),
         Size = array:size(ObjectArray),
         'PreLogUtil':put(allbinary_java:string_concat(["Image Total: ", Size]), This, "waitForAll"),
         lists:foreach(fun(Index) ->
-            (get({This, '$class'})):waitForATime(This, (get({Hashtable, '$class'})):get(Hashtable, array:get(Index, ObjectArray)), array:get(Index, ObjectArray), get({This, allTimeDelayHelper}))
+            (erlang:get({This, '$class'})):waitForATime(This, (erlang:get({Hashtable, '$class'})):get(Hashtable, array:get(Index, ObjectArray)), array:get(Index, ObjectArray), erlang:get({This, allTimeDelayHelper}))
         end, lists:seq(0, Size - 1)).
 

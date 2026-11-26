@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FileExtensionData':new()),
+    erlang:put({?MODULE, instance}, 'FileExtensionData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'DOT_JAVA_SOURCE'}, ".java"),
-    put({This, 'JAVA_SOURCE'}, "java"),
+    erlang:put({This, 'DOT_JAVA_SOURCE'}, ".java"),
+    erlang:put({This, 'JAVA_SOURCE'}, "java"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FileExtensionData', instance)).
+        erlang:get(allbinary_java:static_key('FileExtensionData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

@@ -26,15 +26,15 @@
     apply('ProgressRunnable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'ZOOM_OUT_AND_IN'}, array:from_list([get({'TransistionTypes':getInstance(), 'ZOOM_OUT'}), get({'TransistionTypes':getInstance(), 'ZOOM_IN'})])),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'ZOOM_OUT_AND_IN'}, array:from_list([erlang:get({'TransistionTypes':getInstance(), 'ZOOM_OUT'}), erlang:get({'TransistionTypes':getInstance(), 'ZOOM_IN'})])),
     ok.
 
 
 new(MidletActivity, ProgressCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MidletActivity, ProgressCanvas),
     This.
 
@@ -44,9 +44,9 @@ new(MidletActivity, ProgressCanvas) ->
 
 run(This) ->
         try
-            (get({get({This, midletActivity}), '$class'})):onDismissProgress(get({This, midletActivity}), get({This, 'ZOOM_OUT_AND_IN'}))
+            (fun(Target_N65956) -> (erlang:get({Target_N65956, '$class'})):onDismissProgress(Target_N65956, erlang:get({This, 'ZOOM_OUT_AND_IN'})) end)(erlang:get({This, midletActivity}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
+            (fun(Target_N66055) -> (erlang:get({Target_N66055, '$class'})):put(Target_N66055, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 

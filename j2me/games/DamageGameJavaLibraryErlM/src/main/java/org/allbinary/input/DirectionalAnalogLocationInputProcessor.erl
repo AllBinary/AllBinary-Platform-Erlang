@@ -35,82 +35,82 @@
     apply('AnalogLocationInputProcessor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, inputProcessorArray, undefined),
-    put({This, gameKeyFactory}, 'GameKeyFactory':getInstance()),
-    put({This, leftGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
-    put({This, rightGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
-    put({This, upGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
-    put({This, downGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
-    put({This, leftTriggerGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
-    put({This, rightTriggerGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    erlang:put({This, gameKeyFactory}, 'GameKeyFactory':getInstance()),
+    erlang:put({This, leftGameKeyEvent}, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    erlang:put({This, rightGameKeyEvent}, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    erlang:put({This, upGameKeyEvent}, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    erlang:put({This, downGameKeyEvent}, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    erlang:put({This, leftTriggerGameKeyEvent}, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    erlang:put({This, rightTriggerGameKeyEvent}, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
     ok.
 
 
 new(InputProcessorArray) when (is_tuple(InputProcessorArray) orelse InputProcessorArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, InputProcessorArray),
     This.
 
 '$init'(This, InputProcessorArray) when (is_tuple(InputProcessorArray) orelse InputProcessorArray =:= undefined) ->
     'AnalogLocationInputProcessor':'$init'(This),
     init_fields(This),
-        put({This, inputProcessorArray}, InputProcessorArray),
+        erlang:put({This, inputProcessorArray}, InputProcessorArray),
         try
-            put({This, leftGameKeyEvent}, (fun(Target_N66417) -> (get({Target_N66417, '$class'})):getInstanceForInput(Target_N66417, This, get({get({This, gameKeyFactory}), 'LEFT'})) end)('GameKeyEventFactory':getInstance())),
-            put({This, rightGameKeyEvent}, (fun(Target_N66486) -> (get({Target_N66486, '$class'})):getInstanceForInput(Target_N66486, This, get({get({This, gameKeyFactory}), 'RIGHT'})) end)('GameKeyEventFactory':getInstance())),
-            put({This, upGameKeyEvent}, (fun(Target_N66555) -> (get({Target_N66555, '$class'})):getInstanceForInput(Target_N66555, This, get({get({This, gameKeyFactory}), 'UP'})) end)('GameKeyEventFactory':getInstance())),
-            put({This, downGameKeyEvent}, (fun(Target_N66624) -> (get({Target_N66624, '$class'})):getInstanceForInput(Target_N66624, This, get({get({This, gameKeyFactory}), 'DOWN'})) end)('GameKeyEventFactory':getInstance())),
-            put({This, leftTriggerGameKeyEvent}, (fun(Target_N66693) -> (get({Target_N66693, '$class'})):getInstanceForInput(Target_N66693, This, get({get({This, gameKeyFactory}), 'KEY_NUM0'})) end)('GameKeyEventFactory':getInstance())),
-            put({This, rightTriggerGameKeyEvent}, (fun(Target_N66762) -> (get({Target_N66762, '$class'})):getInstanceForInput(Target_N66762, This, get({get({This, gameKeyFactory}), 'KEY_NUM5'})) end)('GameKeyEventFactory':getInstance()))
+            erlang:put({This, leftGameKeyEvent}, (fun(Target_N66417) -> (erlang:get({Target_N66417, '$class'})):getInstanceForInput(Target_N66417, This, erlang:get({erlang:get({This, gameKeyFactory}), 'LEFT'})) end)('GameKeyEventFactory':getInstance())),
+            erlang:put({This, rightGameKeyEvent}, (fun(Target_N66486) -> (erlang:get({Target_N66486, '$class'})):getInstanceForInput(Target_N66486, This, erlang:get({erlang:get({This, gameKeyFactory}), 'RIGHT'})) end)('GameKeyEventFactory':getInstance())),
+            erlang:put({This, upGameKeyEvent}, (fun(Target_N66555) -> (erlang:get({Target_N66555, '$class'})):getInstanceForInput(Target_N66555, This, erlang:get({erlang:get({This, gameKeyFactory}), 'UP'})) end)('GameKeyEventFactory':getInstance())),
+            erlang:put({This, downGameKeyEvent}, (fun(Target_N66624) -> (erlang:get({Target_N66624, '$class'})):getInstanceForInput(Target_N66624, This, erlang:get({erlang:get({This, gameKeyFactory}), 'DOWN'})) end)('GameKeyEventFactory':getInstance())),
+            erlang:put({This, leftTriggerGameKeyEvent}, (fun(Target_N66693) -> (erlang:get({Target_N66693, '$class'})):getInstanceForInput(Target_N66693, This, erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM0'})) end)('GameKeyEventFactory':getInstance())),
+            erlang:put({This, rightTriggerGameKeyEvent}, (fun(Target_N66762) -> (erlang:get({Target_N66762, '$class'})):getInstanceForInput(Target_N66762, This, erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM5'})) end)('GameKeyEventFactory':getInstance()))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'CONSTRUCTOR'}), E)
+            (fun(Target_N66878) -> (erlang:get({Target_N66878, '$class'})):put(Target_N66878, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 process(This, AllbinaryLayerManager, AnalogLocationInput) ->
         try
-            put({local, customGPoint}, undefined),
-            put({local, customGPoint}, (get({AnalogLocationInput, '$class'})):getCustomGPoint(AnalogLocationInput)),
-            X = (get({get({local, customGPoint}), '$class'})):getX(get({local, customGPoint})),
-            Y = (get({get({local, customGPoint}), '$class'})):getY(get({local, customGPoint})),
-            LeftTrigger = (get({AnalogLocationInput, '$class'})):getLeftTrigger(AnalogLocationInput),
-            RightTrigger = (get({AnalogLocationInput, '$class'})):getRightTrigger(AnalogLocationInput),
+            erlang:put({local, ?MODULE, 'N67005', customGPoint}, undefined),
+            erlang:put({local, ?MODULE, 'N67005', customGPoint}, (erlang:get({AnalogLocationInput, '$class'})):getCustomGPoint(AnalogLocationInput)),
+            X = (fun(Target_N67092) -> (erlang:get({Target_N67092, '$class'})):getX(Target_N67092) end)(erlang:get({local, ?MODULE, 'N67005', customGPoint})),
+            Y = (fun(Target_N67131) -> (erlang:get({Target_N67131, '$class'})):getY(Target_N67131) end)(erlang:get({local, ?MODULE, 'N67005', customGPoint})),
+            LeftTrigger = (erlang:get({AnalogLocationInput, '$class'})):getLeftTrigger(AnalogLocationInput),
+            RightTrigger = (erlang:get({AnalogLocationInput, '$class'})):getRightTrigger(AnalogLocationInput),
             case (X < 0) of
                 true ->
-                (fun(Target_N67369) -> (get({Target_N67369, '$class'})):processAnalog(Target_N67369, AllbinaryLayerManager, get({This, leftGameKeyEvent}), X) end)(array:get((get({get({This, leftGameKeyEvent}), '$class'})):getKey(get({This, leftGameKeyEvent})), get({This, inputProcessorArray})));
+                (fun(Target_N67369) -> (erlang:get({Target_N67369, '$class'})):processAnalog(Target_N67369, AllbinaryLayerManager, erlang:get({This, leftGameKeyEvent}), X) end)(array:get((fun(Target_N67379) -> (erlang:get({Target_N67379, '$class'})):getKey(Target_N67379) end)(erlang:get({This, leftGameKeyEvent})), erlang:get({This, inputProcessorArray})));
                 false ->
                 case (X > 0) of
                 true ->
-                (fun(Target_N67285) -> (get({Target_N67285, '$class'})):processAnalog(Target_N67285, AllbinaryLayerManager, get({This, rightGameKeyEvent}), X) end)(array:get((get({get({This, rightGameKeyEvent}), '$class'})):getKey(get({This, rightGameKeyEvent})), get({This, inputProcessorArray})));
+                (fun(Target_N67285) -> (erlang:get({Target_N67285, '$class'})):processAnalog(Target_N67285, AllbinaryLayerManager, erlang:get({This, rightGameKeyEvent}), X) end)(array:get((fun(Target_N67295) -> (erlang:get({Target_N67295, '$class'})):getKey(Target_N67295) end)(erlang:get({This, rightGameKeyEvent})), erlang:get({This, inputProcessorArray})));
                 false -> ok
             end
             end,
             case (Y < 0) of
                 true ->
-                (fun(Target_N67577) -> (get({Target_N67577, '$class'})):processAnalog(Target_N67577, AllbinaryLayerManager, get({This, downGameKeyEvent}), Y) end)(array:get((get({get({This, downGameKeyEvent}), '$class'})):getKey(get({This, downGameKeyEvent})), get({This, inputProcessorArray})));
+                (fun(Target_N67577) -> (erlang:get({Target_N67577, '$class'})):processAnalog(Target_N67577, AllbinaryLayerManager, erlang:get({This, downGameKeyEvent}), Y) end)(array:get((fun(Target_N67587) -> (erlang:get({Target_N67587, '$class'})):getKey(Target_N67587) end)(erlang:get({This, downGameKeyEvent})), erlang:get({This, inputProcessorArray})));
                 false ->
                 case (Y > 0) of
                 true ->
-                (fun(Target_N67493) -> (get({Target_N67493, '$class'})):processAnalog(Target_N67493, AllbinaryLayerManager, get({This, upGameKeyEvent}), Y) end)(array:get((get({get({This, upGameKeyEvent}), '$class'})):getKey(get({This, upGameKeyEvent})), get({This, inputProcessorArray})));
+                (fun(Target_N67493) -> (erlang:get({Target_N67493, '$class'})):processAnalog(Target_N67493, AllbinaryLayerManager, erlang:get({This, upGameKeyEvent}), Y) end)(array:get((fun(Target_N67503) -> (erlang:get({Target_N67503, '$class'})):getKey(Target_N67503) end)(erlang:get({This, upGameKeyEvent})), erlang:get({This, inputProcessorArray})));
                 false -> ok
             end
             end,
             case (LeftTrigger > 0) of
                 true ->
-                (fun(Target_N67681) -> (get({Target_N67681, '$class'})):processAnalog(Target_N67681, AllbinaryLayerManager, get({This, leftTriggerGameKeyEvent}), LeftTrigger) end)(array:get((get({get({This, leftTriggerGameKeyEvent}), '$class'})):getKey(get({This, leftTriggerGameKeyEvent})), get({This, inputProcessorArray})));
+                (fun(Target_N67681) -> (erlang:get({Target_N67681, '$class'})):processAnalog(Target_N67681, AllbinaryLayerManager, erlang:get({This, leftTriggerGameKeyEvent}), LeftTrigger) end)(array:get((fun(Target_N67691) -> (erlang:get({Target_N67691, '$class'})):getKey(Target_N67691) end)(erlang:get({This, leftTriggerGameKeyEvent})), erlang:get({This, inputProcessorArray})));
                 false -> ok
             end,
             case (RightTrigger > 0) of
                 true ->
-                (fun(Target_N67789) -> (get({Target_N67789, '$class'})):processAnalog(Target_N67789, AllbinaryLayerManager, get({This, rightTriggerGameKeyEvent}), RightTrigger) end)(array:get((get({get({This, rightTriggerGameKeyEvent}), '$class'})):getKey(get({This, rightTriggerGameKeyEvent})), get({This, inputProcessorArray})));
+                (fun(Target_N67789) -> (erlang:get({Target_N67789, '$class'})):processAnalog(Target_N67789, AllbinaryLayerManager, erlang:get({This, rightTriggerGameKeyEvent}), RightTrigger) end)(array:get((fun(Target_N67799) -> (erlang:get({Target_N67799, '$class'})):getKey(Target_N67799) end)(erlang:get({This, rightTriggerGameKeyEvent})), erlang:get({This, inputProcessorArray})));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Unable to process analog input", This, get({CommonStrings, 'PROCESS'}), E)
+            (fun(Target_N67930) -> (erlang:get({Target_N67930, '$class'})):put(Target_N67930, "Unable to process analog input", This, erlang:get({CommonStrings, 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getSourceId(This) ->

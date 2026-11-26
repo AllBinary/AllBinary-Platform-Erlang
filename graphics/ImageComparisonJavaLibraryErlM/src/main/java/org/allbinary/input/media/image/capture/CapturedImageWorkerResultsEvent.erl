@@ -32,22 +32,22 @@ init_fields(This) ->
 new(AnyType, Frame, BufferedImage) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, Frame, BufferedImage),
     This.
 
 '$init'(This, AnyType, Frame, BufferedImage) ->
         'AllBinaryEventObject':'$init'(This, AnyType),
         init_fields(This),
-        put({This, frame}, Frame),
-        (get({This, '$class'})):setBufferedImage(This, BufferedImage).
+        erlang:put({This, frame}, Frame),
+        (erlang:get({This, '$class'})):setBufferedImage(This, BufferedImage).
 
 getBufferedImage(This) ->
-        get({This, bufferedImage}).
+        erlang:get({This, bufferedImage}).
 
 setBufferedImage(This, BufferedImage) ->
-        put({This, bufferedImage}, BufferedImage).
+        erlang:put({This, bufferedImage}, BufferedImage).
 
 getFrame(This) ->
-        get({This, frame}).
+        erlang:get({This, frame}).
 

@@ -19,21 +19,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HardwareFactory':new()),
+    erlang:put({?MODULE, instance}, 'HardwareFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'SINGLETON'}, 'NoHardware':getInstance()),
+    erlang:put({This, 'SINGLETON'}, 'NoHardware':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HardwareFactory', instance)).
+        erlang:get(allbinary_java:static_key('HardwareFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,7 +45,7 @@ new() ->
 getInstance(This, Os) ->
         try
         try
-            throw({'$return', get({This, 'SINGLETON'})})
+            throw({'$return', erlang:get({This, 'SINGLETON'})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end

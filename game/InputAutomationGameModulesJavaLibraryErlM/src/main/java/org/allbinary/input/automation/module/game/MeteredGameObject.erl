@@ -24,109 +24,109 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, ratios, undefined),
-    put({This, good}, false),
-    put({This, dropping}, false),
+    erlang:put({This, good}, false),
+    erlang:put({This, dropping}, false),
     allbinary_java:init_field(This, minX, undefined),
     allbinary_java:init_field(This, maxX, undefined),
     allbinary_java:init_field(This, y, undefined),
     allbinary_java:init_field(This, size, undefined),
-    put({This, 'RATIOS_LABEL'}, "Ratios: "),
-    put({This, 'IS_GOOD_LABEL'}, "isGood: "),
-    put({This, 'IS_DROPPPING_LABEL'}, "isDropping: "),
+    erlang:put({This, 'RATIOS_LABEL'}, "Ratios: "),
+    erlang:put({This, 'IS_GOOD_LABEL'}, "isGood: "),
+    erlang:put({This, 'IS_DROPPPING_LABEL'}, "isDropping: "),
     ok.
 
 
 new(BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedImage =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage, MinX, MaxX, Y),
     This.
 
 '$init'(This, BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedImage =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):setRatios(This, array:new(array:size(BufferedImage), {default, undefined})),
-        (get({This, '$class'})):setMinX(This, MinX),
-        (get({This, '$class'})):setMaxX(This, MaxX),
-        (get({This, '$class'})):setY(This, Y),
-        (get({This, '$class'})):setSize(This, (MaxX - MinX)),
+        (erlang:get({This, '$class'})):setRatios(This, array:new(array:size(BufferedImage), {default, undefined})),
+        (erlang:get({This, '$class'})):setMinX(This, MinX),
+        (erlang:get({This, '$class'})):setMaxX(This, MaxX),
+        (erlang:get({This, '$class'})):setY(This, Y),
+        (erlang:get({This, '$class'})):setSize(This, (MaxX - MinX)),
         lists:foreach(fun(Index) ->
-            Nominator = 'GraphicsAnalysisUtil':getNominator(array:get(Index, BufferedImage), (get({This, '$class'})):getMinX(This), (get({This, '$class'})):getMaxX(This), (get({This, '$class'})):getY(This)),
-            array:set(Index, (Nominator / (get({This, '$class'})):getSize(This)), (get({This, '$class'})):getRatios(This))
+            Nominator = 'GraphicsAnalysisUtil':getNominator(array:get(Index, BufferedImage), (erlang:get({This, '$class'})):getMinX(This), (erlang:get({This, '$class'})):getMaxX(This), (erlang:get({This, '$class'})):getY(This)),
+            array:set(Index, (Nominator / (erlang:get({This, '$class'})):getSize(This)), (erlang:get({This, '$class'})):getRatios(This))
         end, lists:seq(0, array:size(BufferedImage) - 1)),
-        case ((fun(Target_N66446) -> (get({Target_N66446, '$class'})):doubleValue(Target_N66446) end)(array:get((array:size(BufferedImage) - 1), (get({This, '$class'})):getRatios(This))) > 0.93) of
+        case ((fun(Target_N66446) -> (erlang:get({Target_N66446, '$class'})):doubleValue(Target_N66446) end)(array:get((array:size(BufferedImage) - 1), (erlang:get({This, '$class'})):getRatios(This))) > 0.93) of
             true ->
-            (get({This, '$class'})):setGood(This, true);
+            (erlang:get({This, '$class'})):setGood(This, true);
             false ->
-            (get({This, '$class'})):setGood(This, false)
+            (erlang:get({This, '$class'})):setGood(This, false)
         end,
-        case ((fun(Target_N66565) -> (get({Target_N66565, '$class'})):doubleValue(Target_N66565) end)(array:get((array:size(BufferedImage) - 1), (get({This, '$class'})):getRatios(This))) < (fun(Target_N66613) -> (get({Target_N66613, '$class'})):doubleValue(Target_N66613) end)(array:get(0, (get({This, '$class'})):getRatios(This)))) of
+        case ((fun(Target_N66565) -> (erlang:get({Target_N66565, '$class'})):doubleValue(Target_N66565) end)(array:get((array:size(BufferedImage) - 1), (erlang:get({This, '$class'})):getRatios(This))) < (fun(Target_N66613) -> (erlang:get({Target_N66613, '$class'})):doubleValue(Target_N66613) end)(array:get(0, (erlang:get({This, '$class'})):getRatios(This)))) of
             true ->
-            (get({This, '$class'})):setDropping(This, true);
+            (erlang:get({This, '$class'})):setDropping(This, true);
             false ->
-            (get({This, '$class'})):setDropping(This, false)
+            (erlang:get({This, '$class'})):setDropping(This, false)
         end.
 
 isGood(This) ->
-        get({This, good}).
+        erlang:get({This, good}).
 
 setGood(This, Good) when is_boolean(Good) ->
-        put({This, good}, Good).
+        erlang:put({This, good}, Good).
 
 isDropping(This) ->
-        get({This, dropping}).
+        erlang:get({This, dropping}).
 
 setDropping(This, Dropping) when is_boolean(Dropping) ->
-        put({This, dropping}, Dropping).
+        erlang:put({This, dropping}, Dropping).
 
 getRatios(This) ->
-        get({This, ratios}).
+        erlang:get({This, ratios}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
         CommonSeps = 'CommonSeps':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'RATIOS_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'RATIOS_LABEL'})),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67276) -> (get({Target_N67276, '$class'})):toString(Target_N67276) end)(array:get(Index, (get({This, '$class'})):getRatios(This)))),
-            case (Index < (array:size((get({This, '$class'})):getRatios(This)) - 1)) of
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67276) -> (erlang:get({Target_N67276, '$class'})):toString(Target_N67276) end)(array:get(Index, (erlang:get({This, '$class'})):getRatios(This)))),
+            case (Index < (array:size((erlang:get({This, '$class'})):getRatios(This)) - 1)) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'COMMA_SEP'}));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'COMMA_SEP'}));
                 false -> ok
             end
-        end, lists:seq(0, array:size((get({This, '$class'})):getRatios(This)) - 1)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IS_GOOD_LABEL'})),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isGood(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IS_DROPPPING_LABEL'})),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isDropping(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        end, lists:seq(0, array:size((erlang:get({This, '$class'})):getRatios(This)) - 1)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'IS_GOOD_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isGood(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'IS_DROPPPING_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isDropping(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 setRatios(This, Ratios) when (is_tuple(Ratios) orelse Ratios =:= undefined) ->
-        put({This, ratios}, Ratios).
+        erlang:put({This, ratios}, Ratios).
 
 getMinX(This) ->
-        get({This, minX}).
+        erlang:get({This, minX}).
 
 setMinX(This, MinX) ->
-        put({This, minX}, MinX).
+        erlang:put({This, minX}, MinX).
 
 getMaxX(This) ->
-        get({This, maxX}).
+        erlang:get({This, maxX}).
 
 setMaxX(This, MaxX) ->
-        put({This, maxX}, MaxX).
+        erlang:put({This, maxX}, MaxX).
 
 getY(This) ->
-        get({This, y}).
+        erlang:get({This, y}).
 
 setY(This, Y) ->
-        put({This, y}, Y).
+        erlang:put({This, y}, Y).
 
 getSize(This) ->
-        get({This, size}).
+        erlang:get({This, size}).
 
 setSize(This, Size) ->
-        put({This, size}, Size).
+        erlang:put({This, size}, Size).
 

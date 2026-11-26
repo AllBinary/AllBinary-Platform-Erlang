@@ -33,7 +33,7 @@ init_fields(This) ->
 new(OwnerLayerInterface, GameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput),
     This.
 
@@ -43,30 +43,30 @@ new(OwnerLayerInterface, GameInput) ->
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        OwnerLayerInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        X = (get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface),
-        Y = (get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface),
-        HalfWidth = (get({OwnerLayerInterface, '$class'})):getHalfWidth(OwnerLayerInterface),
-        HalfHeight = (get({OwnerLayerInterface, '$class'})):getHalfHeight(OwnerLayerInterface),
+        OwnerLayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        X = (erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface),
+        Y = (erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface),
+        HalfWidth = (erlang:get({OwnerLayerInterface, '$class'})):getHalfWidth(OwnerLayerInterface),
+        HalfHeight = (erlang:get({OwnerLayerInterface, '$class'})):getHalfHeight(OwnerLayerInterface),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        case (X > ((get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - HalfWidth)) of
+        case (X > ((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - HalfWidth)) of
             true ->
-            (get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, (HalfWidth + 1), Y, (get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface));
+            (erlang:get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, (HalfWidth + 1), Y, (erlang:get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface));
             false -> ok
         end,
-        case (Y > ((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - HalfHeight)) of
+        case (Y > ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - HalfHeight)) of
             true ->
-            (get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, X, (HalfHeight + 1), (get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface));
+            (erlang:get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, X, (HalfHeight + 1), (erlang:get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface));
             false -> ok
         end,
         case (X < (-HalfWidth)) of
             true ->
-            (get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, ((get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - HalfWidth), Y, (get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface));
+            (erlang:get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, ((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - HalfWidth), Y, (erlang:get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface));
             false -> ok
         end,
         case (Y < (-HalfHeight)) of
             true ->
-            (get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, X, ((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - HalfHeight), (get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface));
+            (erlang:get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, X, ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - HalfHeight), (erlang:get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface));
             false -> ok
         end.
 

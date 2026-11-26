@@ -24,16 +24,16 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, cacheInterface}, undefined),
+    erlang:put({?MODULE, cacheInterface}, undefined),
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
         STATIC_BLOCK = "Static Block",
         try
-            (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'START'}), 'ColorCacheFactory', STATIC_BLOCK),
-            put(allbinary_java:static_key('ColorCacheFactory', cacheInterface), 'AutomaticCacheInterfaceFactory':getInstance('ColorCacheableFactory':new(), get({'CacheTypeFactory':getInstance(), 'CACHE'}), get({'CachePolicyFactory':getInstance(), 'THIRTY_MINUTES_TEN_THOUSAND_MAX'}))),
-            (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'END'}), 'ColorCacheFactory', STATIC_BLOCK)
+            (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({CommonStrings, 'START'}), 'ColorCacheFactory', STATIC_BLOCK),
+            erlang:put(allbinary_java:static_key('ColorCacheFactory', cacheInterface), 'AutomaticCacheInterfaceFactory':getInstance('ColorCacheableFactory':new(), erlang:get({'CacheTypeFactory':getInstance(), 'CACHE'}), erlang:get({'CachePolicyFactory':getInstance(), 'THIRTY_MINUTES_TEN_THOUSAND_MAX'}))),
+            (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({CommonStrings, 'END'}), 'ColorCacheFactory', STATIC_BLOCK)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), 'ColorCacheFactory', STATIC_BLOCK, E)
+            (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), 'ColorCacheFactory', STATIC_BLOCK, E)
         end,
     ok.
 
@@ -44,7 +44,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -53,5 +53,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('ColorCacheFactory', cacheInterface)).
+        erlang:get(allbinary_java:static_key('ColorCacheFactory', cacheInterface)).
 

@@ -34,60 +34,60 @@
     apply('DamageFloaters', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, basicColorArrayIndexer}, 'BasicColorArrayIndexer':new(array:from_list([get({'BasicColorFactory':getInstance(), 'WHITE'}), get({'BasicColorFactory':getInstance(), 'RED'}), get({'BasicColorFactory':getInstance(), 'YELLOW'}), get({'BasicColorFactory':getInstance(), 'BLUE'})]))),
+    erlang:put({?MODULE, basicColorArrayIndexer}, 'BasicColorArrayIndexer':new(array:from_list([erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}), erlang:get({'BasicColorFactory':getInstance(), 'RED'}), erlang:get({'BasicColorFactory':getInstance(), 'YELLOW'}), erlang:get({'BasicColorFactory':getInstance(), 'BLUE'})]))),
     ok.
 
 init_fields(This) ->
-    put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
+    erlang:put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
     allbinary_java:init_field(This, layerInterface, undefined),
-    put({This, lastDamage}, array:new(5, {default, 0})),
-    put({This, lastDamageString}, array:new(5, {default, array:new(0, {default, 0})})),
-    put({This, lastDamageStringSizeArray}, array:new(5, {default, 0})),
-    put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(5)),
+    erlang:put({This, lastDamage}, array:new(5, {default, 0})),
+    erlang:put({This, lastDamageString}, array:new(5, {default, array:new(0, {default, 0})})),
+    erlang:put({This, lastDamageStringSizeArray}, array:new(5, {default, 0})),
+    erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(5)),
     allbinary_java:init_field(This, primitiveLongUtil, undefined),
-    put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
+    erlang:put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
     ok.
 
 
 new(LayerInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface),
     This.
 
 '$init'(This, LayerInterface) ->
     'DamageFloaters':'$init'(This),
     init_fields(This),
-        put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(100000)),
-        put({This, layerInterface}, LayerInterface),
-        CHAR_ARRAY = (fun(Target_N66537) -> (get({Target_N66537, '$class'})):getZeroCharArray(Target_N66537) end)('CharArrayFactory':getInstance()),
+        erlang:put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(100000)),
+        erlang:put({This, layerInterface}, LayerInterface),
+        CHAR_ARRAY = (fun(Target_N66537) -> (erlang:get({Target_N66537, '$class'})):getZeroCharArray(Target_N66537) end)('CharArrayFactory':getInstance()),
         lists:foreach(fun(Index) ->
-            put({This, lastDamageString}, array:set(Index, CHAR_ARRAY, get({This, lastDamageString})))
-        end, lists:seq((array:size(get({This, lastDamageString})) - 1), 0, -1)).
+            erlang:put({This, lastDamageString}, array:set(Index, CHAR_ARRAY, erlang:get({This, lastDamageString})))
+        end, lists:seq((array:size(erlang:get({This, lastDamageString})) - 1), 0, -1)).
 
 add(This, Damage) when is_integer(Damage) ->
-        Index = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
-        put({This, lastDamage}, array:set(Index, Damage, get({This, lastDamage}))),
-        put({This, lastDamageString}, array:set(Index, (get({get({This, primitiveLongUtil}), '$class'})):getCharArray(get({This, primitiveLongUtil}), array:get(Index, get({This, lastDamage}))), get({This, lastDamageString}))),
-        put({This, lastDamageStringSizeArray}, array:set(Index, (get({get({This, primitiveLongUtil}), '$class'})):getCurrentTotalDigits(get({This, primitiveLongUtil})), get({This, lastDamageStringSizeArray}))),
-        (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil}));
+        Index = (fun(Target_N66769) -> (erlang:get({Target_N66769, '$class'})):getIndex(Target_N66769) end)(erlang:get({This, circularIndexUtil})),
+        erlang:put({This, lastDamage}, array:set(Index, Damage, erlang:get({This, lastDamage}))),
+        erlang:put({This, lastDamageString}, array:set(Index, (fun(Target_N66870) -> (erlang:get({Target_N66870, '$class'})):getCharArray(Target_N66870, array:get(Index, erlang:get({This, lastDamage}))) end)(erlang:get({This, primitiveLongUtil})), erlang:get({This, lastDamageString}))),
+        erlang:put({This, lastDamageStringSizeArray}, array:set(Index, (fun(Target_N66947) -> (erlang:get({Target_N66947, '$class'})):getCurrentTotalDigits(Target_N66947) end)(erlang:get({This, primitiveLongUtil})), erlang:get({This, lastDamageStringSizeArray}))),
+        (fun(Target_N66971) -> (erlang:get({Target_N66971, '$class'})):next(Target_N66971) end)(erlang:get({This, circularIndexUtil}));
 add(This, Argument1) ->
     'DamageFloaters':add(This, Argument1).
 
 paint(This, Graphics) ->
-        ViewPosition = (get({get({This, layerInterface}), '$class'})):getViewPosition(get({This, layerInterface})),
-        X = (get({ViewPosition, '$class'})):getX(ViewPosition),
-        Y = (get({ViewPosition, '$class'})):getY(ViewPosition),
+        ViewPosition = (fun(Target_N67111) -> (erlang:get({Target_N67111, '$class'})):getViewPosition(Target_N67111) end)(erlang:get({This, layerInterface})),
+        X = (erlang:get({ViewPosition, '$class'})):getX(ViewPosition),
+        Y = (erlang:get({ViewPosition, '$class'})):getY(ViewPosition),
         lists:foreach(fun(Index) ->
-            case (array:get(Index, get({This, lastDamage})) =/= 0) of
+            case (array:get(Index, erlang:get({This, lastDamage})) =/= 0) of
                 true ->
                 Delta = (10 * ((Index + 2))),
-                (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, (fun(Target_N67370) -> (get({Target_N67370, '$class'})):get(Target_N67370) end)(get(allbinary_java:static_key('PtsDamageFloaters', basicColorArrayIndexer)))),
-                (get({Graphics, '$class'})):drawChars(Graphics, array:get(Index, get({This, lastDamageString})), 0, array:get(Index, get({This, lastDamageStringSizeArray})), (X - (get({get({This, myRandomFactory}), '$class'})):getNextInt(get({This, myRandomFactory}), Delta)), (Y - Delta), 0),
-                (fun(Target_N67545) -> (get({Target_N67545, '$class'})):next(Target_N67545) end)(get(allbinary_java:static_key('PtsDamageFloaters', basicColorArrayIndexer)));
+                (fun(Target_N67342) -> (erlang:get({Target_N67342, '$class'})):setBasicColorP(Target_N67342, Graphics, (fun(Target_N67370) -> (erlang:get({Target_N67370, '$class'})):get(Target_N67370) end)(erlang:get(allbinary_java:static_key('PtsDamageFloaters', basicColorArrayIndexer)))) end)(erlang:get({This, basicSetColorUtil})),
+                (erlang:get({Graphics, '$class'})):drawChars(Graphics, array:get(Index, erlang:get({This, lastDamageString})), 0, array:get(Index, erlang:get({This, lastDamageStringSizeArray})), (X - (fun(Target_N67479) -> (erlang:get({Target_N67479, '$class'})):getNextInt(Target_N67479, Delta) end)(erlang:get({This, myRandomFactory}))), (Y - Delta), 0),
+                (fun(Target_N67545) -> (erlang:get({Target_N67545, '$class'})):next(Target_N67545) end)(erlang:get(allbinary_java:static_key('PtsDamageFloaters', basicColorArrayIndexer)));
                 false -> ok
             end,
-            put({This, lastDamage}, array:set(Index, 0, get({This, lastDamage})))
-        end, lists:seq((array:size(get({This, lastDamage})) - 1), 0, -1)).
+            erlang:put({This, lastDamage}, array:set(Index, 0, erlang:get({This, lastDamage})))
+        end, lists:seq((array:size(erlang:get({This, lastDamage})) - 1), 0, -1)).
 

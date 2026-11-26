@@ -22,7 +22,7 @@
     apply('OpenGLESImageProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'ModifierOpenGLESImageProcessor':new()),
+    erlang:put({?MODULE, instanceC}, 'ModifierOpenGLESImageProcessor':new()),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,5 +41,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ModifierOpenGLESImageProcessor', instanceC)).
+        erlang:get(allbinary_java:static_key('ModifierOpenGLESImageProcessor', instanceC)).
 

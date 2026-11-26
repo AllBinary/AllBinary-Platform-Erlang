@@ -37,7 +37,7 @@
     apply('CustomTagSupport', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, command, undefined),
     allbinary_java:init_field(This, storeName, undefined),
     allbinary_java:init_field(This, propertiesHashMap, undefined),
@@ -47,7 +47,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -57,12 +57,12 @@ new() ->
         ok.
 
 setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command);
+        erlang:put({This, command}, Command);
 setCommand(This, Argument1) ->
     'CustomTagSupport':setCommand(This, Argument1).
 
 setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeName}, Value);
+        erlang:put({This, storeName}, Value);
 setStoreName(This, Argument1) ->
     'CustomTagSupport':setStoreName(This, Argument1).
 
@@ -70,10 +70,10 @@ setStoreName(This, Argument1) ->
 process(This) ->
         try
         try
-            AnyType = (fun(Target_N66395) -> (get({Target_N66395, '$class'})):getInstance(Target_N66395, get({This, propertiesHashMap}), get({This, pageContext})) end)('OrderHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
-            Method = 'Class':getMethod(HelperClass, get({get({This, commonStrings}), 'PROCESS'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            AnyType = (fun(Target_N66395) -> (erlang:get({Target_N66395, '$class'})):getInstance(Target_N66395, erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})) end)('OrderHelperFactory':new()),
+            HelperClass = erlang:get({AnyType, '$class'}),
+            Method = 'Class':getMethod(HelperClass, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -84,10 +84,10 @@ process(This) ->
 setPaymentGateway(This) ->
         try
         try
-            AnyType = (fun(Target_N66959) -> (get({Target_N66959, '$class'})):getInstance(Target_N66959, get({This, propertiesHashMap}), get({This, pageContext})) end)('OrderHelperFactory':new()),
-            AddressHelperClass = get({AnyType, '$class'}),
+            AnyType = (fun(Target_N66959) -> (erlang:get({Target_N66959, '$class'})):getInstance(Target_N66959, erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})) end)('OrderHelperFactory':new()),
+            AddressHelperClass = erlang:get({AnyType, '$class'}),
             Method = 'Class':getMethod(AddressHelperClass, "setPaymentGateway", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -98,19 +98,19 @@ setPaymentGateway(This) ->
 doStartTag(This) ->
         try
         try
-            case (get({This, command}) =/= undefined) of
+            case (erlang:get({This, command}) =/= undefined) of
                 true ->
-                put({This, propertiesHashMap}, (fun(Target_N67538) -> (get({Target_N67538, '$class'})):createHashMap(Target_N67538) end)('StdUtil':getInstance())),
-                (get({get({This, propertiesHashMap}), '$class'})):put(get({This, propertiesHashMap}), get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})),
-                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('GLOBALS2', 'PROCESS'))) =:= 0) of
+                erlang:put({This, propertiesHashMap}, (fun(Target_N67538) -> (erlang:get({Target_N67538, '$class'})):createHashMap(Target_N67538) end)('StdUtil':getInstance())),
+                (fun(Target_N67567) -> (erlang:get({Target_N67567, '$class'})):put(Target_N67567, erlang:get({'StoreFrontData':getInstance(), 'NAME'}), erlang:get({This, storeName})) end)(erlang:get({This, propertiesHashMap})),
+                case ((fun(Target_N67632) -> (erlang:get({Target_N67632, '$class'})):compareTo(Target_N67632, erlang:get(allbinary_java:static_key('GLOBALS2', 'PROCESS'))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    (get({This, '$class'})):process(This);
+                    (erlang:get({This, '$class'})):process(This);
                     false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), (fun(Target_N67702) -> (get({Target_N67702, '$class'})):toString(Target_N67702) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))) =:= 0) of
+                    case ((fun(Target_N67682) -> (erlang:get({Target_N67682, '$class'})):compareTo(Target_N67682, (fun(Target_N67702) -> (erlang:get({Target_N67702, '$class'})):toString(Target_N67702) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    case ((get({This, '$class'})):setPaymentGateway(This) =:= true) of
+                    case ((erlang:get({This, '$class'})):setPaymentGateway(This) =:= true) of
                         true ->
-                        throw({'$return', get(allbinary_java:static_key('TagSupport', 'EVAL_BODY_INCLUDE'))});
+                        throw({'$return', erlang:get(allbinary_java:static_key('TagSupport', 'EVAL_BODY_INCLUDE'))});
                         false -> ok
                     end;
                     false -> ok
@@ -118,10 +118,10 @@ doStartTag(This) ->
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('TagSupport', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('TagSupport', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

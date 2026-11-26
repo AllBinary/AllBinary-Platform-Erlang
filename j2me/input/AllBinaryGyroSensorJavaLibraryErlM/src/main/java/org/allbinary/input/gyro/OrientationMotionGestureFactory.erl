@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -35,27 +35,27 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('OrientationMotionGestureFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('OrientationMotionGestureFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('OrientationMotionGestureFactory', instance), 'OrientationMotionGestureFactory':new());
+            erlang:put(allbinary_java:static_key('OrientationMotionGestureFactory', instance), 'OrientationMotionGestureFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('OrientationMotionGestureFactory', instance)).
+        erlang:get(allbinary_java:static_key('OrientationMotionGestureFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        MAX = get({'InputFactory':getInstance(), 'MAX'}),
-        put({This, 'LEFT'}, 'MotionGestureInput':new((MAX - 20), "Left Orient")),
-        put({This, 'RIGHT'}, 'MotionGestureInput':new((MAX - 21), "Right Orient")),
-        put({This, 'UP'}, 'MotionGestureInput':new((MAX - 22), "Up Orient")),
-        put({This, 'DOWN'}, 'MotionGestureInput':new((MAX - 23), "Down Orient")),
-        put({This, 'ROLL_LEFT'}, 'MotionGestureInput':new((MAX - 24), "Roll Left")),
-        put({This, 'ROLL_RIGHT'}, 'MotionGestureInput':new((MAX - 25), "Roll Right")).
+        MAX = erlang:get({'InputFactory':getInstance(), 'MAX'}),
+        erlang:put({This, 'LEFT'}, 'MotionGestureInput':new((MAX - 20), "Left Orient")),
+        erlang:put({This, 'RIGHT'}, 'MotionGestureInput':new((MAX - 21), "Right Orient")),
+        erlang:put({This, 'UP'}, 'MotionGestureInput':new((MAX - 22), "Up Orient")),
+        erlang:put({This, 'DOWN'}, 'MotionGestureInput':new((MAX - 23), "Down Orient")),
+        erlang:put({This, 'ROLL_LEFT'}, 'MotionGestureInput':new((MAX - 24), "Roll Left")),
+        erlang:put({This, 'ROLL_RIGHT'}, 'MotionGestureInput':new((MAX - 25), "Roll Right")).
 

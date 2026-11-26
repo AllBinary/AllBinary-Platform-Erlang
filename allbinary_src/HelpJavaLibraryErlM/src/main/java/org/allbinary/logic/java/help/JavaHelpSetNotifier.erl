@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, vector}, 'BasicArrayListD':new()),
+    erlang:put({?MODULE, vector}, 'BasicArrayListD':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,21 +41,21 @@ new() ->
         ok.
 
 get() ->
-        get(allbinary_java:static_key('JavaHelpSetNotifier', vector)).
+        erlang:get(allbinary_java:static_key('JavaHelpSetNotifier', vector)).
 
 isNotified(HelpSet) ->
-        put({local, isNotified}, false),
-        Url = (get({HelpSet, '$class'})):getHelpSetURL(HelpSet),
-        Size = (fun(Target_N65885) -> (get({Target_N65885, '$class'})):size(Target_N65885) end)(get(allbinary_java:static_key('JavaHelpSetNotifier', vector))),
-        UrlArray = (fun(Target_N65932) -> (get({Target_N65932, '$class'})):toArray(Target_N65932) end)(get(allbinary_java:static_key('JavaHelpSetNotifier', vector))),
+        erlang:put({local, ?MODULE, 'N65796', isNotified}, false),
+        Url = (erlang:get({HelpSet, '$class'})):getHelpSetURL(HelpSet),
+        Size = (fun(Target_N65885) -> (erlang:get({Target_N65885, '$class'})):size(Target_N65885) end)(erlang:get(allbinary_java:static_key('JavaHelpSetNotifier', vector))),
+        UrlArray = (fun(Target_N65932) -> (erlang:get({Target_N65932, '$class'})):toArray(Target_N65932) end)(erlang:get(allbinary_java:static_key('JavaHelpSetNotifier', vector))),
         lists:foreach(fun(I) ->
             NextURL = array:get(I, UrlArray),
-            case ((fun(Target_N66051) -> (get({Target_N66051, '$class'})):compareTo(Target_N66051, (get({NextURL, '$class'})):toString(NextURL)) end)((get({Url, '$class'})):toString(Url)) =:= 0) of
+            case ((fun(Target_N66051) -> (erlang:get({Target_N66051, '$class'})):compareTo(Target_N66051, (erlang:get({NextURL, '$class'})):toString(NextURL)) end)((erlang:get({Url, '$class'})):toString(Url)) =:= 0) of
                 true ->
-                put({local, isNotified}, true);
+                erlang:put({local, ?MODULE, 'N65796', isNotified}, true);
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (fun(Target_N66197) -> (get({Target_N66197, '$class'})):add(Target_N66197, Url) end)(get(allbinary_java:static_key('JavaHelpSetNotifier', vector))),
-        get({local, isNotified}).
+        (fun(Target_N66197) -> (erlang:get({Target_N66197, '$class'})):add(Target_N66197, Url) end)(erlang:get(allbinary_java:static_key('JavaHelpSetNotifier', vector))),
+        erlang:get({local, ?MODULE, 'N65796', isNotified}).
 

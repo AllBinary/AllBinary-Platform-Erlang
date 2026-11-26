@@ -33,14 +33,14 @@
     apply('StoreFrontComponent', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -51,22 +51,22 @@ new(TransformInfoInterface) ->
 isValid(This) ->
         try
         try
-            put({local, valid}, true),
-            case ((get({get({This, newStoreFrontInterface}), '$class'})):isValid(get({This, newStoreFrontInterface})) =:= false) of
+            erlang:put({local, ?MODULE, 'N66039', valid}, true),
+            case ((fun(Target_N66105) -> (erlang:get({Target_N66105, '$class'})):isValid(Target_N66105) end)(erlang:get({This, newStoreFrontInterface})) =:= false) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N66039', valid}, false);
                 false -> ok
             end,
-            case ('StoreFrontFactory':getInstance((get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface}))) =:= undefined) of
+            case ('StoreFrontFactory':getInstance((fun(Target_N66206) -> (erlang:get({Target_N66206, '$class'})):getName(Target_N66206) end)(erlang:get({This, newStoreFrontInterface}))) =:= undefined) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N66039', valid}, false);
                 false -> ok
             end,
-            throw({'$return', get({local, valid})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N66039', valid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66296) -> (get({Target_N66296, '$class'})):contains(Target_N66296, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66296) -> (erlang:get({Target_N66296, '$class'})):contains(Target_N66296, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):put(Target_N66355, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -77,21 +77,21 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            case ((get({get({This, newStoreFrontInterface}), '$class'})):isValid(get({This, newStoreFrontInterface})) =:= false) of
+            case ((fun(Target_N66541) -> (erlang:get({Target_N66541, '$class'})):isValid(Target_N66541) end)(erlang:get({This, newStoreFrontInterface})) =:= false) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, newStoreFrontInterface}), '$class'})):validationInfo(get({This, newStoreFrontInterface})));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66602) -> (erlang:get({Target_N66602, '$class'})):validationInfo(Target_N66602) end)(erlang:get({This, newStoreFrontInterface})));
                 false -> ok
             end,
-            case ('StoreFrontFactory':getInstance((get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface}))) =:= undefined) of
+            case ('StoreFrontFactory':getInstance((fun(Target_N66651) -> (erlang:get({Target_N66651, '$class'})):getName(Target_N66651) end)(erlang:get({This, newStoreFrontInterface}))) =:= undefined) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Store does not exist<br>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Store does not exist<br>");
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66746) -> (get({Target_N66746, '$class'})):contains(Target_N66746, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66746) -> (erlang:get({Target_N66746, '$class'})):contains(Target_N66746, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N66805) -> (erlang:get({Target_N66805, '$class'})):put(Target_N66805, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})

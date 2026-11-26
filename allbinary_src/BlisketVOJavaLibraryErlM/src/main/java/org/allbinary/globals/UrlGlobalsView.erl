@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,8 +42,8 @@ new() ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        HashMap = (fun(Target_N65791) -> (get({Target_N65791, '$class'})):createHashMap(Target_N65791) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UrlGlobalsData', 'WEBAPPPATH')), 'URLGLOBALS':getWebappPath()),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('UrlGlobalsData', 'NAME')), HashMap),
+        HashMap = (fun(Target_N65791) -> (erlang:get({Target_N65791, '$class'})):createHashMap(Target_N65791) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('UrlGlobalsData', 'WEBAPPPATH')), 'URLGLOBALS':getWebappPath()),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('UrlGlobalsData', 'NAME')), HashMap),
         Node.
 

@@ -32,54 +32,54 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
-    put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
+    erlang:put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
     allbinary_java:init_field(This, text, undefined),
     allbinary_java:init_field(This, basicColor, undefined),
-    put({This, topScoresWidth}, 0),
-    put({This, fontHeight}, 0),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, topScoresWidth}, 0),
+    erlang:put({This, fontHeight}, 0),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(Text, BasicColor) when (is_list(Text) orelse Text =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Text, BasicColor),
     This.
 
 '$init'(This, Text, BasicColor) when (is_list(Text) orelse Text =:= undefined) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, text}, Text),
-        put({This, basicColor}, BasicColor).
+        erlang:put({This, text}, Text),
+        erlang:put({This, basicColor}, BasicColor).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, topScoresWidth}, (((get({Font, '$class'})):stringWidth(Font, get({This, text})) bsr 1))),
-        put({This, fontHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, topScoresWidth}, (((erlang:get({Font, '$class'})):stringWidth(Font, erlang:get({This, text})) bsr 1))),
+        erlang:put({This, fontHeight}, (erlang:get({Font, '$class'})):getHeight(Font)),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        Width = array:get(get({get({This, displayInfoSingleton}), 'WIDTH'}), (get({get({This, displayInfoSingleton}), '$class'})):getLast(get({This, displayInfoSingleton}))),
-        (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N66650) -> (get({Target_N66650, '$class'})):intValue(Target_N66650) end)((get({This, '$class'})):getBasicColorP(This))),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, text}), (((Width bsr 1)) - get({This, topScoresWidth})), get({This, fontHeight}), get({This, anchor})).
+        (fun(Target_N66523) -> (erlang:get({Target_N66523, '$class'})):process(Target_N66523, Graphics) end)(erlang:get({This, myFontProcessor})),
+        Width = array:get(erlang:get({erlang:get({This, displayInfoSingleton}), 'WIDTH'}), (fun(Target_N66594) -> (erlang:get({Target_N66594, '$class'})):getLast(Target_N66594) end)(erlang:get({This, displayInfoSingleton}))),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N66650) -> (erlang:get({Target_N66650, '$class'})):intValue(Target_N66650) end)((erlang:get({This, '$class'})):getBasicColorP(This))),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, text}), (((Width bsr 1)) - erlang:get({This, topScoresWidth})), erlang:get({This, fontHeight}), erlang:get({This, anchor})).
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor).
+        erlang:put({This, basicColor}, BasicColor).
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 
 setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        put({This, text}, Text),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor}));
+        erlang:put({This, text}, Text),
+        erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor}));
 setText(This, Argument1) ->
     'Paintable':setText(This, Argument1).
 
 getText(This) ->
-        get({This, text}).
+        erlang:get({This, text}).
 

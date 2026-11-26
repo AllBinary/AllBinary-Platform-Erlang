@@ -24,22 +24,22 @@
     apply('HighScoresBase', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'NoHighScoresFactory':new()),
+    erlang:put({?MODULE, instance}, 'NoHighScoresFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'NO_HIGH_SCORES'}, array:new(0, {default, undefined})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'NO_HIGH_SCORES'}, array:new(0, {default, undefined})),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NoHighScoresFactory', instance)).
+        erlang:get(allbinary_java:static_key('NoHighScoresFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,8 +49,8 @@ new() ->
         ok.
 
 fetchHighScores(This, GameInfo, HighScoresResultsListener) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Getting No HighScores", This, "fetchHighScores"),
-        (get({HighScoresResultsListener, '$class'})):setHighScoresArray(HighScoresResultsListener, get({This, 'NO_HIGH_SCORES'})).
+        (fun(Target_N65899) -> (erlang:get({Target_N65899, '$class'})):putF(Target_N65899, "Getting No HighScores", This, "fetchHighScores") end)(erlang:get({This, logUtil})),
+        (erlang:get({HighScoresResultsListener, '$class'})):setHighScoresArray(HighScoresResultsListener, erlang:get({This, 'NO_HIGH_SCORES'})).
 
 createHighScoresHelper(This) ->
         'HighScoresHelperBase':new().

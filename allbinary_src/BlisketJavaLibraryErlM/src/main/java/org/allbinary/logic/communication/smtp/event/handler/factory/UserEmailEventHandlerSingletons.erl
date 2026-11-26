@@ -32,60 +32,60 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'UserEmailEventHandlerSingletons':new()),
+    erlang:put({?MODULE, instance}, 'UserEmailEventHandlerSingletons':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, userEmailEventHandlerHashMap}, (fun(Target_N66325) -> (get({Target_N66325, '$class'})):createHashMap(Target_N66325) end)('StdUtil':getInstance())),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, userEmailEventHandlerHashMap}, (fun(Target_N66325) -> (erlang:get({Target_N66325, '$class'})):createHashMap(Target_N66325) end)('StdUtil':getInstance())),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('UserEmailEventHandlerSingletons', instance)).
+        erlang:get(allbinary_java:static_key('UserEmailEventHandlerSingletons', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        case (fun(Target_N66375) -> (get({Target_N66375, '$class'})):contains(Target_N66375, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66375) -> (erlang:get({Target_N66375, '$class'})):contains(Target_N66375, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66434) -> (erlang:get({Target_N66434, '$class'})):putF(Target_N66434, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 % throws Exception
 getInstance(This, AbeClientInformation, UserEmailEventNameData, UserInterface) ->
         try
-        case (fun(Target_N66526) -> (get({Target_N66526, '$class'})):contains(Target_N66526, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66526) -> (erlang:get({Target_N66526, '$class'})):contains(Target_N66526, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
+            (fun(Target_N66585) -> (erlang:get({Target_N66585, '$class'})):putF(Target_N66585, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        UserEmailEventHandler = (get({get({This, userEmailEventHandlerHashMap}), '$class'})):get(get({This, userEmailEventHandlerHashMap}), UserEmailEventNameData),
+        UserEmailEventHandler = (fun(Target_N66666) -> (erlang:get({Target_N66666, '$class'})):get(Target_N66666, UserEmailEventNameData) end)(erlang:get({This, userEmailEventHandlerHashMap})),
         case (UserEmailEventHandler =:= undefined) of
             true ->
-            case (fun(Target_N66885) -> (get({Target_N66885, '$class'})):contains(Target_N66885, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66885) -> (erlang:get({Target_N66885, '$class'})):contains(Target_N66885, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Creating New Named UserEmailEventHandler", This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
+                (fun(Target_N66944) -> (erlang:get({Target_N66944, '$class'})):putF(Target_N66944, "Creating New Named UserEmailEventHandler", This, erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             NewUserEmailEventHandler = 'UserEmailEventHandler':new(),
             Vector = 'EmailEventHandlerUtil':getUserEmailEventListenerVector(AbeClientInformation, UserEmailEventNameData, UserInterface),
-            (get({NewUserEmailEventHandler, '$class'})):addListener(NewUserEmailEventHandler, Vector),
-            (get({NewUserEmailEventHandler, '$class'})):addListener(NewUserEmailEventHandler, 'LogUserEmailEventListenerModule':new()),
-            (get({get({This, userEmailEventHandlerHashMap}), '$class'})):put(get({This, userEmailEventHandlerHashMap}), UserEmailEventNameData, NewUserEmailEventHandler),
+            (erlang:get({NewUserEmailEventHandler, '$class'})):addListener(NewUserEmailEventHandler, Vector),
+            (erlang:get({NewUserEmailEventHandler, '$class'})):addListener(NewUserEmailEventHandler, 'LogUserEmailEventListenerModule':new()),
+            (fun(Target_N67178) -> (erlang:get({Target_N67178, '$class'})):put(Target_N67178, UserEmailEventNameData, NewUserEmailEventHandler) end)(erlang:get({This, userEmailEventHandlerHashMap})),
             throw({'$return', NewUserEmailEventHandler});
             false ->
-            case (fun(Target_N66748) -> (get({Target_N66748, '$class'})):contains(Target_N66748, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66748) -> (erlang:get({Target_N66748, '$class'})):contains(Target_N66748, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Returning existing UserEmailEventHandler", This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
+                (fun(Target_N66807) -> (erlang:get({Target_N66807, '$class'})):putF(Target_N66807, "Returning existing UserEmailEventHandler", This, erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', UserEmailEventHandler})

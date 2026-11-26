@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FrameUtil':new()),
+    erlang:put({?MODULE, instance}, 'FrameUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -29,12 +29,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FrameUtil', instance)).
+        erlang:get(allbinary_java:static_key('FrameUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,32 +43,32 @@ new() ->
         ok.
 
 getFrameForAngle(This, Angle, AngleIncrement) when is_integer(Angle), is_integer(AngleIncrement) ->
-        ((get({This, '$class'})):adjustAngleToFrameAngle(This, Angle) div AngleIncrement).
+        ((erlang:get({This, '$class'})):adjustAngleToFrameAngle(This, Angle) div AngleIncrement).
 
 getFrameAngle(This, Frame, AngleIncrement) when is_integer(Frame), is_integer(AngleIncrement) ->
         FrameAngle = ((AngleIncrement * Frame) - 90),
-        (get({This, '$class'})):adjustAngleToFrameAngle(This, FrameAngle).
+        (erlang:get({This, '$class'})):adjustAngleToFrameAngle(This, FrameAngle).
 
 adjustAngleToFrameAngle(This, CurrentAngle) when is_integer(CurrentAngle) ->
-        put({local, currentAngle}, CurrentAngle),
+        erlang:put({local, ?MODULE, 'N66087', currentAngle}, CurrentAngle),
         AngleFactory = 'AngleFactory':getInstance(),
-        case (get({local, currentAngle}) > 359) of
+        case (erlang:get({local, ?MODULE, 'N66087', currentAngle}) > 359) of
             true ->
-            put({local, currentAngle}, ((get({local, currentAngle}) - get({AngleFactory, 'TOTAL_ANGLE'})))),
-            (fun Loop() -> case (get({local, currentAngle}) > 359) of true ->
-                put({local, currentAngle}, ((get({local, currentAngle}) - get({AngleFactory, 'TOTAL_ANGLE'})))),
+            erlang:put({local, ?MODULE, 'N66087', currentAngle}, ((erlang:get({local, ?MODULE, 'N66087', currentAngle}) - erlang:get({AngleFactory, 'TOTAL_ANGLE'})))),
+            (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66087', currentAngle}) > 359) of true ->
+                erlang:put({local, ?MODULE, 'N66087', currentAngle}, ((erlang:get({local, ?MODULE, 'N66087', currentAngle}) - erlang:get({AngleFactory, 'TOTAL_ANGLE'})))),
                 Loop();
             false -> ok end end)();
             false -> ok
         end,
-        case (get({local, currentAngle}) < 0) of
+        case (erlang:get({local, ?MODULE, 'N66087', currentAngle}) < 0) of
             true ->
-            put({local, currentAngle}, ((get({local, currentAngle}) + get({AngleFactory, 'TOTAL_ANGLE'})))),
-            (fun Loop() -> case (get({local, currentAngle}) < 0) of true ->
-                put({local, currentAngle}, ((get({local, currentAngle}) + get({AngleFactory, 'TOTAL_ANGLE'})))),
+            erlang:put({local, ?MODULE, 'N66087', currentAngle}, ((erlang:get({local, ?MODULE, 'N66087', currentAngle}) + erlang:get({AngleFactory, 'TOTAL_ANGLE'})))),
+            (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66087', currentAngle}) < 0) of true ->
+                erlang:put({local, ?MODULE, 'N66087', currentAngle}, ((erlang:get({local, ?MODULE, 'N66087', currentAngle}) + erlang:get({AngleFactory, 'TOTAL_ANGLE'})))),
                 Loop();
             false -> ok end end)();
             false -> ok
         end,
-        get({local, currentAngle}).
+        erlang:get({local, ?MODULE, 'N66087', currentAngle}).
 

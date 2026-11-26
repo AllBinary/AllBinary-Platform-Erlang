@@ -25,14 +25,14 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, layerInterface}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    erlang:put({This, layerInterface}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     ok.
 
 
 new(AllBinaryLayerInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AllBinaryLayerInterface),
     This.
 
@@ -41,26 +41,26 @@ new(AllBinaryLayerInterface) ->
         init_fields(This),
         case (AllBinaryLayerInterface =/= 'TrackingEventHandler':getInstance()) of
             true ->
-            (get({This, '$class'})):setLayerInterface(This, AllBinaryLayerInterface);
+            (erlang:get({This, '$class'})):setLayerInterface(This, AllBinaryLayerInterface);
             false -> ok
         end.
 
 init(This, AnyType) ->
-        (get({This, '$class'})):setSource(This, AnyType).
+        (erlang:get({This, '$class'})):setSource(This, AnyType).
 
 getLayerInterface(This) ->
-        get({This, layerInterface}).
+        erlang:get({This, layerInterface}).
 
 setLayerInterface(This, LayerInterface) ->
-        put({This, layerInterface}, LayerInterface).
+        erlang:put({This, layerInterface}, LayerInterface).
 
 setLayerInterfaceForCircularStaticPool(This, LayerInterface) ->
-        put({This, layerInterface}, LayerInterface).
+        erlang:put({This, layerInterface}, LayerInterface).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "TrackingEvent: \n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "LayerInterface: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, layerInterface}), '$class'})):toString(get({This, layerInterface}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "TrackingEvent: \n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "LayerInterface: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66249) -> (erlang:get({Target_N66249, '$class'})):toString(Target_N66249) end)(erlang:get({This, layerInterface}))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -26,19 +26,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'WebCommandProcessor':new()),
+    erlang:put({?MODULE, instance}, 'WebCommandProcessor':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, aboutCommandProcessor}, 'AboutCommandProcessor':getInstance()),
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, aboutCommandProcessor}, 'AboutCommandProcessor':getInstance()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,13 +47,13 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('WebCommandProcessor', instance)).
+        erlang:get(allbinary_java:static_key('WebCommandProcessor', instance)).
 
 process(This, MidletCommandListener, Command, Canvas) ->
         try
-            'PlayN':openURL((get({get({This, list}), '$class'})):removeAt(get({This, list}), 0))
+            'PlayN':openURL((fun(Target_N66094) -> (erlang:get({Target_N66094, '$class'})):removeAt(Target_N66094, 0) end)(erlang:get({This, list})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'PROCESS'}), E)
+            (fun(Target_N66201) -> (erlang:get({Target_N66201, '$class'})):put(Target_N66201, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
         end.
 

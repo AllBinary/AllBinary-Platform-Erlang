@@ -28,21 +28,21 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'CompleteMotionGestureInputEventHandler':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'CompleteMotionGestureInputEventHandler':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CompleteMotionGestureInputEventHandler', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('CompleteMotionGestureInputEventHandler', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,29 +52,29 @@ new() ->
         ok.
 
 addListener(This, CompleteMotionGestureInputEventListener) ->
-        case (not (get({get({This, list}), '$class'})):contains(get({This, list}), CompleteMotionGestureInputEventListener)) of
+        case (not (fun(Target_N65972) -> (erlang:get({Target_N65972, '$class'})):contains(Target_N65972, CompleteMotionGestureInputEventListener) end)(erlang:get({This, list}))) of
             true ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), CompleteMotionGestureInputEventListener);
+            (fun(Target_N66011) -> (erlang:get({Target_N66011, '$class'})):add(Target_N66011, CompleteMotionGestureInputEventListener) end)(erlang:get({This, list}));
             false -> ok
         end.
 
 removeAllListeners(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})),
+        (fun(Target_N66093) -> (erlang:get({Target_N66093, '$class'})):clear(Target_N66093) end)(erlang:get({This, list})),
         'BasicEventHandler':removeAllListeners(This).
 
 removeListener(This, EventListenerInterface) ->
-        (get({get({This, list}), '$class'})):remove(get({This, list}), EventListenerInterface),
+        (fun(Target_N66167) -> (erlang:get({Target_N66167, '$class'})):remove(Target_N66167, EventListenerInterface) end)(erlang:get({This, list})),
         'BasicEventHandler':removeListener(This, EventListenerInterface).
 
 % throws Exception
 fireEvent(This, EventObject) ->
-        put({local, index}, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
+        erlang:put({local, ?MODULE, 'N66272', index}, (fun(Target_N66557) -> (erlang:get({Target_N66557, '$class'})):size(Target_N66557) end)(erlang:get({This, list}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66272', index}, erlang:get({local, ?MODULE, 'N66272', index}) - 1), erlang:get({local, ?MODULE, 'N66272', index}) end >= 0) of true ->
             try
-                CompleteMotionGestureInputEventListener = array:get(get({local, index}), get({get({This, list}), objectArray})),
-                (get({CompleteMotionGestureInputEventListener, '$class'})):onCompleteMotionGestureInputEvent(CompleteMotionGestureInputEventListener, EventObject)
+                CompleteMotionGestureInputEventListener = array:get(erlang:get({local, ?MODULE, 'N66272', index}), erlang:get({erlang:get({This, list}), objectArray})),
+                (erlang:get({CompleteMotionGestureInputEventListener, '$class'})):onCompleteMotionGestureInputEvent(CompleteMotionGestureInputEventListener, EventObject)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E)
+                (fun(Target_N66424) -> (erlang:get({Target_N66424, '$class'})):put(Target_N66424, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
             end,
             Loop();
         false -> ok end end)(),
@@ -83,5 +83,5 @@ fireEvent(This, EventObject) ->
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         CompleteMotionGestureInputEventListenerInterface = EventListenerInterface,
-        (get({CompleteMotionGestureInputEventListenerInterface, '$class'})):onCompleteMotionGestureInputEvent(CompleteMotionGestureInputEventListenerInterface, EventObject).
+        (erlang:get({CompleteMotionGestureInputEventListenerInterface, '$class'})):onCompleteMotionGestureInputEvent(CompleteMotionGestureInputEventListenerInterface, EventObject).
 

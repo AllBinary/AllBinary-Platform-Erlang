@@ -25,7 +25,7 @@
     apply('ActivityFractureUtilAPI5', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance16}, 'ActivityFractureUtilAPI16':new()),
+    erlang:put({?MODULE, instance16}, 'ActivityFractureUtilAPI16':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,10 +44,10 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ActivityFractureUtilAPI16', instance16)).
+        erlang:get(allbinary_java:static_key('ActivityFractureUtilAPI16', instance16)).
 
 setFullScreen(This, Activity) ->
-        DecorView = (fun(Target_N65798) -> (get({Target_N65798, '$class'})):getDecorView(Target_N65798) end)((get({Activity, '$class'})):getWindow(Activity)),
-        Visibility = (get(allbinary_java:static_key('View', 'SYSTEM_UI_FLAG_HIDE_NAVIGATION')) bor get(allbinary_java:static_key('View', 'SYSTEM_UI_FLAG_FULLSCREEN'))),
-        (get({DecorView, '$class'})):setSystemUiVisibility(DecorView, Visibility).
+        DecorView = (fun(Target_N65798) -> (erlang:get({Target_N65798, '$class'})):getDecorView(Target_N65798) end)((erlang:get({Activity, '$class'})):getWindow(Activity)),
+        Visibility = (erlang:get(allbinary_java:static_key('View', 'SYSTEM_UI_FLAG_HIDE_NAVIGATION')) bor erlang:get(allbinary_java:static_key('View', 'SYSTEM_UI_FLAG_FULLSCREEN'))),
+        (erlang:get({DecorView, '$class'})):setSystemUiVisibility(DecorView, Visibility).
 

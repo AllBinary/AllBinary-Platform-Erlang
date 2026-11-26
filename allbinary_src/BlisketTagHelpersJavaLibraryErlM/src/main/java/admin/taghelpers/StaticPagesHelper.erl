@@ -30,7 +30,7 @@
     apply('BasicTable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, portion, undefined),
     ok.
 
@@ -38,30 +38,30 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     'BasicTable':'$init'(This),
     init_fields(This),
-        put({This, portion}, 'Portion':new(HashMap)).
+        erlang:put({This, portion}, 'Portion':new(HashMap)).
 
 drop(This) ->
         try
         try
-            Success = (fun(Target_N66067) -> (get({Target_N66067, '$class'})):dropTable(Target_N66067) end)((fun(Target_N66074) -> (get({Target_N66074, '$class'})):getStaticPagesEntityInstance(Target_N66074) end)('StaticPagesEntityFactory':getInstance())),
-            case (fun(Target_N66118) -> (get({Target_N66118, '$class'})):contains(Target_N66118, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Success = (fun(Target_N66067) -> (erlang:get({Target_N66067, '$class'})):dropTable(Target_N66067) end)((fun(Target_N66074) -> (erlang:get({Target_N66074, '$class'})):getStaticPagesEntityInstance(Target_N66074) end)('StaticPagesEntityFactory':getInstance())),
+            case (fun(Target_N66118) -> (erlang:get({Target_N66118, '$class'})):contains(Target_N66118, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, get({get({This, commonStrings}), 'DROP'}));
+                (fun(Target_N66177) -> (erlang:get({Target_N66177, '$class'})):putF(Target_N66177, Success, This, erlang:get({erlang:get({This, commonStrings}), 'DROP'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to drop staticpages table",
-            case (fun(Target_N66291) -> (get({Target_N66291, '$class'})):contains(Target_N66291, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66291) -> (erlang:get({Target_N66291, '$class'})):contains(Target_N66291, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'DROP'}), E);
+                (fun(Target_N66350) -> (erlang:get({Target_N66350, '$class'})):put(Target_N66350, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'DROP'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -71,18 +71,18 @@ drop(This) ->
 create(This) ->
         try
         try
-            Success = (fun(Target_N66508) -> (get({Target_N66508, '$class'})):createTable(Target_N66508) end)((fun(Target_N66515) -> (get({Target_N66515, '$class'})):getStaticPagesEntityInstance(Target_N66515) end)('StaticPagesEntityFactory':getInstance())),
-            case (fun(Target_N66559) -> (get({Target_N66559, '$class'})):contains(Target_N66559, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Success = (fun(Target_N66508) -> (erlang:get({Target_N66508, '$class'})):createTable(Target_N66508) end)((fun(Target_N66515) -> (erlang:get({Target_N66515, '$class'})):getStaticPagesEntityInstance(Target_N66515) end)('StaticPagesEntityFactory':getInstance())),
+            case (fun(Target_N66559) -> (erlang:get({Target_N66559, '$class'})):contains(Target_N66559, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "create()");
+                (fun(Target_N66618) -> (erlang:get({Target_N66618, '$class'})):putF(Target_N66618, Success, This, "create()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to create new staticpage table",
-            case (fun(Target_N66717) -> (get({Target_N66717, '$class'})):contains(Target_N66717, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66717) -> (erlang:get({Target_N66717, '$class'})):contains(Target_N66717, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "create()", E);
+                (fun(Target_N66776) -> (erlang:get({Target_N66776, '$class'})):put(Target_N66776, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "create()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -93,18 +93,18 @@ restore(This) ->
         try
         try
             Success = "Restore Successful",
-            Result = (fun(Target_N66957) -> (get({Target_N66957, '$class'})):restoreTable(Target_N66957, (fun(Target_N66982) -> (get({Target_N66982, '$class'})):getStaticPagesEntityInstance(Target_N66982) end)('StaticPagesEntityFactory':getInstance()), get({This, portion})) end)('AbSqlTableUtil':getInstance()),
-            case (fun(Target_N67035) -> (get({Target_N67035, '$class'})):contains(Target_N67035, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Result = (fun(Target_N66957) -> (erlang:get({Target_N66957, '$class'})):restoreTable(Target_N66957, (fun(Target_N66982) -> (erlang:get({Target_N66982, '$class'})):getStaticPagesEntityInstance(Target_N66982) end)('StaticPagesEntityFactory':getInstance()), erlang:get({This, portion})) end)('AbSqlTableUtil':getInstance()),
+            case (fun(Target_N67035) -> (erlang:get({Target_N67035, '$class'})):contains(Target_N67035, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "restore()");
+                (fun(Target_N67094) -> (erlang:get({Target_N67094, '$class'})):putF(Target_N67094, Success, This, "restore()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to restore backup",
-            case (fun(Target_N67193) -> (get({Target_N67193, '$class'})):contains(Target_N67193, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67193) -> (erlang:get({Target_N67193, '$class'})):contains(Target_N67193, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "restore()", E);
+                (fun(Target_N67252) -> (erlang:get({Target_N67252, '$class'})):put(Target_N67252, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "restore()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -115,18 +115,18 @@ backup(This) ->
         try
         try
             Success = "Restore Successful",
-            Result = (fun(Target_N67440) -> (get({Target_N67440, '$class'})):backupTable(Target_N67440, (fun(Target_N67465) -> (get({Target_N67465, '$class'})):getStaticPagesEntityInstance(Target_N67465) end)('StaticPagesEntityFactory':getInstance())) end)('AbSqlTableUtil':getInstance()),
-            case (fun(Target_N67510) -> (get({Target_N67510, '$class'})):contains(Target_N67510, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Result = (fun(Target_N67440) -> (erlang:get({Target_N67440, '$class'})):backupTable(Target_N67440, (fun(Target_N67465) -> (erlang:get({Target_N67465, '$class'})):getStaticPagesEntityInstance(Target_N67465) end)('StaticPagesEntityFactory':getInstance())) end)('AbSqlTableUtil':getInstance()),
+            case (fun(Target_N67510) -> (erlang:get({Target_N67510, '$class'})):contains(Target_N67510, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "backup()");
+                (fun(Target_N67569) -> (erlang:get({Target_N67569, '$class'})):putF(Target_N67569, Success, This, "backup()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to make backup",
-            case (fun(Target_N67668) -> (get({Target_N67668, '$class'})):contains(Target_N67668, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67668) -> (erlang:get({Target_N67668, '$class'})):contains(Target_N67668, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E);
+                (fun(Target_N67727) -> (erlang:get({Target_N67727, '$class'})):put(Target_N67727, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})

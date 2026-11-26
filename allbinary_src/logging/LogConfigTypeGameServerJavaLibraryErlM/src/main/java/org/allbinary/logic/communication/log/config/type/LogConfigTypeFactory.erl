@@ -20,30 +20,30 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LogConfigTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'LogConfigTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NO_DESCRIPTION'}, "No Description"),
-    put({This, 'INIT_SERVER'}, 'LogConfigType':new("Init Server", get({This, 'NO_DESCRIPTION'}))),
-    put({This, 'LOBBY_SERVER'}, 'LogConfigType':new("Lobby Server", get({This, 'NO_DESCRIPTION'}))),
-    put({This, 'GAME_SERVER'}, 'LogConfigType':new("Game Server", get({This, 'NO_DESCRIPTION'}))),
-    put({This, 'GAME_SIMULATOR'}, 'LogConfigType':new("Game Simulator", get({This, 'NO_DESCRIPTION'}))),
-    put({This, 'CUSTOM_TYPES'}, 'LogConfigType':new("Custom Types", get({This, 'NO_DESCRIPTION'}))),
+    erlang:put({This, 'NO_DESCRIPTION'}, "No Description"),
+    erlang:put({This, 'INIT_SERVER'}, 'LogConfigType':new("Init Server", erlang:get({This, 'NO_DESCRIPTION'}))),
+    erlang:put({This, 'LOBBY_SERVER'}, 'LogConfigType':new("Lobby Server", erlang:get({This, 'NO_DESCRIPTION'}))),
+    erlang:put({This, 'GAME_SERVER'}, 'LogConfigType':new("Game Server", erlang:get({This, 'NO_DESCRIPTION'}))),
+    erlang:put({This, 'GAME_SIMULATOR'}, 'LogConfigType':new("Game Simulator", erlang:get({This, 'NO_DESCRIPTION'}))),
+    erlang:put({This, 'CUSTOM_TYPES'}, 'LogConfigType':new("Custom Types", erlang:get({This, 'NO_DESCRIPTION'}))),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LogConfigTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('LogConfigTypeFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (fun(Target_N66169) -> (get({Target_N66169, '$class'})):add(Target_N66169, get({This, 'INIT_SERVER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))).
+        (fun(Target_N66169) -> (erlang:get({Target_N66169, '$class'})):add(Target_N66169, erlang:get({This, 'INIT_SERVER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))).
 

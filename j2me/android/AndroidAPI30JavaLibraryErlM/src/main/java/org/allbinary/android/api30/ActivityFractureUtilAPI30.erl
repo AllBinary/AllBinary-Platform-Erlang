@@ -28,7 +28,7 @@
     apply('ActivityFractureUtilAPI5', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance30}, 'ActivityFractureUtilAPI30':new()),
+    erlang:put({?MODULE, instance30}, 'ActivityFractureUtilAPI30':new()),
     ok.
 
 init_fields(This) ->
@@ -37,7 +37,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,11 +47,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ActivityFractureUtilAPI30', instance30)).
+        erlang:get(allbinary_java:static_key('ActivityFractureUtilAPI30', instance30)).
 
 setFullScreen(This, Activity) ->
-        Window = (get({Activity, '$class'})):getWindow(Activity),
-        WindowInsetsController = 'WindowCompat':getInsetsController(Window, (get({Window, '$class'})):getDecorView(Window)),
-        (get({WindowInsetsController, '$class'})):hide(WindowInsetsController, (fun(Target_N66006) -> (get({Target_N66006, '$class'})):systemBars(Target_N66006) end)(get(allbinary_java:static_key('WindowInsetsCompat', 'Type')))),
-        (get({WindowInsetsController, '$class'})):setSystemBarsBehavior(WindowInsetsController, get(allbinary_java:static_key('WindowInsetsControllerCompat', 'BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE'))).
+        Window = (erlang:get({Activity, '$class'})):getWindow(Activity),
+        WindowInsetsController = 'WindowCompat':getInsetsController(Window, (erlang:get({Window, '$class'})):getDecorView(Window)),
+        (erlang:get({WindowInsetsController, '$class'})):hide(WindowInsetsController, (fun(Target_N66006) -> (erlang:get({Target_N66006, '$class'})):systemBars(Target_N66006) end)(erlang:get(allbinary_java:static_key('WindowInsetsCompat', 'Type')))),
+        (erlang:get({WindowInsetsController, '$class'})):setSystemBarsBehavior(WindowInsetsController, erlang:get(allbinary_java:static_key('WindowInsetsControllerCompat', 'BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE'))).
 

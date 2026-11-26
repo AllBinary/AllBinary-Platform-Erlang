@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,6 +40,6 @@ new() ->
 
 
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
-        Direction = array:from_list([get(allbinary_java:static_key('Canvas', 'LEFT'))]),
+        Direction = array:from_list([erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))]),
         'SpinnerAI':new(Direction, OwnerLayerInterface, GameInput).
 

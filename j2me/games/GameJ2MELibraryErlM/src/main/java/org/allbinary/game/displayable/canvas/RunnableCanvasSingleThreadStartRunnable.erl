@@ -25,7 +25,7 @@
     apply('GameRunnable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, runnableCanvas, undefined),
     ok.
 
@@ -33,24 +33,24 @@ init_fields(This) ->
 new(DemoCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DemoCanvas),
     This.
 
 '$init'(This, DemoCanvas) ->
     'GameRunnable':'$init'(This),
     init_fields(This),
-        put({This, runnableCanvas}, DemoCanvas).
+        erlang:put({This, runnableCanvas}, DemoCanvas).
 
 run(This) ->
         try
-            (get({get({This, runnableCanvas}), '$class'})):run(get({This, runnableCanvas}))
+            (fun(Target_N65857) -> (erlang:get({Target_N65857, '$class'})):run(Target_N65857) end)(erlang:get({This, runnableCanvas}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
+            (fun(Target_N65942) -> (erlang:get({Target_N65942, '$class'})):put(Target_N65942, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 processLoopSleep(This) ->
-        (get({get({This, runnableCanvas}), '$class'})):processLoopSleep(get({This, runnableCanvas})).
+        (fun(Target_N66069) -> (erlang:get({Target_N66069, '$class'})):processLoopSleep(Target_N66069) end)(erlang:get({This, runnableCanvas})).
 

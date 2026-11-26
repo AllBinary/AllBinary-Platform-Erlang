@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,14 +40,14 @@ new() ->
         ok.
 
 getType(This) ->
-        get({This, type}).
+        erlang:get({This, type}).
 
 getLink(This) ->
-        get({This, link}).
+        erlang:get({This, link}).
 
 getNumber(This) ->
-        get({This, number}).
+        erlang:get({This, number}).
 
 getTwoDimensionalConstraint(This) ->
-        get({This, constraint}).
+        erlang:get({This, constraint}).
 

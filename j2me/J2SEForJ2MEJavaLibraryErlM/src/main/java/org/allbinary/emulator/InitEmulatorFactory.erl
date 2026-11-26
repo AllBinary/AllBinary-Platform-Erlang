@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'InitEmulatorFactory':new()),
+    erlang:put({?MODULE, instance}, 'InitEmulatorFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, initEmulator}, false),
+    erlang:put({This, initEmulator}, false),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,11 +37,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('InitEmulatorFactory', instance)).
+        erlang:get(allbinary_java:static_key('InitEmulatorFactory', instance)).
 
 setInitEmulator(This, InitEmulator) when is_boolean(InitEmulator) ->
-        put({This, initEmulator}, InitEmulator).
+        erlang:put({This, initEmulator}, InitEmulator).
 
 isInitEmulator(This) ->
-        get({This, initEmulator}).
+        erlang:get({This, initEmulator}).
 

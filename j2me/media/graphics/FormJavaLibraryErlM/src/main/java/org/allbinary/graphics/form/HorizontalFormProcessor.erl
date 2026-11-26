@@ -30,17 +30,17 @@ init_fields(This) ->
 new(ScrollCurrentSelectionForm) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ScrollCurrentSelectionForm),
     This.
 
 '$init'(This, ScrollCurrentSelectionForm) ->
     'Processor':'$init'(This),
     init_fields(This),
-        put({This, scrollCurrentSelectionForm}, ScrollCurrentSelectionForm).
+        erlang:put({This, scrollCurrentSelectionForm}, ScrollCurrentSelectionForm).
 
 % throws Exception
 process(This) ->
-        (get({get({This, scrollCurrentSelectionForm}), '$class'})):processHorizontalForm(get({This, scrollCurrentSelectionForm})),
-        put({get({This, scrollCurrentSelectionForm}), processor}, 'Processor':getInstance()).
+        (fun(Target_N65734) -> (erlang:get({Target_N65734, '$class'})):processHorizontalForm(Target_N65734) end)(erlang:get({This, scrollCurrentSelectionForm})),
+        erlang:put({erlang:get({This, scrollCurrentSelectionForm}), processor}, 'Processor':getInstance()).
 

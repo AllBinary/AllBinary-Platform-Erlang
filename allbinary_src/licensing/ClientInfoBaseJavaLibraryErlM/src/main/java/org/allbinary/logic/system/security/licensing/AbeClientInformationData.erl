@@ -18,36 +18,36 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbeClientInformationData':new()),
+    erlang:put({?MODULE, instance}, 'AbeClientInformationData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'KEY'}, "KEY"),
-    put({This, 'NAME'}, "NAME"),
-    put({This, 'VERSION'}, "VERSION"),
-    put({This, 'SPECIALNAME'}, "SPECIALNAME"),
-    put({This, 'LICENSEID'}, "LICENSEID"),
-    put({This, 'LICENSE_TYPE'}, "LICENSETYPE"),
-    put({This, 'PREVIOUSLICENSEID'}, "PREVIOUSLICENSEID"),
-    put({This, 'OSNAME'}, "OSNAME"),
-    put({This, 'OSARCH'}, "OSARCH"),
-    put({This, 'OSVERSION'}, "OSVERSION"),
-    put({This, 'OS'}, "OS"),
-    put({This, 'HARDWARE'}, "HARDWARE"),
-    put({This, 'LICENSESERVERS'}, "LICENSESERVERS"),
-    put({This, 'NEWLICENSE'}, "NEWLICENSE"),
-    put({This, 'ISNEW'}, "ISNEW"),
-    put({This, 'SPECIAL'}, "SPECIAL"),
+    erlang:put({This, 'KEY'}, "KEY"),
+    erlang:put({This, 'NAME'}, "NAME"),
+    erlang:put({This, 'VERSION'}, "VERSION"),
+    erlang:put({This, 'SPECIALNAME'}, "SPECIALNAME"),
+    erlang:put({This, 'LICENSEID'}, "LICENSEID"),
+    erlang:put({This, 'LICENSE_TYPE'}, "LICENSETYPE"),
+    erlang:put({This, 'PREVIOUSLICENSEID'}, "PREVIOUSLICENSEID"),
+    erlang:put({This, 'OSNAME'}, "OSNAME"),
+    erlang:put({This, 'OSARCH'}, "OSARCH"),
+    erlang:put({This, 'OSVERSION'}, "OSVERSION"),
+    erlang:put({This, 'OS'}, "OS"),
+    erlang:put({This, 'HARDWARE'}, "HARDWARE"),
+    erlang:put({This, 'LICENSESERVERS'}, "LICENSESERVERS"),
+    erlang:put({This, 'NEWLICENSE'}, "NEWLICENSE"),
+    erlang:put({This, 'ISNEW'}, "ISNEW"),
+    erlang:put({This, 'SPECIAL'}, "SPECIAL"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbeClientInformationData', instance)).
+        erlang:get(allbinary_java:static_key('AbeClientInformationData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

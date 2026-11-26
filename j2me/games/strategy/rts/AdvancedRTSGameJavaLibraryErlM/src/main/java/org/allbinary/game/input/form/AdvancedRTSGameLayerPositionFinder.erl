@@ -25,7 +25,7 @@
 -allbinary_implements(['LayerPositionFinderInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'AdvancedRTSGameLayerPositionFinder':new()),
+    erlang:put({?MODULE, instance}, 'AdvancedRTSGameLayerPositionFinder':new()),
     ok.
 
 init_fields(This) ->
@@ -33,12 +33,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AdvancedRTSGameLayerPositionFinder', instance)).
+        erlang:get(allbinary_java:static_key('AdvancedRTSGameLayerPositionFinder', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,11 +47,11 @@ new() ->
         ok.
 
 getLayerInterface(This, GeographicMapCellPosition) ->
-        put({local, layerInterface}, (fun(Target_N65923) -> (get({Target_N65923, '$class'})):getLayerInterface(Target_N65923, GeographicMapCellPosition) end)('DropCellPositionHistory':getInstance())),
-        case (get({local, layerInterface}) =:= get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))) of
+        erlang:put({local, ?MODULE, 'N65904', layerInterface}, (fun(Target_N65923) -> (erlang:get({Target_N65923, '$class'})):getLayerInterface(Target_N65923, GeographicMapCellPosition) end)('DropCellPositionHistory':getInstance())),
+        case (erlang:get({local, ?MODULE, 'N65904', layerInterface}) =:= erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))) of
             true ->
-            put({local, layerInterface}, (fun(Target_N66026) -> (get({Target_N66026, '$class'})):getLayerInterface(Target_N66026, GeographicMapCellPosition) end)('WaypointCellPositionHistory':getInstance()));
+            erlang:put({local, ?MODULE, 'N65904', layerInterface}, (fun(Target_N66026) -> (erlang:get({Target_N66026, '$class'})):getLayerInterface(Target_N66026, GeographicMapCellPosition) end)('WaypointCellPositionHistory':getInstance()));
             false -> ok
         end,
-        get({local, layerInterface}).
+        erlang:get({local, ?MODULE, 'N65904', layerInterface}).
 

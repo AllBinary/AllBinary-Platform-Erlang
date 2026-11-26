@@ -37,8 +37,8 @@
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, basicItemData}, 'BasicItemData':getInstance()),
     allbinary_java:init_field(This, weblisketSession, undefined),
     allbinary_java:init_field(This, storeFrontInterface, undefined),
     allbinary_java:init_field(This, propertiesHashMap, undefined),
@@ -46,61 +46,61 @@ init_fields(This) ->
     allbinary_java:init_field(This, request, undefined),
     allbinary_java:init_field(This, id, undefined),
     allbinary_java:init_field(This, num, undefined),
-    put({This, 'MAX'}, 200),
+    erlang:put({This, 'MAX'}, 200),
     ok.
 
 
 new(PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
     This.
 
 '$init'(This, PropertiesHashMap, PageContext) ->
     'TagHelper':'$init'(This),
     init_fields(This),
-        put({This, propertiesHashMap}, PropertiesHashMap),
-        put({This, pageContext}, PageContext),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        StoreName = (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'StoreFrontData':getInstance(), 'NAME'})),
+        erlang:put({This, propertiesHashMap}, PropertiesHashMap),
+        erlang:put({This, pageContext}, PageContext),
+        erlang:put({This, request}, (erlang:get({PageContext, '$class'})):getRequest(PageContext)),
+        StoreName = (erlang:get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'})),
         case (StoreName =/= undefined) of
             true ->
-            put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName));
+            erlang:put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName));
             false ->
-            put({This, storeFrontInterface}, 'StoreFront':new())
+            erlang:put({This, storeFrontInterface}, 'StoreFront':new())
         end,
-        put({This, weblisketSession}, 'WeblisketSession':new(PropertiesHashMap, PageContext)),
-        (get({This, '$class'})):getFormData(This).
+        erlang:put({This, weblisketSession}, 'WeblisketSession':new(PropertiesHashMap, PageContext)),
+        (erlang:get({This, '$class'})):getFormData(This).
 
 getFormData(This) ->
-        put({This, id}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({get({This, basicItemData}), 'ID'}))),
-        put({This, num}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasketData', 'ITEMTOTALINBASKET')))).
+        erlang:put({This, id}, (fun(Target_N66983) -> (erlang:get({Target_N66983, '$class'})):getParameter(Target_N66983, erlang:get({erlang:get({This, basicItemData}), 'ID'})) end)(erlang:get({This, request}))),
+        erlang:put({This, num}, (fun(Target_N67041) -> (erlang:get({Target_N67041, '$class'})):getParameter(Target_N67041, erlang:get(allbinary_java:static_key('BasketData', 'ITEMTOTALINBASKET'))) end)(erlang:get({This, request}))).
 
 addItemToBasket(This) ->
         try
         try
-            case ((get({This, id}) =/= undefined) andalso (get({This, num}) =/= undefined)) of
+            case ((erlang:get({This, id}) =/= undefined) andalso (erlang:get({This, num}) =/= undefined)) of
                 true ->
-                Basket = (fun(Target_N67176) -> (get({Target_N67176, '$class'})):getBasket(Target_N67176) end)((get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession}))),
-                case ((fun(Target_N67226) -> (get({Target_N67226, '$class'})):getItem(Target_N67226, get({This, id})) end)((fun(Target_N67233) -> (get({Target_N67233, '$class'})):getInventoryEntityInstance(Target_N67233) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
+                Basket = (fun(Target_N67176) -> (erlang:get({Target_N67176, '$class'})):getBasket(Target_N67176) end)((fun(Target_N67183) -> (erlang:get({Target_N67183, '$class'})):getOrder(Target_N67183) end)(erlang:get({This, weblisketSession}))),
+                case ((fun(Target_N67226) -> (erlang:get({Target_N67226, '$class'})):getItem(Target_N67226, erlang:get({This, id})) end)((fun(Target_N67233) -> (erlang:get({Target_N67233, '$class'})):getInventoryEntityInstance(Target_N67233) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
                     true ->
                     throw({'$return', false});
                     false -> ok
                 end,
-                (get({Basket, '$class'})):addItem(Basket, get({This, id}), get({This, num}));
+                (erlang:get({Basket, '$class'})):addItem(Basket, erlang:get({This, id}), erlang:get({This, num}));
                 false -> ok
             end,
-            case (fun(Target_N67352) -> (get({Target_N67352, '$class'})):contains(Target_N67352, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67352) -> (erlang:get({Target_N67352, '$class'})):contains(Target_N67352, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Successfully added item to Basket", This, "addItemToBasket()");
+                (fun(Target_N67411) -> (erlang:get({Target_N67411, '$class'})):putF(Target_N67411, "Successfully added item to Basket", This, "addItemToBasket()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67483) -> (get({Target_N67483, '$class'})):contains(Target_N67483, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):contains(Target_N67483, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "addItemToBasket()", E);
+                (fun(Target_N67542) -> (erlang:get({Target_N67542, '$class'})):put(Target_N67542, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "addItemToBasket()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -110,22 +110,22 @@ addItemToBasket(This) ->
 removeItemFromBasket(This) ->
         try
         try
-            case (get({This, id}) =/= undefined) of
+            case (erlang:get({This, id}) =/= undefined) of
                 true ->
-                Basket = (fun(Target_N67720) -> (get({Target_N67720, '$class'})):getBasket(Target_N67720) end)((get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession}))),
-                (get({Basket, '$class'})):removeItem(Basket, get({This, id}));
+                Basket = (fun(Target_N67720) -> (erlang:get({Target_N67720, '$class'})):getBasket(Target_N67720) end)((fun(Target_N67727) -> (erlang:get({Target_N67727, '$class'})):getOrder(Target_N67727) end)(erlang:get({This, weblisketSession}))),
+                (erlang:get({Basket, '$class'})):removeItem(Basket, erlang:get({This, id}));
                 false -> ok
             end,
-            case (fun(Target_N67803) -> (get({Target_N67803, '$class'})):contains(Target_N67803, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67803) -> (erlang:get({Target_N67803, '$class'})):contains(Target_N67803, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Successfully removed item from Basket", This, "removeItemFromBasket()");
+                (fun(Target_N67862) -> (erlang:get({Target_N67862, '$class'})):putF(Target_N67862, "Successfully removed item from Basket", This, "removeItemFromBasket()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67934) -> (get({Target_N67934, '$class'})):contains(Target_N67934, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67934) -> (erlang:get({Target_N67934, '$class'})):contains(Target_N67934, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "removeItemFromBasket()", E);
+                (fun(Target_N67993) -> (erlang:get({Target_N67993, '$class'})):put(Target_N67993, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "removeItemFromBasket()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -135,22 +135,22 @@ removeItemFromBasket(This) ->
 adjustBasket(This) ->
         try
         try
-            Basket = (fun(Target_N68144) -> (get({Target_N68144, '$class'})):getBasket(Target_N68144) end)((get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession}))),
-            case ((get({This, id}) =/= undefined) andalso (get({This, num}) =/= undefined)) of
+            Basket = (fun(Target_N68144) -> (erlang:get({Target_N68144, '$class'})):getBasket(Target_N68144) end)((fun(Target_N68151) -> (erlang:get({Target_N68151, '$class'})):getOrder(Target_N68151) end)(erlang:get({This, weblisketSession}))),
+            case ((erlang:get({This, id}) =/= undefined) andalso (erlang:get({This, num}) =/= undefined)) of
                 true ->
-                (get({Basket, '$class'})):adjustItem(Basket, get({This, id}), get({This, num}));
+                (erlang:get({Basket, '$class'})):adjustItem(Basket, erlang:get({This, id}), erlang:get({This, num}));
                 false -> ok
             end,
-            case (fun(Target_N68286) -> (get({Target_N68286, '$class'})):contains(Target_N68286, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68286) -> (erlang:get({Target_N68286, '$class'})):contains(Target_N68286, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Successfull Adjusted Basket", This, "adjustBasket()");
+                (fun(Target_N68345) -> (erlang:get({Target_N68345, '$class'})):putF(Target_N68345, "Successfull Adjusted Basket", This, "adjustBasket()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68421) -> (get({Target_N68421, '$class'})):contains(Target_N68421, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68421) -> (erlang:get({Target_N68421, '$class'})):contains(Target_N68421, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "adjustBasket()", E);
+                (fun(Target_N68480) -> (erlang:get({Target_N68480, '$class'})):put(Target_N68480, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "adjustBasket()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})

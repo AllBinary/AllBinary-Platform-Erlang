@@ -34,7 +34,7 @@ init_fields(This) ->
 new(Collidable) when is_boolean(Collidable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),
     This.
 
@@ -45,16 +45,16 @@ new(Collidable) when is_boolean(Collidable) ->
 % throws Exception
 collide(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
         CollisionTypeFactory = 'CollisionTypeFactory':getInstance(),
-        CollisionType = (fun(Target_N65927) -> (get({Target_N65927, '$class'})):getCollisionTypeWith(Target_N65927, OwnerLayer) end)((get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)),
-        case (CollisionType =:= get({CollisionTypeFactory, 'PICKUP'})) of
+        CollisionType = (fun(Target_N65927) -> (erlang:get({Target_N65927, '$class'})):getCollisionTypeWith(Target_N65927, OwnerLayer) end)((erlang:get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)),
+        case (CollisionType =:= erlang:get({CollisionTypeFactory, 'PICKUP'})) of
             true ->
             CollidableDestroyableDamageableLayer = OwnerLayer,
-            (fun(Target_N66117) -> (get({Target_N66117, '$class'})):doPickupLayer(Target_N66117, CollidableInterfaceCompositeInterface) end)((get({CollidableDestroyableDamageableLayer, '$class'})):getPickupBehavior(CollidableDestroyableDamageableLayer));
+            (fun(Target_N66117) -> (erlang:get({Target_N66117, '$class'})):doPickupLayer(Target_N66117, CollidableInterfaceCompositeInterface) end)((erlang:get({CollidableDestroyableDamageableLayer, '$class'})):getPickupBehavior(CollidableDestroyableDamageableLayer));
             false ->
             'CollidableDestroyableDamageableBehavior':collide(This, OwnerLayer, CollidableInterfaceCompositeInterface)
         end.
 
 % throws Exception
 collideInterface(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        'ForcedLogUtil':log(get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This).
+        'ForcedLogUtil':log(erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This).
 

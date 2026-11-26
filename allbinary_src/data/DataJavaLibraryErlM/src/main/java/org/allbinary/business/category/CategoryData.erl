@@ -19,30 +19,30 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CategoryData':new()),
+    erlang:put({?MODULE, instance}, 'CategoryData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'PARENT'}, "CATEGORY_PARENT"),
-    put({This, 'NAME'}, "CATEGORY_NAME"),
-    put({This, 'PATH'}, "CATEGORY_PATH"),
-    put({This, 'LABEL'}, "CATEGORY_LABEL"),
-    put({This, 'VIEW'}, "CATEGORY_VIEW_CATEGORY"),
-    put({This, 'LEVEL'}, "CATEGORY_LEVEL"),
-    put({This, 'REQUEST'}, "request"),
-    put({This, 'ROOTCATEGORY'}, "Category"),
-    put({This, 'UNCRYPTED_EXTENSION'}, get({'CommonDataFileStrings':getInstance(), 'UNCRYPTED_EXTENSION'})),
-    put({This, 'ENCRYPTED_EXTENSION'}, get({'CommonDataFileStrings':getInstance(), 'ENCRYPTED_EXTENSION'})),
+    erlang:put({This, 'PARENT'}, "CATEGORY_PARENT"),
+    erlang:put({This, 'NAME'}, "CATEGORY_NAME"),
+    erlang:put({This, 'PATH'}, "CATEGORY_PATH"),
+    erlang:put({This, 'LABEL'}, "CATEGORY_LABEL"),
+    erlang:put({This, 'VIEW'}, "CATEGORY_VIEW_CATEGORY"),
+    erlang:put({This, 'LEVEL'}, "CATEGORY_LEVEL"),
+    erlang:put({This, 'REQUEST'}, "request"),
+    erlang:put({This, 'ROOTCATEGORY'}, "Category"),
+    erlang:put({This, 'UNCRYPTED_EXTENSION'}, erlang:get({'CommonDataFileStrings':getInstance(), 'UNCRYPTED_EXTENSION'})),
+    erlang:put({This, 'ENCRYPTED_EXTENSION'}, erlang:get({'CommonDataFileStrings':getInstance(), 'ENCRYPTED_EXTENSION'})),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CategoryData', instance)).
+        erlang:get(allbinary_java:static_key('CategoryData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

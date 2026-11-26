@@ -28,23 +28,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'VectorRotationGenerator':new()),
+    erlang:put({?MODULE, instance}, 'VectorRotationGenerator':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, vectorAnimationUtil}, 'VectorAnimationUtil':getInstance()),
-    put({This, angleFactory}, 'AngleFactory':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, vectorAnimationUtil}, 'VectorAnimationUtil':getInstance()),
+    erlang:put({This, angleFactory}, 'AngleFactory':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('VectorRotationGenerator', instance)).
+        erlang:get(allbinary_java:static_key('VectorRotationGenerator', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -53,41 +53,41 @@ new() ->
         ok.
 
 getInstance(This, VectorRotationInfo) ->
-        (get({This, '$class'})):getInstanceFrames(This, (get({VectorRotationInfo, '$class'})):getWidth(VectorRotationInfo), (get({VectorRotationInfo, '$class'})):getHeight(VectorRotationInfo), (get({VectorRotationInfo, '$class'})):getPoints(VectorRotationInfo), (get({VectorRotationInfo, '$class'})):getTotalFrames(VectorRotationInfo)).
+        (erlang:get({This, '$class'})):getInstanceFrames(This, (erlang:get({VectorRotationInfo, '$class'})):getWidth(VectorRotationInfo), (erlang:get({VectorRotationInfo, '$class'})):getHeight(VectorRotationInfo), (erlang:get({VectorRotationInfo, '$class'})):getPoints(VectorRotationInfo), (erlang:get({VectorRotationInfo, '$class'})):getTotalFrames(VectorRotationInfo)).
 
 getInstanceFrames(This, Width, Height, Points, Frames) when is_integer(Width), is_integer(Height), (is_tuple(Points) orelse Points =:= undefined), is_integer(Frames) ->
         try
         try
-            TotalAngle = get({get({This, angleFactory}), 'TOTAL_ANGLE'}),
+            TotalAngle = erlang:get({erlang:get({This, angleFactory}), 'TOTAL_ANGLE'}),
             AngleIncrement = (TotalAngle div Frames),
             PointsBasicArrayList = 'BasicArrayListS':new((TotalAngle div AngleIncrement)),
             PointBasicArrayList = 'BasicArrayListS':new(array:size(Points)),
             PointFactory = 'PointFactory':getInstance(),
             Size = array:size(Points),
             lists:foreach(fun(Index) ->
-                (get({PointBasicArrayList, '$class'})):add(PointBasicArrayList, (get({PointFactory, '$class'})):createXY(PointFactory, array:get(0, array:get(Index, Points)), array:get(1, array:get(Index, Points))))
+                (erlang:get({PointBasicArrayList, '$class'})):add(PointBasicArrayList, (erlang:get({PointFactory, '$class'})):createXY(PointFactory, array:get(0, array:get(Index, Points)), array:get(1, array:get(Index, Points))))
             end, lists:seq(0, Size - 1)),
-            put({local, index}, 0),
-            (fun Loop() -> case (get({local, index}) < TotalAngle) of true ->
-                (get({PointsBasicArrayList, '$class'})):add(PointsBasicArrayList, (get({This, '$class'})):getListAtAngle(This, Width, Height, PointBasicArrayList, (get({get({This, angleFactory}), '$class'})):getAt(get({This, angleFactory}), get({local, index})))),
-                put({local, index}, (get({local, index}) + AngleIncrement)),
+            erlang:put({local, ?MODULE, 'N66269', index}, 0),
+            (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66269', index}) < TotalAngle) of true ->
+                (erlang:get({PointsBasicArrayList, '$class'})):add(PointsBasicArrayList, (erlang:get({This, '$class'})):getListAtAngle(This, Width, Height, PointBasicArrayList, (fun(Target_N66841) -> (erlang:get({Target_N66841, '$class'})):getAt(Target_N66841, erlang:get({local, ?MODULE, 'N66269', index})) end)(erlang:get({This, angleFactory})))),
+                erlang:put({local, ?MODULE, 'N66269', index}, (erlang:get({local, ?MODULE, 'N66269', index}) + AngleIncrement)),
                 Loop();
             false -> ok end end)(),
-            NewPoints = (get({get({This, vectorAnimationUtil}), '$class'})):toAnimationArrayFromListOfPointListWithPointsPerFrame(get({This, vectorAnimationUtil}), PointsBasicArrayList, (get({PointBasicArrayList, '$class'})):size(PointBasicArrayList)),
+            NewPoints = (fun(Target_N66936) -> (erlang:get({Target_N66936, '$class'})):toAnimationArrayFromListOfPointListWithPointsPerFrame(Target_N66936, PointsBasicArrayList, (erlang:get({PointBasicArrayList, '$class'})):size(PointBasicArrayList)) end)(erlang:get({This, vectorAnimationUtil})),
             throw({'$return', NewPoints})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E),
-            throw({'$return', get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})})
+            (fun(Target_N67090) -> (erlang:get({Target_N67090, '$class'})):put(Target_N67090, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil})),
+            throw({'$return', erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getListAtAngle(This, Width, Height, PointBasicArrayList, Angle) when is_integer(Width), is_integer(Height) ->
         GraphicsPipe = 'BasicGraphicsPipeline':new(PointBasicArrayList),
-        (get({GraphicsPipe, '$class'})):createMatrix(GraphicsPipe),
-        (get({GraphicsPipe, '$class'})):translate(GraphicsPipe, (-(Width bsr 1)), (-(Height bsr 1))),
-        (get({GraphicsPipe, '$class'})):rotateToAngle(GraphicsPipe, Angle),
-        (get({GraphicsPipe, '$class'})):translate(GraphicsPipe, ((Width bsr 1)), ((Height bsr 1))),
-        (get({GraphicsPipe, '$class'})):getMatrix(GraphicsPipe).
+        (erlang:get({GraphicsPipe, '$class'})):createMatrix(GraphicsPipe),
+        (erlang:get({GraphicsPipe, '$class'})):translate(GraphicsPipe, (-(Width bsr 1)), (-(Height bsr 1))),
+        (erlang:get({GraphicsPipe, '$class'})):rotateToAngle(GraphicsPipe, Angle),
+        (erlang:get({GraphicsPipe, '$class'})):translate(GraphicsPipe, ((Width bsr 1)), ((Height bsr 1))),
+        (erlang:get({GraphicsPipe, '$class'})):getMatrix(GraphicsPipe).
 

@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,8 +46,8 @@ getInstance(FormLabel, Items) when (is_list(FormLabel) orelse FormLabel =:= unde
         BasicColorFactory = 'BasicColorFactory':getInstance(),
         TouchButtonLocationHelper = 'TouchButtonLocationHelper':new(),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        MenuX = (get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) + (get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper)),
-        Width = ((get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - ((MenuX * 2))),
-        MenuRectangle = 'Rectangle':new((fun(Target_N66224) -> (get({Target_N66224, '$class'})):createXY(Target_N66224, MenuX, 16) end)('PointFactory':getInstance()), Width, get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'})),
-        'MultipleScrollSelectionHorizontalForm':createForm(FormLabel, Items, MenuRectangle, get({'FormTypeFactory':getInstance(), 'HORIZONTAL_FORM'}), 0, get({BasicColorFactory, 'BLACK'}), get({BasicColorFactory, 'WHITE'})).
+        MenuX = (erlang:get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) + (erlang:get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper)),
+        Width = ((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - ((MenuX * 2))),
+        MenuRectangle = 'Rectangle':new((fun(Target_N66224) -> (erlang:get({Target_N66224, '$class'})):createXY(Target_N66224, MenuX, 16) end)('PointFactory':getInstance()), Width, erlang:get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'})),
+        'MultipleScrollSelectionHorizontalForm':createForm(FormLabel, Items, MenuRectangle, erlang:get({'FormTypeFactory':getInstance(), 'HORIZONTAL_FORM'}), 0, erlang:get({BasicColorFactory, 'BLACK'}), erlang:get({BasicColorFactory, 'WHITE'})).
 

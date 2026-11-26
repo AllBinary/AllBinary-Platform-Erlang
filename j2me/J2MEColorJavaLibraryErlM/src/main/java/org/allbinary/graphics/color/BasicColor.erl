@@ -39,73 +39,73 @@ init_fields(This) ->
 new(AlphaValue, Value, Name) when is_integer(AlphaValue), is_integer(Value), (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AlphaValue, Value, Name),
     This.
 
 '$init'(This, AlphaValue, Value, Name) when is_integer(AlphaValue), is_integer(Value), (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name),
-        put({local, tempValue}, 0),
+        erlang:put({This, name}, Name),
+        erlang:put({local, ?MODULE, 'N66045', tempValue}, 0),
         BasicColorUtil = 'BasicColorUtil':getInstance(),
-        case get({BasicColorUtil, isAlpha}) of
+        case erlang:get({BasicColorUtil, isAlpha}) of
             true ->
-            case get({BasicColorUtil, ffOpaque}) of
+            case erlang:get({BasicColorUtil, ffOpaque}) of
                 true ->
-                put({local, tempValue}, (AlphaValue bor Value));
+                erlang:put({local, ?MODULE, 'N66045', tempValue}, (AlphaValue bor Value));
                 false ->
-                put({local, tempValue}, (16#00000000 bor Value))
+                erlang:put({local, ?MODULE, 'N66045', tempValue}, (16#00000000 bor Value))
             end;
             false ->
-            put({local, tempValue}, Value)
+            erlang:put({local, ?MODULE, 'N66045', tempValue}, Value)
         end,
-        AlphaInt = ((((get({local, tempValue}) bsr 24)) band 255)),
-        put({This, alpha}, AlphaInt),
-        put({This, alphaComponent}, ((float(AlphaInt)) / 255.0)),
-        RedInt = ((((get({local, tempValue}) bsr 16)) band 255)),
-        put({This, red}, RedInt),
-        put({This, redComponent}, ((float(RedInt)) / 255.0)),
-        GreenInt = ((((get({local, tempValue}) bsr 8)) band 255)),
-        put({This, green}, GreenInt),
-        put({This, greenComponent}, ((float(GreenInt)) / 255.0)),
-        BlueInt = (((get({local, tempValue})) band 255)),
-        put({This, blue}, BlueInt),
-        put({This, blueComponent}, ((float(BlueInt)) / 255.0)),
-        put({This, value}, get({local, tempValue})).
+        AlphaInt = ((((erlang:get({local, ?MODULE, 'N66045', tempValue}) bsr 24)) band 255)),
+        erlang:put({This, alpha}, AlphaInt),
+        erlang:put({This, alphaComponent}, ((float(AlphaInt)) / 255.0)),
+        RedInt = ((((erlang:get({local, ?MODULE, 'N66045', tempValue}) bsr 16)) band 255)),
+        erlang:put({This, red}, RedInt),
+        erlang:put({This, redComponent}, ((float(RedInt)) / 255.0)),
+        GreenInt = ((((erlang:get({local, ?MODULE, 'N66045', tempValue}) bsr 8)) band 255)),
+        erlang:put({This, green}, GreenInt),
+        erlang:put({This, greenComponent}, ((float(GreenInt)) / 255.0)),
+        BlueInt = (((erlang:get({local, ?MODULE, 'N66045', tempValue})) band 255)),
+        erlang:put({This, blue}, BlueInt),
+        erlang:put({This, blueComponent}, ((float(BlueInt)) / 255.0)),
+        erlang:put({This, value}, erlang:get({local, ?MODULE, 'N66045', tempValue})).
 
 intValue(This) ->
-        get({This, value}).
+        erlang:get({This, value}).
 
 toInt(This) ->
-        get({This, value}).
+        erlang:get({This, value}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "BasicColor: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Alpha: "),
-        (get({StringBuffer, '$class'})):appendshort(StringBuffer, get({This, alpha})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Red: "),
-        (get({StringBuffer, '$class'})):appendshort(StringBuffer, get({This, red})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Green: "),
-        (get({StringBuffer, '$class'})):appendshort(StringBuffer, get({This, green})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Blue: "),
-        (get({StringBuffer, '$class'})):appendshort(StringBuffer, get({This, blue})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Value: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, value})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "BasicColor: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Alpha: "),
+        (erlang:get({StringBuffer, '$class'})):appendshort(StringBuffer, erlang:get({This, alpha})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Red: "),
+        (erlang:get({StringBuffer, '$class'})):appendshort(StringBuffer, erlang:get({This, red})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Green: "),
+        (erlang:get({StringBuffer, '$class'})):appendshort(StringBuffer, erlang:get({This, green})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Blue: "),
+        (erlang:get({StringBuffer, '$class'})):appendshort(StringBuffer, erlang:get({This, blue})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Value: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, value})),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getRedComponent(This) ->
-        get({This, redComponent}).
+        erlang:get({This, redComponent}).
 
 getGreenComponent(This) ->
-        get({This, greenComponent}).
+        erlang:get({This, greenComponent}).
 
 getBlueComponent(This) ->
-        get({This, blueComponent}).
+        erlang:get({This, blueComponent}).
 
 getAlphaComponent(This) ->
-        get({This, alphaComponent}).
+        erlang:get({This, alphaComponent}).
 

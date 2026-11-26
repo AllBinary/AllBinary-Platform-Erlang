@@ -25,18 +25,18 @@ init_fields(This) ->
 new(CacheType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CacheType),
     This.
 
 '$init'(This, CacheType) ->
     init_fields(This),
-        put({This, cacheType}, CacheType).
+        erlang:put({This, cacheType}, CacheType).
 
 getCacheType(This) ->
-        get({This, cacheType}).
+        erlang:get({This, cacheType}).
 
 toString(This) ->
         POOL_TYPE = "PoolType: ",
-        allbinary_java:string_concat([POOL_TYPE, (fun(Target_N65795) -> (get({Target_N65795, '$class'})):toString(Target_N65795) end)((get({This, '$class'})):getCacheType(This))]).
+        allbinary_java:string_concat([POOL_TYPE, (fun(Target_N65795) -> (erlang:get({Target_N65795, '$class'})):toString(Target_N65795) end)((erlang:get({This, '$class'})):getCacheType(This))]).
 

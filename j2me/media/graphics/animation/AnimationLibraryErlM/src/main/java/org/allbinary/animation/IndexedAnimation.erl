@@ -27,8 +27,8 @@
     apply('Animation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, animationBehaviorP, undefined),
     ok.
 
@@ -36,21 +36,21 @@ init_fields(This) ->
 new(AnimationBehavior) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationBehavior),
     This.
 
 '$init'(This, AnimationBehavior) ->
     'Animation':'$init'(This),
     init_fields(This),
-        put({This, animationBehaviorP}, AnimationBehavior).
+        erlang:put({This, animationBehaviorP}, AnimationBehavior).
 
 getAnimationBehavior(This) ->
-        get({This, animationBehaviorP}).
+        erlang:get({This, animationBehaviorP}).
 
 reset(This) ->
-        (get({get({This, animationBehaviorP}), '$class'})):reset(get({This, animationBehaviorP})),
-        (get({This, '$class'})):setFrame(This, 0).
+        (fun(Target_N65965) -> (erlang:get({Target_N65965, '$class'})):reset(Target_N65965) end)(erlang:get({This, animationBehaviorP})),
+        (erlang:get({This, '$class'})):setFrame(This, 0).
 
 setFrame(This, Index) when is_integer(Index) ->
         ok;
@@ -62,7 +62,7 @@ getFrame(This) ->
 
 % throws Exception
 getAnimationSize(This) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 getSize(This) ->
         0.
@@ -72,7 +72,7 @@ previousFrame(This) ->
 
 isLastFrame(This) ->
         try
-        case ((get({This, '$class'})):getFrame(This) =:= ((get({This, '$class'})):getSize(This) - 1)) of
+        case ((erlang:get({This, '$class'})):getFrame(This) =:= ((erlang:get({This, '$class'})):getSize(This) - 1)) of
             true ->
             throw({'$return', true});
             false ->
@@ -89,9 +89,9 @@ getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 setState(This, IndexedAnimation) ->
-        (get({This, '$class'})):setFrame(This, (get({IndexedAnimation, '$class'})):getFrame(IndexedAnimation)),
-        (get({This, '$class'})):setDx(This, (get({IndexedAnimation, '$class'})):getDx(IndexedAnimation)),
-        (get({This, '$class'})):setDy(This, (get({IndexedAnimation, '$class'})):getDy(IndexedAnimation)).
+        (erlang:get({This, '$class'})):setFrame(This, (erlang:get({IndexedAnimation, '$class'})):getFrame(IndexedAnimation)),
+        (erlang:get({This, '$class'})):setDx(This, (erlang:get({IndexedAnimation, '$class'})):getDx(IndexedAnimation)),
+        (erlang:get({This, '$class'})):setDy(This, (erlang:get({IndexedAnimation, '$class'})):getDy(IndexedAnimation)).
 
 getWidth(This) ->
         0.

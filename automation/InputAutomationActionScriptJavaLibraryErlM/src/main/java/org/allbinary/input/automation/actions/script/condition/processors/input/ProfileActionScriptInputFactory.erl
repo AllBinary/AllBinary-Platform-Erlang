@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,17 +36,17 @@ new() ->
 
 % throws Exception
 getInstance(Node) ->
-        put({local, profileActionScriptInputInterface}, undefined),
-        case ('DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('KeyboardActionScriptInputData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
+        erlang:put({local, ?MODULE, 'N65686', profileActionScriptInputInterface}, undefined),
+        case ('DomSearchHelper':getNodeNoThrow(erlang:get(allbinary_java:static_key('KeyboardActionScriptInputData', 'NAME')), (erlang:get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
             true ->
-            put({local, profileActionScriptInputInterface}, 'KeyboardActionScriptInput':new(Node));
+            erlang:put({local, ?MODULE, 'N65686', profileActionScriptInputInterface}, 'KeyboardActionScriptInput':new(Node));
             false ->
-            case ('DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('MouseActionScriptInputData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
+            case ('DomSearchHelper':getNodeNoThrow(erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'NAME')), (erlang:get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
             true ->
-            put({local, profileActionScriptInputInterface}, 'MouseActionScriptInput':new(Node));
+            erlang:put({local, ?MODULE, 'N65686', profileActionScriptInputInterface}, 'MouseActionScriptInput':new(Node));
             false ->
             erlang:error({'Exception', "No Such ActionScript Input"})
         end
         end,
-        get({local, profileActionScriptInputInterface}).
+        erlang:get({local, ?MODULE, 'N65686', profileActionScriptInputInterface}).
 

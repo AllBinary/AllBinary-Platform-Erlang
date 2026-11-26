@@ -22,23 +22,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbPathData':new()),
+    erlang:put({?MODULE, instance}, 'AbPathData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EXTENSION_SEP'}, get({'CommonSeps':getInstance(), 'PERIOD'})),
-    put({This, 'SEPARATORCHAR'}, $/),
-    put({This, 'SEPARATOR'}, get({'CommonSeps':getInstance(), 'FORWARD_SLASH'})),
+    erlang:put({This, 'EXTENSION_SEP'}, erlang:get({'CommonSeps':getInstance(), 'PERIOD'})),
+    erlang:put({This, 'SEPARATORCHAR'}, $/),
+    erlang:put({This, 'SEPARATOR'}, erlang:get({'CommonSeps':getInstance(), 'FORWARD_SLASH'})),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbPathData', instance)).
+        erlang:get(allbinary_java:static_key('AbPathData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,8 +48,8 @@ new() ->
 
 getExtensionIndex(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         try
-        IndexOfFileExtensionDelmiter = allbinary_java:last_index_of(FilePath, get({This, 'EXTENSION_SEP'})),
-        IndexOfLatDelimiter = allbinary_java:last_index_of(FilePath, get({This, 'SEPARATORCHAR'})),
+        IndexOfFileExtensionDelmiter = allbinary_java:last_index_of(FilePath, erlang:get({This, 'EXTENSION_SEP'})),
+        IndexOfLatDelimiter = allbinary_java:last_index_of(FilePath, erlang:get({This, 'SEPARATORCHAR'})),
         case (IndexOfFileExtensionDelmiter < 0) of
             true ->
             throw({'$return', (-1)});
@@ -64,66 +64,66 @@ getExtensionIndex(This, FilePath) when (is_list(FilePath) orelse FilePath =:= un
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getExtensionWithDot(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        IndexOfFileExtensionDelmiter = (get({This, '$class'})):getExtensionIndex(This, FilePath),
-        put({local, extension}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        IndexOfFileExtensionDelmiter = (erlang:get({This, '$class'})):getExtensionIndex(This, FilePath),
+        erlang:put({local, ?MODULE, 'N66271', extension}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         case (IndexOfFileExtensionDelmiter >= 0) of
             true ->
-            put({local, extension}, string:slice(FilePath, IndexOfFileExtensionDelmiter));
+            erlang:put({local, ?MODULE, 'N66271', extension}, string:slice(FilePath, IndexOfFileExtensionDelmiter));
             false -> ok
         end,
-        get({local, extension}).
+        erlang:get({local, ?MODULE, 'N66271', extension}).
 
 getExtension(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        IndexOfFileExtensionDelmiter = (get({This, '$class'})):getExtensionIndex(This, FilePath),
-        put({local, extension}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        IndexOfFileExtensionDelmiter = (erlang:get({This, '$class'})):getExtensionIndex(This, FilePath),
+        erlang:put({local, ?MODULE, 'N66515', extension}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         case (IndexOfFileExtensionDelmiter >= 0) of
             true ->
-            put({local, extension}, string:slice(FilePath, (IndexOfFileExtensionDelmiter + 1)));
+            erlang:put({local, ?MODULE, 'N66515', extension}, string:slice(FilePath, (IndexOfFileExtensionDelmiter + 1)));
             false -> ok
         end,
-        get({local, extension}).
+        erlang:get({local, ?MODULE, 'N66515', extension}).
 
 getNameFromPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
-        put({local, endIndex}, allbinary_java:last_index_of(Path, get({This, 'SEPARATORCHAR'}))),
-        case (get({local, endIndex}) < 0) of
+        erlang:put({local, ?MODULE, 'N66785', endIndex}, allbinary_java:last_index_of(Path, erlang:get({This, 'SEPARATORCHAR'}))),
+        case (erlang:get({local, ?MODULE, 'N66785', endIndex}) < 0) of
             true ->
-            put({local, endIndex}, allbinary_java:last_index_of(Path, get({'FilePathData':getInstance(), 'SEPARATORCHAR'})));
+            erlang:put({local, ?MODULE, 'N66785', endIndex}, allbinary_java:last_index_of(Path, erlang:get({'FilePathData':getInstance(), 'SEPARATORCHAR'})));
             false -> ok
         end,
-        case (get({local, endIndex}) < 0) of
+        case (erlang:get({local, ?MODULE, 'N66785', endIndex}) < 0) of
             true ->
             throw({'$return', Path});
             false -> ok
         end,
-        case (string:length(Path) =:= (get({local, endIndex}) + 1)) of
+        case (string:length(Path) =:= (erlang:get({local, ?MODULE, 'N66785', endIndex}) + 1)) of
             true ->
-            put({local, categoryName}, string:slice(Path, 0, (get({local, endIndex})) - (0))),
-            throw({'$return', (get({This, '$class'})):getNameFromPath(This, get({local, categoryName}))});
+            erlang:put({local, ?MODULE, 'N66785', categoryName}, string:slice(Path, 0, (erlang:get({local, ?MODULE, 'N66785', endIndex})) - (0))),
+            throw({'$return', (erlang:get({This, '$class'})):getNameFromPath(This, erlang:get({local, ?MODULE, 'N66785', categoryName}))});
             false ->
-            put({local, categoryName}, string:slice(Path, (get({local, endIndex}) + 1))),
-            throw({'$return', get({local, categoryName})})
+            erlang:put({local, ?MODULE, 'N66785', categoryName}, string:slice(Path, (erlang:get({local, ?MODULE, 'N66785', endIndex}) + 1))),
+            throw({'$return', erlang:get({local, ?MODULE, 'N66785', categoryName})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 removeNameFromPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
-        put({local, endIndex}, allbinary_java:last_index_of(Path, get({This, 'SEPARATORCHAR'}))),
-        case (get({local, endIndex}) < 0) of
+        erlang:put({local, ?MODULE, 'N67242', endIndex}, allbinary_java:last_index_of(Path, erlang:get({This, 'SEPARATORCHAR'}))),
+        case (erlang:get({local, ?MODULE, 'N67242', endIndex}) < 0) of
             true ->
-            put({local, endIndex}, allbinary_java:last_index_of(Path, get({'FilePathData':getInstance(), 'SEPARATORCHAR'})));
+            erlang:put({local, ?MODULE, 'N67242', endIndex}, allbinary_java:last_index_of(Path, erlang:get({'FilePathData':getInstance(), 'SEPARATORCHAR'})));
             false -> ok
         end,
-        case (get({local, endIndex}) < 0) of
+        case (erlang:get({local, ?MODULE, 'N67242', endIndex}) < 0) of
             true ->
-            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})});
+            throw({'$return', erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})});
             false -> ok
         end,
-        case (string:length(Path) =:= (get({local, endIndex}) + 1)) of
+        case (string:length(Path) =:= (erlang:get({local, ?MODULE, 'N67242', endIndex}) + 1)) of
             true ->
-            throw({'$return', (get({This, '$class'})):removeNameFromPath(This, string:slice(Path, 0, ((get({local, endIndex}) - 1)) - (0)))});
+            throw({'$return', (erlang:get({This, '$class'})):removeNameFromPath(This, string:slice(Path, 0, ((erlang:get({local, ?MODULE, 'N67242', endIndex}) - 1)) - (0)))});
             false ->
-            PathWithoutName = string:slice(Path, 0, (get({local, endIndex})) - (0)),
+            PathWithoutName = string:slice(Path, 0, (erlang:get({local, ?MODULE, 'N67242', endIndex})) - (0)),
             throw({'$return', PathWithoutName})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

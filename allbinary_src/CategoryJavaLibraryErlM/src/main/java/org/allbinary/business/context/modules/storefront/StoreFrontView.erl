@@ -30,7 +30,7 @@
 -allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, storeFrontInterface, undefined),
     ok.
 
@@ -38,29 +38,29 @@ init_fields(This) ->
 new(StoreFrontInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface),
     This.
 
 '$init'(This, StoreFrontInterface) ->
     init_fields(This),
-        case (fun(Target_N66030) -> (get({Target_N66030, '$class'})):contains(Target_N66030, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66030) -> (erlang:get({Target_N66030, '$class'})):contains(Target_N66030, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Constructing: StoreFrontView for: ", (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)]), This, get({CommonStrings, 'GET_INSTANCE'}));
+            (fun(Target_N66139) -> (erlang:get({Target_N66139, '$class'})):putF(Target_N66139, allbinary_java:string_concat(["Constructing: StoreFrontView for: ", (erlang:get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)]), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, storeFrontInterface}, StoreFrontInterface).
+        erlang:put({This, storeFrontInterface}, StoreFrontInterface).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        HashMap = (get({get({This, storeFrontInterface}), '$class'})):toHashMap(get({This, storeFrontInterface})),
+        HashMap = (fun(Target_N66290) -> (erlang:get({Target_N66290, '$class'})):toHashMap(Target_N66290) end)(erlang:get({This, storeFrontInterface})),
         StoreFrontData = 'StoreFrontData':getInstance(),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontData, 'CURRENTHOMEHOSTNAME'}), (get({get({This, storeFrontInterface}), '$class'})):getCurrentHomeHostName(get({This, storeFrontInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontData, 'CURRENTHOMEHOSTNAMEPATH'}), (get({get({This, storeFrontInterface}), '$class'})):getCurrentHomeHostNamePath(get({This, storeFrontInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontData, 'CURRENTHOSTNAME'}), (get({get({This, storeFrontInterface}), '$class'})):getCurrentHostName(get({This, storeFrontInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontData, 'CURRENTHOSTNAMEPATH'}), (get({get({This, storeFrontInterface}), '$class'})):getCurrentHostNamePath(get({This, storeFrontInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('BasketData', 'NAME')), (get({get({This, storeFrontInterface}), '$class'})):getBasketName(get({This, storeFrontInterface}))),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({StoreFrontData, 'NAME'}), HashMap),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({StoreFrontData, 'CURRENTHOMEHOSTNAME'}), (fun(Target_N66404) -> (erlang:get({Target_N66404, '$class'})):getCurrentHomeHostName(Target_N66404) end)(erlang:get({This, storeFrontInterface}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({StoreFrontData, 'CURRENTHOMEHOSTNAMEPATH'}), (fun(Target_N66462) -> (erlang:get({Target_N66462, '$class'})):getCurrentHomeHostNamePath(Target_N66462) end)(erlang:get({This, storeFrontInterface}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({StoreFrontData, 'CURRENTHOSTNAME'}), (fun(Target_N66520) -> (erlang:get({Target_N66520, '$class'})):getCurrentHostName(Target_N66520) end)(erlang:get({This, storeFrontInterface}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({StoreFrontData, 'CURRENTHOSTNAMEPATH'}), (fun(Target_N66578) -> (erlang:get({Target_N66578, '$class'})):getCurrentHostNamePath(Target_N66578) end)(erlang:get({This, storeFrontInterface}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('BasketData', 'NAME')), (fun(Target_N66636) -> (erlang:get({Target_N66636, '$class'})):getBasketName(Target_N66636) end)(erlang:get({This, storeFrontInterface}))),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get({StoreFrontData, 'NAME'}), HashMap),
         Node.
 

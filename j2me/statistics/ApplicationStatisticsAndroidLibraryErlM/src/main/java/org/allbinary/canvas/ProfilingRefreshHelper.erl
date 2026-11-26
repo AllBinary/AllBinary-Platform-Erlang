@@ -24,11 +24,11 @@
     apply('AndroidGameStatistics', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'ProfilingRefreshHelper':new()),
+    erlang:put({?MODULE, instance}, 'ProfilingRefreshHelper':new()),
     ok.
 
 init_fields(This) ->
-    put({This, firstTime}, true),
+    erlang:put({This, firstTime}, true),
     allbinary_java:init_field(This, bestFrameProcessingTime, 0),
     allbinary_java:init_field(This, worstFrameProcessingTime, 0),
     allbinary_java:init_field(This, frameProcessingTimeElapsed, 0),
@@ -36,12 +36,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ProfilingRefreshHelper', instance)).
+        erlang:get(allbinary_java:static_key('ProfilingRefreshHelper', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,29 +52,29 @@ new() ->
 
 initView(This, View) ->
         'AndroidGameStatistics':initView(This, View),
-        put({This, frameProcessingTimeElapsed}, (fun(Target_N65925) -> (get({Target_N65925, '$class'})):getStartTime(Target_N65925) end)((get({This, '$class'})):getTimeDelayHelper(This))),
-        put({This, bestFrameProcessingTime}, 'Integer':'MAX_VALUE'()),
-        put({This, worstFrameProcessingTime}, 0).
+        erlang:put({This, frameProcessingTimeElapsed}, (fun(Target_N65925) -> (erlang:get({Target_N65925, '$class'})):getStartTime(Target_N65925) end)((erlang:get({This, '$class'})):getTimeDelayHelper(This))),
+        erlang:put({This, bestFrameProcessingTime}, 'Integer':'MAX_VALUE'()),
+        erlang:put({This, worstFrameProcessingTime}, 0).
 
 nextFrame(This) ->
-        put({This, frameProcessingTimeElapsed}, (erlang:system_time(millisecond) - get({This, frameProcessingTimeElapsed}))),
-        case (get({This, firstTime}) =/= true) of
+        erlang:put({This, frameProcessingTimeElapsed}, (erlang:system_time(millisecond) - erlang:get({This, frameProcessingTimeElapsed}))),
+        case (erlang:get({This, firstTime}) =/= true) of
             true ->
-            case (get({This, frameProcessingTimeElapsed}) > get({This, worstFrameProcessingTime})) of
+            case (erlang:get({This, frameProcessingTimeElapsed}) > erlang:get({This, worstFrameProcessingTime})) of
                 true ->
-                put({This, worstFrameProcessingTime}, get({This, frameProcessingTimeElapsed}));
+                erlang:put({This, worstFrameProcessingTime}, erlang:get({This, frameProcessingTimeElapsed}));
                 false -> ok
             end,
-            case (get({This, frameProcessingTimeElapsed}) < get({This, bestFrameProcessingTime})) of
+            case (erlang:get({This, frameProcessingTimeElapsed}) < erlang:get({This, bestFrameProcessingTime})) of
                 true ->
-                put({This, bestFrameProcessingTime}, get({This, frameProcessingTimeElapsed}));
+                erlang:put({This, bestFrameProcessingTime}, erlang:get({This, frameProcessingTimeElapsed}));
                 false -> ok
             end;
             false ->
-            put({This, firstTime}, false)
+            erlang:put({This, firstTime}, false)
         end,
         'AndroidGameStatistics':nextFrame(This).
 
 toString(This) ->
-        (fun(Target_N66378) -> (get({Target_N66378, '$class'})):toString(Target_N66378) end)((fun(Target_N66385) -> (get({Target_N66385, '$class'})):appendint(Target_N66385, get({This, bestFrameProcessingTime})) end)((fun(Target_N66392) -> (get({Target_N66392, '$class'})):append(Target_N66392, " Best: ") end)((fun(Target_N66399) -> (get({Target_N66399, '$class'})):appendint(Target_N66399, get({This, worstFrameProcessingTime})) end)((fun(Target_N66406) -> (get({Target_N66406, '$class'})):append(Target_N66406, " Worst: ") end)((fun(Target_N66413) -> (get({Target_N66413, '$class'})):append(Target_N66413, 'AndroidGameStatistics':toString(This)) end)('StringMaker':new())))))).
+        (fun(Target_N66378) -> (erlang:get({Target_N66378, '$class'})):toString(Target_N66378) end)((fun(Target_N66385) -> (erlang:get({Target_N66385, '$class'})):appendint(Target_N66385, erlang:get({This, bestFrameProcessingTime})) end)((fun(Target_N66392) -> (erlang:get({Target_N66392, '$class'})):append(Target_N66392, " Best: ") end)((fun(Target_N66399) -> (erlang:get({Target_N66399, '$class'})):appendint(Target_N66399, erlang:get({This, worstFrameProcessingTime})) end)((fun(Target_N66406) -> (erlang:get({Target_N66406, '$class'})):append(Target_N66406, " Worst: ") end)((fun(Target_N66413) -> (erlang:get({Target_N66413, '$class'})):append(Target_N66413, 'AndroidGameStatistics':toString(This)) end)('StringMaker':new())))))).
 

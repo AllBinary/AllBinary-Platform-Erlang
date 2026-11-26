@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, basicEmailInfo, undefined),
     allbinary_java:init_field(This, htmlAttachment, undefined),
     allbinary_java:init_field(This, contentBase, undefined),
@@ -32,51 +32,51 @@ init_fields(This) ->
 new(BasicEmailInfo) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicEmailInfo),
     This.
 
 '$init'(This, BasicEmailInfo) ->
     init_fields(This),
-        case (fun(Target_N65894) -> (get({Target_N65894, '$class'})):contains(Target_N65894, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N65894) -> (erlang:get({Target_N65894, '$class'})):contains(Target_N65894, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
+            (fun(Target_N66003) -> (erlang:get({Target_N66003, '$class'})):putF(Target_N66003, erlang:get({CommonStrings, 'START'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):init(This, BasicEmailInfo, undefined, undefined).
+        (erlang:get({This, '$class'})):init(This, BasicEmailInfo, undefined, undefined).
 
 new(BasicEmailInfo, HtmlAttachment, ContentBase) when (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicEmailInfo, HtmlAttachment, ContentBase),
     This.
 
 '$init'(This, BasicEmailInfo, HtmlAttachment, ContentBase) when (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
     init_fields(This),
-        case (fun(Target_N66152) -> (get({Target_N66152, '$class'})):contains(Target_N66152, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66152) -> (erlang:get({Target_N66152, '$class'})):contains(Target_N66152, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
+            (fun(Target_N66261) -> (erlang:get({Target_N66261, '$class'})):putF(Target_N66261, erlang:get({CommonStrings, 'START'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):init(This, BasicEmailInfo, undefined, undefined).
+        (erlang:get({This, '$class'})):init(This, BasicEmailInfo, undefined, undefined).
 
 init(This, BasicEmailInfo, HtmlAttachment, ContentBase) when (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
-        put({This, basicEmailInfo}, BasicEmailInfo),
-        put({This, htmlAttachment}, HtmlAttachment),
-        put({This, contentBase}, ContentBase).
+        erlang:put({This, basicEmailInfo}, BasicEmailInfo),
+        erlang:put({This, htmlAttachment}, HtmlAttachment),
+        erlang:put({This, contentBase}, ContentBase).
 
 getBasicEmailInfo(This) ->
-        get({This, basicEmailInfo}).
+        erlang:get({This, basicEmailInfo}).
 
 getHtmlAttachment(This) ->
-        get({This, htmlAttachment}).
+        erlang:get({This, htmlAttachment}).
 
 getContentBase(This) ->
-        get({This, contentBase}).
+        erlang:get({This, contentBase}).
 
 toString(This) ->
-        allbinary_java:string_concat(["Email Info: \n ", (fun(Target_N66750) -> (get({Target_N66750, '$class'})):toString(Target_N66750) end)((get({This, '$class'})):getBasicEmailInfo(This))]).
+        allbinary_java:string_concat(["Email Info: \n ", (fun(Target_N66750) -> (erlang:get({Target_N66750, '$class'})):toString(Target_N66750) end)((erlang:get({This, '$class'})):getBasicEmailInfo(This))]).
 

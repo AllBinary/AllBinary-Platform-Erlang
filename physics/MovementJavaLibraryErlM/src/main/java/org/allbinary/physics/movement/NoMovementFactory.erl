@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'NoMovementFactory':new()),
+    erlang:put({?MODULE, instance}, 'NoMovementFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, movement}, 'Movement':new()),
+    erlang:put({This, movement}, 'Movement':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,8 +37,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NoMovementFactory', instance)).
+        erlang:get(allbinary_java:static_key('NoMovementFactory', instance)).
 
 getMovmentInstance(This) ->
-        get({This, movement}).
+        erlang:get({This, movement}).
 

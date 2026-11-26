@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,15 +42,15 @@ new() ->
 % throws Exception
 getInstance(GenericProfile) ->
         try
-        Vector = (get({GenericProfile, '$class'})):getGenericProfileDataWorkerTypeVector(GenericProfile),
-        Size = (get({Vector, '$class'})):size(Vector),
+        Vector = (erlang:get({GenericProfile, '$class'})):getGenericProfileDataWorkerTypeVector(GenericProfile),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            GenericProfileDataWorkerType = (get({Vector, '$class'})):get(Vector, Index),
-            case (GenericProfileDataWorkerType =:= get(allbinary_java:static_key('GenericProfileDataWorkerType', 'SCREEN_CAPTURE'))) of
+            GenericProfileDataWorkerType = (erlang:get({Vector, '$class'})):get(Vector, Index),
+            case (GenericProfileDataWorkerType =:= erlang:get(allbinary_java:static_key('GenericProfileDataWorkerType', 'SCREEN_CAPTURE'))) of
                 true ->
                 throw({'$return', 'ScreenCaptureImagesWorker':new()});
                 false ->
-                case (GenericProfileDataWorkerType =:= get(allbinary_java:static_key('GenericProfileDataWorkerType', 'SAVED_CAPTURE'))) of
+                case (GenericProfileDataWorkerType =:= erlang:get(allbinary_java:static_key('GenericProfileDataWorkerType', 'SAVED_CAPTURE'))) of
                 true ->
                 throw({'$return', 'SavedCaptureImagesWorker':new(GenericProfileDataWorkerType)});
                 false -> ok

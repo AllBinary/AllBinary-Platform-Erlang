@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StyleData':new()),
+    erlang:put({?MODULE, instance}, 'StyleData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "STYLE_NAME"),
-    put({This, 'NAMEMAXLEN'}, 255),
+    erlang:put({This, 'NAME'}, "STYLE_NAME"),
+    erlang:put({This, 'NAMEMAXLEN'}, 255),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StyleData', instance)).
+        erlang:get(allbinary_java:static_key('StyleData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

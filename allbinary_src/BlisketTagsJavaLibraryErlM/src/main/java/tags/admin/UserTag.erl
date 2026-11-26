@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,8 +45,8 @@ new() ->
         ok.
 
 setRole(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, role}, Value),
-        (fun(Target_N65846) -> (get({Target_N65846, '$class'})):put(Target_N65846, get(allbinary_java:static_key('UserRoleData', 'NAME')), get({This, role})) end)((get({This, '$class'})):getPropertiesHashMap(This));
+        erlang:put({This, role}, Value),
+        (fun(Target_N65846) -> (erlang:get({Target_N65846, '$class'})):put(Target_N65846, erlang:get(allbinary_java:static_key('UserRoleData', 'NAME')), erlang:get({This, role})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This));
 setRole(This, Argument1) ->
     'StoreValidationTransformTag':setRole(This, Argument1).
 
@@ -54,55 +54,55 @@ setRole(This, Argument1) ->
 doStartTag(This) ->
         try
         try
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N65983) -> (get({Target_N65983, '$class'})):compareTo(Target_N65983, get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N65983) -> (erlang:get({Target_N65983, '$class'})):compareTo(Target_N65983, erlang:get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "New User View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.user.NewUserView");
+                    (erlang:get({This, '$class'})):setName(This, "New User View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.user.NewUserView");
                     false ->
-                    case (((fun(Target_N66037) -> (get({Target_N66037, '$class'})):compareTo(Target_N66037, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N66087) -> (get({Target_N66087, '$class'})):compareTo(Target_N66087, get({'SqlStrings':getInstance(), 'INSERT_INTO'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
+                    case (((fun(Target_N66037) -> (erlang:get({Target_N66037, '$class'})):compareTo(Target_N66037, erlang:get({erlang:get({This, commonStrings}), 'INSERT'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N66087) -> (erlang:get({Target_N66087, '$class'})):compareTo(Target_N66087, erlang:get({'SqlStrings':getInstance(), 'INSERT_INTO'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0)) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Add Validation User View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.user.AddValidationUserView");
+                    (erlang:get({This, '$class'})):setName(This, "Add Validation User View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.user.AddValidationUserView");
                     false ->
-                    case ((fun(Target_N66146) -> (get({Target_N66146, '$class'})):compareTo(Target_N66146, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66146) -> (erlang:get({Target_N66146, '$class'})):compareTo(Target_N66146, erlang:get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Validation User View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.user.ViewValidationUserView");
+                    (erlang:get({This, '$class'})):setName(This, "Validation User View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.user.ViewValidationUserView");
                     false ->
-                    case ((fun(Target_N66196) -> (get({Target_N66196, '$class'})):compareTo(Target_N66196, get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66196) -> (erlang:get({Target_N66196, '$class'})):compareTo(Target_N66196, erlang:get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Validation User View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.user.EditValidationUserView");
+                    (erlang:get({This, '$class'})):setName(This, "Validation User View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.user.EditValidationUserView");
                     false ->
-                    case (((fun(Target_N66250) -> (get({Target_N66250, '$class'})):compareTo(Target_N66250, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N66300) -> (get({Target_N66300, '$class'})):compareTo(Target_N66300, get({'SqlStrings':getInstance(), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
+                    case (((fun(Target_N66250) -> (erlang:get({Target_N66250, '$class'})):compareTo(Target_N66250, erlang:get({erlang:get({This, commonStrings}), 'UPDATE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N66300) -> (erlang:get({Target_N66300, '$class'})):compareTo(Target_N66300, erlang:get({'SqlStrings':getInstance(), 'UPDATE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0)) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Update Validation User View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.user.UpdateValidationUserView");
+                    (erlang:get({This, '$class'})):setName(This, "Update Validation User View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.user.UpdateValidationUserView");
                     false ->
-                    case ((fun(Target_N66359) -> (get({Target_N66359, '$class'})):compareTo(Target_N66359, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66359) -> (erlang:get({Target_N66359, '$class'})):compareTo(Target_N66359, erlang:get({erlang:get({This, commonStrings}), 'DELETE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Delete Validation User View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.user.DeleteValidationUserView");
+                    (erlang:get({This, '$class'})):setName(This, "Delete Validation User View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.user.DeleteValidationUserView");
                     false ->
-                    case ((fun(Target_N66412) -> (get({Target_N66412, '$class'})):compareTo(Target_N66412, get(allbinary_java:static_key('GLOBALS2', 'BACKUP'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    erlang:error({'Exception', "View not implemented"});
-                    false ->
-                    case ((fun(Target_N66462) -> (get({Target_N66462, '$class'})):compareTo(Target_N66462, get(allbinary_java:static_key('GLOBALS2', 'RESTORE'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66412) -> (erlang:get({Target_N66412, '$class'})):compareTo(Target_N66412, erlang:get(allbinary_java:static_key('GLOBALS2', 'BACKUP'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     erlang:error({'Exception', "View not implemented"});
                     false ->
-                    case ((fun(Target_N66512) -> (get({Target_N66512, '$class'})):compareTo(Target_N66512, get({get({This, commonStrings}), 'DROP'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66462) -> (erlang:get({Target_N66462, '$class'})):compareTo(Target_N66462, erlang:get(allbinary_java:static_key('GLOBALS2', 'RESTORE'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     erlang:error({'Exception', "View not implemented"});
                     false ->
-                    case ((fun(Target_N66565) -> (get({Target_N66565, '$class'})):compareTo(Target_N66565, get({get({This, commonStrings}), 'CREATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66512) -> (erlang:get({Target_N66512, '$class'})):compareTo(Target_N66512, erlang:get({erlang:get({This, commonStrings}), 'DROP'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     erlang:error({'Exception', "View not implemented"});
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    case ((fun(Target_N66565) -> (erlang:get({Target_N66565, '$class'})):compareTo(Target_N66565, erlang:get({erlang:get({This, commonStrings}), 'CREATE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
+                    true ->
+                    erlang:error({'Exception', "View not implemented"});
+                    false ->
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (erlang:get({This, '$class'})):getCommand(This)])})
                 end
                 end
                 end
@@ -118,8 +118,8 @@ doStartTag(This) ->
             end,
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

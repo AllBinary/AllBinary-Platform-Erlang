@@ -29,14 +29,14 @@
     apply('CategoryView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'NO_TYPE'}, 0),
+    erlang:put({This, 'NO_TYPE'}, 0),
     ok.
 
 
 new(CategoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryInterface),
     This.
 
@@ -45,7 +45,7 @@ new(CategoryInterface) ->
         init_fields(This).
 
 getTypeId(This) ->
-        get({This, 'NO_TYPE'}).
+        erlang:get({This, 'NO_TYPE'}).
 
 getTransformDocumentInterface(This) ->
         undefined.
@@ -60,7 +60,7 @@ setTransformDocumentInterface(This, ViewDocumentInterface) ->
 % throws Exception
 toXmlDoc(This) ->
         Document = 'DomDocumentHelper':create(),
-        (get({Document, '$class'})):appendChild(Document, (fun(Target_N66111) -> (get({Target_N66111, '$class'})):toXmlNode(Target_N66111, Document) end)('CategoryView':new((get({This, '$class'})):getCategoryInterface(This)))),
+        (erlang:get({Document, '$class'})):appendChild(Document, (fun(Target_N66111) -> (erlang:get({Target_N66111, '$class'})):toXmlNode(Target_N66111, Document) end)('CategoryView':new((erlang:get({This, '$class'})):getCategoryInterface(This)))),
         Document.
 
 % throws Exception

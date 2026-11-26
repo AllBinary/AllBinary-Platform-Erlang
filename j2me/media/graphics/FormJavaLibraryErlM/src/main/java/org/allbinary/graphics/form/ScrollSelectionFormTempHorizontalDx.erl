@@ -30,18 +30,18 @@ init_fields(This) ->
 new(ScrollSelectionForm) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ScrollSelectionForm),
     This.
 
 '$init'(This, ScrollSelectionForm) ->
     'ItemIndexDx':'$init'(This),
     init_fields(This),
-        put({This, scrollSelectionForm}, ScrollSelectionForm).
+        erlang:put({This, scrollSelectionForm}, ScrollSelectionForm).
 
 % throws Exception
 getDx(This, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        (get({get({This, scrollSelectionForm}), '$class'})):getSelectedIndexForPointTempHorizontalDx(get({This, scrollSelectionForm}), Index, Item, Dx, Dy);
+        (fun(Target_N65751) -> (erlang:get({Target_N65751, '$class'})):getSelectedIndexForPointTempHorizontalDx(Target_N65751, Index, Item, Dx, Dy) end)(erlang:get({This, scrollSelectionForm}));
 getDx(This, Argument1, Argument2, Argument3, Argument4) ->
     'ItemIndexDx':getDx(This, Argument1, Argument2, Argument3, Argument4).
 

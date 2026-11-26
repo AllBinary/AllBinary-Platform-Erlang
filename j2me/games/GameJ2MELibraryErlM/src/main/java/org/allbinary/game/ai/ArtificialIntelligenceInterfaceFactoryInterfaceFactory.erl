@@ -22,17 +22,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'ArtificialIntelligenceInterfaceFactoryInterfaceFactory':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'ArtificialIntelligenceInterfaceFactoryInterfaceFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, (fun(Target_N65744) -> (get({Target_N65744, '$class'})):getImmutableInstance(Target_N65744) end)('BasicArrayListUtil':getInstance())),
+    erlang:put({This, list}, (fun(Target_N65744) -> (erlang:get({Target_N65744, '$class'})):getImmutableInstance(Target_N65744) end)('BasicArrayListUtil':getInstance())),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,17 +41,17 @@ new() ->
 
 
 clear(This) ->
-        put({This, list}, 'BasicArrayListD':new()).
+        erlang:put({This, list}, 'BasicArrayListD':new()).
 
 getInstance() ->
-        get(allbinary_java:static_key('ArtificialIntelligenceInterfaceFactoryInterfaceFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('ArtificialIntelligenceInterfaceFactoryInterfaceFactory', 'SINGLETON')).
 
 getInstanceFromCollection(This, Hashtable) ->
-        TypeInteger = (get({Hashtable, '$class'})):get(Hashtable, get(allbinary_java:static_key('BasicAI', 'ID'))),
-        Type = (get({TypeInteger, '$class'})):intValue(TypeInteger),
-        ArtificialIntelligenceInterfaceFactoryInterface = array:get((Type - 1), get({get({This, list}), objectArray})),
+        TypeInteger = (erlang:get({Hashtable, '$class'})):get(Hashtable, erlang:get(allbinary_java:static_key('BasicAI', 'ID'))),
+        Type = (erlang:get({TypeInteger, '$class'})):intValue(TypeInteger),
+        ArtificialIntelligenceInterfaceFactoryInterface = array:get((Type - 1), erlang:get({erlang:get({This, list}), objectArray})),
         ArtificialIntelligenceInterfaceFactoryInterface.
 
 add(This, ArtificialIntelligenceInterfaceFactoryInterface) ->
-        (get({get({This, list}), '$class'})):add(get({This, list}), ArtificialIntelligenceInterfaceFactoryInterface).
+        (fun(Target_N66211) -> (erlang:get({Target_N66211, '$class'})):add(Target_N66211, ArtificialIntelligenceInterfaceFactoryInterface) end)(erlang:get({This, list})).
 

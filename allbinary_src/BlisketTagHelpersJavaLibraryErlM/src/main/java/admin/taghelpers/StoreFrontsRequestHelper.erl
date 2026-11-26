@@ -46,8 +46,8 @@
     apply('ModifyTable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
     allbinary_java:init_field(This, pageContext, undefined),
     allbinary_java:init_field(This, request, undefined),
     allbinary_java:init_field(This, weblisketSession, undefined),
@@ -60,41 +60,41 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     'ModifyTable':'$init'(This),
     init_fields(This),
-        put({This, pageContext}, PageContext),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)),
-        put({This, portion}, 'Portion':new(HashMap)),
-        (get({This, '$class'})):getFormData(This).
+        erlang:put({This, pageContext}, PageContext),
+        erlang:put({This, request}, (erlang:get({PageContext, '$class'})):getRequest(PageContext)),
+        erlang:put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)),
+        erlang:put({This, portion}, 'Portion':new(HashMap)),
+        (erlang:get({This, '$class'})):getFormData(This).
 
 % throws Exception
 getFormData(This) ->
-        put({This, storeName}, (get({get({This, weblisketSession}), '$class'})):getStoreName(get({This, weblisketSession}))),
-        put({This, modifyingStoreFrontInterface}, 'StoreFront':new(get({This, request}))).
+        erlang:put({This, storeName}, (fun(Target_N67065) -> (erlang:get({Target_N67065, '$class'})):getStoreName(Target_N67065) end)(erlang:get({This, weblisketSession}))),
+        erlang:put({This, modifyingStoreFrontInterface}, 'StoreFront':new(erlang:get({This, request}))).
 
 update(This) ->
         try
         try
             Success = "Updated Successfully",
-            HashMapData = (get({get({This, modifyingStoreFrontInterface}), '$class'})):toHashMap(get({This, modifyingStoreFrontInterface})),
-            (fun(Target_N67272) -> (get({Target_N67272, '$class'})):update(Target_N67272, HashMapData) end)((fun(Target_N67279) -> (get({Target_N67279, '$class'})):getStoreFrontsEntityInstance(Target_N67279) end)('StoreFrontsEntityFactory':getInstance())),
-            case (fun(Target_N67319) -> (get({Target_N67319, '$class'})):contains(Target_N67319, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            HashMapData = (fun(Target_N67234) -> (erlang:get({Target_N67234, '$class'})):toHashMap(Target_N67234) end)(erlang:get({This, modifyingStoreFrontInterface})),
+            (fun(Target_N67272) -> (erlang:get({Target_N67272, '$class'})):update(Target_N67272, HashMapData) end)((fun(Target_N67279) -> (erlang:get({Target_N67279, '$class'})):getStoreFrontsEntityInstance(Target_N67279) end)('StoreFrontsEntityFactory':getInstance())),
+            case (fun(Target_N67319) -> (erlang:get({Target_N67319, '$class'})):contains(Target_N67319, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "update()");
+                (fun(Target_N67378) -> (erlang:get({Target_N67378, '$class'})):putF(Target_N67378, Success, This, "update()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to update storefronts table",
-            case (fun(Target_N67477) -> (get({Target_N67477, '$class'})):contains(Target_N67477, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67477) -> (erlang:get({Target_N67477, '$class'})):contains(Target_N67477, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
+                (fun(Target_N67536) -> (erlang:get({Target_N67536, '$class'})):put(Target_N67536, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -103,53 +103,53 @@ update(This) ->
 
 % throws Exception
 sendStoreCreatedEmails(This) ->
-        StoreManagerEmailSubject = allbinary_java:string_concat(["Store Manager Nofification For Store: ", (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))]),
-        AdminEmailSubject = allbinary_java:string_concat(["Admin Notification For Store: ", (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))]),
+        StoreManagerEmailSubject = allbinary_java:string_concat(["Store Manager Nofification For Store: ", (fun(Target_N67679) -> (erlang:get({Target_N67679, '$class'})):getName(Target_N67679) end)(erlang:get({This, modifyingStoreFrontInterface}))]),
+        AdminEmailSubject = allbinary_java:string_concat(["Admin Notification For Store: ", (fun(Target_N67734) -> (erlang:get({Target_N67734, '$class'})):getName(Target_N67734) end)(erlang:get({This, modifyingStoreFrontInterface}))]),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Store Created: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\n\n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Click here for the Admin Interface:\n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, modifyingStoreFrontInterface}), '$class'})):getCurrentHomeHostName(get({This, modifyingStoreFrontInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "/admin/login.jsp\n\n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Goto Your Store:\n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, modifyingStoreFrontInterface}), '$class'})):getCurrentHomeHostName(get({This, modifyingStoreFrontInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "/index.jsp"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\n\n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "UserName: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))),
-        AdminEmailTextBody = (get({StringBuffer, '$class'})):toString(StringBuffer),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Store Created: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67856) -> (erlang:get({Target_N67856, '$class'})):getName(Target_N67856) end)(erlang:get({This, modifyingStoreFrontInterface}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\n\n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Click here for the Admin Interface:\n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67952) -> (erlang:get({Target_N67952, '$class'})):getCurrentHomeHostName(Target_N67952) end)(erlang:get({This, modifyingStoreFrontInterface}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "/admin/login.jsp\n\n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Goto Your Store:\n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68048) -> (erlang:get({Target_N68048, '$class'})):getCurrentHomeHostName(Target_N68048) end)(erlang:get({This, modifyingStoreFrontInterface}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68090) -> (erlang:get({Target_N68090, '$class'})):getName(Target_N68090) end)(erlang:get({This, modifyingStoreFrontInterface}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "/index.jsp"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\n\n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "UserName: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68213) -> (erlang:get({Target_N68213, '$class'})):getUserName(Target_N68213) end)(erlang:get({This, weblisketSession}))),
+        AdminEmailTextBody = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
         AdminBasicEmailInfo = 'AdminEmailInfo':new(AdminEmailSubject, AdminEmailTextBody),
-        StoreAdminBasicEmailInfo = 'StoreEmailInfo':new(get({This, modifyingStoreFrontInterface}), StoreManagerEmailSubject, AdminEmailTextBody),
+        StoreAdminBasicEmailInfo = 'StoreEmailInfo':new(erlang:get({This, modifyingStoreFrontInterface}), StoreManagerEmailSubject, AdminEmailTextBody),
         StoreAdminEmailInfo = 'EmailInfo':new(StoreAdminBasicEmailInfo),
         AdminEmailInfo = 'EmailInfo':new(AdminBasicEmailInfo),
-        AdminUserEmailEventHandler = (fun(Target_N68540) -> (get({Target_N68540, '$class'})):getInstance(Target_N68540, get({This, abeClientInformation}), get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED'))) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
-        StoreAdminUserEmailEventHandler = (fun(Target_N68625) -> (get({Target_N68625, '$class'})):getInstance(Target_N68625, get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED')), get({This, abeClientInformation}), get({This, modifyingStoreFrontInterface})) end)('StoreAdminUserEmailEventHandlerSingletons':getInstance()),
-        (get({StoreAdminUserEmailEventHandler, '$class'})):receiveEmailInfo(StoreAdminUserEmailEventHandler, get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED')), StoreAdminEmailInfo),
-        (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED')), AdminEmailInfo).
+        AdminUserEmailEventHandler = (fun(Target_N68540) -> (erlang:get({Target_N68540, '$class'})):getInstance(Target_N68540, erlang:get({This, abeClientInformation}), erlang:get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED'))) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
+        StoreAdminUserEmailEventHandler = (fun(Target_N68625) -> (erlang:get({Target_N68625, '$class'})):getInstance(Target_N68625, erlang:get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED')), erlang:get({This, abeClientInformation}), erlang:get({This, modifyingStoreFrontInterface})) end)('StoreAdminUserEmailEventHandlerSingletons':getInstance()),
+        (erlang:get({StoreAdminUserEmailEventHandler, '$class'})):receiveEmailInfo(StoreAdminUserEmailEventHandler, erlang:get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED')), StoreAdminEmailInfo),
+        (erlang:get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, erlang:get(allbinary_java:static_key('UserEmailEventNameData', 'STORECREATED')), AdminEmailInfo).
 
 install(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Intall StoreFront Successfully: "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N68930) -> (get({Target_N68930, '$class'})):intValue(Target_N68930) end)((get({get({This, portion}), '$class'})):getCurrent(get({This, portion}))))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " of "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69007) -> (get({Target_N69007, '$class'})):intValue(Target_N69007) end)((get({get({This, portion}), '$class'})):getTotal(get({This, portion}))))),
-            Success = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            (get({get({This, modifyingStoreFrontInterface}), '$class'})):install(get({This, modifyingStoreFrontInterface}), (fun(Target_N69103) -> (get({Target_N69103, '$class'})):intValue(Target_N69103) end)((get({get({This, portion}), '$class'})):getCurrent(get({This, portion}))), (fun(Target_N69130) -> (get({Target_N69130, '$class'})):intValue(Target_N69130) end)((get({get({This, portion}), '$class'})):getTotal(get({This, portion})))),
-            case (fun(Target_N69163) -> (get({Target_N69163, '$class'})):contains(Target_N69163, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Intall StoreFront Successfully: "),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N68930) -> (erlang:get({Target_N68930, '$class'})):intValue(Target_N68930) end)((fun(Target_N68937) -> (erlang:get({Target_N68937, '$class'})):getCurrent(Target_N68937) end)(erlang:get({This, portion}))))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " of "),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69007) -> (erlang:get({Target_N69007, '$class'})):intValue(Target_N69007) end)((fun(Target_N69014) -> (erlang:get({Target_N69014, '$class'})):getTotal(Target_N69014) end)(erlang:get({This, portion}))))),
+            Success = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
+            (fun(Target_N69083) -> (erlang:get({Target_N69083, '$class'})):install(Target_N69083, (fun(Target_N69103) -> (erlang:get({Target_N69103, '$class'})):intValue(Target_N69103) end)((fun(Target_N69110) -> (erlang:get({Target_N69110, '$class'})):getCurrent(Target_N69110) end)(erlang:get({This, portion}))), (fun(Target_N69130) -> (erlang:get({Target_N69130, '$class'})):intValue(Target_N69130) end)((fun(Target_N69137) -> (erlang:get({Target_N69137, '$class'})):getTotal(Target_N69137) end)(erlang:get({This, portion})))) end)(erlang:get({This, modifyingStoreFrontInterface})),
+            case (fun(Target_N69163) -> (erlang:get({Target_N69163, '$class'})):contains(Target_N69163, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "install()");
+                (fun(Target_N69222) -> (erlang:get({Target_N69222, '$class'})):putF(Target_N69222, Success, This, "install()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to Install storefront",
-            case (fun(Target_N69321) -> (get({Target_N69321, '$class'})):contains(Target_N69321, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69321) -> (erlang:get({Target_N69321, '$class'})):contains(Target_N69321, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "install()", E);
+                (fun(Target_N69380) -> (erlang:get({Target_N69380, '$class'})):put(Target_N69380, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "install()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -160,19 +160,19 @@ insert(This) ->
         try
         try
             Success = "Added Successfully",
-            Values = (get({get({This, modifyingStoreFrontInterface}), '$class'})):toVector(get({This, modifyingStoreFrontInterface})),
-            (fun(Target_N69596) -> (get({Target_N69596, '$class'})):insert(Target_N69596, Values) end)((fun(Target_N69603) -> (get({Target_N69603, '$class'})):getStoreFrontsEntityInstance(Target_N69603) end)('StoreFrontsEntityFactory':getInstance())),
-            case (fun(Target_N69643) -> (get({Target_N69643, '$class'})):contains(Target_N69643, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Values = (fun(Target_N69558) -> (erlang:get({Target_N69558, '$class'})):toVector(Target_N69558) end)(erlang:get({This, modifyingStoreFrontInterface})),
+            (fun(Target_N69596) -> (erlang:get({Target_N69596, '$class'})):insert(Target_N69596, Values) end)((fun(Target_N69603) -> (erlang:get({Target_N69603, '$class'})):getStoreFrontsEntityInstance(Target_N69603) end)('StoreFrontsEntityFactory':getInstance())),
+            case (fun(Target_N69643) -> (erlang:get({Target_N69643, '$class'})):contains(Target_N69643, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert()");
+                (fun(Target_N69702) -> (erlang:get({Target_N69702, '$class'})):putF(Target_N69702, Success, This, "insert()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to add storefront",
-            case (fun(Target_N69801) -> (get({Target_N69801, '$class'})):contains(Target_N69801, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69801) -> (erlang:get({Target_N69801, '$class'})):contains(Target_N69801, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "insert()", E);
+                (fun(Target_N69860) -> (erlang:get({Target_N69860, '$class'})):put(Target_N69860, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "insert()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -183,18 +183,18 @@ delete(This) ->
         try
         try
             Success = "Delete Successfully",
-            (fun(Target_N70030) -> (get({Target_N70030, '$class'})):delete(Target_N70030, get({This, storeName})) end)((fun(Target_N70037) -> (get({Target_N70037, '$class'})):getStoreFrontsEntityInstance(Target_N70037) end)('StoreFrontsEntityFactory':getInstance())),
-            case (fun(Target_N70080) -> (get({Target_N70080, '$class'})):contains(Target_N70080, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (fun(Target_N70030) -> (erlang:get({Target_N70030, '$class'})):delete(Target_N70030, erlang:get({This, storeName})) end)((fun(Target_N70037) -> (erlang:get({Target_N70037, '$class'})):getStoreFrontsEntityInstance(Target_N70037) end)('StoreFrontsEntityFactory':getInstance())),
+            case (fun(Target_N70080) -> (erlang:get({Target_N70080, '$class'})):contains(Target_N70080, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
+                (fun(Target_N70139) -> (erlang:get({Target_N70139, '$class'})):putF(Target_N70139, Success, This, "delete()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to delete storefronts table",
-            case (fun(Target_N70238) -> (get({Target_N70238, '$class'})):contains(Target_N70238, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70238) -> (erlang:get({Target_N70238, '$class'})):contains(Target_N70238, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
+                (fun(Target_N70297) -> (erlang:get({Target_N70297, '$class'})):put(Target_N70297, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})

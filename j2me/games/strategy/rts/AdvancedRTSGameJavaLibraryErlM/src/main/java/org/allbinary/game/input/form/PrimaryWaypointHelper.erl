@@ -21,21 +21,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PrimaryWaypointHelper':new()),
+    erlang:put({?MODULE, instance}, 'PrimaryWaypointHelper':new()),
     ok.
 
 init_fields(This) ->
-    put({This, waypointLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
+    erlang:put({This, waypointLayer}, erlang:get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PrimaryWaypointHelper', instance)).
+        erlang:get(allbinary_java:static_key('PrimaryWaypointHelper', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,8 +44,8 @@ new() ->
         ok.
 
 getWaypointLayer(This) ->
-        get({This, waypointLayer}).
+        erlang:get({This, waypointLayer}).
 
 setWaypointLayer(This, WaypointLayer) ->
-        put({This, waypointLayer}, WaypointLayer).
+        erlang:put({This, waypointLayer}, WaypointLayer).
 

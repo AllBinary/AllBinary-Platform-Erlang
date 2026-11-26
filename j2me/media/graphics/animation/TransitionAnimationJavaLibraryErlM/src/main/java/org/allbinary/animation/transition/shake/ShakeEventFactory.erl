@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ShakeEventFactory':new()),
+    erlang:put({?MODULE, instance}, 'ShakeEventFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'MICRO'}, 'ShakeEvent':new()),
-    put({This, 'SMALL'}, 'ShakeEvent':new()),
-    put({This, 'MEDIUM'}, 'ShakeEvent':new()),
-    put({This, 'LARGE'}, 'ShakeEvent':new()),
+    erlang:put({This, 'MICRO'}, 'ShakeEvent':new()),
+    erlang:put({This, 'SMALL'}, 'ShakeEvent':new()),
+    erlang:put({This, 'MEDIUM'}, 'ShakeEvent':new()),
+    erlang:put({This, 'LARGE'}, 'ShakeEvent':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,7 +40,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ShakeEventFactory', instance)).
+        erlang:get(allbinary_java:static_key('ShakeEventFactory', instance)).
 
 init(This) ->
         ok.

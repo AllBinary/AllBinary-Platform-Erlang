@@ -27,38 +27,38 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({This, '$class'})):setColorRangeInterface(This, 'ColorRange':new()).
+        (erlang:get({This, '$class'})):setColorRangeInterface(This, 'ColorRange':new()).
 
 getColorRangeInterface(This) ->
-        get({This, colorRangeInterface}).
+        erlang:get({This, colorRangeInterface}).
 
 setColorRangeInterface(This, ColorRangeInterface) ->
-        put({This, colorRangeInterface}, ColorRangeInterface).
+        erlang:put({This, colorRangeInterface}, ColorRangeInterface).
 
 getMatchingPixelsChecked(This) ->
-        get({This, matchingPixelsChecked}).
+        erlang:get({This, matchingPixelsChecked}).
 
 setMatchingPixelsChecked(This, MatchingPixelsChecked) when is_integer(MatchingPixelsChecked) ->
-        put({This, matchingPixelsChecked}, MatchingPixelsChecked).
+        erlang:put({This, matchingPixelsChecked}, MatchingPixelsChecked).
 
 addMatchingPixelsChecked(This) ->
-        put({This, matchingPixelsChecked}, get({This, matchingPixelsChecked}) + 1).
+        erlang:put({This, matchingPixelsChecked}, erlang:get({This, matchingPixelsChecked}) + 1).
 
 getTotalPixelsChecked(This) ->
-        get({This, totalPixelsChecked}).
+        erlang:get({This, totalPixelsChecked}).
 
 addTotalPixelsChecked(This) ->
-        put({This, totalPixelsChecked}, get({This, totalPixelsChecked}) + 1).
+        erlang:put({This, totalPixelsChecked}, erlang:get({This, totalPixelsChecked}) + 1).
 
 setTotalPixelsChecked(This, TotalPixelsChecked) when is_integer(TotalPixelsChecked) ->
-        put({This, totalPixelsChecked}, TotalPixelsChecked).
+        erlang:put({This, totalPixelsChecked}, TotalPixelsChecked).
 
 getPercent(This) ->
-        ((float((get({This, '$class'})):getMatchingPixelsChecked(This)) / float((get({This, '$class'})):getTotalPixelsChecked(This)))).
+        ((float((erlang:get({This, '$class'})):getMatchingPixelsChecked(This)) / float((erlang:get({This, '$class'})):getTotalPixelsChecked(This)))).
 

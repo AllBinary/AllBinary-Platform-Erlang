@@ -48,44 +48,44 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
-        'DownloadableInventoryItemView':'$init'(This, TransformInfoInterface, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        'DownloadableInventoryItemView':'$init'(This, TransformInfoInterface, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         init_fields(This),
-        (get({This, '$class'})):getFormData(This).
+        (erlang:get({This, '$class'})):getFormData(This).
 
 % throws Exception
 getFormData(This) ->
-        HashMap = (fun(Target_N66392) -> (get({Target_N66392, '$class'})):toHashMap(Target_N66392) end)('RequestParams':new(get({This, request}))),
+        HashMap = (fun(Target_N66392) -> (erlang:get({Target_N66392, '$class'})):toHashMap(Target_N66392) end)('RequestParams':new(erlang:get({This, request}))),
         case (HashMap =:= undefined) of
             true ->
             erlang:error({'Exception', "No Request Params Found"});
             false -> ok
         end,
-        put({This, id}, (get({HashMap, '$class'})):get(HashMap, get({get({This, basicItemData}), 'ID'}))),
-        put({This, downloadItemId}, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('DownloadItemData', 'ID')))).
+        erlang:put({This, id}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({erlang:get({This, basicItemData}), 'ID'}))),
+        erlang:put({This, downloadItemId}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'ID')))).
 
 isValid(This) ->
         try
         try
-            case ((get({This, id}) =:= undefined) orelse (not (fun(Target_N66694) -> (get({Target_N66694, '$class'})):isNumber(Target_N66694, get({This, id})) end)('StringValidationUtil':getInstance()))) of
+            case ((erlang:get({This, id}) =:= undefined) orelse (not (fun(Target_N66694) -> (erlang:get({Target_N66694, '$class'})):isNumber(Target_N66694, erlang:get({This, id})) end)('StringValidationUtil':getInstance()))) of
                 true ->
                 throw({'$return', false});
                 false -> ok
             end,
-            InventoryEntity = (fun(Target_N66773) -> (get({Target_N66773, '$class'})):getInventoryEntityInstance(Target_N66773) end)('InventoryEntityFactory':getInstance()),
-            put({This, itemInterface}, (get({InventoryEntity, '$class'})):getItem(InventoryEntity, get({This, id}))),
-            case (get({This, itemInterface}) =:= undefined) of
+            InventoryEntity = (fun(Target_N66773) -> (erlang:get({Target_N66773, '$class'})):getInventoryEntityInstance(Target_N66773) end)('InventoryEntityFactory':getInstance()),
+            erlang:put({This, itemInterface}, (erlang:get({InventoryEntity, '$class'})):getItem(InventoryEntity, erlang:get({This, id}))),
+            case (erlang:get({This, itemInterface}) =:= undefined) of
                 true ->
                 throw({'$return', false});
                 false -> ok
             end,
-            DownloadItemsEntity = (fun(Target_N66924) -> (get({Target_N66924, '$class'})):getDownloadItemsEntityInstance(Target_N66924) end)('DownloadItemsEntityFactory':getInstance()),
-            Vector = (get({DownloadItemsEntity, '$class'})):getForItem(DownloadItemsEntity, get({This, id}), get({This, downloadItemId})),
-            case ((get({Vector, '$class'})):size(Vector) =/= 1) of
+            DownloadItemsEntity = (fun(Target_N66924) -> (erlang:get({Target_N66924, '$class'})):getDownloadItemsEntityInstance(Target_N66924) end)('DownloadItemsEntityFactory':getInstance()),
+            Vector = (erlang:get({DownloadItemsEntity, '$class'})):getForItem(DownloadItemsEntity, erlang:get({This, id}), erlang:get({This, downloadItemId})),
+            case ((erlang:get({Vector, '$class'})):size(Vector) =/= 1) of
                 true ->
                 throw({'$return', false});
                 false -> ok
@@ -106,29 +106,29 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            case ((get({This, id}) =:= undefined) orelse (not (fun(Target_N67363) -> (get({Target_N67363, '$class'})):isNumber(Target_N67363, get({This, id})) end)('StringValidationUtil':getInstance()))) of
+            case ((erlang:get({This, id}) =:= undefined) orelse (not (fun(Target_N67363) -> (erlang:get({Target_N67363, '$class'})):isNumber(Target_N67363, erlang:get({This, id})) end)('StringValidationUtil':getInstance()))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Id is not valid.<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Id is not valid.<br />");
                 false -> ok
             end,
-            case ((fun(Target_N67445) -> (get({Target_N67445, '$class'})):getItem(Target_N67445, get({This, id})) end)((fun(Target_N67452) -> (get({Target_N67452, '$class'})):getInventoryEntityInstance(Target_N67452) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
+            case ((fun(Target_N67445) -> (erlang:get({Target_N67445, '$class'})):getItem(Target_N67445, erlang:get({This, id})) end)((fun(Target_N67452) -> (erlang:get({Target_N67452, '$class'})):getInventoryEntityInstance(Target_N67452) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Item does not exist.<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Item does not exist.<br />");
                 false -> ok
             end,
-            DownloadItemsEntity = (fun(Target_N67541) -> (get({Target_N67541, '$class'})):getDownloadItemsEntityInstance(Target_N67541) end)('DownloadItemsEntityFactory':getInstance()),
-            Vector = (get({DownloadItemsEntity, '$class'})):getForItem(DownloadItemsEntity, get({This, id}), get({This, downloadItemId})),
-            case ((get({Vector, '$class'})):size(Vector) =:= 0) of
+            DownloadItemsEntity = (fun(Target_N67541) -> (erlang:get({Target_N67541, '$class'})):getDownloadItemsEntityInstance(Target_N67541) end)('DownloadItemsEntityFactory':getInstance()),
+            Vector = (erlang:get({DownloadItemsEntity, '$class'})):getForItem(DownloadItemsEntity, erlang:get({This, id}), erlang:get({This, downloadItemId})),
+            case ((erlang:get({Vector, '$class'})):size(Vector) =:= 0) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "DownloadItem does not exist.<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "DownloadItem does not exist.<br />");
                 false -> ok
             end,
-            case ((get({Vector, '$class'})):size(Vector) > 1) of
+            case ((erlang:get({Vector, '$class'})):size(Vector) > 1) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "To Many DownloadItems exist.<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "To Many DownloadItems exist.<br />");
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', "Unkown Validation Error.<br />"})
         end

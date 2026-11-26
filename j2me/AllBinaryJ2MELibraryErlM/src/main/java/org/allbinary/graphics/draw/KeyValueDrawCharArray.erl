@@ -25,11 +25,11 @@
 -allbinary_implements(['UpdateMyFontInterface']).
 
 init_fields(This) ->
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     allbinary_java:init_field(This, 'LABEL', undefined),
     allbinary_java:init_field(This, labelX, 0),
     allbinary_java:init_field(This, valueX, 0),
-    put({This, value}, (fun(Target_N65897) -> (get({Target_N65897, '$class'})):getZeroCharArray(Target_N65897) end)('CharArrayFactory':getInstance())),
+    erlang:put({This, value}, (fun(Target_N65897) -> (erlang:get({Target_N65897, '$class'})):getZeroCharArray(Target_N65897) end)('CharArrayFactory':getInstance())),
     allbinary_java:init_field(This, len, 0),
     ok.
 
@@ -37,26 +37,26 @@ init_fields(This) ->
 new(Label, X) when (is_list(Label) orelse Label =:= undefined), is_integer(X) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, X),
     This.
 
 '$init'(This, Label, X) when (is_list(Label) orelse Label =:= undefined), is_integer(X) ->
     init_fields(This),
-        put({This, 'LABEL'}, Label),
-        put({This, labelX}, X).
+        erlang:put({This, 'LABEL'}, Label),
+        erlang:put({This, labelX}, X).
 
 updateMeasurement(This, Graphics) ->
-        LabelWidth = ((fun(Target_N66101) -> (get({Target_N66101, '$class'})):stringWidth(Target_N66101, get({This, 'LABEL'})) end)((get({Graphics, '$class'})):getFont(Graphics)) - string:length(get({This, 'LABEL'}))),
-        put({This, valueX}, (LabelWidth + get({This, labelX}))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        LabelWidth = ((fun(Target_N66101) -> (erlang:get({Target_N66101, '$class'})):stringWidth(Target_N66101, erlang:get({This, 'LABEL'})) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) - string:length(erlang:get({This, 'LABEL'}))),
+        erlang:put({This, valueX}, (LabelWidth + erlang:get({This, labelX}))),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics, Y) when is_integer(Y) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'LABEL'}), get({This, labelX}), Y, 0),
-        (get({Graphics, '$class'})):drawChars(Graphics, get({This, value}), 0, get({This, len}), get({This, valueX}), Y, 0).
+        (fun(Target_N66317) -> (erlang:get({Target_N66317, '$class'})):process(Target_N66317, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'LABEL'}), erlang:get({This, labelX}), Y, 0),
+        (erlang:get({Graphics, '$class'})):drawChars(Graphics, erlang:get({This, value}), 0, erlang:get({This, len}), erlang:get({This, valueX}), Y, 0).
 
 update(This, Value, Len) when (is_tuple(Value) orelse Value =:= undefined), is_integer(Len) ->
-        put({This, value}, Value),
-        put({This, len}, Len).
+        erlang:put({This, value}, Value),
+        erlang:put({This, len}, Len).
 

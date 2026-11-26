@@ -22,7 +22,7 @@
 -allbinary_implements(['Closeable']).
 
 static_init() ->
-    put({?MODULE, 'NULL_CLOSEABLE'}, 'NullCloseable':new()),
+    erlang:put({?MODULE, 'NULL_CLOSEABLE'}, 'NullCloseable':new()),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

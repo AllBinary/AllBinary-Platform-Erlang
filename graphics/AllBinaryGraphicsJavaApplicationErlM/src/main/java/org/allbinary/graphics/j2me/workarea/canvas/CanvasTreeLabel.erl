@@ -25,14 +25,14 @@ init_fields(This) ->
 new(Str) when (is_list(Str) orelse Str =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Str),
     This.
 
 '$init'(This, Str) when (is_list(Str) orelse Str =:= undefined) ->
     init_fields(This),
-        put({This, label}, Str).
+        erlang:put({This, label}, Str).
 
 toString(This) ->
-        get({This, label}).
+        erlang:get({This, label}).
 

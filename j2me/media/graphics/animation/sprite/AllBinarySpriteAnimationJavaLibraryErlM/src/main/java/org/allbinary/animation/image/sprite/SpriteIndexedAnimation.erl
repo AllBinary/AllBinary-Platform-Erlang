@@ -44,82 +44,82 @@ init_fields(This) ->
 new(Sprite, Image, BasicColorArray, AnimationBehavior) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Sprite, Image, BasicColorArray, AnimationBehavior),
     This.
 
 '$init'(This, Sprite, Image, BasicColorArray, AnimationBehavior) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined) ->
         'IndexedAnimation':'$init'(This, AnimationBehavior),
         init_fields(This),
-        put({This, sprite}, Sprite),
-        put({This, image}, Image),
-        put({This, basicColorArray}, BasicColorArray),
-        case ((array:size(get({This, basicColorArray})) =/= 0) andalso ((get({This, '$class'})):getSize(This) =/= array:size(get({This, basicColorArray})))) of
+        erlang:put({This, sprite}, Sprite),
+        erlang:put({This, image}, Image),
+        erlang:put({This, basicColorArray}, BasicColorArray),
+        case ((array:size(erlang:get({This, basicColorArray})) =/= 0) andalso ((erlang:get({This, '$class'})):getSize(This) =/= array:size(erlang:get({This, basicColorArray})))) of
             true ->
-            erlang:error({'Exception', (fun(Target_N66230) -> (get({Target_N66230, '$class'})):toString(Target_N66230) end)((fun(Target_N66237) -> (get({Target_N66237, '$class'})):appendint(Target_N66237, array:size(get({This, basicColorArray}))) end)((fun(Target_N66244) -> (get({Target_N66244, '$class'})):append(Target_N66244, "!=") end)((fun(Target_N66251) -> (get({Target_N66251, '$class'})):appendint(Target_N66251, (get({This, '$class'})):getSize(This)) end)((fun(Target_N66258) -> (get({Target_N66258, '$class'})):append(Target_N66258, get({'CommonLabels':getInstance(), 'TOTAL_LABEL'})) end)('StringMaker':new())))))});
+            erlang:error({'Exception', (fun(Target_N66230) -> (erlang:get({Target_N66230, '$class'})):toString(Target_N66230) end)((fun(Target_N66237) -> (erlang:get({Target_N66237, '$class'})):appendint(Target_N66237, array:size(erlang:get({This, basicColorArray}))) end)((fun(Target_N66244) -> (erlang:get({Target_N66244, '$class'})):append(Target_N66244, "!=") end)((fun(Target_N66251) -> (erlang:get({Target_N66251, '$class'})):appendint(Target_N66251, (erlang:get({This, '$class'})):getSize(This)) end)((fun(Target_N66258) -> (erlang:get({Target_N66258, '$class'})):append(Target_N66258, erlang:get({'CommonLabels':getInstance(), 'TOTAL_LABEL'})) end)('StringMaker':new())))))});
             false -> ok
         end.
 
 % throws Exception
 getAnimationSize(This) ->
-        (get({This, '$class'})):getSize(This).
+        (erlang:get({This, '$class'})):getSize(This).
 
 setBasicColorP(This, BasicColor) ->
         try lists:foreach(fun(Index) ->
-            case (BasicColor =:= array:get(Index, get({This, basicColorArray}))) of
+            case (BasicColor =:= array:get(Index, erlang:get({This, basicColorArray}))) of
                 true ->
-                (get({This, '$class'})):setFrame(This, Index),
+                (erlang:get({This, '$class'})):setFrame(This, Index),
                 throw('$break');
                 false -> ok
             end
-        end, lists:seq(0, array:size(get({This, basicColorArray})) - 1)) catch throw:'$break' -> ok end.
+        end, lists:seq(0, array:size(erlang:get({This, basicColorArray})) - 1)) catch throw:'$break' -> ok end.
 
 getBasicColorP(This) ->
         try
-        case (array:size(get({This, basicColorArray})) < (get({This, '$class'})):getFrame(This)) of
+        case (array:size(erlang:get({This, basicColorArray})) < (erlang:get({This, '$class'})):getFrame(This)) of
             true ->
-            throw({'$return', array:get((get({This, '$class'})):getFrame(This), get({This, basicColorArray}))});
+            throw({'$return', array:get((erlang:get({This, '$class'})):getFrame(This), erlang:get({This, basicColorArray}))});
             false ->
-            throw({'$return', get({'BasicColorFactory':getInstance(), 'WHITE'})})
+            throw({'$return', erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 paintFrame(This, Graphics, Frame, X, Y) when is_integer(Frame), is_integer(X), is_integer(Y) ->
-        (get({This, '$class'})):setFrame(This, Frame),
-        (get({get({This, sprite}), '$class'})):setPosition(get({This, sprite}), X, Y),
-        (get({get({This, sprite}), '$class'})):paint(get({This, sprite}), Graphics);
+        (erlang:get({This, '$class'})):setFrame(This, Frame),
+        (fun(Target_N66971) -> (erlang:get({Target_N66971, '$class'})):setPosition(Target_N66971, X, Y) end)(erlang:get({This, sprite})),
+        (fun(Target_N67013) -> (erlang:get({Target_N67013, '$class'})):paint(Target_N67013, Graphics) end)(erlang:get({This, sprite}));
 paintFrame(This, Argument1, Argument2, Argument3, Argument4) ->
     'IndexedAnimation':paintFrame(This, Argument1, Argument2, Argument3, Argument4).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, sprite}), '$class'})):setPosition(get({This, sprite}), X, Y),
-        (get({get({This, sprite}), '$class'})):paint(get({This, sprite}), Graphics);
+        (fun(Target_N67163) -> (erlang:get({Target_N67163, '$class'})):setPosition(Target_N67163, X, Y) end)(erlang:get({This, sprite})),
+        (fun(Target_N67205) -> (erlang:get({Target_N67205, '$class'})):paint(Target_N67205, Graphics) end)(erlang:get({This, sprite}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paint(This, Graphics) ->
-        (get({get({This, sprite}), '$class'})):paint(get({This, sprite}), Graphics).
+        (fun(Target_N67342) -> (erlang:get({Target_N67342, '$class'})):paint(Target_N67342, Graphics) end)(erlang:get({This, sprite})).
 
 nextFrame(This) ->
-        (get({get({This, sprite}), '$class'})):nextFrame(get({This, sprite})).
+        (fun(Target_N67428) -> (erlang:get({Target_N67428, '$class'})):nextFrame(Target_N67428) end)(erlang:get({This, sprite})).
 
 previousFrame(This) ->
-        (get({get({This, sprite}), '$class'})):prevFrame(get({This, sprite})).
+        (fun(Target_N67487) -> (erlang:get({Target_N67487, '$class'})):prevFrame(Target_N67487) end)(erlang:get({This, sprite})).
 
 getSize(This) ->
-        (get({get({This, sprite}), '$class'})):getRawFrameCount(get({This, sprite})).
+        (fun(Target_N67546) -> (erlang:get({Target_N67546, '$class'})):getRawFrameCount(Target_N67546) end)(erlang:get({This, sprite})).
 
 setFrame(This, Frame) when is_integer(Frame) ->
-        (get({get({This, sprite}), '$class'})):setFrame(get({This, sprite}), Frame);
+        (fun(Target_N67610) -> (erlang:get({Target_N67610, '$class'})):setFrame(Target_N67610, Frame) end)(erlang:get({This, sprite}));
 setFrame(This, Argument1) ->
     'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        (get({get({This, sprite}), '$class'})):getFrame(get({This, sprite})).
+        (fun(Target_N67703) -> (erlang:get({Target_N67703, '$class'})):getFrame(Target_N67703) end)(erlang:get({This, sprite})).
 
 isLastFrame(This) ->
         try
-        case ((get({get({This, sprite}), '$class'})):getFrame(get({This, sprite})) =:= ((get({This, '$class'})):getSize(This) - 1)) of
+        case ((fun(Target_N67767) -> (erlang:get({Target_N67767, '$class'})):getFrame(Target_N67767) end)(erlang:get({This, sprite})) =:= ((erlang:get({This, '$class'})):getSize(This) - 1)) of
             true ->
             throw({'$return', true});
             false ->
@@ -128,7 +128,7 @@ isLastFrame(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getLastFrame(This) ->
-        (get({This, '$class'})):getSize(This).
+        (erlang:get({This, '$class'})):getSize(This).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
         ok;

@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,16 +37,16 @@ new() ->
 viewAll(MyClass, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
         Method = 'Class':getMethods(MyClass),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Methods: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Methods: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65842) -> (get({Target_N65842, '$class'})):getName(Target_N65842) end)((fun(Target_N65849) -> (get({Target_N65849, '$class'})):getReturnType(Target_N65849) end)(array:get(Index, Method)))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65928) -> (get({Target_N65928, '$class'})):getName(Target_N65928) end)(array:get(Index, Method))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "("),
-            'ParamsUtil':viewParams((fun(Target_N66006) -> (get({Target_N66006, '$class'})):getParameterTypes(Target_N66006) end)(array:get(Index, Method))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, ")"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak)
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65842) -> (erlang:get({Target_N65842, '$class'})):getName(Target_N65842) end)((fun(Target_N65849) -> (erlang:get({Target_N65849, '$class'})):getReturnType(Target_N65849) end)(array:get(Index, Method)))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65928) -> (erlang:get({Target_N65928, '$class'})):getName(Target_N65928) end)(array:get(Index, Method))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "("),
+            'ParamsUtil':viewParams((fun(Target_N66006) -> (erlang:get({Target_N66006, '$class'})):getParameterTypes(Target_N66006) end)(array:get(Index, Method))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ")"),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak)
         end, lists:seq(0, array:size(Method) - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

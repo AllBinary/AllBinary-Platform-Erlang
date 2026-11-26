@@ -28,54 +28,54 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, foregroundColor, 0),
-    put({This, paintableTable}, array:new(0, {default, array:new(0, {default, undefined})})),
-    put({This, touchButtonLocationHelper}, 'TouchButtonLocationHelper':new()),
+    erlang:put({This, paintableTable}, array:new(0, {default, array:new(0, {default, undefined})})),
+    erlang:put({This, touchButtonLocationHelper}, 'TouchButtonLocationHelper':new()),
     ok.
 
 
 new(BasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),
     This.
 
 '$init'(This, BasicColor) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, foregroundColor}, (get({BasicColor, '$class'})):intValue(BasicColor)),
-        (get({This, '$class'})):init(This).
+        erlang:put({This, foregroundColor}, (erlang:get({BasicColor, '$class'})):intValue(BasicColor)),
+        (erlang:get({This, '$class'})):init(This).
 
 init(This) ->
         try
-            put({This, paintableTable}, (get({This, '$class'})):createPaintableTable(This))
+            erlang:put({This, paintableTable}, (erlang:get({This, '$class'})):createPaintableTable(This))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "updateRectangle", E)
+            (fun(Target_N66163) -> (erlang:get({Target_N66163, '$class'})):put(Target_N66163, erlang:get({CommonStrings, 'EXCEPTION'}), This, "updateRectangle", E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 createPaintableTable(This) ->
-        TotalColumns = (get({get({This, touchButtonLocationHelper}), '$class'})):getTotalColumns(get({This, touchButtonLocationHelper})),
-        TotalRows = (get({get({This, touchButtonLocationHelper}), '$class'})):getTotalRows(get({This, touchButtonLocationHelper})),
+        TotalColumns = (fun(Target_N66275) -> (erlang:get({Target_N66275, '$class'})):getTotalColumns(Target_N66275) end)(erlang:get({This, touchButtonLocationHelper})),
+        TotalRows = (fun(Target_N66317) -> (erlang:get({Target_N66317, '$class'})):getTotalRows(Target_N66317) end)(erlang:get({This, touchButtonLocationHelper})),
         PaintableTable = array:new(TotalColumns, {default, array:new(TotalRows, {default, undefined})}),
         CellPositionFactory = 'CellPositionFactory':getInstance(),
         CommonButtons = 'CommonButtons':getInstance(),
         lists:foreach(fun(Index) ->
             lists:foreach(fun(RowIndex) ->
-                put({This, paintableTable}, array:set(Index, array:set(RowIndex, 'TouchButton':createButton(get({'BasicTouchInputFactory':getInstance(), 'NONE'}), 'TouchButtonBlankResource':getInstance(), get({CommonButtons, 'NORMAL_BUTTON'}), (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, Index, RowIndex), (get({get({This, touchButtonLocationHelper}), '$class'})):getColumnsRemainderHalf(get({This, touchButtonLocationHelper})), (get({get({This, touchButtonLocationHelper}), '$class'})):getRowsRemainderHalf(get({This, touchButtonLocationHelper}))), array:get(Index, get({This, paintableTable}))), get({This, paintableTable})))
+                erlang:put({This, paintableTable}, array:set(Index, array:set(RowIndex, 'TouchButton':createButton(erlang:get({'BasicTouchInputFactory':getInstance(), 'NONE'}), 'TouchButtonBlankResource':getInstance(), erlang:get({CommonButtons, 'NORMAL_BUTTON'}), (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, Index, RowIndex), (fun(Target_N66676) -> (erlang:get({Target_N66676, '$class'})):getColumnsRemainderHalf(Target_N66676) end)(erlang:get({This, touchButtonLocationHelper})), (fun(Target_N66695) -> (erlang:get({Target_N66695, '$class'})):getRowsRemainderHalf(Target_N66695) end)(erlang:get({This, touchButtonLocationHelper}))), array:get(Index, erlang:get({This, paintableTable}))), erlang:get({This, paintableTable})))
             end, lists:seq((TotalRows - 1), 0, -1))
         end, lists:seq((TotalColumns - 1), 0, -1)),
         PaintableTable.
 
 paint(This, Graphics) ->
-        TotalColumns = (get({get({This, touchButtonLocationHelper}), '$class'})):getTotalColumns(get({This, touchButtonLocationHelper})),
-        TotalRows = (get({get({This, touchButtonLocationHelper}), '$class'})):getTotalRows(get({This, touchButtonLocationHelper})),
+        TotalColumns = (fun(Target_N66942) -> (erlang:get({Target_N66942, '$class'})):getTotalColumns(Target_N66942) end)(erlang:get({This, touchButtonLocationHelper})),
+        TotalRows = (fun(Target_N66984) -> (erlang:get({Target_N66984, '$class'})):getTotalRows(Target_N66984) end)(erlang:get({This, touchButtonLocationHelper})),
         lists:foreach(fun(Index) ->
             lists:foreach(fun(RowIndex) ->
-                (fun(Target_N67034) -> (get({Target_N67034, '$class'})):paint(Target_N67034, Graphics) end)(array:get(RowIndex, array:get(Index, get({This, paintableTable}))))
+                (fun(Target_N67034) -> (erlang:get({Target_N67034, '$class'})):paint(Target_N67034, Graphics) end)(array:get(RowIndex, array:get(Index, erlang:get({This, paintableTable}))))
             end, lists:seq((TotalRows - 1), 0, -1))
         end, lists:seq((TotalColumns - 1), 0, -1)).
 

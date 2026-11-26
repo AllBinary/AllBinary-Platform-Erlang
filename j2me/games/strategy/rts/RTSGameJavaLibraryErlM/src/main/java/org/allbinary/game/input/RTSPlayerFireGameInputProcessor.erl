@@ -30,7 +30,7 @@ init_fields(This) ->
 new(RtsPlayerGameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RtsPlayerGameInput),
     This.
 
@@ -40,5 +40,5 @@ new(RtsPlayerGameInput) ->
 
 % throws Exception
 processEvent(This, AllbinaryLayerManager, GameKeyEvent) ->
-        (get({get({This, rtsPlayerGameInput}), '$class'})):addForRemoval(get({This, rtsPlayerGameInput}), GameKeyEvent).
+        (fun(Target_N65723) -> (erlang:get({Target_N65723, '$class'})):addForRemoval(Target_N65723, GameKeyEvent) end)(erlang:get({This, rtsPlayerGameInput})).
 

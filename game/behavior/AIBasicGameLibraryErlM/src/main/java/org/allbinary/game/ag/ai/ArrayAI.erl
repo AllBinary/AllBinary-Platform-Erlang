@@ -34,22 +34,22 @@ init_fields(This) ->
 new(ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
         'BasicAI':'$init'(This, OwnerLayerInterface, GameInput),
         init_fields(This),
-        put({This, artificialIntelligenceInterfaceArray}, ArtificialIntelligenceInterface).
+        erlang:put({This, artificialIntelligenceInterfaceArray}, ArtificialIntelligenceInterface).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        Size = array:size(get({This, artificialIntelligenceInterfaceArray})),
+        Size = array:size(erlang:get({This, artificialIntelligenceInterfaceArray})),
         lists:foreach(fun(Index) ->
-            (fun(Target_N65967) -> (get({Target_N65967, '$class'})):processAI(Target_N65967, AllBinaryLayerManager) end)(array:get(Index, get({This, artificialIntelligenceInterfaceArray})))
+            (fun(Target_N65967) -> (erlang:get({Target_N65967, '$class'})):processAI(Target_N65967, AllBinaryLayerManager) end)(array:get(Index, erlang:get({This, artificialIntelligenceInterfaceArray})))
         end, lists:seq(0, Size - 1)).
 
 getArtificialIntelligenceInterface(This) ->
-        get({This, artificialIntelligenceInterfaceArray}).
+        erlang:get({This, artificialIntelligenceInterfaceArray}).
 

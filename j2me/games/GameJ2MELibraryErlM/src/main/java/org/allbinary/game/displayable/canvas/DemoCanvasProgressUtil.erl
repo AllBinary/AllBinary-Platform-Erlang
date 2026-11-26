@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,10 +40,10 @@ showProgress(DemoCanvas) ->
 
 showProgressOptionallyInTheBackground(DemoCanvas, Background) when is_boolean(Background) ->
         ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-        (get({ProgressCanvas, '$class'})):startBackground(ProgressCanvas, Background),
-        PaintableArray = array:new(2, {default, undefined}),
-        array:set(0, ProgressCanvas, PaintableArray),
-        array:set(1, (get({DemoCanvas, '$class'})):getDefaultPaintableInterface(DemoCanvas), PaintableArray),
-        (get({DemoCanvas, '$class'})):setDefaultPaintableInterface(DemoCanvas, 'PaintableComposite':new(PaintableArray)),
-        (get({DemoCanvas, '$class'})):setPaintableInterface(DemoCanvas, (get({DemoCanvas, '$class'})):getDefaultPaintableInterface(DemoCanvas)).
+        (erlang:get({ProgressCanvas, '$class'})):startBackground(ProgressCanvas, Background),
+        erlang:put({local, ?MODULE, 'N65812', paintableArray}, array:new(2, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65812', paintableArray}, array:set(0, ProgressCanvas, erlang:get({local, ?MODULE, 'N65812', paintableArray}))),
+        erlang:put({local, ?MODULE, 'N65812', paintableArray}, array:set(1, (erlang:get({DemoCanvas, '$class'})):getDefaultPaintableInterface(DemoCanvas), erlang:get({local, ?MODULE, 'N65812', paintableArray}))),
+        (erlang:get({DemoCanvas, '$class'})):setDefaultPaintableInterface(DemoCanvas, 'PaintableComposite':new(erlang:get({local, ?MODULE, 'N65812', paintableArray}))),
+        (erlang:get({DemoCanvas, '$class'})):setPaintableInterface(DemoCanvas, (erlang:get({DemoCanvas, '$class'})):getDefaultPaintableInterface(DemoCanvas)).
 

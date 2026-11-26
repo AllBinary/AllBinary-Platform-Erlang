@@ -28,21 +28,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StoreCustomizerComponentUtil':new()),
+    erlang:put({?MODULE, instance}, 'StoreCustomizerComponentUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StoreCustomizerComponentUtil', instance)).
+        erlang:get(allbinary_java:static_key('StoreCustomizerComponentUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,38 +52,38 @@ new() ->
 
 % throws Exception
 generate(This, AbeClientInformation, TransformInfoInterface) ->
-        case (fun(Target_N66141) -> (get({Target_N66141, '$class'})):contains(Target_N66141, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66141) -> (erlang:get({Target_N66141, '$class'})):contains(Target_N66141, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Generating Modified Views For: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "generateModifiedViews()");
+            (fun(Target_N66200) -> (erlang:get({Target_N66200, '$class'})):putF(Target_N66200, allbinary_java:string_concat(["Generating Modified Views For: ", (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "generateModifiedViews()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         CustomizerUtil = 'CustomizerUtil':getInstance(),
-        AllCustomizedViews = (get({CustomizerUtil, '$class'})):getTransformInfoObjectConfigGroupComponentNodes(CustomizerUtil, TransformInfoInterface),
-        Size = (get({AllCustomizedViews, '$class'})):size(AllCustomizedViews),
+        AllCustomizedViews = (erlang:get({CustomizerUtil, '$class'})):getTransformInfoObjectConfigGroupComponentNodes(CustomizerUtil, TransformInfoInterface),
+        Size = (erlang:get({AllCustomizedViews, '$class'})):size(AllCustomizedViews),
         lists:foreach(fun(Index) ->
-            NextTransformInfoInterface = (get({AllCustomizedViews, '$class'})):get(AllCustomizedViews, Index),
-            AllViewsToBeModified = (get({CustomizerUtil, '$class'})):getTransformInfoObjectConfigComponentNodesToCustomize(CustomizerUtil, TransformInfoInterface, NextTransformInfoInterface),
-            case (fun(Target_N66547) -> (get({Target_N66547, '$class'})):contains(Target_N66547, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            NextTransformInfoInterface = (erlang:get({AllCustomizedViews, '$class'})):get(AllCustomizedViews, Index),
+            AllViewsToBeModified = (erlang:get({CustomizerUtil, '$class'})):getTransformInfoObjectConfigComponentNodesToCustomize(CustomizerUtil, TransformInfoInterface, NextTransformInfoInterface),
+            case (fun(Target_N66547) -> (erlang:get({Target_N66547, '$class'})):contains(Target_N66547, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View or component that was modified by a Customizer: ", (get({NextTransformInfoInterface, '$class'})):getName(NextTransformInfoInterface)]), This, "generateModifiedViews()");
+                (fun(Target_N66606) -> (erlang:get({Target_N66606, '$class'})):putF(Target_N66606, allbinary_java:string_concat(["View or component that was modified by a Customizer: ", (erlang:get({NextTransformInfoInterface, '$class'})):getName(NextTransformInfoInterface)]), This, "generateModifiedViews()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            (get({This, '$class'})):generate(This, AbeClientInformation, TransformInfoInterface, AllViewsToBeModified)
+            (erlang:get({This, '$class'})):generate(This, AbeClientInformation, TransformInfoInterface, AllViewsToBeModified)
         end, lists:seq(0, Size - 1)),
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 % throws Exception
 generate(This, AbeClientInformation, TransformInfoInterface, AllViewsToBeModifiedVector) ->
         CustomizerUtil = 'CustomizerUtil':getInstance(),
-        Size = (get({AllViewsToBeModifiedVector, '$class'})):size(AllViewsToBeModifiedVector),
+        Size = (erlang:get({AllViewsToBeModifiedVector, '$class'})):size(AllViewsToBeModifiedVector),
         lists:foreach(fun(Index) ->
-            NextTransformInfoInterface = (get({AllViewsToBeModifiedVector, '$class'})):get(AllViewsToBeModifiedVector, Index),
-            SpecifiedTransformInfoInterface = (get({CustomizerUtil, '$class'})):getTransformInfoInterfaceToCustomize(CustomizerUtil, TransformInfoInterface, NextTransformInfoInterface),
-            case (fun(Target_N67124) -> (get({Target_N67124, '$class'})):contains(Target_N67124, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            NextTransformInfoInterface = (erlang:get({AllViewsToBeModifiedVector, '$class'})):get(AllViewsToBeModifiedVector, Index),
+            SpecifiedTransformInfoInterface = (erlang:get({CustomizerUtil, '$class'})):getTransformInfoInterfaceToCustomize(CustomizerUtil, TransformInfoInterface, NextTransformInfoInterface),
+            case (fun(Target_N67124) -> (erlang:get({Target_N67124, '$class'})):contains(Target_N67124, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Retrieved: ", (get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)]), This, "generateModifiedViews()");
+                (fun(Target_N67183) -> (erlang:get({Target_N67183, '$class'})):putF(Target_N67183, allbinary_java:string_concat(["Retrieved: ", (erlang:get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)]), This, "generateModifiedViews()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            (fun(Target_N67244) -> (get({Target_N67244, '$class'})):generate(Target_N67244, AbeClientInformation, NextTransformInfoInterface, SpecifiedTransformInfoInterface) end)('TransformGeneratorUtil':getInstance())
+            (fun(Target_N67244) -> (erlang:get({Target_N67244, '$class'})):generate(Target_N67244, AbeClientInformation, NextTransformInfoInterface, SpecifiedTransformInfoInterface) end)('TransformGeneratorUtil':getInstance())
         end, lists:seq(0, Size - 1)).
 

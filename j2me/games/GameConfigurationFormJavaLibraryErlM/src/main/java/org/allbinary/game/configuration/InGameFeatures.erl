@@ -36,7 +36,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,53 +48,53 @@ new() ->
 init(This) ->
         LABEL = "Screen Buttons",
         OrientationData = 'OrientationData':getInstance(),
-        ExclusiveOrientationSensorVector = (fun(Target_N65993) -> (get({Target_N65993, '$class'})):get(Target_N65993, get({OrientationData, 'ORIENTATION_SENSOR_INPUT'})) end)((fun(Target_N66000) -> (get({Target_N66000, '$class'})):get(Target_N66000) end)('GameFeatureChoiceGroups':getExclusiveInstance())),
+        ExclusiveOrientationSensorVector = (fun(Target_N65993) -> (erlang:get({Target_N65993, '$class'})):get(Target_N65993, erlang:get({OrientationData, 'ORIENTATION_SENSOR_INPUT'})) end)((fun(Target_N66000) -> (erlang:get({Target_N66000, '$class'})):get(Target_N66000) end)('GameFeatureChoiceGroups':getExclusiveInstance())),
         InGameFeatureChoiceGroups = 'InGameFeatureChoiceGroups':getExclusiveInstance(),
         case (ExclusiveOrientationSensorVector =/= undefined) of
             true ->
-            InGameExclusiveOrientationSensorVectorCanBeNull = (fun(Target_N66173) -> (get({Target_N66173, '$class'})):get(Target_N66173, get({OrientationData, 'ORIENTATION_SENSOR_INPUT'})) end)((get({InGameFeatureChoiceGroups, '$class'})):get(InGameFeatureChoiceGroups)),
+            InGameExclusiveOrientationSensorVectorCanBeNull = (fun(Target_N66173) -> (erlang:get({Target_N66173, '$class'})):get(Target_N66173, erlang:get({OrientationData, 'ORIENTATION_SENSOR_INPUT'})) end)((erlang:get({InGameFeatureChoiceGroups, '$class'})):get(InGameFeatureChoiceGroups)),
             case (InGameExclusiveOrientationSensorVectorCanBeNull =:= undefined) of
                 true ->
-                (get({This, '$class'})):addToInGameMenu(This);
+                (erlang:get({This, '$class'})):addToInGameMenu(This);
                 false ->
                 InGameExclusiveOrientationSensorVector = InGameExclusiveOrientationSensorVectorCanBeNull,
-                case ((get({InGameExclusiveOrientationSensorVector, '$class'})):size(InGameExclusiveOrientationSensorVector) =:= 0) of
+                case ((erlang:get({InGameExclusiveOrientationSensorVector, '$class'})):size(InGameExclusiveOrientationSensorVector) =:= 0) of
                     true ->
-                    (get({This, '$class'})):addToInGameMenu(This);
+                    (erlang:get({This, '$class'})):addToInGameMenu(This);
                     false -> ok
                 end
             end;
             false -> ok
         end,
         Features = 'Features':getInstance(),
-        case (((get({Features, '$class'})):isFeature(Features, get({'TouchFeatureFactory':getInstance(), 'SHOW_SCREEN_BUTTONS'})) orelse (get({Features, '$class'})):isFeature(Features, get({'TouchFeatureFactory':getInstance(), 'AUTO_HIDE_SHOW_SCREEN_BUTTONS'}))) orelse (get({Features, '$class'})):isFeature(Features, get({'TouchFeatureFactory':getInstance(), 'HIDE_SCREEN_BUTTONS'}))) of
+        case (((erlang:get({Features, '$class'})):isFeature(Features, erlang:get({'TouchFeatureFactory':getInstance(), 'SHOW_SCREEN_BUTTONS'})) orelse (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({'TouchFeatureFactory':getInstance(), 'AUTO_HIDE_SHOW_SCREEN_BUTTONS'}))) orelse (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({'TouchFeatureFactory':getInstance(), 'HIDE_SCREEN_BUTTONS'}))) of
             true ->
             ExclusiveScreenButtonsVector = 'BasicArrayListD':new(),
             TouchFeatureFactory = 'TouchFeatureFactory':getInstance(),
-            (get({ExclusiveScreenButtonsVector, '$class'})):add(ExclusiveScreenButtonsVector, get({TouchFeatureFactory, 'AUTO_HIDE_SHOW_SCREEN_BUTTONS'})),
-            (get({ExclusiveScreenButtonsVector, '$class'})):add(ExclusiveScreenButtonsVector, get({TouchFeatureFactory, 'SHOW_SCREEN_BUTTONS'})),
-            (get({ExclusiveScreenButtonsVector, '$class'})):add(ExclusiveScreenButtonsVector, get({TouchFeatureFactory, 'HIDE_SCREEN_BUTTONS'})),
-            (get({InGameFeatureChoiceGroups, '$class'})):add(InGameFeatureChoiceGroups, LABEL, ExclusiveScreenButtonsVector);
+            (erlang:get({ExclusiveScreenButtonsVector, '$class'})):add(ExclusiveScreenButtonsVector, erlang:get({TouchFeatureFactory, 'AUTO_HIDE_SHOW_SCREEN_BUTTONS'})),
+            (erlang:get({ExclusiveScreenButtonsVector, '$class'})):add(ExclusiveScreenButtonsVector, erlang:get({TouchFeatureFactory, 'SHOW_SCREEN_BUTTONS'})),
+            (erlang:get({ExclusiveScreenButtonsVector, '$class'})):add(ExclusiveScreenButtonsVector, erlang:get({TouchFeatureFactory, 'HIDE_SCREEN_BUTTONS'})),
+            (erlang:get({InGameFeatureChoiceGroups, '$class'})):add(InGameFeatureChoiceGroups, LABEL, ExclusiveScreenButtonsVector);
             false -> ok
         end.
 
 addToInGameMenu(This) ->
         OrientationData = 'OrientationData':getInstance(),
         InGameExclusiveOrientationSensorVector = 'BasicArrayListD':new(),
-        (get({InGameExclusiveOrientationSensorVector, '$class'})):add(InGameExclusiveOrientationSensorVector, get({'SensorFeatureFactory':getInstance(), 'ORIENTATION_SENSORS'})),
-        (get({InGameExclusiveOrientationSensorVector, '$class'})):add(InGameExclusiveOrientationSensorVector, get({'SensorFeatureFactory':getInstance(), 'NO_ORIENTATION'})),
-        (fun(Target_N67082) -> (get({Target_N67082, '$class'})):add(Target_N67082, get({OrientationData, 'ORIENTATION_SENSOR_INPUT'}), InGameExclusiveOrientationSensorVector) end)('InGameFeatureChoiceGroups':getExclusiveInstance()).
+        (erlang:get({InGameExclusiveOrientationSensorVector, '$class'})):add(InGameExclusiveOrientationSensorVector, erlang:get({'SensorFeatureFactory':getInstance(), 'ORIENTATION_SENSORS'})),
+        (erlang:get({InGameExclusiveOrientationSensorVector, '$class'})):add(InGameExclusiveOrientationSensorVector, erlang:get({'SensorFeatureFactory':getInstance(), 'NO_ORIENTATION'})),
+        (fun(Target_N67082) -> (erlang:get({Target_N67082, '$class'})):add(Target_N67082, erlang:get({OrientationData, 'ORIENTATION_SENSOR_INPUT'}), InGameExclusiveOrientationSensorVector) end)('InGameFeatureChoiceGroups':getExclusiveInstance()).
 
 isAny(This) ->
         try
         Features = 'Features':getInstance(),
         TouchFeatureFactory = 'TouchFeatureFactory':getInstance(),
-        case (((get({Features, '$class'})):isFeature(Features, get({TouchFeatureFactory, 'SHOW_SCREEN_BUTTONS'})) orelse (get({Features, '$class'})):isFeature(Features, get({TouchFeatureFactory, 'AUTO_HIDE_SHOW_SCREEN_BUTTONS'}))) orelse (get({Features, '$class'})):isFeature(Features, get({TouchFeatureFactory, 'HIDE_SCREEN_BUTTONS'}))) of
+        case (((erlang:get({Features, '$class'})):isFeature(Features, erlang:get({TouchFeatureFactory, 'SHOW_SCREEN_BUTTONS'})) orelse (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({TouchFeatureFactory, 'AUTO_HIDE_SHOW_SCREEN_BUTTONS'}))) orelse (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({TouchFeatureFactory, 'HIDE_SCREEN_BUTTONS'}))) of
             true ->
             throw({'$return', true});
             false -> ok
         end,
-        ExclusiveOrientationSensorVector = (fun(Target_N67414) -> (get({Target_N67414, '$class'})):get(Target_N67414, get({'OrientationData':getInstance(), 'ORIENTATION_SENSOR_INPUT'})) end)((fun(Target_N67421) -> (get({Target_N67421, '$class'})):get(Target_N67421) end)('GameFeatureChoiceGroups':getExclusiveInstance())),
+        ExclusiveOrientationSensorVector = (fun(Target_N67414) -> (erlang:get({Target_N67414, '$class'})):get(Target_N67414, erlang:get({'OrientationData':getInstance(), 'ORIENTATION_SENSOR_INPUT'})) end)((fun(Target_N67421) -> (erlang:get({Target_N67421, '$class'})):get(Target_N67421) end)('GameFeatureChoiceGroups':getExclusiveInstance())),
         case (ExclusiveOrientationSensorVector =/= undefined) of
             true ->
             throw({'$return', true});

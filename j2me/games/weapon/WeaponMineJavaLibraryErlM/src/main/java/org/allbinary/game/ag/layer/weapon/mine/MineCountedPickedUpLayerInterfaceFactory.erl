@@ -33,43 +33,43 @@
     apply('CountedPickedUpLayerInterfaceFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, pickedUpLayerInterfaceFactoryInterface}, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
+    erlang:put({?MODULE, pickedUpLayerInterfaceFactoryInterface}, erlang:get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
     ok.
 
 init_fields(This) ->
-    put({This, weaponLayerCircularStaticPool}, 'MineLayerCircularStaticPool':getInstance()),
-    put({This, weaponProperties}, 'WeaponProperties':new((-1), (-1), 0, 8000, 10)),
-    put({This, smallIntegerSingletonFactory}, 'SmallIntegerSingletonFactory':getInstance()),
+    erlang:put({This, weaponLayerCircularStaticPool}, 'MineLayerCircularStaticPool':getInstance()),
+    erlang:put({This, weaponProperties}, 'WeaponProperties':new((-1), (-1), 0, 8000, 10)),
+    erlang:put({This, smallIntegerSingletonFactory}, 'SmallIntegerSingletonFactory':getInstance()),
     ok.
 
 
 % throws Exception
 init() ->
-        put(allbinary_java:static_key('MineCountedPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface), 'MineCountedPickedUpLayerInterfaceFactory':new()).
+        erlang:put(allbinary_java:static_key('MineCountedPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface), 'MineCountedPickedUpLayerInterfaceFactory':new()).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'CountedPickedUpLayerInterfaceFactory':'$init'(This, get({'PickedUpLayerTypeFactory':getInstance(), 'MINE'}), 'IconLayerFactory':getInstance((fun(Target_N66186) -> (get({Target_N66186, '$class'})):getInstance(Target_N66186, 0) end)((fun(Target_N66193) -> (get({Target_N66193, '$class'})):get(Target_N66193, get({'MineWeaponResources':getInstance(), 'DROP_ICON_RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), 10, 10), (fun(Target_N66262) -> (get({Target_N66262, '$class'})):getInstance(Target_N66262, 0) end)((fun(Target_N66269) -> (get({Target_N66269, '$class'})):get(Target_N66269, get({'MineWeaponResources':getInstance(), 'DROP_RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()))),
+        'CountedPickedUpLayerInterfaceFactory':'$init'(This, erlang:get({'PickedUpLayerTypeFactory':getInstance(), 'MINE'}), 'IconLayerFactory':getInstance((fun(Target_N66186) -> (erlang:get({Target_N66186, '$class'})):getInstance(Target_N66186, 0) end)((fun(Target_N66193) -> (erlang:get({Target_N66193, '$class'})):get(Target_N66193, erlang:get({'MineWeaponResources':getInstance(), 'DROP_ICON_RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), 10, 10), (fun(Target_N66262) -> (erlang:get({Target_N66262, '$class'})):getInstance(Target_N66262, 0) end)((fun(Target_N66269) -> (erlang:get({Target_N66269, '$class'})):get(Target_N66269, erlang:get({'MineWeaponResources':getInstance(), 'DROP_RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()))),
         init_fields(This).
 
 getInstance() ->
-        get(allbinary_java:static_key('MineCountedPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface)).
+        erlang:get(allbinary_java:static_key('MineCountedPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface)).
 
 getTotal(This) ->
         3.
 
 % throws Exception
 getNextInstance(This, Hashtable, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        SourceLayerInterface = (get({Hashtable, '$class'})):get(Hashtable, (get({get({This, smallIntegerSingletonFactory}), '$class'})):getAt(get({This, smallIntegerSingletonFactory}), 0)),
-        Angle = (get({Hashtable, '$class'})):get(Hashtable, (get({get({This, smallIntegerSingletonFactory}), '$class'})):getAt(get({This, smallIntegerSingletonFactory}), 1)),
+        SourceLayerInterface = (erlang:get({Hashtable, '$class'})):get(Hashtable, (fun(Target_N66640) -> (erlang:get({Target_N66640, '$class'})):getAt(Target_N66640, 0) end)(erlang:get({This, smallIntegerSingletonFactory}))),
+        Angle = (erlang:get({Hashtable, '$class'})):get(Hashtable, (fun(Target_N66743) -> (erlang:get({Target_N66743, '$class'})):getAt(Target_N66743, 1) end)(erlang:get({This, smallIntegerSingletonFactory}))),
         ScoreableInterface = SourceLayerInterface,
-        (get({get({This, weaponLayerCircularStaticPool}), '$class'})):getInstanceWeaponLayer(get({This, weaponLayerCircularStaticPool}), SourceLayerInterface, X, Y, Z, trunc((get({Angle, '$class'})):intValue(Angle)), 0, get({This, weaponProperties}), ScoreableInterface);
+        (fun(Target_N66866) -> (erlang:get({Target_N66866, '$class'})):getInstanceWeaponLayer(Target_N66866, SourceLayerInterface, X, Y, Z, trunc((erlang:get({Angle, '$class'})):intValue(Angle)), 0, erlang:get({This, weaponProperties}), ScoreableInterface) end)(erlang:get({This, weaponLayerCircularStaticPool}));
 getNextInstance(This, Argument1, Argument2, Argument3, Argument4) ->
     'CountedPickedUpLayerInterfaceFactory':getNextInstance(This, Argument1, Argument2, Argument3, Argument4).
 

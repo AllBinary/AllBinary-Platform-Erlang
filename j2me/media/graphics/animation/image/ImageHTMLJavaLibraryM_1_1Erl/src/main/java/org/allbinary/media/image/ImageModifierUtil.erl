@@ -30,16 +30,16 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, resourceCallbackStrings}, 'ResourceCallbackStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, resourceCallbackStrings}, 'ResourceCallbackStrings':getInstance()),
     allbinary_java:init_field(This, alphaArray, undefined),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -59,74 +59,75 @@ changeColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_in
 setAlpha(This, OriginalImage, Image, ImageIndex, Alpha) when is_integer(ImageIndex), is_integer(Alpha) ->
         AlphaF = float(Alpha),
         AlphaFloat = (AlphaF / 255.0),
-        (get({This, '$class'})):setAlphaF(This, OriginalImage, Image, ImageIndex, AlphaFloat).
+        (erlang:get({This, '$class'})):setAlphaF(This, OriginalImage, Image, ImageIndex, AlphaFloat).
 
 setAlphaF(This, OriginalImage, Image, ImageIndex, Alpha) when is_integer(ImageIndex), is_number(Alpha) ->
-        case array:get(ImageIndex, get({This, alphaArray})) of
+        case array:get(ImageIndex, erlang:get({This, alphaArray})) of
             true ->
-            put({This, alphaArray}, array:set(ImageIndex, false, get({This, alphaArray}))),
-            (get({This, '$class'})):setAlpha2(This, OriginalImage, Image, ImageIndex, Alpha);
+            erlang:put({This, alphaArray}, array:set(ImageIndex, false, erlang:get({This, alphaArray}))),
+            (erlang:get({This, '$class'})):setAlpha2(This, OriginalImage, Image, ImageIndex, Alpha);
             false -> ok
         end.
 
 setAlpha2(This, OriginalImage, Image, ImageIndex, Alpha) when is_integer(ImageIndex), is_number(Alpha) ->
         HtmlImage = Image,
-        CanvasImage = (get({HtmlImage, '$class'})):getImage(HtmlImage),
-        OriginalPlaynImage = (get({(OriginalImage), '$class'})):getImage((OriginalImage)),
-        Canvas = (get({CanvasImage, '$class'})):canvas(CanvasImage),
-        (get({Canvas, '$class'})):clear(Canvas),
-        (get({Canvas, '$class'})):setAlpha(Canvas, Alpha),
-        (get({Canvas, '$class'})):drawImage(Canvas, OriginalPlaynImage, 0, 0).
+        CanvasImage = (erlang:get({HtmlImage, '$class'})):getImage(HtmlImage),
+        OriginalPlaynImage = (erlang:get({(OriginalImage), '$class'})):getImage((OriginalImage)),
+        Canvas = (erlang:get({CanvasImage, '$class'})):canvas(CanvasImage),
+        (erlang:get({Canvas, '$class'})):clear(Canvas),
+        (erlang:get({Canvas, '$class'})):setAlpha(Canvas, Alpha),
+        (erlang:get({Canvas, '$class'})):drawImage(Canvas, OriginalPlaynImage, 0, 0).
 
 setAlpha3(This, Image, Alpha) when is_number(Alpha) ->
         AlphaF = Alpha,
         AlphaFloat = (AlphaF / 255.0),
         HtmlImage = Image,
-        CanvasImage = (get({HtmlImage, '$class'})):getImage(HtmlImage),
-        Canvas = (get({CanvasImage, '$class'})):canvas(CanvasImage),
-        (get({Canvas, '$class'})):setAlpha(Canvas, AlphaFloat).
+        CanvasImage = (erlang:get({HtmlImage, '$class'})):getImage(HtmlImage),
+        Canvas = (erlang:get({CanvasImage, '$class'})):canvas(CanvasImage),
+        (erlang:get({Canvas, '$class'})):setAlpha(Canvas, AlphaFloat).
 
 getImageArray(This, OriginalImageArray) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined) ->
         Size = array:size(OriginalImageArray),
-        put({This, alphaArray}, array:new(Size, {default, false})),
-        ImageArray = array:new(Size, {default, undefined}),
+        erlang:put({This, alphaArray}, array:new(Size, {default, false})),
+        erlang:put({local, ?MODULE, 'N67708', imageArray}, array:new(Size, {default, undefined})),
         lists:foreach(fun(Index) ->
-            array:set(Index, array:get(Index, OriginalImageArray), ImageArray),
-            (get({This, '$class'})):handleImage(This, ImageArray, Index, array:get(Index, OriginalImageArray))
+            erlang:put({local, ?MODULE, 'N67708', imageArray}, array:set(Index, array:get(Index, OriginalImageArray), erlang:get({local, ?MODULE, 'N67708', imageArray}))),
+            (erlang:get({This, '$class'})):handleImage(This, erlang:get({local, ?MODULE, 'N67708', imageArray}), Index, array:get(Index, OriginalImageArray))
         end, lists:seq(0, Size - 1)),
-        ImageArray.
+        erlang:get({local, ?MODULE, 'N67708', imageArray}).
 
 handleImage(This, ImageArray, Index, Image) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Index) ->
-        Image3 = (get({(Image), '$class'})):getImage((Image)),
+        Image3 = (erlang:get({(Image), '$class'})):getImage((Image)),
         case (Image3 =/= undefined) of
             true ->
-            case (((get({Image3, '$class'})):isReady(Image3) orelse (((get({Image3, '$class'})):width(Image3) + (get({Image3, '$class'})):height(Image3)) =< 0)) orelse ((get({Image, '$class'})):getName(Image) =:= get({get({This, resourceCallbackStrings}), 'FROM_DATA'}))) of
+            case (((erlang:get({Image3, '$class'})):isReady(Image3) orelse (((erlang:get({Image3, '$class'})):width(Image3) + (erlang:get({Image3, '$class'})):height(Image3)) =< 0)) orelse ((erlang:get({Image, '$class'})):getName(Image) =:= erlang:get({erlang:get({This, resourceCallbackStrings}), 'FROM_DATA'}))) of
                 true ->
-                (get({This, '$class'})):copy(This, ImageArray, Index, Image, Image3);
+                (erlang:get({This, '$class'})):copy(This, ImageArray, Index, Image, Image3);
                 false ->
                 Callback = 'Callback':new() % Java anonymous class body: implement it as a module
 %                     ok % onSuccess
 %                     ok % onFailure
 ,
-                (get({Image3, '$class'})):addCallback(Image3, Callback)
+                (erlang:get({Image3, '$class'})):addCallback(Image3, Callback)
             end;
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({This, resourceCallbackStrings}), 'NULL'}) + (get({Image, '$class'})):isMutable(Image)), This, get({get({This, resourceCallbackStrings}), 'HANDLE_IMAGE'}))
+            (fun(Target_N68264) -> (erlang:get({Target_N68264, '$class'})):putF(Target_N68264, (erlang:get({erlang:get({This, resourceCallbackStrings}), 'NULL'}) + (erlang:get({Image, '$class'})):isMutable(Image)), This, erlang:get({erlang:get({This, resourceCallbackStrings}), 'HANDLE_IMAGE'})) end)(erlang:get({This, logUtil}))
         end.
 
 copy(This, ImageArray, Index, Image, Image3) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Index) ->
+        erlang:put({local, ?MODULE, 'N69193', imageArray}, ImageArray),
         try
-            Image2 = 'Image':createImage((get({Image3, '$class'})):width(Image3), (get({Image3, '$class'})):height(Image3)),
-            Graphics = (get({Image2, '$class'})):getGraphics(Image2),
-            (get({Graphics, '$class'})):drawImage(Graphics, Image, 0, 0, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
-            array:set(Index, Image2, ImageArray)
+            Image2 = 'Image':createImage((erlang:get({Image3, '$class'})):width(Image3), (erlang:get({Image3, '$class'})):height(Image3)),
+            Graphics = (erlang:get({Image2, '$class'})):getGraphics(Image2),
+            (erlang:get({Graphics, '$class'})):drawImage(Graphics, Image, 0, 0, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+            erlang:put({local, ?MODULE, 'N69193', imageArray}, array:set(Index, Image2, erlang:get({local, ?MODULE, 'N69193', imageArray})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({This, commonStrings}), 'EXCEPTION_LABEL'}) + get({get({This, resourceCallbackStrings}), 'DONE'})), This, get({get({This, resourceCallbackStrings}), 'HANDLE_IMAGE'}))
+            (fun(Target_N69455) -> (erlang:get({Target_N69455, '$class'})):putF(Target_N69455, (erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'}) + erlang:get({erlang:get({This, resourceCallbackStrings}), 'DONE'})), This, erlang:get({erlang:get({This, resourceCallbackStrings}), 'HANDLE_IMAGE'})) end)(erlang:get({This, logUtil}))
         end.
 
 reset(This) ->
-        Size = array:size(get({This, alphaArray})),
+        Size = array:size(erlang:get({This, alphaArray})),
         lists:foreach(fun(Index) ->
-            put({This, alphaArray}, array:set(Index, true, get({This, alphaArray})))
+            erlang:put({This, alphaArray}, array:set(Index, true, erlang:get({This, alphaArray})))
         end, lists:seq(0, Size - 1)).
 

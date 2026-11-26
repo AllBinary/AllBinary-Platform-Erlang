@@ -16,17 +16,17 @@
     apply('PlatformBitmapBaseFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLBitmapFactory':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLBitmapFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'ARGB_8888'}, 'OpenGLBitmapConfig':new(undefined)),
+    erlang:put({This, 'ARGB_8888'}, 'OpenGLBitmapConfig':new(undefined)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,7 +36,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLBitmapFactory', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLBitmapFactory', instance)).
 
 createBitmap(This, Width, Height, Config) when is_integer(Width), is_integer(Height) ->
         'OpenGLBitmap':new('Image':createImage(Width, Height));
@@ -45,7 +45,7 @@ createBitmap(This, Argument1, Argument2, Argument3) ->
 
 % throws Exception
 decodeStream(This, InputStream) ->
-        'OpenGLBitmap':new((fun(Target_N66057) -> (get({Target_N66057, '$class'})):createImageFromInputStream(Target_N66057, InputStream) end)('ImageFactory':getInstance())).
+        'OpenGLBitmap':new((fun(Target_N66057) -> (erlang:get({Target_N66057, '$class'})):createImageFromInputStream(Target_N66057, InputStream) end)('ImageFactory':getInstance())).
 
 createBitmap(This, Image) ->
         'OpenGLBitmap':new(Image).

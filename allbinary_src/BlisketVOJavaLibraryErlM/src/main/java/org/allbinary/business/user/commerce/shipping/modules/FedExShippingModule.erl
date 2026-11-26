@@ -22,15 +22,15 @@
 -allbinary_implements(['ShippingInterface']).
 
 init_fields(This) ->
-    put({This, name}, "FedEx"),
-    put({This, description}, "Fast Mail"),
+    erlang:put({This, name}, "FedEx"),
+    erlang:put({This, description}, "Fast Mail"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,8 +42,8 @@ getCost(This, Order) ->
         'Money':new().
 
 getDescription(This) ->
-        get({This, description}).
+        erlang:get({This, description}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

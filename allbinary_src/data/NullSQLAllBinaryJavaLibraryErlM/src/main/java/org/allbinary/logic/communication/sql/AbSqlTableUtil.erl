@@ -23,21 +23,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbSqlTableUtil':new()),
+    erlang:put({?MODULE, instance}, 'AbSqlTableUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'TABLE_LABEL'}, "Table: "),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, sqlStrings}, 'SqlStrings':getInstance()),
+    erlang:put({This, 'TABLE_LABEL'}, "Table: "),
+    erlang:put({This, stringUtil}, 'StringUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonSeps}, 'CommonSeps':getInstance()),
+    erlang:put({This, sqlStrings}, 'SqlStrings':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,17 +46,17 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbSqlTableUtil', instance)).
+        erlang:get(allbinary_java:static_key('AbSqlTableUtil', instance)).
 
 backupTable(This, AbSqlTable) ->
-        TableName = (get({AbSqlTable, '$class'})):getTableName(AbSqlTable),
-        allbinary_java:string_concat([allbinary_java:string_concat([get({This, 'TABLE_LABEL'}), TableName]), " Backup Failed"]).
+        TableName = (erlang:get({AbSqlTable, '$class'})):getTableName(AbSqlTable),
+        allbinary_java:string_concat([allbinary_java:string_concat([erlang:get({This, 'TABLE_LABEL'}), TableName]), " Backup Failed"]).
 
 restoreTable(This, AbSqlTable, Portion) ->
-        TableName = (get({AbSqlTable, '$class'})):getTableName(AbSqlTable),
+        TableName = (erlang:get({AbSqlTable, '$class'})):getTableName(AbSqlTable),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'TABLE_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, TableName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Restoration Failed"),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'TABLE_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, TableName),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Restoration Failed"),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

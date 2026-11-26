@@ -28,55 +28,55 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, position, 0),
-    put({This, positionString}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, positionString}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(Position, Location, Direction, BasicColor) when is_integer(Position), is_integer(Location), is_integer(Direction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Position, Location, Direction, BasicColor),
     This.
 
 '$init'(This, Position, Location, Direction, BasicColor) when is_integer(Position), is_integer(Location), is_integer(Direction) ->
         'BasicHud':'$init'(This, Location, Direction, 2, BasicColor),
         init_fields(This),
-        put({This, updateMaxHeight}, 10),
-        put({This, updateMaxWidth}, 40).
+        erlang:put({This, updateMaxHeight}, 10),
+        erlang:put({This, updateMaxWidth}, 40).
 
 get(This) ->
-        get({This, position}).
+        erlang:get({This, position}).
 
 set(This, Position) when is_integer(Position) ->
-        put({This, position}, Position),
-        put({This, positionString}, 'PositionWidget':toString((get({This, '$class'})):get(This)));
+        erlang:put({This, position}, Position),
+        erlang:put({This, positionString}, 'PositionWidget':toString((erlang:get({This, '$class'})):get(This)));
 set(This, Argument1) ->
     'BasicHud':set(This, Argument1).
 
 paint(This, Graphics) ->
-        'BasicHud':paintString(This, Graphics, get({This, positionString})).
+        'BasicHud':paintString(This, Graphics, erlang:get({This, positionString})).
 
 toString(Position) when is_integer(Position) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:to_string(Position)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:to_string(Position)),
         case (Position =:= 1) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "st");
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "st");
             false ->
             case (Position =:= 2) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "nd");
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "nd");
             false ->
             case (Position =:= 3) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "rd");
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "rd");
             false ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "th")
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "th")
         end
         end
         end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer);
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer);
 toString(Argument1) ->
     'BasicHud':toString(Argument1).
 

@@ -28,21 +28,21 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'GeographicMapEventHandler':new()),
+    erlang:put({?MODULE, instance}, 'GeographicMapEventHandler':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GeographicMapEventHandler', instance)).
+        erlang:get(allbinary_java:static_key('GeographicMapEventHandler', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,28 +52,28 @@ new() ->
         ok.
 
 addListener(This, GameLayer) ->
-        case (not (get({get({This, list}), '$class'})):contains(get({This, list}), GameLayer)) of
+        case (not (fun(Target_N65977) -> (erlang:get({Target_N65977, '$class'})):contains(Target_N65977, GameLayer) end)(erlang:get({This, list}))) of
             true ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), GameLayer);
+            (fun(Target_N66016) -> (erlang:get({Target_N66016, '$class'})):add(Target_N66016, GameLayer) end)(erlang:get({This, list}));
             false -> ok
         end.
 
 removeAllListeners(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})),
+        (fun(Target_N66098) -> (erlang:get({Target_N66098, '$class'})):clear(Target_N66098) end)(erlang:get({This, list})),
         'BasicEventHandler':removeAllListeners(This).
 
 removeListener(This, EventListenerInterface) ->
-        (get({get({This, list}), '$class'})):remove(get({This, list}), EventListenerInterface),
+        (fun(Target_N66172) -> (erlang:get({Target_N66172, '$class'})):remove(Target_N66172, EventListenerInterface) end)(erlang:get({This, list})),
         'BasicEventHandler':removeListener(This, EventListenerInterface).
 
 fireEvent(This) ->
-        put({local, index}, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
+        erlang:put({local, ?MODULE, 'N66277', index}, (fun(Target_N66538) -> (erlang:get({Target_N66538, '$class'})):size(Target_N66538) end)(erlang:get({This, list}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66277', index}, erlang:get({local, ?MODULE, 'N66277', index}) - 1), erlang:get({local, ?MODULE, 'N66277', index}) end >= 0) of true ->
             try
-                GameLayer = (get({get({This, list}), '$class'})):get(get({This, list}), get({local, index})),
-                (get({GameLayer, '$class'})):move(GameLayer)
+                GameLayer = (fun(Target_N66315) -> (erlang:get({Target_N66315, '$class'})):get(Target_N66315, erlang:get({local, ?MODULE, 'N66277', index})) end)(erlang:get({This, list})),
+                (erlang:get({GameLayer, '$class'})):move(GameLayer)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E)
+                (fun(Target_N66405) -> (erlang:get({Target_N66405, '$class'})):put(Target_N66405, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
             end,
             Loop();
         false -> ok end end)().

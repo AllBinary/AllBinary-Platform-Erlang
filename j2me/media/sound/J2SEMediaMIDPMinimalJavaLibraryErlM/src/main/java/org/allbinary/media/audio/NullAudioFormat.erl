@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_AUDIO_FORMAT'}, 'AudioFormat':new(get({get(allbinary_java:static_key('AudioFormat', 'Encoding')), 'PCM_UNSIGNED'}), 0.0, 0, 0, 0, 0.0, false)),
+    erlang:put({?MODULE, 'NULL_AUDIO_FORMAT'}, 'AudioFormat':new(erlang:get({erlang:get(allbinary_java:static_key('AudioFormat', 'Encoding')), 'PCM_UNSIGNED'}), 0.0, 0, 0, 0, 0.0, false)),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

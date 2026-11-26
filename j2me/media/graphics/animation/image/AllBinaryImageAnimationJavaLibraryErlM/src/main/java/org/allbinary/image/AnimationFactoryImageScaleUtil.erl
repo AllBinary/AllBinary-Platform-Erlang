@@ -27,17 +27,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AnimationFactoryImageScaleUtil':new()),
+    erlang:put({?MODULE, instance}, 'AnimationFactoryImageScaleUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, imageScaleUtil}, 'ImageJ2MEScaleUtil':getInstance()),
+    erlang:put({This, imageScaleUtil}, 'ImageJ2MEScaleUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,42 +46,42 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AnimationFactoryImageScaleUtil', instance)).
+        erlang:get(allbinary_java:static_key('AnimationFactoryImageScaleUtil', instance)).
 
 % throws Exception
 createImage(This, Image, Width, Height, ScaleWidth, ScaleHeight) when is_integer(Width), is_integer(Height), is_integer(ScaleWidth), is_integer(ScaleHeight) ->
-        put({local, scaledImage}, undefined),
+        erlang:put({local, ?MODULE, 'N65999', scaledImage}, undefined),
         case ((ScaleWidth =/= 0) andalso (ScaleHeight =/= 0)) of
             true ->
             ScaleX = ((float(ScaleWidth)) / (float(Width))),
             ScaleY = ((float(ScaleHeight)) / (float(Height))),
             case ((((ScaleX == 1.0) andalso (ScaleY == 1.0))) orelse (((ScaleX == 0.0) orelse (ScaleY == 0.0)))) of
                 true ->
-                put({local, scaledImage}, Image);
+                erlang:put({local, ?MODULE, 'N65999', scaledImage}, Image);
                 false ->
                 ScaledWidth = trunc(((ScaleX * float(Width)))),
                 ScaledHeight = trunc(((ScaleY * float(Height)))),
-                put({local, scaledImage}, (get({get({This, imageScaleUtil}), '$class'})):scale(get({This, imageScaleUtil}), Image, ScaledWidth, ScaledHeight))
+                erlang:put({local, ?MODULE, 'N65999', scaledImage}, (fun(Target_N66511) -> (erlang:get({Target_N66511, '$class'})):scale(Target_N66511, Image, ScaledWidth, ScaledHeight) end)(erlang:get({This, imageScaleUtil})))
             end;
             false ->
-            put({local, scaledImage}, Image)
+            erlang:put({local, ?MODULE, 'N65999', scaledImage}, Image)
         end,
-        get({local, scaledImage}).
+        erlang:get({local, ?MODULE, 'N65999', scaledImage}).
 
 % throws Exception
 processAdjust(This, BaseImageAnimationFactory) ->
-        ScaleProperties = (get({BaseImageAnimationFactory, '$class'})):getScalePropertiesP(BaseImageAnimationFactory),
-        case ((get({ScaleProperties, scaleWidth}) =/= 0) andalso (get({ScaleProperties, scaleHeight}) =/= 0)) of
+        ScaleProperties = (erlang:get({BaseImageAnimationFactory, '$class'})):getScalePropertiesP(BaseImageAnimationFactory),
+        case ((erlang:get({ScaleProperties, scaleWidth}) =/= 0) andalso (erlang:get({ScaleProperties, scaleHeight}) =/= 0)) of
             true ->
-            AnimationFactoryInitializationVisitor = (get({BaseImageAnimationFactory, '$class'})):getAnimationFactoryInitializationVisitorP(BaseImageAnimationFactory),
-            ScaleX = ((float(get({ScaleProperties, scaleWidth}))) / (float(get({AnimationFactoryInitializationVisitor, width})))),
-            ScaleY = ((float(get({ScaleProperties, scaleHeight}))) / (float(get({AnimationFactoryInitializationVisitor, height})))),
+            AnimationFactoryInitializationVisitor = (erlang:get({BaseImageAnimationFactory, '$class'})):getAnimationFactoryInitializationVisitorP(BaseImageAnimationFactory),
+            ScaleX = ((float(erlang:get({ScaleProperties, scaleWidth}))) / (float(erlang:get({AnimationFactoryInitializationVisitor, width})))),
+            ScaleY = ((float(erlang:get({ScaleProperties, scaleHeight}))) / (float(erlang:get({AnimationFactoryInitializationVisitor, height})))),
             case ((((ScaleX == 1.0) andalso (ScaleY == 1.0))) orelse (((ScaleX == 0.0) orelse (ScaleY == 0.0)))) of
                 true ->
                 ok;
                 false ->
-                put({AnimationFactoryInitializationVisitor, dx}, trunc(((get({AnimationFactoryInitializationVisitor, originalDx}) * ScaleX)))),
-                put({AnimationFactoryInitializationVisitor, dy}, trunc(((get({AnimationFactoryInitializationVisitor, originalDy}) * ScaleY))))
+                erlang:put({AnimationFactoryInitializationVisitor, dx}, trunc(((erlang:get({AnimationFactoryInitializationVisitor, originalDx}) * ScaleX)))),
+                erlang:put({AnimationFactoryInitializationVisitor, dy}, trunc(((erlang:get({AnimationFactoryInitializationVisitor, originalDy}) * ScaleY))))
             end;
             false ->
             ok

@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,6 +37,6 @@ log(Message, AnyType) when (is_list(Message) orelse Message =:= undefined) ->
         try
             erlang:error({'Exception', Message})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'PreLogUtil':putOE(get({'CommonStrings':getInstance(), 'EXCEPTION'}), AnyType, "log", E)
+            'PreLogUtil':putOE(erlang:get({'CommonStrings':getInstance(), 'EXCEPTION'}), AnyType, "log", E)
         end.
 

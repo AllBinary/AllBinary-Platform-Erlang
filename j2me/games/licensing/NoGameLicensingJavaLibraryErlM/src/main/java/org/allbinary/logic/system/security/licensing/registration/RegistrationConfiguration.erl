@@ -19,19 +19,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'RegistrationConfiguration':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'RegistrationConfiguration':new()),
     ok.
 
 init_fields(This) ->
-    put({This, registrationCode}, "No Registration Code"),
-    put({This, 'NAME'}, "registrationid"),
+    erlang:put({This, registrationCode}, "No Registration Code"),
+    erlang:put({This, 'NAME'}, "registrationid"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,7 +40,7 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('RegistrationConfiguration', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('RegistrationConfiguration', 'SINGLETON')).
 
 % throws Exception
 read(This) ->
@@ -51,11 +51,11 @@ write(This) ->
         ok.
 
 toString(This) ->
-        (fun(Target_N65897) -> (get({Target_N65897, '$class'})):toString(Target_N65897) end)((fun(Target_N65904) -> (get({Target_N65904, '$class'})):append(Target_N65904, (get({This, '$class'})):getRegistrationCode(This)) end)((fun(Target_N65911) -> (get({Target_N65911, '$class'})):append(Target_N65911, "Registration Code: ") end)('StringMaker':new()))).
+        (fun(Target_N65897) -> (erlang:get({Target_N65897, '$class'})):toString(Target_N65897) end)((fun(Target_N65904) -> (erlang:get({Target_N65904, '$class'})):append(Target_N65904, (erlang:get({This, '$class'})):getRegistrationCode(This)) end)((fun(Target_N65911) -> (erlang:get({Target_N65911, '$class'})):append(Target_N65911, "Registration Code: ") end)('StringMaker':new()))).
 
 setRegistrationCode(This, RegistrationCode) when (is_list(RegistrationCode) orelse RegistrationCode =:= undefined) ->
-        put({This, registrationCode}, RegistrationCode).
+        erlang:put({This, registrationCode}, RegistrationCode).
 
 getRegistrationCode(This) ->
-        get({This, registrationCode}).
+        erlang:get({This, registrationCode}).
 

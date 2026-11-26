@@ -18,11 +18,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "MOUSE_ACTION_INPUT_NAME"),
-    put({?MODULE, 'BUTTONS'}, "MOUSE_ACTION_INPUT_BUTTONS"),
-    put({?MODULE, 'MOVE'}, "MOUSE_ACTION_INPUT_MOVE"),
-    put({?MODULE, 'MOVE_X'}, "MOUSE_ACTION_INPUT_MOVE_X"),
-    put({?MODULE, 'MOVE_Y'}, "MOUSE_ACTION_INPUT_MOVE_Y"),
+    erlang:put({?MODULE, 'NAME'}, "MOUSE_ACTION_INPUT_NAME"),
+    erlang:put({?MODULE, 'BUTTONS'}, "MOUSE_ACTION_INPUT_BUTTONS"),
+    erlang:put({?MODULE, 'MOVE'}, "MOUSE_ACTION_INPUT_MOVE"),
+    erlang:put({?MODULE, 'MOVE_X'}, "MOUSE_ACTION_INPUT_MOVE_X"),
+    erlang:put({?MODULE, 'MOVE_Y'}, "MOUSE_ACTION_INPUT_MOVE_Y"),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

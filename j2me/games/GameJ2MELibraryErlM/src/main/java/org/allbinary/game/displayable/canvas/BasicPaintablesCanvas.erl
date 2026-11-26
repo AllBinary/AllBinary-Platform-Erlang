@@ -36,21 +36,21 @@ init_fields(This) ->
 new(CmdListener, Name, AllBinaryGameLayerManager, PaintableArray) when (is_list(Name) orelse Name =:= undefined), (is_tuple(PaintableArray) orelse PaintableArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CmdListener, Name, AllBinaryGameLayerManager, PaintableArray),
     This.
 
 '$init'(This, CmdListener, Name, AllBinaryGameLayerManager, PaintableArray) when (is_list(Name) orelse Name =:= undefined), (is_tuple(PaintableArray) orelse PaintableArray =:= undefined) ->
-        'GameCommandCanvas':'$init'(This, CmdListener, Name, (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
+        'GameCommandCanvas':'$init'(This, CmdListener, Name, (erlang:get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (erlang:get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
         init_fields(This),
-        put({This, paintableArray}, PaintableArray),
-        put({This, colorFillPaintable}, (fun(Target_N65952) -> (get({Target_N65952, '$class'})):getInstance(Target_N65952, (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), false) end)('ColorFillPaintableFactory':getInstance())).
+        erlang:put({This, paintableArray}, PaintableArray),
+        erlang:put({This, colorFillPaintable}, (fun(Target_N65952) -> (erlang:get({Target_N65952, '$class'})):getInstance(Target_N65952, (erlang:get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), false) end)('ColorFillPaintableFactory':getInstance())).
 
 paint(This, Graphics) ->
-        (get({get({This, colorFillPaintable}), '$class'})):paint(get({This, colorFillPaintable}), Graphics),
-        (get({Graphics, '$class'})):setColor(Graphics, get({This, foregroundColor})),
+        (fun(Target_N66141) -> (erlang:get({Target_N66141, '$class'})):paint(Target_N66141, Graphics) end)(erlang:get({This, colorFillPaintable})),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, foregroundColor})),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66217) -> (get({Target_N66217, '$class'})):paint(Target_N66217, Graphics) end)(array:get(Index, get({This, paintableArray})))
-        end, lists:seq((array:size(get({This, paintableArray})) - 1), 0, -1)),
+            (fun(Target_N66217) -> (erlang:get({Target_N66217, '$class'})):paint(Target_N66217, Graphics) end)(array:get(Index, erlang:get({This, paintableArray})))
+        end, lists:seq((array:size(erlang:get({This, paintableArray})) - 1), 0, -1)),
         'GameCommandCanvas':paint(This, Graphics).
 

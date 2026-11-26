@@ -27,8 +27,8 @@
 -allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, dx}, 0),
-    put({This, dy}, 0),
+    erlang:put({This, dx}, 0),
+    erlang:put({This, dy}, 0),
     allbinary_java:init_field(This, imageArray, undefined),
     allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
@@ -37,25 +37,25 @@ init_fields(This) ->
 new(ImageArray, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ImageArray, Dx, Dy, AnimationBehaviorFactory),
     This.
 
 '$init'(This, ImageArray, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
     init_fields(This),
-        put({This, imageArray}, ImageArray),
-        put({This, animationBehaviorFactory}, AnimationBehaviorFactory),
-        put({This, dx}, Dx),
-        put({This, dy}, Dy).
+        erlang:put({This, imageArray}, ImageArray),
+        erlang:put({This, animationBehaviorFactory}, AnimationBehaviorFactory),
+        erlang:put({This, dx}, Dx),
+        erlang:put({This, dy}, Dy).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         try
-        case ((get({This, dx}) =/= 0) orelse (get({This, dy}) =/= 0)) of
+        case ((erlang:get({This, dx}) =/= 0) orelse (erlang:get({This, dy}) =/= 0)) of
             true ->
-            throw({'$return', 'AdjustedImageArrayAnimation':new(get({This, imageArray}), get({This, dx}), get({This, dy}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))});
+            throw({'$return', 'AdjustedImageArrayAnimation':new(erlang:get({This, imageArray}), erlang:get({This, dx}), erlang:get({This, dy}), (fun(Target_N66316) -> (erlang:get({Target_N66316, '$class'})):getOrCreateInstance(Target_N66316) end)(erlang:get({This, animationBehaviorFactory})))});
             false ->
-            throw({'$return', 'ImageArrayAnimation':new(get({This, imageArray}), 'AnimationBehavior':getInstance())})
+            throw({'$return', 'ImageArrayAnimation':new(erlang:get({This, imageArray}), 'AnimationBehavior':getInstance())})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

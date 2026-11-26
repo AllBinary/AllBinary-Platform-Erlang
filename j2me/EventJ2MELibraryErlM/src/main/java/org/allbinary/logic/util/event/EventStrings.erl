@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'EventStrings':new()),
+    erlang:put({?MODULE, instance}, 'EventStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'PERFORMANCE_MESSAGE'}, "Use Custom onEvent Methods for needed optimization"),
-    put({This, 'TOTAL_LISTENERS'}, "Total Listeners: "),
-    put({This, 'LISTENER_LABEL'}, " Listener: "),
-    put({This, 'FIRE_EVENT'}, "fireEvent"),
+    erlang:put({This, 'PERFORMANCE_MESSAGE'}, "Use Custom onEvent Methods for needed optimization"),
+    erlang:put({This, 'TOTAL_LISTENERS'}, "Total Listeners: "),
+    erlang:put({This, 'LISTENER_LABEL'}, " Listener: "),
+    erlang:put({This, 'FIRE_EVENT'}, "fireEvent"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,5 +40,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('EventStrings', instance)).
+        erlang:get(allbinary_java:static_key('EventStrings', instance)).
 

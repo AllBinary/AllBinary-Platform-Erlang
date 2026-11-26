@@ -24,95 +24,95 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'MIN_VALUE'}, 'Integer':'MIN_VALUE'()),
+    erlang:put({?MODULE, 'MIN_VALUE'}, 'Integer':'MIN_VALUE'()),
     ok.
 
 init_fields(This) ->
-    put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, defaultValue}, (fun(Target_N65916) -> (get({Target_N65916, '$class'})):getAt(Target_N65916, 0) end)('SmallIntegerSingletonFactory':getInstance())),
-    put({This, value}, get(allbinary_java:static_key('GameConfiguration', 'MIN_VALUE'))),
-    put({This, minValue}, get({This, defaultValue})),
-    put({This, maxValue}, get({This, defaultValue})),
-    put({This, modifiable}, get({'BooleanFactory':getInstance(), 'TRUE'})),
+    erlang:put({This, name}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, defaultValue}, (fun(Target_N65916) -> (erlang:get({Target_N65916, '$class'})):getAt(Target_N65916, 0) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({This, value}, erlang:get(allbinary_java:static_key('GameConfiguration', 'MIN_VALUE'))),
+    erlang:put({This, minValue}, erlang:get({This, defaultValue})),
+    erlang:put({This, maxValue}, erlang:get({This, defaultValue})),
+    erlang:put({This, modifiable}, erlang:get({'BooleanFactory':getInstance(), 'TRUE'})),
     ok.
 
 
 new(Name, DefaultValue, MinValue, MaxValue) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, DefaultValue, MinValue, MaxValue),
     This.
 
 '$init'(This, Name, DefaultValue, MinValue, MaxValue) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):setName(This, Name),
-        (get({This, '$class'})):setDefaultValue(This, DefaultValue),
-        put({This, value}, (get({This, '$class'})):getDefaultValue(This)),
-        (get({This, '$class'})):setMinValue(This, MinValue),
-        (get({This, '$class'})):setMaxValue(This, MaxValue),
-        (fun(Target_N66290) -> (get({Target_N66290, '$class'})):put(Target_N66290, (get({This, '$class'})):getName(This), This) end)((fun(Target_N66297) -> (get({Target_N66297, '$class'})):getHashtable(Target_N66297) end)('GameConfigurationSingleton':getInstance())).
+        (erlang:get({This, '$class'})):setName(This, Name),
+        (erlang:get({This, '$class'})):setDefaultValue(This, DefaultValue),
+        erlang:put({This, value}, (erlang:get({This, '$class'})):getDefaultValue(This)),
+        (erlang:get({This, '$class'})):setMinValue(This, MinValue),
+        (erlang:get({This, '$class'})):setMaxValue(This, MaxValue),
+        (fun(Target_N66290) -> (erlang:get({Target_N66290, '$class'})):put(Target_N66290, (erlang:get({This, '$class'})):getName(This), This) end)((fun(Target_N66297) -> (erlang:get({Target_N66297, '$class'})):getHashtable(Target_N66297) end)('GameConfigurationSingleton':getInstance())).
 
 % throws Exception
 setValue(This, Value) ->
-        case (get({This, value}) =/= Value) of
+        case (erlang:get({This, value}) =/= Value) of
             true ->
-            OldValue = get({This, value}),
-            put({This, value}, Value),
-            (fun(Target_N66569) -> (get({Target_N66569, '$class'})):fireEvent(Target_N66569, 'GameFeatureEvent':new(This, (fun(Target_N66610) -> (get({Target_N66610, '$class'})):toString(Target_N66610) end)((fun(Target_N66617) -> (get({Target_N66617, '$class'})):appendint(Target_N66617, trunc((get({get({This, value}), '$class'})):intValue(get({This, value})))) end)((fun(Target_N66624) -> (get({Target_N66624, '$class'})):append(Target_N66624, " to ") end)((fun(Target_N66631) -> (get({Target_N66631, '$class'})):appendint(Target_N66631, trunc((get({OldValue, '$class'})):intValue(OldValue))) end)((fun(Target_N66638) -> (get({Target_N66638, '$class'})):append(Target_N66638, " value: from: ") end)((fun(Target_N66645) -> (get({Target_N66645, '$class'})):append(Target_N66645, get({This, name})) end)('StringMaker':new())))))))) end)('GameFeatureEventHandler':getInstance());
+            OldValue = erlang:get({This, value}),
+            erlang:put({This, value}, Value),
+            (fun(Target_N66569) -> (erlang:get({Target_N66569, '$class'})):fireEvent(Target_N66569, 'GameFeatureEvent':new(This, (fun(Target_N66610) -> (erlang:get({Target_N66610, '$class'})):toString(Target_N66610) end)((fun(Target_N66617) -> (erlang:get({Target_N66617, '$class'})):appendint(Target_N66617, trunc((fun(Target_N66717) -> (erlang:get({Target_N66717, '$class'})):intValue(Target_N66717) end)(erlang:get({This, value})))) end)((fun(Target_N66624) -> (erlang:get({Target_N66624, '$class'})):append(Target_N66624, " to ") end)((fun(Target_N66631) -> (erlang:get({Target_N66631, '$class'})):appendint(Target_N66631, trunc((erlang:get({OldValue, '$class'})):intValue(OldValue))) end)((fun(Target_N66638) -> (erlang:get({Target_N66638, '$class'})):append(Target_N66638, " value: from: ") end)((fun(Target_N66645) -> (erlang:get({Target_N66645, '$class'})):append(Target_N66645, erlang:get({This, name})) end)('StringMaker':new())))))))) end)('GameFeatureEventHandler':getInstance());
             false -> ok
         end.
 
 getValue(This) ->
-        get({This, value}).
+        erlang:get({This, value}).
 
 setMaxValue(This, MaxValue) ->
-        put({This, maxValue}, MaxValue).
+        erlang:put({This, maxValue}, MaxValue).
 
 getMaxValue(This) ->
-        get({This, maxValue}).
+        erlang:get({This, maxValue}).
 
 setMinValue(This, MinValue) ->
-        put({This, minValue}, MinValue).
+        erlang:put({This, minValue}, MinValue).
 
 getMinValue(This) ->
-        get({This, minValue}).
+        erlang:get({This, minValue}).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
+        erlang:put({This, name}, Name).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 setDefaultValue(This, DefaultValue) ->
-        put({This, defaultValue}, DefaultValue).
+        erlang:put({This, defaultValue}, DefaultValue).
 
 getDefaultValue(This) ->
-        get({This, defaultValue}).
+        erlang:get({This, defaultValue}).
 
 % throws Exception
 setDefault(This) ->
-        (get({This, '$class'})):setValue(This, (get({This, '$class'})):getDefaultValue(This)).
+        (erlang:get({This, '$class'})):setValue(This, (erlang:get({This, '$class'})):getDefaultValue(This)).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Name: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, name})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Min: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67574) -> (get({Target_N67574, '$class'})):intValue(Target_N67574) end)((get({This, '$class'})):getMinValue(This)))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Max: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67643) -> (get({Target_N67643, '$class'})):intValue(Target_N67643) end)((get({This, '$class'})):getMaxValue(This)))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Value: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67712) -> (get({Target_N67712, '$class'})):intValue(Target_N67712) end)((get({This, '$class'})):getValue(This)))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Default: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67781) -> (get({Target_N67781, '$class'})):intValue(Target_N67781) end)((get({This, '$class'})):getDefaultValue(This)))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Modifiable: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (fun(Target_N67850) -> (get({Target_N67850, '$class'})):booleanValue(Target_N67850) end)((get({This, '$class'})):isModifiable(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Name: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, name})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Min: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67574) -> (erlang:get({Target_N67574, '$class'})):intValue(Target_N67574) end)((erlang:get({This, '$class'})):getMinValue(This)))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Max: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67643) -> (erlang:get({Target_N67643, '$class'})):intValue(Target_N67643) end)((erlang:get({This, '$class'})):getMaxValue(This)))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Value: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67712) -> (erlang:get({Target_N67712, '$class'})):intValue(Target_N67712) end)((erlang:get({This, '$class'})):getValue(This)))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Default: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67781) -> (erlang:get({Target_N67781, '$class'})):intValue(Target_N67781) end)((erlang:get({This, '$class'})):getDefaultValue(This)))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Modifiable: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (fun(Target_N67850) -> (erlang:get({Target_N67850, '$class'})):booleanValue(Target_N67850) end)((erlang:get({This, '$class'})):isModifiable(This))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 setModifiable(This, Modifiable) ->
-        put({This, modifiable}, Modifiable).
+        erlang:put({This, modifiable}, Modifiable).
 
 isModifiable(This) ->
-        get({This, modifiable}).
+        erlang:get({This, modifiable}).
 

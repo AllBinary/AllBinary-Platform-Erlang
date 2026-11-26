@@ -28,8 +28,8 @@
 -allbinary_implements(['RunnableInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, index, 0),
     allbinary_java:init_field(This, running, false),
     allbinary_java:init_field(This, inputAutomationActionInterface, undefined),
@@ -43,7 +43,7 @@ init_fields(This) ->
 new(InputAutomationActionInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationActionInterface),
     This.
 
@@ -56,14 +56,14 @@ setThread(This, Thread) ->
         ok.
 
 isRunning(This) ->
-        get({This, running}).
+        erlang:get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+        erlang:put({This, running}, Running).
 
 isAnyDataWorkerRunning(This) ->
         try
-        case ((get({This, captureThread}) =/= undefined) andalso (((((get({get({This, captureThread}), '$class'})):isAlive(get({This, captureThread})) orelse (fun(Target_N66446) -> (get({Target_N66446, '$class'})):isRunning(Target_N66446) end)((get({This, '$class'})):getCaptureWorker(This))) orelse (fun(Target_N66466) -> (get({Target_N66466, '$class'})):isRunning(Target_N66466) end)((get({This, '$class'})):getMotionRectanglesWorker(This))) orelse (fun(Target_N66486) -> (get({Target_N66486, '$class'})):isRunning(Target_N66486) end)((get({This, '$class'})):getImageComparisonWorker(This))))) of
+        case ((erlang:get({This, captureThread}) =/= undefined) andalso (((((fun(Target_N66427) -> (erlang:get({Target_N66427, '$class'})):isAlive(Target_N66427) end)(erlang:get({This, captureThread})) orelse (fun(Target_N66446) -> (erlang:get({Target_N66446, '$class'})):isRunning(Target_N66446) end)((erlang:get({This, '$class'})):getCaptureWorker(This))) orelse (fun(Target_N66466) -> (erlang:get({Target_N66466, '$class'})):isRunning(Target_N66466) end)((erlang:get({This, '$class'})):getMotionRectanglesWorker(This))) orelse (fun(Target_N66486) -> (erlang:get({Target_N66486, '$class'})):isRunning(Target_N66486) end)((erlang:get({This, '$class'})):getImageComparisonWorker(This))))) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -73,25 +73,25 @@ isAnyDataWorkerRunning(This) ->
 
 % throws Exception
 startDataWorkers(This) ->
-        case (not (get({This, '$class'})):isAnyDataWorkerRunning(This)) of
+        case (not (erlang:get({This, '$class'})):isAnyDataWorkerRunning(This)) of
             true ->
-            put({This, captureThread}, 'Thread':new((get({This, '$class'})):getCaptureWorker(This))),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Starting CaptureWorkers - Need more images - Thread State: ", (fun(Target_N66660) -> (get({Target_N66660, '$class'})):toString(Target_N66660) end)((get({get({This, captureThread}), '$class'})):getState(get({This, captureThread})))]), This, "startCaptureWorkers"),
-            (get({get({This, captureThread}), '$class'})):start(get({This, captureThread}));
+            erlang:put({This, captureThread}, 'Thread':new((erlang:get({This, '$class'})):getCaptureWorker(This))),
+            (fun(Target_N66632) -> (erlang:get({Target_N66632, '$class'})):putF(Target_N66632, allbinary_java:string_concat(["Starting CaptureWorkers - Need more images - Thread State: ", (fun(Target_N66660) -> (erlang:get({Target_N66660, '$class'})):toString(Target_N66660) end)((fun(Target_N66667) -> (erlang:get({Target_N66667, '$class'})):getState(Target_N66667) end)(erlang:get({This, captureThread})))]), This, "startCaptureWorkers") end)(erlang:get({This, logUtil})),
+            (fun(Target_N66701) -> (erlang:get({Target_N66701, '$class'})):start(Target_N66701) end)(erlang:get({This, captureThread}));
             false -> ok
         end.
 
 % throws Exception
 waitForDataWorkers(This) ->
-        (fun Loop() -> case (get({This, '$class'})):isAnyDataWorkerRunning(This) of true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Waiting", This, get({get({This, commonStrings}), 'RUN'})),
+        (fun Loop() -> case (erlang:get({This, '$class'})):isAnyDataWorkerRunning(This) of true ->
+            (fun(Target_N66775) -> (erlang:get({Target_N66775, '$class'})):putF(Target_N66775, "Waiting", This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
             timer:sleep(250),
             Loop();
         false -> ok end end)().
 
 % throws Exception
 stopDataWorkers(This) ->
-        (fun(Target_N66905) -> (get({Target_N66905, '$class'})):setRunning(Target_N66905, false) end)((get({This, '$class'})):getCaptureWorker(This)).
+        (fun(Target_N66905) -> (erlang:get({Target_N66905, '$class'})):setRunning(Target_N66905, false) end)((erlang:get({This, '$class'})):getCaptureWorker(This)).
 
 % throws Exception
 process(This) ->
@@ -99,44 +99,44 @@ process(This) ->
 
 run(This) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, true),
+            (fun(Target_N67031) -> (erlang:get({Target_N67031, '$class'})):putF(Target_N67031, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):setRunning(This, true),
             TimeHelper = 'TimeDelayHelper':new(1000),
-            (fun Loop() -> case (get({This, '$class'})):isRunning(This) of true ->
-                (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-                (get({This, '$class'})):process(This),
-                put({This, index}, get({This, index}) + 1),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([(get({'CommonLabels':getInstance(), 'ELAPSED'}) + (get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), " Index: "]), get({This, index})]), This, get({get({This, commonStrings}), 'RUN'})),
+            (fun Loop() -> case (erlang:get({This, '$class'})):isRunning(This) of true ->
+                (erlang:get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
+                (erlang:get({This, '$class'})):process(This),
+                erlang:put({This, index}, erlang:get({This, index}) + 1),
+                (fun(Target_N67229) -> (erlang:get({Target_N67229, '$class'})):putF(Target_N67229, allbinary_java:string_concat([allbinary_java:string_concat([(erlang:get({'CommonLabels':getInstance(), 'ELAPSED'}) + (erlang:get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), " Index: "]), erlang:get({This, index})]), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
                 Loop();
             false -> ok end end)(),
-            (get({This, '$class'})):stopDataWorkers(This),
-            (get({This, '$class'})):waitForDataWorkers(This),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'RUN'}))
+            (erlang:get({This, '$class'})):stopDataWorkers(This),
+            (erlang:get({This, '$class'})):waitForDataWorkers(This),
+            (fun(Target_N67395) -> (erlang:get({Target_N67395, '$class'})):putF(Target_N67395, erlang:get({erlang:get({This, commonStrings}), 'END'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
+            (fun(Target_N67474) -> (erlang:get({Target_N67474, '$class'})):put(Target_N67474, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getInputAutomationActionInterface(This) ->
-        get({This, inputAutomationActionInterface}).
+        erlang:get({This, inputAutomationActionInterface}).
 
 setInputAutomationActionInterface(This, InputAutomationActionInterface) ->
-        put({This, inputAutomationActionInterface}, InputAutomationActionInterface).
+        erlang:put({This, inputAutomationActionInterface}, InputAutomationActionInterface).
 
 getCaptureWorker(This) ->
-        get({This, captureWorkerInterface}).
+        erlang:get({This, captureWorkerInterface}).
 
 setCaptureWorker(This, CaptureWorkerInterface) ->
-        put({This, captureWorkerInterface}, CaptureWorkerInterface).
+        erlang:put({This, captureWorkerInterface}, CaptureWorkerInterface).
 
 getImageComparisonWorker(This) ->
-        get({This, imageComparisonWorker}).
+        erlang:get({This, imageComparisonWorker}).
 
 setImageComparisonWorker(This, ImageComparisonWorker) ->
-        put({This, imageComparisonWorker}, ImageComparisonWorker).
+        erlang:put({This, imageComparisonWorker}, ImageComparisonWorker).
 
 getMotionRectanglesWorker(This) ->
-        get({This, motionRectanglesWorker}).
+        erlang:get({This, motionRectanglesWorker}).
 
 setMotionRectanglesWorker(This, MotionRectanglesWorker) ->
-        put({This, motionRectanglesWorker}, MotionRectanglesWorker).
+        erlang:put({This, motionRectanglesWorker}, MotionRectanglesWorker).
 

@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FullScreenUtil':new()),
+    erlang:put({?MODULE, instance}, 'FullScreenUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,7 +38,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FullScreenUtil', instance)).
+        erlang:get(allbinary_java:static_key('FullScreenUtil', instance)).
 
 % throws Exception
 initOnRun(This, FullScreenInterface, CommandListener) ->
@@ -51,5 +51,5 @@ isScreenChange(This, IsFullScreen) when is_boolean(IsFullScreen) ->
         false.
 
 isScreenChangeCanvas(This, FullScreenInterface) ->
-        (get({This, '$class'})):isScreenChange(This, (get({FullScreenInterface, '$class'})):isFullScreenMode(FullScreenInterface)).
+        (erlang:get({This, '$class'})):isScreenChange(This, (erlang:get({FullScreenInterface, '$class'})):isFullScreenMode(FullScreenInterface)).
 

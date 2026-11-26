@@ -32,52 +32,52 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        ButtonSize = get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}),
+        ButtonSize = erlang:get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        put({This, totalColumns}, erlang:round((float((get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo)) / float(ButtonSize)))),
-        put({This, totalRows}, erlang:round((float((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo)) / float(ButtonSize)))),
-        put({This, columnsRemainder}, ((get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) rem ButtonSize)),
-        put({This, columnsRemainderHalf}, ((get({This, columnsRemainder}) bsr 1))),
-        put({This, rowsRemainder}, ((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) rem ButtonSize)),
-        put({This, rowsRemainderHalf}, ((get({This, rowsRemainder}) bsr 1))).
+        erlang:put({This, totalColumns}, erlang:round((float((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo)) / float(ButtonSize)))),
+        erlang:put({This, totalRows}, erlang:round((float((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo)) / float(ButtonSize)))),
+        erlang:put({This, columnsRemainder}, ((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) rem ButtonSize)),
+        erlang:put({This, columnsRemainderHalf}, ((erlang:get({This, columnsRemainder}) bsr 1))),
+        erlang:put({This, rowsRemainder}, ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) rem ButtonSize)),
+        erlang:put({This, rowsRemainderHalf}, ((erlang:get({This, rowsRemainder}) bsr 1))).
 
 getTotalColumns(This) ->
-        get({This, totalColumns}).
+        erlang:get({This, totalColumns}).
 
 getTotalRows(This) ->
-        get({This, totalRows}).
+        erlang:get({This, totalRows}).
 
 getColumnsRemainder(This) ->
-        get({This, columnsRemainder}).
+        erlang:get({This, columnsRemainder}).
 
 getRowsRemainder(This) ->
-        get({This, rowsRemainder}).
+        erlang:get({This, rowsRemainder}).
 
 getColumnsRemainderHalf(This) ->
-        get({This, columnsRemainderHalf}).
+        erlang:get({This, columnsRemainderHalf}).
 
 getRowsRemainderHalf(This) ->
-        get({This, rowsRemainderHalf}).
+        erlang:get({This, rowsRemainderHalf}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "totalColumns: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, totalColumns})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " totalRows: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, totalRows})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " columnsRemainder: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, columnsRemainder})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " rowsRemainder: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, rowsRemainder})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " columnsRemainderHalf: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, columnsRemainderHalf})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " rowsRemainderHalf: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, rowsRemainderHalf})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "totalColumns: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, totalColumns})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " totalRows: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, totalRows})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " columnsRemainder: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, columnsRemainder})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " rowsRemainder: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, rowsRemainder})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " columnsRemainderHalf: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, columnsRemainderHalf})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " rowsRemainderHalf: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, rowsRemainderHalf})),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

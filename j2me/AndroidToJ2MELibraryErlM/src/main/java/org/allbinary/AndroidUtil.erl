@@ -20,8 +20,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_ACTIVITY'}, 'Activity':new()),
-    put({?MODULE, version}, list_to_integer(get({get(allbinary_java:static_key('Build', 'VERSION')), 'SDK'}))),
+    erlang:put({?MODULE, 'NULL_ACTIVITY'}, 'Activity':new()),
+    erlang:put({?MODULE, version}, list_to_integer(erlang:get({erlang:get(allbinary_java:static_key('Build', 'VERSION')), 'SDK'}))),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,7 +40,7 @@ new() ->
 
 isMemoryRestrictive() ->
         try
-        case (get(allbinary_java:static_key('AndroidUtil', version)) < 30) of
+        case (erlang:get(allbinary_java:static_key('AndroidUtil', version)) < 30) of
             true ->
             throw({'$return', true});
             false -> ok

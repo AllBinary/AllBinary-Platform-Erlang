@@ -25,14 +25,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,13 +44,13 @@ getInstance(StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) 
         try
         LogUtil = 'LogUtil':getInstance(),
         try
-            StoreFronts = (fun(Target_N66017) -> (get({Target_N66017, '$class'})):getStoreFrontsEntityInstance(Target_N66017) end)('StoreFrontsEntityFactory':getInstance()),
-            throw({'$return', 'StoreFrontView':new((get({StoreFronts, '$class'})):getStoreFrontInterface(StoreFronts, StoreName))})
+            StoreFronts = (fun(Target_N66017) -> (erlang:get({Target_N66017, '$class'})):getStoreFrontsEntityInstance(Target_N66017) end)('StoreFrontsEntityFactory':getInstance()),
+            throw({'$return', 'StoreFrontView':new((erlang:get({StoreFronts, '$class'})):getStoreFrontInterface(StoreFronts, StoreName))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (fun(Target_N66180) -> (get({Target_N66180, '$class'})):contains(Target_N66180, get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66180) -> (erlang:get({Target_N66180, '$class'})):contains(Target_N66180, erlang:get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "StoreFrontFactory", get({CommonStrings, 'GET_INSTANCE'}), E);
+                (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), "StoreFrontFactory", erlang:get({CommonStrings, 'GET_INSTANCE'}), E);
                 false -> ok
             end,
             throw({'$return', undefined})

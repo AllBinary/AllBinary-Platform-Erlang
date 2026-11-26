@@ -29,23 +29,23 @@
     apply('StoreWorkFlowTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'StoreWorkFlowTag':'$init'(This),
     init_fields(This),
-        case (fun(Target_N65889) -> (get({Target_N65889, '$class'})):contains(Target_N65889, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N65889) -> (erlang:get({Target_N65889, '$class'})):contains(Target_N65889, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N65948) -> (erlang:get({Target_N65948, '$class'})):putF(Target_N65948, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
@@ -53,16 +53,16 @@ new() ->
 doStartTag(This) ->
         try
         try
-            case (fun(Target_N66048) -> (get({Target_N66048, '$class'})):contains(Target_N66048, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66048) -> (erlang:get({Target_N66048, '$class'})):contains(Target_N66048, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
+                (fun(Target_N66107) -> (erlang:get({Target_N66107, '$class'})):putF(Target_N66107, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, tagStrings}), 'DO_START_TAG'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            (fun(Target_N66174) -> (get({Target_N66174, '$class'})):put(Target_N66174, get(allbinary_java:static_key('DynamicObjectData', 'NAME')), "workflows.template.data.BasicStoreWorkFlow") end)((get({This, '$class'})):getPropertiesHashMap(This)),
+            (fun(Target_N66174) -> (erlang:get({Target_N66174, '$class'})):put(Target_N66174, erlang:get(allbinary_java:static_key('DynamicObjectData', 'NAME')), "workflows.template.data.BasicStoreWorkFlow") end)((erlang:get({This, '$class'})):getPropertiesHashMap(This)),
             throw({'$return', 'StoreWorkFlowTag':doStartTag(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreWorkFlowTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreWorkFlowTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -48,42 +48,42 @@ init_fields(This) ->
 new(AnimationInterface, MovieIndexedAnimationInterface, Player, CaptionDx, CaptionDy, Dx, Dy, Time, AnimationBehavior) when is_integer(CaptionDx), is_integer(CaptionDy), is_integer(Dx), is_integer(Dy), is_integer(Time) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, MovieIndexedAnimationInterface, Player, CaptionDx, CaptionDy, Dx, Dy, Time, AnimationBehavior),
     This.
 
 '$init'(This, AnimationInterface, MovieIndexedAnimationInterface, Player, CaptionDx, CaptionDy, Dx, Dy, Time, AnimationBehavior) when is_integer(CaptionDx), is_integer(CaptionDy), is_integer(Dx), is_integer(Dy), is_integer(Time) ->
         'IndexedAnimation':'$init'(This, AnimationBehavior),
         init_fields(This),
-        put({This, animationInterface}, AnimationInterface),
-        put({This, movieIndexedAnimationInterface}, MovieIndexedAnimationInterface),
-        put({This, captionDx}, CaptionDx),
-        put({This, captionDy}, CaptionDy),
-        put({This, dx}, Dx),
-        put({This, dy}, Dy),
-        put({This, time}, Time),
-        put({This, 'END_EVENT'}, 'AllBinaryEventObject':new(This)),
-        TimePerFrame = (get({This, time}) div (get({This, '$class'})):getSize(This)),
-        put({This, timeDelayHelper}, 'TimeDelayHelper':new(TimePerFrame)),
-        put({This, player}, Player),
-        (get({get({This, player}), '$class'})):start(get({This, player})).
+        erlang:put({This, animationInterface}, AnimationInterface),
+        erlang:put({This, movieIndexedAnimationInterface}, MovieIndexedAnimationInterface),
+        erlang:put({This, captionDx}, CaptionDx),
+        erlang:put({This, captionDy}, CaptionDy),
+        erlang:put({This, dx}, Dx),
+        erlang:put({This, dy}, Dy),
+        erlang:put({This, time}, Time),
+        erlang:put({This, 'END_EVENT'}, 'AllBinaryEventObject':new(This)),
+        TimePerFrame = (erlang:get({This, time}) div (erlang:get({This, '$class'})):getSize(This)),
+        erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(TimePerFrame)),
+        erlang:put({This, player}, Player),
+        (fun(Target_N66533) -> (erlang:get({Target_N66533, '$class'})):start(Target_N66533) end)(erlang:get({This, player})).
 
 % throws Exception
 nextFrame(This) ->
-        case (get({get({This, timeDelayHelper}), '$class'})):isTime(get({This, timeDelayHelper}), get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) of
+        case (fun(Target_N66788) -> (erlang:get({Target_N66788, '$class'})):isTime(Target_N66788, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, timeDelayHelper})) of
             true ->
-            (get({get({This, movieIndexedAnimationInterface}), '$class'})):nextFrame(get({This, movieIndexedAnimationInterface}));
+            (fun(Target_N66842) -> (erlang:get({Target_N66842, '$class'})):nextFrame(Target_N66842) end)(erlang:get({This, movieIndexedAnimationInterface}));
             false -> ok
         end,
-        case (get({This, '$class'})):isLastFrame(This) of
+        case (erlang:get({This, '$class'})):isLastFrame(This) of
             true ->
-            (fun(Target_N66887) -> (get({Target_N66887, '$class'})):fireEvent(Target_N66887, get({This, 'END_EVENT'})) end)('AnimationEventHandler':getInstance());
+            (fun(Target_N66887) -> (erlang:get({Target_N66887, '$class'})):fireEvent(Target_N66887, erlang:get({This, 'END_EVENT'})) end)('AnimationEventHandler':getInstance());
             false -> ok
         end.
 
 isLastFrame(This) ->
         try
-        case ((get({get({This, movieIndexedAnimationInterface}), '$class'})):getFrame(get({This, movieIndexedAnimationInterface})) =:= ((get({This, '$class'})):getSize(This) - 1)) of
+        case ((fun(Target_N66983) -> (erlang:get({Target_N66983, '$class'})):getFrame(Target_N66983) end)(erlang:get({This, movieIndexedAnimationInterface})) =:= ((erlang:get({This, '$class'})):getSize(This) - 1)) of
             true ->
             throw({'$return', true});
             false ->
@@ -92,18 +92,18 @@ isLastFrame(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 previousFrame(This) ->
-        (get({get({This, movieIndexedAnimationInterface}), '$class'})):previousFrame(get({This, movieIndexedAnimationInterface})).
+        (fun(Target_N67094) -> (erlang:get({Target_N67094, '$class'})):previousFrame(Target_N67094) end)(erlang:get({This, movieIndexedAnimationInterface})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (get({get({This, movieIndexedAnimationInterface}), '$class'})):setFrame(get({This, movieIndexedAnimationInterface}), Index);
+        (fun(Target_N67153) -> (erlang:get({Target_N67153, '$class'})):setFrame(Target_N67153, Index) end)(erlang:get({This, movieIndexedAnimationInterface}));
 setFrame(This, Argument1) ->
     'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        (get({get({This, movieIndexedAnimationInterface}), '$class'})):getFrame(get({This, movieIndexedAnimationInterface})).
+        (fun(Target_N67239) -> (erlang:get({Target_N67239, '$class'})):getFrame(Target_N67239) end)(erlang:get({This, movieIndexedAnimationInterface})).
 
 getSize(This) ->
-        (get({get({This, movieIndexedAnimationInterface}), '$class'})):getSize(get({This, movieIndexedAnimationInterface})).
+        (fun(Target_N67299) -> (erlang:get({Target_N67299, '$class'})):getSize(Target_N67299) end)(erlang:get({This, movieIndexedAnimationInterface})).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
         ok;
@@ -114,14 +114,14 @@ getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, (X + get({This, captionDx})), (Y + get({This, captionDy}))),
-        (get({get({This, movieIndexedAnimationInterface}), '$class'})):paintXY(get({This, movieIndexedAnimationInterface}), Graphics, ((X + get({This, captionDx})) + get({This, dx})), ((Y + get({This, captionDy})) + get({This, dy})));
+        (fun(Target_N67474) -> (erlang:get({Target_N67474, '$class'})):paintXY(Target_N67474, Graphics, (X + erlang:get({This, captionDx})), (Y + erlang:get({This, captionDy}))) end)(erlang:get({This, animationInterface})),
+        (fun(Target_N67556) -> (erlang:get({Target_N67556, '$class'})):paintXY(Target_N67556, Graphics, ((X + erlang:get({This, captionDx})) + erlang:get({This, dx})), ((Y + erlang:get({This, captionDy})) + erlang:get({This, dy}))) end)(erlang:get({This, movieIndexedAnimationInterface}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({get({This, animationInterface}), '$class'})):paintThreedXYZ(get({This, animationInterface}), Graphics, (X + get({This, captionDx})), (Y + get({This, captionDy})), Z),
-        (get({get({This, movieIndexedAnimationInterface}), '$class'})):paintThreedXYZ(get({This, movieIndexedAnimationInterface}), Graphics, ((X + get({This, captionDx})) + get({This, dx})), ((Y + get({This, captionDy})) + get({This, dy})), Z);
+        (fun(Target_N67773) -> (erlang:get({Target_N67773, '$class'})):paintThreedXYZ(Target_N67773, Graphics, (X + erlang:get({This, captionDx})), (Y + erlang:get({This, captionDy})), Z) end)(erlang:get({This, animationInterface})),
+        (fun(Target_N67863) -> (erlang:get({Target_N67863, '$class'})):paintThreedXYZ(Target_N67863, Graphics, ((X + erlang:get({This, captionDx})) + erlang:get({This, dx})), ((Y + erlang:get({This, captionDy})) + erlang:get({This, dy})), Z) end)(erlang:get({This, movieIndexedAnimationInterface}));
 paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
     'IndexedAnimation':paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4).
 

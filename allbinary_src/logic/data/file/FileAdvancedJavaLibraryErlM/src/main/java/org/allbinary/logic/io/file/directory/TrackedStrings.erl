@@ -18,27 +18,27 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TrackedStrings':new()),
+    erlang:put({?MODULE, instance}, 'TrackedStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'TARGET_PATH_WINDOWS'}, "\\target\\"),
-    put({This, 'TARGET_PATH_UNIX'}, "/target/"),
-    put({This, 'HTML_TEMP'}, "HTMLTemp"),
-    put({This, 'APPLICATION'}, "Application"),
-    put({This, 'APP'}, "\\app"),
-    put({This, 'GIT_COMMAND'}, "git"),
-    put({This, 'CHANGE_DIRECTORY_OPTION'}, "-C"),
-    put({This, 'LIST_FILES_COMMAND'}, "ls-files"),
-    put({This, 'ERROR_UNMATCH_OPTION'}, "--error-unmatch"),
-    put({This, 'PATHSPEC_SEPARATOR'}, "--"),
-    put({This, 'SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE'}, "-z"),
+    erlang:put({This, 'TARGET_PATH_WINDOWS'}, "\\target\\"),
+    erlang:put({This, 'TARGET_PATH_UNIX'}, "/target/"),
+    erlang:put({This, 'HTML_TEMP'}, "HTMLTemp"),
+    erlang:put({This, 'APPLICATION'}, "Application"),
+    erlang:put({This, 'APP'}, "\\app"),
+    erlang:put({This, 'GIT_COMMAND'}, "git"),
+    erlang:put({This, 'CHANGE_DIRECTORY_OPTION'}, "-C"),
+    erlang:put({This, 'LIST_FILES_COMMAND'}, "ls-files"),
+    erlang:put({This, 'ERROR_UNMATCH_OPTION'}, "--error-unmatch"),
+    erlang:put({This, 'PATHSPEC_SEPARATOR'}, "--"),
+    erlang:put({This, 'SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE'}, "-z"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,5 +47,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TrackedStrings', instance)).
+        erlang:get(allbinary_java:static_key('TrackedStrings', instance)).
 

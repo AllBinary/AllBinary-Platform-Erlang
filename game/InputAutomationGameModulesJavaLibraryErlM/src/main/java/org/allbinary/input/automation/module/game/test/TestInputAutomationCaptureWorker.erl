@@ -36,59 +36,59 @@
     apply('AbstractInputAutomationWorker', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, genericProfileActions, undefined),
-    put({This, 'MESSAGE'}, "GenericInputAutomationCaptureWorker"),
-    put({This, 'PROCESS_DATA_WORKER_RESULTS'}, "processDataWorkerResults"),
-    put({This, 'IMAGE_AVAILABLE_SO_PROCESSING'}, "Image Available so processing"),
-    put({This, 'IMAGE_NOT_AVAILABLE'}, "Image Not Available"),
+    erlang:put({This, 'MESSAGE'}, "GenericInputAutomationCaptureWorker"),
+    erlang:put({This, 'PROCESS_DATA_WORKER_RESULTS'}, "processDataWorkerResults"),
+    erlang:put({This, 'IMAGE_AVAILABLE_SO_PROCESSING'}, "Image Available so processing"),
+    erlang:put({This, 'IMAGE_NOT_AVAILABLE'}, "Image Not Available"),
     ok.
 
 
 new(InputAutomationActionInterface, GenericProfileActions, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationActionInterface, GenericProfileActions, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface),
     This.
 
 '$init'(This, InputAutomationActionInterface, GenericProfileActions, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface) ->
         'AbstractInputAutomationWorker':'$init'(This, InputAutomationActionInterface),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'MESSAGE'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):setGenericProfileActions(This, GenericProfileActions).
+        (fun(Target_N66387) -> (erlang:get({Target_N66387, '$class'})):putF(Target_N66387, erlang:get({This, 'MESSAGE'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):setGenericProfileActions(This, GenericProfileActions).
 
 % throws Exception
 processDataWorkerResults(This) ->
         CacheInterface = 'CapturedBufferedImagesCacheSingleton':getInstance(),
-        case ((fun(Target_N66642) -> (get({Target_N66642, '$class'})):size(Target_N66642) end)((get({CacheInterface, '$class'})):keySet(CacheInterface)) > 0) of
+        case ((fun(Target_N66642) -> (erlang:get({Target_N66642, '$class'})):size(Target_N66642) end)((erlang:get({CacheInterface, '$class'})):keySet(CacheInterface)) > 0) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'IMAGE_AVAILABLE_SO_PROCESSING'}), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
-            AnyType = array:get(0, (fun(Target_N66803) -> (get({Target_N66803, '$class'})):toArray(Target_N66803) end)((get({CacheInterface, '$class'})):keySet(CacheInterface))),
-            HashMap = (fun(Target_N66855) -> (get({Target_N66855, '$class'})):getHashMap(Target_N66855) end)((get({This, '$class'})):getGenericProfileActions(This)),
-            Set = (get({HashMap, '$class'})):keySet(HashMap),
-            ActionNameArray = (get({Set, '$class'})):toArray(Set),
+            (fun(Target_N66737) -> (erlang:get({Target_N66737, '$class'})):putF(Target_N66737, erlang:get({This, 'IMAGE_AVAILABLE_SO_PROCESSING'}), This, erlang:get({This, 'PROCESS_DATA_WORKER_RESULTS'})) end)(erlang:get({This, logUtil})),
+            AnyType = array:get(0, (fun(Target_N66803) -> (erlang:get({Target_N66803, '$class'})):toArray(Target_N66803) end)((erlang:get({CacheInterface, '$class'})):keySet(CacheInterface))),
+            HashMap = (fun(Target_N66855) -> (erlang:get({Target_N66855, '$class'})):getHashMap(Target_N66855) end)((erlang:get({This, '$class'})):getGenericProfileActions(This)),
+            Set = (erlang:get({HashMap, '$class'})):keySet(HashMap),
+            ActionNameArray = (erlang:get({Set, '$class'})):toArray(Set),
             Size = array:size(ActionNameArray),
             lists:foreach(fun(Index) ->
                 ActionNameString = array:get(Index, ActionNameArray),
-                GenericProfileAction = (get({HashMap, '$class'})):get(HashMap, ActionNameString),
-                GenericProfileActionScript = (get({GenericProfileAction, '$class'})):getGenericProfileActionScript(GenericProfileAction),
-                Vector = (get({GenericProfileActionScript, '$class'})):getProfileActionConditionInterfaceVector(GenericProfileActionScript)
+                GenericProfileAction = (erlang:get({HashMap, '$class'})):get(HashMap, ActionNameString),
+                GenericProfileActionScript = (erlang:get({GenericProfileAction, '$class'})):getGenericProfileActionScript(GenericProfileAction),
+                Vector = (erlang:get({GenericProfileActionScript, '$class'})):getProfileActionConditionInterfaceVector(GenericProfileActionScript)
             end, lists:seq(0, Size - 1)),
-            (get({CacheInterface, '$class'})):get(CacheInterface, AnyType);
+            (erlang:get({CacheInterface, '$class'})):get(CacheInterface, AnyType);
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'IMAGE_NOT_AVAILABLE'}), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'}))
+            (fun(Target_N66679) -> (erlang:get({Target_N66679, '$class'})):putF(Target_N66679, erlang:get({This, 'IMAGE_NOT_AVAILABLE'}), This, erlang:get({This, 'PROCESS_DATA_WORKER_RESULTS'})) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 process(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'PROCESS'})),
-        (get({This, '$class'})):startDataWorkers(This),
-        (get({This, '$class'})):processDataWorkerResults(This).
+        (fun(Target_N67400) -> (erlang:get({Target_N67400, '$class'})):putF(Target_N67400, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):startDataWorkers(This),
+        (erlang:get({This, '$class'})):processDataWorkerResults(This).
 
 getGenericProfileActions(This) ->
-        get({This, genericProfileActions}).
+        erlang:get({This, genericProfileActions}).
 
 setGenericProfileActions(This, GenericProfileActions) ->
-        put({This, genericProfileActions}, GenericProfileActions).
+        erlang:put({This, genericProfileActions}, GenericProfileActions).
 

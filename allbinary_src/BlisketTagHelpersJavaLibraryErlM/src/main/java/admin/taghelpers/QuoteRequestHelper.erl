@@ -36,7 +36,7 @@
     apply('ModifyTable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, weblisketSession, undefined),
     allbinary_java:init_field(This, storeFrontInterface, undefined),
     allbinary_java:init_field(This, quoteRequest, undefined),
@@ -46,46 +46,46 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     'ModifyTable':'$init'(This),
     init_fields(This),
-        Request = (get({PageContext, '$class'})):getRequest(PageContext),
-        put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)),
-        put({This, quoteRequest}, 'QuoteRequest':new((get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession})), Request)),
-        StoreName = (get({HashMap, '$class'})):get(HashMap, get({'StoreFrontData':getInstance(), 'NAME'})),
+        Request = (erlang:get({PageContext, '$class'})):getRequest(PageContext),
+        erlang:put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)),
+        erlang:put({This, quoteRequest}, 'QuoteRequest':new((fun(Target_N66358) -> (erlang:get({Target_N66358, '$class'})):getUserName(Target_N66358) end)(erlang:get({This, weblisketSession})), Request)),
+        StoreName = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'})),
         case (StoreName =/= undefined) of
             true ->
-            put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName));
+            erlang:put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName));
             false -> ok
         end.
 
 isValid(This) ->
-        (get({get({This, quoteRequest}), '$class'})):isValid(get({This, quoteRequest})).
+        (fun(Target_N66622) -> (erlang:get({Target_N66622, '$class'})):isValid(Target_N66622) end)(erlang:get({This, quoteRequest})).
 
 validationInfo(This) ->
-        (get({get({This, quoteRequest}), '$class'})):validationInfo(get({This, quoteRequest})).
+        (fun(Target_N66675) -> (erlang:get({Target_N66675, '$class'})):validationInfo(Target_N66675) end)(erlang:get({This, quoteRequest})).
 
 insert(This) ->
         try
         try
-            Values = (get({get({This, quoteRequest}), '$class'})):toVector(get({This, quoteRequest})),
-            (fun(Target_N66782) -> (get({Target_N66782, '$class'})):insert(Target_N66782, Values) end)((fun(Target_N66789) -> (get({Target_N66789, '$class'})):getQuoteRequestEntityInstance(Target_N66789) end)('QuoteRequestEntityFactory':getInstance())),
+            Values = (fun(Target_N66744) -> (erlang:get({Target_N66744, '$class'})):toVector(Target_N66744) end)(erlang:get({This, quoteRequest})),
+            (fun(Target_N66782) -> (erlang:get({Target_N66782, '$class'})):insert(Target_N66782, Values) end)((fun(Target_N66789) -> (erlang:get({Target_N66789, '$class'})):getQuoteRequestEntityInstance(Target_N66789) end)('QuoteRequestEntityFactory':getInstance())),
             Success = "New QuoteRequest Successfully added to the QuoteRequest Table",
-            case (fun(Target_N66860) -> (get({Target_N66860, '$class'})):contains(Target_N66860, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66860) -> (erlang:get({Target_N66860, '$class'})):contains(Target_N66860, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "add()");
+                (fun(Target_N66919) -> (erlang:get({Target_N66919, '$class'})):putF(Target_N66919, Success, This, "add()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to add QuoteRequest",
-            case (fun(Target_N67018) -> (get({Target_N67018, '$class'})):contains(Target_N67018, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67018) -> (erlang:get({Target_N67018, '$class'})):contains(Target_N67018, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "add()", E);
+                (fun(Target_N67077) -> (erlang:get({Target_N67077, '$class'})):put(Target_N67077, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "add()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -95,20 +95,20 @@ insert(This) ->
 update(This) ->
         try
         try
-            Values = (get({get({This, quoteRequest}), '$class'})):toHashMap(get({This, quoteRequest})),
-            (fun(Target_N67258) -> (get({Target_N67258, '$class'})):update(Target_N67258, (get({get({This, quoteRequest}), '$class'})):getUserName(get({This, quoteRequest})), Values) end)((fun(Target_N67265) -> (get({Target_N67265, '$class'})):getQuoteRequestEntityInstance(Target_N67265) end)('QuoteRequestEntityFactory':getInstance())),
+            Values = (fun(Target_N67220) -> (erlang:get({Target_N67220, '$class'})):toHashMap(Target_N67220) end)(erlang:get({This, quoteRequest})),
+            (fun(Target_N67258) -> (erlang:get({Target_N67258, '$class'})):update(Target_N67258, (fun(Target_N67291) -> (erlang:get({Target_N67291, '$class'})):getUserName(Target_N67291) end)(erlang:get({This, quoteRequest})), Values) end)((fun(Target_N67265) -> (erlang:get({Target_N67265, '$class'})):getQuoteRequestEntityInstance(Target_N67265) end)('QuoteRequestEntityFactory':getInstance())),
             Success = "New QuoteRequest Successfully updated",
-            case (fun(Target_N67355) -> (get({Target_N67355, '$class'})):contains(Target_N67355, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67355) -> (erlang:get({Target_N67355, '$class'})):contains(Target_N67355, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "update()");
+                (fun(Target_N67414) -> (erlang:get({Target_N67414, '$class'})):putF(Target_N67414, Success, This, "update()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to update QuoteRequest",
-            case (fun(Target_N67513) -> (get({Target_N67513, '$class'})):contains(Target_N67513, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67513) -> (erlang:get({Target_N67513, '$class'})):contains(Target_N67513, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
+                (fun(Target_N67572) -> (erlang:get({Target_N67572, '$class'})):put(Target_N67572, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -116,5 +116,5 @@ update(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 delete(This) ->
-        get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}).
+        erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'}).
 

@@ -25,36 +25,36 @@
 -allbinary_implements(['UpdateMyFontInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_CANVAS_DRAW_LINE_STRING'}, 'CanvasDrawLineString':new(0, 0)),
+    erlang:put({?MODULE, 'NULL_CANVAS_DRAW_LINE_STRING'}, 'CanvasDrawLineString':new(0, 0)),
     ok.
 
 init_fields(This) ->
-    put({This, drawStringUtil}, 'DrawStringUtil':getInstance()),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, drawStringUtil}, 'DrawStringUtil':getInstance()),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     allbinary_java:init_field(This, x, 0),
     allbinary_java:init_field(This, y, 0),
-    put({This, fontHeight}, 0),
+    erlang:put({This, fontHeight}, 0),
     ok.
 
 
 new(X, Y) when is_integer(X), is_integer(Y) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, X, Y),
     This.
 
 '$init'(This, X, Y) when is_integer(X), is_integer(Y) ->
     init_fields(This),
-        put({This, x}, X),
-        put({This, y}, Y).
+        erlang:put({This, x}, X),
+        erlang:put({This, y}, Y).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, fontHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, fontHeight}, (erlang:get({Font, '$class'})):getHeight(Font)),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics, String, Line) when (is_list(String) orelse String =:= undefined), is_integer(Line) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({get({This, drawStringUtil}), '$class'})):drawCenterString(get({This, drawStringUtil}), Graphics, String, 0, string:length(String), get({This, x}), (get({This, y}) + ((Line * get({This, fontHeight}))))).
+        (fun(Target_N66278) -> (erlang:get({Target_N66278, '$class'})):process(Target_N66278, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N66312) -> (erlang:get({Target_N66312, '$class'})):drawCenterString(Target_N66312, Graphics, String, 0, string:length(String), erlang:get({This, x}), (erlang:get({This, y}) + ((Line * erlang:get({This, fontHeight}))))) end)(erlang:get({This, drawStringUtil})).
 

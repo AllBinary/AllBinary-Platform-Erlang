@@ -31,7 +31,7 @@ init_fields(This) ->
 new(PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
     This.
 
@@ -41,8 +41,8 @@ new(PropertiesHashMap, PageContext) ->
 
 % throws Exception
 setObjectConfigFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        (get({This, '$class'})):setObjectConfigFileName(This, Value),
-        (get({This, '$class'})):setObjectConfigInterface(This, (fun(Target_N65845) -> (get({Target_N65845, '$class'})):getInstance(Target_N65845, This, (get({This, '$class'})):getObjectConfigFilePath(This)) end)('TransformInfoObjectConfigNoManipulationFactory':getInstance()));
+        (erlang:get({This, '$class'})):setObjectConfigFileName(This, Value),
+        (erlang:get({This, '$class'})):setObjectConfigInterface(This, (fun(Target_N65845) -> (erlang:get({Target_N65845, '$class'})):getInstance(Target_N65845, This, (erlang:get({This, '$class'})):getObjectConfigFilePath(This)) end)('TransformInfoObjectConfigNoManipulationFactory':getInstance()));
 setObjectConfigFile(This, Argument1) ->
     'TransformInfoHttpStore':setObjectConfigFile(This, Argument1).
 

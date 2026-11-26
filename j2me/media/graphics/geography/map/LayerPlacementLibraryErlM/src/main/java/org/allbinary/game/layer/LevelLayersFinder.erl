@@ -25,17 +25,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LevelLayersFinder':new()),
+    erlang:put({?MODULE, instance}, 'LevelLayersFinder':new()),
     ok.
 
 init_fields(This) ->
-    put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
+    erlang:put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,22 +44,22 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LevelLayersFinder', instance)).
+        erlang:get(allbinary_java:static_key('LevelLayersFinder', instance)).
 
 get(This, Hashtable) ->
         SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
         List = 'BasicArrayListD':new(),
-        Enumeration = (get({Hashtable, '$class'})):keys(Hashtable),
-        put({local, layerHashtableCanBeNull}, undefined),
-        put({local, integerCanBeNull}, undefined),
-        put({local, cachedIntegerCanBeNull}, undefined),
-        (fun Loop() -> case (get({get({This, enumerationUtil}), '$class'})):hasMoreElements(get({This, enumerationUtil}), Enumeration) of true ->
-            put({local, layerHashtableCanBeNull}, (get({Hashtable, '$class'})):get(Hashtable, (get({get({This, enumerationUtil}), '$class'})):nextElement(get({This, enumerationUtil}), Enumeration))),
-            put({local, integerCanBeNull}, (get({get({local, layerHashtableCanBeNull}), '$class'})):get(get({local, layerHashtableCanBeNull}), get(allbinary_java:static_key('Layer', 'ID')))),
-            put({local, cachedIntegerCanBeNull}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, (get({get({local, integerCanBeNull}), '$class'})):intValue(get({local, integerCanBeNull})))),
-            case (not (get({List, '$class'})):contains(List, get({local, cachedIntegerCanBeNull}))) of
+        Enumeration = (erlang:get({Hashtable, '$class'})):keys(Hashtable),
+        erlang:put({local, ?MODULE, 'N65916', layerHashtableCanBeNull}, undefined),
+        erlang:put({local, ?MODULE, 'N65916', integerCanBeNull}, undefined),
+        erlang:put({local, ?MODULE, 'N65916', cachedIntegerCanBeNull}, undefined),
+        (fun Loop() -> case (fun(Target_N66491) -> (erlang:get({Target_N66491, '$class'})):hasMoreElements(Target_N66491, Enumeration) end)(erlang:get({This, enumerationUtil})) of true ->
+            erlang:put({local, ?MODULE, 'N65916', layerHashtableCanBeNull}, (erlang:get({Hashtable, '$class'})):get(Hashtable, (fun(Target_N66216) -> (erlang:get({Target_N66216, '$class'})):nextElement(Target_N66216, Enumeration) end)(erlang:get({This, enumerationUtil})))),
+            erlang:put({local, ?MODULE, 'N65916', integerCanBeNull}, (fun(Target_N66305) -> (erlang:get({Target_N66305, '$class'})):get(Target_N66305, erlang:get(allbinary_java:static_key('Layer', 'ID'))) end)(erlang:get({local, ?MODULE, 'N65916', layerHashtableCanBeNull}))),
+            erlang:put({local, ?MODULE, 'N65916', cachedIntegerCanBeNull}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, (fun(Target_N66395) -> (erlang:get({Target_N66395, '$class'})):intValue(Target_N66395) end)(erlang:get({local, ?MODULE, 'N65916', integerCanBeNull})))),
+            case (not (erlang:get({List, '$class'})):contains(List, erlang:get({local, ?MODULE, 'N65916', cachedIntegerCanBeNull}))) of
                 true ->
-                (get({List, '$class'})):add(List, get({local, cachedIntegerCanBeNull}));
+                (erlang:get({List, '$class'})):add(List, erlang:get({local, ?MODULE, 'N65916', cachedIntegerCanBeNull}));
                 false -> ok
             end,
             Loop();

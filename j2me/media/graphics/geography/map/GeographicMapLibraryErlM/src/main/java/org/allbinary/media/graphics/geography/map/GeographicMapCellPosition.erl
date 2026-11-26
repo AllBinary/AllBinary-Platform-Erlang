@@ -33,25 +33,25 @@ init_fields(This) ->
 new(Column, Row, Columns, Rows, Width, Height) when is_integer(Column), is_integer(Row), is_integer(Columns), is_integer(Rows), is_integer(Width), is_integer(Height) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Column, Row, Columns, Rows, Width, Height),
     This.
 
 '$init'(This, Column, Row, Columns, Rows, Width, Height) when is_integer(Column), is_integer(Row), is_integer(Columns), is_integer(Rows), is_integer(Width), is_integer(Height) ->
         'CellPosition':'$init'(This, Column, Row, Columns, Rows),
         init_fields(This),
-        X = ((get({This, '$class'})):getColumn(This) * Width),
-        Y = ((get({This, '$class'})):getRow(This) * Height),
+        X = ((erlang:get({This, '$class'})):getColumn(This) * Width),
+        Y = ((erlang:get({This, '$class'})):getRow(This) * Height),
         PointFactory = 'PointFactory':getInstance(),
-        put({This, point}, (get({PointFactory, '$class'})):createXY(PointFactory, X, Y)),
-        put({This, midPoint}, (get({PointFactory, '$class'})):createXY(PointFactory, (X + ((Width bsr 1))), (Y + ((Height bsr 1))))).
+        erlang:put({This, point}, (erlang:get({PointFactory, '$class'})):createXY(PointFactory, X, Y)),
+        erlang:put({This, midPoint}, (erlang:get({PointFactory, '$class'})):createXY(PointFactory, (X + ((Width bsr 1))), (Y + ((Height bsr 1))))).
 
 getPoint(This) ->
-        get({This, point}).
+        erlang:get({This, point}).
 
 getMidPoint(This) ->
-        get({This, midPoint}).
+        erlang:get({This, midPoint}).
 
 setMidPoint(This, MidPoint) ->
-        put({This, midPoint}, MidPoint).
+        erlang:put({This, midPoint}, MidPoint).
 

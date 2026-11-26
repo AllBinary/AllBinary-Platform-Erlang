@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BasicColorUtil':new()),
+    erlang:put({?MODULE, instance}, 'BasicColorUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'ZERO_ARRAY'}, array:new(0, {default, undefined})),
-    put({This, 'ALPHA'}, 16#FF000000),
-    put({This, isAlpha}, true),
-    put({This, ffOpaque}, true),
+    erlang:put({This, 'ZERO_ARRAY'}, array:new(0, {default, undefined})),
+    erlang:put({This, 'ALPHA'}, 16#FF000000),
+    erlang:put({This, isAlpha}, true),
+    erlang:put({This, ffOpaque}, true),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,30 +40,30 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BasicColorUtil', instance)).
+        erlang:get(allbinary_java:static_key('BasicColorUtil', instance)).
 
 getRGB(This, Red, Green, Blue) when is_integer(Red), is_integer(Green), is_integer(Blue) ->
-        put({local, value}, 0),
-        case get({This, isAlpha}) of
+        erlang:put({local, ?MODULE, 'N65856', value}, 0),
+        case erlang:get({This, isAlpha}) of
             true ->
-            case get({This, ffOpaque}) of
+            case erlang:get({This, ffOpaque}) of
                 true ->
-                put({local, value}, get({This, 'ALPHA'}));
+                erlang:put({local, ?MODULE, 'N65856', value}, erlang:get({This, 'ALPHA'}));
                 false -> ok
             end;
             false -> ok
         end,
-        put({local, value}, (((Red bsl 16)) bor get({local, value}))),
-        put({local, value}, (((Green bsl 8)) bor get({local, value}))),
-        put({local, value}, (Blue bor get({local, value}))),
-        get({local, value}).
+        erlang:put({local, ?MODULE, 'N65856', value}, (((Red bsl 16)) bor erlang:get({local, ?MODULE, 'N65856', value}))),
+        erlang:put({local, ?MODULE, 'N65856', value}, (((Green bsl 8)) bor erlang:get({local, ?MODULE, 'N65856', value}))),
+        erlang:put({local, ?MODULE, 'N65856', value}, (Blue bor erlang:get({local, ?MODULE, 'N65856', value}))),
+        erlang:get({local, ?MODULE, 'N65856', value}).
 
 getARGB(This, AlphaValue, R, G, B) when is_integer(AlphaValue), is_integer(R), is_integer(G), is_integer(B) ->
-        (((((((AlphaValue bsl 24)) band get({This, 'ALPHA'}))) + ((((R bsl 16)) band 16#00FF0000))) + ((((G bsl 8)) band 16#0000FF00))) + ((B band 16#000000FF))).
+        (((((((AlphaValue bsl 24)) band erlang:get({This, 'ALPHA'}))) + ((((R bsl 16)) band 16#00FF0000))) + ((((G bsl 8)) band 16#0000FF00))) + ((B band 16#000000FF))).
 
 get(This, AlphaValue, Color) when is_integer(AlphaValue), is_integer(Color) ->
-        (((((AlphaValue bsl 24)) band get({This, 'ALPHA'}))) + Color).
+        (((((AlphaValue bsl 24)) band erlang:get({This, 'ALPHA'}))) + Color).
 
 invert(This, Color) when is_integer(Color) ->
-        (((16#FFFFFF - Color)) bor get({This, 'ALPHA'})).
+        (((16#FFFFFF - Color)) bor erlang:get({This, 'ALPHA'})).
 

@@ -26,17 +26,17 @@
 -allbinary_implements(['SpriteFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'SpriteFactory':new()),
+    erlang:put({?MODULE, instance}, 'SpriteFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,7 +45,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SpriteFactory', instance)).
+        erlang:get(allbinary_java:static_key('SpriteFactory', instance)).
 
 createSprite(This, Image, FrameWidth, FrameHeight) when is_integer(FrameWidth), is_integer(FrameHeight) ->
         'Sprite':new(Image, FrameWidth, FrameHeight).

@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,44 +48,44 @@ new() ->
 doStartTag(This) ->
         try
         try
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N65872) -> (get({Target_N65872, '$class'})):compareTo(Target_N65872, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N65872) -> (erlang:get({Target_N65872, '$class'})):compareTo(Target_N65872, erlang:get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.ViewShippingAddressesView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.ViewShippingAddressesView");
                     false ->
-                    case ((fun(Target_N65922) -> (get({Target_N65922, '$class'})):compareTo(Target_N65922, get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65922) -> (erlang:get({Target_N65922, '$class'})):compareTo(Target_N65922, erlang:get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.EditShippingAddressesView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.EditShippingAddressesView");
                     false ->
-                    case ((fun(Target_N65972) -> (get({Target_N65972, '$class'})):compareTo(Target_N65972, get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65972) -> (erlang:get({Target_N65972, '$class'})):compareTo(Target_N65972, erlang:get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.NewShippingAddressesView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.NewShippingAddressesView");
                     false ->
-                    case ((fun(Target_N66022) -> (get({Target_N66022, '$class'})):compareTo(Target_N66022, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66022) -> (erlang:get({Target_N66022, '$class'})):compareTo(Target_N66022, erlang:get({erlang:get({This, commonStrings}), 'INSERT'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.AddShippingAddressesView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.AddShippingAddressesView");
                     false ->
-                    case ((fun(Target_N66075) -> (get({Target_N66075, '$class'})):compareTo(Target_N66075, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66075) -> (erlang:get({Target_N66075, '$class'})):compareTo(Target_N66075, erlang:get({erlang:get({This, commonStrings}), 'DELETE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.DeleteShippingAddressesView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.DeleteShippingAddressesView");
                     false ->
-                    case ((fun(Target_N66128) -> (get({Target_N66128, '$class'})):compareTo(Target_N66128, get(allbinary_java:static_key('ShippingAddressData', 'SELECT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66128) -> (erlang:get({Target_N66128, '$class'})):compareTo(Target_N66128, erlang:get(allbinary_java:static_key('ShippingAddressData', 'SELECT'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.SelectShippingAddressesView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.SelectShippingAddressesView");
                     false ->
-                    case ((fun(Target_N66178) -> (get({Target_N66178, '$class'})):compareTo(Target_N66178, get(allbinary_java:static_key('ShippingAddressData', 'SETTOBILLINGADDRESS'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66178) -> (erlang:get({Target_N66178, '$class'})):compareTo(Target_N66178, erlang:get(allbinary_java:static_key('ShippingAddressData', 'SETTOBILLINGADDRESS'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.SetShippingAddressesView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.SetShippingAddressesView");
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (erlang:get({This, '$class'})):getCommand(This)])})
                 end
                 end
                 end
@@ -98,8 +98,8 @@ doStartTag(This) ->
             end,
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

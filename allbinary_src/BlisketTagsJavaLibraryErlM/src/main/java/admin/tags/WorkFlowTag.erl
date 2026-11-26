@@ -29,13 +29,13 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'TableTag':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'WorkFlowHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'WorkFlowHelperFactory':new()).
+        (erlang:get({This, '$class'})):setTagHelperFactory(This, 'WorkFlowHelperFactory':new()),
+        (erlang:get({This, '$class'})):setTagRequestHelperFactory(This, 'WorkFlowHelperFactory':new()).
 

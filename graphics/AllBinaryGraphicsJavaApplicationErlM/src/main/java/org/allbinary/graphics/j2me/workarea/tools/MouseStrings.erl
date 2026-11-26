@@ -19,26 +19,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MouseStrings':new()),
+    erlang:put({?MODULE, instance}, 'MouseStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'MOUSE_PRESSED'}, "mousePressed"),
-    put({This, 'MOUSE_RELEASED'}, "mouseReleased"),
-    put({This, 'MOUSE_CLICKED'}, "mouseClicked"),
-    put({This, 'MOUSE_DRAGGED'}, "mouseDragged"),
-    put({This, 'MOUSE_MOVED'}, "mouseMoved"),
-    put({This, 'MOUSE_PRESSED_LABEL'}, allbinary_java:string_concat(["MousePressed", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_RELEASED_LABEL'}, allbinary_java:string_concat(["MouseReleased", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_CLICKED_LABEL'}, allbinary_java:string_concat(["MouseClicked", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_DRAGGED_LABEL'}, allbinary_java:string_concat(["MouseDragged", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_MOVED_LABEL'}, allbinary_java:string_concat(["MouseMoved", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
+    erlang:put({This, 'MOUSE_PRESSED'}, "mousePressed"),
+    erlang:put({This, 'MOUSE_RELEASED'}, "mouseReleased"),
+    erlang:put({This, 'MOUSE_CLICKED'}, "mouseClicked"),
+    erlang:put({This, 'MOUSE_DRAGGED'}, "mouseDragged"),
+    erlang:put({This, 'MOUSE_MOVED'}, "mouseMoved"),
+    erlang:put({This, 'MOUSE_PRESSED_LABEL'}, allbinary_java:string_concat(["MousePressed", erlang:get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
+    erlang:put({This, 'MOUSE_RELEASED_LABEL'}, allbinary_java:string_concat(["MouseReleased", erlang:get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
+    erlang:put({This, 'MOUSE_CLICKED_LABEL'}, allbinary_java:string_concat(["MouseClicked", erlang:get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
+    erlang:put({This, 'MOUSE_DRAGGED_LABEL'}, allbinary_java:string_concat(["MouseDragged", erlang:get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
+    erlang:put({This, 'MOUSE_MOVED_LABEL'}, allbinary_java:string_concat(["MouseMoved", erlang:get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,5 +47,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MouseStrings', instance)).
+        erlang:get(allbinary_java:static_key('MouseStrings', instance)).
 

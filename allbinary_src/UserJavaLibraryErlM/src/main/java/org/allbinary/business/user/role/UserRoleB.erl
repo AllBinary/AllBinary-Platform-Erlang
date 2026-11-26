@@ -27,7 +27,7 @@
     apply('UserRole', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, roleVector}, 'BasicArrayListD':new()),
+    erlang:put({?MODULE, roleVector}, 'BasicArrayListD':new()),
     ok.
 
 init_fields(This) ->
@@ -37,26 +37,26 @@ init_fields(This) ->
 new(ABasicUserRole, AUserFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ABasicUserRole, AUserFactoryInterface),
     This.
 
 '$init'(This, ABasicUserRole, AUserFactoryInterface) ->
         'UserRole':'$init'(This, ABasicUserRole, AUserFactoryInterface),
         init_fields(This),
-        (fun(Target_N65819) -> (get({Target_N65819, '$class'})):add(Target_N65819, This) end)(get(allbinary_java:static_key('UserRoleB', roleVector))).
+        (fun(Target_N65819) -> (erlang:get({Target_N65819, '$class'})):add(Target_N65819, This) end)(erlang:get(allbinary_java:static_key('UserRoleB', roleVector))).
 
 % throws Exception
 getRole(Role) when (is_list(Role) orelse Role =:= undefined) ->
         try
         'UserRoleFactory':getInstance(),
-        case (not (fun(Target_N65936) -> (get({Target_N65936, '$class'})):isEmpty(Target_N65936, Role) end)('StringValidationUtil':getInstance())) of
+        case (not (fun(Target_N65936) -> (erlang:get({Target_N65936, '$class'})):isEmpty(Target_N65936, Role) end)('StringValidationUtil':getInstance())) of
             true ->
             RoleVector = 'UserRoleB':getAll(),
-            Size = (get({RoleVector, '$class'})):size(RoleVector),
+            Size = (erlang:get({RoleVector, '$class'})):size(RoleVector),
             lists:foreach(fun(Index) ->
-                UserRole = (get({RoleVector, '$class'})):get(RoleVector, Index),
-                case ((get({Role, '$class'})):compareTo(Role, (get({UserRole, '$class'})):toString(UserRole)) =:= 0) of
+                UserRole = (erlang:get({RoleVector, '$class'})):get(RoleVector, Index),
+                case ((erlang:get({Role, '$class'})):compareTo(Role, (erlang:get({UserRole, '$class'})):toString(UserRole)) =:= 0) of
                     true ->
                     throw({'$return', UserRole});
                     false -> ok
@@ -71,5 +71,5 @@ getRole(Argument1) ->
 
 getAll() ->
         'UserRoleFactory':getInstance(),
-        get(allbinary_java:static_key('UserRoleB', roleVector)).
+        erlang:get(allbinary_java:static_key('UserRoleB', roleVector)).
 

@@ -29,8 +29,8 @@
     apply('VirtualKeyboard', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'MIN_API'}, 1),
-    put({?MODULE, 'MAX_API'}, 2),
+    erlang:put({?MODULE, 'MIN_API'}, 1),
+    erlang:put({?MODULE, 'MAX_API'}, 2),
     ok.
 
 init_fields(This) ->
@@ -40,7 +40,7 @@ init_fields(This) ->
 new(Activity) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Activity),
     This.
 

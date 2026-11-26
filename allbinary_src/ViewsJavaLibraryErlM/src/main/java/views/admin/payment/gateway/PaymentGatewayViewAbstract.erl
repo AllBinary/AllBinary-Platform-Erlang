@@ -34,23 +34,23 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'TransformInfoHttpComposite':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        (get({This, '$class'})):getFormData(This, (fun(Target_N65871) -> (get({Target_N65871, '$class'})):getRequest(Target_N65871) end)((get({This, '$class'})):getPageContext(This))).
+        (erlang:get({This, '$class'})):getFormData(This, (fun(Target_N65871) -> (erlang:get({Target_N65871, '$class'})):getRequest(Target_N65871) end)((erlang:get({This, '$class'})):getPageContext(This))).
 
 getFormData(This, Request) ->
-        StoreName = (fun(Target_N65955) -> (get({Target_N65955, '$class'})):getStoreName(Target_N65955) end)((get({This, '$class'})):getWeblisketSession(This)),
-        GatewayName = (get({Request, '$class'})):getParameter(Request, (fun(Target_N66022) -> (get({Target_N66022, '$class'})):toString(Target_N66022) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))),
-        (get({This, '$class'})):setPaymentGatewayPrimaryKey(This, 'PaymentGatewayPrimaryKey':new(StoreName, GatewayName)).
+        StoreName = (fun(Target_N65955) -> (erlang:get({Target_N65955, '$class'})):getStoreName(Target_N65955) end)((erlang:get({This, '$class'})):getWeblisketSession(This)),
+        GatewayName = (erlang:get({Request, '$class'})):getParameter(Request, (fun(Target_N66022) -> (erlang:get({Target_N66022, '$class'})):toString(Target_N66022) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))),
+        (erlang:get({This, '$class'})):setPaymentGatewayPrimaryKey(This, 'PaymentGatewayPrimaryKey':new(StoreName, GatewayName)).
 
 getPaymentGatewayPrimaryKey(This) ->
-        get({This, paymentGatewayPrimaryKey}).
+        erlang:get({This, paymentGatewayPrimaryKey}).
 
 setPaymentGatewayPrimaryKey(This, PaymentGatewayPrimaryKey) ->
-        put({This, paymentGatewayPrimaryKey}, PaymentGatewayPrimaryKey).
+        erlang:put({This, paymentGatewayPrimaryKey}, PaymentGatewayPrimaryKey).
 

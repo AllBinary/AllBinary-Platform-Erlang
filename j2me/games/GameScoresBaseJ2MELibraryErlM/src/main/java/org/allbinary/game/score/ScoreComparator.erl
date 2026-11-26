@@ -27,7 +27,7 @@
 -allbinary_implements(['RecordComparator']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, isHighestBest, false),
     ok.
 
@@ -35,16 +35,16 @@ init_fields(This) ->
 new(IsHighestBest) when is_boolean(IsHighestBest) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, IsHighestBest),
     This.
 
 '$init'(This, IsHighestBest) when is_boolean(IsHighestBest) ->
     init_fields(This),
-        put({This, isHighestBest}, IsHighestBest).
+        erlang:put({This, isHighestBest}, IsHighestBest).
 
 getBestScore(This) ->
-        case get({This, isHighestBest}) of true -> 'Long':'MAX_VALUE'(); false -> 0 end.
+        case erlang:get({This, isHighestBest}) of true -> 'Long':'MAX_VALUE'(); false -> 0 end.
 
 compare(This, RecordOne, RecordTwo) when (is_tuple(RecordOne) orelse RecordOne =:= undefined), (is_tuple(RecordTwo) orelse RecordTwo =:= undefined) ->
         try
@@ -52,22 +52,22 @@ compare(This, RecordOne, RecordTwo) when (is_tuple(RecordOne) orelse RecordOne =
         InputStreamOne = 'DataInputStream':new(ByteArrayInputStreamOne),
         ByteArrayInputStreamTwo = 'ByteArrayInputStream':new(RecordTwo),
         InputStreamTwo = 'DataInputStream':new(ByteArrayInputStreamTwo),
-        put({local, scoreOne}, 0),
-        put({local, scoreTwo}, 0),
+        erlang:put({local, ?MODULE, 'N65985', scoreOne}, 0),
+        erlang:put({local, ?MODULE, 'N65985', scoreTwo}, 0),
         try
-            (get({InputStreamOne, '$class'})):readUTF(InputStreamOne),
-            (get({InputStreamTwo, '$class'})):readUTF(InputStreamTwo),
-            put({local, scoreOne}, (get({InputStreamOne, '$class'})):readLong(InputStreamOne)),
-            put({local, scoreTwo}, (get({InputStreamTwo, '$class'})):readLong(InputStreamTwo))
+            (erlang:get({InputStreamOne, '$class'})):readUTF(InputStreamOne),
+            (erlang:get({InputStreamTwo, '$class'})):readUTF(InputStreamTwo),
+            erlang:put({local, ?MODULE, 'N65985', scoreOne}, (erlang:get({InputStreamOne, '$class'})):readLong(InputStreamOne)),
+            erlang:put({local, ?MODULE, 'N65985', scoreTwo}, (erlang:get({InputStreamTwo, '$class'})):readLong(InputStreamTwo))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), This, "compare", E)
+            erlang:put({local, ?MODULE, 'N65985', commonStrings}, 'CommonStrings':getInstance()),
+            (fun(Target_N66454) -> (erlang:get({Target_N66454, '$class'})):put(Target_N66454, erlang:get({erlang:get({local, ?MODULE, 'N65985', commonStrings}), 'EXCEPTION'}), This, "compare", E) end)(erlang:get({This, logUtil}))
         end,
-        case get({This, isHighestBest}) of
+        case erlang:get({This, isHighestBest}) of
             true ->
-            throw({'$return', (get({This, '$class'})):getHighTooLow(This, get({local, scoreOne}), get({local, scoreTwo}))});
+            throw({'$return', (erlang:get({This, '$class'})):getHighTooLow(This, erlang:get({local, ?MODULE, 'N65985', scoreOne}), erlang:get({local, ?MODULE, 'N65985', scoreTwo}))});
             false ->
-            throw({'$return', (get({This, '$class'})):getLowTooHigh(This, get({local, scoreOne}), get({local, scoreTwo}))})
+            throw({'$return', (erlang:get({This, '$class'})):getLowTooHigh(This, erlang:get({local, ?MODULE, 'N65985', scoreOne}), erlang:get({local, ?MODULE, 'N65985', scoreTwo}))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -75,13 +75,13 @@ getHighTooLow(This, ScoreOne, ScoreTwo) when is_integer(ScoreOne), is_integer(Sc
         try
         case (ScoreOne > ScoreTwo) of
             true ->
-            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'PRECEDES'))});
+            throw({'$return', erlang:get(allbinary_java:static_key('RecordComparator', 'PRECEDES'))});
             false ->
             case (ScoreOne < ScoreTwo) of
             true ->
-            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'FOLLOWS'))});
+            throw({'$return', erlang:get(allbinary_java:static_key('RecordComparator', 'FOLLOWS'))});
             false ->
-            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'EQUIVALENT'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('RecordComparator', 'EQUIVALENT'))})
         end
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -90,13 +90,13 @@ getLowTooHigh(This, ScoreOne, ScoreTwo) when is_integer(ScoreOne), is_integer(Sc
         try
         case (ScoreOne < ScoreTwo) of
             true ->
-            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'PRECEDES'))});
+            throw({'$return', erlang:get(allbinary_java:static_key('RecordComparator', 'PRECEDES'))});
             false ->
             case (ScoreOne > ScoreTwo) of
             true ->
-            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'FOLLOWS'))});
+            throw({'$return', erlang:get(allbinary_java:static_key('RecordComparator', 'FOLLOWS'))});
             false ->
-            throw({'$return', get(allbinary_java:static_key('RecordComparator', 'EQUIVALENT'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('RecordComparator', 'EQUIVALENT'))})
         end
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

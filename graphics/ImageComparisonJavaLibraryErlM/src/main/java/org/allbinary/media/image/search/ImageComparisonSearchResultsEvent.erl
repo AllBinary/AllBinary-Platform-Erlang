@@ -30,18 +30,18 @@ init_fields(This) ->
 new(AnyType, ImageComparisonSearch) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, ImageComparisonSearch),
     This.
 
 '$init'(This, AnyType, ImageComparisonSearch) ->
         'AllBinaryEventObject':'$init'(This, AnyType),
         init_fields(This),
-        (get({This, '$class'})):setImageComparisonSearch(This, ImageComparisonSearch).
+        (erlang:get({This, '$class'})):setImageComparisonSearch(This, ImageComparisonSearch).
 
 getImageComparisonSearch(This) ->
-        get({This, imageComparisonSearch}).
+        erlang:get({This, imageComparisonSearch}).
 
 setImageComparisonSearch(This, ImageComparisonSearch) ->
-        put({This, imageComparisonSearch}, ImageComparisonSearch).
+        erlang:put({This, imageComparisonSearch}, ImageComparisonSearch).
 

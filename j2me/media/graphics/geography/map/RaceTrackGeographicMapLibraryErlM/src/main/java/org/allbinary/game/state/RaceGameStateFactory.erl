@@ -19,19 +19,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, 'START_GAME_STATE'}, (fun(Target_N65848) -> (get({Target_N65848, '$class'})):createGameState(Target_N65848, "START_GAME_STATE") end)('GameStateFactory':getInstance())),
-    put({This, 'YELLOW_LIGHT_GAME_STATE'}, (fun(Target_N65913) -> (get({Target_N65913, '$class'})):createGameState(Target_N65913, "YELLOW_LIGHT_GAME_STATE") end)('GameStateFactory':getInstance())),
-    put({This, 'RED_LIGHT_GAME_STATE'}, (fun(Target_N65978) -> (get({Target_N65978, '$class'})):createGameState(Target_N65978, "RED_LIGHT_GAME_STATE") end)('GameStateFactory':getInstance())),
+    erlang:put({This, 'START_GAME_STATE'}, (fun(Target_N65848) -> (erlang:get({Target_N65848, '$class'})):createGameState(Target_N65848, "START_GAME_STATE") end)('GameStateFactory':getInstance())),
+    erlang:put({This, 'YELLOW_LIGHT_GAME_STATE'}, (fun(Target_N65913) -> (erlang:get({Target_N65913, '$class'})):createGameState(Target_N65913, "YELLOW_LIGHT_GAME_STATE") end)('GameStateFactory':getInstance())),
+    erlang:put({This, 'RED_LIGHT_GAME_STATE'}, (fun(Target_N65978) -> (erlang:get({Target_N65978, '$class'})):createGameState(Target_N65978, "RED_LIGHT_GAME_STATE") end)('GameStateFactory':getInstance())),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,10 +40,10 @@ new() ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('RaceGameStateFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('RaceGameStateFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('RaceGameStateFactory', instance), 'RaceGameStateFactory':new());
+            erlang:put(allbinary_java:static_key('RaceGameStateFactory', instance), 'RaceGameStateFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('RaceGameStateFactory', instance)).
+        erlang:get(allbinary_java:static_key('RaceGameStateFactory', instance)).
 

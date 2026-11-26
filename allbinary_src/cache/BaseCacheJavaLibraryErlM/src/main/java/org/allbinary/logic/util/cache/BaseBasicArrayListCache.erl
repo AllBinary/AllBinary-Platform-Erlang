@@ -24,13 +24,13 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,7 +40,7 @@ new() ->
 
 log(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "S: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "S: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N65890) -> (erlang:get({Target_N65890, '$class'})):size(Target_N65890) end)(erlang:get({This, list}))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

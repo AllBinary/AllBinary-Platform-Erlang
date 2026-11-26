@@ -18,18 +18,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageStrings':new()),
+    erlang:put({?MODULE, instance}, 'ImageStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'PNG'}, "PNG"),
-    put({This, 'PNG_EXTENSION'}, ".png"),
+    erlang:put({This, 'PNG'}, "PNG"),
+    erlang:put({This, 'PNG_EXTENSION'}, ".png"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,5 +38,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageStrings', instance)).
+        erlang:get(allbinary_java:static_key('ImageStrings', instance)).
 

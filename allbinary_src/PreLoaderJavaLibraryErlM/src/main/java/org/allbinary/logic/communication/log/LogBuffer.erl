@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, logEntryVector, undefined),
     ok.
 
@@ -29,21 +29,21 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, logEntryVector}, 'BasicArrayListD':new()).
+        erlang:put({This, logEntryVector}, 'BasicArrayListD':new()).
 
 add(This, Log) ->
-        (get({get({This, logEntryVector}), '$class'})):add(get({This, logEntryVector}), Log).
+        (fun(Target_N65801) -> (erlang:get({Target_N65801, '$class'})):add(Target_N65801, Log) end)(erlang:get({This, logEntryVector})).
 
 logAll(This) ->
-        Size = (get({get({This, logEntryVector}), '$class'})):size(get({This, logEntryVector})),
+        Size = (fun(Target_N65895) -> (erlang:get({Target_N65895, '$class'})):size(Target_N65895) end)(erlang:get({This, logEntryVector})),
         lists:foreach(fun(Index) ->
-            Log = (get({get({This, logEntryVector}), '$class'})):get(get({This, logEntryVector}), Index),
-            (get({get({This, logUtil}), '$class'})):putL(get({This, logUtil}), Log)
+            Log = (fun(Target_N65948) -> (erlang:get({Target_N65948, '$class'})):get(Target_N65948, Index) end)(erlang:get({This, logEntryVector})),
+            (fun(Target_N66006) -> (erlang:get({Target_N66006, '$class'})):putL(Target_N66006, Log) end)(erlang:get({This, logUtil}))
         end, lists:seq(0, Size - 1)).
 

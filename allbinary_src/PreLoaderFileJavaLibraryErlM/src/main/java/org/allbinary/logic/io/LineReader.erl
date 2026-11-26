@@ -22,11 +22,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, fileName, undefined),
     allbinary_java:init_field(This, string, undefined),
-    put({This, index}, 0),
+    erlang:put({This, index}, 0),
     allbinary_java:init_field(This, idFile, undefined),
     allbinary_java:init_field(This, idData, undefined),
     ok.
@@ -35,7 +35,7 @@ init_fields(This) ->
 new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FileName),
     This.
 
@@ -43,12 +43,12 @@ new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
     init_fields(This),
         try
             Bytes = array:new(100000, {default, 0}),
-            put({This, fileName}, FileName),
-            put({This, idFile}, 'AbFileInputStream':new(FileName)),
-            (get({get({This, idFile}), '$class'})):read(get({This, idFile}), Bytes),
-            put({This, string}, allbinary_java:to_string(Bytes))
+            erlang:put({This, fileName}, FileName),
+            erlang:put({This, idFile}, 'AbFileInputStream':new(FileName)),
+            (fun(Target_N66075) -> (erlang:get({Target_N66075, '$class'})):read(Target_N66075, Bytes) end)(erlang:get({This, idFile})),
+            erlang:put({This, string}, allbinary_java:to_string(Bytes))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["File: ", FileName]), This, "LineReader", E),
+            (fun(Target_N66164) -> (erlang:get({Target_N66164, '$class'})):put(Target_N66164, allbinary_java:string_concat(["File: ", FileName]), This, "LineReader", E) end)(erlang:get({This, logUtil})),
             begin
                 ok
             end
@@ -57,7 +57,7 @@ new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
 hasNext(This) ->
         try
         try
-            NextIndex = (get({get({This, string}), '$class'})):indexOf(get({This, string}), get({'CommonSeps':getInstance(), 'NEW_LINE'}), get({This, index})),
+            NextIndex = (fun(Target_N66324) -> (erlang:get({Target_N66324, '$class'})):indexOf(Target_N66324, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'}), erlang:get({This, index})) end)(erlang:get({This, string})),
             case (NextIndex =:= (-1)) of
                 true ->
                 throw({'$return', false});
@@ -65,7 +65,7 @@ hasNext(This) ->
             end,
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "hasNext", E),
+            (fun(Target_N66454) -> (erlang:get({Target_N66454, '$class'})):put(Target_N66454, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "hasNext", E) end)(erlang:get({This, logUtil})),
             begin
                 ok
             end,
@@ -77,17 +77,17 @@ hasNext(This) ->
 next(This) ->
         try
         try
-            NextIndex = (get({get({This, string}), '$class'})):indexOf(get({This, string}), get({'CommonSeps':getInstance(), 'NEW_LINE'}), get({This, index})),
+            NextIndex = (fun(Target_N66598) -> (erlang:get({Target_N66598, '$class'})):indexOf(Target_N66598, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'}), erlang:get({This, index})) end)(erlang:get({This, string})),
             case (NextIndex =:= (-1)) of
                 true ->
                 erlang:error({'Exception', "next() should have been called first"});
                 false -> ok
             end,
-            Temp = string:slice(get({This, string}), get({This, index}), (NextIndex) - (get({This, index}))),
-            put({This, index}, (NextIndex + 1)),
+            Temp = string:slice(erlang:get({This, string}), erlang:get({This, index}), (NextIndex) - (erlang:get({This, index}))),
+            erlang:put({This, index}, (NextIndex + 1)),
             throw({'$return', Temp})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "next", E),
+            (fun(Target_N66853) -> (erlang:get({Target_N66853, '$class'})):put(Target_N66853, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "next", E) end)(erlang:get({This, logUtil})),
             begin
                 ok
             end,

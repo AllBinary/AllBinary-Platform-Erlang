@@ -33,40 +33,40 @@ init_fields(This) ->
 new(ImageArray, Dx, Dy, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ImageArray, Dx, Dy, AnimationBehavior),
     This.
 
 '$init'(This, ImageArray, Dx, Dy, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
         'ImageArrayAnimation':'$init'(This, ImageArray, AnimationBehavior),
         init_fields(This),
-        (get({This, '$class'})):init(This, Dx, Dy).
+        (erlang:get({This, '$class'})):init(This, Dx, Dy).
 
 % throws Exception
 init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        (get({This, '$class'})):setDx(This, Dx),
-        (get({This, '$class'})):setDy(This, Dy);
+        (erlang:get({This, '$class'})):setDx(This, Dx),
+        (erlang:get({This, '$class'})):setDy(This, Dy);
 init(This, Argument1, Argument2) ->
     'ImageArrayAnimation':init(This, Argument1, Argument2).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'ImageArrayAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy})));
+        'ImageArrayAnimation':paintXY(This, Graphics, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy})));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'ImageArrayAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 setDx(This, Dx) when is_integer(Dx) ->
-        put({This, dx}, Dx);
+        erlang:put({This, dx}, Dx);
 setDx(This, Argument1) ->
     'ImageArrayAnimation':setDx(This, Argument1).
 
 getDx(This) ->
-        get({This, dx}).
+        erlang:get({This, dx}).
 
 setDy(This, Dy) when is_integer(Dy) ->
-        put({This, dy}, Dy);
+        erlang:put({This, dy}, Dy);
 setDy(This, Argument1) ->
     'ImageArrayAnimation':setDy(This, Argument1).
 
 getDy(This) ->
-        get({This, dy}).
+        erlang:get({This, dy}).
 

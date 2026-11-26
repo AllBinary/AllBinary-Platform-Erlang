@@ -19,17 +19,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FileUnamedUtil':new()),
+    erlang:put({?MODULE, instance}, 'FileUnamedUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
+    erlang:put({This, commonSeps}, 'CommonSeps':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,11 +38,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FileUnamedUtil', instance)).
+        erlang:get(allbinary_java:static_key('FileUnamedUtil', instance)).
 
 process(This, String) when (is_list(String) orelse String =:= undefined) ->
-        put({local, simplifiedString}, string:lowercase(String)),
-        put({local, simplifiedString}, (get({get({local, simplifiedString}), '$class'})):replace(get({local, simplifiedString}), get({get({This, commonSeps}), 'SPACE'}), get({get({This, commonSeps}), 'UNDERSCORE'}))),
-        put({local, simplifiedString}, (get({get({local, simplifiedString}), '$class'})):replace(get({local, simplifiedString}), get({get({This, commonSeps}), 'DASH'}), get({get({This, commonSeps}), 'UNDERSCORE'}))),
-        get({local, simplifiedString}).
+        erlang:put({local, ?MODULE, 'N65775', simplifiedString}, string:lowercase(String)),
+        erlang:put({local, ?MODULE, 'N65775', simplifiedString}, (fun(Target_N65841) -> (erlang:get({Target_N65841, '$class'})):replace(Target_N65841, erlang:get({erlang:get({This, commonSeps}), 'SPACE'}), erlang:get({erlang:get({This, commonSeps}), 'UNDERSCORE'})) end)(erlang:get({local, ?MODULE, 'N65775', simplifiedString}))),
+        erlang:put({local, ?MODULE, 'N65775', simplifiedString}, (fun(Target_N65915) -> (erlang:get({Target_N65915, '$class'})):replace(Target_N65915, erlang:get({erlang:get({This, commonSeps}), 'DASH'}), erlang:get({erlang:get({This, commonSeps}), 'UNDERSCORE'})) end)(erlang:get({local, ?MODULE, 'N65775', simplifiedString}))),
+        erlang:get({local, ?MODULE, 'N65775', simplifiedString}).
 

@@ -7,17 +7,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MathUtil':new()),
+    erlang:put({?MODULE, instance}, 'MathUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'ACCURACY'}, 100),
+    erlang:put({This, 'ACCURACY'}, 100),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -26,17 +26,17 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MathUtil', instance)).
+        erlang:get(allbinary_java:static_key('MathUtil', instance)).
 
 getTotalDigits(This, Digits) when is_integer(Digits) ->
-        put({local, digits}, Digits),
-        put({local, total}, 0),
-        (fun Loop() -> case (get({local, digits}) > 0) of true ->
-            put({local, digits}, (get({local, digits}) div 10)),
-            put({local, total}, get({local, total}) + 1),
+        erlang:put({local, ?MODULE, 'N65707', digits}, Digits),
+        erlang:put({local, ?MODULE, 'N65707', total}, 0),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N65707', digits}) > 0) of true ->
+            erlang:put({local, ?MODULE, 'N65707', digits}, (erlang:get({local, ?MODULE, 'N65707', digits}) div 10)),
+            erlang:put({local, ?MODULE, 'N65707', total}, erlang:get({local, ?MODULE, 'N65707', total}) + 1),
             Loop();
         false -> ok end end)(),
-        get({local, total}).
+        erlang:get({local, ?MODULE, 'N65707', total}).
 
 sqrt(This, Value) when is_integer(Value) ->
         try
@@ -45,14 +45,14 @@ sqrt(This, Value) when is_integer(Value) ->
             throw({'$return', Value});
             false -> ok
         end,
-        put({local, accumulated}, (Value bsr 1)),
-        put({local, result}, (((get({local, accumulated}) + ((Value div get({local, accumulated}))))) bsr 1)),
+        erlang:put({local, ?MODULE, 'N65867', accumulated}, (Value bsr 1)),
+        erlang:put({local, ?MODULE, 'N65867', result}, (((erlang:get({local, ?MODULE, 'N65867', accumulated}) + ((Value div erlang:get({local, ?MODULE, 'N65867', accumulated}))))) bsr 1)),
         (fun Loop() ->
-            put({local, accumulated}, get({local, result})),
-            put({local, result}, (((get({local, accumulated}) + ((Value div get({local, accumulated}))))) bsr 1)),
-            case (get({local, accumulated}) > get({local, result})) of true -> Loop(); false -> ok end
+            erlang:put({local, ?MODULE, 'N65867', accumulated}, erlang:get({local, ?MODULE, 'N65867', result})),
+            erlang:put({local, ?MODULE, 'N65867', result}, (((erlang:get({local, ?MODULE, 'N65867', accumulated}) + ((Value div erlang:get({local, ?MODULE, 'N65867', accumulated}))))) bsr 1)),
+            case (erlang:get({local, ?MODULE, 'N65867', accumulated}) > erlang:get({local, ?MODULE, 'N65867', result})) of true -> Loop(); false -> ok end
         end)(),
-        get({local, accumulated})
+        erlang:get({local, ?MODULE, 'N65867', accumulated})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 sqrtd(This, X) when is_integer(X) ->
@@ -67,11 +67,11 @@ sqrtd(This, X) when is_integer(X) ->
             throw({'$return', (-1.0)});
             false -> ok
         end,
-        put({local, result}, float(X)),
+        erlang:put({local, ?MODULE, 'N66245', result}, float(X)),
         lists:foreach(fun(Index) ->
-            put({local, result}, (((get({local, result}) + ((float(X) / get({local, result}))))) / 2.0))
-        end, lists:seq(0, get({This, 'ACCURACY'}) - 1)),
-        get({local, result})
+            erlang:put({local, ?MODULE, 'N66245', result}, (((erlang:get({local, ?MODULE, 'N66245', result}) + ((float(X) / erlang:get({local, ?MODULE, 'N66245', result}))))) / 2.0))
+        end, lists:seq(0, erlang:get({This, 'ACCURACY'}) - 1)),
+        erlang:get({local, ?MODULE, 'N66245', result})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 abs(This, Value) when is_integer(Value) ->

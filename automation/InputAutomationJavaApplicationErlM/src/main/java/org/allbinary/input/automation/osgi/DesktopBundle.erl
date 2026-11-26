@@ -23,7 +23,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'DESKTOP_SYMBOLIC_NAME'}, "org.knopflerfish.bundle.desktop"),
+    erlang:put({?MODULE, 'DESKTOP_SYMBOLIC_NAME'}, "org.knopflerfish.bundle.desktop"),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,22 +43,22 @@ new() ->
         BundleContext = 'InputAutomationBundleActivator':getBundleContext(),
         case (BundleContext =/= undefined) of
             true ->
-            BundleArray = (get({BundleContext, '$class'})):getBundles(BundleContext),
+            BundleArray = (erlang:get({BundleContext, '$class'})):getBundles(BundleContext),
             lists:foreach(fun(Index) ->
                 Bundle = array:get(Index, BundleArray),
-                SymbolicName = (get({Bundle, '$class'})):getSymbolicName(Bundle),
-                case ((get({SymbolicName, '$class'})):compareTo(SymbolicName, get(allbinary_java:static_key('DesktopBundle', 'DESKTOP_SYMBOLIC_NAME'))) =:= 0) of
+                SymbolicName = (erlang:get({Bundle, '$class'})):getSymbolicName(Bundle),
+                case ((erlang:get({SymbolicName, '$class'})):compareTo(SymbolicName, erlang:get(allbinary_java:static_key('DesktopBundle', 'DESKTOP_SYMBOLIC_NAME'))) =:= 0) of
                     true ->
-                    put({This, bundle}, Bundle);
+                    erlang:put({This, bundle}, Bundle);
                     false -> ok
                 end
             end, lists:seq(0, array:size(BundleArray) - 1));
             false ->
             TextJDialog = 'BasicTextJDialog':new("BundlContext is Null"),
-            (get({TextJDialog, '$class'})):setVisible(TextJDialog, true)
+            (erlang:get({TextJDialog, '$class'})):setVisible(TextJDialog, true)
         end.
 
 % throws Exception
 start(This) ->
-        (get({get({This, bundle}), '$class'})):start(get({This, bundle})).
+        (fun(Target_N66267) -> (erlang:get({Target_N66267, '$class'})):start(Target_N66267) end)(erlang:get({This, bundle})).
 

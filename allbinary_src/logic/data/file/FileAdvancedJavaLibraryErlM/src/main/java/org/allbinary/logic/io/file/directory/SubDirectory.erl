@@ -23,21 +23,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'SubDirectory':new()),
+    erlang:put({?MODULE, instance}, 'SubDirectory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, directory}, 'Directory':getInstance()),
+    erlang:put({This, directory}, 'Directory':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SubDirectory', instance)).
+        erlang:get(allbinary_java:static_key('SubDirectory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,25 +46,25 @@ new() ->
         ok.
 
 search(This, SearchValue, File) when (is_list(SearchValue) orelse SearchValue =:= undefined) ->
-        (get({get({This, directory}), '$class'})):search(get({This, directory}), SearchValue, File, true);
+        (fun(Target_N66120) -> (erlang:get({Target_N66120, '$class'})):search(Target_N66120, SearchValue, File, true) end)(erlang:get({This, directory}));
 search(This, Level, File) when is_integer(Level) ->
-        (get({get({This, directory}), '$class'})):search(get({This, directory}), Level, File, true);
+        (fun(Target_N66237) -> (erlang:get({Target_N66237, '$class'})):search(Target_N66237, Level, File, true) end)(erlang:get({This, directory}));
 search(This, FileFilter, File) ->
-        (get({get({This, directory}), '$class'})):search(get({This, directory}), FileFilter, File, true).
+        (fun(Target_N65911) -> (erlang:get({Target_N65911, '$class'})):search(Target_N65911, FileFilter, File, true) end)(erlang:get({This, directory})).
 
 search(This, File) ->
-        (get({get({This, directory}), '$class'})):search(get({This, directory}), File, true).
+        (fun(Target_N66028) -> (erlang:get({Target_N66028, '$class'})):search(Target_N66028, File, true) end)(erlang:get({This, directory})).
 
 
 
 toString(Files) ->
         StringBuffer = 'StringMaker':new(),
-        NEW_LINE = get({'CommonSeps':getInstance(), 'NEW_LINE'}),
-        Size = (get({Files, '$class'})):size(Files),
+        NEW_LINE = erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'}),
+        Size = (erlang:get({Files, '$class'})):size(Files),
         lists:foreach(fun(Index) ->
-            File = (get({Files, '$class'})):get(Files, Index),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({File, '$class'})):getPath(File)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, NEW_LINE)
+            File = (erlang:get({Files, '$class'})):get(Files, Index),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({File, '$class'})):getPath(File)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, NEW_LINE)
         end, lists:seq(0, Size - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

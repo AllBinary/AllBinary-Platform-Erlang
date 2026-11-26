@@ -35,47 +35,47 @@ init_fields(This) ->
 new(HighScoresCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HighScoresCanvas),
     This.
 
 '$init'(This, HighScoresCanvas) ->
     'ARunnable':'$init'(This),
     init_fields(This),
-        put({This, highScoresCanvas}, HighScoresCanvas).
+        erlang:put({This, highScoresCanvas}, HighScoresCanvas).
 
 run(This) ->
         CommonStrings = 'CommonStrings':getInstance(),
         LogUtil = 'LogUtil':getInstance(),
-        HighScoresCanvas = get({This, highScoresCanvas}),
+        HighScoresCanvas = erlang:get({This, highScoresCanvas}),
         try
             IsHTML = 'J2MEUtil':isHTML(),
             case (not IsHTML) of
                 true ->
-                (fun Loop() -> case (not get({HighScoresCanvas, hasPainted})) of true ->
+                (fun Loop() -> case (not erlang:get({HighScoresCanvas, hasPainted})) of true ->
                     ok,
                     Loop();
                 false -> ok end end)(),
-                put({HighScoresCanvas, hasPainted}, false);
+                erlang:put({HighScoresCanvas, hasPainted}, false);
                 false -> ok
             end,
             StringMaker = 'StringMaker':new(),
             SystemWrapper = 'ABSystemWrapper':getInstance(),
-            CurrentTimeMillis = (get({SystemWrapper, '$class'})):currentTimeMillis(SystemWrapper),
-            (get({LogUtil, '$class'})):putF(LogUtil, (fun(Target_N66309) -> (get({Target_N66309, '$class'})):toString(Target_N66309) end)((fun(Target_N66316) -> (get({Target_N66316, '$class'})):appendlong(Target_N66316, CurrentTimeMillis) end)((get({StringMaker, '$class'})):append(StringMaker, "HighScoresCanvas - Request repaint to be sure: "))), This, get({CommonStrings, 'RUN'})),
-            (get({get({HighScoresCanvas, repaintBehavior}), '$class'})):onChangeRepaint(get({HighScoresCanvas, repaintBehavior}), HighScoresCanvas),
+            CurrentTimeMillis = (erlang:get({SystemWrapper, '$class'})):currentTimeMillis(SystemWrapper),
+            (erlang:get({LogUtil, '$class'})):putF(LogUtil, (fun(Target_N66309) -> (erlang:get({Target_N66309, '$class'})):toString(Target_N66309) end)((fun(Target_N66316) -> (erlang:get({Target_N66316, '$class'})):appendlong(Target_N66316, CurrentTimeMillis) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, "HighScoresCanvas - Request repaint to be sure: "))), This, erlang:get({CommonStrings, 'RUN'})),
+            (fun(Target_N66384) -> (erlang:get({Target_N66384, '$class'})):onChangeRepaint(Target_N66384, HighScoresCanvas) end)(erlang:get({HighScoresCanvas, repaintBehavior})),
             case (not IsHTML) of
                 true ->
-                (fun Loop() -> case (not get({HighScoresCanvas, hasPainted})) of true ->
+                (fun Loop() -> case (not erlang:get({HighScoresCanvas, hasPainted})) of true ->
                     ok,
                     Loop();
                 false -> ok end end)();
                 false -> ok
             end,
-            (get({StringMaker, '$class'})):delete(StringMaker, 0, (get({StringMaker, '$class'})):length(StringMaker)),
-            (get({LogUtil, '$class'})):putF(LogUtil, (fun(Target_N66535) -> (get({Target_N66535, '$class'})):toString(Target_N66535) end)((fun(Target_N66542) -> (get({Target_N66542, '$class'})):appendlong(Target_N66542, CurrentTimeMillis) end)((get({StringMaker, '$class'})):append(StringMaker, "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: "))), This, get({CommonStrings, 'RUN'})),
-            (get({HighScoresCanvas, '$class'})):executeUpdate(HighScoresCanvas)
+            (erlang:get({StringMaker, '$class'})):delete(StringMaker, 0, (erlang:get({StringMaker, '$class'})):length(StringMaker)),
+            (erlang:get({LogUtil, '$class'})):putF(LogUtil, (fun(Target_N66535) -> (erlang:get({Target_N66535, '$class'})):toString(Target_N66535) end)((fun(Target_N66542) -> (erlang:get({Target_N66542, '$class'})):appendlong(Target_N66542, CurrentTimeMillis) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: "))), This, erlang:get({CommonStrings, 'RUN'})),
+            (erlang:get({HighScoresCanvas, '$class'})):executeUpdate(HighScoresCanvas)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
+            (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}), E)
         end.
 

@@ -24,7 +24,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -33,7 +33,7 @@ new() ->
 
 
 getImage(This, GraphicsSurface2) ->
-        get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')).
+        erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')).
 
 getSurfaceWidth(This, GraphicsSurface2, Width) when is_integer(Width) ->
         Width.
@@ -63,5 +63,5 @@ setRGB(This, Argb, Offset, Scanlength, X, Y, Width, Height, Image) when (is_tupl
         ok.
 
 getData(This, Image) ->
-        get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'}).
+        erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'}).
 

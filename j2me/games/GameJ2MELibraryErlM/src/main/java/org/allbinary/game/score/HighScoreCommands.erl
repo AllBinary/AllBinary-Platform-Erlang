@@ -20,19 +20,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HighScoreCommands':new()),
+    erlang:put({?MODULE, instance}, 'HighScoreCommands':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'DISPLAY'}, 'Command':new("Scores", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'PERSONAL'}, 'Command':new("Personal", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({This, 'WORLD'}, 'Command':new("World", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'DISPLAY'}, 'Command':new("Scores", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'PERSONAL'}, 'Command':new("Personal", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({This, 'WORLD'}, 'Command':new("World", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,5 +41,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HighScoreCommands', instance)).
+        erlang:get(allbinary_java:static_key('HighScoreCommands', instance)).
 

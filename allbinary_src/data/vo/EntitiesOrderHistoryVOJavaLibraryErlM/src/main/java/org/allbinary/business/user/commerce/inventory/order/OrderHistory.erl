@@ -63,7 +63,7 @@ init_fields(This) ->
 new(BasketInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasketInterface),
     This.
 
@@ -74,162 +74,162 @@ new(BasketInterface) ->
 new(BasketInterface, OrderHistory) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasketInterface, OrderHistory),
     This.
 
 '$init'(This, BasketInterface, OrderHistory) ->
-        'Order':'$init'(This, (get({OrderHistory, '$class'})):getStoreName(OrderHistory), BasketInterface, (get({OrderHistory, '$class'})):getId(OrderHistory), (get({OrderHistory, '$class'})):getShippingMethod(OrderHistory), (get({OrderHistory, '$class'})):getSpecial(OrderHistory), (get({OrderHistory, '$class'})):getPaymentMethod(OrderHistory)),
+        'Order':'$init'(This, (erlang:get({OrderHistory, '$class'})):getStoreName(OrderHistory), BasketInterface, (erlang:get({OrderHistory, '$class'})):getId(OrderHistory), (erlang:get({OrderHistory, '$class'})):getShippingMethod(OrderHistory), (erlang:get({OrderHistory, '$class'})):getSpecial(OrderHistory), (erlang:get({OrderHistory, '$class'})):getPaymentMethod(OrderHistory)),
         init_fields(This),
-        put({This, userName}, (get({OrderHistory, '$class'})):getUserName(OrderHistory)),
-        put({This, shippingAddress}, (get({OrderHistory, '$class'})):getShippingAddress(OrderHistory)),
-        put({This, billingAddress}, (get({OrderHistory, '$class'})):getBillingAddress(OrderHistory)),
-        put({This, payment}, (get({OrderHistory, '$class'})):getPaymentInfo(OrderHistory)),
-        put({This, shipDate}, (get({OrderHistory, '$class'})):getShipDate(OrderHistory)),
-        put({This, orderDate}, (get({OrderHistory, '$class'})):getOrderDate(OrderHistory)),
-        put({This, transDate}, (get({OrderHistory, '$class'})):getTransDate(OrderHistory)),
-        put({This, cancelDate}, (get({OrderHistory, '$class'})):getCancelDate(OrderHistory)),
-        put({This, status}, (get({OrderHistory, '$class'})):getStatus(OrderHistory)),
-        put({This, subTotal}, (get({OrderHistory, '$class'})):getSubTotal(OrderHistory)),
-        put({This, shippingCost}, (get({OrderHistory, '$class'})):getShippingCost(OrderHistory)),
-        put({This, taxes}, (get({OrderHistory, '$class'})):getTaxes(OrderHistory)),
-        put({This, total}, (get({OrderHistory, '$class'})):getTotal(OrderHistory)),
-        'Order':setUserComments(This, (get({OrderHistory, '$class'})):getUserComments(OrderHistory)),
-        'Order':setUserCancelComments(This, (get({OrderHistory, '$class'})):getUserCancelComments(OrderHistory)),
-        'Order':setStoreComments(This, (get({OrderHistory, '$class'})):getStoreComments(OrderHistory)),
-        'Order':setStoreCancelComments(This, (get({OrderHistory, '$class'})):getStoreCancelComments(OrderHistory))
+        erlang:put({This, userName}, (erlang:get({OrderHistory, '$class'})):getUserName(OrderHistory)),
+        erlang:put({This, shippingAddress}, (erlang:get({OrderHistory, '$class'})):getShippingAddress(OrderHistory)),
+        erlang:put({This, billingAddress}, (erlang:get({OrderHistory, '$class'})):getBillingAddress(OrderHistory)),
+        erlang:put({This, payment}, (erlang:get({OrderHistory, '$class'})):getPaymentInfo(OrderHistory)),
+        erlang:put({This, shipDate}, (erlang:get({OrderHistory, '$class'})):getShipDate(OrderHistory)),
+        erlang:put({This, orderDate}, (erlang:get({OrderHistory, '$class'})):getOrderDate(OrderHistory)),
+        erlang:put({This, transDate}, (erlang:get({OrderHistory, '$class'})):getTransDate(OrderHistory)),
+        erlang:put({This, cancelDate}, (erlang:get({OrderHistory, '$class'})):getCancelDate(OrderHistory)),
+        erlang:put({This, status}, (erlang:get({OrderHistory, '$class'})):getStatus(OrderHistory)),
+        erlang:put({This, subTotal}, (erlang:get({OrderHistory, '$class'})):getSubTotal(OrderHistory)),
+        erlang:put({This, shippingCost}, (erlang:get({OrderHistory, '$class'})):getShippingCost(OrderHistory)),
+        erlang:put({This, taxes}, (erlang:get({OrderHistory, '$class'})):getTaxes(OrderHistory)),
+        erlang:put({This, total}, (erlang:get({OrderHistory, '$class'})):getTotal(OrderHistory)),
+        'Order':setUserComments(This, (erlang:get({OrderHistory, '$class'})):getUserComments(OrderHistory)),
+        'Order':setUserCancelComments(This, (erlang:get({OrderHistory, '$class'})):getUserCancelComments(OrderHistory)),
+        'Order':setStoreComments(This, (erlang:get({OrderHistory, '$class'})):getStoreComments(OrderHistory)),
+        'Order':setStoreCancelComments(This, (erlang:get({OrderHistory, '$class'})):getStoreCancelComments(OrderHistory))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userName}, Value);
+        erlang:put({This, userName}, Value);
 setUserName(This, Argument1) ->
     'Order':setUserName(This, Argument1).
 
 setDefaultShippingAddress(This, ShippingAddress) ->
-        put({This, shippingAddress}, ShippingAddress).
+        erlang:put({This, shippingAddress}, ShippingAddress).
 
 setBillingAddress(This, BillingAddress) ->
-        put({This, billingAddress}, BillingAddress).
+        erlang:put({This, billingAddress}, BillingAddress).
 
 setPaymentInfo(This, Payment) ->
-        put({This, payment}, Payment).
+        erlang:put({This, payment}, Payment).
 
 setShipDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, shipDate}, Value);
+        erlang:put({This, shipDate}, Value);
 setShipDate(This, Argument1) ->
     'Order':setShipDate(This, Argument1).
 
 setOrderDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, orderDate}, Value);
+        erlang:put({This, orderDate}, Value);
 setOrderDate(This, Argument1) ->
     'Order':setOrderDate(This, Argument1).
 
 setTransDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, transDate}, Value);
+        erlang:put({This, transDate}, Value);
 setTransDate(This, Argument1) ->
     'Order':setTransDate(This, Argument1).
 
 setCancelDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, cancelDate}, Value);
+        erlang:put({This, cancelDate}, Value);
 setCancelDate(This, Argument1) ->
     'Order':setCancelDate(This, Argument1).
 
 setStatus(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, status}, Value);
+        erlang:put({This, status}, Value);
 setStatus(This, Argument1) ->
     'Order':setStatus(This, Argument1).
 
 setSubTotal(This, Value) ->
-        put({This, subTotal}, Value).
+        erlang:put({This, subTotal}, Value).
 
 setShippingCost(This, Value) ->
-        put({This, shippingCost}, Value).
+        erlang:put({This, shippingCost}, Value).
 
 setTaxes(This, Value) ->
-        put({This, taxes}, Value).
+        erlang:put({This, taxes}, Value).
 
 setTotal(This, Value) ->
-        put({This, total}, Value).
+        erlang:put({This, total}, Value).
 
 getUserName(This) ->
-        get({This, userName}).
+        erlang:get({This, userName}).
 
 getShippingAddress(This) ->
-        get({This, shippingAddress}).
+        erlang:get({This, shippingAddress}).
 
 getBillingAddress(This) ->
-        get({This, billingAddress}).
+        erlang:get({This, billingAddress}).
 
 getPaymentInfo(This) ->
-        get({This, payment}).
+        erlang:get({This, payment}).
 
 getShipDate(This) ->
-        get({This, shipDate}).
+        erlang:get({This, shipDate}).
 
 getOrderDate(This) ->
-        get({This, orderDate}).
+        erlang:get({This, orderDate}).
 
 getTransDate(This) ->
-        get({This, transDate}).
+        erlang:get({This, transDate}).
 
 getCancelDate(This) ->
-        get({This, cancelDate}).
+        erlang:get({This, cancelDate}).
 
 getStatus(This) ->
-        get({This, status}).
+        erlang:get({This, status}).
 
 getSubTotal(This) ->
-        get({This, subTotal}).
+        erlang:get({This, subTotal}).
 
 getShippingCost(This) ->
-        get({This, shippingCost}).
+        erlang:get({This, shippingCost}).
 
 getTaxes(This) ->
-        get({This, taxes}).
+        erlang:get({This, taxes}).
 
 getTotal(This) ->
-        get({This, total}).
+        erlang:get({This, total}).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N71092) -> (get({Target_N71092, '$class'})):createHashMap(Target_N71092) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UserData', 'USERNAME')), get({This, userName})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'ORDERDATE')), get({This, orderDate})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATE')), get({This, shipDate})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'TRANSDATE')), get({This, transDate})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'CANCELDATE')), get({This, cancelDate})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'ORDERDATEFORMATTED')), (fun(Target_N71418) -> (get({Target_N71418, '$class'})):toString(Target_N71418) end)('Date':new((get({get({This, orderDate}), '$class'})):longValue(get({This, orderDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATEFORMATTED')), (fun(Target_N71518) -> (get({Target_N71518, '$class'})):toString(Target_N71518) end)('Date':new((get({get({This, shipDate}), '$class'})):longValue(get({This, shipDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'TRANSDATEFORMATTED')), (fun(Target_N71614) -> (get({Target_N71614, '$class'})):toString(Target_N71614) end)('Date':new((get({get({This, transDate}), '$class'})):longValue(get({This, transDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'CANCELDATEFORMATTED')), (fun(Target_N71710) -> (get({Target_N71710, '$class'})):toString(Target_N71710) end)('Date':new((get({get({This, cancelDate}), '$class'})):longValue(get({This, cancelDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'STATUS')), get({This, status})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'SUBTOTAL')), (get({get({This, subTotal}), '$class'})):toString(get({This, subTotal}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'TOTAL')), (get({get({This, total}), '$class'})):toString(get({This, total}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPINGCOST')), (get({get({This, shippingCost}), '$class'})):toString(get({This, shippingCost}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'TAX')), (get({get({This, taxes}), '$class'})):toString(get({This, taxes}))),
+        HashMap = (fun(Target_N71092) -> (erlang:get({Target_N71092, '$class'})):createHashMap(Target_N71092) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('UserData', 'USERNAME')), erlang:get({This, userName})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'ORDERDATE')), erlang:get({This, orderDate})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATE')), erlang:get({This, shipDate})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'TRANSDATE')), erlang:get({This, transDate})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'CANCELDATE')), erlang:get({This, cancelDate})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'ORDERDATEFORMATTED')), (fun(Target_N71418) -> (erlang:get({Target_N71418, '$class'})):toString(Target_N71418) end)('Date':new((fun(Target_N71438) -> (erlang:get({Target_N71438, '$class'})):longValue(Target_N71438) end)(erlang:get({This, orderDate}))))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATEFORMATTED')), (fun(Target_N71518) -> (erlang:get({Target_N71518, '$class'})):toString(Target_N71518) end)('Date':new((fun(Target_N71538) -> (erlang:get({Target_N71538, '$class'})):longValue(Target_N71538) end)(erlang:get({This, shipDate}))))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'TRANSDATEFORMATTED')), (fun(Target_N71614) -> (erlang:get({Target_N71614, '$class'})):toString(Target_N71614) end)('Date':new((fun(Target_N71634) -> (erlang:get({Target_N71634, '$class'})):longValue(Target_N71634) end)(erlang:get({This, transDate}))))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'CANCELDATEFORMATTED')), (fun(Target_N71710) -> (erlang:get({Target_N71710, '$class'})):toString(Target_N71710) end)('Date':new((fun(Target_N71730) -> (erlang:get({Target_N71730, '$class'})):longValue(Target_N71730) end)(erlang:get({This, cancelDate}))))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'STATUS')), erlang:get({This, status})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SUBTOTAL')), (fun(Target_N71856) -> (erlang:get({Target_N71856, '$class'})):toString(Target_N71856) end)(erlang:get({This, subTotal}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'TOTAL')), (fun(Target_N71914) -> (erlang:get({Target_N71914, '$class'})):toString(Target_N71914) end)(erlang:get({This, total}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SHIPPINGCOST')), (fun(Target_N71972) -> (erlang:get({Target_N71972, '$class'})):toString(Target_N71972) end)(erlang:get({This, shippingCost}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'TAX')), (fun(Target_N72030) -> (erlang:get({Target_N72030, '$class'})):toString(Target_N72030) end)(erlang:get({This, taxes}))),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        HashMap = (get({This, '$class'})):toHashMap(This),
-        KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        KeyArray = (get({KeySet, '$class'})):toArray(KeySet),
+        HashMap = (erlang:get({This, '$class'})):toHashMap(This),
+        KeySet = (erlang:get({HashMap, '$class'})):keySet(HashMap),
+        KeyArray = (erlang:get({KeySet, '$class'})):toArray(KeySet),
         Size = array:size(KeyArray),
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('OrderHistoryData', 'ORDERHISTORY'))),
-        (get({Node, '$class'})):appendChild(Node, 'Order':toXmlNode(This, Document)),
-        BillingAddressNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('BillingAddressData', 'BILLINGADDRESS'))),
-        (get({BillingAddressNode, '$class'})):appendChild(BillingAddressNode, (get({get({This, billingAddress}), '$class'})):toXmlNode(get({This, billingAddress}), Document)),
-        ShippingAddressNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('ShippingAddressData', 'SHIPPINGADDRESS'))),
-        (get({ShippingAddressNode, '$class'})):appendChild(ShippingAddressNode, (get({get({This, shippingAddress}), '$class'})):toXmlNode(get({This, shippingAddress}), Document)),
-        (get({Node, '$class'})):appendChild(Node, BillingAddressNode),
-        (get({Node, '$class'})):appendChild(Node, ShippingAddressNode),
-        (get({Node, '$class'})):appendChild(Node, (get({get({This, payment}), '$class'})):toXmlNode(get({This, payment}), Document)),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('OrderHistoryData', 'ORDERHISTORY'))),
+        (erlang:get({Node, '$class'})):appendChild(Node, 'Order':toXmlNode(This, Document)),
+        BillingAddressNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('BillingAddressData', 'BILLINGADDRESS'))),
+        (erlang:get({BillingAddressNode, '$class'})):appendChild(BillingAddressNode, (fun(Target_N72451) -> (erlang:get({Target_N72451, '$class'})):toXmlNode(Target_N72451, Document) end)(erlang:get({This, billingAddress}))),
+        ShippingAddressNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('ShippingAddressData', 'SHIPPINGADDRESS'))),
+        (erlang:get({ShippingAddressNode, '$class'})):appendChild(ShippingAddressNode, (fun(Target_N72566) -> (erlang:get({Target_N72566, '$class'})):toXmlNode(Target_N72566, Document) end)(erlang:get({This, shippingAddress}))),
+        (erlang:get({Node, '$class'})):appendChild(Node, BillingAddressNode),
+        (erlang:get({Node, '$class'})):appendChild(Node, ShippingAddressNode),
+        (erlang:get({Node, '$class'})):appendChild(Node, (fun(Target_N72681) -> (erlang:get({Target_N72681, '$class'})):toXmlNode(Target_N72681, Document) end)(erlang:get({This, payment}))),
         lists:foreach(fun(I) ->
             Name = array:get(I, KeyArray),
-            put({local, value}, (get({HashMap, '$class'})):get(HashMap, Name)),
-            put({local, value}, (fun(Target_N72862) -> (get({Target_N72862, '$class'})):getNonNull(Target_N72862, get({local, value})) end)('StringUtil':getInstance())),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})))
+            erlang:put({local, ?MODULE, 'N72086', value}, (erlang:get({HashMap, '$class'})):get(HashMap, Name)),
+            erlang:put({local, ?MODULE, 'N72086', value}, (fun(Target_N72862) -> (erlang:get({Target_N72862, '$class'})):getNonNull(Target_N72862, erlang:get({local, ?MODULE, 'N72086', value})) end)('StringUtil':getInstance())),
+            (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, erlang:get({local, ?MODULE, 'N72086', value})))
         end, lists:seq(0, Size - 1)),
         Node.
 

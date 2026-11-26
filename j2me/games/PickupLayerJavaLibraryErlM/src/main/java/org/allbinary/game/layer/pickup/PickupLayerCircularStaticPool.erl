@@ -23,7 +23,7 @@
     apply('AllBinaryLayerCircularPool', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'PickupLayerCircularStaticPool':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'PickupLayerCircularStaticPool':new()),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,13 +43,13 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('PickupLayerCircularStaticPool', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('PickupLayerCircularStaticPool', 'SINGLETON')).
 
 % throws Exception
 getInstanceXYZ(This, PickedUpLayerInterfaceFactoryInterface, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        PickupLayer = (get({This, '$class'})):getNextInstance(This),
-        (get({PickupLayer, '$class'})):initXYZ(PickupLayer, X, Y, Z),
-        (get({PickupLayer, '$class'})):init(PickupLayer, PickedUpLayerInterfaceFactoryInterface, (get({PickedUpLayerInterfaceFactoryInterface, '$class'})):getAnimationInterface(PickedUpLayerInterfaceFactoryInterface)),
+        PickupLayer = (erlang:get({This, '$class'})):getNextInstance(This),
+        (erlang:get({PickupLayer, '$class'})):initXYZ(PickupLayer, X, Y, Z),
+        (erlang:get({PickupLayer, '$class'})):init(PickupLayer, PickedUpLayerInterfaceFactoryInterface, (erlang:get({PickedUpLayerInterfaceFactoryInterface, '$class'})):getAnimationInterface(PickedUpLayerInterfaceFactoryInterface)),
         PickupLayer;
 getInstanceXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
     'AllBinaryLayerCircularPool':getInstanceXYZ(This, Argument1, Argument2, Argument3, Argument4).

@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GameSpeed':new()),
+    erlang:put({?MODULE, instance}, 'GameSpeed':new()),
     ok.
 
 init_fields(This) ->
@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,13 +36,13 @@ new() ->
 
 
 getSpeed(This) ->
-        SpeedGameConfiguration = get({'GameConfigurationCentral':getInstance(), 'SPEED'}),
-        ((((fun(Target_N65703) -> (get({Target_N65703, '$class'})):intValue(Target_N65703) end)((get({SpeedGameConfiguration, '$class'})):getMaxValue(SpeedGameConfiguration)) - (fun(Target_N65727) -> (get({Target_N65727, '$class'})):intValue(Target_N65727) end)((get({SpeedGameConfiguration, '$class'})):getValue(SpeedGameConfiguration))) + 1)).
+        SpeedGameConfiguration = erlang:get({'GameConfigurationCentral':getInstance(), 'SPEED'}),
+        ((((fun(Target_N65703) -> (erlang:get({Target_N65703, '$class'})):intValue(Target_N65703) end)((erlang:get({SpeedGameConfiguration, '$class'})):getMaxValue(SpeedGameConfiguration)) - (fun(Target_N65727) -> (erlang:get({Target_N65727, '$class'})):intValue(Target_N65727) end)((erlang:get({SpeedGameConfiguration, '$class'})):getValue(SpeedGameConfiguration))) + 1)).
 
 getDelay(This) ->
-        SpeedGameConfiguration = get({'GameConfigurationCentral':getInstance(), 'SPEED'}),
-        (19 * (((fun(Target_N65858) -> (get({Target_N65858, '$class'})):intValue(Target_N65858) end)((get({SpeedGameConfiguration, '$class'})):getMaxValue(SpeedGameConfiguration)) - (fun(Target_N65882) -> (get({Target_N65882, '$class'})):intValue(Target_N65882) end)((get({SpeedGameConfiguration, '$class'})):getValue(SpeedGameConfiguration))))).
+        SpeedGameConfiguration = erlang:get({'GameConfigurationCentral':getInstance(), 'SPEED'}),
+        (19 * (((fun(Target_N65858) -> (erlang:get({Target_N65858, '$class'})):intValue(Target_N65858) end)((erlang:get({SpeedGameConfiguration, '$class'})):getMaxValue(SpeedGameConfiguration)) - (fun(Target_N65882) -> (erlang:get({Target_N65882, '$class'})):intValue(Target_N65882) end)((erlang:get({SpeedGameConfiguration, '$class'})):getValue(SpeedGameConfiguration))))).
 
 getInstance() ->
-        get(allbinary_java:static_key('GameSpeed', instance)).
+        erlang:get(allbinary_java:static_key('GameSpeed', instance)).
 

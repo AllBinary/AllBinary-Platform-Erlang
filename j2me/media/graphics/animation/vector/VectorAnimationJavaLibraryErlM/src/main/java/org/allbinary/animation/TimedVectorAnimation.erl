@@ -25,14 +25,14 @@
     apply('VectorAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, timeElapsedHelper}, 'TimeDelayHelper':new(200)),
+    erlang:put({This, timeElapsedHelper}, 'TimeDelayHelper':new(200)),
     ok.
 
 
 new(CurrentPoints, BasicColor, AnimationBehavior) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CurrentPoints, BasicColor, AnimationBehavior),
     This.
 
@@ -41,7 +41,7 @@ new(CurrentPoints, BasicColor, AnimationBehavior) when (is_tuple(CurrentPoints) 
         init_fields(This).
 
 nextFrame(This) ->
-        case (get({get({This, timeElapsedHelper}), '$class'})):isTime(get({This, timeElapsedHelper}), get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) of
+        case (fun(Target_N65873) -> (erlang:get({Target_N65873, '$class'})):isTime(Target_N65873, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, timeElapsedHelper})) of
             true ->
             'VectorAnimation':nextFrame(This);
             false -> ok

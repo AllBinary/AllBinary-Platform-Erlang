@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ColorFillPaintableFactory':new()),
+    erlang:put({?MODULE, instance}, 'ColorFillPaintableFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,12 +39,12 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ColorFillPaintableFactory', instance)).
+        erlang:get(allbinary_java:static_key('ColorFillPaintableFactory', instance)).
 
 getInstance(This, BasicColor, ForThreedCanvas) when is_boolean(ForThreedCanvas) ->
         try
-        OperatingSystem = (fun(Target_N65813) -> (get({Target_N65813, '$class'})):getOperatingSystemInstance(Target_N65813) end)('OperatingSystemFactory':getInstance()),
-        case (get({OperatingSystem, '$class'})):isOverScan(OperatingSystem) of
+        OperatingSystem = (fun(Target_N65813) -> (erlang:get({Target_N65813, '$class'})):getOperatingSystemInstance(Target_N65813) end)('OperatingSystemFactory':getInstance()),
+        case (erlang:get({OperatingSystem, '$class'})):isOverScan(OperatingSystem) of
             true ->
             throw({'$return', 'OverScanColorFillPaintable':new(BasicColor)});
             false ->

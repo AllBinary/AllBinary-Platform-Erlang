@@ -25,45 +25,45 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, sep, undefined),
-    put({This, endSep}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, endSep}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(Sep) when (is_list(Sep) orelse Sep =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Sep),
     This.
 
 '$init'(This, Sep) when (is_list(Sep) orelse Sep =:= undefined) ->
     init_fields(This),
-        case ((fun(Target_N65837) -> (get({Target_N65837, '$class'})):compareTo(Target_N65837, Sep, get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)('TsUtil':getInstance()) =:= 0) of
+        case ((fun(Target_N65837) -> (erlang:get({Target_N65837, '$class'})):compareTo(Target_N65837, Sep, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)('TsUtil':getInstance()) =:= 0) of
             true ->
             erlang:error({'Exception', "Sep provided is not valid"});
             false -> ok
         end,
-        put({This, sep}, Sep).
+        erlang:put({This, sep}, Sep).
 
 setSep(This, Sep) when (is_list(Sep) orelse Sep =:= undefined) ->
-        put({This, sep}, Sep).
+        erlang:put({This, sep}, Sep).
 
 setEndSep(This, EndSep) when (is_list(EndSep) orelse EndSep =:= undefined) ->
-        put({This, endSep}, EndSep).
+        erlang:put({This, endSep}, EndSep).
 
 getInsideSep(This, String) when (is_list(String) orelse String =:= undefined) ->
         TokenList = 'BasicArrayListD':new(),
-        put({local, index}, 0),
+        erlang:put({local, ?MODULE, 'N66155', index}, 0),
         Size = string:length(String),
-        try (fun Loop() -> case (get({local, index}) < Size) of true ->
-            put({local, index}, (get({String, '$class'})):indexOf(String, get({This, sep}), get({local, index}))),
-            case (get({local, index}) =/= (-1)) of
+        try (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66155', index}) < Size) of true ->
+            erlang:put({local, ?MODULE, 'N66155', index}, (erlang:get({String, '$class'})):indexOf(String, erlang:get({This, sep}), erlang:get({local, ?MODULE, 'N66155', index}))),
+            case (erlang:get({local, ?MODULE, 'N66155', index}) =/= (-1)) of
                 true ->
-                End = (get({String, '$class'})):indexOf(String, get({This, endSep}), (get({local, index}) + string:length(get({This, sep})))),
+                End = (erlang:get({String, '$class'})):indexOf(String, erlang:get({This, endSep}), (erlang:get({local, ?MODULE, 'N66155', index}) + string:length(erlang:get({This, sep})))),
                 case (End =/= (-1)) of
                     true ->
-                    (get({TokenList, '$class'})):add(TokenList, string:slice(String, (get({local, index}) + string:length(get({This, sep}))), ((End - ((string:length(get({This, endSep})) - 1)))) - ((get({local, index}) + string:length(get({This, sep})))))),
-                    put({local, index}, (End + string:length(get({This, endSep}))));
+                    (erlang:get({TokenList, '$class'})):add(TokenList, string:slice(String, (erlang:get({local, ?MODULE, 'N66155', index}) + string:length(erlang:get({This, sep}))), ((End - ((string:length(erlang:get({This, endSep})) - 1)))) - ((erlang:get({local, ?MODULE, 'N66155', index}) + string:length(erlang:get({This, sep})))))),
+                    erlang:put({local, ?MODULE, 'N66155', index}, (End + string:length(erlang:get({This, endSep}))));
                     false ->
                     ok
                 end;
@@ -75,16 +75,16 @@ getInsideSep(This, String) when (is_list(String) orelse String =:= undefined) ->
         TokenList.
 
 getTokensFromString(This, String, TokenVector) when (is_list(String) orelse String =:= undefined) ->
-        put({local, index}, 0),
-        put({local, 'end'}, 0),
-        try (fun Loop() -> case (get({local, index}) < string:length(String)) of true ->
-            put({local, 'end'}, (get({String, '$class'})):indexOf(String, get({This, sep}), get({local, index}))),
-            case (get({local, 'end'}) =/= (-1)) of
+        erlang:put({local, ?MODULE, 'N66757', index}, 0),
+        erlang:put({local, ?MODULE, 'N66757', 'end'}, 0),
+        try (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66757', index}) < string:length(String)) of true ->
+            erlang:put({local, ?MODULE, 'N66757', 'end'}, (erlang:get({String, '$class'})):indexOf(String, erlang:get({This, sep}), erlang:get({local, ?MODULE, 'N66757', index}))),
+            case (erlang:get({local, ?MODULE, 'N66757', 'end'}) =/= (-1)) of
                 true ->
-                (get({TokenVector, '$class'})):add(TokenVector, string:slice(String, get({local, index}), (get({local, 'end'})) - (get({local, index})))),
-                put({local, index}, (get({local, 'end'}) + string:length(get({This, sep}))));
+                (erlang:get({TokenVector, '$class'})):add(TokenVector, string:slice(String, erlang:get({local, ?MODULE, 'N66757', index}), (erlang:get({local, ?MODULE, 'N66757', 'end'})) - (erlang:get({local, ?MODULE, 'N66757', index})))),
+                erlang:put({local, ?MODULE, 'N66757', index}, (erlang:get({local, ?MODULE, 'N66757', 'end'}) + string:length(erlang:get({This, sep}))));
                 false ->
-                (get({TokenVector, '$class'})):add(TokenVector, string:slice(String, get({local, index}), (string:length(String)) - (get({local, index})))),
+                (erlang:get({TokenVector, '$class'})):add(TokenVector, string:slice(String, erlang:get({local, ?MODULE, 'N66757', index}), (string:length(String)) - (erlang:get({local, ?MODULE, 'N66757', index})))),
                 throw('$break')
             end,
             Loop();
@@ -92,16 +92,16 @@ getTokensFromString(This, String, TokenVector) when (is_list(String) orelse Stri
         TokenVector.
 
 getTokens(This, StringVector) ->
-        TokenHashtable = (fun(Target_N67228) -> (get({Target_N67228, '$class'})):createHashtable(Target_N67228) end)('StdUtil':getInstance()),
-        put({local, string}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        put({local, 'end'}, 0),
-        Size = (get({StringVector, '$class'})):size(StringVector),
+        TokenHashtable = (fun(Target_N67228) -> (erlang:get({Target_N67228, '$class'})):createHashtable(Target_N67228) end)('StdUtil':getInstance()),
+        erlang:put({local, ?MODULE, 'N67209', string}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        erlang:put({local, ?MODULE, 'N67209', 'end'}, 0),
+        Size = (erlang:get({StringVector, '$class'})):size(StringVector),
         lists:foreach(fun(Index) ->
-            put({local, string}, array:get(Index, get({StringVector, objectArray}))),
-            put({local, 'end'}, allbinary_java:index_of(get({local, string}), get({This, sep}))),
-            case (get({local, 'end'}) >= 0) of
+            erlang:put({local, ?MODULE, 'N67209', string}, array:get(Index, erlang:get({StringVector, objectArray}))),
+            erlang:put({local, ?MODULE, 'N67209', 'end'}, allbinary_java:index_of(erlang:get({local, ?MODULE, 'N67209', string}), erlang:get({This, sep}))),
+            case (erlang:get({local, ?MODULE, 'N67209', 'end'}) >= 0) of
                 true ->
-                (get({TokenHashtable, '$class'})):put(TokenHashtable, string:slice(get({local, string}), 0, (get({local, 'end'})) - (0)), string:slice(get({local, string}), (get({local, 'end'}) + 1), (string:length(get({local, string}))) - ((get({local, 'end'}) + 1))));
+                (erlang:get({TokenHashtable, '$class'})):put(TokenHashtable, string:slice(erlang:get({local, ?MODULE, 'N67209', string}), 0, (erlang:get({local, ?MODULE, 'N67209', 'end'})) - (0)), string:slice(erlang:get({local, ?MODULE, 'N67209', string}), (erlang:get({local, ?MODULE, 'N67209', 'end'}) + 1), (string:length(erlang:get({local, ?MODULE, 'N67209', string}))) - ((erlang:get({local, ?MODULE, 'N67209', 'end'}) + 1))));
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),

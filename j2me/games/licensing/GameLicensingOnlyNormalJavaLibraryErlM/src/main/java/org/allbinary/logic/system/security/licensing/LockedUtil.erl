@@ -20,7 +20,7 @@
 -allbinary_implements(['LockedUtilInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'LockedUtil':new()),
+    erlang:put({?MODULE, instance}, 'LockedUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,7 +38,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LockedUtil', instance)).
+        erlang:get(allbinary_java:static_key('LockedUtil', instance)).
 
 isLocked(This) ->
         false.

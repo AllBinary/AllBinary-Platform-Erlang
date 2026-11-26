@@ -43,72 +43,72 @@
     apply('MIDlet', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_ALLBINARY_MIDLET'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'NULL_ALLBINARY_MIDLET'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'SET_DISPLAY'}, "setDisplay"),
-    put({This, 'SETTING_'}, "Setting: "),
-    put({This, '_DISPLAY_'}, " Display: "),
-    put({This, 'SETTING_NO_TITLE'}, "Setting: No Title, Display: "),
-    put({This, hashtable}, (fun(Target_N66613) -> (get({Target_N66613, '$class'})):createHashtable(Target_N66613) end)('StdUtil':getInstance())),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, 'SET_DISPLAY'}, "setDisplay"),
+    erlang:put({This, 'SETTING_'}, "Setting: "),
+    erlang:put({This, '_DISPLAY_'}, " Display: "),
+    erlang:put({This, 'SETTING_NO_TITLE'}, "Setting: No Title, Display: "),
+    erlang:put({This, hashtable}, (fun(Target_N66613) -> (erlang:get({Target_N66613, '$class'})):createHashtable(Target_N66613) end)('StdUtil':getInstance())),
     allbinary_java:init_field(This, midletDestroyed, false),
     ok.
 
 
 getNullInstance() ->
-        case (get(allbinary_java:static_key('AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET'), 'AllBinaryMidlet':new());
+            erlang:put(allbinary_java:static_key('AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET'), 'AllBinaryMidlet':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET')).
+        erlang:get(allbinary_java:static_key('AllBinaryMidlet', 'NULL_ALLBINARY_MIDLET')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'MIDlet':'$init'(This),
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, "AllBinaryMidlet::AllBinaryMidlet").
+        (fun(Target_N66708) -> (erlang:get({Target_N66708, '$class'})):putF(Target_N66708, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), This, "AllBinaryMidlet::AllBinaryMidlet") end)(erlang:get({This, logUtil})).
 
 setDisplay(This, NewDisplay) ->
-        put({local, title}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        case (NewDisplay =/= get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))) of
+        erlang:put({local, ?MODULE, 'N66771', title}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        case (NewDisplay =/= erlang:get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))) of
             true ->
-            put({local, title}, (get({NewDisplay, '$class'})):getTitle(NewDisplay)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66923) -> (get({Target_N66923, '$class'})):toString(Target_N66923) end)((fun(Target_N66930) -> (get({Target_N66930, '$class'})):append(Target_N66930, (fun(Target_N67014) -> (get({Target_N67014, '$class'})):toString(Target_N67014, NewDisplay) end)('StringUtil':getInstance())) end)((fun(Target_N66937) -> (get({Target_N66937, '$class'})):append(Target_N66937, get({This, '_DISPLAY_'})) end)((fun(Target_N66944) -> (get({Target_N66944, '$class'})):append(Target_N66944, get({local, title})) end)((fun(Target_N66951) -> (get({Target_N66951, '$class'})):append(Target_N66951, get({This, 'SETTING_'})) end)('StringMaker':new()))))), This, get({This, 'SET_DISPLAY'}));
+            erlang:put({local, ?MODULE, 'N66771', title}, (erlang:get({NewDisplay, '$class'})):getTitle(NewDisplay)),
+            (fun(Target_N66903) -> (erlang:get({Target_N66903, '$class'})):putF(Target_N66903, (fun(Target_N66923) -> (erlang:get({Target_N66923, '$class'})):toString(Target_N66923) end)((fun(Target_N66930) -> (erlang:get({Target_N66930, '$class'})):append(Target_N66930, (fun(Target_N67014) -> (erlang:get({Target_N67014, '$class'})):toString(Target_N67014, NewDisplay) end)('StringUtil':getInstance())) end)((fun(Target_N66937) -> (erlang:get({Target_N66937, '$class'})):append(Target_N66937, erlang:get({This, '_DISPLAY_'})) end)((fun(Target_N66944) -> (erlang:get({Target_N66944, '$class'})):append(Target_N66944, erlang:get({local, ?MODULE, 'N66771', title})) end)((fun(Target_N66951) -> (erlang:get({Target_N66951, '$class'})):append(Target_N66951, erlang:get({This, 'SETTING_'})) end)('StringMaker':new()))))), This, erlang:get({This, 'SET_DISPLAY'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        Display = (get({This, '$class'})):getDisplay(This),
-        (get({Display, '$class'})):setCurrent(Display, NewDisplay).
+        Display = (erlang:get({This, '$class'})):getDisplay(This),
+        (erlang:get({Display, '$class'})):setCurrent(Display, NewDisplay).
 
 getDisplay(This) ->
         'Display':getDisplay(This).
 
 getCurrentDisplayable(This) ->
-        (fun(Target_N67263) -> (get({Target_N67263, '$class'})):getCurrent(Target_N67263) end)('Display':getDisplay(This)).
+        (fun(Target_N67263) -> (erlang:get({Target_N67263, '$class'})):getCurrent(Target_N67263) end)('Display':getDisplay(This)).
 
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
-        put({This, midletDestroyed}, Destroyed);
+        erlang:put({This, midletDestroyed}, Destroyed);
 setDestroyed(This, Argument1) ->
     'MIDlet':setDestroyed(This, Argument1).
 
 isDestroyed(This) ->
-        get({This, midletDestroyed}).
+        erlang:get({This, midletDestroyed}).
 
 % throws MIDletStateChangeException
 startApp(This) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 pauseApp(This) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 destroyAppInRunnable(This, Unconditional, IsProgress) when is_boolean(Unconditional), is_boolean(IsProgress) ->
         ok;
@@ -118,29 +118,29 @@ destroyAppInRunnable(This, Argument1, Argument2) ->
 destroyApp(This, Unconditional) when is_boolean(Unconditional) ->
         METHOD_NAME = "AllBinaryMidlet::destroyApp",
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, METHOD_NAME),
+            (fun(Target_N67730) -> (erlang:get({Target_N67730, '$class'})):putF(Target_N67730, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, METHOD_NAME) end)(erlang:get({This, logUtil})),
             'PreLogUtil':put('Memory':getInfo(), This, METHOD_NAME),
-            (get({This, '$class'})):setDestroyed(This, true)
+            (erlang:get({This, '$class'})):setDestroyed(This, true)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E)
+            (fun(Target_N67870) -> (erlang:get({Target_N67870, '$class'})):put(Target_N67870, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E) end)(erlang:get({This, logUtil}))
         end;
 destroyApp(This, Argument1) ->
     'MIDlet':destroyApp(This, Argument1).
 
 % throws Exception
 setStartStateHashtable(This, Hashtable) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68035) -> (get({Target_N68035, '$class'})):toString(Target_N68035) end)((fun(Target_N68042) -> (get({Target_N68042, '$class'})):append(Target_N68042, (fun(Target_N68098) -> (get({Target_N68098, '$class'})):toString(Target_N68098, Hashtable) end)('StringUtil':getInstance())) end)((fun(Target_N68049) -> (get({Target_N68049, '$class'})):append(Target_N68049, get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, "setStartStateHashtable"),
-        put({This, hashtable}, Hashtable).
+        (fun(Target_N68015) -> (erlang:get({Target_N68015, '$class'})):putF(Target_N68015, (fun(Target_N68035) -> (erlang:get({Target_N68035, '$class'})):toString(Target_N68035) end)((fun(Target_N68042) -> (erlang:get({Target_N68042, '$class'})):append(Target_N68042, (fun(Target_N68098) -> (erlang:get({Target_N68098, '$class'})):toString(Target_N68098, Hashtable) end)('StringUtil':getInstance())) end)((fun(Target_N68049) -> (erlang:get({Target_N68049, '$class'})):append(Target_N68049, erlang:get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, "setStartStateHashtable") end)(erlang:get({This, logUtil})),
+        erlang:put({This, hashtable}, Hashtable).
 
 % throws Exception
 getStartStateHashtable(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68279) -> (get({Target_N68279, '$class'})):toString(Target_N68279) end)((fun(Target_N68286) -> (get({Target_N68286, '$class'})):append(Target_N68286, (fun(Target_N68342) -> (get({Target_N68342, '$class'})):toString(Target_N68342, get({This, hashtable})) end)('StringUtil':getInstance())) end)((fun(Target_N68293) -> (get({Target_N68293, '$class'})):append(Target_N68293, get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, "getStartStateHashtable"),
-        get({This, hashtable}).
+        (fun(Target_N68259) -> (erlang:get({Target_N68259, '$class'})):putF(Target_N68259, (fun(Target_N68279) -> (erlang:get({Target_N68279, '$class'})):toString(Target_N68279) end)((fun(Target_N68286) -> (erlang:get({Target_N68286, '$class'})):append(Target_N68286, (fun(Target_N68342) -> (erlang:get({Target_N68342, '$class'})):toString(Target_N68342, erlang:get({This, hashtable})) end)('StringUtil':getInstance())) end)((fun(Target_N68293) -> (erlang:get({Target_N68293, '$class'})):append(Target_N68293, erlang:get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, "getStartStateHashtable") end)(erlang:get({This, logUtil})),
+        erlang:get({This, hashtable}).
 
 % throws Exception
 getCurrentStateHashtable(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getStateHashtable"),
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
+        (fun(Target_N68471) -> (erlang:get({Target_N68471, '$class'})):putF(Target_N68471, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "getStateHashtable") end)(erlang:get({This, logUtil})),
+        erlang:get({'StdUtil':getInstance(), 'NULL_TABLE'}).
 
 commandAction(This, Command, Displayable) ->
         ok.

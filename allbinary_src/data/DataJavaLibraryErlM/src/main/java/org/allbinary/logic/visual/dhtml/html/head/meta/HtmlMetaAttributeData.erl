@@ -26,18 +26,18 @@ init_fields(This) ->
 new(Id, Value) when is_integer(Id), (is_list(Value) orelse Value =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Value),
     This.
 
 '$init'(This, Id, Value) when is_integer(Id), (is_list(Value) orelse Value =:= undefined) ->
     init_fields(This),
-        put({This, name}, Value),
-        put({This, id}, Id).
+        erlang:put({This, name}, Value),
+        erlang:put({This, id}, Id).
 
 equals(This, HtmlMetaAttributeData) ->
         try
-        case (get({HtmlMetaAttributeData, id}) =:= get({This, id})) of
+        case (erlang:get({HtmlMetaAttributeData, id}) =:= erlang:get({This, id})) of
             true ->
             throw({'$return', true});
             false ->
@@ -46,5 +46,5 @@ equals(This, HtmlMetaAttributeData) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toString(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

@@ -18,23 +18,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AuthorizationTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'AuthorizationTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NONE'}, 'AuthorizationType':new("None")),
-    put({This, 'VOICE'}, 'AuthorizationType':new("Voice")),
-    put({This, 'RETINAL'}, 'AuthorizationType':new("Retinal")),
-    put({This, 'IMAGE'}, 'AuthorizationType':new("Image")),
-    put({This, 'DNA'}, 'AuthorizationType':new("DNA")),
-    put({This, 'PRINT'}, 'AuthorizationType':new("Print")),
-    put({This, 'CHIP'}, 'AuthorizationType':new("Chip")),
+    erlang:put({This, 'NONE'}, 'AuthorizationType':new("None")),
+    erlang:put({This, 'VOICE'}, 'AuthorizationType':new("Voice")),
+    erlang:put({This, 'RETINAL'}, 'AuthorizationType':new("Retinal")),
+    erlang:put({This, 'IMAGE'}, 'AuthorizationType':new("Image")),
+    erlang:put({This, 'DNA'}, 'AuthorizationType':new("DNA")),
+    erlang:put({This, 'PRINT'}, 'AuthorizationType':new("Print")),
+    erlang:put({This, 'CHIP'}, 'AuthorizationType':new("Chip")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,5 +43,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AuthorizationTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('AuthorizationTypeFactory', instance)).
 

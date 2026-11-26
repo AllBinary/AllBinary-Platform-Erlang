@@ -38,35 +38,35 @@ init_fields(This) ->
 new(SelectedRTSLayersPlayerGameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SelectedRTSLayersPlayerGameInput),
     This.
 
 '$init'(This, SelectedRTSLayersPlayerGameInput) ->
     'Visitor':'$init'(This),
     init_fields(This),
-        put({This, selectedRTSLayersPlayerGameInput}, SelectedRTSLayersPlayerGameInput).
+        erlang:put({This, selectedRTSLayersPlayerGameInput}, SelectedRTSLayersPlayerGameInput).
 
 visit(This, AnyType) ->
         SelectedLayer = AnyType,
-        case ((SelectedLayer =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) andalso ((get({SelectedLayer, '$class'})):getType(SelectedLayer) =:= 'BuildingLayer':getStaticType())) of
+        case ((SelectedLayer =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) andalso ((erlang:get({SelectedLayer, '$class'})):getType(SelectedLayer) =:= 'BuildingLayer':getStaticType())) of
             true ->
             RtsGameLayer = SelectedLayer,
             AssignWaypointsUtil = 'AssignWaypointsUtil':getInstance(),
-            List = (get({get({This, selectedRTSLayersPlayerGameInput}), '$class'})):getSelectedBasicArrayList(get({This, selectedRTSLayersPlayerGameInput})),
-            put({local, currentRTSLayer}, undefined),
-            put({local, unitLayer}, undefined),
+            List = (fun(Target_N66253) -> (erlang:get({Target_N66253, '$class'})):getSelectedBasicArrayList(Target_N66253) end)(erlang:get({This, selectedRTSLayersPlayerGameInput})),
+            erlang:put({local, ?MODULE, 'N65990', currentRTSLayer}, undefined),
+            erlang:put({local, ?MODULE, 'N65990', unitLayer}, undefined),
             lists:foreach(fun(Index) ->
-                put({local, currentRTSLayer}, (get({List, '$class'})):get(List, Index)),
-                case ((get({get({local, currentRTSLayer}), '$class'})):getType(get({local, currentRTSLayer})) =:= 'UnitLayer':getStaticType()) of
+                erlang:put({local, ?MODULE, 'N65990', currentRTSLayer}, (erlang:get({List, '$class'})):get(List, Index)),
+                case ((fun(Target_N66413) -> (erlang:get({Target_N66413, '$class'})):getType(Target_N66413) end)(erlang:get({local, ?MODULE, 'N65990', currentRTSLayer})) =:= 'UnitLayer':getStaticType()) of
                     true ->
-                    put({local, unitLayer}, get({local, currentRTSLayer})),
-                    (get({get({local, unitLayer}), '$class'})):setParentLayer(get({local, unitLayer}), RtsGameLayer),
-                    (get({AssignWaypointsUtil, '$class'})):set(AssignWaypointsUtil, get({local, unitLayer}), RtsGameLayer);
+                    erlang:put({local, ?MODULE, 'N65990', unitLayer}, erlang:get({local, ?MODULE, 'N65990', currentRTSLayer})),
+                    (fun(Target_N66491) -> (erlang:get({Target_N66491, '$class'})):setParentLayer(Target_N66491, RtsGameLayer) end)(erlang:get({local, ?MODULE, 'N65990', unitLayer})),
+                    (erlang:get({AssignWaypointsUtil, '$class'})):set(AssignWaypointsUtil, erlang:get({local, ?MODULE, 'N65990', unitLayer}), RtsGameLayer);
                     false -> ok
                 end
-            end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1));
+            end, lists:seq(((erlang:get({List, '$class'})):size(List) - 1), 0, -1));
             false -> ok
         end,
-        get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
+        erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 

@@ -28,17 +28,17 @@
     apply('GeographicMapCellPositionBaseFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, hashtable}, (fun(Target_N65847) -> (get({Target_N65847, '$class'})):createHashtable(Target_N65847) end)('StdUtil':getInstance())),
+    erlang:put({?MODULE, hashtable}, (fun(Target_N65847) -> (erlang:get({Target_N65847, '$class'})):createHashtable(Target_N65847) end)('StdUtil':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,20 +51,20 @@ new() ->
 getInstance(This, GeographicMapInterface) ->
         try
         CommonStrings = 'CommonStrings':getInstance(),
-        AllBinaryTiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        put({local, geographicMapCellPositionFactoryCanBeNull}, (fun(Target_N66024) -> (get({Target_N66024, '$class'})):get(Target_N66024, (get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)) end)(get(allbinary_java:static_key('GeographicMapCellPositionFactory', hashtable)))),
-        case (get({local, geographicMapCellPositionFactoryCanBeNull}) =:= undefined) of
+        AllBinaryTiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        erlang:put({local, ?MODULE, 'N65905', geographicMapCellPositionFactoryCanBeNull}, (fun(Target_N66024) -> (erlang:get({Target_N66024, '$class'})):get(Target_N66024, (erlang:get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)) end)(erlang:get(allbinary_java:static_key('GeographicMapCellPositionFactory', hashtable)))),
+        case (erlang:get({local, ?MODULE, 'N65905', geographicMapCellPositionFactoryCanBeNull}) =:= undefined) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66276) -> (get({Target_N66276, '$class'})):toString(Target_N66276) end)((fun(Target_N66283) -> (get({Target_N66283, '$class'})):appendint(Target_N66283, trunc((fun(Target_N66319) -> (get({Target_N66319, '$class'})):intValue(Target_N66319) end)((get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)))) end)((fun(Target_N66290) -> (get({Target_N66290, '$class'})):append(Target_N66290, "Creating GeographicMapCellPositionFactory for TileLayer: ") end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'})),
-            put({local, geographicMapCellPositionFactoryCanBeNull}, 'BasicGeographicMapCellPositionFactory':new(GeographicMapInterface)),
-            (fun(Target_N66411) -> (get({Target_N66411, '$class'})):put(Target_N66411, (get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer), get({local, geographicMapCellPositionFactoryCanBeNull})) end)(get(allbinary_java:static_key('GeographicMapCellPositionFactory', hashtable))),
-            throw({'$return', get({local, geographicMapCellPositionFactoryCanBeNull})});
+            (fun(Target_N66256) -> (erlang:get({Target_N66256, '$class'})):putF(Target_N66256, (fun(Target_N66276) -> (erlang:get({Target_N66276, '$class'})):toString(Target_N66276) end)((fun(Target_N66283) -> (erlang:get({Target_N66283, '$class'})):appendint(Target_N66283, trunc((fun(Target_N66319) -> (erlang:get({Target_N66319, '$class'})):intValue(Target_N66319) end)((erlang:get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)))) end)((fun(Target_N66290) -> (erlang:get({Target_N66290, '$class'})):append(Target_N66290, "Creating GeographicMapCellPositionFactory for TileLayer: ") end)('StringMaker':new()))), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil})),
+            erlang:put({local, ?MODULE, 'N65905', geographicMapCellPositionFactoryCanBeNull}, 'BasicGeographicMapCellPositionFactory':new(GeographicMapInterface)),
+            (fun(Target_N66411) -> (erlang:get({Target_N66411, '$class'})):put(Target_N66411, (erlang:get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer), erlang:get({local, ?MODULE, 'N65905', geographicMapCellPositionFactoryCanBeNull})) end)(erlang:get(allbinary_java:static_key('GeographicMapCellPositionFactory', hashtable))),
+            throw({'$return', erlang:get({local, ?MODULE, 'N65905', geographicMapCellPositionFactoryCanBeNull})});
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66130) -> (get({Target_N66130, '$class'})):toString(Target_N66130) end)((fun(Target_N66137) -> (get({Target_N66137, '$class'})):appendint(Target_N66137, trunc((fun(Target_N66173) -> (get({Target_N66173, '$class'})):intValue(Target_N66173) end)((get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)))) end)((fun(Target_N66144) -> (get({Target_N66144, '$class'})):append(Target_N66144, "Reusing GeographicMapCellPositionFactory for TileLayer: ") end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'})),
-            throw({'$return', get({local, geographicMapCellPositionFactoryCanBeNull})})
+            (fun(Target_N66110) -> (erlang:get({Target_N66110, '$class'})):putF(Target_N66110, (fun(Target_N66130) -> (erlang:get({Target_N66130, '$class'})):toString(Target_N66130) end)((fun(Target_N66137) -> (erlang:get({Target_N66137, '$class'})):appendint(Target_N66137, trunc((fun(Target_N66173) -> (erlang:get({Target_N66173, '$class'})):intValue(Target_N66173) end)((erlang:get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)))) end)((fun(Target_N66144) -> (erlang:get({Target_N66144, '$class'})):append(Target_N66144, "Reusing GeographicMapCellPositionFactory for TileLayer: ") end)('StringMaker':new()))), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil})),
+            throw({'$return', erlang:get({local, ?MODULE, 'N65905', geographicMapCellPositionFactoryCanBeNull})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getHashtable() ->
-        get(allbinary_java:static_key('GeographicMapCellPositionFactory', hashtable)).
+        erlang:get(allbinary_java:static_key('GeographicMapCellPositionFactory', hashtable)).
 

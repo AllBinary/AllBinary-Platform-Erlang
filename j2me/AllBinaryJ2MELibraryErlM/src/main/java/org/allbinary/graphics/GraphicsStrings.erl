@@ -18,24 +18,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GraphicsStrings':new()),
+    erlang:put({?MODULE, instance}, 'GraphicsStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'ANIMATION'}, "animation"),
-    put({This, 'ANGLE'}, "angle"),
-    put({This, 'MOVEMENT_ANGLE'}, "movement_angle"),
-    put({This, 'ROTATION'}, "rotation"),
-    put({This, 'OPACITY'}, "opacity"),
-    put({This, 'HTML'}, "HTML"),
-    put({This, 'WIDTH'}, "width"),
-    put({This, 'HEIGHT'}, "height"),
+    erlang:put({This, 'ANIMATION'}, "animation"),
+    erlang:put({This, 'ANGLE'}, "angle"),
+    erlang:put({This, 'MOVEMENT_ANGLE'}, "movement_angle"),
+    erlang:put({This, 'ROTATION'}, "rotation"),
+    erlang:put({This, 'OPACITY'}, "opacity"),
+    erlang:put({This, 'HTML'}, "HTML"),
+    erlang:put({This, 'WIDTH'}, "width"),
+    erlang:put({This, 'HEIGHT'}, "height"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,5 +44,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GraphicsStrings', instance)).
+        erlang:get(allbinary_java:static_key('GraphicsStrings', instance)).
 

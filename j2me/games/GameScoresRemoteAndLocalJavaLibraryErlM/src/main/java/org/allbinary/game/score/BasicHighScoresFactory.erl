@@ -33,37 +33,37 @@
     apply('HighScoresBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, abeClientInformation, undefined),
     allbinary_java:init_field(This, softwareInformation, undefined),
-    put({This, highScoresArray}, array:new(2, {default, undefined})),
-    put({This, 'TOP'}, "Top"),
-    put({This, 'SCORES'}, "Scores"),
-    put({This, 'PERSONAL_HIGH_SCORES'}, "Personal Top Scores"),
-    put({This, 'WORLD_TOP_SCORES'}, "World Top Scores"),
-    put({This, 'FETCH'}, "fetchHighScores"),
+    erlang:put({This, highScoresArray}, array:new(2, {default, undefined})),
+    erlang:put({This, 'TOP'}, "Top"),
+    erlang:put({This, 'SCORES'}, "Scores"),
+    erlang:put({This, 'PERSONAL_HIGH_SCORES'}, "Personal Top Scores"),
+    erlang:put({This, 'WORLD_TOP_SCORES'}, "World Top Scores"),
+    erlang:put({This, 'FETCH'}, "fetchHighScores"),
     ok.
 
 
 new(AbeClientInformation, SoftwareInformation) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, SoftwareInformation),
     This.
 
 '$init'(This, AbeClientInformation, SoftwareInformation) ->
     'HighScoresBase':'$init'(This),
     init_fields(This),
-        put({This, abeClientInformation}, AbeClientInformation),
-        put({This, softwareInformation}, SoftwareInformation).
+        erlang:put({This, abeClientInformation}, AbeClientInformation),
+        erlang:put({This, softwareInformation}, SoftwareInformation).
 
 fetchHighScores(This, GameInfo, HighScoresResultsListener) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Getting Remote/Local HighScores", This, get({This, 'FETCH'})),
-        (get({This, '$class'})):fetchHighScoresPreload(This, GameInfo, HighScoresResultsListener, true).
+        (fun(Target_N66429) -> (erlang:get({Target_N66429, '$class'})):putF(Target_N66429, "Getting Remote/Local HighScores", This, erlang:get({This, 'FETCH'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):fetchHighScoresPreload(This, GameInfo, HighScoresResultsListener, true).
 
 fetchHighScoresPreload(This, GameInfo, HighScoresResultsListener, Preload) when is_boolean(Preload) ->
-        (fun(Target_N66587) -> (get({Target_N66587, '$class'})):runTask(Target_N66587, 'ARunnable':new() % Java anonymous class body: implement it as a module
+        (fun(Target_N66587) -> (erlang:get({Target_N66587, '$class'})):runTask(Target_N66587, 'ARunnable':new() % Java anonymous class body: implement it as a module
 %             ok % run
 ) end)('SecondaryThreadPool':getInstance());
 fetchHighScoresPreload(This, Argument1, Argument2, Argument3) ->

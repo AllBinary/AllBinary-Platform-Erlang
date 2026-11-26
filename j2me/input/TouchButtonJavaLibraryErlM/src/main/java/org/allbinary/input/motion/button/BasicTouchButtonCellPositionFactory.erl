@@ -22,8 +22,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, 'TOP_RIGHT', undefined),
     allbinary_java:init_field(This, 'TOP_LEFT', undefined),
     allbinary_java:init_field(This, 'SECOND_FROM_TOP_LEFT', undefined),
@@ -51,58 +51,58 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+        (fun(Target_N66527) -> (erlang:get({Target_N66527, '$class'})):putF(Target_N66527, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
         TouchButtonLocationHelper = 'TouchButtonLocationHelper':new(),
         CellPositionFactory = 'CellPositionFactory':getInstance(),
-        (get({CellPositionFactory, '$class'})):init(CellPositionFactory, (get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper), (get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper)),
-        put({This, 'TOP_LEFT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 0, 0)),
-        put({This, 'TOP_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), 0)),
-        put({This, 'BOTTOM_LEFT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 0, ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
-        put({This, 'BOTTOM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
-        put({This, 'BOTTOM_SECOND_FROM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 2), ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
-        put({This, 'SECOND_FROM_BOTTOM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
-        put({This, 'SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 2), ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
-        put({This, 'BOTTOM_SECOND_FROM_LEFT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 1, ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
-        put({This, 'SECOND_FROM_BOTTOM_LEFT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 0, ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
-        put({This, 'SECOND_FROM_BOTTOM_SECOND_FROM_LEFT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 1, ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
-        case ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) > 2) of
+        (erlang:get({CellPositionFactory, '$class'})):init(CellPositionFactory, (erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper), (erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper)),
+        erlang:put({This, 'TOP_LEFT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 0, 0)),
+        erlang:put({This, 'TOP_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), 0)),
+        erlang:put({This, 'BOTTOM_LEFT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 0, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
+        erlang:put({This, 'BOTTOM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
+        erlang:put({This, 'BOTTOM_SECOND_FROM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 2), ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
+        erlang:put({This, 'SECOND_FROM_BOTTOM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
+        erlang:put({This, 'SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 2), ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
+        erlang:put({This, 'BOTTOM_SECOND_FROM_LEFT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 1, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
+        erlang:put({This, 'SECOND_FROM_BOTTOM_LEFT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 0, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
+        erlang:put({This, 'SECOND_FROM_BOTTOM_SECOND_FROM_LEFT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 1, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
+        case ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) > 2) of
             true ->
-            put({This, 'SECOND_FROM_TOP_LEFT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 0, 1)),
-            put({This, 'SECOND_FROM_TOP_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), 1));
+            erlang:put({This, 'SECOND_FROM_TOP_LEFT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 0, 1)),
+            erlang:put({This, 'SECOND_FROM_TOP_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), 1));
             false ->
-            put({This, 'SECOND_FROM_TOP_LEFT'}, get({CellPositionFactory, 'NONE'})),
-            put({This, 'SECOND_FROM_TOP_RIGHT'}, get({CellPositionFactory, 'NONE'}))
+            erlang:put({This, 'SECOND_FROM_TOP_LEFT'}, erlang:get({CellPositionFactory, 'NONE'})),
+            erlang:put({This, 'SECOND_FROM_TOP_RIGHT'}, erlang:get({CellPositionFactory, 'NONE'}))
         end,
-        case ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) >= 4) of
+        case ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) >= 4) of
             true ->
-            put({This, 'THIRD_FROM_BOTTOM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 3))),
-            put({This, 'FOURTH_FROM_BOTTOM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 4))),
-            put({This, 'THIRD_FROM_BOTTOM_LEFT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 0, ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 3)));
+            erlang:put({This, 'THIRD_FROM_BOTTOM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 3))),
+            erlang:put({This, 'FOURTH_FROM_BOTTOM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 1), ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 4))),
+            erlang:put({This, 'THIRD_FROM_BOTTOM_LEFT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 0, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 3)));
             false ->
-            put({This, 'THIRD_FROM_BOTTOM_RIGHT'}, get({CellPositionFactory, 'NONE'})),
-            put({This, 'FOURTH_FROM_BOTTOM_RIGHT'}, get({CellPositionFactory, 'NONE'})),
-            put({This, 'THIRD_FROM_BOTTOM_LEFT'}, get({CellPositionFactory, 'NONE'}))
+            erlang:put({This, 'THIRD_FROM_BOTTOM_RIGHT'}, erlang:get({CellPositionFactory, 'NONE'})),
+            erlang:put({This, 'FOURTH_FROM_BOTTOM_RIGHT'}, erlang:get({CellPositionFactory, 'NONE'})),
+            erlang:put({This, 'THIRD_FROM_BOTTOM_LEFT'}, erlang:get({CellPositionFactory, 'NONE'}))
         end,
-        case ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) >= 4) of
+        case ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) >= 4) of
             true ->
-            put({This, 'SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 3), ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
-            put({This, 'SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 4), ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
-            put({This, 'BOTTOM_THIRD_FROM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 3), ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
-            put({This, 'BOTTOM_FOURTH_FROM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 4), ((get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
-            put({This, 'TOP_SECOND_FROM_LEFT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 1, 0)),
-            put({This, 'TOP_SECOND_FROM_RIGHT'}, (get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 2), 0));
+            erlang:put({This, 'SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 3), ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
+            erlang:put({This, 'SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 4), ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 2))),
+            erlang:put({This, 'BOTTOM_THIRD_FROM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 3), ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
+            erlang:put({This, 'BOTTOM_FOURTH_FROM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 4), ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalRows(TouchButtonLocationHelper) - 1))),
+            erlang:put({This, 'TOP_SECOND_FROM_LEFT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, 1, 0)),
+            erlang:put({This, 'TOP_SECOND_FROM_RIGHT'}, (erlang:get({CellPositionFactory, '$class'})):getInstanceColRow(CellPositionFactory, ((erlang:get({TouchButtonLocationHelper, '$class'})):getTotalColumns(TouchButtonLocationHelper) - 2), 0));
             false ->
-            put({This, 'SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT'}, get({CellPositionFactory, 'NONE'})),
-            put({This, 'SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT'}, get({CellPositionFactory, 'NONE'})),
-            put({This, 'BOTTOM_THIRD_FROM_RIGHT'}, get({CellPositionFactory, 'NONE'})),
-            put({This, 'BOTTOM_FOURTH_FROM_RIGHT'}, get({CellPositionFactory, 'NONE'})),
-            put({This, 'TOP_SECOND_FROM_LEFT'}, get({CellPositionFactory, 'NONE'})),
-            put({This, 'TOP_SECOND_FROM_RIGHT'}, get({CellPositionFactory, 'NONE'}))
+            erlang:put({This, 'SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT'}, erlang:get({CellPositionFactory, 'NONE'})),
+            erlang:put({This, 'SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT'}, erlang:get({CellPositionFactory, 'NONE'})),
+            erlang:put({This, 'BOTTOM_THIRD_FROM_RIGHT'}, erlang:get({CellPositionFactory, 'NONE'})),
+            erlang:put({This, 'BOTTOM_FOURTH_FROM_RIGHT'}, erlang:get({CellPositionFactory, 'NONE'})),
+            erlang:put({This, 'TOP_SECOND_FROM_LEFT'}, erlang:get({CellPositionFactory, 'NONE'})),
+            erlang:put({This, 'TOP_SECOND_FROM_RIGHT'}, erlang:get({CellPositionFactory, 'NONE'}))
         end.
 

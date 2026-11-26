@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,26 +36,26 @@ new() ->
         ok.
 
 getWidth(This) ->
-        ((fun(Target_N65703) -> (get({Target_N65703, '$class'})):intValue(Target_N65703) end)((get({This, '$class'})):getColumns(This)) * (fun(Target_N65722) -> (get({Target_N65722, '$class'})):intValue(Target_N65722) end)((fun(Target_N65729) -> (get({Target_N65729, '$class'})):getWidth(Target_N65729) end)((get({This, '$class'})):getImageUnifierCell(This)))).
+        ((fun(Target_N65703) -> (erlang:get({Target_N65703, '$class'})):intValue(Target_N65703) end)((erlang:get({This, '$class'})):getColumns(This)) * (fun(Target_N65722) -> (erlang:get({Target_N65722, '$class'})):intValue(Target_N65722) end)((fun(Target_N65729) -> (erlang:get({Target_N65729, '$class'})):getWidth(Target_N65729) end)((erlang:get({This, '$class'})):getImageUnifierCell(This)))).
 
 getHeight(This) ->
-        ((fun(Target_N65784) -> (get({Target_N65784, '$class'})):intValue(Target_N65784) end)((get({This, '$class'})):getRows(This)) * (fun(Target_N65803) -> (get({Target_N65803, '$class'})):intValue(Target_N65803) end)((fun(Target_N65810) -> (get({Target_N65810, '$class'})):getHeight(Target_N65810) end)((get({This, '$class'})):getImageUnifierCell(This)))).
+        ((fun(Target_N65784) -> (erlang:get({Target_N65784, '$class'})):intValue(Target_N65784) end)((erlang:get({This, '$class'})):getRows(This)) * (fun(Target_N65803) -> (erlang:get({Target_N65803, '$class'})):intValue(Target_N65803) end)((fun(Target_N65810) -> (erlang:get({Target_N65810, '$class'})):getHeight(Target_N65810) end)((erlang:get({This, '$class'})):getImageUnifierCell(This)))).
 
 getRows(This) ->
-        get({This, rows}).
+        erlang:get({This, rows}).
 
 setRows(This, Rows) ->
-        put({This, rows}, Rows).
+        erlang:put({This, rows}, Rows).
 
 getColumns(This) ->
-        get({This, columns}).
+        erlang:get({This, columns}).
 
 setColumns(This, Columns) ->
-        put({This, columns}, Columns).
+        erlang:put({This, columns}, Columns).
 
 getImageUnifierCell(This) ->
-        get({This, imageUnifierCell}).
+        erlang:get({This, imageUnifierCell}).
 
 setImageUnifierCell(This, ImageUnifierCell) ->
-        put({This, imageUnifierCell}, ImageUnifierCell).
+        erlang:put({This, imageUnifierCell}, ImageUnifierCell).
 

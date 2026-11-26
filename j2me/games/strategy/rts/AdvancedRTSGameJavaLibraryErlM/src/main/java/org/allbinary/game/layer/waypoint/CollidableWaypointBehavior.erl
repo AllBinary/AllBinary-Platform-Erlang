@@ -31,7 +31,7 @@ init_fields(This) ->
 new(Collidable) when is_boolean(Collidable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),
     This.
 

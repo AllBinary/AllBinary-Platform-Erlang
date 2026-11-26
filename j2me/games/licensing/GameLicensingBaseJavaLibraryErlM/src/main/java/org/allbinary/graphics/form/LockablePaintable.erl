@@ -27,7 +27,7 @@
     apply('ItemPaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, animation}, (fun(Target_N65768) -> (get({Target_N65768, '$class'})):getInstance(Target_N65768, 0) end)((fun(Target_N65775) -> (get({Target_N65775, '$class'})):get(Target_N65775, get({'LockedResources':getInstance(), 'LOCKED_DEMO_GAME_FEATURE_RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()))),
+    erlang:put({This, animation}, (fun(Target_N65768) -> (erlang:get({Target_N65768, '$class'})):getInstance(Target_N65768, 0) end)((fun(Target_N65775) -> (erlang:get({Target_N65775, '$class'})):get(Target_N65775, erlang:get({'LockedResources':getInstance(), 'LOCKED_DEMO_GAME_FEATURE_RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()))),
     allbinary_java:init_field(This, lockedIndex, 0),
     ok.
 
@@ -35,27 +35,27 @@ init_fields(This) ->
 new(LockedIndex) when is_integer(LockedIndex) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LockedIndex),
     This.
 
 '$init'(This, LockedIndex) when is_integer(LockedIndex) ->
     'ItemPaintable':'$init'(This),
     init_fields(This),
-        put({This, lockedIndex}, LockedIndex).
+        erlang:put({This, lockedIndex}, LockedIndex).
 
 paint(This, Graphics, CurrentIndex, X, Y) when is_integer(CurrentIndex), is_integer(X), is_integer(Y) ->
-        case ((fun(Target_N65971) -> (get({Target_N65971, '$class'})):isLocked(Target_N65971) end)('LockedUtil':getInstance()) andalso (CurrentIndex >= (get({This, '$class'})):getLockedIndex(This))) of
+        case ((fun(Target_N65971) -> (erlang:get({Target_N65971, '$class'})):isLocked(Target_N65971) end)('LockedUtil':getInstance()) andalso (CurrentIndex >= (erlang:get({This, '$class'})):getLockedIndex(This))) of
             true ->
-            (fun(Target_N66028) -> (get({Target_N66028, '$class'})):paintXY(Target_N66028, Graphics, X, Y) end)((get({This, '$class'})):getAnimation(This));
+            (fun(Target_N66028) -> (erlang:get({Target_N66028, '$class'})):paintXY(Target_N66028, Graphics, X, Y) end)((erlang:get({This, '$class'})):getAnimation(This));
             false -> ok
         end;
 paint(This, Argument1, Argument2, Argument3, Argument4) ->
     'ItemPaintable':paint(This, Argument1, Argument2, Argument3, Argument4).
 
 getLockedIndex(This) ->
-        get({This, lockedIndex}).
+        erlang:get({This, lockedIndex}).
 
 getAnimation(This) ->
-        get({This, animation}).
+        erlang:get({This, animation}).
 

@@ -34,46 +34,46 @@ init_fields(This) ->
 new(AnimationInterfaceArray, AnimationBehavior) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterfaceArray, AnimationBehavior),
     This.
 
 '$init'(This, AnimationInterfaceArray, AnimationBehavior) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
         'IndexedAnimation':'$init'(This, AnimationBehavior),
         init_fields(This),
-        put({This, animationInterfaceArray}, AnimationInterfaceArray).
+        erlang:put({This, animationInterfaceArray}, AnimationInterfaceArray).
 
 setFrame(This, FrameIndex) when is_integer(FrameIndex) ->
-        put({local, index}, array:size(get({This, animationInterfaceArray}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N65909) -> (get({Target_N65909, '$class'})):setFrame(Target_N65909, FrameIndex) end)(array:get(get({local, index}), get({This, animationInterfaceArray}))),
+        erlang:put({local, ?MODULE, 'N65890', index}, array:size(erlang:get({This, animationInterfaceArray}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N65890', index}, erlang:get({local, ?MODULE, 'N65890', index}) - 1), erlang:get({local, ?MODULE, 'N65890', index}) end >= 0) of true ->
+            (fun(Target_N65909) -> (erlang:get({Target_N65909, '$class'})):setFrame(Target_N65909, FrameIndex) end)(array:get(erlang:get({local, ?MODULE, 'N65890', index}), erlang:get({This, animationInterfaceArray}))),
             Loop();
         false -> ok end end)();
 setFrame(This, Argument1) ->
     'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        (fun(Target_N66080) -> (get({Target_N66080, '$class'})):getFrame(Target_N66080) end)(array:get(0, get({This, animationInterfaceArray}))).
+        (fun(Target_N66080) -> (erlang:get({Target_N66080, '$class'})):getFrame(Target_N66080) end)(array:get(0, erlang:get({This, animationInterfaceArray}))).
 
 % throws Exception
 getAnimationSize(This) ->
-        (fun(Target_N66148) -> (get({Target_N66148, '$class'})):getAnimationSize(Target_N66148) end)(array:get(0, get({This, animationInterfaceArray}))).
+        (fun(Target_N66148) -> (erlang:get({Target_N66148, '$class'})):getAnimationSize(Target_N66148) end)(array:get(0, erlang:get({This, animationInterfaceArray}))).
 
 getSize(This) ->
-        (fun(Target_N66227) -> (get({Target_N66227, '$class'})):getSize(Target_N66227) end)(array:get(0, get({This, animationInterfaceArray}))).
+        (fun(Target_N66227) -> (erlang:get({Target_N66227, '$class'})):getSize(Target_N66227) end)(array:get(0, erlang:get({This, animationInterfaceArray}))).
 
 previousFrame(This) ->
-        put({local, index}, array:size(get({This, animationInterfaceArray}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N66303) -> (get({Target_N66303, '$class'})):previousFrame(Target_N66303) end)(array:get(get({local, index}), get({This, animationInterfaceArray}))),
+        erlang:put({local, ?MODULE, 'N66284', index}, array:size(erlang:get({This, animationInterfaceArray}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66284', index}, erlang:get({local, ?MODULE, 'N66284', index}) - 1), erlang:get({local, ?MODULE, 'N66284', index}) end >= 0) of true ->
+            (fun(Target_N66303) -> (erlang:get({Target_N66303, '$class'})):previousFrame(Target_N66303) end)(array:get(erlang:get({local, ?MODULE, 'N66284', index}), erlang:get({This, animationInterfaceArray}))),
             Loop();
         false -> ok end end)().
 
 % throws Exception
 nextFrame(This) ->
-        put({local, index}, array:size(get({This, animationInterfaceArray}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N66448) -> (get({Target_N66448, '$class'})):nextFrame(Target_N66448) end)(array:get(get({local, index}), get({This, animationInterfaceArray}))),
+        erlang:put({local, ?MODULE, 'N66429', index}, array:size(erlang:get({This, animationInterfaceArray}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66429', index}, erlang:get({local, ?MODULE, 'N66429', index}) - 1), erlang:get({local, ?MODULE, 'N66429', index}) end >= 0) of true ->
+            (fun(Target_N66448) -> (erlang:get({Target_N66448, '$class'})):nextFrame(Target_N66448) end)(array:get(erlang:get({local, ?MODULE, 'N66429', index}), erlang:get({This, animationInterfaceArray}))),
             Loop();
         false -> ok end end)().
 
@@ -86,18 +86,18 @@ getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        put({local, index}, array:size(get({This, animationInterfaceArray}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N66726) -> (get({Target_N66726, '$class'})):paintXY(Target_N66726, Graphics, X, Y) end)(array:get(get({local, index}), get({This, animationInterfaceArray}))),
+        erlang:put({local, ?MODULE, 'N66707', index}, array:size(erlang:get({This, animationInterfaceArray}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66707', index}, erlang:get({local, ?MODULE, 'N66707', index}) - 1), erlang:get({local, ?MODULE, 'N66707', index}) end >= 0) of true ->
+            (fun(Target_N66726) -> (erlang:get({Target_N66726, '$class'})):paintXY(Target_N66726, Graphics, X, Y) end)(array:get(erlang:get({local, ?MODULE, 'N66707', index}), erlang:get({This, animationInterfaceArray}))),
             Loop();
         false -> ok end end)();
 paintXY(This, Argument1, Argument2, Argument3) ->
     'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        put({local, index}, array:size(get({This, animationInterfaceArray}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N66965) -> (get({Target_N66965, '$class'})):paintThreedXYZ(Target_N66965, Graphics, X, Y, Z) end)(array:get(get({local, index}), get({This, animationInterfaceArray}))),
+        erlang:put({local, ?MODULE, 'N66946', index}, array:size(erlang:get({This, animationInterfaceArray}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66946', index}, erlang:get({local, ?MODULE, 'N66946', index}) - 1), erlang:get({local, ?MODULE, 'N66946', index}) end >= 0) of true ->
+            (fun(Target_N66965) -> (erlang:get({Target_N66965, '$class'})):paintThreedXYZ(Target_N66965, Graphics, X, Y, Z) end)(array:get(erlang:get({local, ?MODULE, 'N66946', index}), erlang:get({This, animationInterfaceArray}))),
             Loop();
         false -> ok end end)();
 paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
@@ -105,17 +105,17 @@ paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
 
 % throws Exception
 set(This, Gl) ->
-        put({local, index}, array:size(get({This, animationInterfaceArray}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N67232) -> (get({Target_N67232, '$class'})):set(Target_N67232, Gl) end)(array:get(get({local, index}), get({This, animationInterfaceArray}))),
+        erlang:put({local, ?MODULE, 'N67213', index}, array:size(erlang:get({This, animationInterfaceArray}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N67213', index}, erlang:get({local, ?MODULE, 'N67213', index}) - 1), erlang:get({local, ?MODULE, 'N67213', index}) end >= 0) of true ->
+            (fun(Target_N67232) -> (erlang:get({Target_N67232, '$class'})):set(Target_N67232, Gl) end)(array:get(erlang:get({local, ?MODULE, 'N67213', index}), erlang:get({This, animationInterfaceArray}))),
             Loop();
         false -> ok end end)().
 
 getAnimationInterfaceArray(This) ->
-        get({This, animationInterfaceArray}).
+        erlang:get({This, animationInterfaceArray}).
 
 setAnimationInterfaceArray(This, AnimationInterfaceArray) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
-        put({This, animationInterfaceArray}, AnimationInterfaceArray);
+        erlang:put({This, animationInterfaceArray}, AnimationInterfaceArray);
 setAnimationInterfaceArray(This, Argument1) ->
     'IndexedAnimation':setAnimationInterfaceArray(This, Argument1).
 

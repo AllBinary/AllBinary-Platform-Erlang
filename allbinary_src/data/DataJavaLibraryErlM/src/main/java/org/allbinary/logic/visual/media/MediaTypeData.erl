@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MediaTypeData':new()),
+    erlang:put({?MODULE, instance}, 'MediaTypeData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'RESIZABLE_MEDIA'}, "RESIZABLE_MEDIA"),
-    put({This, 'NOT_RESIZABLE_MEDIA'}, "NOT_RESIZABLE_MEDIA"),
+    erlang:put({This, 'RESIZABLE_MEDIA'}, "RESIZABLE_MEDIA"),
+    erlang:put({This, 'NOT_RESIZABLE_MEDIA'}, "NOT_RESIZABLE_MEDIA"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MediaTypeData', instance)).
+        erlang:get(allbinary_java:static_key('MediaTypeData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

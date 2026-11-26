@@ -32,17 +32,17 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):initComponents(This).
+        (erlang:get({This, '$class'})):initComponents(This).
 
 initComponents(This) ->
-        put({This, jColorChooser1}, 'JColorChooser':new()),
-        (get({This, '$class'})):setLayout(This, 'BorderLayout':new()),
-        (get({This, '$class'})):add(This, get({This, jColorChooser1}), get(allbinary_java:static_key('BorderLayout', 'CENTER'))).
+        erlang:put({This, jColorChooser1}, 'JColorChooser':new()),
+        (erlang:get({This, '$class'})):setLayout(This, 'BorderLayout':new()),
+        (erlang:get({This, '$class'})):add(This, erlang:get({This, jColorChooser1}), erlang:get(allbinary_java:static_key('BorderLayout', 'CENTER'))).
 

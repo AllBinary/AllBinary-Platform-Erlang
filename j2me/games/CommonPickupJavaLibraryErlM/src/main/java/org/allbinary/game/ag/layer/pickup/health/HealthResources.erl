@@ -18,18 +18,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'HealthResources':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'HealthResources':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'RESOURCE'}, "health_drop_20_by_20.png"),
+    erlang:put({This, 'RESOURCE'}, "health_drop_20_by_20.png"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,5 +38,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('HealthResources', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('HealthResources', 'SINGLETON')).
 

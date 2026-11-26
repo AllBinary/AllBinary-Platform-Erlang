@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_COMBAT_BEHAVIOR'}, 'CombatBaseBehavior':new('DamageableBaseBehavior':getInstance(), 'DestroyableBaseBehavior':getInstance())),
+    erlang:put({?MODULE, 'NULL_COMBAT_BEHAVIOR'}, 'CombatBaseBehavior':new('DamageableBaseBehavior':getInstance(), 'DestroyableBaseBehavior':getInstance())),
     ok.
 
 init_fields(This) ->
@@ -33,24 +33,24 @@ init_fields(This) ->
 new(DamageableBaseBehavior, DestroyableBaseBehavior) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DamageableBaseBehavior, DestroyableBaseBehavior),
     This.
 
 '$init'(This, DamageableBaseBehavior, DestroyableBaseBehavior) ->
     init_fields(This),
-        put({This, damageableBaseBehavior}, DamageableBaseBehavior),
-        put({This, destroyableBaseBehavior}, DestroyableBaseBehavior).
+        erlang:put({This, damageableBaseBehavior}, DamageableBaseBehavior),
+        erlang:put({This, destroyableBaseBehavior}, DestroyableBaseBehavior).
 
 getDamageableBaseBehavior(This) ->
-        get({This, damageableBaseBehavior}).
+        erlang:get({This, damageableBaseBehavior}).
 
 getDestroyableBaseBehavior(This) ->
-        get({This, destroyableBaseBehavior}).
+        erlang:get({This, destroyableBaseBehavior}).
 
 isReadyForExplosion(This) ->
-        get({This, readyForExplosion}).
+        erlang:get({This, readyForExplosion}).
 
 setReadyForExplosion(This, ReadyForExplosion) when is_boolean(ReadyForExplosion) ->
-        put({This, readyForExplosion}, ReadyForExplosion).
+        erlang:put({This, readyForExplosion}, ReadyForExplosion).
 

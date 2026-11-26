@@ -35,8 +35,8 @@
 -allbinary_implements(['CategoryFactoryInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, transformInfoInterface, undefined),
     ok.
 
@@ -44,28 +44,28 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
     init_fields(This),
-        case (fun(Target_N66255) -> (get({Target_N66255, '$class'})):contains(Target_N66255, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66255) -> (erlang:get({Target_N66255, '$class'})):contains(Target_N66255, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)");
+            (fun(Target_N66314) -> (erlang:get({Target_N66314, '$class'})):putF(Target_N66314, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, transformInfoInterface}, TransformInfoInterface).
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface).
 
 getRootInstance(This) ->
         try
         try
-            CategoryPropertiesFactoryInterface = 'RootStoreThemeCategoryPropertiesFactory':new(get({This, transformInfoInterface})),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, 0)})
+            CategoryPropertiesFactoryInterface = 'RootStoreThemeCategoryPropertiesFactory':new(erlang:get({This, transformInfoInterface})),
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, 0)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66578) -> (get({Target_N66578, '$class'})):contains(Target_N66578, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66578) -> (erlang:get({Target_N66578, '$class'})):contains(Target_N66578, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getRootInstance()", E);
+                (fun(Target_N66637) -> (erlang:get({Target_N66637, '$class'})):put(Target_N66637, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getRootInstance()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -76,12 +76,12 @@ getRootInstance(This, CategoryAbPath) ->
         try
         try
             Level = 'CategoryUtil':getPathLevel(CategoryAbPath),
-            CategoryPropertiesFactoryInterface = 'RootStoreThemeCategoryPropertiesFactory':new(get({This, transformInfoInterface}), CategoryAbPath),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
+            CategoryPropertiesFactoryInterface = 'RootStoreThemeCategoryPropertiesFactory':new(erlang:get({This, transformInfoInterface}), CategoryAbPath),
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66964) -> (get({Target_N66964, '$class'})):contains(Target_N66964, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66964) -> (erlang:get({Target_N66964, '$class'})):contains(Target_N66964, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getRootInstance(String)", E);
+                (fun(Target_N67023) -> (erlang:get({Target_N67023, '$class'})):put(Target_N67023, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getRootInstance(String)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -91,14 +91,14 @@ getRootInstance(This, CategoryAbPath) ->
 getRootInstanceFromNode(This, Node) ->
         try
         try
-            CategoryPropertiesFactoryInterface = 'RootStoreThemeCategoryPropertiesFactory':new(get({This, transformInfoInterface}), Node),
-            CategoryPath = 'AbPath':new('CategoryUtil':getNameFromNode(Node), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            CategoryPropertiesFactoryInterface = 'RootStoreThemeCategoryPropertiesFactory':new(erlang:get({This, transformInfoInterface}), Node),
+            CategoryPath = 'AbPath':new('CategoryUtil':getNameFromNode(Node), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
             Level = 'CategoryUtil':getPathLevel(CategoryPath),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), Node, CategoryPropertiesFactoryInterface, Level)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), Node, CategoryPropertiesFactoryInterface, Level)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67471) -> (get({Target_N67471, '$class'})):contains(Target_N67471, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67471) -> (erlang:get({Target_N67471, '$class'})):contains(Target_N67471, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getRootInstance(node)", E);
+                (fun(Target_N67530) -> (erlang:get({Target_N67530, '$class'})):put(Target_N67530, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getRootInstance(node)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -109,11 +109,11 @@ getInstance(This, CategoryPath, Level) when (is_list(CategoryPath) orelse Catego
         try
         try
             CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(CategoryPath),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67812) -> (get({Target_N67812, '$class'})):contains(Target_N67812, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67812) -> (erlang:get({Target_N67812, '$class'})):contains(Target_N67812, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(String, int)", E);
+                (fun(Target_N67871) -> (erlang:get({Target_N67871, '$class'})):put(Target_N67871, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(String, int)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -123,11 +123,11 @@ getInstance(This, Node, Level) when is_integer(Level) ->
         try
         try
             CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(Node),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68554) -> (get({Target_N68554, '$class'})):contains(Target_N68554, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68554) -> (erlang:get({Target_N68554, '$class'})):contains(Target_N68554, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(Node, int)", E);
+                (fun(Target_N68613) -> (erlang:get({Target_N68613, '$class'})):put(Target_N68613, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(Node, int)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -140,11 +140,11 @@ getInstance__LString_2I(This, CategoryPath, Level) when (is_list(CategoryPath) o
         try
         try
             CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(CategoryPath),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67812) -> (get({Target_N67812, '$class'})):contains(Target_N67812, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67812) -> (erlang:get({Target_N67812, '$class'})):contains(Target_N67812, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(String, int)", E);
+                (fun(Target_N67871) -> (erlang:get({Target_N67871, '$class'})):put(Target_N67871, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(String, int)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -155,11 +155,11 @@ getInstance__LNode_2I(This, Node, Level) when is_integer(Level) ->
         try
         try
             CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(Node),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68554) -> (get({Target_N68554, '$class'})):contains(Target_N68554, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68554) -> (erlang:get({Target_N68554, '$class'})):contains(Target_N68554, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(Node, int)", E);
+                (fun(Target_N68613) -> (erlang:get({Target_N68613, '$class'})):put(Target_N68613, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(Node, int)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -170,11 +170,11 @@ getInstance__LHashMap_2I(This, CategoryPropertiesHashMap, Level) when is_integer
         try
         try
             CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(CategoryPropertiesHashMap),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N69288) -> (get({Target_N69288, '$class'})):contains(Target_N69288, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69288) -> (erlang:get({Target_N69288, '$class'})):contains(Target_N69288, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(HashMap)", E);
+                (fun(Target_N69347) -> (erlang:get({Target_N69347, '$class'})):put(Target_N69347, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(HashMap)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -185,11 +185,11 @@ getInstance(This, RootCategoryInterface, ParentCategoryInterface, CategoryPath) 
         try
         try
             CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(CategoryPath),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68178) -> (get({Target_N68178, '$class'})):contains(Target_N68178, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68178) -> (erlang:get({Target_N68178, '$class'})):contains(Target_N68178, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface , String, int)", E);
+                (fun(Target_N68237) -> (erlang:get({Target_N68237, '$class'})):put(Target_N68237, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface , String, int)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -199,11 +199,11 @@ getInstance(This, RootCategoryInterface, ParentCategoryInterface, Node) ->
         try
         try
             CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(Node),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68916) -> (get({Target_N68916, '$class'})):contains(Target_N68916, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68916) -> (erlang:get({Target_N68916, '$class'})):contains(Target_N68916, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface, Node, int)", E);
+                (fun(Target_N68975) -> (erlang:get({Target_N68975, '$class'})):put(Target_N68975, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface, Node, int)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -216,11 +216,11 @@ getInstance__LCategoryInterface_2LCategoryInterface_2LString_2(This, RootCategor
         try
         try
             CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(CategoryPath),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68178) -> (get({Target_N68178, '$class'})):contains(Target_N68178, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68178) -> (erlang:get({Target_N68178, '$class'})):contains(Target_N68178, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface , String, int)", E);
+                (fun(Target_N68237) -> (erlang:get({Target_N68237, '$class'})):put(Target_N68237, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface , String, int)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -231,11 +231,11 @@ getInstance__LCategoryInterface_2LCategoryInterface_2LNode_2(This, RootCategoryI
         try
         try
             CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(Node),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68916) -> (get({Target_N68916, '$class'})):contains(Target_N68916, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68916) -> (erlang:get({Target_N68916, '$class'})):contains(Target_N68916, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface, Node, int)", E);
+                (fun(Target_N68975) -> (erlang:get({Target_N68975, '$class'})):put(Target_N68975, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface, Node, int)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -246,11 +246,11 @@ getInstance__LCategoryInterface_2LCategoryInterface_2LHashMap_2(This, RootCatego
         try
         try
             CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(CategoryPropertiesHashMap),
-            throw({'$return', 'StoreThemeCategory':new(get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
+            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N69654) -> (get({Target_N69654, '$class'})):contains(Target_N69654, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69654) -> (erlang:get({Target_N69654, '$class'})):contains(Target_N69654, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface, HashMap)", E);
+                (fun(Target_N69713) -> (erlang:get({Target_N69713, '$class'})):put(Target_N69713, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface, HashMap)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})

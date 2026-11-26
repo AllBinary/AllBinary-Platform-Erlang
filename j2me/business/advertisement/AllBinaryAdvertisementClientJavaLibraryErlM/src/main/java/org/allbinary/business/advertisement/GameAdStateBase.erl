@@ -24,7 +24,7 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, adConfigurationP, undefined),
-    put({This, advertisementsP}, 'Advertisements':new()),
+    erlang:put({This, advertisementsP}, 'Advertisements':new()),
     allbinary_java:init_field(This, okayToShowAdsP, false),
     ok.
 
@@ -32,19 +32,19 @@ init_fields(This) ->
 new(AdConfiguration) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AdConfiguration),
     This.
 
 '$init'(This, AdConfiguration) ->
     init_fields(This),
-        put({This, adConfigurationP}, AdConfiguration).
+        erlang:put({This, adConfigurationP}, AdConfiguration).
 
 initViewArray(This, ViewArray) when (is_tuple(ViewArray) orelse ViewArray =:= undefined) ->
         ok.
 
 onStart(This, AnyType) ->
-        (get({This, '$class'})):init(This).
+        (erlang:get({This, '$class'})):init(This).
 
 init(This) ->
         ok.
@@ -62,7 +62,7 @@ hide(This) ->
         ok.
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 processAdState(This, GameState, GameType) ->
         ok.
@@ -89,19 +89,19 @@ isGameIsReady(This) ->
         false.
 
 getAdvertisements(This) ->
-        get({This, advertisementsP}).
+        erlang:get({This, advertisementsP}).
 
 getAdConfiguration(This) ->
-        get({This, adConfigurationP}).
+        erlang:get({This, adConfigurationP}).
 
 isOkayToShowPageAd(This) ->
         false.
 
 setOkayToShowAds(This, OkayToShowAds) when is_boolean(OkayToShowAds) ->
-        put({This, okayToShowAdsP}, OkayToShowAds).
+        erlang:put({This, okayToShowAdsP}, OkayToShowAds).
 
 isOkayToShowAds(This) ->
-        get({This, okayToShowAdsP}).
+        erlang:get({This, okayToShowAdsP}).
 
 isEnabled(This) ->
         false.

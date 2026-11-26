@@ -20,60 +20,60 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FREEBLISKET_PATH_GLOBALS':new()),
+    erlang:put({?MODULE, instance}, 'FREEBLISKET_PATH_GLOBALS':new()),
     ok.
 
 init_fields(This) ->
     allbinary_java:init_field(This, 'INSTALLPATH', undefined),
     allbinary_java:init_field(This, 'XSLPATH', undefined),
-    put({This, 'TEMPLATEPATH'}, allbinary_java:string_concat(["template", get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'STYLEPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([get({This, 'TEMPLATEPATH'}), "style"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'THEMEPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([get({This, 'STYLEPATH'}), "theme"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'DBINITPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'}), "db"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'LINEDATAPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'}), "lineData"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    erlang:put({This, 'TEMPLATEPATH'}, allbinary_java:string_concat(["template", erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    erlang:put({This, 'STYLEPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([erlang:get({This, 'TEMPLATEPATH'}), "style"]), erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    erlang:put({This, 'THEMEPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([erlang:get({This, 'STYLEPATH'}), "theme"]), erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    erlang:put({This, 'DBINITPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([erlang:get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'}), "db"]), erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})])),
+    erlang:put({This, 'LINEDATAPATH'}, allbinary_java:string_concat([allbinary_java:string_concat([erlang:get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'}), "lineData"]), erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})])),
     allbinary_java:init_field(This, 'CONFIGURATIONPATH', undefined),
     allbinary_java:init_field(This, 'USERCONFIGURATIONPATH', undefined),
     allbinary_java:init_field(This, 'CONTEXTCONFIGURATIONPATH', undefined),
-    put({This, 'LICENSEERRORPAGE'}, "LicensingError.jsp"),
-    put({This, 'ERRORPAGE'}, "Error.jsp"),
+    erlang:put({This, 'LICENSEERRORPAGE'}, "LicensingError.jsp"),
+    erlang:put({This, 'ERRORPAGE'}, "Error.jsp"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FREEBLISKET_PATH_GLOBALS', instance)).
+        erlang:get(allbinary_java:static_key('FREEBLISKET_PATH_GLOBALS', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "install"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, 'INSTALLPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "views"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, 'XSLPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "configuration"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, 'CONFIGURATIONPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'CONFIGURATIONPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "user"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, 'USERCONFIGURATIONPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'CONFIGURATIONPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "context"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, 'CONTEXTCONFIGURATIONPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "install"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        erlang:put({This, 'INSTALLPATH'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "views"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        erlang:put({This, 'XSLPATH'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'XSLPATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "configuration"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        erlang:put({This, 'CONFIGURATIONPATH'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'CONFIGURATIONPATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "user"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        erlang:put({This, 'USERCONFIGURATIONPATH'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'CONFIGURATIONPATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "context"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        erlang:put({This, 'CONTEXTCONFIGURATIONPATH'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)).
 

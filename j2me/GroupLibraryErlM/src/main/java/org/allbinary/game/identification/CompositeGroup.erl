@@ -24,40 +24,40 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, groupInterface, undefined),
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 new(GroupInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GroupInterface),
     This.
 
 '$init'(This, GroupInterface) ->
     init_fields(This),
-        put({This, groupInterface}, GroupInterface).
+        erlang:put({This, groupInterface}, GroupInterface).
 
 clear(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})).
+        (fun(Target_N65973) -> (erlang:get({Target_N65973, '$class'})):clear(Target_N65973) end)(erlang:get({This, list})).
 
 add(This, GroupInterface) ->
         CommonStrings = 'CommonStrings':getInstance(),
         GroupCommonFactory = 'GroupCommonFactory':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({GroupCommonFactory, 'ADDING_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({GroupInterface, '$class'})):toString(GroupInterface)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({GroupCommonFactory, 'TO_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66301) -> (get({Target_N66301, '$class'})):toString(Target_N66301, get({This, groupInterface})) end)('StringUtil':getInstance())),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({CommonStrings, 'ADD'})),
-        (get({get({This, list}), '$class'})):add(get({This, list}), GroupInterface).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({GroupCommonFactory, 'ADDING_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({GroupInterface, '$class'})):toString(GroupInterface)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({GroupCommonFactory, 'TO_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66301) -> (erlang:get({Target_N66301, '$class'})):toString(Target_N66301, erlang:get({This, groupInterface})) end)('StringUtil':getInstance())),
+        (fun(Target_N66345) -> (erlang:get({Target_N66345, '$class'})):putF(Target_N66345, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({CommonStrings, 'ADD'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N66406) -> (erlang:get({Target_N66406, '$class'})):add(Target_N66406, GroupInterface) end)(erlang:get({This, list})).
 
 isInGroup(This, GroupInterface) ->
         try
-        case (get({get({This, list}), '$class'})):contains(get({This, list}), GroupInterface) of
+        case (fun(Target_N66493) -> (erlang:get({Target_N66493, '$class'})):contains(Target_N66493, GroupInterface) end)(erlang:get({This, list})) of
             true ->
             throw({'$return', true});
             false ->
@@ -66,5 +66,5 @@ isInGroup(This, GroupInterface) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getGroup(This) ->
-        get({This, groupInterface}).
+        erlang:get({This, groupInterface}).
 

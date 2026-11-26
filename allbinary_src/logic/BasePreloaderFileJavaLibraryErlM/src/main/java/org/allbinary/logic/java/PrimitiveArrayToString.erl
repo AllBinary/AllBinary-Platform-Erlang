@@ -24,7 +24,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -35,7 +35,7 @@ new() ->
 toString(Floats) when (is_tuple(Floats) orelse Floats =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):appendfloat(StringBuffer, array:get(Index, Floats))
+            (erlang:get({StringBuffer, '$class'})):appendfloat(StringBuffer, array:get(Index, Floats))
         end, lists:seq(0, array:size(Floats) - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

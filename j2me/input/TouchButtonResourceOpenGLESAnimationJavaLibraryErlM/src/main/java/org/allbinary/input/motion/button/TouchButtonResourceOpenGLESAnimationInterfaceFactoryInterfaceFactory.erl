@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,7 +47,7 @@ init(This, Argument1) ->
 
 isFeature(This) ->
         try
-        case (fun(Target_N65844) -> (get({Target_N65844, '$class'})):isDefault(Target_N65844, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)('Features':getInstance()) of
+        case (fun(Target_N65844) -> (erlang:get({Target_N65844, '$class'})):isDefault(Target_N65844, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)('Features':getInstance()) of
             true ->
             throw({'$return', true});
             false ->

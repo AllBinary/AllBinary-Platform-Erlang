@@ -36,24 +36,24 @@ init_fields(This) ->
 new(Label, Img, Layout, AltText, BasicColor, AnimationArray, LayerInterfaceFactoryInterface) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined), (is_tuple(AnimationArray) orelse AnimationArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Img, Layout, AltText, BasicColor, AnimationArray, LayerInterfaceFactoryInterface),
     This.
 
 '$init'(This, Label, Img, Layout, AltText, BasicColor, AnimationArray, LayerInterfaceFactoryInterface) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined), (is_tuple(AnimationArray) orelse AnimationArray =:= undefined) ->
         'ABCustomImageItem':'$init'(This, Label, Img, Layout, AltText, BasicColor, 0),
         init_fields(This),
-        put({This, animationArray}, AnimationArray),
-        put({This, layerInterfaceFactoryInterface}, LayerInterfaceFactoryInterface).
+        erlang:put({This, animationArray}, AnimationArray),
+        erlang:put({This, layerInterfaceFactoryInterface}, LayerInterfaceFactoryInterface).
 
 getLayerInterfaceFactoryInterface(This) ->
-        get({This, layerInterfaceFactoryInterface}).
+        erlang:get({This, layerInterfaceFactoryInterface}).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         'ABCustomImageItem':paintXY(This, Graphics, X, Y),
-        put({local, index}, array:size(get({This, animationArray}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N66211) -> (get({Target_N66211, '$class'})):paintXY(Target_N66211, Graphics, X, Y) end)(array:get(get({local, index}), get({This, animationArray}))),
+        erlang:put({local, ?MODULE, 'N66150', index}, array:size(erlang:get({This, animationArray}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66150', index}, erlang:get({local, ?MODULE, 'N66150', index}) - 1), erlang:get({local, ?MODULE, 'N66150', index}) end >= 0) of true ->
+            (fun(Target_N66211) -> (erlang:get({Target_N66211, '$class'})):paintXY(Target_N66211, Graphics, X, Y) end)(array:get(erlang:get({local, ?MODULE, 'N66150', index}), erlang:get({This, animationArray}))),
             Loop();
         false -> ok end end)();
 paintXY(This, Argument1, Argument2, Argument3) ->

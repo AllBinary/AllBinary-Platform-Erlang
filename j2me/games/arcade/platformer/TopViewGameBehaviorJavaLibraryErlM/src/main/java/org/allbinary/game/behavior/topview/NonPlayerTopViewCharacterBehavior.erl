@@ -36,14 +36,14 @@
     apply('TopViewCharacterBehavior', Function, Arguments).
 
 init_fields(This) ->
-    put({This, geographicMapBehavior}, 'MultiGeographicMapBehavior':new()),
-    put({This, 'CLIFF'}, 'BasicTerrainInfo':new(get({'AngleFactory':getInstance(), 'DOWN'}))),
+    erlang:put({This, geographicMapBehavior}, 'MultiGeographicMapBehavior':new()),
+    erlang:put({This, 'CLIFF'}, 'BasicTerrainInfo':new(erlang:get({'AngleFactory':getInstance(), 'DOWN'}))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,27 +54,27 @@ new() ->
 
 % throws Exception
 terrainEvent(This, Layer, Direction, X, Y, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition) when is_integer(X), is_integer(Y), (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        MaxColumns = (fun(Target_N66212) -> (get({Target_N66212, '$class'})):getColumns(Target_N66212) end)((fun(Target_N66219) -> (get({Target_N66219, '$class'})):getAllBinaryTiledLayer(Target_N66219) end)(array:get(0, GeographicMapInterfaceArray))),
-        case (((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) > 0) andalso ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) < MaxColumns)) of
+        MaxColumns = (fun(Target_N66212) -> (erlang:get({Target_N66212, '$class'})):getColumns(Target_N66212) end)((fun(Target_N66219) -> (erlang:get({Target_N66219, '$class'})):getAllBinaryTiledLayer(Target_N66219) end)(array:get(0, GeographicMapInterfaceArray))),
+        case (((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) > 0) andalso ((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) < MaxColumns)) of
             true ->
-            put({local, nextTerrainGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-            GeographicMapCellPositionFactory = (fun(Target_N66384) -> (get({Target_N66384, '$class'})):getGeographicMapCellPositionFactory(Target_N66384) end)(array:get(0, GeographicMapInterfaceArray)),
-            case (Direction =:= get({'DirectionFactory':getInstance(), 'LEFT'})) of
+            erlang:put({local, ?MODULE, 'N66186', nextTerrainGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+            GeographicMapCellPositionFactory = (fun(Target_N66384) -> (erlang:get({Target_N66384, '$class'})):getGeographicMapCellPositionFactory(Target_N66384) end)(array:get(0, GeographicMapInterfaceArray)),
+            case (Direction =:= erlang:get({'DirectionFactory':getInstance(), 'LEFT'})) of
                 true ->
-                put({local, nextTerrainGeographicMapCellPosition}, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) - 1), (get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition)));
+                erlang:put({local, ?MODULE, 'N66186', nextTerrainGeographicMapCellPosition}, (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) - 1), (erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition)));
                 false ->
-                case (Direction =:= get({'DirectionFactory':getInstance(), 'RIGHT'})) of
+                case (Direction =:= erlang:get({'DirectionFactory':getInstance(), 'RIGHT'})) of
                 true ->
-                put({local, nextTerrainGeographicMapCellPosition}, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) + 1), (get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition)));
+                erlang:put({local, ?MODULE, 'N66186', nextTerrainGeographicMapCellPosition}, (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) + 1), (erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition)));
                 false -> ok
             end
             end,
-            (get({get({This, geographicMapBehavior}), '$class'})):getCellTypeAt(get({This, geographicMapBehavior}), GeographicMapInterfaceArray, GeographicMapCellTypeArray, get({local, nextTerrainGeographicMapCellPosition})),
-            HasSolidBlock = (get({This, '$class'})):hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray),
+            (fun(Target_N66677) -> (erlang:get({Target_N66677, '$class'})):getCellTypeAt(Target_N66677, GeographicMapInterfaceArray, GeographicMapCellTypeArray, erlang:get({local, ?MODULE, 'N66186', nextTerrainGeographicMapCellPosition})) end)(erlang:get({This, geographicMapBehavior})),
+            HasSolidBlock = (erlang:get({This, '$class'})):hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray),
             case (not HasSolidBlock) of
                 true ->
-                TerrainEvent = (fun(Target_N66823) -> (get({Target_N66823, '$class'})):getNext(Target_N66823, get({This, 'CLIFF'})) end)('TerrainEventCircularStaticPool':getInstance()),
-                (fun(Target_N66884) -> (get({Target_N66884, '$class'})):fireEvent(Target_N66884, TerrainEvent) end)('TerrainEventHandler':getInstance(Layer));
+                TerrainEvent = (fun(Target_N66823) -> (erlang:get({Target_N66823, '$class'})):getNext(Target_N66823, erlang:get({This, 'CLIFF'})) end)('TerrainEventCircularStaticPool':getInstance()),
+                (fun(Target_N66884) -> (erlang:get({Target_N66884, '$class'})):fireEvent(Target_N66884, TerrainEvent) end)('TerrainEventHandler':getInstance(Layer));
                 false -> ok
             end;
             false -> ok
@@ -83,7 +83,7 @@ terrainEvent(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argume
     'TopViewCharacterBehavior':terrainEvent(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 terrainMove(This, Layer, GeographicMapInterfaceArray, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
-        (get({Layer, '$class'})):moveDXY(Layer, X, Y);
+        (erlang:get({Layer, '$class'})):moveDXY(Layer, X, Y);
 terrainMove(This, Argument1, Argument2, Argument3, Argument4) ->
     'TopViewCharacterBehavior':terrainMove(This, Argument1, Argument2, Argument3, Argument4).
 

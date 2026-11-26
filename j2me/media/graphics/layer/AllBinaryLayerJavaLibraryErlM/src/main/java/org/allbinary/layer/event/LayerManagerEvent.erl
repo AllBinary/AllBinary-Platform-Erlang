@@ -26,7 +26,7 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, layerInterface}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    erlang:put({This, layerInterface}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     allbinary_java:init_field(This, crud, undefined),
     ok.
 
@@ -34,27 +34,27 @@ init_fields(This) ->
 new(LayerManager, Crud) when (is_list(Crud) orelse Crud =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayerManager, Crud),
     This.
 
 '$init'(This, LayerManager, Crud) when (is_list(Crud) orelse Crud =:= undefined) ->
         'AllBinaryEventObject':'$init'(This, LayerManager),
         init_fields(This),
-        put({This, crud}, Crud).
+        erlang:put({This, crud}, Crud).
 
 getLayerInterface(This) ->
-        get({This, layerInterface}).
+        erlang:get({This, layerInterface}).
 
 setLayerInterface(This, LayerInterface) ->
-        put({This, layerInterface}, LayerInterface).
+        erlang:put({This, layerInterface}, LayerInterface).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "LayerManagerEvent: \n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "LayerInterface: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66139) -> (get({Target_N66139, '$class'})):toString(Target_N66139) end)((get({This, '$class'})):getLayerInterface(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\nCRUD: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, crud})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "LayerManagerEvent: \n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "LayerInterface: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66139) -> (erlang:get({Target_N66139, '$class'})):toString(Target_N66139) end)((erlang:get({This, '$class'})):getLayerInterface(This))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\nCRUD: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, crud})),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

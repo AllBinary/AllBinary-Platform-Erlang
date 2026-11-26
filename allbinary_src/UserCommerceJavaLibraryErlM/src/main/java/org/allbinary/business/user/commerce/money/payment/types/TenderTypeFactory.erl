@@ -18,19 +18,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TenderTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'TenderTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'CREDITCARD'}, 'TenderType':new("Credit Card")),
-    put({This, 'CHECK'}, 'TenderType':new("Check")),
-    put({This, 'ACH'}, 'TenderType':new("Ach")),
+    erlang:put({This, 'CREDITCARD'}, 'TenderType':new("Credit Card")),
+    erlang:put({This, 'CHECK'}, 'TenderType':new("Check")),
+    erlang:put({This, 'ACH'}, 'TenderType':new("Ach")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TenderTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('TenderTypeFactory', instance)).
 

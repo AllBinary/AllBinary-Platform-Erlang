@@ -41,20 +41,20 @@ init_fields(This) ->
 new(StoreFrontInterface, PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface, PropertiesHashMap, PageContext),
     This.
 
 '$init'(This, StoreFrontInterface, PropertiesHashMap, PageContext) ->
         'AbContext':'$init'(This, PropertiesHashMap, PageContext),
         init_fields(This),
-        put({This, storeFrontInterface}, StoreFrontInterface).
+        erlang:put({This, storeFrontInterface}, StoreFrontInterface).
 
 getStoreName(This) ->
-        (get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface})).
+        (fun(Target_N66103) -> (erlang:get({Target_N66103, '$class'})):getName(Target_N66103) end)(erlang:get({This, storeFrontInterface})).
 
 log(This) ->
-        get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}).
+        erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'}).
 
 override(This, HashMap) ->
         ok.
@@ -91,7 +91,7 @@ getDataFile(This) ->
 
 % throws Exception
 getDataDocument(This) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         ok;

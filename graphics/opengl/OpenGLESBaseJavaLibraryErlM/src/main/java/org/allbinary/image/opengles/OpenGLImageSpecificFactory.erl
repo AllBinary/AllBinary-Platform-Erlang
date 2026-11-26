@@ -21,18 +21,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLImageSpecificFactory':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLImageSpecificFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, imageFactory}, get(allbinary_java:static_key('OpenGLImageFactory', 'NULL_OPENGL_IMAGE_FACTORY'))),
-    put({This, updating}, false),
+    erlang:put({This, imageFactory}, erlang:get(allbinary_java:static_key('OpenGLImageFactory', 'NULL_OPENGL_IMAGE_FACTORY'))),
+    erlang:put({This, updating}, false),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,12 +41,12 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLImageSpecificFactory', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLImageSpecificFactory', instance)).
 
 setImageFactory(This, ImageFactory) ->
-        put({This, imageFactory}, ImageFactory),
-        'PreLogUtil':put((fun(Target_N65918) -> (get({Target_N65918, '$class'})):toString(Target_N65918) end)((fun(Target_N65925) -> (get({Target_N65925, '$class'})):append(Target_N65925, (fun(Target_N65961) -> (get({Target_N65961, '$class'})):toString(Target_N65961, get({This, imageFactory})) end)('StringUtil':getInstance())) end)((fun(Target_N65932) -> (get({Target_N65932, '$class'})):append(Target_N65932, "Selected Image Factory: ") end)('StringMaker':new()))), This, "setImageFactory").
+        erlang:put({This, imageFactory}, ImageFactory),
+        'PreLogUtil':put((fun(Target_N65918) -> (erlang:get({Target_N65918, '$class'})):toString(Target_N65918) end)((fun(Target_N65925) -> (erlang:get({Target_N65925, '$class'})):append(Target_N65925, (fun(Target_N65961) -> (erlang:get({Target_N65961, '$class'})):toString(Target_N65961, erlang:get({This, imageFactory})) end)('StringUtil':getInstance())) end)((fun(Target_N65932) -> (erlang:get({Target_N65932, '$class'})):append(Target_N65932, "Selected Image Factory: ") end)('StringMaker':new()))), This, "setImageFactory").
 
 getImageFactory(This) ->
-        get({This, imageFactory}).
+        erlang:get({This, imageFactory}).
 

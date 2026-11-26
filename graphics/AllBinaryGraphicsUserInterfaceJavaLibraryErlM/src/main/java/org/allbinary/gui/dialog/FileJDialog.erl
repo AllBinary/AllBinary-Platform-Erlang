@@ -33,7 +33,7 @@
     apply('JDialog', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, finishedListenerInterface, undefined),
     allbinary_java:init_field(This, jFileChooser1, undefined),
     ok.
@@ -42,57 +42,57 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
         'JDialog':'$init'(This),
         init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        (fun(Target_N65958) -> (get({Target_N65958, '$class'})):setMultiSelectionEnabled(Target_N65958, true) end)((get({This, '$class'})):getJFileChooser1(This)).
+        (erlang:get({This, '$class'})):initComponents(This),
+        (fun(Target_N65958) -> (erlang:get({Target_N65958, '$class'})):setMultiSelectionEnabled(Target_N65958, true) end)((erlang:get({This, '$class'})):getJFileChooser1(This)).
 
 new(Parent, Modal) when is_boolean(Modal) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Parent, Modal),
     This.
 
 '$init'(This, Parent, Modal) when is_boolean(Modal) ->
         'JDialog':'$init'(This, Parent, Modal),
         init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        (fun(Target_N66053) -> (get({Target_N66053, '$class'})):setMultiSelectionEnabled(Target_N66053, true) end)((get({This, '$class'})):getJFileChooser1(This)).
+        (erlang:get({This, '$class'})):initComponents(This),
+        (fun(Target_N66053) -> (erlang:get({Target_N66053, '$class'})):setMultiSelectionEnabled(Target_N66053, true) end)((erlang:get({This, '$class'})):getJFileChooser1(This)).
 
 addFinishedListener(This, FinishedListenerInterface) ->
-        put({This, finishedListenerInterface}, FinishedListenerInterface).
+        erlang:put({This, finishedListenerInterface}, FinishedListenerInterface).
 
 initComponents(This) ->
-        put({This, jFileChooser1}, 'JFileChooser':new()),
-        (get({This, '$class'})):setDefaultCloseOperation(This, get(allbinary_java:static_key('WindowConstants', 'DISPOSE_ON_CLOSE'))),
-        (get({get({This, jFileChooser1}), '$class'})):addActionListener(get({This, jFileChooser1}), 'ActionListener':new() % Java anonymous class body: implement it as a module
+        erlang:put({This, jFileChooser1}, 'JFileChooser':new()),
+        (erlang:get({This, '$class'})):setDefaultCloseOperation(This, erlang:get(allbinary_java:static_key('WindowConstants', 'DISPOSE_ON_CLOSE'))),
+        (fun(Target_N66274) -> (erlang:get({Target_N66274, '$class'})):addActionListener(Target_N66274, 'ActionListener':new() % Java anonymous class body: implement it as a module
 %             ok % actionPerformed
-),
-        Layout = 'GroupLayout':new((get({This, '$class'})):getContentPane(This)),
-        (fun(Target_N66481) -> (get({Target_N66481, '$class'})):setLayout(Target_N66481, Layout) end)((get({This, '$class'})):getContentPane(This)),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66529) -> (get({Target_N66529, '$class'})):add(Target_N66529, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'TRAILING'}), (fun(Target_N66637) -> (get({Target_N66637, '$class'})):addContainerGap(Target_N66637) end)((fun(Target_N66644) -> (get({Target_N66644, '$class'})):add(Target_N66644, get({This, jFileChooser1}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N66651) -> (get({Target_N66651, '$class'})):addContainerGap(Target_N66651, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66892) -> (get({Target_N66892, '$class'})):add(Target_N66892, (fun(Target_N66960) -> (get({Target_N66960, '$class'})):addContainerGap(Target_N66960, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 'Short':'MAX_VALUE'()) end)((fun(Target_N66967) -> (get({Target_N66967, '$class'})):add(Target_N66967, get({This, jFileChooser1}), get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 357, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N66974) -> (get({Target_N66974, '$class'})):addContainerGap(Target_N66974) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({This, '$class'})):pack(This).
+) end)(erlang:get({This, jFileChooser1})),
+        Layout = 'GroupLayout':new((erlang:get({This, '$class'})):getContentPane(This)),
+        (fun(Target_N66481) -> (erlang:get({Target_N66481, '$class'})):setLayout(Target_N66481, Layout) end)((erlang:get({This, '$class'})):getContentPane(This)),
+        (erlang:get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66529) -> (erlang:get({Target_N66529, '$class'})):add(Target_N66529, erlang:get({erlang:get({erlang:get({erlang:get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'TRAILING'}), (fun(Target_N66637) -> (erlang:get({Target_N66637, '$class'})):addContainerGap(Target_N66637) end)((fun(Target_N66644) -> (erlang:get({Target_N66644, '$class'})):add(Target_N66644, erlang:get({This, jFileChooser1}), erlang:get({erlang:get({erlang:get({erlang:get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), erlang:get({erlang:get({erlang:get({erlang:get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), erlang:get({erlang:get({erlang:get({erlang:get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N66651) -> (erlang:get({Target_N66651, '$class'})):addContainerGap(Target_N66651, erlang:get({erlang:get({erlang:get({erlang:get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 'Short':'MAX_VALUE'()) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get({erlang:get({erlang:get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'})))),
+        (erlang:get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66892) -> (erlang:get({Target_N66892, '$class'})):add(Target_N66892, (fun(Target_N66960) -> (erlang:get({Target_N66960, '$class'})):addContainerGap(Target_N66960, erlang:get({erlang:get({erlang:get({erlang:get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 'Short':'MAX_VALUE'()) end)((fun(Target_N66967) -> (erlang:get({Target_N66967, '$class'})):add(Target_N66967, erlang:get({This, jFileChooser1}), erlang:get({erlang:get({erlang:get({erlang:get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 357, erlang:get({erlang:get({erlang:get({erlang:get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N66974) -> (erlang:get({Target_N66974, '$class'})):addContainerGap(Target_N66974) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get({erlang:get({erlang:get(allbinary_java:static_key('org', jdesktop)), layout}), 'GroupLayout'}), 'LEADING'})))),
+        (erlang:get({This, '$class'})):pack(This).
 
 jFileChooser1ActionPerformed(This, Evt) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Starting Action Command: ", (get({Evt, '$class'})):getActionCommand(Evt)]), This, "ActionPerformed"),
-        Files = (fun(Target_N67273) -> (get({Target_N67273, '$class'})):getSelectedFiles(Target_N67273) end)((get({This, '$class'})):getJFileChooser1(This)),
-        case ((get({Evt, '$class'})):getActionCommand(Evt) =:= get({(get({This, '$class'})):getJFileChooser1(This), 'CANCEL_SELECTION'})) of
+        (fun(Target_N67203) -> (erlang:get({Target_N67203, '$class'})):putF(Target_N67203, allbinary_java:string_concat(["Starting Action Command: ", (erlang:get({Evt, '$class'})):getActionCommand(Evt)]), This, "ActionPerformed") end)(erlang:get({This, logUtil})),
+        Files = (fun(Target_N67273) -> (erlang:get({Target_N67273, '$class'})):getSelectedFiles(Target_N67273) end)((erlang:get({This, '$class'})):getJFileChooser1(This)),
+        case ((erlang:get({Evt, '$class'})):getActionCommand(Evt) =:= erlang:get({(erlang:get({This, '$class'})):getJFileChooser1(This), 'CANCEL_SELECTION'})) of
             true ->
-            (get({This, '$class'})):setVisible(This, false);
+            (erlang:get({This, '$class'})):setVisible(This, false);
             false -> ok
         end,
-        case ((get({Evt, '$class'})):getActionCommand(Evt) =:= get({(get({This, '$class'})):getJFileChooser1(This), 'APPROVE_SELECTION'})) of
+        case ((erlang:get({Evt, '$class'})):getActionCommand(Evt) =:= erlang:get({(erlang:get({This, '$class'})):getJFileChooser1(This), 'APPROVE_SELECTION'})) of
             true ->
             case ((Files =/= undefined) andalso (array:size(Files) > 0)) of
                 true ->
-                (get({get({This, finishedListenerInterface}), '$class'})):onFiles(get({This, finishedListenerInterface}), Files);
+                (fun(Target_N67491) -> (erlang:get({Target_N67491, '$class'})):onFiles(Target_N67491, Files) end)(erlang:get({This, finishedListenerInterface}));
                 false -> ok
             end;
             false -> ok
@@ -106,8 +106,8 @@ main(Argument1) ->
     'JDialog':main(Argument1).
 
 getJFileChooser1(This) ->
-        get({This, jFileChooser1}).
+        erlang:get({This, jFileChooser1}).
 
 setJFileChooser1(This, JFileChooser1) ->
-        put({This, jFileChooser1}, JFileChooser1).
+        erlang:put({This, jFileChooser1}, JFileChooser1).
 

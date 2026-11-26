@@ -26,19 +26,19 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, gameKeyEventHandler}, 'VirtualKeyboardEventHandler':new()),
+    erlang:put({?MODULE, gameKeyEventHandler}, 'VirtualKeyboardEventHandler':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'SHOW_EVENT'}, 'VirtualKeyboardEvent':new(get({'BooleanFactory':getInstance(), 'TRUE'}))),
-    put({This, 'HIDE_EVENT'}, 'VirtualKeyboardEvent':new(get({'BooleanFactory':getInstance(), 'FALSE'}))),
+    erlang:put({This, 'SHOW_EVENT'}, 'VirtualKeyboardEvent':new(erlang:get({'BooleanFactory':getInstance(), 'TRUE'}))),
+    erlang:put({This, 'HIDE_EVENT'}, 'VirtualKeyboardEvent':new(erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,27 +48,27 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('VirtualKeyboardEventHandler', gameKeyEventHandler)).
+        erlang:get(allbinary_java:static_key('VirtualKeyboardEventHandler', gameKeyEventHandler)).
 
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         VirtualKeyboardEventListenerInterface = EventListenerInterface,
-        (get({VirtualKeyboardEventListenerInterface, '$class'})):onVirtualKeyboardEvent(VirtualKeyboardEventListenerInterface, EventObject).
+        (erlang:get({VirtualKeyboardEventListenerInterface, '$class'})):onVirtualKeyboardEvent(VirtualKeyboardEventListenerInterface, EventObject).
 
 open(This) ->
         try
             timer:sleep(120),
-            (get({This, '$class'})):fireEvent(This, get({This, 'SHOW_EVENT'}))
+            (erlang:get({This, '$class'})):fireEvent(This, erlang:get({This, 'SHOW_EVENT'}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "open", E)
+            (fun(Target_N66293) -> (erlang:get({Target_N66293, '$class'})):put(Target_N66293, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "open", E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 close(This) ->
         try
             timer:sleep(120),
-            (get({This, '$class'})):fireEvent(This, get({This, 'HIDE_EVENT'}))
+            (erlang:get({This, '$class'})):fireEvent(This, erlang:get({This, 'HIDE_EVENT'}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CLOSE'}), E)
+            (fun(Target_N66476) -> (erlang:get({Target_N66476, '$class'})):put(Target_N66476, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CLOSE'}), E) end)(erlang:get({This, logUtil}))
         end.
 

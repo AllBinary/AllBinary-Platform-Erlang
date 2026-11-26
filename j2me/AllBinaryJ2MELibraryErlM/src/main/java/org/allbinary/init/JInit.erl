@@ -22,13 +22,13 @@
 -allbinary_implements(['InitInterface']).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

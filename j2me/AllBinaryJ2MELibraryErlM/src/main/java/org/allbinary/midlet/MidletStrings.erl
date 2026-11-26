@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MidletStrings':new()),
+    erlang:put({?MODULE, instance}, 'MidletStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'COMMAND_ACTION'}, "commandAction"),
+    erlang:put({This, 'COMMAND_ACTION'}, "commandAction"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,5 +37,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MidletStrings', instance)).
+        erlang:get(allbinary_java:static_key('MidletStrings', instance)).
 

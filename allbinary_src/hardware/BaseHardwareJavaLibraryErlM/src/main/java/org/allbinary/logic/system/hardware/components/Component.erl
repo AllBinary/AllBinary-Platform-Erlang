@@ -25,14 +25,14 @@ init_fields(This) ->
 new(ComponentName) when (is_list(ComponentName) orelse ComponentName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ComponentName),
     This.
 
 '$init'(This, ComponentName) when (is_list(ComponentName) orelse ComponentName =:= undefined) ->
     init_fields(This),
-        put({This, name}, ComponentName).
+        erlang:put({This, name}, ComponentName).
 
 toString(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

@@ -30,43 +30,43 @@
     apply('RotationAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, currentPoints}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})),
+    erlang:put({This, currentPoints}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})),
     ok.
 
 
 new(AngleInfo, CurrentPoints, BasicColor, AnimationBehavior) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AngleInfo, CurrentPoints, BasicColor, AnimationBehavior),
     This.
 
 '$init'(This, AngleInfo, CurrentPoints, BasicColor, AnimationBehavior) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
-        'RotationAnimation':'$init'(This, AngleInfo, 'CircularIndexUtil':createInstance((360 / (fun(Target_N65872) -> (get({Target_N65872, '$class'})):getAngleIncrement(Target_N65872) end)((get({AngleInfo, '$class'})):getAngleIncrementInfo(AngleInfo)))), AnimationBehavior),
+        'RotationAnimation':'$init'(This, AngleInfo, 'CircularIndexUtil':createInstance(allbinary_java:divide(360, (fun(Target_N65872) -> (erlang:get({Target_N65872, '$class'})):getAngleIncrement(Target_N65872) end)((erlang:get({AngleInfo, '$class'})):getAngleIncrementInfo(AngleInfo)))), AnimationBehavior),
         init_fields(This),
-        (get({This, '$class'})):setPoints(This, CurrentPoints),
-        (get({This, '$class'})):setBasicColorP(This, BasicColor).
+        (erlang:get({This, '$class'})):setPoints(This, CurrentPoints),
+        (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor).
 
 % throws Exception
 getAnimationSize(This) ->
-        (get({This, '$class'})):getSize(This).
+        (erlang:get({This, '$class'})):getSize(This).
 
 getFrame(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})).
+        (fun(Target_N66163) -> (erlang:get({Target_N66163, '$class'})):getIndex(Target_N66163) end)(erlang:get({This, circularIndexUtil})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index);
+        (fun(Target_N66223) -> (erlang:get({Target_N66223, '$class'})):setIndex(Target_N66223, Index) end)(erlang:get({This, circularIndexUtil}));
 setFrame(This, Argument1) ->
     'RotationAnimation':setFrame(This, Argument1).
 
 nextFrame(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil})).
+        (fun(Target_N66309) -> (erlang:get({Target_N66309, '$class'})):next(Target_N66309) end)(erlang:get({This, circularIndexUtil})).
 
 previousFrame(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):previous(get({This, circularIndexUtil})).
+        (fun(Target_N66368) -> (erlang:get({Target_N66368, '$class'})):previous(Target_N66368) end)(erlang:get({This, circularIndexUtil})).
 
 getSize(This) ->
-        array:size(get({This, currentPoints})).
+        array:size(erlang:get({This, currentPoints})).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
         ok;
@@ -77,42 +77,42 @@ getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, get({This, basicColor})),
+        (fun(Target_N66609) -> (erlang:get({Target_N66609, '$class'})):setBasicColorP(Target_N66609, Graphics, erlang:get({This, basicColor})) end)(erlang:get({This, basicSetColorUtil})),
         try
-            put({local, nextPointX}, 0),
-            put({local, nextPointY}, 0),
-            put({local, nextPoint}, undefined),
-            put({local, point}, undefined),
-            CurrentPointsFrame = array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, currentPoints})),
+            erlang:put({local, ?MODULE, 'N66598', nextPointX}, 0),
+            erlang:put({local, ?MODULE, 'N66598', nextPointY}, 0),
+            erlang:put({local, ?MODULE, 'N66598', nextPoint}, undefined),
+            erlang:put({local, ?MODULE, 'N66598', point}, undefined),
+            CurrentPointsFrame = array:get((fun(Target_N66794) -> (erlang:get({Target_N66794, '$class'})):getIndex(Target_N66794) end)(erlang:get({This, circularIndexUtil})), erlang:get({This, currentPoints})),
             Size = array:size(CurrentPointsFrame),
-            put({local, index}, (Size - 2)),
-            (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-                put({local, nextPoint}, array:get(get({local, index}), CurrentPointsFrame)),
-                put({local, point}, array:get((get({local, index}) + 1), CurrentPointsFrame)),
-                put({local, nextPointX}, array:get(0, get({local, nextPoint}))),
-                put({local, nextPointY}, array:get(1, get({local, nextPoint}))),
-                case (get({local, nextPointX}) =/= 1000) of
+            erlang:put({local, ?MODULE, 'N66598', index}, (Size - 2)),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66598', index}, erlang:get({local, ?MODULE, 'N66598', index}) - 1), erlang:get({local, ?MODULE, 'N66598', index}) end >= 0) of true ->
+                erlang:put({local, ?MODULE, 'N66598', nextPoint}, array:get(erlang:get({local, ?MODULE, 'N66598', index}), CurrentPointsFrame)),
+                erlang:put({local, ?MODULE, 'N66598', point}, array:get((erlang:get({local, ?MODULE, 'N66598', index}) + 1), CurrentPointsFrame)),
+                erlang:put({local, ?MODULE, 'N66598', nextPointX}, array:get(0, erlang:get({local, ?MODULE, 'N66598', nextPoint}))),
+                erlang:put({local, ?MODULE, 'N66598', nextPointY}, array:get(1, erlang:get({local, ?MODULE, 'N66598', nextPoint}))),
+                case (erlang:get({local, ?MODULE, 'N66598', nextPointX}) =/= 1000) of
                     true ->
-                    (get({Graphics, '$class'})):drawLine(Graphics, (array:get(0, get({local, point})) + X), (array:get(1, get({local, point})) + Y), (get({local, nextPointX}) + X), (get({local, nextPointY}) + Y));
+                    (erlang:get({Graphics, '$class'})):drawLine(Graphics, (array:get(0, erlang:get({local, ?MODULE, 'N66598', point})) + X), (array:get(1, erlang:get({local, ?MODULE, 'N66598', point})) + Y), (erlang:get({local, ?MODULE, 'N66598', nextPointX}) + X), (erlang:get({local, ?MODULE, 'N66598', nextPointY}) + Y));
                     false ->
-                    put({local, index}, get({local, index}) - 1)
+                    erlang:put({local, ?MODULE, 'N66598', index}, erlang:get({local, ?MODULE, 'N66598', index}) - 1)
                 end,
                 Loop();
             false -> ok end end)()
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "paintVectors", E)
+            (fun(Target_N67313) -> (erlang:get({Target_N67313, '$class'})):put(Target_N67313, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "paintVectors", E) end)(erlang:get({This, logUtil}))
         end;
 paintXY(This, Argument1, Argument2, Argument3) ->
     'RotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 getPoints(This, Frame) when is_integer(Frame) ->
-        array:get(Frame, get({This, currentPoints}));
+        array:get(Frame, erlang:get({This, currentPoints}));
 getPoints(This, Argument1) ->
     'RotationAnimation':getPoints(This, Argument1).
 
 setPoints(This, CurrentPoints) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
-        put({This, currentPoints}, CurrentPoints),
-        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(array:size(get({This, currentPoints}))));
+        erlang:put({This, currentPoints}, CurrentPoints),
+        erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(array:size(erlang:get({This, currentPoints}))));
 setPoints(This, Argument1) ->
     'RotationAnimation':setPoints(This, Argument1).
 

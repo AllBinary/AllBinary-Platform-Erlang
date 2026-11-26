@@ -42,7 +42,7 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -53,31 +53,31 @@ new(TransformInfoInterface) ->
 % throws Exception
 isValid(This) ->
         try
-        put({This, streetAddress}, 'StreetAddress':new((get({This, '$class'})):getRequest(This))),
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N66171) -> (get({Target_N66171, '$class'})):getStoreName(Target_N66171) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-        case ((fun(Target_N66215) -> (get({Target_N66215, '$class'})):isValid(Target_N66215, get({This, streetAddress}), StoreFrontInterface) end)((fun(Target_N66222) -> (get({Target_N66222, '$class'})):getInstance(Target_N66222, get({This, abeClientInformation}), StoreFrontInterface) end)('TaxFactory':getInstance())) =:= false) of
+        erlang:put({This, streetAddress}, 'StreetAddress':new((erlang:get({This, '$class'})):getRequest(This))),
+        StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N66171) -> (erlang:get({Target_N66171, '$class'})):getStoreName(Target_N66171) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This))),
+        case ((fun(Target_N66215) -> (erlang:get({Target_N66215, '$class'})):isValid(Target_N66215, erlang:get({This, streetAddress}), StoreFrontInterface) end)((fun(Target_N66222) -> (erlang:get({Target_N66222, '$class'})):getInstance(Target_N66222, erlang:get({This, abeClientInformation}), StoreFrontInterface) end)('TaxFactory':getInstance())) =:= false) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        BillingAddressesEntity = 'ShippingAddressesEntity':new((fun(Target_N66360) -> (get({Target_N66360, '$class'})):getUserName(Target_N66360) end)((get({This, '$class'})):getWeblisketSession(This))),
-        StreetAddressList = (get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity),
+        BillingAddressesEntity = 'ShippingAddressesEntity':new((fun(Target_N66360) -> (erlang:get({Target_N66360, '$class'})):getUserName(Target_N66360) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
+        StreetAddressList = (erlang:get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity),
         case (StreetAddressList =:= undefined) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        put({local, count}, 0),
-        Size = (get({StreetAddressList, '$class'})):size(StreetAddressList),
+        erlang:put({local, ?MODULE, 'N66089', count}, 0),
+        Size = (erlang:get({StreetAddressList, '$class'})):size(StreetAddressList),
         lists:foreach(fun(Index) ->
-            AStreetAddress = (get({StreetAddressList, '$class'})):get(StreetAddressList, Index),
-            case ((fun(Target_N66641) -> (get({Target_N66641, '$class'})):compareTo(Target_N66641, get(allbinary_java:static_key('ShippingAddressData', 'TAX'))) end)((get({AStreetAddress, '$class'})):getName(AStreetAddress)) =:= 0) of
+            AStreetAddress = (erlang:get({StreetAddressList, '$class'})):get(StreetAddressList, Index),
+            case ((fun(Target_N66641) -> (erlang:get({Target_N66641, '$class'})):compareTo(Target_N66641, erlang:get(allbinary_java:static_key('ShippingAddressData', 'TAX'))) end)((erlang:get({AStreetAddress, '$class'})):getName(AStreetAddress)) =:= 0) of
                 true ->
-                put({local, count}, get({local, count}) + 1);
+                erlang:put({local, ?MODULE, 'N66089', count}, erlang:get({local, ?MODULE, 'N66089', count}) + 1);
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        case (get({local, count}) =/= 1) of
+        case (erlang:get({local, ?MODULE, 'N66089', count}) =/= 1) of
             true ->
             throw({'$return', false});
             false -> ok

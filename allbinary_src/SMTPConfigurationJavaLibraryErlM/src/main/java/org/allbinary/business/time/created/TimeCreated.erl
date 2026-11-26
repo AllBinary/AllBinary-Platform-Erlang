@@ -29,13 +29,13 @@ init_fields(This) ->
 new(Time) when (is_list(Time) orelse Time =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Time),
     This;
 new(Time) when is_integer(Time) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Time),
     This.
 

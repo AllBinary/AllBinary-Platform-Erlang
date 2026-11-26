@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,17 +42,17 @@ new() ->
 
 % throws Exception
 getInstance(This, RaceTrackInfo, RaceTrackData) ->
-        put({local, allbinaryTiledLayer}, undefined),
-        TiledLayer = (fun(Target_N65921) -> (get({Target_N65921, '$class'})):getInstance(Target_N65921, RaceTrackData) end)('TiledLayerFactory':new()),
-        put({local, allbinaryTiledLayer}, 'AllBinaryJ2METiledLayer':new((get({RaceTrackData, '$class'})):getId(RaceTrackData), TiledLayer, (get({RaceTrackData, '$class'})):getMapArray(RaceTrackData), (fun(Target_N66036) -> (get({Target_N66036, '$class'})):intValue(Target_N66036) end)(get({'BasicColorFactory':getInstance(), 'RED'})))),
-        (get({get({local, allbinaryTiledLayer}), '$class'})):setCells(get({local, allbinaryTiledLayer}), (get({RaceTrackData, '$class'})):getMapArray(RaceTrackData)),
-        get({local, allbinaryTiledLayer}).
+        erlang:put({local, ?MODULE, 'N65868', allbinaryTiledLayer}, undefined),
+        TiledLayer = (fun(Target_N65921) -> (erlang:get({Target_N65921, '$class'})):getInstance(Target_N65921, RaceTrackData) end)('TiledLayerFactory':new()),
+        erlang:put({local, ?MODULE, 'N65868', allbinaryTiledLayer}, 'AllBinaryJ2METiledLayer':new((erlang:get({RaceTrackData, '$class'})):getId(RaceTrackData), TiledLayer, (erlang:get({RaceTrackData, '$class'})):getMapArray(RaceTrackData), (fun(Target_N66036) -> (erlang:get({Target_N66036, '$class'})):intValue(Target_N66036) end)(erlang:get({'BasicColorFactory':getInstance(), 'RED'})))),
+        (fun(Target_N66075) -> (erlang:get({Target_N66075, '$class'})):setCells(Target_N66075, (erlang:get({RaceTrackData, '$class'})):getMapArray(RaceTrackData)) end)(erlang:get({local, ?MODULE, 'N65868', allbinaryTiledLayer})),
+        erlang:get({local, ?MODULE, 'N65868', allbinaryTiledLayer}).
 
 % throws Exception
 getMiniInstance(This, RaceTrackData) ->
         SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
-        TiledLayer = (fun(Target_N66294) -> (get({Target_N66294, '$class'})):getMiniInstance(Target_N66294, RaceTrackData) end)('TiledLayerFactory':new()),
-        AllbinaryTiledLayer = 'AllBinaryJ2METiledLayer':new((get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, (((fun(Target_N66397) -> (get({Target_N66397, '$class'})):intValue(Target_N66397) end)((get({RaceTrackData, '$class'})):getId(RaceTrackData)) + 100) + 1)), TiledLayer, (get({RaceTrackData, '$class'})):getMapArray(RaceTrackData), (fun(Target_N66457) -> (get({Target_N66457, '$class'})):intValue(Target_N66457) end)(get({'BasicColorFactory':getInstance(), 'RED'}))),
-        (get({AllbinaryTiledLayer, '$class'})):setCells(AllbinaryTiledLayer, (get({RaceTrackData, '$class'})):getMapArray(RaceTrackData)),
+        TiledLayer = (fun(Target_N66294) -> (erlang:get({Target_N66294, '$class'})):getMiniInstance(Target_N66294, RaceTrackData) end)('TiledLayerFactory':new()),
+        AllbinaryTiledLayer = 'AllBinaryJ2METiledLayer':new((erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, (((fun(Target_N66397) -> (erlang:get({Target_N66397, '$class'})):intValue(Target_N66397) end)((erlang:get({RaceTrackData, '$class'})):getId(RaceTrackData)) + 100) + 1)), TiledLayer, (erlang:get({RaceTrackData, '$class'})):getMapArray(RaceTrackData), (fun(Target_N66457) -> (erlang:get({Target_N66457, '$class'})):intValue(Target_N66457) end)(erlang:get({'BasicColorFactory':getInstance(), 'RED'}))),
+        (erlang:get({AllbinaryTiledLayer, '$class'})):setCells(AllbinaryTiledLayer, (erlang:get({RaceTrackData, '$class'})):getMapArray(RaceTrackData)),
         AllbinaryTiledLayer.
 

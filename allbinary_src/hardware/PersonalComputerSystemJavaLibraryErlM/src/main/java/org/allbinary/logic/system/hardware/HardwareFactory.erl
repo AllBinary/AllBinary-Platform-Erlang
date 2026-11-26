@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HardwareFactory':new()),
+    erlang:put({?MODULE, instance}, 'HardwareFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -30,12 +30,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HardwareFactory', instance)).
+        erlang:get(allbinary_java:static_key('HardwareFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,17 +48,17 @@ getInstance(Os) ->
         try
         try
             OperatingSystems = 'OperatingSystems':getInstance(),
-            case ((fun(Target_N65937) -> (get({Target_N65937, '$class'})):compareTo(Target_N65937, get({OperatingSystems, 'LINUX'})) end)((get({Os, '$class'})):getName(Os)) =:= 0) of
+            case ((fun(Target_N65937) -> (erlang:get({Target_N65937, '$class'})):compareTo(Target_N65937, erlang:get({OperatingSystems, 'LINUX'})) end)((erlang:get({Os, '$class'})):getName(Os)) =:= 0) of
                 true ->
                 throw({'$return', 'LinuxHardware':new()});
                 false ->
-                case ((fun(Target_N65992) -> (get({Target_N65992, '$class'})):indexOf(Target_N65992, get({OperatingSystems, 'WINDOWS'})) end)((get({Os, '$class'})):getName(Os)) >= 0) of
+                case ((fun(Target_N65992) -> (erlang:get({Target_N65992, '$class'})):indexOf(Target_N65992, erlang:get({OperatingSystems, 'WINDOWS'})) end)((erlang:get({Os, '$class'})):getName(Os)) >= 0) of
                 true ->
                 throw({'$return', 'WindowsHardware':new()});
                 false -> ok
             end
             end,
-            erlang:error({'Exception', allbinary_java:string_concat(["No Hardware Imp for: ", (get({Os, '$class'})):getName(Os)])})
+            erlang:error({'Exception', allbinary_java:string_concat(["No Hardware Imp for: ", (erlang:get({Os, '$class'})):getName(Os)])})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end

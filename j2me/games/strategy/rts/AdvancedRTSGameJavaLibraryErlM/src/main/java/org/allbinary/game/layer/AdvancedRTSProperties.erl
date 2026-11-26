@@ -34,22 +34,22 @@ init_fields(This) ->
 
 
 createPropertiesSimulated() ->
-        'AdvancedRTSProperties':new(get(allbinary_java:static_key('NoShakeAnimationListener', 'NO_SHAKE_ANIMATION_LISTENER')), get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION')), 0, 'WaypointBehaviorBase':new()).
+        'AdvancedRTSProperties':new(erlang:get(allbinary_java:static_key('NoShakeAnimationListener', 'NO_SHAKE_ANIMATION_LISTENER')), erlang:get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION')), 0, 'WaypointBehaviorBase':new()).
 
 createProperties() ->
-        'AdvancedRTSProperties':new('ShakeAnimationListenerFactory':getInstance(), 'AllBinaryVibration':getInstance(), ((fun(Target_N65988) -> (get({Target_N65988, '$class'})):intValue(Target_N65988) end)((fun(Target_N65995) -> (get({Target_N65995, '$class'})):getValue(Target_N65995) end)(get({'GameConfigurationCentral':getInstance(), 'VIBRATION'}))) * 100), 'WaypointBehaviorBase':new()).
+        'AdvancedRTSProperties':new('ShakeAnimationListenerFactory':getInstance(), 'AllBinaryVibration':getInstance(), ((fun(Target_N65988) -> (erlang:get({Target_N65988, '$class'})):intValue(Target_N65988) end)((fun(Target_N65995) -> (erlang:get({Target_N65995, '$class'})):getValue(Target_N65995) end)(erlang:get({'GameConfigurationCentral':getInstance(), 'VIBRATION'}))) * 100), 'WaypointBehaviorBase':new()).
 
 new(ShakeListener, Vibration, Duration, WaypointBehaviorBase) when is_integer(Duration) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ShakeListener, Vibration, Duration, WaypointBehaviorBase),
     This.
 
 '$init'(This, ShakeListener, Vibration, Duration, WaypointBehaviorBase) when is_integer(Duration) ->
     init_fields(This),
-        put({This, shakeListener}, ShakeListener),
-        put({This, vibration}, Vibration),
-        put({This, duration}, Duration),
-        put({This, waypointBehaviorBase}, WaypointBehaviorBase).
+        erlang:put({This, shakeListener}, ShakeListener),
+        erlang:put({This, vibration}, Vibration),
+        erlang:put({This, duration}, Duration),
+        erlang:put({This, waypointBehaviorBase}, WaypointBehaviorBase).
 

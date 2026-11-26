@@ -22,15 +22,15 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, enabled, false),
-    put({This, timeElapsedHelper}, 'TimeDelayHelper':new(0)),
-    put({This, intermissionEnableListener}, 'NullIntermissionEnableListener':getInstance()),
+    erlang:put({This, timeElapsedHelper}, 'TimeDelayHelper':new(0)),
+    erlang:put({This, intermissionEnableListener}, 'NullIntermissionEnableListener':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,20 +39,20 @@ new() ->
         ok.
 
 setListener(This, EnableListener) ->
-        put({This, intermissionEnableListener}, EnableListener).
+        erlang:put({This, intermissionEnableListener}, EnableListener).
 
 getTimeDelayHelper(This) ->
-        get({This, timeElapsedHelper}).
+        erlang:get({This, timeElapsedHelper}).
 
 setEnabled(This, Enabled) when is_boolean(Enabled) ->
-        put({This, enabled}, Enabled),
-        case (get({This, '$class'})):isEnabled(This) of
+        erlang:put({This, enabled}, Enabled),
+        case (erlang:get({This, '$class'})):isEnabled(This) of
             true ->
-            (fun(Target_N65955) -> (get({Target_N65955, '$class'})):setStartTimeTNT(Target_N65955) end)((get({This, '$class'})):getTimeDelayHelper(This));
+            (fun(Target_N65955) -> (erlang:get({Target_N65955, '$class'})):setStartTimeTNT(Target_N65955) end)((erlang:get({This, '$class'})):getTimeDelayHelper(This));
             false -> ok
         end,
-        (get({get({This, intermissionEnableListener}), '$class'})):notifyIntermission(get({This, intermissionEnableListener}), Enabled).
+        (fun(Target_N65981) -> (erlang:get({Target_N65981, '$class'})):notifyIntermission(Target_N65981, Enabled) end)(erlang:get({This, intermissionEnableListener})).
 
 isEnabled(This) ->
-        get({This, enabled}).
+        erlang:get({This, enabled}).
 

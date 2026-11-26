@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,10 +41,10 @@ new() ->
 
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 % throws Exception
 onInputMappingEvent(This, InputMappingEvent) ->
-        (fun(Target_N65980) -> (get({Target_N65980, '$class'})):updateAll(Target_N65980) end)('GameKeyCompleteMotionGestureInputEventFactory':getInstance()),
-        (fun(Target_N66008) -> (get({Target_N66008, '$class'})):updateAll(Target_N66008, (get({InputMappingEvent, '$class'})):getInputToGameKeyMapping(InputMappingEvent)) end)('BasicTouchInputFactory':getInstance()).
+        (fun(Target_N65980) -> (erlang:get({Target_N65980, '$class'})):updateAll(Target_N65980) end)('GameKeyCompleteMotionGestureInputEventFactory':getInstance()),
+        (fun(Target_N66008) -> (erlang:get({Target_N66008, '$class'})):updateAll(Target_N66008, (erlang:get({InputMappingEvent, '$class'})):getInputToGameKeyMapping(InputMappingEvent)) end)('BasicTouchInputFactory':getInstance()).
 

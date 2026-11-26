@@ -31,7 +31,7 @@
 -allbinary_implements(['ItemCommandListener']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, gameOptionsForm, undefined),
     ok.
 
@@ -39,25 +39,25 @@ init_fields(This) ->
 new(GameOptionsForm) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameOptionsForm),
     This.
 
 '$init'(This, GameOptionsForm) ->
     init_fields(This),
-        put({This, gameOptionsForm}, GameOptionsForm).
+        erlang:put({This, gameOptionsForm}, GameOptionsForm).
 
 commandAction(This, Command, Item) ->
         try
-            ItemLabel = (get({Item, '$class'})):getLabel(Item),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66140) -> (get({Target_N66140, '$class'})):toString(Target_N66140) end)((fun(Target_N66147) -> (get({Target_N66147, '$class'})):append(Target_N66147, ItemLabel) end)((fun(Target_N66154) -> (get({Target_N66154, '$class'})):append(Target_N66154, get({'CommonLabels':getInstance(), 'ITEM_LABEL'})) end)('StringMaker':new()))), This, get({'MidletStrings':getInstance(), 'COMMAND_ACTION'})),
+            ItemLabel = (erlang:get({Item, '$class'})):getLabel(Item),
+            (fun(Target_N66120) -> (erlang:get({Target_N66120, '$class'})):putF(Target_N66120, (fun(Target_N66140) -> (erlang:get({Target_N66140, '$class'})):toString(Target_N66140) end)((fun(Target_N66147) -> (erlang:get({Target_N66147, '$class'})):append(Target_N66147, ItemLabel) end)((fun(Target_N66154) -> (erlang:get({Target_N66154, '$class'})):append(Target_N66154, erlang:get({'CommonLabels':getInstance(), 'ITEM_LABEL'})) end)('StringMaker':new()))), This, erlang:get({'MidletStrings':getInstance(), 'COMMAND_ACTION'})) end)(erlang:get({This, logUtil})),
             case allbinary_java:instance_of(Item, 'GameConfigurationGauge') of
                 true ->
-                (fun(Target_N66275) -> (get({Target_N66275, '$class'})):change(Target_N66275, get({This, gameOptionsForm}), Item) end)('GameConfigurationUtil':getInstance());
+                (fun(Target_N66275) -> (erlang:get({Target_N66275, '$class'})):change(Target_N66275, erlang:get({This, gameOptionsForm}), Item) end)('GameConfigurationUtil':getInstance());
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({'MidletStrings':getInstance(), 'COMMAND_ACTION'}), E)
+            (fun(Target_N66402) -> (erlang:get({Target_N66402, '$class'})):put(Target_N66402, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({'MidletStrings':getInstance(), 'COMMAND_ACTION'}), E) end)(erlang:get({This, logUtil}))
         end.
 

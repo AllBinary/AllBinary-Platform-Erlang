@@ -32,7 +32,7 @@
     apply('CustomTagSupport', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, command, undefined),
     allbinary_java:init_field(This, webappPath, undefined),
     ok.
@@ -41,7 +41,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,12 +51,12 @@ new() ->
         ok.
 
 setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command);
+        erlang:put({This, command}, Command);
 setCommand(This, Argument1) ->
     'CustomTagSupport':setCommand(This, Argument1).
 
 setWebappPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, webappPath}, Value);
+        erlang:put({This, webappPath}, Value);
 setWebappPath(This, Argument1) ->
     'CustomTagSupport':setWebappPath(This, Argument1).
 
@@ -64,12 +64,12 @@ setWebappPath(This, Argument1) ->
 setCustomLoaderWebappPath(This) ->
         try
             UrlGlobals = 'AppUrlGlobals':new(),
-            (get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, get({This, webappPath})),
+            (erlang:get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, erlang:get({This, webappPath})),
             'URLGLOBALS':init(UrlGlobals)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66317) -> (get({Target_N66317, '$class'})):contains(Target_N66317, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66317) -> (erlang:get({Target_N66317, '$class'})):contains(Target_N66317, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setCustomLoaderWebappPath()", E);
+                (fun(Target_N66376) -> (erlang:get({Target_N66376, '$class'})):put(Target_N66376, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "setCustomLoaderWebappPath()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end.
@@ -78,24 +78,24 @@ setCustomLoaderWebappPath(This) ->
 doStartTag(This) ->
         try
         try
-            case (fun(Target_N66505) -> (get({Target_N66505, '$class'})):contains(Target_N66505, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66505) -> (erlang:get({Target_N66505, '$class'})):contains(Target_N66505, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
+                (fun(Target_N66564) -> (erlang:get({Target_N66564, '$class'})):putF(Target_N66564, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, tagStrings}), 'DO_START_TAG'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            case (get({This, command}) =/= undefined) of
+            case (erlang:get({This, command}) =/= undefined) of
                 true ->
-                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('GLOBALS2', 'SET'))) =:= 0) of
+                case ((fun(Target_N66662) -> (erlang:get({Target_N66662, '$class'})):compareTo(Target_N66662, erlang:get(allbinary_java:static_key('GLOBALS2', 'SET'))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setCustomLoaderWebappPath(This);
+                    (erlang:get({This, '$class'})):setCustomLoaderWebappPath(This);
                     false -> ok
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

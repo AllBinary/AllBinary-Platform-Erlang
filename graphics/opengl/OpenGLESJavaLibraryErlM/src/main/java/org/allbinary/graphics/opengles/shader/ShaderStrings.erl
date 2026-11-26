@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ShaderStrings':new()),
+    erlang:put({?MODULE, instance}, 'ShaderStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NO_PROGRAM_HANDLE'}, "No program handle"),
-    put({This, 'UNIFORM_BLOCK_HANDLE'}, "Uniform Block Handle: "),
-    put({This, 'UNIFORM_HANDLE'}, "Uniform Handle: "),
-    put({This, 'UNIFORM_ATTRIBUTE_HANDLE'}, "Uniform Attribute Handle: "),
+    erlang:put({This, 'NO_PROGRAM_HANDLE'}, "No program handle"),
+    erlang:put({This, 'UNIFORM_BLOCK_HANDLE'}, "Uniform Block Handle: "),
+    erlang:put({This, 'UNIFORM_HANDLE'}, "Uniform Handle: "),
+    erlang:put({This, 'UNIFORM_ATTRIBUTE_HANDLE'}, "Uniform Attribute Handle: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,5 +40,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ShaderStrings', instance)).
+        erlang:get(allbinary_java:static_key('ShaderStrings', instance)).
 

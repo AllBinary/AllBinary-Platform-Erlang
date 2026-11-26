@@ -23,18 +23,18 @@
 -allbinary_implements(['AbeLicenseInterface']).
 
 static_init() ->
-    put({?MODULE, abeNoLicense}, 'AbeNoLicense':new()),
+    erlang:put({?MODULE, abeNoLicense}, 'AbeNoLicense':new()),
     ok.
 
 init_fields(This) ->
-    put({This, serverVector}, 'BasicArrayListD':new()),
+    erlang:put({This, serverVector}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,26 +43,26 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('AbeNoLicense', abeNoLicense)).
+        erlang:get(allbinary_java:static_key('AbeNoLicense', abeNoLicense)).
 
 hasKey(This) ->
         false.
 
 getKey(This, KeyName) when (is_list(KeyName) orelse KeyName =:= undefined) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 getLicenseId(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 getSpecial(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 getServers(This) ->
-        get({This, serverVector}).
+        erlang:get({This, serverVector}).
 
 isValid(This) ->
         false.
 
 getLicenseType(This) ->
-        get({'LicenseTypeFactory':getInstance(), 'UNKNOWN'}).
+        erlang:get({'LicenseTypeFactory':getInstance(), 'UNKNOWN'}).
 

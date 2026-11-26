@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'J2SEUtil':new()),
+    erlang:put({?MODULE, instance}, 'J2SEUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,17 +39,17 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('J2SEUtil', instance)).
+        erlang:get(allbinary_java:static_key('J2SEUtil', instance)).
 
 getHashMapAsArray(This, HashMap) ->
-        ObjectArray = (fun(Target_N65771) -> (get({Target_N65771, '$class'})):toArray(Target_N65771) end)((get({HashMap, '$class'})):keySet(HashMap)),
+        ObjectArray = (fun(Target_N65771) -> (erlang:get({Target_N65771, '$class'})):toArray(Target_N65771) end)((erlang:get({HashMap, '$class'})):keySet(HashMap)),
         ObjectArray.
 
 getMapAsArray(This, Map) ->
-        ObjectArray = (fun(Target_N65927) -> (get({Target_N65927, '$class'})):toArray(Target_N65927) end)((get({Map, '$class'})):keySet(Map)),
+        ObjectArray = (fun(Target_N65927) -> (erlang:get({Target_N65927, '$class'})):toArray(Target_N65927) end)((erlang:get({Map, '$class'})):keySet(Map)),
         ObjectArray.
 
 getSetAsArray(This, Set) ->
-        ObjectArray = (get({Set, '$class'})):toArray(Set),
+        ObjectArray = (erlang:get({Set, '$class'})):toArray(Set),
         ObjectArray.
 

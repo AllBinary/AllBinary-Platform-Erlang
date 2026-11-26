@@ -27,8 +27,8 @@
     apply('AbeClientInformation', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'DESC'}, "Mobile"),
-    put({?MODULE, 'ANDROID_DESC'}, allbinary_java:string_concat(["Android", get(allbinary_java:static_key('MobileClientInformation', 'DESC'))])),
+    erlang:put({?MODULE, 'DESC'}, "Mobile"),
+    erlang:put({?MODULE, 'ANDROID_DESC'}, allbinary_java:string_concat(["Android", erlang:get(allbinary_java:static_key('MobileClientInformation', 'DESC'))])),
     ok.
 
 init_fields(This) ->
@@ -38,31 +38,31 @@ init_fields(This) ->
 new(Name, Version, SpecialName, ShortName) when (is_list(Name) orelse Name =:= undefined), (is_list(Version) orelse Version =:= undefined), (is_list(SpecialName) orelse SpecialName =:= undefined), (is_list(ShortName) orelse ShortName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Version, SpecialName, ShortName),
     This.
 
 '$init'(This, Name, Version, SpecialName, ShortName) when (is_list(Name) orelse Name =:= undefined), (is_list(Version) orelse Version =:= undefined), (is_list(SpecialName) orelse SpecialName =:= undefined), (is_list(ShortName) orelse ShortName =:= undefined) ->
-        'AbeClientInformation':'$init'(This, Name, Version, (fun(Target_N65889) -> (get({Target_N65889, '$class'})):toString(Target_N65889) end)((fun(Target_N65896) -> (get({Target_N65896, '$class'})):append(Target_N65896, (fun(Target_N65971) -> (get({Target_N65971, '$class'})):get(Target_N65971) end)('PartnerIdentifierFileUtil':getInstance())) end)((fun(Target_N65903) -> (get({Target_N65903, '$class'})):append(Target_N65903, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N65910) -> (get({Target_N65910, '$class'})):append(Target_N65910, SpecialName) end)('StringMaker':new())))), ShortName),
+        'AbeClientInformation':'$init'(This, Name, Version, (fun(Target_N65889) -> (erlang:get({Target_N65889, '$class'})):toString(Target_N65889) end)((fun(Target_N65896) -> (erlang:get({Target_N65896, '$class'})):append(Target_N65896, (fun(Target_N65971) -> (erlang:get({Target_N65971, '$class'})):get(Target_N65971) end)('PartnerIdentifierFileUtil':getInstance())) end)((fun(Target_N65903) -> (erlang:get({Target_N65903, '$class'})):append(Target_N65903, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N65910) -> (erlang:get({Target_N65910, '$class'})):append(Target_N65910, SpecialName) end)('StringMaker':new())))), ShortName),
         init_fields(This),
-        String = (get({This, '$class'})):getSpecialName(This),
+        String = (erlang:get({This, '$class'})):getSpecialName(This),
         Number = string:slice(String, (string:length(String) - 1)),
         case ('Integer':getInteger(Number) =:= undefined) of
             true ->
-            (get({This, '$class'})):setHardSale(This, false);
+            (erlang:get({This, '$class'})):setHardSale(This, false);
             false -> ok
         end,
         CommonStrings = 'CommonStrings':getInstance(),
-        case (get({This, '$class'})):isHardSale(This) of
+        case (erlang:get({This, '$class'})):isHardSale(This) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Use Hard Coded Selling", This, get({CommonStrings, 'CONSTRUCTOR'}));
+            (fun(Target_N66331) -> (erlang:get({Target_N66331, '$class'})):putF(Target_N66331, "Use Hard Coded Selling", This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Don't Use Hard Coded Selling", This, get({CommonStrings, 'CONSTRUCTOR'}))
+            (fun(Target_N66275) -> (erlang:get({Target_N66275, '$class'})):putF(Target_N66275, "Don't Use Hard Coded Selling", This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}))
         end.
 
 toHashtable(This) ->
         Hashtable = 'AbeClientInformation':toHashtable(This),
         RegistrationConfiguration = 'RegistrationConfiguration':getInstance(),
-        (get({Hashtable, '$class'})):put(Hashtable, get({RegistrationConfiguration, 'NAME'}), (get({RegistrationConfiguration, '$class'})):getRegistrationCode(RegistrationConfiguration)),
+        (erlang:get({Hashtable, '$class'})):put(Hashtable, erlang:get({RegistrationConfiguration, 'NAME'}), (erlang:get({RegistrationConfiguration, '$class'})):getRegistrationCode(RegistrationConfiguration)),
         Hashtable.
 

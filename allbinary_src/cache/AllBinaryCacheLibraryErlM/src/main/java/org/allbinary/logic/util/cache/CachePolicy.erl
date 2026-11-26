@@ -27,28 +27,28 @@ init_fields(This) ->
 new(Name, MaxTime, MaxSize) when (is_list(Name) orelse Name =:= undefined), is_integer(MaxTime), is_integer(MaxSize) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, MaxTime, MaxSize),
     This.
 
 '$init'(This, Name, MaxTime, MaxSize) when (is_list(Name) orelse Name =:= undefined), is_integer(MaxTime), is_integer(MaxSize) ->
     init_fields(This),
-        put({This, name}, Name),
-        (get({This, '$class'})):setMaxTime(This, MaxTime),
-        (get({This, '$class'})):setMaxSize(This, MaxSize).
+        erlang:put({This, name}, Name),
+        (erlang:get({This, '$class'})):setMaxTime(This, MaxTime),
+        (erlang:get({This, '$class'})):setMaxSize(This, MaxSize).
 
 getMaxTime(This) ->
-        get({This, maxTime}).
+        erlang:get({This, maxTime}).
 
 setMaxTime(This, MaxTime) when is_integer(MaxTime) ->
-        put({This, maxTime}, MaxTime).
+        erlang:put({This, maxTime}, MaxTime).
 
 getMaxSize(This) ->
-        get({This, maxSize}).
+        erlang:get({This, maxSize}).
 
 setMaxSize(This, MaxSize) when is_integer(MaxSize) ->
-        put({This, maxSize}, MaxSize).
+        erlang:put({This, maxSize}, MaxSize).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

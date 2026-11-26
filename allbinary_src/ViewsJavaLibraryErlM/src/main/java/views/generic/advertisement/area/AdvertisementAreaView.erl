@@ -36,7 +36,7 @@
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, advertisementAreaName, undefined),
     ok.
 
@@ -44,26 +44,26 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, advertisementAreaName}, (fun(Target_N66173) -> (get({Target_N66173, '$class'})):get(Target_N66173, get({'AdvertisementAreaData':getInstance(), 'NAME'})) end)((get({This, '$class'})):getPropertiesHashMap(This))).
+        erlang:put({This, advertisementAreaName}, (fun(Target_N66173) -> (erlang:get({Target_N66173, '$class'})):get(Target_N66173, erlang:get({'AdvertisementAreaData':getInstance(), 'NAME'})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This))).
 
 % throws Exception
 toXmlNode(This, Document) ->
         try
         try
             AdvertisementAreasEntityInterface = 'AdvertisementAreasEntityFactory':getInstance(),
-            AdvertisementAreaInterface = (get({AdvertisementAreasEntityInterface, '$class'})):get(AdvertisementAreasEntityInterface, (fun(Target_N66366) -> (get({Target_N66366, '$class'})):getStoreName(Target_N66366) end)((get({This, '$class'})):getTransformInfoInterface(This)), get({This, advertisementAreaName})),
+            AdvertisementAreaInterface = (erlang:get({AdvertisementAreasEntityInterface, '$class'})):get(AdvertisementAreasEntityInterface, (fun(Target_N66366) -> (erlang:get({Target_N66366, '$class'})):getStoreName(Target_N66366) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)), erlang:get({This, advertisementAreaName})),
             throw({'$return', undefined})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66440) -> (get({Target_N66440, '$class'})):contains(Target_N66440, get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66440) -> (erlang:get({Target_N66440, '$class'})):contains(Target_N66440, erlang:get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
+                (fun(Target_N66499) -> (erlang:get({Target_N66499, '$class'})):put(Target_N66499, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -71,18 +71,18 @@ toXmlNode(This, Document) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, This).
+        (erlang:get({This, '$class'})):addDomNodeInterface(This, This).
 
 % throws Exception
 view(This) ->
         try
         try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
+            (erlang:get({This, '$class'})):addDomNodeInterfaces(This),
             throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66765) -> (get({Target_N66765, '$class'})):contains(Target_N66765, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66765) -> (erlang:get({Target_N66765, '$class'})):contains(Target_N66765, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N66824) -> (erlang:get({Target_N66824, '$class'})):put(Target_N66824, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

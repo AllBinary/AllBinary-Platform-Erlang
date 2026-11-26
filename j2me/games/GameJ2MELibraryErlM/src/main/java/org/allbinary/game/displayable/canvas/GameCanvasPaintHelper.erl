@@ -31,18 +31,18 @@ init_fields(This) ->
 new(GameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas),
     This.
 
 '$init'(This, GameCanvas) ->
     'ProcessPaintable':'$init'(This),
     init_fields(This),
-        put({This, gameCanvas}, GameCanvas).
+        erlang:put({This, gameCanvas}, GameCanvas).
 
 process(This) ->
         ok.
 
 paint(This, Graphics) ->
-        (get({get({This, gameCanvas}), '$class'})):draw(get({This, gameCanvas}), Graphics).
+        (fun(Target_N65797) -> (erlang:get({Target_N65797, '$class'})):draw(Target_N65797, Graphics) end)(erlang:get({This, gameCanvas})).
 

@@ -31,11 +31,11 @@ init_fields(This) ->
 
 % throws FileNotFoundException
 createFromAbFile(File) ->
-        'AbFileOutputStream':new((get({File, '$class'})):getPath(File), false).
+        'AbFileOutputStream':new((erlang:get({File, '$class'})):getPath(File), false).
 
 % throws FileNotFoundException
 createFromAbFileAppend(File, Append) when is_boolean(Append) ->
-        'AbFileOutputStream':new((get({File, '$class'})):getPath(File), Append);
+        'AbFileOutputStream':new((erlang:get({File, '$class'})):getPath(File), Append);
 createFromAbFileAppend(Argument1, Argument2) ->
     'FileOutputStream':createFromAbFileAppend(Argument1, Argument2).
 
@@ -54,7 +54,7 @@ createFromFilePathAppend(Argument1, Argument2) ->
 new(Name, Append) when (is_list(Name) orelse Name =:= undefined), is_boolean(Append) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Append),
     This.
 

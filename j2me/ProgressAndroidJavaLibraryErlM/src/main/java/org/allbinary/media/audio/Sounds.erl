@@ -26,9 +26,9 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, soundStrings}, 'SoundStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, soundStrings}, 'SoundStrings':getInstance()),
     allbinary_java:init_field(This, soundsFactoryInterface, undefined),
     ok.
 
@@ -36,59 +36,59 @@ init_fields(This) ->
 new(SoundsFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SoundsFactoryInterface),
     This.
 
 '$init'(This, SoundsFactoryInterface) ->
     init_fields(This),
-        put({This, soundsFactoryInterface}, SoundsFactoryInterface).
+        erlang:put({This, soundsFactoryInterface}, SoundsFactoryInterface).
 
 % throws Exception
 init(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'INIT'})),
+        (fun(Target_N66098) -> (erlang:get({Target_N66098, '$class'})):putF(Target_N66098, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
         CommonLabels = 'CommonLabels':getInstance(),
         ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-        (get({get({This, soundsFactoryInterface}), '$class'})):init(get({This, soundsFactoryInterface})),
-        SoundInterfaceArray = (get({get({This, soundsFactoryInterface}), '$class'})):getSoundInterfaceArray(get({This, soundsFactoryInterface})),
+        (fun(Target_N66265) -> (erlang:get({Target_N66265, '$class'})):init(Target_N66265) end)(erlang:get({This, soundsFactoryInterface})),
+        SoundInterfaceArray = (fun(Target_N66303) -> (erlang:get({Target_N66303, '$class'})):getSoundInterfaceArray(Target_N66303) end)(erlang:get({This, soundsFactoryInterface})),
         SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
-        put({local, indexInteger}, undefined),
-        put({local, indexString}, undefined),
+        erlang:put({local, ?MODULE, 'N66087', indexInteger}, undefined),
+        erlang:put({local, ?MODULE, 'N66087', indexString}, undefined),
         StringBuffer = 'StringMaker':new(),
         lists:foreach(fun(I) ->
             SoundInterfaceCanBeNull = array:get(I, SoundInterfaceArray),
             case (SoundInterfaceCanBeNull =/= undefined) of
                 true ->
-                put({local, indexInteger}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, I)),
-                put({local, indexString}, (get({get({local, indexInteger}), '$class'})):toString(get({local, indexInteger}))),
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'INDEX_LABEL'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({local, indexString})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, soundStrings}), 'SOUND'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({SoundInterfaceCanBeNull, '$class'}))),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, commonStrings}), 'INIT'})),
-                (get({SoundInterfaceCanBeNull, '$class'})):init(SoundInterfaceCanBeNull),
-                (get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 100, (fun(Target_N66959) -> (get({Target_N66959, '$class'})):toString(Target_N66959) end)((fun(Target_N66966) -> (get({Target_N66966, '$class'})):append(Target_N66966, get({local, indexString})) end)((fun(Target_N66973) -> (get({Target_N66973, '$class'})):append(Target_N66973, get({get({This, soundStrings}), 'INIT_SOUND'})) end)('StringMaker':new()))));
+                erlang:put({local, ?MODULE, 'N66087', indexInteger}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, I)),
+                erlang:put({local, ?MODULE, 'N66087', indexString}, (fun(Target_N66631) -> (erlang:get({Target_N66631, '$class'})):toString(Target_N66631) end)(erlang:get({local, ?MODULE, 'N66087', indexInteger}))),
+                (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'INDEX_LABEL'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({local, ?MODULE, 'N66087', indexString})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, soundStrings}), 'SOUND'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({SoundInterfaceCanBeNull, '$class'}))),
+                (fun(Target_N66854) -> (erlang:get({Target_N66854, '$class'})):putF(Target_N66854, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
+                (erlang:get({SoundInterfaceCanBeNull, '$class'})):init(SoundInterfaceCanBeNull),
+                (erlang:get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 100, (fun(Target_N66959) -> (erlang:get({Target_N66959, '$class'})):toString(Target_N66959) end)((fun(Target_N66966) -> (erlang:get({Target_N66966, '$class'})):append(Target_N66966, erlang:get({local, ?MODULE, 'N66087', indexString})) end)((fun(Target_N66973) -> (erlang:get({Target_N66973, '$class'})):append(Target_N66973, erlang:get({erlang:get({This, soundStrings}), 'INIT_SOUND'})) end)('StringMaker':new()))));
                 false -> ok
             end
         end, lists:seq(0, array:size(SoundInterfaceArray) - 1)),
-        (get({get({This, soundsFactoryInterface}), '$class'})):setInitialized(get({This, soundsFactoryInterface}), true),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'INIT'})).
+        (fun(Target_N67111) -> (erlang:get({Target_N67111, '$class'})):setInitialized(Target_N67111, true) end)(erlang:get({This, soundsFactoryInterface})),
+        (fun(Target_N67141) -> (erlang:get({Target_N67141, '$class'})):putF(Target_N67141, erlang:get({erlang:get({This, commonStrings}), 'END'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})).
 
 % throws Exception
 stopAll(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, soundStrings}), 'STOP_ALL'})),
-        SoundInterfaceArray = (get({get({This, soundsFactoryInterface}), '$class'})):getSoundInterfaceArray(get({This, soundsFactoryInterface})),
+        (fun(Target_N67244) -> (erlang:get({Target_N67244, '$class'})):putF(Target_N67244, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, soundStrings}), 'STOP_ALL'})) end)(erlang:get({This, logUtil})),
+        SoundInterfaceArray = (fun(Target_N67326) -> (erlang:get({Target_N67326, '$class'})):getSoundInterfaceArray(Target_N67326) end)(erlang:get({This, soundsFactoryInterface})),
         ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-        put({local, player}, undefined),
+        erlang:put({local, ?MODULE, 'N67233', player}, undefined),
         lists:foreach(fun(Index) ->
             case (array:get(Index, SoundInterfaceArray) =/= undefined) of
                 true ->
-                put({local, player}, (fun(Target_N67502) -> (get({Target_N67502, '$class'})):getPlayerP(Target_N67502) end)(array:get(Index, SoundInterfaceArray))),
-                case (get({local, player}) =/= undefined) of
+                erlang:put({local, ?MODULE, 'N67233', player}, (fun(Target_N67502) -> (erlang:get({Target_N67502, '$class'})):getPlayerP(Target_N67502) end)(array:get(Index, SoundInterfaceArray))),
+                case (erlang:get({local, ?MODULE, 'N67233', player}) =/= undefined) of
                     true ->
-                    (get({get({local, player}), '$class'})):stop(get({local, player})),
-                    (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, 100, get({get({This, soundStrings}), 'STOPPING_SOUND'}), Index);
+                    (fun(Target_N67559) -> (erlang:get({Target_N67559, '$class'})):stop(Target_N67559) end)(erlang:get({local, ?MODULE, 'N67233', player})),
+                    (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, 100, erlang:get({erlang:get({This, soundStrings}), 'STOPPING_SOUND'}), Index);
                     false -> ok
                 end;
                 false -> ok
@@ -97,18 +97,18 @@ stopAll(This) ->
 
 % throws Exception
 closeAll(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, soundStrings}), 'CLOSE_ALL'})),
-        SoundInterfaceArray = (get({get({This, soundsFactoryInterface}), '$class'})):getSoundInterfaceArray(get({This, soundsFactoryInterface})),
+        (fun(Target_N67749) -> (erlang:get({Target_N67749, '$class'})):putF(Target_N67749, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, soundStrings}), 'CLOSE_ALL'})) end)(erlang:get({This, logUtil})),
+        SoundInterfaceArray = (fun(Target_N67831) -> (erlang:get({Target_N67831, '$class'})):getSoundInterfaceArray(Target_N67831) end)(erlang:get({This, soundsFactoryInterface})),
         ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-        put({local, player}, undefined),
+        erlang:put({local, ?MODULE, 'N67738', player}, undefined),
         lists:foreach(fun(Index) ->
             case (array:get(Index, SoundInterfaceArray) =/= undefined) of
                 true ->
-                put({local, player}, (fun(Target_N68007) -> (get({Target_N68007, '$class'})):getPlayerP(Target_N68007) end)(array:get(Index, SoundInterfaceArray))),
-                case (get({local, player}) =/= undefined) of
+                erlang:put({local, ?MODULE, 'N67738', player}, (fun(Target_N68007) -> (erlang:get({Target_N68007, '$class'})):getPlayerP(Target_N68007) end)(array:get(Index, SoundInterfaceArray))),
+                case (erlang:get({local, ?MODULE, 'N67738', player}) =/= undefined) of
                     true ->
-                    (get({get({local, player}), '$class'})):close(get({local, player})),
-                    (get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, 100, get({get({This, soundStrings}), 'CLOSING_SOUND'}), Index);
+                    (fun(Target_N68064) -> (erlang:get({Target_N68064, '$class'})):close(Target_N68064) end)(erlang:get({local, ?MODULE, 'N67738', player})),
+                    (erlang:get({ProgressCanvas, '$class'})):addPortion(ProgressCanvas, 100, erlang:get({erlang:get({This, soundStrings}), 'CLOSING_SOUND'}), Index);
                     false -> ok
                 end;
                 false -> ok

@@ -26,19 +26,19 @@
 -allbinary_implements(['ServiceFactory']).
 
 static_init() ->
-    put({?MODULE, inputAutomationServiceFactory}, 'InputAutomationServiceFactory':new()),
+    erlang:put({?MODULE, inputAutomationServiceFactory}, 'InputAutomationServiceFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,10 +47,10 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('InputAutomationServiceFactory', inputAutomationServiceFactory)).
+        erlang:get(allbinary_java:static_key('InputAutomationServiceFactory', inputAutomationServiceFactory)).
 
 getService(This, Bundle, Registration) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getService"),
+        (fun(Target_N65997) -> (erlang:get({Target_N65997, '$class'})):putF(Target_N65997, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "getService") end)(erlang:get({This, logUtil})),
         'InputAutomationJFrame':getInstance().
 
 ungetService(This, Bundle, Registration, Service) ->

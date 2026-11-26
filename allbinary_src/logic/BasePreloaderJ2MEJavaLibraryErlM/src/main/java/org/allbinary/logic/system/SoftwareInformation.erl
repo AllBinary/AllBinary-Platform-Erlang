@@ -30,33 +30,33 @@ init_fields(This) ->
 new(Name, Version, ShortName) when (is_list(Name) orelse Name =:= undefined), (is_list(Version) orelse Version =:= undefined), (is_list(ShortName) orelse ShortName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Version, ShortName),
     This.
 
 '$init'(This, Name, Version, ShortName) when (is_list(Name) orelse Name =:= undefined), (is_list(Version) orelse Version =:= undefined), (is_list(ShortName) orelse ShortName =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name),
-        put({This, version}, Version),
-        put({This, shortName}, (fun(Target_N65842) -> (get({Target_N65842, '$class'})):toString(Target_N65842) end)((fun(Target_N65849) -> (get({Target_N65849, '$class'})):append(Target_N65849, 'KotlinUtil':getShortName()) end)((fun(Target_N65856) -> (get({Target_N65856, '$class'})):append(Target_N65856, ShortName) end)('StringMaker':new())))).
+        erlang:put({This, name}, Name),
+        erlang:put({This, version}, Version),
+        erlang:put({This, shortName}, (fun(Target_N65842) -> (erlang:get({Target_N65842, '$class'})):toString(Target_N65842) end)((fun(Target_N65849) -> (erlang:get({Target_N65849, '$class'})):append(Target_N65849, 'KotlinUtil':getShortName()) end)((fun(Target_N65856) -> (erlang:get({Target_N65856, '$class'})):append(Target_N65856, ShortName) end)('StringMaker':new())))).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getVersion(This) ->
-        get({This, version}).
+        erlang:get({This, version}).
 
 toShortString(This) ->
-        get({This, shortName}).
+        erlang:get({This, shortName}).
 
 toString(This) ->
         NAME = "Name: ",
         VERSION = "Version: ",
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, NAME),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, VERSION),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getVersion(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, NAME),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getName(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, VERSION),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getVersion(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

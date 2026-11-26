@@ -18,18 +18,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LogConfigTypesData':new()),
+    erlang:put({?MODULE, instance}, 'LogConfigTypesData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "LOG_CONFIG_TYPES_NAME"),
-    put({This, 'DESCRIPTION'}, "LOG_CONFIG_TYPES_DESCRIPTION"),
+    erlang:put({This, 'NAME'}, "LOG_CONFIG_TYPES_NAME"),
+    erlang:put({This, 'DESCRIPTION'}, "LOG_CONFIG_TYPES_DESCRIPTION"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,5 +38,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LogConfigTypesData', instance)).
+        erlang:get(allbinary_java:static_key('LogConfigTypesData', instance)).
 

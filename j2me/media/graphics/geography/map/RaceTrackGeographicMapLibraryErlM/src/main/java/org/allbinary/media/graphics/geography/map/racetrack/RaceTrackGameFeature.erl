@@ -23,8 +23,8 @@
     apply('GameFeature', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'MINI_MAP'}, 'RaceTrackGameFeature':new("Mini Map")),
-    put({?MODULE, 'AUTO_FINISH_AI'}, 'RaceTrackGameFeature':new("Auto Finish AI")),
+    erlang:put({?MODULE, 'MINI_MAP'}, 'RaceTrackGameFeature':new("Mini Map")),
+    erlang:put({?MODULE, 'AUTO_FINISH_AI'}, 'RaceTrackGameFeature':new("Auto Finish AI")),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This.
 

@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,25 +37,25 @@ new() ->
 getKeyName(Key) when is_integer(Key) ->
         try
         CommonPhoneStrings = 'CommonPhoneStrings':getInstance(),
-        case (Key =:= get(allbinary_java:static_key('Canvas', 'UP'))) of
+        case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'UP'))) of
             true ->
-            throw({'$return', get({CommonPhoneStrings, 'UP'})});
+            throw({'$return', erlang:get({CommonPhoneStrings, 'UP'})});
             false ->
-            case (Key =:= get(allbinary_java:static_key('Canvas', 'DOWN'))) of
+            case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'DOWN'))) of
             true ->
-            throw({'$return', get({CommonPhoneStrings, 'DOWN'})});
+            throw({'$return', erlang:get({CommonPhoneStrings, 'DOWN'})});
             false ->
-            case (Key =:= get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
+            case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
             true ->
-            throw({'$return', get({CommonPhoneStrings, 'RIGHT'})});
+            throw({'$return', erlang:get({CommonPhoneStrings, 'RIGHT'})});
             false ->
-            case (Key =:= get(allbinary_java:static_key('Canvas', 'LEFT'))) of
+            case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))) of
             true ->
-            throw({'$return', get({CommonPhoneStrings, 'LEFT'})});
+            throw({'$return', erlang:get({CommonPhoneStrings, 'LEFT'})});
             false ->
-            case (Key =:= get(allbinary_java:static_key('Canvas', 'FIRE'))) of
+            case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'FIRE'))) of
             true ->
-            throw({'$return', get({CommonPhoneStrings, 'FIRE'})});
+            throw({'$return', erlang:get({CommonPhoneStrings, 'FIRE'})});
             false -> ok
         end
         end

@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,18 +39,18 @@ new() ->
         ok.
 
 accept(This, Arg0) ->
-        (fun(Target_N65716) -> (get({Target_N65716, '$class'})):booleanValue(Target_N65716) end)(((get({This, '$class'})):visit(This, Arg0))).
+        (fun(Target_N65716) -> (erlang:get({Target_N65716, '$class'})):booleanValue(Target_N65716) end)(((erlang:get({This, '$class'})):visit(This, Arg0))).
 
 visit(This, AnyType) ->
         try
         File = AnyType,
-        put({local, index}, 1),
-        put({local, aFile}, (get({File, '$class'})):getParentFile(File)),
-        (fun Loop() -> case ((begin put({local, aFile}, (get({get({local, aFile}), '$class'})):getParentFile(get({local, aFile}))), get({local, aFile}) end) =/= undefined) of true ->
-            put({local, index}, get({local, index}) + 1),
+        erlang:put({local, ?MODULE, 'N65813', index}, 1),
+        erlang:put({local, ?MODULE, 'N65813', aFile}, (erlang:get({File, '$class'})):getParentFile(File)),
+        (fun Loop() -> case ((begin erlang:put({local, ?MODULE, 'N65813', aFile}, (fun(Target_N65984) -> (erlang:get({Target_N65984, '$class'})):getParentFile(Target_N65984) end)(erlang:get({local, ?MODULE, 'N65813', aFile}))), erlang:get({local, ?MODULE, 'N65813', aFile}) end) =/= undefined) of true ->
+            erlang:put({local, ?MODULE, 'N65813', index}, erlang:get({local, ?MODULE, 'N65813', index}) + 1),
             Loop();
         false -> ok end end)(),
-        case ((get({File, '$class'})):isDirectory(File) andalso (get({local, index}) < 5)) of
+        case ((erlang:get({File, '$class'})):isDirectory(File) andalso (erlang:get({local, ?MODULE, 'N65813', index}) < 5)) of
             true ->
             throw({'$return', true});
             false -> ok

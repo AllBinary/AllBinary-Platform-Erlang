@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLESImageDraw':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLESImageDraw':new()),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,7 +37,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLESImageDraw', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLESImageDraw', instance)).
 
 drawRegion(This, Gl, ViewHeight, X_src, Y_src, Width, Height, X, Y, Z) when is_integer(ViewHeight), is_number(X_src), is_number(Y_src), is_number(Width), is_number(Height), is_integer(X), is_integer(Y), is_integer(Z) ->
         ok.

@@ -23,8 +23,8 @@
 -allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.PaymentGatewayHelper"),
-    put({?MODULE, 'FACTORYNAME'}, "PaymentGatewayFactory"),
+    erlang:put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.PaymentGatewayHelper"),
+    erlang:put({?MODULE, 'FACTORYNAME'}, "PaymentGatewayFactory"),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,5 +44,5 @@ new() ->
 
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
-        'HelperFactory':getInstance(get(allbinary_java:static_key('PaymentGatewayHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('PaymentGatewayHelperFactory', 'CLASSNAME')), HashMap, PageContext).
+        'HelperFactory':getInstance(erlang:get(allbinary_java:static_key('PaymentGatewayHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('PaymentGatewayHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 

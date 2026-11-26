@@ -18,14 +18,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, types}, array:from_list(["Check", "Money Order", "Cashiers Check"])),
+    erlang:put({This, types}, array:from_list(["Check", "Money Order", "Cashiers Check"])),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

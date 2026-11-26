@@ -24,46 +24,46 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, parent}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({This, geographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, parent}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({This, geographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
     ok.
 
 
 new(Parent, GeographicMapCellPosition) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Parent, GeographicMapCellPosition),
     This.
 
 '$init'(This, Parent, GeographicMapCellPosition) ->
     init_fields(This),
-        put({This, parent}, Parent),
-        (get({This, '$class'})):setGeographicMapCellPositionP(This, GeographicMapCellPosition),
-        case (get({This, geographicMapCellPosition}) =:= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) of
+        erlang:put({This, parent}, Parent),
+        (erlang:get({This, '$class'})):setGeographicMapCellPositionP(This, GeographicMapCellPosition),
+        case (erlang:get({This, geographicMapCellPosition}) =:= erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) of
             true ->
             erlang:error({'Exception', "No GeographicMapCellPosition"});
             false -> ok
         end.
 
 getParentP(This) ->
-        get({This, parent}).
+        erlang:get({This, parent}).
 
 setGeographicMapCellPositionP(This, GeographicMapCellPosition) ->
-        put({This, geographicMapCellPosition}, GeographicMapCellPosition).
+        erlang:put({This, geographicMapCellPosition}, GeographicMapCellPosition).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({This, '$class'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'COLON_SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Path: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, geographicMapCellPosition}), '$class'})):toString(get({This, geographicMapCellPosition}))),
-        put({local, pathFindingNode}, (get({This, '$class'})):getParentP(This)),
-        (fun Loop() -> case (get({local, pathFindingNode}) =/= undefined) of true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({get({local, pathFindingNode}), geographicMapCellPosition}), '$class'})):toString(get({get({local, pathFindingNode}), geographicMapCellPosition}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-            put({local, pathFindingNode}, (get({get({local, pathFindingNode}), '$class'})):getParentP(get({local, pathFindingNode}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonLabels':getInstance(), 'COLON_SEP'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Path: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66413) -> (erlang:get({Target_N66413, '$class'})):toString(Target_N66413) end)(erlang:get({This, geographicMapCellPosition}))),
+        erlang:put({local, ?MODULE, 'N66223', pathFindingNode}, (erlang:get({This, '$class'})):getParentP(This)),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66223', pathFindingNode}) =/= undefined) of true ->
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66501) -> (erlang:get({Target_N66501, '$class'})):toString(Target_N66501) end)(erlang:get({erlang:get({local, ?MODULE, 'N66223', pathFindingNode}), geographicMapCellPosition}))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+            erlang:put({local, ?MODULE, 'N66223', pathFindingNode}, (fun(Target_N66590) -> (erlang:get({Target_N66590, '$class'})):getParentP(Target_N66590) end)(erlang:get({local, ?MODULE, 'N66223', pathFindingNode}))),
             Loop();
         false -> ok end end)(),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

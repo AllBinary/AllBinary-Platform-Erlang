@@ -28,35 +28,35 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, geographicMapCellPosition}, get({'CellPositionFactory':getInstance(), 'NONE'})),
+    erlang:put({This, geographicMapCellPosition}, erlang:get({'CellPositionFactory':getInstance(), 'NONE'})),
     ok.
 
 
 new(AnyType, GeographicMapCellPosition) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, GeographicMapCellPosition),
     This.
 
 '$init'(This, AnyType, GeographicMapCellPosition) ->
         'AllBinaryEventObject':'$init'(This, AnyType),
         init_fields(This),
-        put({This, geographicMapCellPosition}, GeographicMapCellPosition).
+        erlang:put({This, geographicMapCellPosition}, GeographicMapCellPosition).
 
 init(This, AnyType) ->
-        (get({This, '$class'})):setSource(This, AnyType).
+        (erlang:get({This, '$class'})):setSource(This, AnyType).
 
 setGeographicMapCellPosition(This, GeographicMapCellPosition) ->
-        put({This, geographicMapCellPosition}, GeographicMapCellPosition).
+        erlang:put({This, geographicMapCellPosition}, GeographicMapCellPosition).
 
 getGeographicMapCellPosition(This) ->
-        get({This, geographicMapCellPosition}).
+        erlang:get({This, geographicMapCellPosition}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "CellPositionEvent: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\nGeographicMapCellPosition: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66294) -> (get({Target_N66294, '$class'})):toString(Target_N66294, (get({This, '$class'})):getGeographicMapCellPosition(This)) end)('StringUtil':getInstance())),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "CellPositionEvent: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\nGeographicMapCellPosition: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66294) -> (erlang:get({Target_N66294, '$class'})):toString(Target_N66294, (erlang:get({This, '$class'})):getGeographicMapCellPosition(This)) end)('StringUtil':getInstance())),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

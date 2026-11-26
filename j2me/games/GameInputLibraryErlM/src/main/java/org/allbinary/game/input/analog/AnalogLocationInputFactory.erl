@@ -8,21 +8,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AnalogLocationInputFactory':new()),
+    erlang:put({?MODULE, instance}, 'AnalogLocationInputFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AnalogLocationInputFactory', instance)).
+        erlang:get(allbinary_java:static_key('AnalogLocationInputFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -31,22 +31,22 @@ new() ->
         ok.
 
 addPlayer(This, PlayerInputId) when is_integer(PlayerInputId) ->
-        put({local, analogLocationInput}, get(allbinary_java:static_key('AnalogLocationInput', 'NULL_ANALOG_LOCATION_INPUT'))),
-        case (PlayerInputId < (get({get({This, list}), '$class'})):size(get({This, list}))) of
+        erlang:put({local, ?MODULE, 'N65802', analogLocationInput}, erlang:get(allbinary_java:static_key('AnalogLocationInput', 'NULL_ANALOG_LOCATION_INPUT'))),
+        case (PlayerInputId < (fun(Target_N65868) -> (erlang:get({Target_N65868, '$class'})):size(Target_N65868) end)(erlang:get({This, list}))) of
             true ->
-            put({local, analogLocationInput}, (get({get({This, list}), '$class'})):get(get({This, list}), PlayerInputId));
+            erlang:put({local, ?MODULE, 'N65802', analogLocationInput}, (fun(Target_N65911) -> (erlang:get({Target_N65911, '$class'})):get(Target_N65911, PlayerInputId) end)(erlang:get({This, list})));
             false -> ok
         end,
-        case (get({local, analogLocationInput}) =:= get(allbinary_java:static_key('AnalogLocationInput', 'NULL_ANALOG_LOCATION_INPUT'))) of
+        case (erlang:get({local, ?MODULE, 'N65802', analogLocationInput}) =:= erlang:get(allbinary_java:static_key('AnalogLocationInput', 'NULL_ANALOG_LOCATION_INPUT'))) of
             true ->
-            put({local, analogLocationInput}, 'AnalogLocationInput':new(PlayerInputId)),
-            (get({get({This, list}), '$class'})):add(get({This, list}), get({local, analogLocationInput}));
+            erlang:put({local, ?MODULE, 'N65802', analogLocationInput}, 'AnalogLocationInput':new(PlayerInputId)),
+            (fun(Target_N66035) -> (erlang:get({Target_N66035, '$class'})):add(Target_N66035, erlang:get({local, ?MODULE, 'N65802', analogLocationInput})) end)(erlang:get({This, list}));
             false -> ok
         end.
 
 getInstanceForPlayer(This, PlayerInputId) when is_integer(PlayerInputId) ->
-        (get({get({This, list}), '$class'})):get(get({This, list}), PlayerInputId).
+        (fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):get(Target_N66116, PlayerInputId) end)(erlang:get({This, list})).
 
 getList(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 

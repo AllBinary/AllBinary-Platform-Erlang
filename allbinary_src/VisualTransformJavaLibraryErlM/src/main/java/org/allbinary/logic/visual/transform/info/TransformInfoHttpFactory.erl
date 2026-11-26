@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,23 +48,23 @@ getInstance(PropertiesHashMap, PageContext) ->
         LogUtil = 'LogUtil':getInstance(),
         try
             WeblisketSession = 'WeblisketSession':new(PropertiesHashMap, PageContext),
-            case (not (fun(Target_N66096) -> (get({Target_N66096, '$class'})):isEmpty(Target_N66096, (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)) end)('StringValidationUtil':getInstance())) of
+            case (not (fun(Target_N66096) -> (erlang:get({Target_N66096, '$class'})):isEmpty(Target_N66096, (erlang:get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)) end)('StringValidationUtil':getInstance())) of
                 true ->
-                StoreFrontInterface = 'StoreFrontFactory':getInstance((get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)),
+                StoreFrontInterface = 'StoreFrontFactory':getInstance((erlang:get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)),
                 case (StoreFrontInterface =/= undefined) of
                     true ->
                     throw({'$return', 'TransformInfoHttpStore':new(StoreFrontInterface, PropertiesHashMap, PageContext)});
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No StoreFront with: ", (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No StoreFront with: ", (erlang:get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)])})
                 end;
                 false ->
                 throw({'$return', 'TransformInfoHttpContext':new(PropertiesHashMap, PageContext)})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66412) -> (get({Target_N66412, '$class'})):contains(Target_N66412, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66412) -> (erlang:get({Target_N66412, '$class'})):contains(Target_N66412, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "TransformInfoFactory", get({CommonStrings, 'GET_INSTANCE'}), E);
+                (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), "TransformInfoFactory", erlang:get({CommonStrings, 'GET_INSTANCE'}), E);
                 false -> ok
             end,
             erlang:error(E)

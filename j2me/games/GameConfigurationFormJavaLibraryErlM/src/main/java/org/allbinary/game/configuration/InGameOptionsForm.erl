@@ -31,9 +31,9 @@
     apply('CommandForm', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'DISPLAY'}, 'Command':new("Options In Game", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({?MODULE, 'SAVE'}, 'Command':new("Save", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({?MODULE, 'DEFAULT'}, 'Command':new("Default", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({?MODULE, 'DISPLAY'}, 'Command':new("Options In Game", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({?MODULE, 'SAVE'}, 'Command':new("Save", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({?MODULE, 'DEFAULT'}, 'Command':new("Default", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
     ok.
 
 init_fields(This) ->
@@ -43,22 +43,22 @@ init_fields(This) ->
 new(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
         'CommandForm':'$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+        (fun(Target_N66218) -> (erlang:get({Target_N66218, '$class'})):putF(Target_N66218, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
         GameFeatureFormUtil = 'GameFeatureFormUtil':getInstance(),
-        (get({GameFeatureFormUtil, '$class'})):addChoiceGroup(GameFeatureFormUtil, This, (fun(Target_N66355) -> (get({Target_N66355, '$class'})):get(Target_N66355) end)('InGameFeatureChoiceGroups':getExclusiveInstance()), get(allbinary_java:static_key('Choice', 'EXCLUSIVE'))),
-        (get({GameFeatureFormUtil, '$class'})):addChoiceGroup(GameFeatureFormUtil, This, (fun(Target_N66421) -> (get({Target_N66421, '$class'})):get(Target_N66421) end)('InGameFeatureChoiceGroups':getMultipleInstance()), get(allbinary_java:static_key('Choice', 'MULTIPLE'))),
-        (get({This, '$class'})):initCommands(This, CommandListener).
+        (erlang:get({GameFeatureFormUtil, '$class'})):addChoiceGroup(GameFeatureFormUtil, This, (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):get(Target_N66355) end)('InGameFeatureChoiceGroups':getExclusiveInstance()), erlang:get(allbinary_java:static_key('Choice', 'EXCLUSIVE'))),
+        (erlang:get({GameFeatureFormUtil, '$class'})):addChoiceGroup(GameFeatureFormUtil, This, (fun(Target_N66421) -> (erlang:get({Target_N66421, '$class'})):get(Target_N66421) end)('InGameFeatureChoiceGroups':getMultipleInstance()), erlang:get(allbinary_java:static_key('Choice', 'MULTIPLE'))),
+        (erlang:get({This, '$class'})):initCommands(This, CommandListener).
 
 initCommands(This, CmdListener) ->
-        (get({This, '$class'})):removeAllCommands(This),
-        (get({This, '$class'})):addCommand(This, get({'GameCommandsFactory':getInstance(), 'CLOSE_AND_SHOW_GAME_CANVAS'})),
-        (get({This, '$class'})):addCommand(This, get(allbinary_java:static_key('InGameOptionsForm', 'DEFAULT'))),
-        (get({This, '$class'})):setCommandListener(This, CmdListener).
+        (erlang:get({This, '$class'})):removeAllCommands(This),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({'GameCommandsFactory':getInstance(), 'CLOSE_AND_SHOW_GAME_CANVAS'})),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get(allbinary_java:static_key('InGameOptionsForm', 'DEFAULT'))),
+        (erlang:get({This, '$class'})):setCommandListener(This, CmdListener).
 

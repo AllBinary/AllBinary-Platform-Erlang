@@ -20,19 +20,19 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'RectangleFilledAnimation':'$init'(This, 0, 0, get({'BasicColorFactory':getInstance(), 'BLACK'})),
+        'RectangleFilledAnimation':'$init'(This, 0, 0, erlang:get({'BasicColorFactory':getInstance(), 'BLACK'})),
         init_fields(This).
 
 nextFrame(This) ->
         ok.
 
 paintXY(This, Graphics, UnusedX, UnusedY) when is_integer(UnusedX), is_integer(UnusedY) ->
-        'RectangleFilledAnimation':paintXY(This, Graphics, get({This, x}), get({This, y}));
+        'RectangleFilledAnimation':paintXY(This, Graphics, erlang:get({This, x}), erlang:get({This, y}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'RectangleFilledAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

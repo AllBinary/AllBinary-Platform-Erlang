@@ -34,14 +34,14 @@
     apply('XmlRpcAbeClient', Function, Arguments).
 
 init_fields(This) ->
-    put({This, noCrypt}, 'NoCrypt':new()),
+    erlang:put({This, noCrypt}, 'NoCrypt':new()),
     ok.
 
 
 new(ClientInfo) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ClientInfo),
     This.
 
@@ -54,24 +54,24 @@ get(This, AnyType) ->
         try
         try
             Param = 'BasicArrayListD':new(),
-            put({local, serverUrl}, (fun(Target_N66133) -> (get({Target_N66133, '$class'})):getLicenseServer(Target_N66133, (get({This, '$class'})):getServer(This)) end)((get({This, '$class'})):getClientInfo(This))),
-            Index = allbinary_java:last_index_of(get({local, serverUrl}), "/"),
-            put({local, serverUrl}, allbinary_java:string_concat([string:slice(get({local, serverUrl}), 0, ((Index + 1)) - (0)), "logservssl.php"])),
-            XmlRpcClient = 'XmlRpcClient':new(get({local, serverUrl})),
-            (get({This, '$class'})):setClient(This, XmlRpcClient),
-            (get({XmlRpcClient, '$class'})):setBasicAuthentication(XmlRpcClient, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            erlang:put({local, ?MODULE, 'N66063', serverUrl}, (fun(Target_N66133) -> (erlang:get({Target_N66133, '$class'})):getLicenseServer(Target_N66133, (erlang:get({This, '$class'})):getServer(This)) end)((erlang:get({This, '$class'})):getClientInfo(This))),
+            Index = allbinary_java:last_index_of(erlang:get({local, ?MODULE, 'N66063', serverUrl}), "/"),
+            erlang:put({local, ?MODULE, 'N66063', serverUrl}, allbinary_java:string_concat([string:slice(erlang:get({local, ?MODULE, 'N66063', serverUrl}), 0, ((Index + 1)) - (0)), "logservssl.php"])),
+            XmlRpcClient = 'XmlRpcClient':new(erlang:get({local, ?MODULE, 'N66063', serverUrl})),
+            (erlang:get({This, '$class'})):setClient(This, XmlRpcClient),
+            (erlang:get({XmlRpcClient, '$class'})):setBasicAuthentication(XmlRpcClient, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
             Hashtable = AnyType,
-            (get({Param, '$class'})):add(Param, Hashtable),
-            Result = (get({XmlRpcClient, '$class'})):executeWithCrypt(XmlRpcClient, (get({This, '$class'})):getRemoteMethod(This), Param, get({This, noCrypt})),
-            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([(get({'CommonLabels':getInstance(), 'RESULT_'}) + get({'CommonSeps':getInstance(), 'NEW_LINE'})), (get({Result, '$class'})):toString(Result)]))]),
+            (erlang:get({Param, '$class'})):add(Param, Hashtable),
+            Result = (erlang:get({XmlRpcClient, '$class'})):executeWithCrypt(XmlRpcClient, (erlang:get({This, '$class'})):getRemoteMethod(This), Param, erlang:get({This, noCrypt})),
+            io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([(erlang:get({'CommonLabels':getInstance(), 'RESULT_'}) + erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})), (erlang:get({Result, '$class'})):toString(Result)]))]),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~ts~n", [allbinary_java:to_string("IOException Trying Other Servers")]),
-            case (not (fun(Target_N66832) -> (get({Target_N66832, '$class'})):startsWith(Target_N66832, get(allbinary_java:static_key('XmlRpcAbeClient', 'HOST_NOT_RESOLVED'))) end)(allbinary_java:to_string(E))) of
+            case (not (fun(Target_N66832) -> (erlang:get({Target_N66832, '$class'})):startsWith(Target_N66832, erlang:get(allbinary_java:static_key('XmlRpcAbeClient', 'HOST_NOT_RESOLVED'))) end)(allbinary_java:to_string(E))) of
                 true ->
-                throw({'$return', (get({This, '$class'})):tryAnother(This, AnyType)});
+                throw({'$return', (erlang:get({This, '$class'})):tryAnother(This, AnyType)});
                 false ->
-                erlang:error({'Exception', get(allbinary_java:static_key('XmlRpcAbeClient', 'HOST_NOT_RESOLVED_MSG'))})
+                erlang:error({'Exception', erlang:get(allbinary_java:static_key('XmlRpcAbeClient', 'HOST_NOT_RESOLVED_MSG'))})
             end
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

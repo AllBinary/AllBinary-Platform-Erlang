@@ -23,21 +23,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbCryptUtil':new()),
+    erlang:put({?MODULE, instance}, 'AbCryptUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, streamUtil}, 'StreamUtil':getInstance()),
+    erlang:put({This, streamUtil}, 'StreamUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbCryptUtil', instance)).
+        erlang:get(allbinary_java:static_key('AbCryptUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,15 +48,15 @@ new() ->
 % throws Exception
 decrypt(This, InputStream, Key) when (is_list(Key) orelse Key =:= undefined) ->
         try
-        put({local, outputStream}, undefined),
+        erlang:put({local, ?MODULE, 'N65920', outputStream}, undefined),
         try
-            put({local, outputStream}, (get({get({This, streamUtil}), '$class'})):get(get({This, streamUtil}), InputStream, 'ByteArrayOutputStream':new(), array:new(16384, {default, 0}))),
-            AbCrypt = 'AbCrypt':new(get({'KeySpecFactory':getInstance(), 'DESEDE'})),
-            (get({AbCrypt, '$class'})):init(AbCrypt, Key),
-            throw({'$return', (get({AbCrypt, '$class'})):decrypt(AbCrypt, (get({get({local, outputStream}), '$class'})):toByteArray(get({local, outputStream})))})
+            erlang:put({local, ?MODULE, 'N65920', outputStream}, (fun(Target_N66059) -> (erlang:get({Target_N66059, '$class'})):get(Target_N66059, InputStream, 'ByteArrayOutputStream':new(), array:new(16384, {default, 0})) end)(erlang:get({This, streamUtil}))),
+            AbCrypt = 'AbCrypt':new(erlang:get({'KeySpecFactory':getInstance(), 'DESEDE'})),
+            (erlang:get({AbCrypt, '$class'})):init(AbCrypt, Key),
+            throw({'$return', (erlang:get({AbCrypt, '$class'})):decrypt(AbCrypt, (fun(Target_N66255) -> (erlang:get({Target_N66255, '$class'})):toByteArray(Target_N66255) end)(erlang:get({local, ?MODULE, 'N65920', outputStream})))})
         after
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), get({local, outputStream})),
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), InputStream)
+            (fun(Target_N65969) -> (erlang:get({Target_N65969, '$class'})):close(Target_N65969, erlang:get({local, ?MODULE, 'N65920', outputStream})) end)(erlang:get({This, streamUtil})),
+            (fun(Target_N66003) -> (erlang:get({Target_N66003, '$class'})):close(Target_N66003, InputStream) end)(erlang:get({This, streamUtil}))
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

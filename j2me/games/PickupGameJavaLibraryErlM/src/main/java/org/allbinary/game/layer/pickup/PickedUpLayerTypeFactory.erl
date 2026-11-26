@@ -19,26 +19,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PickedUpLayerTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'PickedUpLayerTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NONE'}, 'PickedUpLayerType':new(get({'StringUtil':getInstance(), 'NULL_STRING'}))),
-    put({This, 'BEAM'}, 'PickedUpLayerType':new("BEAM")),
-    put({This, 'MINE'}, 'PickedUpLayerType':new("MINE")),
-    put({This, 'PROJECTILE'}, 'PickedUpLayerType':new("PROJECTILE")),
-    put({This, 'ENHANCEMENT'}, 'PickedUpLayerType':new("Enhancement")),
-    put({This, 'MORPH'}, 'PickedUpLayerType':new("Morph")),
-    put({This, 'PART'}, 'PickedUpLayerType':new("Part")),
-    put({This, 'HEAL'}, 'PickedUpLayerType':new("Heal")),
-    put({This, 'LIFE'}, 'PickedUpLayerType':new("Life")),
-    put({This, 'POINTS'}, 'PickedUpLayerType':new("Points")),
+    erlang:put({This, 'NONE'}, 'PickedUpLayerType':new(erlang:get({'StringUtil':getInstance(), 'NULL_STRING'}))),
+    erlang:put({This, 'BEAM'}, 'PickedUpLayerType':new("BEAM")),
+    erlang:put({This, 'MINE'}, 'PickedUpLayerType':new("MINE")),
+    erlang:put({This, 'PROJECTILE'}, 'PickedUpLayerType':new("PROJECTILE")),
+    erlang:put({This, 'ENHANCEMENT'}, 'PickedUpLayerType':new("Enhancement")),
+    erlang:put({This, 'MORPH'}, 'PickedUpLayerType':new("Morph")),
+    erlang:put({This, 'PART'}, 'PickedUpLayerType':new("Part")),
+    erlang:put({This, 'HEAL'}, 'PickedUpLayerType':new("Heal")),
+    erlang:put({This, 'LIFE'}, 'PickedUpLayerType':new("Life")),
+    erlang:put({This, 'POINTS'}, 'PickedUpLayerType':new("Points")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,5 +47,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PickedUpLayerTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('PickedUpLayerTypeFactory', instance)).
 

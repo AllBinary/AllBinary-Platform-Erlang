@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,10 +39,10 @@ new() ->
 % throws Exception
 getInstance(Title, Items, Rectangle, FormType, Border, MoveForSmallScreen, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined), is_integer(Border), is_boolean(MoveForSmallScreen) ->
         try
-        case (fun(Target_N65754) -> (get({Target_N65754, '$class'})):isFeature(Target_N65754, get({'TouchFeatureFactory':getInstance(), 'TOUCH_ENABLED'})) end)('Features':getInstance()) of
+        case (fun(Target_N65754) -> (erlang:get({Target_N65754, '$class'})):isFeature(Target_N65754, erlang:get({'TouchFeatureFactory':getInstance(), 'TOUCH_ENABLED'})) end)('Features':getInstance()) of
             true ->
             ScrollSelectionForm = 'CommandCurrentSelectionForm':new(Title, Items, Border, MoveForSmallScreen, BackgroundBasicColor, ForegroundBasicColor),
-            (get({ScrollSelectionForm, '$class'})):init(ScrollSelectionForm, Rectangle, FormType),
+            (erlang:get({ScrollSelectionForm, '$class'})):init(ScrollSelectionForm, Rectangle, FormType),
             throw({'$return', ScrollSelectionForm});
             false ->
             throw({'$return', 'ScrollSelectionFormNoneFactory':getInstance()})

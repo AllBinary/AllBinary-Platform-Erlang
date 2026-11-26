@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,10 +37,10 @@ new() ->
 
 
 setInputSensor(This, InputSensor) ->
-        put({This, inputSensor}, InputSensor).
+        erlang:put({This, inputSensor}, InputSensor).
 
 getInputSensor(This) ->
-        get({This, inputSensor}).
+        erlang:get({This, inputSensor}).
 
 % throws Exception
 process(This, AnyType) ->
@@ -52,7 +52,7 @@ sendNotifications(This, AnyType) ->
 
 isAnySensor(This) ->
         try
-        case (get({This, inputSensor}) =:= 'NoAllBinarySensor':getInstance()) of
+        case (erlang:get({This, inputSensor}) =:= 'NoAllBinarySensor':getInstance()) of
             true ->
             throw({'$return', false});
             false ->
@@ -61,7 +61,7 @@ isAnySensor(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setNoSensors(This) ->
-        (fun(Target_N66066) -> (get({Target_N66066, '$class'})):setCompleteMotionGestureInputEventListener(Target_N66066, 'NoCompleteMotionGestureInputEventListener':getInstance()) end)('GyroSensorFactory':getInstance()),
-        (fun(Target_N66113) -> (get({Target_N66113, '$class'})):setCompleteMotionGestureInputEventListener(Target_N66113, 'NoCompleteMotionGestureInputEventListener':getInstance()) end)('AccelerometerSensorFactory':getInstance()),
-        (get({This, '$class'})):setInputSensor(This, 'NoAllBinarySensor':getInstance()).
+        (fun(Target_N66066) -> (erlang:get({Target_N66066, '$class'})):setCompleteMotionGestureInputEventListener(Target_N66066, 'NoCompleteMotionGestureInputEventListener':getInstance()) end)('GyroSensorFactory':getInstance()),
+        (fun(Target_N66113) -> (erlang:get({Target_N66113, '$class'})):setCompleteMotionGestureInputEventListener(Target_N66113, 'NoCompleteMotionGestureInputEventListener':getInstance()) end)('AccelerometerSensorFactory':getInstance()),
+        (erlang:get({This, '$class'})):setInputSensor(This, 'NoAllBinarySensor':getInstance()).
 

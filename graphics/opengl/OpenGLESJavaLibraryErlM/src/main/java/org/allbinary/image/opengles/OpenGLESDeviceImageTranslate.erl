@@ -23,16 +23,16 @@
     apply('OpenGLESImageTranslate', Function, Arguments).
 
 init_fields(This) ->
-    put({This, translateX}, 0.0),
-    put({This, translateY}, 0.0),
-    put({This, translateX2}, 0.0),
-    put({This, translateY2}, 0.0),
+    erlang:put({This, translateX}, 0.0),
+    erlang:put({This, translateY}, 0.0),
+    erlang:put({This, translateX2}, 0.0),
+    erlang:put({This, translateY2}, 0.0),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,10 +42,10 @@ new() ->
 
 
 translate(This, Gl, OpenGLESImage, X, Y) when is_number(X), is_number(Y) ->
-        (get({get({OpenGLESImage, imageProcessor}), '$class'})):translate(get({OpenGLESImage, imageProcessor}), Gl, (get({This, translateX}) + ((get({get({OpenGLESImage, openGLESImageProperties}), scaleX}) * X))), (get({This, translateY}) + ((get({get({OpenGLESImage, openGLESImageProperties}), scaleY}) * Y))));
+        (fun(Target_N65759) -> (erlang:get({Target_N65759, '$class'})):translate(Target_N65759, Gl, (erlang:get({This, translateX}) + ((erlang:get({erlang:get({OpenGLESImage, openGLESImageProperties}), scaleX}) * X))), (erlang:get({This, translateY}) + ((erlang:get({erlang:get({OpenGLESImage, openGLESImageProperties}), scaleY}) * Y)))) end)(erlang:get({OpenGLESImage, imageProcessor}));
 translate(This, Argument1, Argument2, Argument3, Argument4) ->
     'OpenGLESImageTranslate':translate(This, Argument1, Argument2, Argument3, Argument4).
 
 translate2(This, Gl, OpenGLESImage) ->
-        (get({get({OpenGLESImage, imageProcessor}), '$class'})):translate(get({OpenGLESImage, imageProcessor}), Gl, get({This, translateX2}), get({This, translateY2})).
+        (fun(Target_N66039) -> (erlang:get({Target_N66039, '$class'})):translate(Target_N66039, Gl, erlang:get({This, translateX2}), erlang:get({This, translateY2})) end)(erlang:get({OpenGLESImage, imageProcessor})).
 

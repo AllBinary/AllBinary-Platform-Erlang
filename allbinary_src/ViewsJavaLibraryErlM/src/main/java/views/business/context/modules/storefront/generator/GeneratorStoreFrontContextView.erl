@@ -30,35 +30,35 @@
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        case (fun(Target_N65991) -> (get({Target_N65991, '$class'})):contains(Target_N65991, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N65991) -> (erlang:get({Target_N65991, '$class'})):contains(Target_N65991, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66050) -> (erlang:get({Target_N66050, '$class'})):putF(Target_N66050, allbinary_java:string_concat(["View Name: ", (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 % throws Exception
 view(This, Group) when (is_list(Group) orelse Group =:= undefined) ->
         try
-        Result = (fun(Target_N66187) -> (get({Target_N66187, '$class'})):generateComponentsFromObjectConfig(Target_N66187, get({This, abeClientInformation}), (get({This, '$class'})):getTransformInfoInterface(This), Group) end)('TransformsGeneratorUtil':getInstance()),
-        case (fun(Target_N66263) -> (get({Target_N66263, '$class'})):contains(Target_N66263, get({'LogConfigTypeFactory':getInstance(), 'JSPEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        Result = (fun(Target_N66187) -> (erlang:get({Target_N66187, '$class'})):generateComponentsFromObjectConfig(Target_N66187, erlang:get({This, abeClientInformation}), (erlang:get({This, '$class'})):getTransformInfoInterface(This), Group) end)('TransformsGeneratorUtil':getInstance()),
+        case (fun(Target_N66263) -> (erlang:get({Target_N66263, '$class'})):contains(Target_N66263, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPEXTRAOUTPUT'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             throw({'$return', Result});
             false ->
-            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+            throw({'$return', erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 view(This, Argument1) ->
@@ -68,11 +68,11 @@ view(This, Argument1) ->
 view(This) ->
         try
         try
-            throw({'$return', (get({This, '$class'})):view(This, get({'TransformInfosData':getInstance(), 'ALL'}))})
+            throw({'$return', (erlang:get({This, '$class'})):view(This, erlang:get({'TransformInfosData':getInstance(), 'ALL'}))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66495) -> (get({Target_N66495, '$class'})):contains(Target_N66495, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66495) -> (erlang:get({Target_N66495, '$class'})):contains(Target_N66495, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N66554) -> (erlang:get({Target_N66554, '$class'})):put(Target_N66554, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

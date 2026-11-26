@@ -27,7 +27,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'THIS'}, "AllBinaryMediaManagerHTML5"),
+    erlang:put({?MODULE, 'THIS'}, "AllBinaryMediaManagerHTML5"),
     ok.
 
 init_fields(This) ->
@@ -37,7 +37,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -58,35 +58,35 @@ update() ->
 init(SoundsFactoryInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonString = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), get({CommonString, 'INIT'})),
-        (fun(Target_N66223) -> (get({Target_N66223, '$class'})):addNormalPortion(Target_N66223, 50, "Media Manager") end)('ProgressCanvasFactory':getInstance()),
-        (fun(Target_N66262) -> (get({Target_N66262, '$class'})):init(Target_N66262) end)('Sounds':new(SoundsFactoryInterface)).
+        (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({CommonString, 'START'}), erlang:get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), erlang:get({CommonString, 'INIT'})),
+        (fun(Target_N66223) -> (erlang:get({Target_N66223, '$class'})):addNormalPortion(Target_N66223, 50, "Media Manager") end)('ProgressCanvasFactory':getInstance()),
+        (fun(Target_N66262) -> (erlang:get({Target_N66262, '$class'})):init(Target_N66262) end)('Sounds':new(SoundsFactoryInterface)).
 
 % throws Exception
 shutdown(SoundsFactoryInterface) ->
-        (fun(Target_N66357) -> (get({Target_N66357, '$class'})):stopAll(Target_N66357) end)('Sounds':new(SoundsFactoryInterface)),
-        (fun(Target_N66392) -> (get({Target_N66392, '$class'})):closeAll(Target_N66392) end)('Sounds':new(SoundsFactoryInterface)),
-        (fun(Target_N66427) -> (get({Target_N66427, '$class'})):gc(Target_N66427) end)('TsUtil':getInstance()).
+        (fun(Target_N66357) -> (erlang:get({Target_N66357, '$class'})):stopAll(Target_N66357) end)('Sounds':new(SoundsFactoryInterface)),
+        (fun(Target_N66392) -> (erlang:get({Target_N66392, '$class'})):closeAll(Target_N66392) end)('Sounds':new(SoundsFactoryInterface)),
+        (fun(Target_N66427) -> (erlang:get({Target_N66427, '$class'})):gc(Target_N66427) end)('TsUtil':getInstance()).
 
 % throws Exception
 createPlayer(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
         try
-        case (fun(Target_N66515) -> (get({Target_N66515, '$class'})):isFeature(Target_N66515, get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
+        case (fun(Target_N66515) -> (erlang:get({Target_N66515, '$class'})):isFeature(Target_N66515, erlang:get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
             true ->
-            case ((fun(Target_N66605) -> (get({Target_N66605, '$class'})):compareTo(Target_N66605, Resource, get(allbinary_java:static_key('Manager', 'TONE_DEVICE_LOCATOR'))) end)('TsUtil':getInstance()) =:= 0) of
+            case ((fun(Target_N66605) -> (erlang:get({Target_N66605, '$class'})):compareTo(Target_N66605, Resource, erlang:get(allbinary_java:static_key('Manager', 'TONE_DEVICE_LOCATOR'))) end)('TsUtil':getInstance()) =:= 0) of
                 true ->
                 throw({'$return', 'Manager':createPlayer(Resource)});
                 false ->
                 throw({'$return', 'Manager':createPlayer(string:slice(Resource, 0, ((string:length(Resource) - 4)) - (0)))})
             end;
             false ->
-            throw({'$return', get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws MediaException
 playTone(Frequency, Time, Volume) when is_integer(Frequency), is_integer(Time), is_integer(Volume) ->
-        case (fun(Target_N66853) -> (get({Target_N66853, '$class'})):isFeature(Target_N66853, get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
+        case (fun(Target_N66853) -> (erlang:get({Target_N66853, '$class'})):isFeature(Target_N66853, erlang:get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
             true ->
             'Manager':playTone(Frequency, Time, Volume);
             false -> ok

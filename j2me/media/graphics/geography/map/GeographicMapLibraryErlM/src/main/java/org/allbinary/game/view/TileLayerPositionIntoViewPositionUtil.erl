@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,8 +37,8 @@ new() ->
 
 
 init(GameCanvasInterface, ViewPosition) ->
-        GeographicMapCompositeInterface = (get({GameCanvasInterface, '$class'})):getLayerManager(GameCanvasInterface),
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        (get({ViewPosition, '$class'})):setTiledLayer(ViewPosition, TiledLayer).
+        GeographicMapCompositeInterface = (erlang:get({GameCanvasInterface, '$class'})):getLayerManager(GameCanvasInterface),
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        TiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        (erlang:get({ViewPosition, '$class'})):setTiledLayer(ViewPosition, TiledLayer).
 

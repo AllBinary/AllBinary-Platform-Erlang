@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'NotificationUtil':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'NotificationUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,7 +37,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NotificationUtil', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('NotificationUtil', 'SINGLETON')).
 
 notify(This, Command, Resource, Message) when (is_list(Resource) orelse Resource =:= undefined), (is_list(Message) orelse Message =:= undefined) ->
         ok.

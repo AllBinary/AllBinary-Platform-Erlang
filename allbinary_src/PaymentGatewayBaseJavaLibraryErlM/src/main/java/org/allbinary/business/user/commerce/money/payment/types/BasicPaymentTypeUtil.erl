@@ -21,22 +21,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BasicPaymentTypeUtil':new()),
+    erlang:put({?MODULE, instance}, 'BasicPaymentTypeUtil':new()),
         ok,
     ok.
 
 init_fields(This) ->
-    put({This, paymentTypeVector}, 'BasicArrayListD':new()),
+    erlang:put({This, paymentTypeVector}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BasicPaymentTypeUtil', instance)).
+        erlang:get(allbinary_java:static_key('BasicPaymentTypeUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,15 +45,15 @@ new() ->
         ok.
 
 add(This, PaymentType) ->
-        (get({get({This, paymentTypeVector}), '$class'})):add(get({This, paymentTypeVector}), PaymentType).
+        (fun(Target_N65869) -> (erlang:get({Target_N65869, '$class'})):add(Target_N65869, PaymentType) end)(erlang:get({This, paymentTypeVector})).
 
 % throws Exception
 get(This, PaymentTypeString) when (is_list(PaymentTypeString) orelse PaymentTypeString =:= undefined) ->
         try
-        Size = (get({get({This, paymentTypeVector}), '$class'})):size(get({This, paymentTypeVector})),
+        Size = (fun(Target_N65956) -> (erlang:get({Target_N65956, '$class'})):size(Target_N65956) end)(erlang:get({This, paymentTypeVector})),
         lists:foreach(fun(I) ->
-            PaymentType = (get({get({This, paymentTypeVector}), '$class'})):get(get({This, paymentTypeVector}), I),
-            case ((fun(Target_N66071) -> (get({Target_N66071, '$class'})):compareTo(Target_N66071, PaymentTypeString) end)((get({PaymentType, '$class'})):getName(PaymentType)) =:= 0) of
+            PaymentType = (fun(Target_N66009) -> (erlang:get({Target_N66009, '$class'})):get(Target_N66009, I) end)(erlang:get({This, paymentTypeVector})),
+            case ((fun(Target_N66071) -> (erlang:get({Target_N66071, '$class'})):compareTo(Target_N66071, PaymentTypeString) end)((erlang:get({PaymentType, '$class'})):getName(PaymentType)) =:= 0) of
                 true ->
                 throw({'$return', PaymentType});
                 false -> ok
@@ -63,16 +63,16 @@ get(This, PaymentTypeString) when (is_list(PaymentTypeString) orelse PaymentType
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isContain(This, PaymentType) ->
-        (get({get({This, paymentTypeVector}), '$class'})):contains(get({This, paymentTypeVector}), PaymentType).
+        (fun(Target_N66297) -> (erlang:get({Target_N66297, '$class'})):contains(Target_N66297, PaymentType) end)(erlang:get({This, paymentTypeVector})).
 
 difference(This, A_PaymentTypeVector) ->
         Diff = 'BasicArrayListD':new(),
-        Size = (get({get({This, paymentTypeVector}), '$class'})):size(get({This, paymentTypeVector})),
+        Size = (fun(Target_N66424) -> (erlang:get({Target_N66424, '$class'})):size(Target_N66424) end)(erlang:get({This, paymentTypeVector})),
         lists:foreach(fun(I) ->
-            PaymentType = (get({get({This, paymentTypeVector}), '$class'})):get(get({This, paymentTypeVector}), I),
-            case (not (get({A_PaymentTypeVector, '$class'})):contains(A_PaymentTypeVector, PaymentType)) of
+            PaymentType = (fun(Target_N66477) -> (erlang:get({Target_N66477, '$class'})):get(Target_N66477, I) end)(erlang:get({This, paymentTypeVector})),
+            case (not (erlang:get({A_PaymentTypeVector, '$class'})):contains(A_PaymentTypeVector, PaymentType)) of
                 true ->
-                (get({Diff, '$class'})):add(Diff, PaymentType);
+                (erlang:get({Diff, '$class'})):add(Diff, PaymentType);
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),

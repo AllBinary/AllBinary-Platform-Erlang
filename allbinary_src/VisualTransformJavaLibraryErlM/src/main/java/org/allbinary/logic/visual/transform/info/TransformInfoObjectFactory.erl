@@ -27,21 +27,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TransformInfoObjectFactory':new()),
+    erlang:put({?MODULE, instance}, 'TransformInfoObjectFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TransformInfoObjectFactory', instance)).
+        erlang:get(allbinary_java:static_key('TransformInfoObjectFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -53,27 +53,27 @@ new() ->
 getInstance(This, AbeClientInformation, TransformInfoInterface) ->
         try
         try
-            case (fun(Target_N66114) -> (get({Target_N66114, '$class'})):contains(Target_N66114, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66114) -> (erlang:get({Target_N66114, '$class'})):contains(Target_N66114, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                put({local, commonStrings}, 'CommonStrings':getInstance()),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Creating View: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, get({get({local, commonStrings}), 'GET_INSTANCE'}));
+                erlang:put({local, ?MODULE, 'N66095', commonStrings}, 'CommonStrings':getInstance()),
+                (fun(Target_N66223) -> (erlang:get({Target_N66223, '$class'})):putF(Target_N66223, allbinary_java:string_concat(["Creating View: ", (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, erlang:get({erlang:get({local, ?MODULE, 'N66095', commonStrings}), 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            Params = array:new(1, {default, undefined}),
-            Classes = array:new(1, {default, undefined}),
-            array:set(0, 'TransformInfoInterface', Classes),
-            array:set(0, TransformInfoInterface, Params),
-            AnyType = (fun(Target_N66518) -> (get({Target_N66518, '$class'})):getInstance(Target_N66518, AbeClientInformation, (get({TransformInfoInterface, '$class'})):getObjectFile(TransformInfoInterface), Classes, Params) end)('AbeFactory':getInstance()),
+            erlang:put({local, ?MODULE, 'N66095', params}, array:new(1, {default, undefined})),
+            erlang:put({local, ?MODULE, 'N66095', classes}, array:new(1, {default, undefined})),
+            erlang:put({local, ?MODULE, 'N66095', classes}, array:set(0, 'TransformInfoInterface', erlang:get({local, ?MODULE, 'N66095', classes}))),
+            erlang:put({local, ?MODULE, 'N66095', params}, array:set(0, TransformInfoInterface, erlang:get({local, ?MODULE, 'N66095', params}))),
+            AnyType = (fun(Target_N66518) -> (erlang:get({Target_N66518, '$class'})):getInstance(Target_N66518, AbeClientInformation, (erlang:get({TransformInfoInterface, '$class'})):getObjectFile(TransformInfoInterface), erlang:get({local, ?MODULE, 'N66095', classes}), erlang:get({local, ?MODULE, 'N66095', params})) end)('AbeFactory':getInstance()),
             case (AnyType =:= undefined) of
                 true ->
                 case (TransformInfoInterface =/= undefined) of
                     true ->
                     StringBuffer = 'StringMaker':new(),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "\nNo Such View Name: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "\nNo Such View Object: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({TransformInfoInterface, '$class'})):getObjectFile(TransformInfoInterface)),
-                    erlang:error({'Exception', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\nNo Such View Name: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\nNo Such View Object: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({TransformInfoInterface, '$class'})):getObjectFile(TransformInfoInterface)),
+                    erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
                     false ->
                     erlang:error({'Exception', "No Such View Object since transformInfo is null"})
                 end;
@@ -81,16 +81,16 @@ getInstance(This, AbeClientInformation, TransformInfoInterface) ->
             end,
             throw({'$return', AnyType})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, error}, "Failed To Get Instance: "),
+            erlang:put({local, ?MODULE, 'N66095', error}, "Failed To Get Instance: "),
             case (TransformInfoInterface =/= undefined) of
                 true ->
-                put({local, error}, allbinary_java:string_concat([get({local, error}), (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]));
+                erlang:put({local, ?MODULE, 'N66095', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66095', error}), (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]));
                 false -> ok
             end,
-            case (fun(Target_N67031) -> (get({Target_N67031, '$class'})):contains(Target_N67031, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67031) -> (erlang:get({Target_N67031, '$class'})):contains(Target_N67031, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                put({local, commonStrings}, 'CommonStrings':getInstance()),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({local, error}), This, get({get({local, commonStrings}), 'GET_INSTANCE'}), E);
+                erlang:put({local, ?MODULE, 'N66095', commonStrings}, 'CommonStrings':getInstance()),
+                (fun(Target_N67140) -> (erlang:get({Target_N67140, '$class'})):put(Target_N67140, erlang:get({local, ?MODULE, 'N66095', error}), This, erlang:get({erlang:get({local, ?MODULE, 'N66095', commonStrings}), 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

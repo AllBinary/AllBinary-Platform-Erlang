@@ -46,15 +46,15 @@
     apply('Paintable', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "MENU"),
+    erlang:put({?MODULE, 'NAME'}, "MENU"),
     ok.
 
 init_fields(This) ->
-    put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
-    put({This, drawStringUtil}, 'DrawVerticalStringUtil':getInstance()),
+    erlang:put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
+    erlang:put({This, drawStringUtil}, 'DrawVerticalStringUtil':getInstance()),
     allbinary_java:init_field(This, label, undefined),
     allbinary_java:init_field(This, foregroundBasicColor, undefined),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     allbinary_java:init_field(This, rectangle, undefined),
     allbinary_java:init_field(This, 'BORDER', 0),
     allbinary_java:init_field(This, heightOffset, 0),
@@ -66,80 +66,80 @@ init_fields(This) ->
 new(Rectangle, BackgroundBasicColor, ForegroundBasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Rectangle, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, Rectangle, BackgroundBasicColor, ForegroundBasicColor) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, foregroundBasicColor}, ForegroundBasicColor),
-        put({This, label}, get(allbinary_java:static_key('BasicPopupMenuPaintable', 'NAME'))),
-        put({This, rectangle}, Rectangle),
+        erlang:put({This, foregroundBasicColor}, ForegroundBasicColor),
+        erlang:put({This, label}, erlang:get(allbinary_java:static_key('BasicPopupMenuPaintable', 'NAME'))),
+        erlang:put({This, rectangle}, Rectangle),
         case ('J2MEUtil':isJ2ME() orelse 'J2MEUtil':isHTML()) of
             true ->
-            put({This, animationInterface}, (fun(Target_N66896) -> (get({Target_N66896, '$class'})):getInstance(Target_N66896, 0) end)('NullAnimationFactory':getFactoryInstance()));
+            erlang:put({This, animationInterface}, (fun(Target_N66896) -> (erlang:get({Target_N66896, '$class'})):getInstance(Target_N66896, 0) end)('NullAnimationFactory':getFactoryInstance()));
             false ->
-            put({This, animationInterface}, 'RectangleFilledAnimation':new((get({get({This, rectangle}), '$class'})):getWidth(get({This, rectangle})), (get({get({This, rectangle}), '$class'})):getHeight(get({This, rectangle})), get({'BasicColorFactory':getInstance(), 'TRANSPARENT_GREY'})))
+            erlang:put({This, animationInterface}, 'RectangleFilledAnimation':new((fun(Target_N66805) -> (erlang:get({Target_N66805, '$class'})):getWidth(Target_N66805) end)(erlang:get({This, rectangle})), (fun(Target_N66824) -> (erlang:get({Target_N66824, '$class'})):getHeight(Target_N66824) end)(erlang:get({This, rectangle})), erlang:get({'BasicColorFactory':getInstance(), 'TRANSPARENT_GREY'})))
         end,
-        (get({This, '$class'})):init(This, Rectangle).
+        (erlang:get({This, '$class'})):init(This, Rectangle).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
         Features = 'Features':getInstance(),
-        IsOpenGL = (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
-        (get({get({This, drawStringUtil}), '$class'})):updateMeasurement(get({This, drawStringUtil}), Graphics, get({This, label})),
-        put({local, 'BORDER'}, 0),
+        IsOpenGL = (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
+        (fun(Target_N67246) -> (erlang:get({Target_N67246, '$class'})):updateMeasurement(Target_N67246, Graphics, erlang:get({This, label})) end)(erlang:get({This, drawStringUtil})),
+        erlang:put({local, ?MODULE, 'N67062', 'BORDER'}, 0),
         case ('J2MEUtil':isHTML() orelse IsOpenGL) of
             true ->
-            put({local, 'BORDER'}, ('MyFontProcessor':defaultCharWidth(Font) / 2));
+            erlang:put({local, ?MODULE, 'N67062', 'BORDER'}, allbinary_java:divide('MyFontProcessor':defaultCharWidth(Font), 2));
             false ->
-            case (('AndroidUtil':isAndroid() orelse 'J2MEUtil':isJ2SE()) orelse get(allbinary_java:static_key('SWTUtil', isSWT))) of
+            case (('AndroidUtil':isAndroid() orelse 'J2MEUtil':isJ2SE()) orelse erlang:get(allbinary_java:static_key('SWTUtil', isSWT))) of
             true ->
-            put({local, 'BORDER'}, 'MyFontProcessor':defaultCharWidth(Font));
+            erlang:put({local, ?MODULE, 'N67062', 'BORDER'}, 'MyFontProcessor':defaultCharWidth(Font));
             false ->
-            put({local, 'BORDER'}, ('MyFontProcessor':defaultCharWidth(Font) * 2))
+            erlang:put({local, ?MODULE, 'N67062', 'BORDER'}, ('MyFontProcessor':defaultCharWidth(Font) * 2))
         end
         end,
-        put({This, 'BORDER'}, get({local, 'BORDER'})),
-        put({This, heightOffset}, ((get({get({This, rectangle}), '$class'})):getHeight(get({This, rectangle})) - (((get({Font, '$class'})):getHeight(Font) * (fun(Target_N67677) -> (get({Target_N67677, '$class'})):length(Target_N67677) end)(get(allbinary_java:static_key('BasicPopupMenuPaintable', 'NAME'))))))),
-        case (fun(Target_N67709) -> (get({Target_N67709, '$class'})):isAnyThreed(Target_N67709) end)('OpenGLFeatureUtil':getInstance()) of
+        erlang:put({This, 'BORDER'}, erlang:get({local, ?MODULE, 'N67062', 'BORDER'})),
+        erlang:put({This, heightOffset}, ((fun(Target_N67635) -> (erlang:get({Target_N67635, '$class'})):getHeight(Target_N67635) end)(erlang:get({This, rectangle})) - (((erlang:get({Font, '$class'})):getHeight(Font) * (fun(Target_N67677) -> (erlang:get({Target_N67677, '$class'})):length(Target_N67677) end)(erlang:get(allbinary_java:static_key('BasicPopupMenuPaintable', 'NAME'))))))),
+        case (fun(Target_N67709) -> (erlang:get({Target_N67709, '$class'})):isAnyThreed(Target_N67709) end)('OpenGLFeatureUtil':getInstance()) of
             true ->
-            put({This, heightOffset}, (get({This, heightOffset}) - ((get({Font, '$class'})):getHeight(Font) + 2))),
+            erlang:put({This, heightOffset}, (erlang:get({This, heightOffset}) - ((erlang:get({Font, '$class'})):getHeight(Font) + 2))),
             case 'AndroidUtil':isAndroid() of
                 true ->
-                put({This, heightOffset}, (get({Font, '$class'})):getHeight(Font));
+                erlang:put({This, heightOffset}, (erlang:get({Font, '$class'})):getHeight(Font));
                 false ->
-                put({This, heightOffset}, (get({This, heightOffset}) - ((get({Font, '$class'})):getHeight(Font) + 2)))
+                erlang:put({This, heightOffset}, (erlang:get({This, heightOffset}) - ((erlang:get({Font, '$class'})):getHeight(Font) + 2)))
             end;
             false -> ok
         end,
-        put({This, offset}, (((get({This, heightOffset}) bsr 1)) + (case (fun(Target_N67953) -> (get({Target_N67953, '$class'})):isJOGL(Target_N67953) end)('SWTJOGLProcessor':getInstance()) of true -> 4; false -> 0 end))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        erlang:put({This, offset}, (((erlang:get({This, heightOffset}) bsr 1)) + (case (fun(Target_N67953) -> (erlang:get({Target_N67953, '$class'})):isJOGL(Target_N67953) end)('SWTJOGLProcessor':getInstance()) of true -> 4; false -> 0 end))),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 % throws Exception
 init(This, Rectangle) ->
-        put({This, rectangle}, Rectangle),
-        Width = (get({get({This, rectangle}), '$class'})):getWidth(get({This, rectangle})),
-        Height = (get({get({This, rectangle}), '$class'})):getHeight(get({This, rectangle})),
+        erlang:put({This, rectangle}, Rectangle),
+        Width = (fun(Target_N68135) -> (erlang:get({Target_N68135, '$class'})):getWidth(Target_N68135) end)(erlang:get({This, rectangle})),
+        Height = (fun(Target_N68184) -> (erlang:get({Target_N68184, '$class'})):getHeight(Target_N68184) end)(erlang:get({This, rectangle})),
         case ('J2MEUtil':isJ2ME() orelse 'J2MEUtil':isHTML()) of
             true ->
             ok;
             false ->
-            RectangleFilledAnimation = get({This, animationInterface}),
-            (get({RectangleFilledAnimation, '$class'})):setWidth(RectangleFilledAnimation, Width),
-            (get({RectangleFilledAnimation, '$class'})):setHeight(RectangleFilledAnimation, Height)
+            RectangleFilledAnimation = erlang:get({This, animationInterface}),
+            (erlang:get({RectangleFilledAnimation, '$class'})):setWidth(RectangleFilledAnimation, Width),
+            (erlang:get({RectangleFilledAnimation, '$class'})):setHeight(RectangleFilledAnimation, Height)
         end.
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        Point = (get({get({This, rectangle}), '$class'})):getPoint(get({This, rectangle})),
-        X = (get({Point, '$class'})):getX(Point),
-        Y = (get({Point, '$class'})):getY(Point),
-        Width = (get({get({This, rectangle}), '$class'})):getWidth(get({This, rectangle})),
-        Height = (get({get({This, rectangle}), '$class'})):getHeight(get({This, rectangle})),
-        (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, X, Y),
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, get({This, foregroundBasicColor})),
-        (get({get({This, drawStringUtil}), '$class'})):paintVerticle(get({This, drawStringUtil}), Graphics, get({This, label}), (X + get({This, 'BORDER'})), (Y + get({This, offset})), 0),
-        (get({Graphics, '$class'})):drawRect(Graphics, X, Y, Width, Height).
+        (fun(Target_N68451) -> (erlang:get({Target_N68451, '$class'})):process(Target_N68451, Graphics) end)(erlang:get({This, myFontProcessor})),
+        Point = (fun(Target_N68500) -> (erlang:get({Target_N68500, '$class'})):getPoint(Target_N68500) end)(erlang:get({This, rectangle})),
+        X = (erlang:get({Point, '$class'})):getX(Point),
+        Y = (erlang:get({Point, '$class'})):getY(Point),
+        Width = (fun(Target_N68645) -> (erlang:get({Target_N68645, '$class'})):getWidth(Target_N68645) end)(erlang:get({This, rectangle})),
+        Height = (fun(Target_N68694) -> (erlang:get({Target_N68694, '$class'})):getHeight(Target_N68694) end)(erlang:get({This, rectangle})),
+        (fun(Target_N68728) -> (erlang:get({Target_N68728, '$class'})):paintXY(Target_N68728, Graphics, X, Y) end)(erlang:get({This, animationInterface})),
+        (fun(Target_N68778) -> (erlang:get({Target_N68778, '$class'})):setBasicColorP(Target_N68778, Graphics, erlang:get({This, foregroundBasicColor})) end)(erlang:get({This, basicSetColorUtil})),
+        (fun(Target_N68823) -> (erlang:get({Target_N68823, '$class'})):paintVerticle(Target_N68823, Graphics, erlang:get({This, label}), (X + erlang:get({This, 'BORDER'})), (Y + erlang:get({This, offset})), 0) end)(erlang:get({This, drawStringUtil})),
+        (erlang:get({Graphics, '$class'})):drawRect(Graphics, X, Y, Width, Height).
 

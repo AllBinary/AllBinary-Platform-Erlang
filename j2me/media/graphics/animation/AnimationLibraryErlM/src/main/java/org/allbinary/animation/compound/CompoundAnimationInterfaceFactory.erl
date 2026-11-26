@@ -34,36 +34,36 @@ init_fields(This) ->
 new(BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory),
     This.
 
 '$init'(This, BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
     init_fields(This),
-        put({This, basicAnimationInterfaceFactoryInterfaceArrayP}, BasicAnimationInterfaceFactoryInterfaceArray),
-        put({This, animationBehaviorFactory}, AnimationBehaviorFactory).
+        erlang:put({This, basicAnimationInterfaceFactoryInterfaceArrayP}, BasicAnimationInterfaceFactoryInterfaceArray),
+        erlang:put({This, animationBehaviorFactory}, AnimationBehaviorFactory).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        Size = array:size(get({This, basicAnimationInterfaceFactoryInterfaceArrayP})),
-        AnimationInterfaceArray = (get({This, '$class'})):createArray(This, Size),
+        Size = array:size(erlang:get({This, basicAnimationInterfaceFactoryInterfaceArrayP})),
+        erlang:put({local, ?MODULE, 'N65961', animationInterfaceArray}, (erlang:get({This, '$class'})):createArray(This, Size)),
         lists:foreach(fun(Index) ->
-            array:set(Index, (fun(Target_N66114) -> (get({Target_N66114, '$class'})):getInstance(Target_N66114, InstanceId) end)(array:get(Index, get({This, basicAnimationInterfaceFactoryInterfaceArrayP}))), AnimationInterfaceArray)
+            erlang:put({local, ?MODULE, 'N65961', animationInterfaceArray}, array:set(Index, (fun(Target_N66114) -> (erlang:get({Target_N66114, '$class'})):getInstance(Target_N66114, InstanceId) end)(array:get(Index, erlang:get({This, basicAnimationInterfaceFactoryInterfaceArrayP}))), erlang:get({local, ?MODULE, 'N65961', animationInterfaceArray})))
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):createAnimation(This, AnimationInterfaceArray).
+        (erlang:get({This, '$class'})):createAnimation(This, erlang:get({local, ?MODULE, 'N65961', animationInterfaceArray})).
 
 createArray(This, Size) when is_integer(Size) ->
-        get({'NullAnimationFactory':getFactoryInstance(), 'EMPTY_ARRAY'}).
+        erlang:get({'NullAnimationFactory':getFactoryInstance(), 'EMPTY_ARRAY'}).
 
 createAnimation(This, AnimationInterfaceArray) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
-        (fun(Target_N66414) -> (get({Target_N66414, '$class'})):getInstance(Target_N66414, 0) end)('NullAnimationFactory':getFactoryInstance()).
+        (fun(Target_N66414) -> (erlang:get({Target_N66414, '$class'})):getInstance(Target_N66414, 0) end)('NullAnimationFactory':getFactoryInstance()).
 
 getBasicAnimationInterfaceFactoryInterfaceArray(This) ->
-        get({This, basicAnimationInterfaceFactoryInterfaceArrayP}).
+        erlang:get({This, basicAnimationInterfaceFactoryInterfaceArrayP}).
 
 setInitialScale(This, ScaleProperties) ->
-        Size = array:size(get({This, basicAnimationInterfaceFactoryInterfaceArrayP})),
+        Size = array:size(erlang:get({This, basicAnimationInterfaceFactoryInterfaceArrayP})),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66618) -> (get({Target_N66618, '$class'})):setInitialScale(Target_N66618, ScaleProperties) end)(array:get(Index, get({This, basicAnimationInterfaceFactoryInterfaceArrayP})))
+            (fun(Target_N66618) -> (erlang:get({Target_N66618, '$class'})):setInitialScale(Target_N66618, ScaleProperties) end)(array:get(Index, erlang:get({This, basicAnimationInterfaceFactoryInterfaceArrayP})))
         end, lists:seq(0, Size - 1)).
 

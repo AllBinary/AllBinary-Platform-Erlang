@@ -34,37 +34,37 @@
     apply('Image', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_OPENGL_IMAGE'}, 'OpenGLESImage':new(get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), get(allbinary_java:static_key('PlatformBitmapBaseFactory', 'NULL_PLATFORM_BITMAP_BASE_FACTORY')), get(allbinary_java:static_key('PlatformTextureBaseFactory', 'NULL_PLATFORM_TEXTURE_BASE_FACTORY')))),
-    put({?MODULE, texture2dList}, 'BasicArrayListD':new()),
-    put({?MODULE, 'TYPE'}, 4),
+    erlang:put({?MODULE, 'NULL_OPENGL_IMAGE'}, 'OpenGLESImage':new(erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), erlang:get(allbinary_java:static_key('PlatformBitmapBaseFactory', 'NULL_PLATFORM_BITMAP_BASE_FACTORY')), erlang:get(allbinary_java:static_key('PlatformTextureBaseFactory', 'NULL_PLATFORM_TEXTURE_BASE_FACTORY')))),
+    erlang:put({?MODULE, texture2dList}, 'BasicArrayListD':new()),
+    erlang:put({?MODULE, 'TYPE'}, 4),
     ok.
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, textureFactory, undefined),
     allbinary_java:init_field(This, openGLBitmap, undefined),
-    put({This, openGLESImageProperties}, 'OpenGLESImageProperties':new()),
-    put({This, imageProcessor}, 'OpenGLESImageProcessor':getInstance()),
-    put({This, openGLESImageTranslate}, 'OpenGLESImageTranslate':getInstance()),
+    erlang:put({This, openGLESImageProperties}, 'OpenGLESImageProperties':new()),
+    erlang:put({This, imageProcessor}, 'OpenGLESImageProcessor':getInstance()),
+    erlang:put({This, openGLESImageTranslate}, 'OpenGLESImageTranslate':getInstance()),
     ok.
 
 
 new(Image, BitmapFactory, TextureFactory) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, BitmapFactory, TextureFactory),
     This.
 
 '$init'(This, Image, BitmapFactory, TextureFactory) ->
     'Image':'$init'(This),
     init_fields(This),
-        put({This, openGLBitmap}, (get({BitmapFactory, '$class'})):createBitmap(BitmapFactory, Image)),
-        put({This, textureFactory}, TextureFactory).
+        erlang:put({This, openGLBitmap}, (erlang:get({BitmapFactory, '$class'})):createBitmap(BitmapFactory, Image)),
+        erlang:put({This, textureFactory}, TextureFactory).
 
 % throws Exception
 set(This, Gl) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 initTexture(This, Gl) ->
         false.
@@ -80,5 +80,5 @@ draw(This, Argument1, Argument2, Argument3, Argument4) ->
     'Image':draw(This, Argument1, Argument2, Argument3, Argument4).
 
 getType(This) ->
-        get(allbinary_java:static_key('OpenGLESImage', 'TYPE')).
+        erlang:get(allbinary_java:static_key('OpenGLESImage', 'TYPE')).
 

@@ -50,7 +50,7 @@
 -allbinary_implements(['UserInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, userName, undefined),
     allbinary_java:init_field(This, prefixName, undefined),
     allbinary_java:init_field(This, firstName, undefined),
@@ -80,110 +80,110 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, userConfigurationInterface}, 'UserConfigurationInterfaceFactory':getInstance()),
-        put({This, password}, 'Password':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+        erlang:put({This, userConfigurationInterface}, 'UserConfigurationInterfaceFactory':getInstance()),
+        erlang:put({This, password}, 'Password':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
 
 new(Request) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Request),
     This.
 
 '$init'(This, Request) ->
     init_fields(This),
-        (get({This, '$class'})):getFormData(This, (fun(Target_N67483) -> (get({Target_N67483, '$class'})):toHashMap(Target_N67483) end)('RequestParams':new(Request))),
-        put({This, userConfigurationInterface}, 'UserConfigurationInterfaceFactory':getInstance((get({This, '$class'})):getRole(This)))
+        (erlang:get({This, '$class'})):getFormData(This, (fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):toHashMap(Target_N67483) end)('RequestParams':new(Request))),
+        erlang:put({This, userConfigurationInterface}, 'UserConfigurationInterfaceFactory':getInstance((erlang:get({This, '$class'})):getRole(This)))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 % throws Exception
 getFormData(This, UserHashMap) ->
-        put({This, userName}, (fun(Target_N67789) -> (get({Target_N67789, '$class'})):get(Target_N67789) end)('UserName':new(UserHashMap))),
+        erlang:put({This, userName}, (fun(Target_N67789) -> (erlang:get({Target_N67789, '$class'})):get(Target_N67789) end)('UserName':new(UserHashMap))),
         StringUtil = 'StringUtil':getInstance(),
-        put({local, passwordString}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'PASSWORD'))))),
+        erlang:put({local, ?MODULE, 'N67763', passwordString}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'PASSWORD'))))),
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case ((get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({This, userName})) andalso (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({local, passwordString}))) of
+        case ((erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, erlang:get({This, userName})) andalso (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, erlang:get({local, ?MODULE, 'N67763', passwordString}))) of
             true ->
-            put({This, userName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('WeblisketSessionData', 'REMOVABLEUSERNAME'))))),
-            put({local, passwordString}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('WeblisketSessionData', 'REMOVABLEPASSWORD')))));
+            erlang:put({This, userName}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('WeblisketSessionData', 'REMOVABLEUSERNAME'))))),
+            erlang:put({local, ?MODULE, 'N67763', passwordString}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('WeblisketSessionData', 'REMOVABLEPASSWORD')))));
             false -> ok
         end,
-        Encryption = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'EntryData':getInstance(), 'ENCRYPTION'}))),
-        Secret = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'SECRET')))),
-        put({This, password}, 'Password':new(get({local, passwordString}))),
-        put({This, prefixName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'PREFIXNAME'))))),
-        put({This, firstName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'FIRSTNAME'))))),
-        put({This, lastName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'LASTNAME'))))),
-        put({This, middleName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'MIDDLENAME'))))),
-        put({This, suffixName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'SUFFIXNAME'))))),
-        put({This, company}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'COMPANY'))))),
-        put({This, positionAtCompany}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'POSITIONATCOMPANY'))))),
-        put({This, mainEmail}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'MAINEMAIL'))))),
-        put({This, secondaryEmail}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'SECONDARYEMAIL'))))),
-        put({This, homePhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'HOMEPHONE'))))),
-        put({This, cellPhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'CELLPHONE'))))),
-        put({This, workPhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'WORKPHONE'))))),
-        put({This, otherContact}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'OTHERCONTACT'))))),
-        put({This, electronicDevice}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'ELECTRONICDEVICE'))))),
-        put({This, fax}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'FAX'))))),
-        put({This, role}, 'UserRoleB':getRole((get({UserHashMap, '$class'})):get(UserHashMap, (fun(Target_N69839) -> (get({Target_N69839, '$class'})):toString(Target_N69839) end)(get(allbinary_java:static_key('UserRoleData', 'NAME')))))),
-        put({This, permissions}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get(allbinary_java:static_key('UserData', 'PERMISSIONS'))))),
-        case ((not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({This, permissions}))) andalso ((get({get({This, permissions}), '$class'})):compareTo(get({This, permissions}), get({'StoreFrontData':getInstance(), 'NAME'})) =:= 0)) of
+        Encryption = (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get({'EntryData':getInstance(), 'ENCRYPTION'}))),
+        Secret = (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'SECRET')))),
+        erlang:put({This, password}, 'Password':new(erlang:get({local, ?MODULE, 'N67763', passwordString}))),
+        erlang:put({This, prefixName}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'PREFIXNAME'))))),
+        erlang:put({This, firstName}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'FIRSTNAME'))))),
+        erlang:put({This, lastName}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'LASTNAME'))))),
+        erlang:put({This, middleName}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'MIDDLENAME'))))),
+        erlang:put({This, suffixName}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'SUFFIXNAME'))))),
+        erlang:put({This, company}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'COMPANY'))))),
+        erlang:put({This, positionAtCompany}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'POSITIONATCOMPANY'))))),
+        erlang:put({This, mainEmail}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'MAINEMAIL'))))),
+        erlang:put({This, secondaryEmail}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'SECONDARYEMAIL'))))),
+        erlang:put({This, homePhone}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'HOMEPHONE'))))),
+        erlang:put({This, cellPhone}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'CELLPHONE'))))),
+        erlang:put({This, workPhone}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'WORKPHONE'))))),
+        erlang:put({This, otherContact}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'OTHERCONTACT'))))),
+        erlang:put({This, electronicDevice}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'ELECTRONICDEVICE'))))),
+        erlang:put({This, fax}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'FAX'))))),
+        erlang:put({This, role}, 'UserRoleB':getRole((erlang:get({UserHashMap, '$class'})):get(UserHashMap, (fun(Target_N69839) -> (erlang:get({Target_N69839, '$class'})):toString(Target_N69839) end)(erlang:get(allbinary_java:static_key('UserRoleData', 'NAME')))))),
+        erlang:put({This, permissions}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get(allbinary_java:static_key('UserData', 'PERMISSIONS'))))),
+        case ((not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, erlang:get({This, permissions}))) andalso ((fun(Target_N70010) -> (erlang:get({Target_N70010, '$class'})):compareTo(Target_N70010, erlang:get({'StoreFrontData':getInstance(), 'NAME'})) end)(erlang:get({This, permissions})) =:= 0)) of
             true ->
-            put({This, permissions}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'StoreFrontData':getInstance(), 'NAME'}))));
+            erlang:put({This, permissions}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'}))));
             false ->
-            case (get({This, permissions}) =:= undefined) of
+            case (erlang:get({This, permissions}) =:= undefined) of
             true ->
-            put({This, permissions}, "No Permissions");
+            erlang:put({This, permissions}, "No Permissions");
             false -> ok
         end
         end,
-        put({This, enable}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'EntryData':getInstance(), 'ENABLE'})))).
+        erlang:put({This, enable}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({UserHashMap, '$class'})):get(UserHashMap, erlang:get({'EntryData':getInstance(), 'ENABLE'})))).
 
 isValid(This) ->
         try
         try
-            put({local, valid}, true),
-            case (not (fun(Target_N70430) -> (get({Target_N70430, '$class'})):booleanValue(Target_N70430) end)((fun(Target_N70437) -> (get({Target_N70437, '$class'})):isValid(Target_N70437, get({This, userName})) end)('UserName':getInstance()))) of
+            erlang:put({local, ?MODULE, 'N70364', valid}, true),
+            case (not (fun(Target_N70430) -> (erlang:get({Target_N70430, '$class'})):booleanValue(Target_N70430) end)((fun(Target_N70437) -> (erlang:get({Target_N70437, '$class'})):isValid(Target_N70437, erlang:get({This, userName})) end)('UserName':getInstance()))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N70364', valid}, false);
                 false -> ok
             end,
-            case (not (fun(Target_N70525) -> (get({Target_N70525, '$class'})):booleanValue(Target_N70525) end)((get({get({This, password}), '$class'})):isValid(get({This, password})))) of
+            case (not (fun(Target_N70525) -> (erlang:get({Target_N70525, '$class'})):booleanValue(Target_N70525) end)((fun(Target_N70532) -> (erlang:get({Target_N70532, '$class'})):isValid(Target_N70532) end)(erlang:get({This, password})))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N70364', valid}, false);
                 false -> ok
             end,
             StringValidationUtil = 'StringValidationUtil':getInstance(),
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, firstName}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, firstName}), 1, erlang:get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N70364', valid}, false);
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, lastName}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, lastName}), 1, erlang:get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N70364', valid}, false);
                 false -> ok
             end,
-            case ((not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, mainEmail}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) orelse (allbinary_java:index_of(get({This, mainEmail}), "@") =:= (-1))) of
+            case ((not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, mainEmail}), 1, erlang:get(allbinary_java:static_key('UserData', 'MAXLEN')))) orelse (allbinary_java:index_of(erlang:get({This, mainEmail}), "@") =:= (-1))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N70364', valid}, false);
                 false -> ok
             end,
-            throw({'$return', get({local, valid})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N70364', valid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N71013) -> (get({Target_N71013, '$class'})):contains(Target_N71013, get({'LogConfigTypeFactory':getInstance(), 'VALIDATIONERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N71013) -> (erlang:get({Target_N71013, '$class'})):contains(Target_N71013, erlang:get({'LogConfigTypeFactory':getInstance(), 'VALIDATIONERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({CommonStrings, 'IS_VALID'}), E);
+                (fun(Target_N71122) -> (erlang:get({Target_N71122, '$class'})):put(Target_N71122, "Failed to validate form", This, erlang:get({CommonStrings, 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -195,28 +195,28 @@ validationInfo(This) ->
         try
             StringValidationUtil = 'StringValidationUtil':getInstance(),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'UserName':getValidationInfo(get({This, userName}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, password}), '$class'})):getValidationInfo(get({This, password}))),
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, firstName}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'UserName':getValidationInfo(erlang:get({This, userName}))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71428) -> (erlang:get({Target_N71428, '$class'})):getValidationInfo(Target_N71428) end)(erlang:get({This, password}))),
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, firstName}), 1, erlang:get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid First Name.<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid First Name.<br />");
                 false -> ok
             end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, lastName}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
+            case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, lastName}), 1, erlang:get(allbinary_java:static_key('UserData', 'MAXLEN')))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid Last Name.<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid Last Name.<br />");
                 false -> ok
             end,
-            case ((not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, mainEmail}), 1, get(allbinary_java:static_key('UserData', 'MAXLEN')))) orelse (allbinary_java:index_of(get({This, mainEmail}), "@") =:= (-1))) of
+            case ((not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, mainEmail}), 1, erlang:get(allbinary_java:static_key('UserData', 'MAXLEN')))) orelse (allbinary_java:index_of(erlang:get({This, mainEmail}), "@") =:= (-1))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid email address.<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid email address.<br />");
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N71809) -> (get({Target_N71809, '$class'})):contains(Target_N71809, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N71809) -> (erlang:get({Target_N71809, '$class'})):contains(Target_N71809, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N71868) -> (erlang:get({Target_N71868, '$class'})):put(Target_N71868, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})
@@ -224,212 +224,212 @@ validationInfo(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userName}, Value).
+        erlang:put({This, userName}, Value).
 
 setPrefixName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, prefixName}, Value).
+        erlang:put({This, prefixName}, Value).
 
 setFirstName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, firstName}, Value).
+        erlang:put({This, firstName}, Value).
 
 setLastName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, lastName}, Value).
+        erlang:put({This, lastName}, Value).
 
 setMiddleName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, middleName}, Value).
+        erlang:put({This, middleName}, Value).
 
 setSuffixName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, suffixName}, Value).
+        erlang:put({This, suffixName}, Value).
 
 setCompany(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, company}, Value).
+        erlang:put({This, company}, Value).
 
 setPositionAtCompany(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, positionAtCompany}, Value).
+        erlang:put({This, positionAtCompany}, Value).
 
 setMainEmail(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, mainEmail}, Value).
+        erlang:put({This, mainEmail}, Value).
 
 setSecondaryEmail(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, secondaryEmail}, Value).
+        erlang:put({This, secondaryEmail}, Value).
 
 setHomePhone(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, homePhone}, Value).
+        erlang:put({This, homePhone}, Value).
 
 setCellPhone(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, cellPhone}, Value).
+        erlang:put({This, cellPhone}, Value).
 
 setWorkPhone(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, workPhone}, Value).
+        erlang:put({This, workPhone}, Value).
 
 setOtherContact(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, otherContact}, Value).
+        erlang:put({This, otherContact}, Value).
 
 setElectronicContact(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, electronicDevice}, Value).
+        erlang:put({This, electronicDevice}, Value).
 
 setFax(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, fax}, Value).
+        erlang:put({This, fax}, Value).
 
 setRole(This, Role) ->
-        put({This, role}, Role).
+        erlang:put({This, role}, Role).
 
 setPermissions(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, permissions}, Value).
+        erlang:put({This, permissions}, Value).
 
 setEncryption(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, encryption}, Value).
+        erlang:put({This, encryption}, Value).
 
 setSecret(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, secret}, Value).
+        erlang:put({This, secret}, Value).
 
 setPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        (get({get({This, password}), '$class'})):set(get({This, password}), Value).
+        (fun(Target_N73436) -> (erlang:get({Target_N73436, '$class'})):set(Target_N73436, Value) end)(erlang:get({This, password})).
 
 enable(This) ->
-        (get({This, '$class'})):setEnable(This, "Yes").
+        (erlang:get({This, '$class'})):setEnable(This, "Yes").
 
 disable(This) ->
-        (get({This, '$class'})):setEnable(This, "No").
+        (erlang:get({This, '$class'})):setEnable(This, "No").
 
 setEnable(This, Enable) when (is_list(Enable) orelse Enable =:= undefined) ->
-        put({This, enable}, Enable).
+        erlang:put({This, enable}, Enable).
 
 getUserName(This) ->
-        get({This, userName}).
+        erlang:get({This, userName}).
 
 getPrefixName(This) ->
-        get({This, prefixName}).
+        erlang:get({This, prefixName}).
 
 getFirstName(This) ->
-        get({This, firstName}).
+        erlang:get({This, firstName}).
 
 getLastName(This) ->
-        get({This, lastName}).
+        erlang:get({This, lastName}).
 
 getMiddleName(This) ->
-        get({This, middleName}).
+        erlang:get({This, middleName}).
 
 getSuffixName(This) ->
-        get({This, suffixName}).
+        erlang:get({This, suffixName}).
 
 getCompany(This) ->
-        get({This, company}).
+        erlang:get({This, company}).
 
 getPositionAtCompany(This) ->
-        get({This, positionAtCompany}).
+        erlang:get({This, positionAtCompany}).
 
 getMainEmail(This) ->
-        get({This, mainEmail}).
+        erlang:get({This, mainEmail}).
 
 getSecondaryEmail(This) ->
-        get({This, secondaryEmail}).
+        erlang:get({This, secondaryEmail}).
 
 getHomePhone(This) ->
-        get({This, homePhone}).
+        erlang:get({This, homePhone}).
 
 getCellPhone(This) ->
-        get({This, cellPhone}).
+        erlang:get({This, cellPhone}).
 
 getWorkPhone(This) ->
-        get({This, workPhone}).
+        erlang:get({This, workPhone}).
 
 getOtherContact(This) ->
-        get({This, otherContact}).
+        erlang:get({This, otherContact}).
 
 getElectronicContact(This) ->
-        get({This, electronicDevice}).
+        erlang:get({This, electronicDevice}).
 
 getFax(This) ->
-        get({This, fax}).
+        erlang:get({This, fax}).
 
 getRole(This) ->
-        get({This, role}).
+        erlang:get({This, role}).
 
 getPermissions(This) ->
-        get({This, permissions}).
+        erlang:get({This, permissions}).
 
 getEncryption(This) ->
-        get({This, encryption}).
+        erlang:get({This, encryption}).
 
 getSecret(This) ->
-        get({This, secret}).
+        erlang:get({This, secret}).
 
 getPassword(This) ->
-        (get({get({This, password}), '$class'})):get(get({This, password})).
+        (fun(Target_N74582) -> (erlang:get({Target_N74582, '$class'})):get(Target_N74582) end)(erlang:get({This, password})).
 
 % throws Exception
 toVector(This) ->
         Values = 'BasicArrayListD':new(),
-        (get({Values, '$class'})):add(Values, get({This, userName})),
-        (get({Values, '$class'})):add(Values, get({This, prefixName})),
-        (get({Values, '$class'})):add(Values, get({This, firstName})),
-        (get({Values, '$class'})):add(Values, get({This, lastName})),
-        (get({Values, '$class'})):add(Values, get({This, middleName})),
-        (get({Values, '$class'})):add(Values, get({This, suffixName})),
-        (get({Values, '$class'})):add(Values, get({This, company})),
-        (get({Values, '$class'})):add(Values, get({This, positionAtCompany})),
-        (get({Values, '$class'})):add(Values, get({This, mainEmail})),
-        (get({Values, '$class'})):add(Values, get({This, secondaryEmail})),
-        (get({Values, '$class'})):add(Values, get({This, homePhone})),
-        (get({Values, '$class'})):add(Values, get({This, cellPhone})),
-        (get({Values, '$class'})):add(Values, get({This, workPhone})),
-        (get({Values, '$class'})):add(Values, get({This, otherContact})),
-        (get({Values, '$class'})):add(Values, get({This, electronicDevice})),
-        (get({Values, '$class'})):add(Values, get({This, fax})),
-        (get({Values, '$class'})):add(Values, (fun(Target_N75235) -> (get({Target_N75235, '$class'})):toString(Target_N75235) end)((get({This, '$class'})):getRole(This))),
-        UserConfigurationDomDocumentMapping = 'UserConfigurationDomDocumentMapping':new((get({This, '$class'})):getUserConfigurationInterface(This)),
-        (get({Values, '$class'})):add(Values, (get({UserConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(UserConfigurationDomDocumentMapping)),
-        (get({Values, '$class'})):add(Values, get({This, permissions})),
-        (get({Values, '$class'})):addAllList(Values, (get({get({This, password}), '$class'})):toVector(get({This, password}), get({This, secret}))),
-        (get({Values, '$class'})):add(Values, get({This, enable})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, userName})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, prefixName})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, firstName})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, lastName})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, middleName})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, suffixName})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, company})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, positionAtCompany})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, mainEmail})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, secondaryEmail})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, homePhone})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, cellPhone})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, workPhone})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, otherContact})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, electronicDevice})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, fax})),
+        (erlang:get({Values, '$class'})):add(Values, (fun(Target_N75235) -> (erlang:get({Target_N75235, '$class'})):toString(Target_N75235) end)((erlang:get({This, '$class'})):getRole(This))),
+        UserConfigurationDomDocumentMapping = 'UserConfigurationDomDocumentMapping':new((erlang:get({This, '$class'})):getUserConfigurationInterface(This)),
+        (erlang:get({Values, '$class'})):add(Values, (erlang:get({UserConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(UserConfigurationDomDocumentMapping)),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, permissions})),
+        (erlang:get({Values, '$class'})):addAllList(Values, (fun(Target_N75403) -> (erlang:get({Target_N75403, '$class'})):toVector(Target_N75403, erlang:get({This, secret})) end)(erlang:get({This, password}))),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, enable})),
         Calendar = 'JavaCalendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N75540) -> (get({Target_N75540, '$class'})):toString(Target_N75540) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):add(Values, Time),
-        (get({Values, '$class'})):add(Values, Time),
+        Time = allbinary_java:to_string((fun(Target_N75540) -> (erlang:get({Target_N75540, '$class'})):toString(Target_N75540) end)((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        (erlang:get({Values, '$class'})):add(Values, Time),
+        (erlang:get({Values, '$class'})):add(Values, Time),
         Values.
 
 % throws Exception
 toHashMap(This) ->
-        Values = (fun(Target_N75723) -> (get({Target_N75723, '$class'})):createHashMap(Target_N75723) end)('StdUtil':getInstance()),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'USERNAME')), get({This, userName})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'PREFIXNAME')), get({This, prefixName})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'FIRSTNAME')), get({This, firstName})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'LASTNAME')), get({This, lastName})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'MIDDLENAME')), get({This, middleName})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'SUFFIXNAME')), get({This, suffixName})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'COMPANY')), get({This, company})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'POSITIONATCOMPANY')), get({This, positionAtCompany})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'MAINEMAIL')), get({This, mainEmail})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'SECONDARYEMAIL')), get({This, secondaryEmail})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'HOMEPHONE')), get({This, homePhone})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'CELLPHONE')), get({This, cellPhone})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'WORKPHONE')), get({This, workPhone})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'OTHERCONTACT')), get({This, otherContact})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'ELECTRONICDEVICE')), get({This, electronicDevice})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'FAX')), get({This, fax})),
-        case ((get({This, '$class'})):getRole(This) =/= undefined) of
+        Values = (fun(Target_N75723) -> (erlang:get({Target_N75723, '$class'})):createHashMap(Target_N75723) end)('StdUtil':getInstance()),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'USERNAME')), erlang:get({This, userName})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'PREFIXNAME')), erlang:get({This, prefixName})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'FIRSTNAME')), erlang:get({This, firstName})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'LASTNAME')), erlang:get({This, lastName})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'MIDDLENAME')), erlang:get({This, middleName})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'SUFFIXNAME')), erlang:get({This, suffixName})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'COMPANY')), erlang:get({This, company})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'POSITIONATCOMPANY')), erlang:get({This, positionAtCompany})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'MAINEMAIL')), erlang:get({This, mainEmail})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'SECONDARYEMAIL')), erlang:get({This, secondaryEmail})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'HOMEPHONE')), erlang:get({This, homePhone})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'CELLPHONE')), erlang:get({This, cellPhone})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'WORKPHONE')), erlang:get({This, workPhone})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'OTHERCONTACT')), erlang:get({This, otherContact})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'ELECTRONICDEVICE')), erlang:get({This, electronicDevice})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'FAX')), erlang:get({This, fax})),
+        case ((erlang:get({This, '$class'})):getRole(This) =/= undefined) of
             true ->
-            (get({Values, '$class'})):put(Values, (fun(Target_N76562) -> (get({Target_N76562, '$class'})):toString(Target_N76562) end)(get(allbinary_java:static_key('UserRoleData', 'NAME'))), (fun(Target_N76586) -> (get({Target_N76586, '$class'})):toString(Target_N76586) end)((get({This, '$class'})):getRole(This)));
+            (erlang:get({Values, '$class'})):put(Values, (fun(Target_N76562) -> (erlang:get({Target_N76562, '$class'})):toString(Target_N76562) end)(erlang:get(allbinary_java:static_key('UserRoleData', 'NAME'))), (fun(Target_N76586) -> (erlang:get({Target_N76586, '$class'})):toString(Target_N76586) end)((erlang:get({This, '$class'})):getRole(This)));
             false -> ok
         end,
-        UserConfigurationDomDocumentMapping = 'UserConfigurationDomDocumentMapping':new((get({This, '$class'})):getUserConfigurationInterface(This)),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'CONFIGURATION')), (get({UserConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(UserConfigurationDomDocumentMapping)),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'PERMISSIONS')), get({This, permissions})),
-        (get({Values, '$class'})):putAll(Values, (get({get({This, password}), '$class'})):toHashMap(get({This, password}), get({This, secret}))),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'ENABLE'}), get({This, enable})),
+        UserConfigurationDomDocumentMapping = 'UserConfigurationDomDocumentMapping':new((erlang:get({This, '$class'})):getUserConfigurationInterface(This)),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'CONFIGURATION')), (erlang:get({UserConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(UserConfigurationDomDocumentMapping)),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'PERMISSIONS')), erlang:get({This, permissions})),
+        (erlang:get({Values, '$class'})):putAll(Values, (fun(Target_N76789) -> (erlang:get({Target_N76789, '$class'})):toHashMap(Target_N76789, erlang:get({This, secret})) end)(erlang:get({This, password}))),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get({'EntryData':getInstance(), 'ENABLE'}), erlang:get({This, enable})),
         Calendar = 'JavaCalendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N76950) -> (get({Target_N76950, '$class'})):toString(Target_N76950) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
+        Time = allbinary_java:to_string((fun(Target_N76950) -> (erlang:get({Target_N76950, '$class'})):toString(Target_N76950) end)((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
         Values.
 
 toPasswordHashMap(This) ->
-        (get({get({This, password}), '$class'})):toHashMap(get({This, password}), get({This, secret})).
+        (fun(Target_N77118) -> (erlang:get({Target_N77118, '$class'})):toHashMap(Target_N77118, erlang:get({This, secret})) end)(erlang:get({This, password})).
 
 validateSession(This, WeblisketSession) ->
-        (get({WeblisketSession, '$class'})):setAuthenticated(WeblisketSession),
-        (get({WeblisketSession, '$class'})):setRole(WeblisketSession, (get({This, '$class'})):getRole(This)),
-        (get({WeblisketSession, '$class'})):setUserName(WeblisketSession, (get({This, '$class'})):getUserName(This)).
+        (erlang:get({WeblisketSession, '$class'})):setAuthenticated(WeblisketSession),
+        (erlang:get({WeblisketSession, '$class'})):setRole(WeblisketSession, (erlang:get({This, '$class'})):getRole(This)),
+        (erlang:get({WeblisketSession, '$class'})):setUserName(WeblisketSession, (erlang:get({This, '$class'})):getUserName(This)).
 
 updateSession(This, WeblisketSession) ->
         ok.
@@ -439,7 +439,7 @@ isSessionValid(This) ->
 
 % throws Exception
 getKey(This) ->
-        get({This, userName}).
+        erlang:get({This, userName}).
 
 toValidationInfoDoc(This) ->
         undefined.
@@ -448,8 +448,8 @@ toValidationInfoNode(This, Document) ->
         undefined.
 
 getUserConfigurationInterface(This) ->
-        get({This, userConfigurationInterface}).
+        erlang:get({This, userConfigurationInterface}).
 
 setUserConfigurationInterface(This, UserConfigurationInterface) ->
-        put({This, userConfigurationInterface}, UserConfigurationInterface).
+        erlang:put({This, userConfigurationInterface}, UserConfigurationInterface).
 

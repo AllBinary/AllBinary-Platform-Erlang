@@ -19,17 +19,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, highScoresArray}, get({'NoHighScoresFactory':getInstance(), 'NO_HIGH_SCORES'})),
+    erlang:put({This, highScoresArray}, erlang:get({'NoHighScoresFactory':getInstance(), 'NO_HIGH_SCORES'})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,10 +38,10 @@ new() ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('LastFetchHighScoresFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('LastFetchHighScoresFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('LastFetchHighScoresFactory', instance), 'LastFetchHighScoresFactory':new());
+            erlang:put(allbinary_java:static_key('LastFetchHighScoresFactory', instance), 'LastFetchHighScoresFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('LastFetchHighScoresFactory', instance)).
+        erlang:get(allbinary_java:static_key('LastFetchHighScoresFactory', instance)).
 

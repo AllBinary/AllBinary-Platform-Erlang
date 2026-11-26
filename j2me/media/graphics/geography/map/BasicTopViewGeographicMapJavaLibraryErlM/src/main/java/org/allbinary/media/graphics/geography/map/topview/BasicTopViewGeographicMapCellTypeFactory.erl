@@ -44,7 +44,7 @@ init_fields(This) ->
 new(TileTypeToTileIdsMap, MaxTileId) when is_integer(MaxTileId) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TileTypeToTileIdsMap, MaxTileId),
     This.
 
@@ -52,67 +52,67 @@ new(TileTypeToTileIdsMap, MaxTileId) when is_integer(MaxTileId) ->
     'GeographicMapCellTypeFactory':'$init'(This),
     init_fields(This),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'})),
-        put({This, maxTileId}, MaxTileId),
+        (fun(Target_N66197) -> (erlang:get({Target_N66197, '$class'})):putF(Target_N66197, erlang:get({CommonStrings, 'START'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, maxTileId}, MaxTileId),
         BasicTopViewGeographicMapStrings = 'BasicTopViewGeographicMapStrings':getInstance(),
         GeographicMapCellTypeFactory = 'GeographicMapCellTypeFactory':getInstance(),
-        GeographicMapCellTypeArray = (get({GeographicMapCellTypeFactory, '$class'})):getGeographicMapCellTypeArray(GeographicMapCellTypeFactory),
-        put({local, type}, 0),
-        case (array:get(get({local, type}), GeographicMapCellTypeArray) =:= undefined) of
+        GeographicMapCellTypeArray = (erlang:get({GeographicMapCellTypeFactory, '$class'})):getGeographicMapCellTypeArray(GeographicMapCellTypeFactory),
+        erlang:put({local, ?MODULE, 'N66136', type}, 0),
+        case (array:get(erlang:get({local, ?MODULE, 'N66136', type}), GeographicMapCellTypeArray) =:= undefined) of
             true ->
-            'RaceTrackGeographicMapCellType':new(get({'CommonStrings':getInstance(), 'UNKNOWN'}), get({local, type}), 999, 0);
+            'RaceTrackGeographicMapCellType':new(erlang:get({'CommonStrings':getInstance(), 'UNKNOWN'}), erlang:get({local, ?MODULE, 'N66136', type}), 999, 0);
             false ->
             ok
         end,
-        put({local, 'BLOCK_CELL_TYPE'}, 'BasicTopViewGeographicMapCellType':createType(get({BasicTopViewGeographicMapStrings, 'DEFAULT'}), 1, 1)),
-        put({local, 'OFF_MAP_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'FLOOR_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'DOOR_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'STAIRS_UP_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'STAIRS_DOWN_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'OTHER_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        KeyArray = (fun(Target_N66868) -> (get({Target_N66868, '$class'})):getKeysAsArray(Target_N66868, TileTypeToTileIdsMap) end)('HashtableUtil':getInstance()),
+        erlang:put({local, ?MODULE, 'N66136', 'BLOCK_CELL_TYPE'}, 'BasicTopViewGeographicMapCellType':createType(erlang:get({BasicTopViewGeographicMapStrings, 'DEFAULT'}), 1, 1)),
+        erlang:put({local, ?MODULE, 'N66136', 'OFF_MAP_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'BLOCK_CELL_TYPE'})),
+        erlang:put({local, ?MODULE, 'N66136', 'FLOOR_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'BLOCK_CELL_TYPE'})),
+        erlang:put({local, ?MODULE, 'N66136', 'DOOR_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'BLOCK_CELL_TYPE'})),
+        erlang:put({local, ?MODULE, 'N66136', 'STAIRS_UP_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'BLOCK_CELL_TYPE'})),
+        erlang:put({local, ?MODULE, 'N66136', 'STAIRS_DOWN_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'BLOCK_CELL_TYPE'})),
+        erlang:put({local, ?MODULE, 'N66136', 'OTHER_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'BLOCK_CELL_TYPE'})),
+        KeyArray = (fun(Target_N66868) -> (erlang:get({Target_N66868, '$class'})):getKeysAsArray(Target_N66868, TileTypeToTileIdsMap) end)('HashtableUtil':getInstance()),
         Size = array:size(KeyArray),
-        put({local, idsWithTypeList}, undefined),
-        put({local, key}, undefined),
-        put({local, basicPlatormGeographicMapCellType}, undefined),
+        erlang:put({local, ?MODULE, 'N66136', idsWithTypeList}, undefined),
+        erlang:put({local, ?MODULE, 'N66136', key}, undefined),
+        erlang:put({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, key}, array:get(Index, KeyArray)),
-            put({local, idsWithTypeList}, (get({TileTypeToTileIdsMap, '$class'})):get(TileTypeToTileIdsMap, get({local, key}))),
-            case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'WALL'})) of
+            erlang:put({local, ?MODULE, 'N66136', key}, array:get(Index, KeyArray)),
+            erlang:put({local, ?MODULE, 'N66136', idsWithTypeList}, (erlang:get({TileTypeToTileIdsMap, '$class'})):get(TileTypeToTileIdsMap, erlang:get({local, ?MODULE, 'N66136', key}))),
+            case (erlang:get({local, ?MODULE, 'N66136', key}) =:= erlang:get({BasicTopViewGeographicMapStrings, 'WALL'})) of
                 true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'WALL'}), get({local, idsWithTypeList}), 1000)),
-                put({local, 'BLOCK_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
+                erlang:put({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(erlang:get({BasicTopViewGeographicMapStrings, 'WALL'}), erlang:get({local, ?MODULE, 'N66136', idsWithTypeList}), 1000)),
+                erlang:put({local, ?MODULE, 'N66136', 'BLOCK_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}));
                 false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'OFF_MAP'})) of
+                case (erlang:get({local, ?MODULE, 'N66136', key}) =:= erlang:get({BasicTopViewGeographicMapStrings, 'OFF_MAP'})) of
                 true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'OFF_MAP'}), get({local, idsWithTypeList}), 1001)),
-                put({local, 'OFF_MAP_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
+                erlang:put({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(erlang:get({BasicTopViewGeographicMapStrings, 'OFF_MAP'}), erlang:get({local, ?MODULE, 'N66136', idsWithTypeList}), 1001)),
+                erlang:put({local, ?MODULE, 'N66136', 'OFF_MAP_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}));
                 false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'FLOOR'})) of
+                case (erlang:get({local, ?MODULE, 'N66136', key}) =:= erlang:get({BasicTopViewGeographicMapStrings, 'FLOOR'})) of
                 true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'FLOOR'}), get({local, idsWithTypeList}), 1)),
-                put({local, 'FLOOR_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
+                erlang:put({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(erlang:get({BasicTopViewGeographicMapStrings, 'FLOOR'}), erlang:get({local, ?MODULE, 'N66136', idsWithTypeList}), 1)),
+                erlang:put({local, ?MODULE, 'N66136', 'FLOOR_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}));
                 false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'DOOR'})) of
+                case (erlang:get({local, ?MODULE, 'N66136', key}) =:= erlang:get({BasicTopViewGeographicMapStrings, 'DOOR'})) of
                 true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'DOOR'}), get({local, idsWithTypeList}), 1)),
-                put({local, 'DOOR_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
+                erlang:put({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(erlang:get({BasicTopViewGeographicMapStrings, 'DOOR'}), erlang:get({local, ?MODULE, 'N66136', idsWithTypeList}), 1)),
+                erlang:put({local, ?MODULE, 'N66136', 'DOOR_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}));
                 false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'STAIRS_UP'})) of
+                case (erlang:get({local, ?MODULE, 'N66136', key}) =:= erlang:get({BasicTopViewGeographicMapStrings, 'STAIRS_UP'})) of
                 true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'STAIRS_UP'}), get({local, idsWithTypeList}), 1)),
-                put({local, 'STAIRS_UP_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
+                erlang:put({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(erlang:get({BasicTopViewGeographicMapStrings, 'STAIRS_UP'}), erlang:get({local, ?MODULE, 'N66136', idsWithTypeList}), 1)),
+                erlang:put({local, ?MODULE, 'N66136', 'STAIRS_UP_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}));
                 false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'STAIRS_DOWN'})) of
+                case (erlang:get({local, ?MODULE, 'N66136', key}) =:= erlang:get({BasicTopViewGeographicMapStrings, 'STAIRS_DOWN'})) of
                 true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'STAIRS_DOWN'}), get({local, idsWithTypeList}), 1)),
-                put({local, 'STAIRS_DOWN_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
+                erlang:put({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(erlang:get({BasicTopViewGeographicMapStrings, 'STAIRS_DOWN'}), erlang:get({local, ?MODULE, 'N66136', idsWithTypeList}), 1)),
+                erlang:put({local, ?MODULE, 'N66136', 'STAIRS_DOWN_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}));
                 false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'OTHER'})) of
+                case (erlang:get({local, ?MODULE, 'N66136', key}) =:= erlang:get({BasicTopViewGeographicMapStrings, 'OTHER'})) of
                 true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'OTHER'}), get({local, idsWithTypeList}), 1)),
-                put({local, 'OTHER_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
+                erlang:put({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(erlang:get({BasicTopViewGeographicMapStrings, 'OTHER'}), erlang:get({local, ?MODULE, 'N66136', idsWithTypeList}), 1)),
+                erlang:put({local, ?MODULE, 'N66136', 'OTHER_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', basicPlatormGeographicMapCellType}));
                 false -> ok
             end
             end
@@ -122,40 +122,40 @@ new(TileTypeToTileIdsMap, MaxTileId) when is_integer(MaxTileId) ->
             end
             end
         end, lists:seq(0, Size - 1)),
-        put({This, 'BLOCK_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({This, 'OFF_MAP_CELL_TYPE'}, get({local, 'OFF_MAP_CELL_TYPE'})),
-        put({This, 'FLOOR_CELL_TYPE'}, get({local, 'FLOOR_CELL_TYPE'})),
-        put({This, 'DOOR_CELL_TYPE'}, get({local, 'DOOR_CELL_TYPE'})),
-        put({This, 'STAIRS_UP_CELL_TYPE'}, get({local, 'STAIRS_UP_CELL_TYPE'})),
-        put({This, 'STAIRS_DOWN_CELL_TYPE'}, get({local, 'STAIRS_DOWN_CELL_TYPE'})),
-        put({This, 'OTHER_CELL_TYPE'}, get({local, 'OTHER_CELL_TYPE'})),
-        put({local, type}, (get({This, maxTileId}) - 1)),
-        case (array:get(get({local, type}), GeographicMapCellTypeArray) =:= undefined) of
+        erlang:put({This, 'BLOCK_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'BLOCK_CELL_TYPE'})),
+        erlang:put({This, 'OFF_MAP_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'OFF_MAP_CELL_TYPE'})),
+        erlang:put({This, 'FLOOR_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'FLOOR_CELL_TYPE'})),
+        erlang:put({This, 'DOOR_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'DOOR_CELL_TYPE'})),
+        erlang:put({This, 'STAIRS_UP_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'STAIRS_UP_CELL_TYPE'})),
+        erlang:put({This, 'STAIRS_DOWN_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'STAIRS_DOWN_CELL_TYPE'})),
+        erlang:put({This, 'OTHER_CELL_TYPE'}, erlang:get({local, ?MODULE, 'N66136', 'OTHER_CELL_TYPE'})),
+        erlang:put({local, ?MODULE, 'N66136', type}, (erlang:get({This, maxTileId}) - 1)),
+        case (array:get(erlang:get({local, ?MODULE, 'N66136', type}), GeographicMapCellTypeArray) =:= undefined) of
             true ->
-            'RaceTrackGeographicMapCellType':new(get({CommonStrings, 'START'}), get({local, type}), 1, 0);
+            'RaceTrackGeographicMapCellType':new(erlang:get({CommonStrings, 'START'}), erlang:get({local, ?MODULE, 'N66136', type}), 1, 0);
             false ->
             ok
         end,
-        put({local, type}, (get({This, maxTileId}) - 2)),
-        case (array:get(get({local, type}), GeographicMapCellTypeArray) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N66136', type}, (erlang:get({This, maxTileId}) - 2)),
+        case (array:get(erlang:get({local, ?MODULE, 'N66136', type}), GeographicMapCellTypeArray) =:= undefined) of
             true ->
-            'RaceTrackGeographicMapCellType':new(get({CommonStrings, 'START'}), get({local, type}), 1, 0);
+            'RaceTrackGeographicMapCellType':new(erlang:get({CommonStrings, 'START'}), erlang:get({local, ?MODULE, 'N66136', type}), 1, 0);
             false ->
             ok
         end.
 
 getStartType(This) ->
-        (get({This, maxTileId}) - 1).
+        (erlang:get({This, maxTileId}) - 1).
 
 getEndType(This) ->
-        (get({This, maxTileId}) - 2).
+        (erlang:get({This, maxTileId}) - 2).
 
 getEmptyType(This) ->
-        array:get(0, (get({get({This, 'FLOOR_CELL_TYPE'}), '$class'})):getTypes(get({This, 'FLOOR_CELL_TYPE'}))).
+        array:get(0, (fun(Target_N68851) -> (erlang:get({Target_N68851, '$class'})):getTypes(Target_N68851) end)(erlang:get({This, 'FLOOR_CELL_TYPE'}))).
 
 isPath(This, CellType) ->
         try
-        case (get({get({This, 'FLOOR_CELL_TYPE'}), '$class'})):isType(get({This, 'FLOOR_CELL_TYPE'}), CellType) of
+        case (fun(Target_N68912) -> (erlang:get({Target_N68912, '$class'})):isType(Target_N68912, CellType) end)(erlang:get({This, 'FLOOR_CELL_TYPE'})) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -164,5 +164,5 @@ isPath(This, CellType) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toString(This) ->
-        (fun(Target_N69026) -> (get({Target_N69026, '$class'})):toString(Target_N69026) end)((fun(Target_N69033) -> (get({Target_N69033, '$class'})):append(Target_N69033, (get({get({This, 'STAIRS_UP_CELL_TYPE'}), '$class'})):toString(get({This, 'STAIRS_UP_CELL_TYPE'}))) end)((fun(Target_N69040) -> (get({Target_N69040, '$class'})):append(Target_N69040, "key: STAIRS_UP_CELL_TYPE: ") end)((fun(Target_N69047) -> (get({Target_N69047, '$class'})):append(Target_N69047, (get({get({This, 'STAIRS_DOWN_CELL_TYPE'}), '$class'})):toString(get({This, 'STAIRS_DOWN_CELL_TYPE'}))) end)((fun(Target_N69054) -> (get({Target_N69054, '$class'})):append(Target_N69054, "key: STAIRS_DOWN_CELL_TYPE: ") end)((fun(Target_N69061) -> (get({Target_N69061, '$class'})):append(Target_N69061, (get({get({This, 'DOOR_CELL_TYPE'}), '$class'})):toString(get({This, 'DOOR_CELL_TYPE'}))) end)((fun(Target_N69068) -> (get({Target_N69068, '$class'})):append(Target_N69068, "key: DOOR_CELL_TYPE: ") end)((fun(Target_N69075) -> (get({Target_N69075, '$class'})):append(Target_N69075, (get({get({This, 'OFF_MAP_CELL_TYPE'}), '$class'})):toString(get({This, 'OFF_MAP_CELL_TYPE'}))) end)((fun(Target_N69082) -> (get({Target_N69082, '$class'})):append(Target_N69082, "key: OFF_MAP_CELL_TYPE: ") end)((fun(Target_N69089) -> (get({Target_N69089, '$class'})):append(Target_N69089, (get({get({This, 'OTHER_CELL_TYPE'}), '$class'})):toString(get({This, 'OTHER_CELL_TYPE'}))) end)((fun(Target_N69096) -> (get({Target_N69096, '$class'})):append(Target_N69096, "key: OTHER_CELL_TYPE: ") end)((fun(Target_N69103) -> (get({Target_N69103, '$class'})):append(Target_N69103, (get({get({This, 'FLOOR_CELL_TYPE'}), '$class'})):toString(get({This, 'FLOOR_CELL_TYPE'}))) end)((fun(Target_N69110) -> (get({Target_N69110, '$class'})):append(Target_N69110, "key: FLOOR_CELL_TYPE: ") end)((fun(Target_N69117) -> (get({Target_N69117, '$class'})):append(Target_N69117, (get({get({This, 'BLOCK_CELL_TYPE'}), '$class'})):toString(get({This, 'BLOCK_CELL_TYPE'}))) end)((fun(Target_N69124) -> (get({Target_N69124, '$class'})):append(Target_N69124, "key: WALL/BLOCK_CELL_TYPE: ") end)('StringMaker':new()))))))))))))))).
+        (fun(Target_N69026) -> (erlang:get({Target_N69026, '$class'})):toString(Target_N69026) end)((fun(Target_N69033) -> (erlang:get({Target_N69033, '$class'})):append(Target_N69033, (fun(Target_N69339) -> (erlang:get({Target_N69339, '$class'})):toString(Target_N69339) end)(erlang:get({This, 'STAIRS_UP_CELL_TYPE'}))) end)((fun(Target_N69040) -> (erlang:get({Target_N69040, '$class'})):append(Target_N69040, "key: STAIRS_UP_CELL_TYPE: ") end)((fun(Target_N69047) -> (erlang:get({Target_N69047, '$class'})):append(Target_N69047, (fun(Target_N69308) -> (erlang:get({Target_N69308, '$class'})):toString(Target_N69308) end)(erlang:get({This, 'STAIRS_DOWN_CELL_TYPE'}))) end)((fun(Target_N69054) -> (erlang:get({Target_N69054, '$class'})):append(Target_N69054, "key: STAIRS_DOWN_CELL_TYPE: ") end)((fun(Target_N69061) -> (erlang:get({Target_N69061, '$class'})):append(Target_N69061, (fun(Target_N69277) -> (erlang:get({Target_N69277, '$class'})):toString(Target_N69277) end)(erlang:get({This, 'DOOR_CELL_TYPE'}))) end)((fun(Target_N69068) -> (erlang:get({Target_N69068, '$class'})):append(Target_N69068, "key: DOOR_CELL_TYPE: ") end)((fun(Target_N69075) -> (erlang:get({Target_N69075, '$class'})):append(Target_N69075, (fun(Target_N69246) -> (erlang:get({Target_N69246, '$class'})):toString(Target_N69246) end)(erlang:get({This, 'OFF_MAP_CELL_TYPE'}))) end)((fun(Target_N69082) -> (erlang:get({Target_N69082, '$class'})):append(Target_N69082, "key: OFF_MAP_CELL_TYPE: ") end)((fun(Target_N69089) -> (erlang:get({Target_N69089, '$class'})):append(Target_N69089, (fun(Target_N69215) -> (erlang:get({Target_N69215, '$class'})):toString(Target_N69215) end)(erlang:get({This, 'OTHER_CELL_TYPE'}))) end)((fun(Target_N69096) -> (erlang:get({Target_N69096, '$class'})):append(Target_N69096, "key: OTHER_CELL_TYPE: ") end)((fun(Target_N69103) -> (erlang:get({Target_N69103, '$class'})):append(Target_N69103, (fun(Target_N69184) -> (erlang:get({Target_N69184, '$class'})):toString(Target_N69184) end)(erlang:get({This, 'FLOOR_CELL_TYPE'}))) end)((fun(Target_N69110) -> (erlang:get({Target_N69110, '$class'})):append(Target_N69110, "key: FLOOR_CELL_TYPE: ") end)((fun(Target_N69117) -> (erlang:get({Target_N69117, '$class'})):append(Target_N69117, (fun(Target_N69153) -> (erlang:get({Target_N69153, '$class'})):toString(Target_N69153) end)(erlang:get({This, 'BLOCK_CELL_TYPE'}))) end)((fun(Target_N69124) -> (erlang:get({Target_N69124, '$class'})):append(Target_N69124, "key: WALL/BLOCK_CELL_TYPE: ") end)('StringMaker':new()))))))))))))))).
 

@@ -44,17 +44,17 @@
 -allbinary_implements(['EmailInterface']).
 
 static_init() ->
-    put({?MODULE, 'DEBUG'}, "mail.debug"),
-    put({?MODULE, 'SMTP_HOST'}, "mail.smtp.host"),
-    put({?MODULE, 'SMTP_PORT'}, "mail.smtp.port"),
-    put({?MODULE, 'SMTP_USER'}, "mail.smtp.user"),
-    put({?MODULE, 'SMTP_RETURN_ADDRESS'}, "mail.from"),
-    put({?MODULE, 'SMTP_LOCAL_HOST'}, "mail.smtp.localhost"),
+    erlang:put({?MODULE, 'DEBUG'}, "mail.debug"),
+    erlang:put({?MODULE, 'SMTP_HOST'}, "mail.smtp.host"),
+    erlang:put({?MODULE, 'SMTP_PORT'}, "mail.smtp.port"),
+    erlang:put({?MODULE, 'SMTP_USER'}, "mail.smtp.user"),
+    erlang:put({?MODULE, 'SMTP_RETURN_ADDRESS'}, "mail.from"),
+    erlang:put({?MODULE, 'SMTP_LOCAL_HOST'}, "mail.smtp.localhost"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, msg, undefined),
     allbinary_java:init_field(This, properties, undefined),
     allbinary_java:init_field(This, bs, undefined),
@@ -65,52 +65,52 @@ init_fields(This) ->
 new(From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase) when (is_list(From) orelse From =:= undefined), (is_list(To) orelse To =:= undefined), (is_list(Subject) orelse Subject =:= undefined), (is_list(Server) orelse Server =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined), (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase),
     This.
 
 '$init'(This, From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase) when (is_list(From) orelse From =:= undefined), (is_list(To) orelse To =:= undefined), (is_list(Subject) orelse Subject =:= undefined), (is_list(Server) orelse Server =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined), (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
     init_fields(This),
-        put({This, isDebug}, false),
-        (get({This, '$class'})):init(This, From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase).
+        erlang:put({This, isDebug}, false),
+        (erlang:get({This, '$class'})):init(This, From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase).
 
 new(From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase, IsDebug) when (is_list(From) orelse From =:= undefined), (is_list(To) orelse To =:= undefined), (is_list(Subject) orelse Subject =:= undefined), (is_list(Server) orelse Server =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined), (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined), is_boolean(IsDebug) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase, IsDebug),
     This.
 
 '$init'(This, From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase, IsDebug) when (is_list(From) orelse From =:= undefined), (is_list(To) orelse To =:= undefined), (is_list(Subject) orelse Subject =:= undefined), (is_list(Server) orelse Server =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined), (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined), is_boolean(IsDebug) ->
     init_fields(This),
-        put({This, isDebug}, IsDebug),
-        (get({This, '$class'})):init(This, From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase).
+        erlang:put({This, isDebug}, IsDebug),
+        (erlang:get({This, '$class'})):init(This, From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase).
 
 % throws Exception
 init(This, From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase) when (is_list(From) orelse From =:= undefined), (is_list(To) orelse To =:= undefined), (is_list(Subject) orelse Subject =:= undefined), (is_list(Server) orelse Server =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined), (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
         try
             StringValidationUtil = 'StringValidationUtil':getInstance(),
-            MimeBodyParts = array:new(case (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, HtmlAttachment)) of true -> 2; false -> 1 end, {default, undefined}),
-            array:set(0, 'MimeBodyPart':new(), MimeBodyParts),
-            (fun(Target_N67413) -> (get({Target_N67413, '$class'})):setText(Target_N67413, TextBody) end)(array:get(0, MimeBodyParts)),
-            case (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, HtmlAttachment)) of
+            erlang:put({local, ?MODULE, 'N67219', mimeBodyParts}, array:new(case (not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, HtmlAttachment)) of true -> 2; false -> 1 end, {default, undefined})),
+            erlang:put({local, ?MODULE, 'N67219', mimeBodyParts}, array:set(0, 'MimeBodyPart':new(), erlang:get({local, ?MODULE, 'N67219', mimeBodyParts}))),
+            (fun(Target_N67413) -> (erlang:get({Target_N67413, '$class'})):setText(Target_N67413, TextBody) end)(array:get(0, erlang:get({local, ?MODULE, 'N67219', mimeBodyParts}))),
+            case (not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, HtmlAttachment)) of
                 true ->
                 InternetHeaders = 'InternetHeaders':new(),
-                (get({InternetHeaders, '$class'})):addHeader(InternetHeaders, "Content-Type", "text/html"),
-                case (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, ContentBase)) of
+                (erlang:get({InternetHeaders, '$class'})):addHeader(InternetHeaders, "Content-Type", "text/html"),
+                case (not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, ContentBase)) of
                     true ->
-                    (get({InternetHeaders, '$class'})):addHeader(InternetHeaders, "Content-Base", ContentBase);
+                    (erlang:get({InternetHeaders, '$class'})):addHeader(InternetHeaders, "Content-Base", ContentBase);
                     false -> ok
                 end,
-                array:set(1, 'MimeBodyPart':new(InternetHeaders, (get({HtmlAttachment, '$class'})):getBytes(HtmlAttachment)), MimeBodyParts);
+                erlang:put({local, ?MODULE, 'N67219', mimeBodyParts}, array:set(1, 'MimeBodyPart':new(InternetHeaders, (erlang:get({HtmlAttachment, '$class'})):getBytes(HtmlAttachment)), erlang:get({local, ?MODULE, 'N67219', mimeBodyParts})));
                 false -> ok
             end,
-            (get({This, '$class'})):init(This, Server, undefined, array:from_list(['InternetAddress':new(From)]), array:from_list(['InternetAddress':new(To)]), undefined, undefined, Subject, MimeBodyParts)
+            (erlang:get({This, '$class'})):init(This, Server, undefined, array:from_list(['InternetAddress':new(From)]), array:from_list(['InternetAddress':new(To)]), undefined, undefined, Subject, erlang:get({local, ?MODULE, 'N67219', mimeBodyParts}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67912) -> (get({Target_N67912, '$class'})):contains(Target_N67912, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67912) -> (erlang:get({Target_N67912, '$class'})):contains(Target_N67912, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "emailConstructor", E);
+                (fun(Target_N68021) -> (erlang:get({Target_N68021, '$class'})):put(Target_N68021, erlang:get({CommonStrings, 'EXCEPTION'}), This, "emailConstructor", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -118,62 +118,62 @@ init(This, From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase) whe
 
 % throws MessagingException
 init(This, Server, Authenticator, Addresses_from, Addresses_to, Addresses_cc, Addresses_bcc, Subject, MimeBodyParts) when (is_list(Server) orelse Server =:= undefined), (is_tuple(Addresses_from) orelse Addresses_from =:= undefined), (is_tuple(Addresses_to) orelse Addresses_to =:= undefined), (is_tuple(Addresses_cc) orelse Addresses_cc =:= undefined), (is_tuple(Addresses_bcc) orelse Addresses_bcc =:= undefined), (is_list(Subject) orelse Subject =:= undefined), (is_tuple(MimeBodyParts) orelse MimeBodyParts =:= undefined) ->
-        put({This, properties}, 'Properties':new()),
-        (get({get({This, properties}), '$class'})):put(get({This, properties}), get(allbinary_java:static_key('Email', 'SMTP_HOST')), Server),
+        erlang:put({This, properties}, 'Properties':new()),
+        (fun(Target_N68305) -> (erlang:get({Target_N68305, '$class'})):put(Target_N68305, erlang:get(allbinary_java:static_key('Email', 'SMTP_HOST')), Server) end)(erlang:get({This, properties})),
         try
-            HostName = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-            case (fun(Target_N68414) -> (get({Target_N68414, '$class'})):isEmpty(Target_N68414, HostName) end)('StringValidationUtil':getInstance()) of
+            HostName = erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
+            case (fun(Target_N68414) -> (erlang:get({Target_N68414, '$class'})):isEmpty(Target_N68414, HostName) end)('StringValidationUtil':getInstance()) of
                 true ->
-                case (fun(Target_N68457) -> (get({Target_N68457, '$class'})):contains(Target_N68457, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N68457) -> (erlang:get({Target_N68457, '$class'})):contains(Target_N68457, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Unable to get HostName so using fake", This, "init()");
+                    (fun(Target_N68516) -> (erlang:get({Target_N68516, '$class'})):putF(Target_N68516, "Unable to get HostName so using fake", This, "init()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                (get({get({This, properties}), '$class'})):put(get({This, properties}), get(allbinary_java:static_key('Email', 'SMTP_LOCAL_HOST')), "FakeHostName");
+                (fun(Target_N68556) -> (erlang:get({Target_N68556, '$class'})):put(Target_N68556, erlang:get(allbinary_java:static_key('Email', 'SMTP_LOCAL_HOST')), "FakeHostName") end)(erlang:get({This, properties}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68621) -> (get({Target_N68621, '$class'})):contains(Target_N68621, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68621) -> (erlang:get({Target_N68621, '$class'})):contains(Target_N68621, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Continuing on Exception: Unable to get HostName", This, "init()", E);
+                (fun(Target_N68680) -> (erlang:get({Target_N68680, '$class'})):put(Target_N68680, "Continuing on Exception: Unable to get HostName", This, "init()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            (get({get({This, properties}), '$class'})):put(get({This, properties}), get(allbinary_java:static_key('Email', 'SMTP_LOCAL_HOST')), "FakeHostName")
+            (fun(Target_N68728) -> (erlang:get({Target_N68728, '$class'})):put(Target_N68728, erlang:get(allbinary_java:static_key('Email', 'SMTP_LOCAL_HOST')), "FakeHostName") end)(erlang:get({This, properties}))
         end,
-        case get({This, isDebug}) of
+        case erlang:get({This, isDebug}) of
             true ->
-            (get({get({This, properties}), '$class'})):put(get({This, properties}), get(allbinary_java:static_key('Email', 'DEBUG')), "true");
+            (fun(Target_N68815) -> (erlang:get({Target_N68815, '$class'})):put(Target_N68815, erlang:get(allbinary_java:static_key('Email', 'DEBUG')), "true") end)(erlang:get({This, properties}));
             false -> ok
         end,
-        Session = 'Session':getInstance(get({This, properties}), Authenticator),
-        case get({This, isDebug}) of
+        Session = 'Session':getInstance(erlang:get({This, properties}), Authenticator),
+        case erlang:get({This, isDebug}) of
             true ->
-            (get({Session, '$class'})):setDebug(Session, true),
-            put({This, bs}, 'ByteArrayOutputStream':new()),
-            PrintStream = 'PrintStream':new(get({This, bs})),
-            (get({Session, '$class'})):setDebugOut(Session, PrintStream);
+            (erlang:get({Session, '$class'})):setDebug(Session, true),
+            erlang:put({This, bs}, 'ByteArrayOutputStream':new()),
+            PrintStream = 'PrintStream':new(erlang:get({This, bs})),
+            (erlang:get({Session, '$class'})):setDebugOut(Session, PrintStream);
             false -> ok
         end,
-        put({This, msg}, 'MimeMessage':new(Session)),
-        (get({get({This, msg}), '$class'})):addFrom(get({This, msg}), Addresses_from),
-        (get({get({This, msg}), '$class'})):setRecipients(get({This, msg}), get({get(allbinary_java:static_key('Message', 'RecipientType')), 'TO'}), Addresses_to),
-        (get({get({This, msg}), '$class'})):setRecipients(get({This, msg}), get({get(allbinary_java:static_key('Message', 'RecipientType')), 'CC'}), Addresses_cc),
-        (get({get({This, msg}), '$class'})):setRecipients(get({This, msg}), get({get(allbinary_java:static_key('Message', 'RecipientType')), 'BCC'}), Addresses_bcc),
-        (get({get({This, msg}), '$class'})):setSubject(get({This, msg}), Subject),
+        erlang:put({This, msg}, 'MimeMessage':new(Session)),
+        (fun(Target_N69137) -> (erlang:get({Target_N69137, '$class'})):addFrom(Target_N69137, Addresses_from) end)(erlang:get({This, msg})),
+        (fun(Target_N69171) -> (erlang:get({Target_N69171, '$class'})):setRecipients(Target_N69171, erlang:get({erlang:get(allbinary_java:static_key('Message', 'RecipientType')), 'TO'}), Addresses_to) end)(erlang:get({This, msg})),
+        (fun(Target_N69229) -> (erlang:get({Target_N69229, '$class'})):setRecipients(Target_N69229, erlang:get({erlang:get(allbinary_java:static_key('Message', 'RecipientType')), 'CC'}), Addresses_cc) end)(erlang:get({This, msg})),
+        (fun(Target_N69287) -> (erlang:get({Target_N69287, '$class'})):setRecipients(Target_N69287, erlang:get({erlang:get(allbinary_java:static_key('Message', 'RecipientType')), 'BCC'}), Addresses_bcc) end)(erlang:get({This, msg})),
+        (fun(Target_N69345) -> (erlang:get({Target_N69345, '$class'})):setSubject(Target_N69345, Subject) end)(erlang:get({This, msg})),
         MimeMultipart = 'MimeMultipart':new(),
         lists:foreach(fun(I) ->
-            (get({MimeMultipart, '$class'})):addBodyPart(MimeMultipart, array:get(I, MimeBodyParts))
+            (erlang:get({MimeMultipart, '$class'})):addBodyPart(MimeMultipart, array:get(I, MimeBodyParts))
         end, lists:seq(0, array:size(MimeBodyParts) - 1)),
-        (get({get({This, msg}), '$class'})):setContent(get({This, msg}), MimeMultipart).
+        (fun(Target_N69543) -> (erlang:get({Target_N69543, '$class'})):setContent(Target_N69543, MimeMultipart) end)(erlang:get({This, msg})).
 
 getMimeMessage(This) ->
-        get({This, msg}).
+        erlang:get({This, msg}).
 
 getDebugInfo(This) ->
         try
-        case get({This, isDebug}) of
+        case erlang:get({This, isDebug}) of
             true ->
-            throw({'$return', allbinary_java:string_concat(["More Logging Before This To Standard Out: ", allbinary_java:to_string((get({get({This, bs}), '$class'})):toString(get({This, bs})))])});
+            throw({'$return', allbinary_java:string_concat(["More Logging Before This To Standard Out: ", allbinary_java:to_string((fun(Target_N69877) -> (erlang:get({Target_N69877, '$class'})):toString(Target_N69877) end)(erlang:get({This, bs})))])});
             false ->
             throw({'$return', "Debugging Is Off"})
         end
@@ -181,61 +181,61 @@ getDebugInfo(This) ->
 
 % throws Exception
 log(This) ->
-        allbinary_java:string_concat(["\nHashMap: ", (fun(Target_N69948) -> (get({Target_N69948, '$class'})):toString(Target_N69948) end)((get({This, '$class'})):toHashMap(This))]).
+        allbinary_java:string_concat(["\nHashMap: ", (fun(Target_N69948) -> (erlang:get({Target_N69948, '$class'})):toString(Target_N69948) end)((erlang:get({This, '$class'})):toHashMap(This))]).
 
 % throws Exception
 toHashMap(This) ->
         try
         try
-            HashMap = (fun(Target_N70029) -> (get({Target_N70029, '$class'})):createHashMap(Target_N70029) end)('StdUtil':getInstance()),
-            (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailData', 'SERVER')), (get({get({This, properties}), '$class'})):get(get({This, properties}), get(allbinary_java:static_key('Email', 'SMTP_HOST')))),
-            put({local, addresses}, (get({get({This, msg}), '$class'})):getFrom(get({This, msg}))),
-            case (get({local, addresses}) =/= undefined) of
+            HashMap = (fun(Target_N70029) -> (erlang:get({Target_N70029, '$class'})):createHashMap(Target_N70029) end)('StdUtil':getInstance()),
+            (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('EmailData', 'SERVER')), (fun(Target_N70108) -> (erlang:get({Target_N70108, '$class'})):get(Target_N70108, erlang:get(allbinary_java:static_key('Email', 'SMTP_HOST'))) end)(erlang:get({This, properties}))),
+            erlang:put({local, ?MODULE, 'N70002', addresses}, (fun(Target_N70169) -> (erlang:get({Target_N70169, '$class'})):getFrom(Target_N70169) end)(erlang:get({This, msg}))),
+            case (erlang:get({local, ?MODULE, 'N70002', addresses}) =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
-                    (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailData', 'FROM')), (fun(Target_N70277) -> (get({Target_N70277, '$class'})):toString(Target_N70277) end)(array:get(Index, get({local, addresses}))))
-                end, lists:seq(0, array:size(get({local, addresses})) - 1));
+                    (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('EmailData', 'FROM')), (fun(Target_N70277) -> (erlang:get({Target_N70277, '$class'})):toString(Target_N70277) end)(array:get(Index, erlang:get({local, ?MODULE, 'N70002', addresses}))))
+                end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N70002', addresses})) - 1));
                 false -> ok
             end,
-            put({local, addresses}, (get({get({This, msg}), '$class'})):getRecipients(get({This, msg}), get({get(allbinary_java:static_key('Message', 'RecipientType')), 'TO'}))),
-            case (get({local, addresses}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N70002', addresses}, (fun(Target_N70400) -> (erlang:get({Target_N70400, '$class'})):getRecipients(Target_N70400, erlang:get({erlang:get(allbinary_java:static_key('Message', 'RecipientType')), 'TO'})) end)(erlang:get({This, msg}))),
+            case (erlang:get({local, ?MODULE, 'N70002', addresses}) =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
-                    (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailData', 'TO')), (fun(Target_N70516) -> (get({Target_N70516, '$class'})):toString(Target_N70516) end)(array:get(Index, get({local, addresses}))))
-                end, lists:seq(0, array:size(get({local, addresses})) - 1));
+                    (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('EmailData', 'TO')), (fun(Target_N70516) -> (erlang:get({Target_N70516, '$class'})):toString(Target_N70516) end)(array:get(Index, erlang:get({local, ?MODULE, 'N70002', addresses}))))
+                end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N70002', addresses})) - 1));
                 false -> ok
             end,
-            put({local, addresses}, (get({get({This, msg}), '$class'})):getRecipients(get({This, msg}), get({get(allbinary_java:static_key('Message', 'RecipientType')), 'CC'}))),
-            case (get({local, addresses}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N70002', addresses}, (fun(Target_N70639) -> (erlang:get({Target_N70639, '$class'})):getRecipients(Target_N70639, erlang:get({erlang:get(allbinary_java:static_key('Message', 'RecipientType')), 'CC'})) end)(erlang:get({This, msg}))),
+            case (erlang:get({local, ?MODULE, 'N70002', addresses}) =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
-                    (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailData', 'CC')), (fun(Target_N70755) -> (get({Target_N70755, '$class'})):toString(Target_N70755) end)(array:get(Index, get({local, addresses}))))
-                end, lists:seq(0, array:size(get({local, addresses})) - 1));
+                    (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('EmailData', 'CC')), (fun(Target_N70755) -> (erlang:get({Target_N70755, '$class'})):toString(Target_N70755) end)(array:get(Index, erlang:get({local, ?MODULE, 'N70002', addresses}))))
+                end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N70002', addresses})) - 1));
                 false -> ok
             end,
-            put({local, addresses}, (get({get({This, msg}), '$class'})):getRecipients(get({This, msg}), get({get(allbinary_java:static_key('Message', 'RecipientType')), 'BCC'}))),
-            case (get({local, addresses}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N70002', addresses}, (fun(Target_N70878) -> (erlang:get({Target_N70878, '$class'})):getRecipients(Target_N70878, erlang:get({erlang:get(allbinary_java:static_key('Message', 'RecipientType')), 'BCC'})) end)(erlang:get({This, msg}))),
+            case (erlang:get({local, ?MODULE, 'N70002', addresses}) =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
-                    (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailData', 'BCC')), (fun(Target_N70994) -> (get({Target_N70994, '$class'})):toString(Target_N70994) end)(array:get(Index, get({local, addresses}))))
-                end, lists:seq(0, array:size(get({local, addresses})) - 1));
+                    (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('EmailData', 'BCC')), (fun(Target_N70994) -> (erlang:get({Target_N70994, '$class'})):toString(Target_N70994) end)(array:get(Index, erlang:get({local, ?MODULE, 'N70002', addresses}))))
+                end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N70002', addresses})) - 1));
                 false -> ok
             end,
-            (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailData', 'SUBJECT')), (get({get({This, msg}), '$class'})):getSubject(get({This, msg}))),
-            MimeMultipart = (get({get({This, msg}), '$class'})):getContent(get({This, msg})),
+            (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('EmailData', 'SUBJECT')), (fun(Target_N71138) -> (erlang:get({Target_N71138, '$class'})):getSubject(Target_N71138) end)(erlang:get({This, msg}))),
+            MimeMultipart = (fun(Target_N71174) -> (erlang:get({Target_N71174, '$class'})):getContent(Target_N71174) end)(erlang:get({This, msg})),
             case (MimeMultipart =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
-                    Content = (fun(Target_N71261) -> (get({Target_N71261, '$class'})):getContent(Target_N71261) end)((get({MimeMultipart, '$class'})):getBodyPart(MimeMultipart, Index)),
-                    (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailData', 'CONTENT')), Content)
-                end, lists:seq(0, (get({MimeMultipart, '$class'})):getCount(MimeMultipart) - 1));
+                    Content = (fun(Target_N71261) -> (erlang:get({Target_N71261, '$class'})):getContent(Target_N71261) end)((erlang:get({MimeMultipart, '$class'})):getBodyPart(MimeMultipart, Index)),
+                    (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('EmailData', 'CONTENT')), Content)
+                end, lists:seq(0, (erlang:get({MimeMultipart, '$class'})):getCount(MimeMultipart) - 1));
                 false -> ok
             end,
             throw({'$return', HashMap})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N71472) -> (get({Target_N71472, '$class'})):contains(Target_N71472, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N71472) -> (erlang:get({Target_N71472, '$class'})):contains(Target_N71472, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toHashMap()", E);
+                (fun(Target_N71531) -> (erlang:get({Target_N71531, '$class'})):put(Target_N71531, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "toHashMap()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -244,10 +244,10 @@ toHashMap(This) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('EmailData', 'NAME')), (get({This, '$class'})):toHashMap(This)),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('EmailData', 'NAME')), (erlang:get({This, '$class'})):toHashMap(This)),
         Node.
 
 % throws Exception
 toXmlDoc(This) ->
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
 

@@ -31,23 +31,23 @@
     apply('ProcessPaintable', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'MAX_IMAGES'}, 4),
+    erlang:put({?MODULE, 'MAX_IMAGES'}, 4),
     ok.
 
 init_fields(This) ->
-    put({This, gameCanvas}, get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
-    put({This, offScreenImage}, array:new(get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')), {default, undefined})),
-    put({This, previousImage}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
-    put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')))),
-    put({This, drawCircularIndexUtil}, 'CircularIndexUtil':createInstanceAt((get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')) - 1), get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')))),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, gameCanvas}, erlang:get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
+    erlang:put({This, offScreenImage}, array:new(erlang:get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')), {default, undefined})),
+    erlang:put({This, previousImage}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(erlang:get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')))),
+    erlang:put({This, drawCircularIndexUtil}, 'CircularIndexUtil':createInstanceAt((erlang:get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')) - 1), erlang:get(allbinary_java:static_key('BufferedGameCanvasPaintHelper', 'MAX_IMAGES')))),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(GameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas),
     This.
 
@@ -57,12 +57,12 @@ new(GameCanvas) ->
         erlang:error({'Exception', "No Longer Used"}).
 
 process(This) ->
-        MyCanvas = (get({This, gameCanvas})),
-        (get({MyCanvas, '$class'})):draw(MyCanvas, (fun(Target_N66370) -> (get({Target_N66370, '$class'})):getGraphics(Target_N66370) end)(array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, offScreenImage})))),
-        (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil})),
-        (get({get({This, drawCircularIndexUtil}), '$class'})):next(get({This, drawCircularIndexUtil})).
+        MyCanvas = (erlang:get({This, gameCanvas})),
+        (erlang:get({MyCanvas, '$class'})):draw(MyCanvas, (fun(Target_N66370) -> (erlang:get({Target_N66370, '$class'})):getGraphics(Target_N66370) end)(array:get((fun(Target_N66380) -> (erlang:get({Target_N66380, '$class'})):getIndex(Target_N66380) end)(erlang:get({This, circularIndexUtil})), erlang:get({This, offScreenImage})))),
+        (fun(Target_N66418) -> (erlang:get({Target_N66418, '$class'})):next(Target_N66418) end)(erlang:get({This, circularIndexUtil})),
+        (fun(Target_N66441) -> (erlang:get({Target_N66441, '$class'})):next(Target_N66441) end)(erlang:get({This, drawCircularIndexUtil})).
 
 paint(This, Graphics) ->
-        put({This, previousImage}, array:get((get({get({This, drawCircularIndexUtil}), '$class'})):getIndex(get({This, drawCircularIndexUtil})), get({This, offScreenImage}))),
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, previousImage}), 0, 0, get({This, anchor})).
+        erlang:put({This, previousImage}, array:get((fun(Target_N66560) -> (erlang:get({Target_N66560, '$class'})):getIndex(Target_N66560) end)(erlang:get({This, drawCircularIndexUtil})), erlang:get({This, offScreenImage}))),
+        (erlang:get({Graphics, '$class'})):drawImage(Graphics, erlang:get({This, previousImage}), 0, 0, erlang:get({This, anchor})).
 

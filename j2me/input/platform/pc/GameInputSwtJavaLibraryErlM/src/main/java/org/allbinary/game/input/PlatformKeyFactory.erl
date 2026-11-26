@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,37 +37,37 @@ new() ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('PlatformKeyFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('PlatformKeyFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('PlatformKeyFactory', instance), 'PlatformKeyFactory':new());
+            erlang:put(allbinary_java:static_key('PlatformKeyFactory', instance), 'PlatformKeyFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('PlatformKeyFactory', instance)).
+        erlang:get(allbinary_java:static_key('PlatformKeyFactory', instance)).
 
 getString(This, KeyCode) when is_integer(KeyCode) ->
         'PCGameKey':getString(KeyCode).
 
 isSubmission(This, Input) ->
-        (fun(Target_N65917) -> (get({Target_N65917, '$class'})):isSubmission(Target_N65917, Input) end)('PCKeyFactory':getInstance()).
+        (fun(Target_N65917) -> (erlang:get({Target_N65917, '$class'})):isSubmission(Target_N65917, Input) end)('PCKeyFactory':getInstance()).
 
 isDelete(This, Input) ->
-        (fun(Target_N66002) -> (get({Target_N66002, '$class'})):isDelete(Target_N66002, Input) end)('PCKeyFactory':getInstance()).
+        (fun(Target_N66002) -> (erlang:get({Target_N66002, '$class'})):isDelete(Target_N66002, Input) end)('PCKeyFactory':getInstance()).
 
 isBackSpace(This, Input) ->
-        (fun(Target_N66087) -> (get({Target_N66087, '$class'})):isBackSpace(Target_N66087, Input) end)('PCKeyFactory':getInstance()).
+        (fun(Target_N66087) -> (erlang:get({Target_N66087, '$class'})):isBackSpace(Target_N66087, Input) end)('PCKeyFactory':getInstance()).
 
 isUp(This, Input) ->
-        (fun(Target_N66172) -> (get({Target_N66172, '$class'})):isUp(Target_N66172, Input) end)('PCKeyFactory':getInstance()).
+        (fun(Target_N66172) -> (erlang:get({Target_N66172, '$class'})):isUp(Target_N66172, Input) end)('PCKeyFactory':getInstance()).
 
 isDown(This, Input) ->
-        (fun(Target_N66257) -> (get({Target_N66257, '$class'})):isDown(Target_N66257, Input) end)('PCKeyFactory':getInstance()).
+        (fun(Target_N66257) -> (erlang:get({Target_N66257, '$class'})):isDown(Target_N66257, Input) end)('PCKeyFactory':getInstance()).
 
 isEnter(This, Input) ->
-        (fun(Target_N66342) -> (get({Target_N66342, '$class'})):isEnter(Target_N66342, Input) end)('PCKeyFactory':getInstance()).
+        (fun(Target_N66342) -> (erlang:get({Target_N66342, '$class'})):isEnter(Target_N66342, Input) end)('PCKeyFactory':getInstance()).
 
 isLeft(This, Input) ->
-        (fun(Target_N66427) -> (get({Target_N66427, '$class'})):isLeft(Target_N66427, Input) end)('PCKeyFactory':getInstance()).
+        (fun(Target_N66427) -> (erlang:get({Target_N66427, '$class'})):isLeft(Target_N66427, Input) end)('PCKeyFactory':getInstance()).
 
 isRight(This, Input) ->
-        (fun(Target_N66512) -> (get({Target_N66512, '$class'})):isRight(Target_N66512, Input) end)('PCKeyFactory':getInstance()).
+        (fun(Target_N66512) -> (erlang:get({Target_N66512, '$class'})):isRight(Target_N66512, Input) end)('PCKeyFactory':getInstance()).
 

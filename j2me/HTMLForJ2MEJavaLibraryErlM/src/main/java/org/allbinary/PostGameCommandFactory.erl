@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PostGameCommandFactory':new()),
+    erlang:put({?MODULE, instance}, 'PostGameCommandFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,8 +38,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PostGameCommandFactory', instance)).
+        erlang:get(allbinary_java:static_key('PostGameCommandFactory', instance)).
 
 addCommands(This, Canvas) ->
-        (fun(Target_N65761) -> (get({Target_N65761, '$class'})):addCommands(Target_N65761, Canvas) end)('MultiPlayerGameFeatureFactory':getInstance()).
+        (fun(Target_N65761) -> (erlang:get({Target_N65761, '$class'})):addCommands(Target_N65761, Canvas) end)('MultiPlayerGameFeatureFactory':getInstance()).
 

@@ -8,17 +8,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instanceBase}, 'FontDebugBase':new()),
+    erlang:put({?MODULE, instanceBase}, 'FontDebugBase':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'SET_FONT'}, "setFont"),
+    erlang:put({This, 'SET_FONT'}, "setFont"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -27,7 +27,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FontDebugBase', instanceBase)).
+        erlang:get(allbinary_java:static_key('FontDebugBase', instanceBase)).
 
 debugMetrics(This, CurrentFont, ConvertedTextSize, DisplayMetrics, StringBuffer) when is_number(ConvertedTextSize) ->
         ok.

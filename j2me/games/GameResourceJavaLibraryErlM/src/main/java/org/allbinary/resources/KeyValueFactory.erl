@@ -20,17 +20,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'KeyValueFactory':new()),
+    erlang:put({?MODULE, instance}, 'KeyValueFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'MAP'}, (fun(Target_N65759) -> (get({Target_N65759, '$class'})):createHashtable(Target_N65759) end)('StdUtil':getInstance())),
+    erlang:put({This, 'MAP'}, (fun(Target_N65759) -> (erlang:get({Target_N65759, '$class'})):createHashtable(Target_N65759) end)('StdUtil':getInstance())),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,15 +39,15 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('KeyValueFactory', instance)).
+        erlang:get(allbinary_java:static_key('KeyValueFactory', instance)).
 
 get(This, Key) when (is_list(Key) orelse Key =:= undefined) ->
         try
-        case (not (get({get({This, 'MAP'}), '$class'})):containsKey(get({This, 'MAP'}), Key)) of
+        case (not (fun(Target_N65832) -> (erlang:get({Target_N65832, '$class'})):containsKey(Target_N65832, Key) end)(erlang:get({This, 'MAP'}))) of
             true ->
             throw({'$return', Key});
             false -> ok
         end,
-        (get({get({This, 'MAP'}), '$class'})):get(get({This, 'MAP'}), Key)
+        (fun(Target_N65905) -> (erlang:get({Target_N65905, '$class'})):get(Target_N65905, Key) end)(erlang:get({This, 'MAP'}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

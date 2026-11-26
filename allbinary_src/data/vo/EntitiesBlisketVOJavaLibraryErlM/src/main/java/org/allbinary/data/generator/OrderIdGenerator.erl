@@ -25,14 +25,14 @@
     apply('UniqueIdGenerator', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'IDFILE'}, "orderId"),
+    erlang:put({This, 'IDFILE'}, "orderId"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,9 +40,9 @@ new() ->
     'UniqueIdGenerator':'$init'(This),
     init_fields(This),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IDFILE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('UniqueIdGenerator', 'EXT'))),
-        'UniqueIdGenerator':setFile(This, (get({StringBuffer, '$class'})):toString(StringBuffer), get({This, 'IDFILE'})).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'IDFILE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('UniqueIdGenerator', 'EXT'))),
+        'UniqueIdGenerator':setFile(This, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get({This, 'IDFILE'})).
 

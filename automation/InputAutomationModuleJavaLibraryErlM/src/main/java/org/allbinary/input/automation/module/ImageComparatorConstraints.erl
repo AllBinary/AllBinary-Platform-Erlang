@@ -29,7 +29,7 @@
 -allbinary_implements(['ImageComparatorConstraintsInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, avoidVector, undefined),
     allbinary_java:init_field(This, maxNonMatchingPixelDeltas, 0),
     allbinary_java:init_field(This, doImageComparisonEveryNthFrame, 0),
@@ -39,80 +39,80 @@ init_fields(This) ->
 new(DoImageComparisonEveryNthFrame) when is_integer(DoImageComparisonEveryNthFrame) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DoImageComparisonEveryNthFrame),
     This.
 
 '$init'(This, DoImageComparisonEveryNthFrame) when is_integer(DoImageComparisonEveryNthFrame) ->
     init_fields(This),
-        put({This, doImageComparisonEveryNthFrame}, DoImageComparisonEveryNthFrame),
-        (get({This, '$class'})):setAvoidVector(This, 'BasicArrayListD':new()).
+        erlang:put({This, doImageComparisonEveryNthFrame}, DoImageComparisonEveryNthFrame),
+        (erlang:get({This, '$class'})):setAvoidVector(This, 'BasicArrayListD':new()).
 
 getAvoidVector(This) ->
-        get({This, avoidVector}).
+        erlang:get({This, avoidVector}).
 
 isColorAllowed(This, Frame, Point, Color) when is_integer(Frame) ->
         erlang:error({'RuntimeException'}).
 
 isCollisionWithAvoidRectangles(This, Rectangle) ->
-        put({local, isCollsionWithAvoidRectangles}, false),
-        AvoidVector = (get({This, '$class'})):getAvoidVector(This),
-        Size = (get({AvoidVector, '$class'})):size(AvoidVector),
+        erlang:put({local, ?MODULE, 'N66199', isCollsionWithAvoidRectangles}, false),
+        AvoidVector = (erlang:get({This, '$class'})):getAvoidVector(This),
+        Size = (erlang:get({AvoidVector, '$class'})):size(AvoidVector),
         lists:foreach(fun(Index) ->
-            AvoidRectangle = (get({AvoidVector, '$class'})):get(AvoidVector, Index),
+            AvoidRectangle = (erlang:get({AvoidVector, '$class'})):get(AvoidVector, Index),
             case 'RectangleCollisionUtil':isCollision(AvoidRectangle, Rectangle) of
                 true ->
-                put({local, isCollsionWithAvoidRectangles}, true);
+                erlang:put({local, ?MODULE, 'N66199', isCollsionWithAvoidRectangles}, true);
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        get({local, isCollsionWithAvoidRectangles})
+        erlang:get({local, ?MODULE, 'N66199', isCollsionWithAvoidRectangles})
 % unreachable Java overload isCollisionWithAvoidRectangles(GPoint point) has the same guards as an earlier clause
 .
 
 isCollisionWithAvoidRectangles__LRectangle_2(This, Rectangle) ->
-        put({local, isCollsionWithAvoidRectangles}, false),
-        AvoidVector = (get({This, '$class'})):getAvoidVector(This),
-        Size = (get({AvoidVector, '$class'})):size(AvoidVector),
+        erlang:put({local, ?MODULE, 'N66199', isCollsionWithAvoidRectangles}, false),
+        AvoidVector = (erlang:get({This, '$class'})):getAvoidVector(This),
+        Size = (erlang:get({AvoidVector, '$class'})):size(AvoidVector),
         lists:foreach(fun(Index) ->
-            AvoidRectangle = (get({AvoidVector, '$class'})):get(AvoidVector, Index),
+            AvoidRectangle = (erlang:get({AvoidVector, '$class'})):get(AvoidVector, Index),
             case 'RectangleCollisionUtil':isCollision(AvoidRectangle, Rectangle) of
                 true ->
-                put({local, isCollsionWithAvoidRectangles}, true);
+                erlang:put({local, ?MODULE, 'N66199', isCollsionWithAvoidRectangles}, true);
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        get({local, isCollsionWithAvoidRectangles}).
+        erlang:get({local, ?MODULE, 'N66199', isCollsionWithAvoidRectangles}).
 
 isCollisionWithAvoidRectangles__LGPoint_2(This, Point) ->
-        put({local, isCollsionWithAvoidRectangles}, false),
-        AvoidVector = (get({This, '$class'})):getAvoidVector(This),
-        Size = (get({AvoidVector, '$class'})):size(AvoidVector),
+        erlang:put({local, ?MODULE, 'N66586', isCollsionWithAvoidRectangles}, false),
+        AvoidVector = (erlang:get({This, '$class'})):getAvoidVector(This),
+        Size = (erlang:get({AvoidVector, '$class'})):size(AvoidVector),
         try lists:foreach(fun(Index) ->
-            AvoidRectangle = (get({AvoidVector, '$class'})):get(AvoidVector, Index),
+            AvoidRectangle = (erlang:get({AvoidVector, '$class'})):get(AvoidVector, Index),
             case 'RectangleCollisionUtil':isCollision(AvoidRectangle, Point) of
                 true ->
-                put({local, isCollsionWithAvoidRectangles}, true),
+                erlang:put({local, ?MODULE, 'N66586', isCollsionWithAvoidRectangles}, true),
                 throw('$break');
                 false -> ok
             end
         end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
-        get({local, isCollsionWithAvoidRectangles}).
+        erlang:get({local, ?MODULE, 'N66586', isCollsionWithAvoidRectangles}).
 
 
 setAvoidVector(This, AvoidVector) ->
-        put({This, avoidVector}, AvoidVector).
+        erlang:put({This, avoidVector}, AvoidVector).
 
 getMaxNonMatchingPixelDeltas(This) ->
-        get({This, maxNonMatchingPixelDeltas}).
+        erlang:get({This, maxNonMatchingPixelDeltas}).
 
 setMaxNonMatchingPixelDeltas(This, MaxNonMatchingPixelDeltas) when is_integer(MaxNonMatchingPixelDeltas) ->
-        put({This, maxNonMatchingPixelDeltas}, MaxNonMatchingPixelDeltas).
+        erlang:put({This, maxNonMatchingPixelDeltas}, MaxNonMatchingPixelDeltas).
 
 isFrameAllowed(This, Frame) when is_integer(Frame) ->
         try
-        Remainder = ((((Frame + 1)) rem get({This, doImageComparisonEveryNthFrame}))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([" Frame: ", Frame]), " remainder: "]), Remainder]), " this.doImageComparisonEveryNthFrame: "]), get({This, doImageComparisonEveryNthFrame})]), This, "isCollisionWithAvoidRectangles"),
+        Remainder = ((((Frame + 1)) rem erlang:get({This, doImageComparisonEveryNthFrame}))),
+        (fun(Target_N67234) -> (erlang:get({Target_N67234, '$class'})):putF(Target_N67234, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([" Frame: ", Frame]), " remainder: "]), Remainder]), " this.doImageComparisonEveryNthFrame: "]), erlang:get({This, doImageComparisonEveryNthFrame})]), This, "isCollisionWithAvoidRectangles") end)(erlang:get({This, logUtil})),
         case (Remainder =:= 0) of
             true ->
             throw({'$return', true});
@@ -126,10 +126,10 @@ isImageValid(This, BufferedImage) ->
         erlang:error({'RuntimeException'}).
 
 log(This) ->
-        AvoidVector = (get({This, '$class'})):getAvoidVector(This),
-        Size = (get({AvoidVector, '$class'})):size(AvoidVector),
+        AvoidVector = (erlang:get({This, '$class'})):getAvoidVector(This),
+        Size = (erlang:get({AvoidVector, '$class'})):size(AvoidVector),
         lists:foreach(fun(Index) ->
-            AvoidRectangle = (get({AvoidVector, '$class'})):get(AvoidVector, Index),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Avoid Rectangle: ", AvoidRectangle]), This, "log")
+            AvoidRectangle = (erlang:get({AvoidVector, '$class'})):get(AvoidVector, Index),
+            (fun(Target_N67662) -> (erlang:get({Target_N67662, '$class'})):putF(Target_N67662, allbinary_java:string_concat(["Avoid Rectangle: ", AvoidRectangle]), This, "log") end)(erlang:get({This, logUtil}))
         end, lists:seq(0, Size - 1)).
 

@@ -25,17 +25,17 @@
 -allbinary_implements(['RunnableInterface', 'PriorityRunnable']).
 
 init_fields(This) ->
-    put({This, layerDistanceUtil}, 'LayerDistanceUtil':getInstance()),
-    put({This, pathFindingLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
-    put({This, targetPathFindingLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
-    put({This, priorityP}, 'Integer':'MAX_VALUE'()),
+    erlang:put({This, layerDistanceUtil}, 'LayerDistanceUtil':getInstance()),
+    erlang:put({This, pathFindingLayer}, erlang:get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
+    erlang:put({This, targetPathFindingLayer}, erlang:get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
+    erlang:put({This, priorityP}, 'Integer':'MAX_VALUE'()),
     allbinary_java:init_field(This, runningP, false),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,38 +44,38 @@ new() ->
 
 
 isRunning(This) ->
-        get({This, runningP}).
+        erlang:get({This, runningP}).
 
 setRunning(This, IsRunning) when is_boolean(IsRunning) ->
-        put({This, runningP}, IsRunning).
+        erlang:put({This, runningP}, IsRunning).
 
 % throws Exception
 setThread(This, Thread) ->
         ok.
 
 setTargetLayer(This, WaypointLayer) ->
-        put({This, targetPathFindingLayer}, WaypointLayer),
-        (get({This, '$class'})):setPriority(This).
+        erlang:put({This, targetPathFindingLayer}, WaypointLayer),
+        (erlang:get({This, '$class'})):setPriority(This).
 
 setPriority(This) ->
-        PathFindingLayer = get({This, pathFindingLayer}),
-        TargetLayer = get({This, targetPathFindingLayer}),
+        PathFindingLayer = erlang:get({This, pathFindingLayer}),
+        TargetLayer = erlang:get({This, targetPathFindingLayer}),
         case (TargetLayer =/= undefined) of
             true ->
-            Distance = (get({get({This, layerDistanceUtil}), '$class'})):getDistance(get({This, layerDistanceUtil}), TargetLayer, PathFindingLayer),
+            Distance = (fun(Target_N66392) -> (erlang:get({Target_N66392, '$class'})):getDistance(Target_N66392, TargetLayer, PathFindingLayer) end)(erlang:get({This, layerDistanceUtil})),
             DistanceCategory = (Distance div 70),
-            put({This, priorityP}, DistanceCategory);
+            erlang:put({This, priorityP}, DistanceCategory);
             false -> ok
         end.
 
 getTargetLayer(This) ->
-        get({This, targetPathFindingLayer}).
+        erlang:get({This, targetPathFindingLayer}).
 
 setUnitLayer(This, UnitLayer) ->
-        put({This, pathFindingLayer}, UnitLayer).
+        erlang:put({This, pathFindingLayer}, UnitLayer).
 
 getPriority(This) ->
-        get({This, priorityP}).
+        erlang:get({This, priorityP}).
 
 isDone(This) ->
         true.

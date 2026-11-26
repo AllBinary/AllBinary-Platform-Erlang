@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,55 +45,55 @@ new() ->
 doStartTag(This) ->
         try
         try
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N65757) -> (get({Target_N65757, '$class'})):compareTo(Target_N65757, get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N65757) -> (erlang:get({Target_N65757, '$class'})):compareTo(Target_N65757, erlang:get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "New WorkFlow View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.workflow.NewView");
+                    (erlang:get({This, '$class'})):setName(This, "New WorkFlow View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.workflow.NewView");
                     false ->
-                    case ((fun(Target_N65807) -> (get({Target_N65807, '$class'})):compareTo(Target_N65807, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65807) -> (erlang:get({Target_N65807, '$class'})):compareTo(Target_N65807, erlang:get({erlang:get({This, commonStrings}), 'INSERT'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Add Validation WorkFlow View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.workflow.AddValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Add Validation WorkFlow View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.workflow.AddValidationView");
                     false ->
-                    case ((fun(Target_N65860) -> (get({Target_N65860, '$class'})):compareTo(Target_N65860, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65860) -> (erlang:get({Target_N65860, '$class'})):compareTo(Target_N65860, erlang:get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Validation WorkFlow View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.workflow.WorkflowsValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Validation WorkFlow View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.workflow.WorkflowsValidationView");
                     false ->
-                    case ((fun(Target_N65910) -> (get({Target_N65910, '$class'})):compareTo(Target_N65910, get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65910) -> (erlang:get({Target_N65910, '$class'})):compareTo(Target_N65910, erlang:get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Validation WorkFlow View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.workflow.EditValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Validation WorkFlow View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.workflow.EditValidationView");
                     false ->
-                    case ((fun(Target_N65960) -> (get({Target_N65960, '$class'})):compareTo(Target_N65960, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65960) -> (erlang:get({Target_N65960, '$class'})):compareTo(Target_N65960, erlang:get({erlang:get({This, commonStrings}), 'UPDATE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Update Validation WorkFlow View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.workflow.UpdateValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Update Validation WorkFlow View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.workflow.UpdateValidationView");
                     false ->
-                    case ((fun(Target_N66013) -> (get({Target_N66013, '$class'})):compareTo(Target_N66013, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66013) -> (erlang:get({Target_N66013, '$class'})):compareTo(Target_N66013, erlang:get({erlang:get({This, commonStrings}), 'DELETE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Delete Validation WorkFlow View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.workflow.DeleteValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Delete Validation WorkFlow View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.workflow.DeleteValidationView");
                     false ->
-                    case ((fun(Target_N66066) -> (get({Target_N66066, '$class'})):compareTo(Target_N66066, get(allbinary_java:static_key('GLOBALS2', 'BACKUP'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    erlang:error({'Exception', "View not implemented"});
-                    false ->
-                    case ((fun(Target_N66116) -> (get({Target_N66116, '$class'})):compareTo(Target_N66116, get(allbinary_java:static_key('GLOBALS2', 'RESTORE'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66066) -> (erlang:get({Target_N66066, '$class'})):compareTo(Target_N66066, erlang:get(allbinary_java:static_key('GLOBALS2', 'BACKUP'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     erlang:error({'Exception', "View not implemented"});
                     false ->
-                    case ((fun(Target_N66166) -> (get({Target_N66166, '$class'})):compareTo(Target_N66166, get({get({This, commonStrings}), 'DROP'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):compareTo(Target_N66116, erlang:get(allbinary_java:static_key('GLOBALS2', 'RESTORE'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     erlang:error({'Exception', "View not implemented"});
                     false ->
-                    case ((fun(Target_N66219) -> (get({Target_N66219, '$class'})):compareTo(Target_N66219, get({get({This, commonStrings}), 'CREATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66166) -> (erlang:get({Target_N66166, '$class'})):compareTo(Target_N66166, erlang:get({erlang:get({This, commonStrings}), 'DROP'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     erlang:error({'Exception', "View not implemented"});
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    case ((fun(Target_N66219) -> (erlang:get({Target_N66219, '$class'})):compareTo(Target_N66219, erlang:get({erlang:get({This, commonStrings}), 'CREATE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
+                    true ->
+                    erlang:error({'Exception', "View not implemented"});
+                    false ->
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (erlang:get({This, '$class'})):getCommand(This)])})
                 end
                 end
                 end
@@ -109,8 +109,8 @@ doStartTag(This) ->
             end,
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

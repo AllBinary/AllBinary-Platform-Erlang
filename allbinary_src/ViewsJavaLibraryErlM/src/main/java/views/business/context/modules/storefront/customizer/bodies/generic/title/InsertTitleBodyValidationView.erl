@@ -38,22 +38,22 @@
     apply('TitleBodyCustomizerView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'TitleBodyCustomizerView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        RequestHashMap = (fun(Target_N66225) -> (get({Target_N66225, '$class'})):toHashMap(Target_N66225) end)('RequestParams':new((get({This, '$class'})):getPageContext(This))),
-        put({This, titleBody}, 'TitleBodyValidation':new(RequestHashMap)).
+        RequestHashMap = (fun(Target_N66225) -> (erlang:get({Target_N66225, '$class'})):toHashMap(Target_N66225) end)('RequestParams':new((erlang:get({This, '$class'})):getPageContext(This))),
+        erlang:put({This, titleBody}, 'TitleBodyValidation':new(RequestHashMap)).
 
 % throws Exception
 toXmlDoc(This) ->
@@ -62,22 +62,22 @@ toXmlDoc(This) ->
 isValid(This) ->
         try
         try
-            case (fun(Target_N66430) -> (get({Target_N66430, '$class'})):contains(Target_N66430, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66430) -> (erlang:get({Target_N66430, '$class'})):contains(Target_N66430, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Started Validation", This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N66489) -> (erlang:get({Target_N66489, '$class'})):putF(Target_N66489, "Started Validation", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            IsValid = (get({get({This, titleBody}), '$class'})):isValid(get({This, titleBody})),
+            IsValid = (fun(Target_N66552) -> (erlang:get({Target_N66552, '$class'})):isValid(Target_N66552) end)(erlang:get({This, titleBody})),
             case (IsValid =:= true) of
                 true ->
-                (fun(Target_N66627) -> (get({Target_N66627, '$class'})):insert(Target_N66627, (get({This, '$class'})):getTransformInfoInterface(This), get({This, titleBody})) end)('CustomizerUtil':getInstance());
+                (fun(Target_N66627) -> (erlang:get({Target_N66627, '$class'})):insert(Target_N66627, (erlang:get({This, '$class'})):getTransformInfoInterface(This), erlang:get({This, titleBody})) end)('CustomizerUtil':getInstance());
                 false -> ok
             end,
             throw({'$return', IsValid})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66723) -> (get({Target_N66723, '$class'})):contains(Target_N66723, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66723) -> (erlang:get({Target_N66723, '$class'})):contains(Target_N66723, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N66782) -> (erlang:get({Target_N66782, '$class'})):put(Target_N66782, "Failed to validate", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -88,12 +88,12 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, titleBody}), '$class'})):validationInfo(get({This, titleBody}))),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66981) -> (erlang:get({Target_N66981, '$class'})):validationInfo(Target_N66981) end)(erlang:get({This, titleBody}))),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67038) -> (get({Target_N67038, '$class'})):contains(Target_N67038, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67038) -> (erlang:get({Target_N67038, '$class'})):contains(Target_N67038, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N67097) -> (erlang:get({Target_N67097, '$class'})):put(Target_N67097, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Getting Validation Info"})
@@ -110,11 +110,11 @@ toValidationInfoNode(This, Document) ->
 view(This) ->
         try
         try
-            throw({'$return', (fun(Target_N67307) -> (get({Target_N67307, '$class'})):generate(Target_N67307, get({This, abeClientInformation}), (get({This, '$class'})):getTransformInfoInterface(This)) end)('StoreCustomizerComponentUtil':getInstance())})
+            throw({'$return', (fun(Target_N67307) -> (erlang:get({Target_N67307, '$class'})):generate(Target_N67307, erlang:get({This, abeClientInformation}), (erlang:get({This, '$class'})):getTransformInfoInterface(This)) end)('StoreCustomizerComponentUtil':getInstance())})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67372) -> (get({Target_N67372, '$class'})):contains(Target_N67372, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67372) -> (erlang:get({Target_N67372, '$class'})):contains(Target_N67372, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N67431) -> (erlang:get({Target_N67431, '$class'})):put(Target_N67431, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

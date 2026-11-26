@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -35,5 +35,5 @@ new() ->
 
 getInstance(This, Z) when is_integer(Z) ->
         DisplayInfoSingleton = 'DisplayInfoSingleton':getInstance(),
-        'StaticViewPosition':new((((get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton) bsr 1)), (((get({DisplayInfoSingleton, '$class'})):getLastHeight(DisplayInfoSingleton) bsr 1)), Z).
+        'StaticViewPosition':new((((erlang:get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton) bsr 1)), (((erlang:get({DisplayInfoSingleton, '$class'})):getLastHeight(DisplayInfoSingleton) bsr 1)), Z).
 

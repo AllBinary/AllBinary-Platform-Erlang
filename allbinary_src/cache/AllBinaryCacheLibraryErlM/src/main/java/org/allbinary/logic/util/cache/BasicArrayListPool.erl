@@ -29,7 +29,7 @@ init_fields(This) ->
 new(CacheableInterfaceFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CacheableInterfaceFactoryInterface),
     This.
 
@@ -38,39 +38,39 @@ new(CacheableInterfaceFactoryInterface) ->
         init_fields(This).
 
 clear(This) ->
-        (get({get({This, buffers}), '$class'})):clear(get({This, buffers})).
+        (fun(Target_N65693) -> (erlang:get({Target_N65693, '$class'})):clear(Target_N65693) end)(erlang:get({This, buffers})).
 
 % throws Exception
 remove(This, Key) ->
         try
-        Size = (get({get({This, buffers}), '$class'})):size(get({This, buffers})),
+        Size = (fun(Target_N65760) -> (erlang:get({Target_N65760, '$class'})):size(Target_N65760) end)(erlang:get({This, buffers})),
         case (Size > 0) of
             true ->
-            throw({'$return', (get({get({This, buffers}), '$class'})):removeAt(get({This, buffers}), (Size - 1))});
+            throw({'$return', (fun(Target_N65863) -> (erlang:get({Target_N65863, '$class'})):removeAt(Target_N65863, (Size - 1)) end)(erlang:get({This, buffers}))});
             false ->
-            throw({'$return', (get({get({This, cacheableInterfaceFactoryInterface}), '$class'})):getInstance(get({This, cacheableInterfaceFactoryInterface}), Key)})
+            throw({'$return', (fun(Target_N65819) -> (erlang:get({Target_N65819, '$class'})):getInstance(Target_N65819, Key) end)(erlang:get({This, cacheableInterfaceFactoryInterface}))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 addAll(This, UsedList) ->
-        put({local, index}, (get({UsedList, '$class'})):size(UsedList)),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            AnyType = array:get(get({local, index}), get({UsedList, objectArray})),
-            (get({This, '$class'})):add(This, AnyType),
+        erlang:put({local, ?MODULE, 'N65979', index}, (erlang:get({UsedList, '$class'})):size(UsedList)),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N65979', index}, erlang:get({local, ?MODULE, 'N65979', index}) - 1), erlang:get({local, ?MODULE, 'N65979', index}) end >= 0) of true ->
+            AnyType = array:get(erlang:get({local, ?MODULE, 'N65979', index}), erlang:get({UsedList, objectArray})),
+            (erlang:get({This, '$class'})):add(This, AnyType),
             Loop();
         false -> ok end end)(),
-        (get({UsedList, '$class'})):clear(UsedList).
+        (erlang:get({UsedList, '$class'})):clear(UsedList).
 
 % throws Exception
 releaseUsedBackToPool(This, UsedList) ->
-        put({local, index}, (get({UsedList, '$class'})):size(UsedList)),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            List = array:get(get({local, index}), get({UsedList, objectArray})),
-            case ((get({List, '$class'})):size(List) =:= 0) of
+        erlang:put({local, ?MODULE, 'N66219', index}, (erlang:get({UsedList, '$class'})):size(UsedList)),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66219', index}, erlang:get({local, ?MODULE, 'N66219', index}) - 1), erlang:get({local, ?MODULE, 'N66219', index}) end >= 0) of true ->
+            List = array:get(erlang:get({local, ?MODULE, 'N66219', index}), erlang:get({UsedList, objectArray})),
+            case ((erlang:get({List, '$class'})):size(List) =:= 0) of
                 true ->
-                (get({UsedList, '$class'})):removeAt(UsedList, get({local, index})),
-                (get({This, '$class'})):add(This, List);
+                (erlang:get({UsedList, '$class'})):removeAt(UsedList, erlang:get({local, ?MODULE, 'N66219', index})),
+                (erlang:get({This, '$class'})):add(This, List);
                 false -> ok
             end,
             Loop();

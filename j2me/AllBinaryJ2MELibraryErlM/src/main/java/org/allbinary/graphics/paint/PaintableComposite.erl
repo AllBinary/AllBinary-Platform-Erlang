@@ -30,22 +30,22 @@ init_fields(This) ->
 new(PaintableArray) when (is_tuple(PaintableArray) orelse PaintableArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PaintableArray),
     This.
 
 '$init'(This, PaintableArray) when (is_tuple(PaintableArray) orelse PaintableArray =:= undefined) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, paintableArray}, PaintableArray).
+        erlang:put({This, paintableArray}, PaintableArray).
 
 paint(This, Graphics) ->
         lists:foreach(fun(Index) ->
-            (fun(Target_N65759) -> (get({Target_N65759, '$class'})):paint(Target_N65759, Graphics) end)(array:get(Index, get({This, paintableArray})))
-        end, lists:seq((array:size(get({This, paintableArray})) - 1), 0, -1)).
+            (fun(Target_N65759) -> (erlang:get({Target_N65759, '$class'})):paint(Target_N65759, Graphics) end)(array:get(Index, erlang:get({This, paintableArray})))
+        end, lists:seq((array:size(erlang:get({This, paintableArray})) - 1), 0, -1)).
 
 paintThreed(This, Graphics) ->
         lists:foreach(fun(Index) ->
-            (fun(Target_N65962) -> (get({Target_N65962, '$class'})):paintThreed(Target_N65962, Graphics) end)(array:get(Index, get({This, paintableArray})))
-        end, lists:seq((array:size(get({This, paintableArray})) - 1), 0, -1)).
+            (fun(Target_N65962) -> (erlang:get({Target_N65962, '$class'})):paintThreed(Target_N65962, Graphics) end)(array:get(Index, erlang:get({This, paintableArray})))
+        end, lists:seq((array:size(erlang:get({This, paintableArray})) - 1), 0, -1)).
 

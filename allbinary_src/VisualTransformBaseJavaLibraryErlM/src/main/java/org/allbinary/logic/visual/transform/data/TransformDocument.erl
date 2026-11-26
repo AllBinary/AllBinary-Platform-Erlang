@@ -29,8 +29,8 @@
 -allbinary_implements(['TransformDocumentInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, baseNode, undefined),
     allbinary_java:init_field(This, document, undefined),
     ok.
@@ -39,48 +39,48 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         try
-            put({This, document}, 'DomDocumentHelper':create()),
-            AllbinaryNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), "allbinary"),
-            put({This, baseNode}, AllbinaryNode),
-            (get({get({This, document}), '$class'})):appendChild(get({This, document}), get({This, baseNode})),
-            case (fun(Target_N66247) -> (get({Target_N66247, '$class'})):contains(Target_N66247, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({This, document}, 'DomDocumentHelper':create()),
+            AllbinaryNode = (fun(Target_N66137) -> (erlang:get({Target_N66137, '$class'})):createElement(Target_N66137, "allbinary") end)(erlang:get({This, document})),
+            erlang:put({This, baseNode}, AllbinaryNode),
+            (fun(Target_N66210) -> (erlang:get({Target_N66210, '$class'})):appendChild(Target_N66210, erlang:get({This, baseNode})) end)(erlang:get({This, document})),
+            case (fun(Target_N66247) -> (erlang:get({Target_N66247, '$class'})):contains(Target_N66247, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({This, '$class'})):log(This), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+                (fun(Target_N66306) -> (erlang:get({Target_N66306, '$class'})):putF(Target_N66306, (erlang:get({This, '$class'})):log(This), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66380) -> (get({Target_N66380, '$class'})):contains(Target_N66380, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66380) -> (erlang:get({Target_N66380, '$class'})):contains(Target_N66380, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
+                (fun(Target_N66439) -> (erlang:get({Target_N66439, '$class'})):put(Target_N66439, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
         end.
 
 getBaseNode(This) ->
-        get({This, baseNode}).
+        erlang:get({This, baseNode}).
 
 getDoc(This) ->
-        get({This, document}).
+        erlang:get({This, document}).
 
 % throws Exception
 log(This) ->
         StringBuffer = 'StringMaker':new(),
-        case (get({This, baseNode}) =/= undefined) of
+        case (erlang:get({This, baseNode}) =/= undefined) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "BaseNode: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, baseNode}), '$class'})):getNodeName(get({This, baseNode})));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "BaseNode: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66818) -> (erlang:get({Target_N66818, '$class'})):getNodeName(Target_N66818) end)(erlang:get({This, baseNode})));
             false ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Log-Error: BaseNode is Null")
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Log-Error: BaseNode is Null")
         end,
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\nDocument: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'XmlDocumentHelper':toString(get({This, document}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\nDocument: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'XmlDocumentHelper':toString(erlang:get({This, document}))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

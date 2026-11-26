@@ -30,27 +30,27 @@ init_fields(This) ->
 new(MoneyGraphic) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MoneyGraphic),
     This.
 
 '$init'(This, MoneyGraphic) ->
     'Capital':'$init'(This),
     init_fields(This),
-        put({This, capitalGraphic}, MoneyGraphic).
+        erlang:put({This, capitalGraphic}, MoneyGraphic).
 
 removeMoney(This, Points) when is_integer(Points) ->
         'Capital':removeMoney(This, Points),
-        (get({get({This, capitalGraphic}), '$class'})):reduce(get({This, capitalGraphic}), Points);
+        (fun(Target_N65781) -> (erlang:get({Target_N65781, '$class'})):reduce(Target_N65781, Points) end)(erlang:get({This, capitalGraphic}));
 removeMoney(This, Argument1) ->
     'Capital':removeMoney(This, Argument1).
 
 getTotalMoney(This) ->
-        (get({get({This, capitalGraphic}), '$class'})):get(get({This, capitalGraphic})).
+        (fun(Target_N65867) -> (erlang:get({Target_N65867, '$class'})):get(Target_N65867) end)(erlang:get({This, capitalGraphic})).
 
 addMoney(This, Points) when is_integer(Points) ->
         'Capital':addMoney(This, Points),
-        (get({get({This, capitalGraphic}), '$class'})):add(get({This, capitalGraphic}), Points);
+        (fun(Target_N65953) -> (erlang:get({Target_N65953, '$class'})):add(Target_N65953, Points) end)(erlang:get({This, capitalGraphic}));
 addMoney(This, Argument1) ->
     'Capital':addMoney(This, Argument1).
 

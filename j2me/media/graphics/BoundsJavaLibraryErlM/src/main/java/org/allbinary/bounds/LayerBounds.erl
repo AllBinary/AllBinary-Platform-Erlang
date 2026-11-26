@@ -27,7 +27,7 @@
 -allbinary_implements(['BoundsChangeEventListener']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, rectangle, undefined),
     ok.
 
@@ -35,23 +35,23 @@ init_fields(This) ->
 new(Rectangle) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Rectangle),
     This.
 
 '$init'(This, Rectangle) ->
     init_fields(This),
-        put({This, rectangle}, Rectangle).
+        erlang:put({This, rectangle}, Rectangle).
 
 getRectangleP(This) ->
-        get({This, rectangle}).
+        erlang:get({This, rectangle}).
 
 visit(This, BoundsVisitorInterface) ->
         ok.
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onBoundsChangeEvent(This, BoundsChangeEvent) ->
-        put({This, rectangle}, (get({BoundsChangeEvent, '$class'})):getRectangle(BoundsChangeEvent)).
+        erlang:put({This, rectangle}, (erlang:get({BoundsChangeEvent, '$class'})):getRectangle(BoundsChangeEvent)).
 

@@ -32,16 +32,16 @@
 -allbinary_implements(['RemoteHighScoresProcessorInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, noCrypt}, 'NoCrypt':new()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, noCrypt}, 'NoCrypt':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,19 +51,19 @@ new() ->
 
 % throws Exception
 process(This, RemoteHighScores, AbeClientInformation, GameInfo) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Begin Remote HighScores Retrieval", This, get({get({This, commonStrings}), 'PROCESS'})),
+        (fun(Target_N66149) -> (erlang:get({Target_N66149, '$class'})):putF(Target_N66149, "Begin Remote HighScores Retrieval", This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'})) end)(erlang:get({This, logUtil})),
         GameInfoData = 'GameInfoData':getInstance(),
-        Hashtable = (get({AbeClientInformation, '$class'})):toHashtable(AbeClientInformation),
-        (fun(Target_N66324) -> (get({Target_N66324, '$class'})):putAll(Target_N66324, (get({GameInfo, '$class'})):toHashtable(GameInfo), Hashtable) end)('HashtableUtil':getInstance()),
-        (get({Hashtable, '$class'})):put(Hashtable, get({GameInfoData, 'SOFTWARE_INFORMATION'}), (fun(Target_N66412) -> (get({Target_N66412, '$class'})):toString(Target_N66412) end)((get({RemoteHighScores, '$class'})):getSoftwareInformation(RemoteHighScores))),
-        (get({Hashtable, '$class'})):put(Hashtable, get({RemoteHighScores, 'ASCENDING'}), (fun(Target_N66479) -> (get({Target_N66479, '$class'})):toString(Target_N66479) end)((get({RemoteHighScores, '$class'})):getAscending(RemoteHighScores))),
+        Hashtable = (erlang:get({AbeClientInformation, '$class'})):toHashtable(AbeClientInformation),
+        (fun(Target_N66324) -> (erlang:get({Target_N66324, '$class'})):putAll(Target_N66324, (erlang:get({GameInfo, '$class'})):toHashtable(GameInfo), Hashtable) end)('HashtableUtil':getInstance()),
+        (erlang:get({Hashtable, '$class'})):put(Hashtable, erlang:get({GameInfoData, 'SOFTWARE_INFORMATION'}), (fun(Target_N66412) -> (erlang:get({Target_N66412, '$class'})):toString(Target_N66412) end)((erlang:get({RemoteHighScores, '$class'})):getSoftwareInformation(RemoteHighScores))),
+        (erlang:get({Hashtable, '$class'})):put(Hashtable, erlang:get({RemoteHighScores, 'ASCENDING'}), (fun(Target_N66479) -> (erlang:get({Target_N66479, '$class'})):toString(Target_N66479) end)((erlang:get({RemoteHighScores, '$class'})):getAscending(RemoteHighScores))),
         DisplayInfoSingleton = 'DisplayInfoSingleton':getInstance(),
-        (get({Hashtable, '$class'})):put(Hashtable, get({DisplayInfoSingleton, 'ORIENTATION'}), (fun(Target_N66592) -> (get({Target_N66592, '$class'})):toStringb(Target_N66592, (get({DisplayInfoSingleton, '$class'})):isPortrait(DisplayInfoSingleton)) end)('BooleanFactory':getInstance())),
-        (get({Hashtable, '$class'})):put(Hashtable, get({'RemoteHighScoresData':getInstance(), 'GAME_CONFIGURATION'}), (fun(Target_N66682) -> (get({Target_N66682, '$class'})):toString(Target_N66682) end)('GameConfigurationCentral':getInstance())),
-        case get(allbinary_java:static_key('XmlRpcAbeClient', isOnline)) of
+        (erlang:get({Hashtable, '$class'})):put(Hashtable, erlang:get({DisplayInfoSingleton, 'ORIENTATION'}), (fun(Target_N66592) -> (erlang:get({Target_N66592, '$class'})):toStringb(Target_N66592, (erlang:get({DisplayInfoSingleton, '$class'})):isPortrait(DisplayInfoSingleton)) end)('BooleanFactory':getInstance())),
+        (erlang:get({Hashtable, '$class'})):put(Hashtable, erlang:get({'RemoteHighScoresData':getInstance(), 'GAME_CONFIGURATION'}), (fun(Target_N66682) -> (erlang:get({Target_N66682, '$class'})):toString(Target_N66682) end)('GameConfigurationCentral':getInstance())),
+        case erlang:get(allbinary_java:static_key('XmlRpcAbeClient', isOnline)) of
             true ->
-            ResultHashtable = (fun(Target_N66747) -> (get({Target_N66747, '$class'})):get(Target_N66747, Hashtable, get({This, noCrypt})) end)('XmlRpcRemoteHighScoresClient':new(AbeClientInformation, "highscoresservicessl.php", "HighScoresService.process")),
-            (get({RemoteHighScores, '$class'})):update(RemoteHighScores, ResultHashtable);
+            ResultHashtable = (fun(Target_N66747) -> (erlang:get({Target_N66747, '$class'})):get(Target_N66747, Hashtable, erlang:get({This, noCrypt})) end)('XmlRpcRemoteHighScoresClient':new(AbeClientInformation, "highscoresservicessl.php", "HighScoresService.process")),
+            (erlang:get({RemoteHighScores, '$class'})):update(RemoteHighScores, ResultHashtable);
             false -> ok
         end.
 

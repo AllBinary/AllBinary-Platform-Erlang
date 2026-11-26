@@ -39,7 +39,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,7 +51,7 @@ new() ->
 new(Document) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Document),
     This.
 
@@ -76,14 +76,14 @@ toValidationInfoNode(This, Document) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'StylesData':getInstance(), 'NAME'})),
-        StyleNode = (get({Document, '$class'})):createElement(Document, get({'StyleData':getInstance(), 'NAME'})),
-        (get({Node, '$class'})):appendChild(Node, StyleNode),
-        (get({StyleNode, '$class'})):appendChild(StyleNode, (fun(Target_N66457) -> (get({Target_N66457, '$class'})):toXmlNode(Target_N66457, Document) end)('ColorsView':new())),
-        Size = (get({get({This, cssStyleElementVector}), '$class'})):size(get({This, cssStyleElementVector})),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'StylesData':getInstance(), 'NAME'})),
+        StyleNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'StyleData':getInstance(), 'NAME'})),
+        (erlang:get({Node, '$class'})):appendChild(Node, StyleNode),
+        (erlang:get({StyleNode, '$class'})):appendChild(StyleNode, (fun(Target_N66457) -> (erlang:get({Target_N66457, '$class'})):toXmlNode(Target_N66457, Document) end)('ColorsView':new())),
+        Size = (fun(Target_N66502) -> (erlang:get({Target_N66502, '$class'})):size(Target_N66502) end)(erlang:get({This, cssStyleElementVector})),
         lists:foreach(fun(I) ->
-            StyleDomNodeInterface = (get({get({This, cssStyleElementVector}), '$class'})):get(get({This, cssStyleElementVector}), I),
-            (get({StyleNode, '$class'})):appendChild(StyleNode, (get({StyleDomNodeInterface, '$class'})):toXmlNode(StyleDomNodeInterface, Document))
+            StyleDomNodeInterface = (fun(Target_N66555) -> (erlang:get({Target_N66555, '$class'})):get(Target_N66555, I) end)(erlang:get({This, cssStyleElementVector})),
+            (erlang:get({StyleNode, '$class'})):appendChild(StyleNode, (erlang:get({StyleDomNodeInterface, '$class'})):toXmlNode(StyleDomNodeInterface, Document))
         end, lists:seq(0, Size - 1)),
         Node.
 

@@ -26,7 +26,7 @@
     apply('BasicArrayListResetablePool', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'IMAGE_ROTATION_ANIMATION_POOL'}, 'ImageArrayRotationAnimationPool':new('ImageArrayRotationAnimationCacheableInterfaceFactory':new())),
+    erlang:put({?MODULE, 'IMAGE_ROTATION_ANIMATION_POOL'}, 'ImageArrayRotationAnimationPool':new('ImageArrayRotationAnimationCacheableInterfaceFactory':new())),
     ok.
 
 init_fields(This) ->
@@ -36,7 +36,7 @@ init_fields(This) ->
 new(CacheableInterfaceFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CacheableInterfaceFactoryInterface),
     This.
 
@@ -45,13 +45,13 @@ new(CacheableInterfaceFactoryInterface) ->
         init_fields(This).
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageArrayRotationAnimationPool', 'IMAGE_ROTATION_ANIMATION_POOL')).
+        erlang:get(allbinary_java:static_key('ImageArrayRotationAnimationPool', 'IMAGE_ROTATION_ANIMATION_POOL')).
 
 % throws Exception
 remove(This, Key) ->
         CacheableInterface = 'BasicArrayListResetablePool':remove(This, Key),
         AllBinaryImageRotationAnimationInfo = Key,
         ImageArrayRotationAnimationCacheable = (CacheableInterface),
-        (get({ImageArrayRotationAnimationCacheable, '$class'})):setImageArray(ImageArrayRotationAnimationCacheable, (get({AllBinaryImageRotationAnimationInfo, '$class'})):getImageArray(AllBinaryImageRotationAnimationInfo)),
+        (erlang:get({ImageArrayRotationAnimationCacheable, '$class'})):setImageArray(ImageArrayRotationAnimationCacheable, (erlang:get({AllBinaryImageRotationAnimationInfo, '$class'})):getImageArray(AllBinaryImageRotationAnimationInfo)),
         CacheableInterface.
 

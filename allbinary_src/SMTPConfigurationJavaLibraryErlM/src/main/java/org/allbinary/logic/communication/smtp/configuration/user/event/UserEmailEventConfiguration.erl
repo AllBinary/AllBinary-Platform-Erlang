@@ -25,7 +25,7 @@
 -allbinary_implements(['UserEmailEventConfigurationInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, eventListenerClassPath, undefined),
     ok.
@@ -34,49 +34,49 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({This, '$class'})):setName(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        (get({This, '$class'})):setEventListenerClassPath(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        case (fun(Target_N65998) -> (get({Target_N65998, '$class'})):contains(Target_N65998, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        (erlang:get({This, '$class'})):setName(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        (erlang:get({This, '$class'})):setEventListenerClassPath(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        case (fun(Target_N65998) -> (erlang:get({Target_N65998, '$class'})):contains(Target_N65998, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New", This, " Constructor");
+            (fun(Target_N66057) -> (erlang:get({Target_N66057, '$class'})):putF(Target_N66057, "New", This, " Constructor") end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        (get({This, '$class'})):setName(This, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')))),
-        (get({This, '$class'})):setEventListenerClassPath(This, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')))),
-        case (fun(Target_N66249) -> (get({Target_N66249, '$class'})):contains(Target_N66249, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        (erlang:get({This, '$class'})):setName(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')))),
+        (erlang:get({This, '$class'})):setEventListenerClassPath(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')))),
+        case (fun(Target_N66249) -> (erlang:get({Target_N66249, '$class'})):contains(Target_N66249, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Log: ", (get({This, '$class'})):log(This)]), This, " Constructor");
+            (fun(Target_N66308) -> (erlang:get({Target_N66308, '$class'})):putF(Target_N66308, allbinary_java:string_concat(["Log: ", (erlang:get({This, '$class'})):log(This)]), This, " Constructor") end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
+        erlang:put({This, name}, Name).
 
 getEventListenerClassPath(This) ->
-        get({This, eventListenerClassPath}).
+        erlang:get({This, eventListenerClassPath}).
 
 setEventListenerClassPath(This, EventListenerClassPath) when (is_list(EventListenerClassPath) orelse EventListenerClassPath =:= undefined) ->
-        put({This, eventListenerClassPath}, EventListenerClassPath).
+        erlang:put({This, eventListenerClassPath}, EventListenerClassPath).
 
 log(This) ->
-        allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nUser Email Event Log Info:", "\nName: "]), (get({This, '$class'})):getName(This)]), "\nEventListenerClassPath: "]), (get({This, '$class'})):getEventListenerClassPath(This)]).
+        allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nUser Email Event Log Info:", "\nName: "]), (erlang:get({This, '$class'})):getName(This)]), "\nEventListenerClassPath: "]), (erlang:get({This, '$class'})):getEventListenerClassPath(This)]).
 

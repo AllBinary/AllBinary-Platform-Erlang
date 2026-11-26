@@ -34,67 +34,67 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'XmlDocumentHelper':new()),
+    erlang:put({?MODULE, instance}, 'XmlDocumentHelper':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'INDENT_NUMBER'}, "indent-number"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'INDENT_NUMBER'}, "indent-number"),
     allbinary_java:init_field(This, indent, 0),
     allbinary_java:init_field(This, ignoreDeclaration, false),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('XmlDocumentHelper', instance)).
+        erlang:get(allbinary_java:static_key('XmlDocumentHelper', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({This, '$class'})):init(This, 4, true).
+        (erlang:get({This, '$class'})):init(This, 4, true).
 
 init(This, Indent, IgnoreDeclaration) when is_integer(Indent), is_boolean(IgnoreDeclaration) ->
-        put({This, indent}, Indent),
-        put({This, ignoreDeclaration}, IgnoreDeclaration).
+        erlang:put({This, indent}, Indent),
+        erlang:put({This, ignoreDeclaration}, IgnoreDeclaration).
 
 % throws TransformerConfigurationException
 createTransformer(This, Indent, IgnoreDeclaration) when is_integer(Indent), is_boolean(IgnoreDeclaration) ->
         BooleanFactory = 'BooleanFactory':getInstance(),
         TransformerFactory = 'TransformerFactory':newInstance(),
-        (get({TransformerFactory, '$class'})):setAttribute(TransformerFactory, get({This, 'INDENT_NUMBER'}), Indent),
-        Transformer = (get({TransformerFactory, '$class'})):newTransformer(TransformerFactory),
-        (get({Transformer, '$class'})):setOutputProperty(Transformer, get(allbinary_java:static_key('OutputKeys', 'ENCODING')), get({'CharacterSetData':getInstance(), 'UTF_8'})),
-        (get({Transformer, '$class'})):setOutputProperty(Transformer, get(allbinary_java:static_key('OutputKeys', 'OMIT_XML_DECLARATION')), case IgnoreDeclaration of true -> get({BooleanFactory, 'YES'}); false -> get({BooleanFactory, 'NO'}) end),
-        (get({Transformer, '$class'})):setOutputProperty(Transformer, get(allbinary_java:static_key('OutputKeys', 'INDENT')), get({BooleanFactory, 'YES'})),
+        (erlang:get({TransformerFactory, '$class'})):setAttribute(TransformerFactory, erlang:get({This, 'INDENT_NUMBER'}), Indent),
+        Transformer = (erlang:get({TransformerFactory, '$class'})):newTransformer(TransformerFactory),
+        (erlang:get({Transformer, '$class'})):setOutputProperty(Transformer, erlang:get(allbinary_java:static_key('OutputKeys', 'ENCODING')), erlang:get({'CharacterSetData':getInstance(), 'UTF_8'})),
+        (erlang:get({Transformer, '$class'})):setOutputProperty(Transformer, erlang:get(allbinary_java:static_key('OutputKeys', 'OMIT_XML_DECLARATION')), case IgnoreDeclaration of true -> erlang:get({BooleanFactory, 'YES'}); false -> erlang:get({BooleanFactory, 'NO'}) end),
+        (erlang:get({Transformer, '$class'})):setOutputProperty(Transformer, erlang:get(allbinary_java:static_key('OutputKeys', 'INDENT')), erlang:get({BooleanFactory, 'YES'})),
         Transformer.
 
 % throws TransformerConfigurationException
 createTransformer(This) ->
-        put({local, currentIndent}, 0),
-        put({local, currentIgnoreDeclaration}, false),
+        erlang:put({local, ?MODULE, 'N66930', currentIndent}, 0),
+        erlang:put({local, ?MODULE, 'N66930', currentIgnoreDeclaration}, false),
         begin % synchronized
-            put({local, currentIndent}, get({This, indent})),
-            put({local, currentIgnoreDeclaration}, get({This, ignoreDeclaration}))
+            erlang:put({local, ?MODULE, 'N66930', currentIndent}, erlang:get({This, indent})),
+            erlang:put({local, ?MODULE, 'N66930', currentIgnoreDeclaration}, erlang:get({This, ignoreDeclaration}))
         end,
-        (get({This, '$class'})):createTransformer(This, get({local, currentIndent}), get({local, currentIgnoreDeclaration})).
+        (erlang:get({This, '$class'})):createTransformer(This, erlang:get({local, ?MODULE, 'N66930', currentIndent}), erlang:get({local, ?MODULE, 'N66930', currentIgnoreDeclaration})).
 
 % throws Exception
 format(This, XmlString) when (is_list(XmlString) orelse XmlString =:= undefined) ->
-        (get({This, '$class'})):formatWithTransformer(This, XmlString, (get({This, '$class'})):createTransformer(This)).
+        (erlang:get({This, '$class'})):formatWithTransformer(This, XmlString, (erlang:get({This, '$class'})):createTransformer(This)).
 
 % throws Exception
 formatWithTransformer(This, XmlString, Transformer) when (is_list(XmlString) orelse XmlString =:= undefined) ->
         Src = 'InputSource':new('StringReader':new(XmlString)),
-        Document = (fun(Target_N67338) -> (get({Target_N67338, '$class'})):parse(Target_N67338, Src) end)((fun(Target_N67345) -> (get({Target_N67345, '$class'})):newDocumentBuilder(Target_N67345) end)('DocumentBuilderFactory':newInstance())),
+        Document = (fun(Target_N67338) -> (erlang:get({Target_N67338, '$class'})):parse(Target_N67338, Src) end)((fun(Target_N67345) -> (erlang:get({Target_N67345, '$class'})):newDocumentBuilder(Target_N67345) end)('DocumentBuilderFactory':newInstance())),
         Out = 'StringWriter':new(),
-        (get({Transformer, '$class'})):transform(Transformer, 'DOMSource':new(Document), 'StreamResult':new(Out)),
-        (get({Out, '$class'})):toString(Out).
+        (erlang:get({Transformer, '$class'})):transform(Transformer, 'DOMSource':new(Document), 'StreamResult':new(Out)),
+        (erlang:get({Out, '$class'})):toString(Out).
 
 % throws Exception
 toString(Document) ->
@@ -104,9 +104,9 @@ toString(Document) ->
             ByteArrayOutputStream = 'ByteArrayOutputStream':new(),
             StreamResult = 'StreamResult':new(ByteArrayOutputStream),
             CopyTransformerFactory = 'TransformerFactory':newInstance(),
-            CopyTransformer = (get({CopyTransformerFactory, '$class'})):newTransformer(CopyTransformerFactory),
-            (get({CopyTransformer, '$class'})):transform(CopyTransformer, DomSource, StreamResult),
-            throw({'$return', (get({ByteArrayOutputStream, '$class'})):toString(ByteArrayOutputStream)})
+            CopyTransformer = (erlang:get({CopyTransformerFactory, '$class'})):newTransformer(CopyTransformerFactory),
+            (erlang:get({CopyTransformer, '$class'})):transform(CopyTransformer, DomSource, StreamResult),
+            throw({'$return', (erlang:get({ByteArrayOutputStream, '$class'})):toString(ByteArrayOutputStream)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end

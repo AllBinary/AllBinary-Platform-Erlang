@@ -20,14 +20,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, queueVector}, 'BasicArrayListD':new()),
+    erlang:put({This, queueVector}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,14 +37,14 @@ new() ->
 
 % throws Exception
 offer(This, AnyType) ->
-        (get({get({This, queueVector}), '$class'})):add(get({This, queueVector}), AnyType),
+        (fun(Target_N65713) -> (erlang:get({Target_N65713, '$class'})):add(Target_N65713, AnyType) end)(erlang:get({This, queueVector})),
         true.
 
 remove(This, AnyType) ->
-        (get({get({This, queueVector}), '$class'})):remove(get({This, queueVector}), AnyType).
+        (fun(Target_N65816) -> (erlang:get({Target_N65816, '$class'})):remove(Target_N65816, AnyType) end)(erlang:get({This, queueVector})).
 
 removeLast(This) ->
-        AnyType = (get({get({This, queueVector}), '$class'})):get(get({This, queueVector}), ((get({get({This, queueVector}), '$class'})):size(get({This, queueVector})) - 1)),
-        (get({get({This, queueVector}), '$class'})):remove(get({This, queueVector}), AnyType),
+        AnyType = (fun(Target_N65907) -> (erlang:get({Target_N65907, '$class'})):get(Target_N65907, ((fun(Target_N65931) -> (erlang:get({Target_N65931, '$class'})):size(Target_N65931) end)(erlang:get({This, queueVector})) - 1)) end)(erlang:get({This, queueVector})),
+        (fun(Target_N65976) -> (erlang:get({Target_N65976, '$class'})):remove(Target_N65976, AnyType) end)(erlang:get({This, queueVector})),
         AnyType.
 

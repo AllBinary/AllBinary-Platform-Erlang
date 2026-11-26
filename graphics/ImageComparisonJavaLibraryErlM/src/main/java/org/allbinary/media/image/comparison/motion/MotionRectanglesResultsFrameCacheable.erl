@@ -30,28 +30,28 @@ init_fields(This) ->
 new(MotionRectangles, Frame) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MotionRectangles, Frame),
     This.
 
 '$init'(This, MotionRectangles, Frame) ->
     init_fields(This),
-        put({This, frame}, Frame),
-        (get({This, '$class'})):setMotionRectangles(This, MotionRectangles).
+        erlang:put({This, frame}, Frame),
+        (erlang:get({This, '$class'})):setMotionRectangles(This, MotionRectangles).
 
 getKey(This) ->
-        get({This, frame}).
+        erlang:get({This, frame}).
 
 getMotionRectangles(This) ->
-        get({This, motionRectangles}).
+        erlang:get({This, motionRectangles}).
 
 setMotionRectangles(This, MotionRectangles) ->
-        put({This, motionRectangles}, MotionRectangles).
+        erlang:put({This, motionRectangles}, MotionRectangles).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({This, '$class'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Frame: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66141) -> (get({Target_N66141, '$class'})):toString(Target_N66141) end)((get({This, '$class'})):getKey(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Frame: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66141) -> (erlang:get({Target_N66141, '$class'})):toString(Target_N66141) end)((erlang:get({This, '$class'})):getKey(This))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

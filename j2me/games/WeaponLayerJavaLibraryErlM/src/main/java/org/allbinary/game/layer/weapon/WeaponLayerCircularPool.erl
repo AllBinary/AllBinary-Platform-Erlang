@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,8 +44,8 @@ new() ->
 % throws Exception
 getInstanceWeaponLayer(This, SourceLayerInterface, X, Y, Z, Angle, OtherAngle, WeaponProperties, Scoreable) when is_integer(X), is_integer(Y), is_integer(Z), is_integer(Angle), is_integer(OtherAngle) ->
         WeaponLayer = 'AllBinaryLayerCircularPool':getNextInstance(This),
-        (get({WeaponLayer, '$class'})):initXYZ(WeaponLayer, X, Y, Z),
-        (get({WeaponLayer, '$class'})):init(WeaponLayer, SourceLayerInterface, Angle, OtherAngle, WeaponProperties, Scoreable),
+        (erlang:get({WeaponLayer, '$class'})):initXYZ(WeaponLayer, X, Y, Z),
+        (erlang:get({WeaponLayer, '$class'})):init(WeaponLayer, SourceLayerInterface, Angle, OtherAngle, WeaponProperties, Scoreable),
         WeaponLayer;
 getInstanceWeaponLayer(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8) ->
     'AllBinaryLayerCircularPool':getInstanceWeaponLayer(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8).

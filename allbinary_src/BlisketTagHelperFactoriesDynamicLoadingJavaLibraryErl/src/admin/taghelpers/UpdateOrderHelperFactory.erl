@@ -23,8 +23,8 @@
 -allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.UpdateOrderHelper"),
-    put({?MODULE, 'FACTORYNAME'}, "UpdateOrderHelperFactory"),
+    erlang:put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.UpdateOrderHelper"),
+    erlang:put({?MODULE, 'FACTORYNAME'}, "UpdateOrderHelperFactory"),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,5 +44,5 @@ new() ->
 
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
-        'HelperFactory':getInstance(get(allbinary_java:static_key('UpdateOrderHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('UpdateOrderHelperFactory', 'CLASSNAME')), HashMap, PageContext).
+        'HelperFactory':getInstance(erlang:get(allbinary_java:static_key('UpdateOrderHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('UpdateOrderHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 

@@ -20,19 +20,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, actionStringArray}, (fun(Target_N65651) -> (get({Target_N65651, '$class'})):getArrayInstance(Target_N65651) end)('StringUtil':getInstance())),
-    put({This, keymappingBeginWidthArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
-    put({This, actionStringDeltaXArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
-    put({This, inputDeltaXArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'})),
-    put({This, sepArray}, get({'StringUtil':getInstance(), 'ONE_EMPTY_STRING_ARRAY_OF_ARRAYS'})),
-    put({This, sepWidthArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'})),
+    erlang:put({This, actionStringArray}, (fun(Target_N65651) -> (erlang:get({Target_N65651, '$class'})):getArrayInstance(Target_N65651) end)('StringUtil':getInstance())),
+    erlang:put({This, keymappingBeginWidthArray}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
+    erlang:put({This, actionStringDeltaXArray}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
+    erlang:put({This, inputDeltaXArray}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'})),
+    erlang:put({This, sepArray}, erlang:get({'StringUtil':getInstance(), 'ONE_EMPTY_STRING_ARRAY_OF_ARRAYS'})),
+    erlang:put({This, sepWidthArray}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'})),
     allbinary_java:init_field(This, charHeight, 0),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

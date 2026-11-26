@@ -35,17 +35,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CompleteMotionGestureInputToGameMotionGestureInput':new()),
+    erlang:put({?MODULE, instance}, 'CompleteMotionGestureInputToGameMotionGestureInput':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,42 +54,42 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CompleteMotionGestureInputToGameMotionGestureInput', instance)).
+        erlang:get(allbinary_java:static_key('CompleteMotionGestureInputToGameMotionGestureInput', instance)).
 
 init(This) ->
         CommonStrings = 'CommonStrings':getInstance(),
         try
-            'PreLogUtil':put("Compound Motion Gestures", This, get({CommonStrings, 'INIT'})),
+            'PreLogUtil':put("Compound Motion Gestures", This, erlang:get({CommonStrings, 'INIT'})),
             MotionGestureConfiguration = 'MotionGestureConfigurationFactory':getInstance(),
             TouchMotionGestureFactory = 'TouchMotionGestureFactory':getInstance(),
-            put({local, list}, 'BasicArrayListD':new()),
-            (get({get({local, list}), '$class'})):add(get({local, list}), get({TouchMotionGestureFactory, 'DIAGONAL_DOWN_LEFT'})),
-            (get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, get({local, list}), 'DiagonalDownLeftTouchInputToGameKeyEventAction':getInstance()),
-            put({local, list}, 'BasicArrayListD':new()),
-            (get({get({local, list}), '$class'})):add(get({local, list}), get({TouchMotionGestureFactory, 'DIAGONAL_DOWN_RIGHT'})),
-            (get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, get({local, list}), 'DiagonalDownRightTouchInputToGameKeyEventAction':getInstance()),
-            put({local, list}, 'BasicArrayListD':new()),
-            (get({get({local, list}), '$class'})):add(get({local, list}), get({TouchMotionGestureFactory, 'DIAGONAL_UP_LEFT'})),
-            (get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, get({local, list}), 'DiagonalUpLeftTouchInputToGameKeyEventAction':getInstance()),
-            put({local, list}, 'BasicArrayListD':new()),
-            (get({get({local, list}), '$class'})):add(get({local, list}), get({TouchMotionGestureFactory, 'DIAGONAL_UP_RIGHT'})),
-            (get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, get({local, list}), 'DiagonalUpRightTouchInputToGameKeyEventAction':getInstance()),
-            put({local, list}, 'BasicArrayListD':new()),
-            (get({get({local, list}), '$class'})):add(get({local, list}), get({TouchMotionGestureFactory, 'LEFT'})),
-            (get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, get({local, list}), 'LeftTouchInputToGameKeyEventAction':getInstance()),
-            put({local, list}, 'BasicArrayListD':new()),
-            (get({get({local, list}), '$class'})):add(get({local, list}), get({TouchMotionGestureFactory, 'RIGHT'})),
-            (get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, get({local, list}), 'RightTouchInputToGameKeyEventAction':getInstance()),
-            put({local, list}, 'BasicArrayListD':new()),
-            (get({get({local, list}), '$class'})):add(get({local, list}), get({TouchMotionGestureFactory, 'DOWN'})),
-            (get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, get({local, list}), 'DownTouchInputToGameKeyEventAction':getInstance()),
-            put({local, list}, 'BasicArrayListD':new()),
-            (get({get({local, list}), '$class'})):add(get({local, list}), get({TouchMotionGestureFactory, 'UP'})),
-            (get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, get({local, list}), 'UpTouchInputToGameKeyEventAction':getInstance()),
-            put({local, list}, 'BasicArrayListD':new()),
-            (get({get({local, list}), '$class'})):add(get({local, list}), get({TouchMotionGestureFactory, 'RELEASED'})),
-            (get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, get({local, list}), 'ReleaseTouchInputToGameKeyEventAction':getInstance())
+            erlang:put({local, ?MODULE, 'N66357', list}, 'BasicArrayListD':new()),
+            (fun(Target_N66611) -> (erlang:get({Target_N66611, '$class'})):add(Target_N66611, erlang:get({TouchMotionGestureFactory, 'DIAGONAL_DOWN_LEFT'})) end)(erlang:get({local, ?MODULE, 'N66357', list})),
+            (erlang:get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, erlang:get({local, ?MODULE, 'N66357', list}), 'DiagonalDownLeftTouchInputToGameKeyEventAction':getInstance()),
+            erlang:put({local, ?MODULE, 'N66357', list}, 'BasicArrayListD':new()),
+            (fun(Target_N66726) -> (erlang:get({Target_N66726, '$class'})):add(Target_N66726, erlang:get({TouchMotionGestureFactory, 'DIAGONAL_DOWN_RIGHT'})) end)(erlang:get({local, ?MODULE, 'N66357', list})),
+            (erlang:get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, erlang:get({local, ?MODULE, 'N66357', list}), 'DiagonalDownRightTouchInputToGameKeyEventAction':getInstance()),
+            erlang:put({local, ?MODULE, 'N66357', list}, 'BasicArrayListD':new()),
+            (fun(Target_N66841) -> (erlang:get({Target_N66841, '$class'})):add(Target_N66841, erlang:get({TouchMotionGestureFactory, 'DIAGONAL_UP_LEFT'})) end)(erlang:get({local, ?MODULE, 'N66357', list})),
+            (erlang:get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, erlang:get({local, ?MODULE, 'N66357', list}), 'DiagonalUpLeftTouchInputToGameKeyEventAction':getInstance()),
+            erlang:put({local, ?MODULE, 'N66357', list}, 'BasicArrayListD':new()),
+            (fun(Target_N66956) -> (erlang:get({Target_N66956, '$class'})):add(Target_N66956, erlang:get({TouchMotionGestureFactory, 'DIAGONAL_UP_RIGHT'})) end)(erlang:get({local, ?MODULE, 'N66357', list})),
+            (erlang:get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, erlang:get({local, ?MODULE, 'N66357', list}), 'DiagonalUpRightTouchInputToGameKeyEventAction':getInstance()),
+            erlang:put({local, ?MODULE, 'N66357', list}, 'BasicArrayListD':new()),
+            (fun(Target_N67071) -> (erlang:get({Target_N67071, '$class'})):add(Target_N67071, erlang:get({TouchMotionGestureFactory, 'LEFT'})) end)(erlang:get({local, ?MODULE, 'N66357', list})),
+            (erlang:get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, erlang:get({local, ?MODULE, 'N66357', list}), 'LeftTouchInputToGameKeyEventAction':getInstance()),
+            erlang:put({local, ?MODULE, 'N66357', list}, 'BasicArrayListD':new()),
+            (fun(Target_N67186) -> (erlang:get({Target_N67186, '$class'})):add(Target_N67186, erlang:get({TouchMotionGestureFactory, 'RIGHT'})) end)(erlang:get({local, ?MODULE, 'N66357', list})),
+            (erlang:get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, erlang:get({local, ?MODULE, 'N66357', list}), 'RightTouchInputToGameKeyEventAction':getInstance()),
+            erlang:put({local, ?MODULE, 'N66357', list}, 'BasicArrayListD':new()),
+            (fun(Target_N67301) -> (erlang:get({Target_N67301, '$class'})):add(Target_N67301, erlang:get({TouchMotionGestureFactory, 'DOWN'})) end)(erlang:get({local, ?MODULE, 'N66357', list})),
+            (erlang:get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, erlang:get({local, ?MODULE, 'N66357', list}), 'DownTouchInputToGameKeyEventAction':getInstance()),
+            erlang:put({local, ?MODULE, 'N66357', list}, 'BasicArrayListD':new()),
+            (fun(Target_N67416) -> (erlang:get({Target_N67416, '$class'})):add(Target_N67416, erlang:get({TouchMotionGestureFactory, 'UP'})) end)(erlang:get({local, ?MODULE, 'N66357', list})),
+            (erlang:get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, erlang:get({local, ?MODULE, 'N66357', list}), 'UpTouchInputToGameKeyEventAction':getInstance()),
+            erlang:put({local, ?MODULE, 'N66357', list}, 'BasicArrayListD':new()),
+            (fun(Target_N67531) -> (erlang:get({Target_N67531, '$class'})):add(Target_N67531, erlang:get({TouchMotionGestureFactory, 'RELEASED'})) end)(erlang:get({local, ?MODULE, 'N66357', list})),
+            (erlang:get({MotionGestureConfiguration, '$class'})):addMotionGestureAction(MotionGestureConfiguration, erlang:get({local, ?MODULE, 'N66357', list}), 'ReleaseTouchInputToGameKeyEventAction':getInstance())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'INIT'}), E)
+            (fun(Target_N67629) -> (erlang:get({Target_N67629, '$class'})):put(Target_N67629, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'INIT'}), E) end)(erlang:get({This, logUtil}))
         end.
 

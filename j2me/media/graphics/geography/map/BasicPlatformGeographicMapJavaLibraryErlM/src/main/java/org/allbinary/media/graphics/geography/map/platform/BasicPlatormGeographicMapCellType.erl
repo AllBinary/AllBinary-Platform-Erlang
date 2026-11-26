@@ -28,39 +28,39 @@ init_fields(This) ->
 
 createType(Type) when is_integer(Type) ->
         Types = 'BasicArrayListS':new(1),
-        (get({Types, '$class'})):add(Types, (fun(Target_N65843) -> (get({Target_N65843, '$class'})):getAt(Target_N65843, Type) end)('SmallIntegerSingletonFactory':getInstance())),
+        (erlang:get({Types, '$class'})):add(Types, (fun(Target_N65843) -> (erlang:get({Target_N65843, '$class'})):getAt(Target_N65843, Type) end)('SmallIntegerSingletonFactory':getInstance())),
         BasicPlatormGeographicMapCellType = 'BasicPlatormGeographicMapCellType':new(Types),
         BasicPlatormGeographicMapCellType.
 
 new(Types) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Types),
     This.
 
 '$init'(This, Types) ->
     init_fields(This),
-        Size = (get({Types, '$class'})):size(Types),
-        TypeArray = array:new(Size, {default, 0}),
-        put({local, typeAsInteger}, undefined),
-        put({local, type}, 0),
+        Size = (erlang:get({Types, '$class'})):size(Types),
+        erlang:put({local, ?MODULE, 'N66003', typeArray}, array:new(Size, {default, 0})),
+        erlang:put({local, ?MODULE, 'N66003', typeAsInteger}, undefined),
+        erlang:put({local, ?MODULE, 'N66003', type}, 0),
         lists:foreach(fun(Index) ->
-            put({local, typeAsInteger}, ((get({Types, '$class'})):get(Types, Index))),
-            put({local, type}, (get({get({local, typeAsInteger}), '$class'})):intValue(get({local, typeAsInteger}))),
-            'GeographicMapCellType':new(get({local, type}), 0),
-            array:set(Index, get({local, type}), TypeArray)
+            erlang:put({local, ?MODULE, 'N66003', typeAsInteger}, ((erlang:get({Types, '$class'})):get(Types, Index))),
+            erlang:put({local, ?MODULE, 'N66003', type}, (fun(Target_N66252) -> (erlang:get({Target_N66252, '$class'})):intValue(Target_N66252) end)(erlang:get({local, ?MODULE, 'N66003', typeAsInteger}))),
+            'GeographicMapCellType':new(erlang:get({local, ?MODULE, 'N66003', type}), 0),
+            erlang:put({local, ?MODULE, 'N66003', typeArray}, array:set(Index, erlang:get({local, ?MODULE, 'N66003', type}), erlang:get({local, ?MODULE, 'N66003', typeArray})))
         end, lists:seq(0, Size - 1)),
-        put({This, types}, TypeArray).
+        erlang:put({This, types}, erlang:get({local, ?MODULE, 'N66003', typeArray})).
 
 isType(This, Type) ->
-        (get({This, '$class'})):hasType(This, (get({Type, '$class'})):getType(Type)).
+        (erlang:get({This, '$class'})):hasType(This, (erlang:get({Type, '$class'})):getType(Type)).
 
 hasType(This, Type) when is_integer(Type) ->
         try
-        Size = array:size(get({This, types})),
+        Size = array:size(erlang:get({This, types})),
         lists:foreach(fun(Index) ->
-            case (array:get(Index, get({This, types})) =:= Type) of
+            case (array:get(Index, erlang:get({This, types})) =:= Type) of
                 true ->
                 throw({'$return', true});
                 false -> ok

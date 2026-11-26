@@ -43,8 +43,8 @@
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, basicItemData}, 'BasicItemData':getInstance()),
     allbinary_java:init_field(This, weblisketSession, undefined),
     allbinary_java:init_field(This, response, undefined),
     allbinary_java:init_field(This, request, undefined),
@@ -57,46 +57,46 @@ init_fields(This) ->
 new(PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
     This.
 
 '$init'(This, PropertiesHashMap, PageContext) ->
     'TagHelper':'$init'(This),
     init_fields(This),
-        put({This, response}, (get({PageContext, '$class'})):getResponse(PageContext)),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        StoreName = (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'StoreFrontData':getInstance(), 'NAME'})),
-        XslFile = (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'TransformInfoData':getInstance(), 'TEMPLATEFILENAME'})),
+        erlang:put({This, response}, (erlang:get({PageContext, '$class'})):getResponse(PageContext)),
+        erlang:put({This, request}, (erlang:get({PageContext, '$class'})):getRequest(PageContext)),
+        StoreName = (erlang:get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'})),
+        XslFile = (erlang:get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, erlang:get({'TransformInfoData':getInstance(), 'TEMPLATEFILENAME'})),
         case (StoreName =/= undefined) of
             true ->
             StoreFrontInterface = 'StoreFrontFactory':getInstance(StoreName),
-            ContentType = (fun(Target_N66940) -> (get({Target_N66940, '$class'})):get(Target_N66940, get({This, request})) end)('AcceptableResponseGenerator':getInstance()),
-            SearchParams = 'SearchParams':new(get({This, request})),
-            put({This, searchRequest}, 'SearchRequest':new(StoreFrontInterface, SearchParams, XslFile, ContentType, PropertiesHashMap, PageContext));
+            ContentType = (fun(Target_N66940) -> (erlang:get({Target_N66940, '$class'})):get(Target_N66940, erlang:get({This, request})) end)('AcceptableResponseGenerator':getInstance()),
+            SearchParams = 'SearchParams':new(erlang:get({This, request})),
+            erlang:put({This, searchRequest}, 'SearchRequest':new(StoreFrontInterface, SearchParams, XslFile, ContentType, PropertiesHashMap, PageContext));
             false -> ok
         end,
-        (get({This, '$class'})):getFormData(This).
+        (erlang:get({This, '$class'})):getFormData(This).
 
 getFormData(This) ->
-        put({This, id}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({get({This, basicItemData}), 'ID'}))).
+        erlang:put({This, id}, (fun(Target_N67236) -> (erlang:get({Target_N67236, '$class'})):getParameter(Target_N67236, erlang:get({erlang:get({This, basicItemData}), 'ID'})) end)(erlang:get({This, request}))).
 
 viewSummary(This) ->
         try
         try
-            InventoryViewSearchInterface = 'InventoryViewFactory':getInstance(get({This, searchRequest})),
-            Result = (get({InventoryViewSearchInterface, '$class'})):getProduct(InventoryViewSearchInterface, get({This, id})),
-            case (fun(Target_N67426) -> (get({Target_N67426, '$class'})):contains(Target_N67426, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            InventoryViewSearchInterface = 'InventoryViewFactory':getInstance(erlang:get({This, searchRequest})),
+            Result = (erlang:get({InventoryViewSearchInterface, '$class'})):getProduct(InventoryViewSearchInterface, erlang:get({This, id})),
+            case (fun(Target_N67426) -> (erlang:get({Target_N67426, '$class'})):contains(Target_N67426, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Successfull Inventory View Summary", This, "viewSummary()");
+                (fun(Target_N67485) -> (erlang:get({Target_N67485, '$class'})):putF(Target_N67485, "Successfull Inventory View Summary", This, "viewSummary()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to View Summary",
-            case (fun(Target_N67580) -> (get({Target_N67580, '$class'})):contains(Target_N67580, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67580) -> (erlang:get({Target_N67580, '$class'})):contains(Target_N67580, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "viewSummary()", E);
+                (fun(Target_N67639) -> (erlang:get({Target_N67639, '$class'})):put(Target_N67639, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "viewSummary()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([Error, "<br>"]), "Exception: "]), E]), "<br>"])})
@@ -107,25 +107,25 @@ search(This) ->
         try
         try
             StringUtil = 'StringUtil':getInstance(),
-            Keywords = (fun(Target_N67875) -> (get({Target_N67875, '$class'})):get(Target_N67875, get({get({This, basicItemData}), 'KEYWORDS'})) end)((fun(Target_N67882) -> (get({Target_N67882, '$class'})):get(Target_N67882) end)((get({get({This, searchRequest}), '$class'})):getParams(get({This, searchRequest})))),
-            case ((Keywords =:= undefined) orelse ((get({Keywords, '$class'})):compareTo(Keywords, get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
+            Keywords = (fun(Target_N67875) -> (erlang:get({Target_N67875, '$class'})):get(Target_N67875, erlang:get({erlang:get({This, basicItemData}), 'KEYWORDS'})) end)((fun(Target_N67882) -> (erlang:get({Target_N67882, '$class'})):get(Target_N67882) end)((fun(Target_N67889) -> (erlang:get({Target_N67889, '$class'})):getParams(Target_N67889) end)(erlang:get({This, searchRequest})))),
+            case ((Keywords =:= undefined) orelse ((erlang:get({Keywords, '$class'})):compareTo(Keywords, erlang:get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
                 true ->
                 throw({'$return', "Please enter a keyword in the search field above the Search button."});
                 false -> ok
             end,
-            InventoryViewSearchInterface = 'InventoryViewFactory':getInstance(get({This, searchRequest})),
-            Result = (get({InventoryViewSearchInterface, '$class'})):searchSingleDynamicPage(InventoryViewSearchInterface),
-            case (fun(Target_N68145) -> (get({Target_N68145, '$class'})):contains(Target_N68145, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            InventoryViewSearchInterface = 'InventoryViewFactory':getInstance(erlang:get({This, searchRequest})),
+            Result = (erlang:get({InventoryViewSearchInterface, '$class'})):searchSingleDynamicPage(InventoryViewSearchInterface),
+            case (fun(Target_N68145) -> (erlang:get({Target_N68145, '$class'})):contains(Target_N68145, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Successful Inventory Dynamic Search", This, "searchSingleDynamicPage()");
+                (fun(Target_N68204) -> (erlang:get({Target_N68204, '$class'})):putF(Target_N68204, "Successful Inventory Dynamic Search", This, "searchSingleDynamicPage()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to search Inventory by keyword",
-            case (fun(Target_N68299) -> (get({Target_N68299, '$class'})):contains(Target_N68299, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68299) -> (erlang:get({Target_N68299, '$class'})):contains(Target_N68299, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "searchSingleDynamicPage()", E);
+                (fun(Target_N68358) -> (erlang:get({Target_N68358, '$class'})):put(Target_N68358, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "searchSingleDynamicPage()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([Error, "<br>"]), "Exception: "]), E]), "<br>"])})

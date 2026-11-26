@@ -33,43 +33,43 @@
     apply('PacePatrolAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, terrainEventListener}, 'TerrainEventListener':new()),
-    put({This, 'DOWN'}, get({'AngleFactory':getInstance(), 'DOWN'})),
-    put({This, 'CLIFF'}, 'BasicTerrainInfo':new(get({This, 'DOWN'}))),
+    erlang:put({This, terrainEventListener}, 'TerrainEventListener':new()),
+    erlang:put({This, 'DOWN'}, erlang:get({'AngleFactory':getInstance(), 'DOWN'})),
+    erlang:put({This, 'CLIFF'}, 'BasicTerrainInfo':new(erlang:get({This, 'DOWN'}))),
     ok.
 
 
 new(Hashtable, OwnerLayerInterface, GameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, Hashtable, OwnerLayerInterface, GameInput) ->
         'PacePatrolAI':'$init'(This, Hashtable, OwnerLayerInterface, GameInput),
         init_fields(This),
-        (fun(Target_N66120) -> (get({Target_N66120, '$class'})):addListener(Target_N66120, get({This, terrainEventListener})) end)('TerrainEventHandler':getInstance(OwnerLayerInterface)),
-        (get({get({This, terrainEventListener}), '$class'})):onTerrainEvent(get({This, terrainEventListener}), (fun(Target_N66193) -> (get({Target_N66193, '$class'})):getNext(Target_N66193, get({This, 'CLIFF'})) end)('TerrainEventCircularStaticPool':getInstance())).
+        (fun(Target_N66120) -> (erlang:get({Target_N66120, '$class'})):addListener(Target_N66120, erlang:get({This, terrainEventListener})) end)('TerrainEventHandler':getInstance(OwnerLayerInterface)),
+        (fun(Target_N66173) -> (erlang:get({Target_N66173, '$class'})):onTerrainEvent(Target_N66173, (fun(Target_N66193) -> (erlang:get({Target_N66193, '$class'})):getNext(Target_N66193, erlang:get({This, 'CLIFF'})) end)('TerrainEventCircularStaticPool':getInstance())) end)(erlang:get({This, terrainEventListener})).
 
 update(This) ->
         'PacePatrolAI':update(This),
-        (get({This, '$class'})):changeDirectionIfCliffReached(This).
+        (erlang:get({This, '$class'})):changeDirectionIfCliffReached(This).
 
 changeDirectionIfCliffReached(This) ->
-        List = (get({get({This, terrainEventListener}), '$class'})):getList(get({This, terrainEventListener})),
-        Size = (get({List, '$class'})):size(List),
+        List = (fun(Target_N66445) -> (erlang:get({Target_N66445, '$class'})):getList(Target_N66445) end)(erlang:get({This, terrainEventListener})),
+        Size = (erlang:get({List, '$class'})):size(List),
         lists:foreach(fun(Index) ->
-            TerrainEvent = (get({List, '$class'})):removeAt(List, Index),
-            BasicTerrainInfo = (get({TerrainEvent, '$class'})):getBasicTerrainInfo(TerrainEvent),
-            Angle = (get({BasicTerrainInfo, '$class'})):getAngle(BasicTerrainInfo),
-            case (Angle =:= get({This, 'DOWN'})) of
+            TerrainEvent = (erlang:get({List, '$class'})):removeAt(List, Index),
+            BasicTerrainInfo = (erlang:get({TerrainEvent, '$class'})):getBasicTerrainInfo(TerrainEvent),
+            Angle = (erlang:get({BasicTerrainInfo, '$class'})):getAngle(BasicTerrainInfo),
+            case (Angle =:= erlang:get({This, 'DOWN'})) of
                 true ->
-                (get({This, '$class'})):nextDirection(This),
-                case (not get({This, isFollowLimitedByTerrain})) of
+                (erlang:get({This, '$class'})):nextDirection(This),
+                case (not erlang:get({This, isFollowLimitedByTerrain})) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Following Limited", This, "onTerrainEvent"),
-                    put({This, isFollowLimitedByTerrain}, true);
+                    (fun(Target_N66789) -> (erlang:get({Target_N66789, '$class'})):putF(Target_N66789, "Following Limited", This, "onTerrainEvent") end)(erlang:get({This, logUtil})),
+                    erlang:put({This, isFollowLimitedByTerrain}, true);
                     false -> ok
                 end;
                 false -> ok

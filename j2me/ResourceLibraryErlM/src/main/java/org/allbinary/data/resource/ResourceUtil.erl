@@ -24,22 +24,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, classLoader}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({?MODULE, instance}, 'ResourceUtil':new()),
+    erlang:put({?MODULE, classLoader}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, 'ResourceUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ResourceUtil', instance)).
+        erlang:get(allbinary_java:static_key('ResourceUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,53 +48,53 @@ new() ->
         ok.
 
 setLoadingPaths(This, Path, Ext) when (is_list(Path) orelse Path =:= undefined), (is_list(Ext) orelse Ext =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'}), This, "setLoadingPaths").
+        (fun(Target_N65988) -> (erlang:get({Target_N65988, '$class'})):putF(Target_N65988, erlang:get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'}), This, "setLoadingPaths") end)(erlang:get({This, logUtil})).
 
 setClassLoader(This, ClassLoader) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66127) -> (get({Target_N66127, '$class'})):toString(Target_N66127) end)((fun(Target_N66134) -> (get({Target_N66134, '$class'})):append(Target_N66134, atom_to_list(get({ClassLoader, '$class'}))) end)((fun(Target_N66141) -> (get({Target_N66141, '$class'})):append(Target_N66141, "Resource Loader: ") end)('StringMaker':new()))), This, "setClassLoader"),
-        put(allbinary_java:static_key('ResourceUtil', classLoader), ClassLoader).
+        (fun(Target_N66107) -> (erlang:get({Target_N66107, '$class'})):putF(Target_N66107, (fun(Target_N66127) -> (erlang:get({Target_N66127, '$class'})):toString(Target_N66127) end)((fun(Target_N66134) -> (erlang:get({Target_N66134, '$class'})):append(Target_N66134, atom_to_list(erlang:get({ClassLoader, '$class'}))) end)((fun(Target_N66141) -> (erlang:get({Target_N66141, '$class'})):append(Target_N66141, "Resource Loader: ") end)('StringMaker':new()))), This, "setClassLoader") end)(erlang:get({This, logUtil})),
+        erlang:put(allbinary_java:static_key('ResourceUtil', classLoader), ClassLoader).
 
 % throws Exception
 getResourceAsStream(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        put({local, inputStream}, (get({This, '$class'})):getResourceAsStreamAtStart(This, Resource, 2)),
-        case (get({local, inputStream}) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N66288', inputStream}, (erlang:get({This, '$class'})):getResourceAsStreamAtStart(This, Resource, 2)),
+        case (erlang:get({local, ?MODULE, 'N66288', inputStream}) =:= undefined) of
             true ->
-            put({local, inputStream}, (get({This, '$class'})):getResourceAsStreamAtStart(This, Resource, 1)),
-            case (get({local, inputStream}) =:= undefined) of
+            erlang:put({local, ?MODULE, 'N66288', inputStream}, (erlang:get({This, '$class'})):getResourceAsStreamAtStart(This, Resource, 1)),
+            case (erlang:get({local, ?MODULE, 'N66288', inputStream}) =:= undefined) of
                 true ->
-                erlang:error({'Exception', (fun(Target_N66456) -> (get({Target_N66456, '$class'})):toString(Target_N66456) end)((fun(Target_N66463) -> (get({Target_N66463, '$class'})):append(Target_N66463, Resource) end)((fun(Target_N66470) -> (get({Target_N66470, '$class'})):append(Target_N66470, "Unable to obtain: ") end)('StringMaker':new())))});
+                erlang:error({'Exception', (fun(Target_N66456) -> (erlang:get({Target_N66456, '$class'})):toString(Target_N66456) end)((fun(Target_N66463) -> (erlang:get({Target_N66463, '$class'})):append(Target_N66463, Resource) end)((fun(Target_N66470) -> (erlang:get({Target_N66470, '$class'})):append(Target_N66470, "Unable to obtain: ") end)('StringMaker':new())))});
                 false -> ok
             end;
             false -> ok
         end,
-        get({local, inputStream}).
+        erlang:get({local, ?MODULE, 'N66288', inputStream}).
 
 % throws Exception
 getResourceAsStreamAtStart(This, Resource, StartIndex) when (is_list(Resource) orelse Resource =:= undefined), is_integer(StartIndex) ->
         try
         CommonSeps = 'CommonSeps':getInstance(),
-        Index = allbinary_java:index_of(Resource, get({CommonSeps, 'COLON'})),
+        Index = allbinary_java:index_of(Resource, erlang:get({CommonSeps, 'COLON'})),
         ResourcePath = string:slice(Resource, (Index + StartIndex)),
-        put({local, inputStream}, (get({get({Resource, '$class'}), '$class'})):getResourceAsStream(get({Resource, '$class'}), ResourcePath)),
-        case (get({local, inputStream}) =/= undefined) of
+        erlang:put({local, ?MODULE, 'N66595', inputStream}, (fun(Target_N66807) -> (erlang:get({Target_N66807, '$class'})):getResourceAsStream(Target_N66807, ResourcePath) end)(erlang:get({Resource, '$class'}))),
+        case (erlang:get({local, ?MODULE, 'N66595', inputStream}) =/= undefined) of
             true ->
-            throw({'$return', get({local, inputStream})});
+            throw({'$return', erlang:get({local, ?MODULE, 'N66595', inputStream})});
             false -> ok
         end,
-        ClassLoader = get(allbinary_java:static_key('ResourceUtil', classLoader)),
-        put({local, inputStream}, (get({ClassLoader, '$class'})):getResourceAsStream(ClassLoader, ResourcePath)),
-        case (get({local, inputStream}) =/= undefined) of
+        ClassLoader = erlang:get(allbinary_java:static_key('ResourceUtil', classLoader)),
+        erlang:put({local, ?MODULE, 'N66595', inputStream}, (erlang:get({ClassLoader, '$class'})):getResourceAsStream(ClassLoader, ResourcePath)),
+        case (erlang:get({local, ?MODULE, 'N66595', inputStream}) =/= undefined) of
             true ->
-            throw({'$return', get({local, inputStream})});
+            throw({'$return', erlang:get({local, ?MODULE, 'N66595', inputStream})});
             false -> ok
         end,
-        put({local, inputStream}, (fun(Target_N67073) -> (get({Target_N67073, '$class'})):getResourceAsStream(Target_N67073, ResourcePath) end)((fun(Target_N67080) -> (get({Target_N67080, '$class'})):getContextClassLoader(Target_N67080) end)('Thread':currentThread()))),
-        case (get({local, inputStream}) =/= undefined) of
+        erlang:put({local, ?MODULE, 'N66595', inputStream}, (fun(Target_N67073) -> (erlang:get({Target_N67073, '$class'})):getResourceAsStream(Target_N67073, ResourcePath) end)((fun(Target_N67080) -> (erlang:get({Target_N67080, '$class'})):getContextClassLoader(Target_N67080) end)('Thread':currentThread()))),
+        case (erlang:get({local, ?MODULE, 'N66595', inputStream}) =/= undefined) of
             true ->
-            throw({'$return', get({local, inputStream})});
+            throw({'$return', erlang:get({local, ?MODULE, 'N66595', inputStream})});
             false -> ok
         end,
-        get({local, inputStream})
+        erlang:get({local, ?MODULE, 'N66595', inputStream})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addResource(This, Resource, Value) when (is_list(Resource) orelse Resource =:= undefined) ->

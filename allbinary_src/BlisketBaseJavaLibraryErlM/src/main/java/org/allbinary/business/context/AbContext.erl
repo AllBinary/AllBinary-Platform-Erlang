@@ -26,8 +26,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, propertiesHashMap, undefined),
     allbinary_java:init_field(This, pageContext, undefined),
     ok.
@@ -36,26 +36,26 @@ init_fields(This) ->
 new(PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
     This.
 
 '$init'(This, PropertiesHashMap, PageContext) ->
     init_fields(This),
-        case (fun(Target_N66039) -> (get({Target_N66039, '$class'})):contains(Target_N66039, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66039) -> (erlang:get({Target_N66039, '$class'})):contains(Target_N66039, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66098) -> (erlang:get({Target_N66098, '$class'})):putF(Target_N66098, allbinary_java:string_concat(["Properties HashMap: ", (erlang:get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, propertiesHashMap}, PropertiesHashMap),
-        put({This, pageContext}, PageContext).
+        erlang:put({This, propertiesHashMap}, PropertiesHashMap),
+        erlang:put({This, pageContext}, PageContext).
 
 getWeblisketSession(This) ->
-        'WeblisketSession':new(get({This, propertiesHashMap}), get({This, pageContext})).
+        'WeblisketSession':new(erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})).
 
 getPageContext(This) ->
-        get({This, pageContext}).
+        erlang:get({This, pageContext}).
 
 getPropertiesHashMap(This) ->
-        get({This, propertiesHashMap}).
+        erlang:get({This, propertiesHashMap}).
 

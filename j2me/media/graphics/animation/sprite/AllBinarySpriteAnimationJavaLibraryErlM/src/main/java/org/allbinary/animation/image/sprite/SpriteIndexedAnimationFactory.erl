@@ -35,8 +35,8 @@
     apply('BaseImageAnimationFactory', Function, Arguments).
 
 init_fields(This) ->
-    put({This, animationFactorySpriteScaleUtil}, 'AnimationFactorySpriteScaleUtil':getInstance()),
-    put({This, basicColorArray}, get({'BasicColorUtil':getInstance(), 'ZERO_ARRAY'})),
+    erlang:put({This, animationFactorySpriteScaleUtil}, 'AnimationFactorySpriteScaleUtil':getInstance()),
+    erlang:put({This, basicColorArray}, erlang:get({'BasicColorUtil':getInstance(), 'ZERO_ARRAY'})),
     ok.
 
 
@@ -49,47 +49,47 @@ createCWHDXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, A
 % throws Exception
 createCWH(Image, BasicColorArray, Width, Height, AnimationBehaviorFactory) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), is_integer(Width), is_integer(Height) ->
         SpriteIndexedAnimationFactory = 'SpriteIndexedAnimationFactory':new(Image, BasicColorArray, 'PrimitiveIntUtil':getArrayInstance(), Width, Height, 0, 0, AnimationBehaviorFactory),
-        (get({SpriteIndexedAnimationFactory, '$class'})):initHWH(SpriteIndexedAnimationFactory),
+        (erlang:get({SpriteIndexedAnimationFactory, '$class'})):initHWH(SpriteIndexedAnimationFactory),
         SpriteIndexedAnimationFactory;
 createCWH(Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'BaseImageAnimationFactory':createCWH(Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 createWH(Image, Width, Height, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height) ->
-        'SpriteIndexedAnimationFactory':new(Image, get({'BasicColorUtil':getInstance(), 'ZERO_ARRAY'}), 'PrimitiveIntUtil':getArrayInstance(), Width, Height, 0, 0, AnimationBehaviorFactory);
+        'SpriteIndexedAnimationFactory':new(Image, erlang:get({'BasicColorUtil':getInstance(), 'ZERO_ARRAY'}), 'PrimitiveIntUtil':getArrayInstance(), Width, Height, 0, 0, AnimationBehaviorFactory);
 createWH(Argument1, Argument2, Argument3, Argument4) ->
     'BaseImageAnimationFactory':createWH(Argument1, Argument2, Argument3, Argument4).
 
 new(Image, BasicColorArray, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), (is_tuple(SequenceArray) orelse SequenceArray =:= undefined), is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, BasicColorArray, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory),
     This.
 
 '$init'(This, Image, BasicColorArray, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), (is_tuple(SequenceArray) orelse SequenceArray =:= undefined), is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy) ->
         'BaseImageAnimationFactory':'$init'(This, Image, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory),
         init_fields(This),
-        put({This, basicColorArray}, BasicColorArray).
+        erlang:put({This, basicColorArray}, BasicColorArray).
 
 initHWH(This) ->
-        put({get({This, animationFactoryInitializationVisitor}), dx}, (-(get({get({This, animationFactoryInitializationVisitor}), width}) bsr 2))),
-        put({get({This, animationFactoryInitializationVisitor}), dy}, (-(get({get({This, animationFactoryInitializationVisitor}), height}) bsr 2))),
+        erlang:put({erlang:get({This, animationFactoryInitializationVisitor}), dx}, (-(erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}) bsr 2))),
+        erlang:put({erlang:get({This, animationFactoryInitializationVisitor}), dy}, (-(erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}) bsr 2))),
         case 'AndroidUtil':isAndroid() of
             true ->
-            put({get({This, animationFactoryInitializationVisitor}), dx}, (get({get({This, animationFactoryInitializationVisitor}), dx}) + 3));
+            erlang:put({erlang:get({This, animationFactoryInitializationVisitor}), dx}, (erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}) + 3));
             false -> ok
         end.
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         try
-        Sprite = (get({get({This, animationFactorySpriteScaleUtil}), '$class'})):createImage(get({This, animationFactorySpriteScaleUtil}), (get({This, '$class'})):getImage(This), get({get({This, animationFactoryInitializationVisitor}), width}), get({get({This, animationFactoryInitializationVisitor}), height}), get({get({This, scaleProperties}), scaleWidth}), get({get({This, scaleProperties}), scaleHeight})),
-        case ((get({get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (get({get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
+        Sprite = (fun(Target_N67414) -> (erlang:get({Target_N67414, '$class'})):createImage(Target_N67414, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactorySpriteScaleUtil})),
+        case ((erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
             true ->
-            throw({'$return', 'AdjustedSpriteIndexedAnimation':new(Sprite, (get({This, '$class'})):getImage(This), get({This, basicColorArray}), get({get({This, animationFactoryInitializationVisitor}), dx}), get({get({This, animationFactoryInitializationVisitor}), dy}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))});
+            throw({'$return', 'AdjustedSpriteIndexedAnimation':new(Sprite, (erlang:get({This, '$class'})):getImage(This), erlang:get({This, basicColorArray}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N67767) -> (erlang:get({Target_N67767, '$class'})):getOrCreateInstance(Target_N67767) end)(erlang:get({This, animationBehaviorFactory})))});
             false ->
-            throw({'$return', 'SpriteIndexedAnimation':new(Sprite, (get({This, '$class'})):getImage(This), get({This, basicColorArray}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
+            throw({'$return', 'SpriteIndexedAnimation':new(Sprite, (erlang:get({This, '$class'})):getImage(This), erlang:get({This, basicColorArray}), (fun(Target_N67654) -> (erlang:get({Target_N67654, '$class'})):getOrCreateInstance(Target_N67654) end)(erlang:get({This, animationBehaviorFactory})))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getInstance(This, Argument1) ->
@@ -97,5 +97,5 @@ getInstance(This, Argument1) ->
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->
-        (get({This, '$class'})):getInstance(This, 0).
+        (erlang:get({This, '$class'})):getInstance(This, 0).
 

@@ -35,7 +35,7 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -46,17 +46,17 @@ new(TransformInfoInterface) ->
 % throws Exception
 isValid(This) ->
         try
-        put({This, streetAddress}, 'StreetAddress':new((get({This, '$class'})):getRequest(This))),
-        case ((get({get({This, streetAddress}), '$class'})):isValid(get({This, streetAddress})) =:= false) of
+        erlang:put({This, streetAddress}, 'StreetAddress':new((erlang:get({This, '$class'})):getRequest(This))),
+        case ((fun(Target_N65895) -> (erlang:get({Target_N65895, '$class'})):isValid(Target_N65895) end)(erlang:get({This, streetAddress})) =:= false) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        (get({get({This, streetAddress}), '$class'})):isValid(get({This, streetAddress}))
+        (fun(Target_N65962) -> (erlang:get({Target_N65962, '$class'})):isValid(Target_N65962) end)(erlang:get({This, streetAddress}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 validationInfo(This) ->
-        (get({get({This, streetAddress}), '$class'})):validationInfo(get({This, streetAddress})).
+        (fun(Target_N66026) -> (erlang:get({Target_N66026, '$class'})):validationInfo(Target_N66026) end)(erlang:get({This, streetAddress})).
 
 toValidationInfoDoc(This) ->
         undefined.

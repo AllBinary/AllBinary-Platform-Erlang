@@ -28,11 +28,11 @@
     apply('MotionRectangles', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "constrainedMotionRectangles_"),
+    erlang:put({?MODULE, 'NAME'}, "constrainedMotionRectangles_"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, motionRectangleConstraintsInterface, undefined),
     ok.
 
@@ -40,46 +40,46 @@ init_fields(This) ->
 new(MotionRectangleConstraintsInterface, MotionRectangles) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MotionRectangleConstraintsInterface, MotionRectangles),
     This.
 
 '$init'(This, MotionRectangleConstraintsInterface, MotionRectangles) ->
-        'MotionRectangles':'$init'(This, get(allbinary_java:static_key('ConstrainedMotionRectangles', 'NAME')), (get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
+        'MotionRectangles':'$init'(This, erlang:get(allbinary_java:static_key('ConstrainedMotionRectangles', 'NAME')), (erlang:get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
         init_fields(This),
-        (get({This, '$class'})):setMotionRectangleConstraintsInterface(This, MotionRectangleConstraintsInterface).
+        (erlang:get({This, '$class'})):setMotionRectangleConstraintsInterface(This, MotionRectangleConstraintsInterface).
 
 % throws Exception
 applyMotionRectangleConstraints(This, MotionRectangles) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Start - Size Before: ", (fun(Target_N66066) -> (get({Target_N66066, '$class'})):size(Target_N66066) end)((get({MotionRectangles, '$class'})):getVector(MotionRectangles))]), This, "applyMotionRectangleConstraints"),
-        BufferedImageArray = (fun(Target_N66119) -> (get({Target_N66119, '$class'})):getBufferedImages(Target_N66119) end)((get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
+        (fun(Target_N66038) -> (erlang:get({Target_N66038, '$class'})):putF(Target_N66038, allbinary_java:string_concat(["Start - Size Before: ", (fun(Target_N66066) -> (erlang:get({Target_N66066, '$class'})):size(Target_N66066) end)((erlang:get({MotionRectangles, '$class'})):getVector(MotionRectangles))]), This, "applyMotionRectangleConstraints") end)(erlang:get({This, logUtil})),
+        BufferedImageArray = (fun(Target_N66119) -> (erlang:get({Target_N66119, '$class'})):getBufferedImages(Target_N66119) end)((erlang:get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
         BufferedImage = array:get(1, BufferedImageArray),
         Vector = 'BasicArrayListD':new(),
-        Vector2 = (get({MotionRectangles, '$class'})):getVector(MotionRectangles),
-        Size = (get({Vector2, '$class'})):size(Vector2),
+        Vector2 = (erlang:get({MotionRectangles, '$class'})):getVector(MotionRectangles),
+        Size = (erlang:get({Vector2, '$class'})):size(Vector2),
         lists:foreach(fun(Index) ->
             try
-            MotionRectangle = (get({Vector2, '$class'})):get(Vector2, Index),
-            Rectangle = (get({MotionRectangle, '$class'})):getRectangle(MotionRectangle),
-            IsTooSmall = (fun(Target_N66498) -> (get({Target_N66498, '$class'})):isTooSmall(Target_N66498, Rectangle) end)((get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
+            MotionRectangle = (erlang:get({Vector2, '$class'})):get(Vector2, Index),
+            Rectangle = (erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle),
+            IsTooSmall = (fun(Target_N66498) -> (erlang:get({Target_N66498, '$class'})):isTooSmall(Target_N66498, Rectangle) end)((erlang:get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
             case IsTooSmall of
                 true ->
                 throw('$continue');
                 false -> ok
             end,
-            IsAreaTooSmall = (fun(Target_N66578) -> (get({Target_N66578, '$class'})):isAreaTooSmall(Target_N66578, Rectangle) end)((get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
+            IsAreaTooSmall = (fun(Target_N66578) -> (erlang:get({Target_N66578, '$class'})):isAreaTooSmall(Target_N66578, Rectangle) end)((erlang:get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
             case IsAreaTooSmall of
                 true ->
                 throw('$continue');
                 false -> ok
             end,
-            IsTooBig = (fun(Target_N66658) -> (get({Target_N66658, '$class'})):isTooBig(Target_N66658, Rectangle) end)((get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
+            IsTooBig = (fun(Target_N66658) -> (erlang:get({Target_N66658, '$class'})):isTooBig(Target_N66658, Rectangle) end)((erlang:get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
             case IsTooBig of
                 true ->
                 throw('$continue');
                 false -> ok
             end,
-            IsValid = (fun(Target_N66738) -> (get({Target_N66738, '$class'})):isValid(Target_N66738, (fun(Target_N66758) -> (get({Target_N66758, '$class'})):getFrameTwo(Target_N66758) end)((get({This, '$class'})):getImageComparisonResult(This)), BufferedImage, (get({MotionRectangle, '$class'})):getRectangle(MotionRectangle)) end)((get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
+            IsValid = (fun(Target_N66738) -> (erlang:get({Target_N66738, '$class'})):isValid(Target_N66738, (fun(Target_N66758) -> (erlang:get({Target_N66758, '$class'})):getFrameTwo(Target_N66758) end)((erlang:get({This, '$class'})):getImageComparisonResult(This)), BufferedImage, (erlang:get({MotionRectangle, '$class'})):getRectangle(MotionRectangle)) end)((erlang:get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
             case (not IsValid) of
                 true ->
                 throw('$continue');
@@ -87,16 +87,16 @@ applyMotionRectangleConstraints(This, MotionRectangles) ->
             end,
             case ((((not IsTooSmall) andalso (not IsAreaTooSmall)) andalso (not IsTooBig)) andalso IsValid) of
                 true ->
-                (get({Vector, '$class'})):add(Vector, MotionRectangle);
+                (erlang:get({Vector, '$class'})):add(Vector, MotionRectangle);
                 false -> ok
             end
             catch throw:'$continue' -> ok end
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):setVector(This, Vector).
+        (erlang:get({This, '$class'})):setVector(This, Vector).
 
 getMotionRectangleConstraintsInterface(This) ->
-        get({This, motionRectangleConstraintsInterface}).
+        erlang:get({This, motionRectangleConstraintsInterface}).
 
 setMotionRectangleConstraintsInterface(This, MotionRectangleConstraintsInterface) ->
-        put({This, motionRectangleConstraintsInterface}, MotionRectangleConstraintsInterface).
+        erlang:put({This, motionRectangleConstraintsInterface}, MotionRectangleConstraintsInterface).
 

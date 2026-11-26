@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,17 +43,17 @@ new() ->
     'Visitor':'$init'(This),
     init_fields(This),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        put({This, isNotSmallDisplay}, ((((get({DisplayInfo, '$class'})):isPortrait(DisplayInfo) andalso ((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) > get({'ScreenInfo':getInstance(), 'SMALL_WIDTH'})))) orelse (((not (get({DisplayInfo, '$class'})):isPortrait(DisplayInfo)) andalso ((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) > get({'ScreenInfo':getInstance(), 'SMALL_HEIGHT'})))))).
+        erlang:put({This, isNotSmallDisplay}, ((((erlang:get({DisplayInfo, '$class'})):isPortrait(DisplayInfo) andalso ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) > erlang:get({'ScreenInfo':getInstance(), 'SMALL_WIDTH'})))) orelse (((not (erlang:get({DisplayInfo, '$class'})):isPortrait(DisplayInfo)) andalso ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) > erlang:get({'ScreenInfo':getInstance(), 'SMALL_HEIGHT'})))))).
 
 visit(This, AnyType) ->
         try
         Command = AnyType,
         BooleanFactory = 'BooleanFactory':getInstance(),
-        case (((get({This, isNotSmallDisplay}) orelse ((get({Command, '$class'})):getPriority(Command) =:= 1)) orelse (Command =:= get({'GameCommandsFactory':getInstance(), 'EXIT_COMMAND'}))) orelse (Command =:= get({'GameCommandsFactory':getInstance(), 'EXIT_WITHOUT_PROGRESS_COMMAND'}))) of
+        case (((erlang:get({This, isNotSmallDisplay}) orelse ((erlang:get({Command, '$class'})):getPriority(Command) =:= 1)) orelse (Command =:= erlang:get({'GameCommandsFactory':getInstance(), 'EXIT_COMMAND'}))) orelse (Command =:= erlang:get({'GameCommandsFactory':getInstance(), 'EXIT_WITHOUT_PROGRESS_COMMAND'}))) of
             true ->
-            throw({'$return', get({BooleanFactory, 'TRUE'})});
+            throw({'$return', erlang:get({BooleanFactory, 'TRUE'})});
             false ->
-            throw({'$return', get({BooleanFactory, 'FALSE'})})
+            throw({'$return', erlang:get({BooleanFactory, 'FALSE'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

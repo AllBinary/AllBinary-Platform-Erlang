@@ -22,19 +22,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'DROP_LAYER_FACTORY'}, 'DropLayerFactory':new()),
+    erlang:put({?MODULE, 'DROP_LAYER_FACTORY'}, 'DropLayerFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,20 +43,20 @@ new() ->
         ok.
 
 clear(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})).
+        (fun(Target_N65823) -> (erlang:get({Target_N65823, '$class'})):clear(Target_N65823) end)(erlang:get({This, list})).
 
 getInstance() ->
-        get(allbinary_java:static_key('DropLayerFactory', 'DROP_LAYER_FACTORY')).
+        erlang:get(allbinary_java:static_key('DropLayerFactory', 'DROP_LAYER_FACTORY')).
 
 getSize(This) ->
-        (get({get({This, list}), '$class'})):size(get({This, list})).
+        (fun(Target_N65925) -> (erlang:get({Target_N65925, '$class'})):size(Target_N65925) end)(erlang:get({This, list})).
 
 getRandomInstance(This) ->
-        (get({get({This, basicArrayListUtil}), '$class'})):getRandom(get({This, basicArrayListUtil}), get({This, list})).
+        (fun(Target_N66031) -> (erlang:get({Target_N66031, '$class'})):getRandom(Target_N66031, erlang:get({This, list})) end)(erlang:get({This, basicArrayListUtil})).
 
 add(This, LayerInterfaceFactoryInterface) ->
-        (get({get({This, list}), '$class'})):add(get({This, list}), LayerInterfaceFactoryInterface).
+        (fun(Target_N66107) -> (erlang:get({Target_N66107, '$class'})):add(Target_N66107, LayerInterfaceFactoryInterface) end)(erlang:get({This, list})).
 
 getList(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 

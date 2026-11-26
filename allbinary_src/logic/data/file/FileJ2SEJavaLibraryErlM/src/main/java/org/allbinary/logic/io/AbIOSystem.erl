@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbIOSystem':new()),
+    erlang:put({?MODULE, instance}, 'AbIOSystem':new()),
     ok.
 
 init_fields(This) ->
-    put({This, type}, "java.io"),
+    erlang:put({This, type}, "java.io"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,14 +37,14 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbIOSystem', instance)).
+        erlang:get(allbinary_java:static_key('AbIOSystem', instance)).
 
 getType(This) ->
-        get({This, type}).
+        erlang:get({This, type}).
 
 isType(This, Type) when (is_list(Type) orelse Type =:= undefined) ->
         try
-        case ((get({get({This, type}), '$class'})):compareTo(get({This, type}), Type) =:= 0) of
+        case ((fun(Target_N65790) -> (erlang:get({Target_N65790, '$class'})):compareTo(Target_N65790, Type) end)(erlang:get({This, type})) =:= 0) of
             true ->
             throw({'$return', true});
             false ->

@@ -29,40 +29,40 @@
 -allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, allBinaryImageRotationAnimationInfo}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({This, allBinaryImageRotationAnimationInfo}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
 
 
 % throws Exception
 createFactory(Image, AnimationBehaviorFactory) ->
-        TotalAngle = trunc(get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})),
-        AngleIncrement = ((TotalAngle / (fun(Target_N65936) -> (get({Target_N65936, '$class'})):getGameControlFidelity(Target_N65936) end)('GameConfigurationCentral':getInstance()))),
-        'PooledImageArrayRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), (-((get({Image, '$class'})):getWidth(Image) bsr 2)), (-((get({Image, '$class'})):getHeight(Image) bsr 2)), AngleIncrement, AnimationBehaviorFactory).
+        TotalAngle = trunc(erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})),
+        AngleIncrement = (allbinary_java:divide(TotalAngle, (fun(Target_N65936) -> (erlang:get({Target_N65936, '$class'})):getGameControlFidelity(Target_N65936) end)('GameConfigurationCentral':getInstance()))),
+        'PooledImageArrayRotationAnimationFactory':new(Image, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image), (-((erlang:get({Image, '$class'})):getWidth(Image) bsr 2)), (-((erlang:get({Image, '$class'})):getHeight(Image) bsr 2)), AngleIncrement, AnimationBehaviorFactory).
 
 % throws Exception
 createDXY(Image, Dx, Dy, AnimationBehaviorFactory) when is_integer(Dx), is_integer(Dy) ->
-        TotalAngle = trunc(get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})),
-        AngleIncrement = ((TotalAngle / (fun(Target_N66308) -> (get({Target_N66308, '$class'})):getGameControlFidelity(Target_N66308) end)('GameConfigurationCentral':getInstance()))),
-        'PooledImageArrayRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), Dx, Dy, AngleIncrement, AnimationBehaviorFactory).
+        TotalAngle = trunc(erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})),
+        AngleIncrement = (allbinary_java:divide(TotalAngle, (fun(Target_N66308) -> (erlang:get({Target_N66308, '$class'})):getGameControlFidelity(Target_N66308) end)('GameConfigurationCentral':getInstance()))),
+        'PooledImageArrayRotationAnimationFactory':new(Image, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image), Dx, Dy, AngleIncrement, AnimationBehaviorFactory).
 
 new(Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory),
     This.
 
 '$init'(This, Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement) ->
     init_fields(This),
-        put({This, animationBehaviorFactory}, AnimationBehaviorFactory),
-        TotalAngle = trunc(get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})),
-        ImageArray = (fun(Target_N66773) -> (get({Target_N66773, '$class'})):generate(Target_N66773, Image, AngleIncrement, TotalAngle) end)('ImageToRotationImageArrayUtil':getInstance()),
-        put({This, allBinaryImageRotationAnimationInfo}, 'ImageArrayRotationAnimationInfo':new(ImageArray, AngleIncrement, TotalAngle, Dx, Dy)).
+        erlang:put({This, animationBehaviorFactory}, AnimationBehaviorFactory),
+        TotalAngle = trunc(erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'})),
+        ImageArray = (fun(Target_N66773) -> (erlang:get({Target_N66773, '$class'})):generate(Target_N66773, Image, AngleIncrement, TotalAngle) end)('ImageToRotationImageArrayUtil':getInstance()),
+        erlang:put({This, allBinaryImageRotationAnimationInfo}, 'ImageArrayRotationAnimationInfo':new(ImageArray, AngleIncrement, TotalAngle, Dx, Dy)).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        'AdjustedImageArrayRotationAnimation':createAdjustedImageArrayRotationAnimationInfo(get({This, allBinaryImageRotationAnimationInfo}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory}))).
+        'AdjustedImageArrayRotationAnimation':createAdjustedImageArrayRotationAnimationInfo(erlang:get({This, allBinaryImageRotationAnimationInfo}), (fun(Target_N67143) -> (erlang:get({Target_N67143, '$class'})):getOrCreateInstance(Target_N67143) end)(erlang:get({This, animationBehaviorFactory}))).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

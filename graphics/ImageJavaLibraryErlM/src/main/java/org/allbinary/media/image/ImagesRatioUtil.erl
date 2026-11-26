@@ -23,22 +23,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImagesRatioUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImagesRatioUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, imageUtil}, 'ImageUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, imageUtil}, 'ImageUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImagesRatioUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImagesRatioUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,90 +48,90 @@ new() ->
 
 isEqual(This, BufferedImageArray, TotalImages) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(TotalImages) ->
         try
-        put({local, 'end'}, TotalImages),
+        erlang:put({local, ?MODULE, 'N65925', 'end'}, TotalImages),
         case (array:size(BufferedImageArray) < TotalImages) of
             true ->
-            put({local, 'end'}, array:size(BufferedImageArray));
+            erlang:put({local, ?MODULE, 'N65925', 'end'}, array:size(BufferedImageArray));
             false -> ok
         end,
-        Ratio = ((float((fun(Target_N66058) -> (get({Target_N66058, '$class'})):getWidth(Target_N66058) end)(array:get(0, BufferedImageArray))) / (fun(Target_N66087) -> (get({Target_N66087, '$class'})):getHeight(Target_N66087) end)(array:get(0, BufferedImageArray)))),
+        Ratio = ((float((fun(Target_N66058) -> (erlang:get({Target_N66058, '$class'})):getWidth(Target_N66058) end)(array:get(0, BufferedImageArray))) / (fun(Target_N66087) -> (erlang:get({Target_N66087, '$class'})):getHeight(Target_N66087) end)(array:get(0, BufferedImageArray)))),
         lists:foreach(fun(Index) ->
-            case (Ratio /= ((float((fun(Target_N66158) -> (get({Target_N66158, '$class'})):getWidth(Target_N66158) end)(array:get(Index, BufferedImageArray))) / (fun(Target_N66191) -> (get({Target_N66191, '$class'})):getHeight(Target_N66191) end)(array:get(Index, BufferedImageArray))))) of
+            case (Ratio /= ((float((fun(Target_N66158) -> (erlang:get({Target_N66158, '$class'})):getWidth(Target_N66158) end)(array:get(Index, BufferedImageArray))) / (fun(Target_N66191) -> (erlang:get({Target_N66191, '$class'})):getHeight(Target_N66191) end)(array:get(Index, BufferedImageArray))))) of
                 true ->
                 throw({'$return', false});
                 false -> ok
             end
-        end, lists:seq(1, get({local, 'end'}) - 1)),
+        end, lists:seq(1, erlang:get({local, ?MODULE, 'N65925', 'end'}) - 1)),
         true
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getAverage(This, BufferedImageArray, TotalImages) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(TotalImages) ->
-        put({local, ratio}, 0.0),
-        put({local, 'end'}, TotalImages),
+        erlang:put({local, ?MODULE, 'N66382', ratio}, 0.0),
+        erlang:put({local, ?MODULE, 'N66382', 'end'}, TotalImages),
         case (array:size(BufferedImageArray) < TotalImages) of
             true ->
-            put({local, 'end'}, array:size(BufferedImageArray));
+            erlang:put({local, ?MODULE, 'N66382', 'end'}, array:size(BufferedImageArray));
             false -> ok
         end,
         lists:foreach(fun(Index) ->
-            put({local, ratio}, (get({local, ratio}) + ((float((fun(Target_N66547) -> (get({Target_N66547, '$class'})):getWidth(Target_N66547) end)(array:get(Index, BufferedImageArray))) / (fun(Target_N66580) -> (get({Target_N66580, '$class'})):getHeight(Target_N66580) end)(array:get(Index, BufferedImageArray))))))
-        end, lists:seq(0, get({local, 'end'}) - 1)),
-        ((get({local, ratio}) / float(get({local, 'end'})))).
+            erlang:put({local, ?MODULE, 'N66382', ratio}, (erlang:get({local, ?MODULE, 'N66382', ratio}) + ((float((fun(Target_N66547) -> (erlang:get({Target_N66547, '$class'})):getWidth(Target_N66547) end)(array:get(Index, BufferedImageArray))) / (fun(Target_N66580) -> (erlang:get({Target_N66580, '$class'})):getHeight(Target_N66580) end)(array:get(Index, BufferedImageArray))))))
+        end, lists:seq(0, erlang:get({local, ?MODULE, 'N66382', 'end'}) - 1)),
+        ((erlang:get({local, ?MODULE, 'N66382', ratio}) / float(erlang:get({local, ?MODULE, 'N66382', 'end'})))).
 
 % throws Exception
 fudge(This, BufferedImage, Ratio) when is_number(Ratio) ->
-        ImageRatio = ((float((get({BufferedImage, '$class'})):getWidth(BufferedImage)) / (get({BufferedImage, '$class'})):getHeight(BufferedImage))),
+        ImageRatio = ((float((erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage)) / (erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage))),
         Point = 'Point':new(),
-        put({local, newHeight}, (get({BufferedImage, '$class'})):getHeight(BufferedImage)),
-        put({local, newWidth}, (get({BufferedImage, '$class'})):getWidth(BufferedImage)),
+        erlang:put({local, ?MODULE, 'N66785', newHeight}, (erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage)),
+        erlang:put({local, ?MODULE, 'N66785', newWidth}, (erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage)),
         case (Ratio > ImageRatio) of
             true ->
-            put({local, newWidth}, trunc(((float((get({BufferedImage, '$class'})):getHeight(BufferedImage)) * Ratio)))),
-            put({Point, x}, (((get({local, newWidth}) - (get({BufferedImage, '$class'})):getWidth(BufferedImage))) / 2));
+            erlang:put({local, ?MODULE, 'N66785', newWidth}, trunc(((float((erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage)) * Ratio)))),
+            erlang:put({Point, x}, allbinary_java:divide(((erlang:get({local, ?MODULE, 'N66785', newWidth}) - (erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage))), 2));
             false ->
-            put({local, newHeight}, trunc(((float((get({BufferedImage, '$class'})):getWidth(BufferedImage)) / Ratio)))),
-            put({Point, y}, (((get({local, newHeight}) - (get({BufferedImage, '$class'})):getHeight(BufferedImage))) / 2))
+            erlang:put({local, ?MODULE, 'N66785', newHeight}, trunc(((float((erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage)) / Ratio)))),
+            erlang:put({Point, y}, allbinary_java:divide(((erlang:get({local, ?MODULE, 'N66785', newHeight}) - (erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage))), 2))
         end,
         CommonLabels = 'CommonLabels':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([(get({CommonLabels, 'WIDTH_LABEL'}) + (get({BufferedImage, '$class'})):getWidth(BufferedImage)), " newWidth: "]), get({local, newWidth})]), get({CommonLabels, 'HEIGHT_LABEL'})]), (get({BufferedImage, '$class'})):getHeight(BufferedImage)]), " newHeight: "]), get({local, newHeight})]), " needed ratio: "]), ((float(get({local, newWidth})) / float(get({local, newHeight}))))]), This, "fudge"),
-        NewBufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), get({local, newWidth}), get({local, newHeight})),
-        G = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
-        case (get({Point, x}) > 0) of
+        (fun(Target_N67352) -> (erlang:get({Target_N67352, '$class'})):putF(Target_N67352, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([(erlang:get({CommonLabels, 'WIDTH_LABEL'}) + (erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage)), " newWidth: "]), erlang:get({local, ?MODULE, 'N66785', newWidth})]), erlang:get({CommonLabels, 'HEIGHT_LABEL'})]), (erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage)]), " newHeight: "]), erlang:get({local, ?MODULE, 'N66785', newHeight})]), " needed ratio: "]), ((float(erlang:get({local, ?MODULE, 'N66785', newWidth})) / float(erlang:get({local, ?MODULE, 'N66785', newHeight}))))]), This, "fudge") end)(erlang:get({This, logUtil})),
+        NewBufferedImage = (fun(Target_N67563) -> (erlang:get({Target_N67563, '$class'})):create(Target_N67563, erlang:get({local, ?MODULE, 'N66785', newWidth}), erlang:get({local, ?MODULE, 'N66785', newHeight})) end)(erlang:get({This, imageUtil})),
+        G = (erlang:get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
+        case (erlang:get({Point, x}) > 0) of
             true ->
-            FirstColumnBufferedImage = (get({BufferedImage, '$class'})):getSubimage(BufferedImage, 0, 0, 1, (get({BufferedImage, '$class'})):getHeight(BufferedImage)),
-            LastColumnBufferedImage = (get({BufferedImage, '$class'})):getSubimage(BufferedImage, ((get({BufferedImage, '$class'})):getWidth(BufferedImage) - 1), 0, 1, (get({BufferedImage, '$class'})):getHeight(BufferedImage)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Draw some columns to fill in gap", This, "fudge"),
+            FirstColumnBufferedImage = (erlang:get({BufferedImage, '$class'})):getSubimage(BufferedImage, 0, 0, 1, (erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage)),
+            LastColumnBufferedImage = (erlang:get({BufferedImage, '$class'})):getSubimage(BufferedImage, ((erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage) - 1), 0, 1, (erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage)),
+            (fun(Target_N67869) -> (erlang:get({Target_N67869, '$class'})):putF(Target_N67869, "Draw some columns to fill in gap", This, "fudge") end)(erlang:get({This, logUtil})),
             lists:foreach(fun(Index) ->
-                (get({G, '$class'})):drawImage(G, FirstColumnBufferedImage, Index, 0, undefined),
-                (get({G, '$class'})):drawImage(G, LastColumnBufferedImage, (get({local, newWidth}) - Index), 0, undefined)
-            end, lists:seq(0, get({Point, x}) - 1));
+                (erlang:get({G, '$class'})):drawImage(G, FirstColumnBufferedImage, Index, 0, undefined),
+                (erlang:get({G, '$class'})):drawImage(G, LastColumnBufferedImage, (erlang:get({local, ?MODULE, 'N66785', newWidth}) - Index), 0, undefined)
+            end, lists:seq(0, erlang:get({Point, x}) - 1));
             false -> ok
         end,
-        case (get({Point, y}) > 0) of
+        case (erlang:get({Point, y}) > 0) of
             true ->
-            FirstRowBufferedImage = (get({BufferedImage, '$class'})):getSubimage(BufferedImage, 0, 0, (get({BufferedImage, '$class'})):getWidth(BufferedImage), 1),
-            LastRowBufferedImage = (get({BufferedImage, '$class'})):getSubimage(BufferedImage, 0, ((get({BufferedImage, '$class'})):getHeight(BufferedImage) - 1), (get({BufferedImage, '$class'})):getWidth(BufferedImage), 1),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Draw some rows to fill in gap", This, "fudge"),
+            FirstRowBufferedImage = (erlang:get({BufferedImage, '$class'})):getSubimage(BufferedImage, 0, 0, (erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage), 1),
+            LastRowBufferedImage = (erlang:get({BufferedImage, '$class'})):getSubimage(BufferedImage, 0, ((erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage) - 1), (erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage), 1),
+            (fun(Target_N68310) -> (erlang:get({Target_N68310, '$class'})):putF(Target_N68310, "Draw some rows to fill in gap", This, "fudge") end)(erlang:get({This, logUtil})),
             lists:foreach(fun(Index) ->
-                (get({G, '$class'})):drawImage(G, FirstRowBufferedImage, 0, Index, undefined),
-                (get({G, '$class'})):drawImage(G, LastRowBufferedImage, 0, (get({local, newHeight}) - Index), undefined)
-            end, lists:seq(0, get({Point, y}) - 1));
+                (erlang:get({G, '$class'})):drawImage(G, FirstRowBufferedImage, 0, Index, undefined),
+                (erlang:get({G, '$class'})):drawImage(G, LastRowBufferedImage, 0, (erlang:get({local, ?MODULE, 'N66785', newHeight}) - Index), undefined)
+            end, lists:seq(0, erlang:get({Point, y}) - 1));
             false -> ok
         end,
-        (get({G, '$class'})):drawImage(G, BufferedImage, get({Point, x}), get({Point, y}), (get({BufferedImage, '$class'})):getWidth(BufferedImage), (get({BufferedImage, '$class'})):getHeight(BufferedImage), undefined),
+        (erlang:get({G, '$class'})):drawImage(G, BufferedImage, erlang:get({Point, x}), erlang:get({Point, y}), (erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage), (erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage), undefined),
         NewBufferedImage.
 
 % throws Exception
 fudge(This, BufferedImageArray, TotalImages, Ratio) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(TotalImages), is_number(Ratio) ->
-        put({local, 'end'}, TotalImages),
+        erlang:put({local, ?MODULE, 'N68718', 'end'}, TotalImages),
         case (array:size(BufferedImageArray) < TotalImages) of
             true ->
-            put({local, 'end'}, array:size(BufferedImageArray));
+            erlang:put({local, ?MODULE, 'N68718', 'end'}, array:size(BufferedImageArray));
             false -> ok
         end,
-        FudgedBufferedImageArray = array:new(get({local, 'end'}), {default, undefined}),
+        erlang:put({local, ?MODULE, 'N68718', fudgedBufferedImageArray}, array:new(erlang:get({local, ?MODULE, 'N68718', 'end'}), {default, undefined})),
         lists:foreach(fun(Index) ->
-            array:set(Index, (get({This, '$class'})):fudge(This, array:get(Index, BufferedImageArray), Ratio), FudgedBufferedImageArray)
-        end, lists:seq(0, get({local, 'end'}) - 1)),
-        FudgedBufferedImageArray.
+            erlang:put({local, ?MODULE, 'N68718', fudgedBufferedImageArray}, array:set(Index, (erlang:get({This, '$class'})):fudge(This, array:get(Index, BufferedImageArray), Ratio), erlang:get({local, ?MODULE, 'N68718', fudgedBufferedImageArray})))
+        end, lists:seq(0, erlang:get({local, ?MODULE, 'N68718', 'end'}) - 1)),
+        erlang:get({local, ?MODULE, 'N68718', fudgedBufferedImageArray}).
 

@@ -26,13 +26,13 @@
     apply('TouchButtonsListBuilder', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,15 +44,15 @@ new() ->
 getList(This) ->
         try
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+            (fun(Target_N65778) -> (erlang:get({Target_N65778, '$class'})):putF(Target_N65778, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
             List = 'BasicArrayListD':new(),
-            (get({List, '$class'})):addAllList(List, (fun(Target_N65908) -> (get({Target_N65908, '$class'})):getList(Target_N65908) end)('BasicTouchButtonsBuilder':new())),
-            (get({List, '$class'})):addAllList(List, (fun(Target_N65951) -> (get({Target_N65951, '$class'})):getList(Target_N65951) end)('BuildingScrollTouchButtonsBuilder':new())),
-            (get({This, '$class'})):addList(This, List),
+            (erlang:get({List, '$class'})):addAllList(List, (fun(Target_N65908) -> (erlang:get({Target_N65908, '$class'})):getList(Target_N65908) end)('BasicTouchButtonsBuilder':new())),
+            (erlang:get({List, '$class'})):addAllList(List, (fun(Target_N65951) -> (erlang:get({Target_N65951, '$class'})):getList(Target_N65951) end)('BuildingScrollTouchButtonsBuilder':new())),
+            (erlang:get({This, '$class'})):addList(This, List),
             throw({'$return', List})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E),
-            throw({'$return', (fun(Target_N66102) -> (get({Target_N66102, '$class'})):getImmutableInstance(Target_N66102) end)('BasicArrayListUtil':getInstance())})
+            (fun(Target_N66027) -> (erlang:get({Target_N66027, '$class'})):put(Target_N66027, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil})),
+            throw({'$return', (fun(Target_N66102) -> (erlang:get({Target_N66102, '$class'})):getImmutableInstance(Target_N66102) end)('BasicArrayListUtil':getInstance())})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -36,9 +36,9 @@
     apply('BasicEventHandler', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, imageComparisonInfoVector}, 'BasicArrayListD':new()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, imageComparisonInfoVector}, 'BasicArrayListD':new()),
     allbinary_java:init_field(This, motionRectangleConstraintsInterface, undefined),
     allbinary_java:init_field(This, index, 0),
     allbinary_java:init_field(This, running, false),
@@ -48,53 +48,53 @@ init_fields(This) ->
 new(MotionRectangleConstraintsInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MotionRectangleConstraintsInterface),
     This.
 
 '$init'(This, MotionRectangleConstraintsInterface) ->
     'BasicEventHandler':'$init'(This),
     init_fields(This),
-        put({This, motionRectangleConstraintsInterface}, MotionRectangleConstraintsInterface).
+        erlang:put({This, motionRectangleConstraintsInterface}, MotionRectangleConstraintsInterface).
 
 onImageComparisonResultsEvent(This, ImageComparisonResultsEvent) ->
-        (get({get({This, imageComparisonInfoVector}), '$class'})):add(get({This, imageComparisonInfoVector}), ImageComparisonResultsEvent),
-        (get({This, '$class'})):run(This).
+        (fun(Target_N66300) -> (erlang:get({Target_N66300, '$class'})):add(Target_N66300, ImageComparisonResultsEvent) end)(erlang:get({This, imageComparisonInfoVector})),
+        (erlang:get({This, '$class'})):run(This).
 
 onEvent(This, AllBinaryEventObject) ->
-        (get({This, '$class'})):onImageComparisonResultsEvent(This, AllBinaryEventObject).
+        (erlang:get({This, '$class'})):onImageComparisonResultsEvent(This, AllBinaryEventObject).
 
 isRunning(This) ->
-        get({This, running}).
+        erlang:get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running);
+        erlang:put({This, running}, Running);
 setRunning(This, Argument1) ->
     'BasicEventHandler':setRunning(This, Argument1).
 
 run(This) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, true),
+            (fun(Target_N66624) -> (erlang:get({Target_N66624, '$class'})):putF(Target_N66624, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):setRunning(This, true),
             TimeHelper = 'TimeDelayHelper':new(1000),
-            (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-            ImageComparisonResultsEvent = (get({get({This, imageComparisonInfoVector}), '$class'})):get(get({This, imageComparisonInfoVector}), 0),
-            ImageComparisonInfo = (get({ImageComparisonResultsEvent, '$class'})):getImageComparisonResult(ImageComparisonResultsEvent),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({ImageComparisonInfo, '$class'})):toString(ImageComparisonInfo), This, get({get({This, commonStrings}), 'RUN'})),
+            (erlang:get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
+            ImageComparisonResultsEvent = (fun(Target_N66804) -> (erlang:get({Target_N66804, '$class'})):get(Target_N66804, 0) end)(erlang:get({This, imageComparisonInfoVector})),
+            ImageComparisonInfo = (erlang:get({ImageComparisonResultsEvent, '$class'})):getImageComparisonResult(ImageComparisonResultsEvent),
+            (fun(Target_N66920) -> (erlang:get({Target_N66920, '$class'})):putF(Target_N66920, (erlang:get({ImageComparisonInfo, '$class'})):toString(ImageComparisonInfo), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
             AllMotionRectangles = 'AllMotionRectangles':new(ImageComparisonInfo),
-            (fun(Target_N67045) -> (get({Target_N67045, '$class'})):add(Target_N67045, 'MotionRectanglesResultsFrameCacheable':new(AllMotionRectangles, (get({ImageComparisonInfo, '$class'})):getFrameTwo(ImageComparisonInfo))) end)('AllMotionRectanglesResultsCacheSingleton':getInstance()),
+            (fun(Target_N67045) -> (erlang:get({Target_N67045, '$class'})):add(Target_N67045, 'MotionRectanglesResultsFrameCacheable':new(AllMotionRectangles, (erlang:get({ImageComparisonInfo, '$class'})):getFrameTwo(ImageComparisonInfo))) end)('AllMotionRectanglesResultsCacheSingleton':getInstance()),
             ConsolidatedMotionRectangles = 'ConsolidateMotionRectangles':new(AllMotionRectangles),
-            (fun(Target_N67172) -> (get({Target_N67172, '$class'})):add(Target_N67172, 'MotionRectanglesResultsFrameCacheable':new(ConsolidatedMotionRectangles, (get({ImageComparisonInfo, '$class'})):getFrameTwo(ImageComparisonInfo))) end)('ConsolidatedMotionRectanglesResultsCacheSingleton':getInstance()),
-            ConstrainedMotionRectangles = 'ConstrainedMotionRectangles':new(get({This, motionRectangleConstraintsInterface}), ConsolidatedMotionRectangles),
-            (get({ConstrainedMotionRectangles, '$class'})):applyMotionRectangleConstraints(ConstrainedMotionRectangles, ConsolidatedMotionRectangles),
-            (fun(Target_N67341) -> (get({Target_N67341, '$class'})):add(Target_N67341, 'MotionRectanglesResultsFrameCacheable':new(ConstrainedMotionRectangles, (get({ImageComparisonInfo, '$class'})):getFrameTwo(ImageComparisonInfo))) end)('ConstrainedMotionRectanglesResultsCacheSingleton':getInstance()),
-            (get({This, '$class'})):fireEvent(This, 'MotionRectanglesResultsEvent':new(This, (get({ImageComparisonInfo, '$class'})):getFrameTwo(ImageComparisonInfo), ConstrainedMotionRectangles)),
-            (get({get({This, imageComparisonInfoVector}), '$class'})):remove(get({This, imageComparisonInfoVector}), ImageComparisonResultsEvent),
-            put({This, index}, get({This, index}) + 1),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'ELAPSED'}) + (get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, false),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'RUN'}))
+            (fun(Target_N67172) -> (erlang:get({Target_N67172, '$class'})):add(Target_N67172, 'MotionRectanglesResultsFrameCacheable':new(ConsolidatedMotionRectangles, (erlang:get({ImageComparisonInfo, '$class'})):getFrameTwo(ImageComparisonInfo))) end)('ConsolidatedMotionRectanglesResultsCacheSingleton':getInstance()),
+            ConstrainedMotionRectangles = 'ConstrainedMotionRectangles':new(erlang:get({This, motionRectangleConstraintsInterface}), ConsolidatedMotionRectangles),
+            (erlang:get({ConstrainedMotionRectangles, '$class'})):applyMotionRectangleConstraints(ConstrainedMotionRectangles, ConsolidatedMotionRectangles),
+            (fun(Target_N67341) -> (erlang:get({Target_N67341, '$class'})):add(Target_N67341, 'MotionRectanglesResultsFrameCacheable':new(ConstrainedMotionRectangles, (erlang:get({ImageComparisonInfo, '$class'})):getFrameTwo(ImageComparisonInfo))) end)('ConstrainedMotionRectanglesResultsCacheSingleton':getInstance()),
+            (erlang:get({This, '$class'})):fireEvent(This, 'MotionRectanglesResultsEvent':new(This, (erlang:get({ImageComparisonInfo, '$class'})):getFrameTwo(ImageComparisonInfo), ConstrainedMotionRectangles)),
+            (fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):remove(Target_N67483, ImageComparisonResultsEvent) end)(erlang:get({This, imageComparisonInfoVector})),
+            erlang:put({This, index}, erlang:get({This, index}) + 1),
+            (fun(Target_N67537) -> (erlang:get({Target_N67537, '$class'})):putF(Target_N67537, (erlang:get({'CommonLabels':getInstance(), 'ELAPSED'}) + (erlang:get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):setRunning(This, false),
+            (fun(Target_N67652) -> (erlang:get({Target_N67652, '$class'})):putF(Target_N67652, erlang:get({erlang:get({This, commonStrings}), 'END'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
+            (fun(Target_N67731) -> (erlang:get({Target_N67731, '$class'})):put(Target_N67731, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 

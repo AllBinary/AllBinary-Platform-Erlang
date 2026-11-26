@@ -33,14 +33,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'MAXDB'}, 30),
-    put({?MODULE, 'MAX'}, 16),
-    put({?MODULE, 'MIN'}, 4),
-    put({?MODULE, 'MINPASSWORD'}, 0),
+    erlang:put({?MODULE, 'MAXDB'}, 30),
+    erlang:put({?MODULE, 'MAX'}, 16),
+    erlang:put({?MODULE, 'MIN'}, 4),
+    erlang:put({?MODULE, 'MINPASSWORD'}, 0),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, userJdbcDriver, undefined),
     allbinary_java:init_field(This, userName, undefined),
     allbinary_java:init_field(This, userUserName, undefined),
@@ -82,29 +82,29 @@ init_fields(This) ->
 new(Map) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Map),
     This.
 
 '$init'(This, Map) ->
     init_fields(This),
         StringBuffer = 'StringMaker':new(),
-        HashMap = (fun(Target_N67374) -> (get({Target_N67374, '$class'})):createHashMap(Target_N67374) end)('StdUtil':getInstance()),
-        Keys = (get({Map, '$class'})):keySet(Map),
-        KeyArray = (get({Keys, '$class'})):toArray(Keys),
+        HashMap = (fun(Target_N67374) -> (erlang:get({Target_N67374, '$class'})):createHashMap(Target_N67374) end)('StdUtil':getInstance()),
+        Keys = (erlang:get({Map, '$class'})):keySet(Map),
+        KeyArray = (erlang:get({Keys, '$class'})):toArray(Keys),
         Size = array:size(KeyArray),
         lists:foreach(fun(Index) ->
             Key = array:get(Index, KeyArray),
-            Values = (get({Map, '$class'})):get(Map, Key),
-            (get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values))),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "key: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " Value: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, array:get(0, Values)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "getFormData()")
+            Values = (erlang:get({Map, '$class'})):get(Map, Key),
+            (erlang:get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values))),
+            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "key: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Key),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Value: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, array:get(0, Values)),
+            (fun(Target_N67952) -> (erlang:get({Target_N67952, '$class'})):putF(Target_N67952, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "getFormData()") end)(erlang:get({This, logUtil}))
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):getFormData(This, HashMap)
+        (erlang:get({This, '$class'})):getFormData(This, HashMap)
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
@@ -112,55 +112,55 @@ new(Map) ->
 getFormData(This, HashMap) ->
         try
             InitializerData = 'InitializerData':getInstance(),
-            put({This, userJdbcDriver}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERJDBCDRIVER'}))),
-            put({This, userName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERNAME'}))),
-            put({This, userUserName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERUSERNAME'}))),
-            put({This, userPassword}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERPASSWORD'}))),
-            put({This, userSchema}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERSCHEMA'}))),
-            put({This, userServer}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERSERVER'}))),
-            put({This, userPort}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERPORT'}))),
-            put({This, historyJdbcDriver}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYJDBCDRIVER'}))),
-            put({This, historyName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYNAME'}))),
-            put({This, historyUserName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYUSERNAME'}))),
-            put({This, historyPassword}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYPASSWORD'}))),
-            put({This, historySchema}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYSCHEMA'}))),
-            put({This, historyServer}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYSERVER'}))),
-            put({This, historyPort}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYPORT'}))),
-            put({This, logJdbcDriver}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGJDBCDRIVER'}))),
-            put({This, logName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGNAME'}))),
-            put({This, logUserName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGUSERNAME'}))),
-            put({This, logPassword}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGPASSWORD'}))),
-            put({This, logSchema}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGSCHEMA'}))),
-            put({This, logServer}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGSERVER'}))),
-            put({This, logPort}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGPORT'}))),
-            put({This, inventoryJdbcDriver}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYJDBCDRIVER'}))),
-            put({This, inventoryName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYNAME'}))),
-            put({This, inventoryUserName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYUSERNAME'}))),
-            put({This, inventoryPassword}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYPASSWORD'}))),
-            put({This, inventorySchema}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYSCHEMA'}))),
-            put({This, inventoryServer}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYSERVER'}))),
-            put({This, inventoryPort}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYPORT'}))),
-            put({This, staticPagesJdbcDriver}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESJDBCDRIVER'}))),
-            put({This, staticPagesName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESNAME'}))),
-            put({This, staticPagesUserName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESUSERNAME'}))),
-            put({This, staticPagesPassword}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESPASSWORD'}))),
-            put({This, staticPagesSchema}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESSCHEMA'}))),
-            put({This, staticPagesServer}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESSERVER'}))),
-            put({This, staticPagesPort}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESPORT'})))
+            erlang:put({This, userJdbcDriver}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'CUSTOMERJDBCDRIVER'}))),
+            erlang:put({This, userName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'CUSTOMERNAME'}))),
+            erlang:put({This, userUserName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'CUSTOMERUSERNAME'}))),
+            erlang:put({This, userPassword}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'CUSTOMERPASSWORD'}))),
+            erlang:put({This, userSchema}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'CUSTOMERSCHEMA'}))),
+            erlang:put({This, userServer}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'CUSTOMERSERVER'}))),
+            erlang:put({This, userPort}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'CUSTOMERPORT'}))),
+            erlang:put({This, historyJdbcDriver}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'HISTORYJDBCDRIVER'}))),
+            erlang:put({This, historyName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'HISTORYNAME'}))),
+            erlang:put({This, historyUserName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'HISTORYUSERNAME'}))),
+            erlang:put({This, historyPassword}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'HISTORYPASSWORD'}))),
+            erlang:put({This, historySchema}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'HISTORYSCHEMA'}))),
+            erlang:put({This, historyServer}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'HISTORYSERVER'}))),
+            erlang:put({This, historyPort}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'HISTORYPORT'}))),
+            erlang:put({This, logJdbcDriver}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'LOGJDBCDRIVER'}))),
+            erlang:put({This, logName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'LOGNAME'}))),
+            erlang:put({This, logUserName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'LOGUSERNAME'}))),
+            erlang:put({This, logPassword}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'LOGPASSWORD'}))),
+            erlang:put({This, logSchema}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'LOGSCHEMA'}))),
+            erlang:put({This, logServer}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'LOGSERVER'}))),
+            erlang:put({This, logPort}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'LOGPORT'}))),
+            erlang:put({This, inventoryJdbcDriver}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'INVENTORYJDBCDRIVER'}))),
+            erlang:put({This, inventoryName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'INVENTORYNAME'}))),
+            erlang:put({This, inventoryUserName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'INVENTORYUSERNAME'}))),
+            erlang:put({This, inventoryPassword}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'INVENTORYPASSWORD'}))),
+            erlang:put({This, inventorySchema}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'INVENTORYSCHEMA'}))),
+            erlang:put({This, inventoryServer}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'INVENTORYSERVER'}))),
+            erlang:put({This, inventoryPort}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'INVENTORYPORT'}))),
+            erlang:put({This, staticPagesJdbcDriver}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'STATICPAGESJDBCDRIVER'}))),
+            erlang:put({This, staticPagesName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'STATICPAGESNAME'}))),
+            erlang:put({This, staticPagesUserName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'STATICPAGESUSERNAME'}))),
+            erlang:put({This, staticPagesPassword}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'STATICPAGESPASSWORD'}))),
+            erlang:put({This, staticPagesSchema}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'STATICPAGESSCHEMA'}))),
+            erlang:put({This, staticPagesServer}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'STATICPAGESSERVER'}))),
+            erlang:put({This, staticPagesPort}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({InitializerData, 'STATICPAGESPORT'})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Unable to get form data", This, "getFormData()", E)
+            (fun(Target_N70611) -> (erlang:get({Target_N70611, '$class'})):put(Target_N70611, "Unable to get form data", This, "getFormData()", E) end)(erlang:get({This, logUtil}))
         end.
 
 isJdbcDriverValid(This, JdbcDriverClassPathString) when (is_list(JdbcDriverClassPathString) orelse JdbcDriverClassPathString =:= undefined) ->
         try
         try
-            (fun(Target_N70731) -> (get({Target_N70731, '$class'})):newInstance(Target_N70731) end)('Class':forName(JdbcDriverClassPathString)),
+            (fun(Target_N70731) -> (erlang:get({Target_N70731, '$class'})):newInstance(Target_N70731) end)('Class':forName(JdbcDriverClassPathString)),
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N70790) -> (get({Target_N70790, '$class'})):contains(Target_N70790, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70790) -> (erlang:get({Target_N70790, '$class'})):contains(Target_N70790, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'IS_VALID'}), E);
+                (fun(Target_N70899) -> (erlang:get({Target_N70899, '$class'})):put(Target_N70899, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -168,298 +168,298 @@ isJdbcDriverValid(This, JdbcDriverClassPathString) when (is_list(JdbcDriverClass
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isValid(This) ->
-        put({local, isValid}, true),
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, userJdbcDriver}))) of
+        erlang:put({local, ?MODULE, 'N71036', isValid}, true),
+        case (not (erlang:get({This, '$class'})):isJdbcDriverValid(This, erlang:get({This, userJdbcDriver}))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, userName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, userUserName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, userPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, userPassword}), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, historyJdbcDriver}))) of
+        case (not (erlang:get({This, '$class'})):isJdbcDriverValid(This, erlang:get({This, historyJdbcDriver}))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, historyName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, historyUserName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, historyPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, historyPassword}), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, logJdbcDriver}))) of
+        case (not (erlang:get({This, '$class'})):isJdbcDriverValid(This, erlang:get({This, logJdbcDriver}))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, logName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, logUserName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, logPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, logPassword}), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, inventoryJdbcDriver}))) of
+        case (not (erlang:get({This, '$class'})):isJdbcDriverValid(This, erlang:get({This, inventoryJdbcDriver}))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, inventoryName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, inventoryUserName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, inventoryPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, inventoryPassword}), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, staticPagesJdbcDriver}))) of
+        case (not (erlang:get({This, '$class'})):isJdbcDriverValid(This, erlang:get({This, staticPagesJdbcDriver}))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, staticPagesName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, staticPagesUserName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, staticPagesPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, staticPagesPassword}), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            put({local, isValid}, false);
+            erlang:put({local, ?MODULE, 'N71036', isValid}, false);
             false -> ok
         end,
-        get({local, isValid}).
+        erlang:get({local, ?MODULE, 'N71036', isValid}).
 
 getJdbcDriverValidationInfo(This, JdbcDriver) when (is_list(JdbcDriver) orelse JdbcDriver =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "The JDBC driver ("),
-        (get({StringBuffer, '$class'})):append(StringBuffer, JdbcDriver),
-        (get({StringBuffer, '$class'})):append(StringBuffer, ") you have provided is not valid.<br/>"),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "The JDBC driver ("),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, JdbcDriver),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ") you have provided is not valid.<br/>"),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getJdbcDriverSolutionInfo(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "1. A JDBC driver you specified is not in your classpath.<br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "2. The JDBC driver you specified does not exit.<br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Solution: Get a JDBC driver. <br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "3. The JDBC driver you specified is not valid.<br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Solution: Use a valid JDBC driver.<p/>"),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "1. A JDBC driver you specified is not in your classpath.<br/>"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "2. The JDBC driver you specified does not exit.<br/>"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Solution: Get a JDBC driver. <br/>"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "3. The JDBC driver you specified is not valid.<br/>"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Solution: Use a valid JDBC driver.<p/>"),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getInvalidInfo(This) ->
-        put({local, isJdbcDriversValid}, true),
+        erlang:put({local, ?MODULE, 'N73465', isJdbcDriversValid}, true),
         StringBuffer = 'StringMaker':new(),
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, userJdbcDriver}))) of
+        case (not (erlang:get({This, '$class'})):isJdbcDriverValid(This, erlang:get({This, userJdbcDriver}))) of
             true ->
-            put({local, isJdbcDriversValid}, false),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, userJdbcDriver})));
+            erlang:put({local, ?MODULE, 'N73465', isJdbcDriversValid}, false),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getJdbcDriverValidationInfo(This, erlang:get({This, userJdbcDriver})));
             false -> ok
         end,
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, userName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["User db name should be < ", get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["User db name should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, userUserName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["User db username should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["User db username should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, userPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, userPassword}), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["User DB password should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["User DB password should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, historyJdbcDriver}))) of
+        case (not (erlang:get({This, '$class'})):isJdbcDriverValid(This, erlang:get({This, historyJdbcDriver}))) of
             true ->
-            put({local, isJdbcDriversValid}, false),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, historyJdbcDriver})));
+            erlang:put({local, ?MODULE, 'N73465', isJdbcDriversValid}, false),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getJdbcDriverValidationInfo(This, erlang:get({This, historyJdbcDriver})));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, historyName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["History db should be < ", get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["History db should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, historyUserName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["History db username should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["History db username should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, historyPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, historyPassword}), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["History db password should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["History db password should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, logJdbcDriver}))) of
+        case (not (erlang:get({This, '$class'})):isJdbcDriverValid(This, erlang:get({This, logJdbcDriver}))) of
             true ->
-            put({local, isJdbcDriversValid}, false),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, logJdbcDriver})));
+            erlang:put({local, ?MODULE, 'N73465', isJdbcDriversValid}, false),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getJdbcDriverValidationInfo(This, erlang:get({This, logJdbcDriver})));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, logName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Log db should be < ", get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Log db should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, logUserName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Log db username should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Log db username should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, logPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, logPassword}), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Log db password should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Log db password should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, inventoryJdbcDriver}))) of
+        case (not (erlang:get({This, '$class'})):isJdbcDriverValid(This, erlang:get({This, inventoryJdbcDriver}))) of
             true ->
-            put({local, isJdbcDriversValid}, false),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, inventoryJdbcDriver})));
+            erlang:put({local, ?MODULE, 'N73465', isJdbcDriversValid}, false),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getJdbcDriverValidationInfo(This, erlang:get({This, inventoryJdbcDriver})));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, inventoryName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Inventory db should be < ", get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Inventory db should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, inventoryUserName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Inventory db username should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Inventory db username should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, inventoryPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, inventoryPassword}), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Inventory DB password should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Inventory DB password should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, staticPagesJdbcDriver}))) of
+        case (not (erlang:get({This, '$class'})):isJdbcDriverValid(This, erlang:get({This, staticPagesJdbcDriver}))) of
             true ->
-            put({local, isJdbcDriversValid}, false),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, staticPagesJdbcDriver})));
+            erlang:put({local, ?MODULE, 'N73465', isJdbcDriversValid}, false),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getJdbcDriverValidationInfo(This, erlang:get({This, staticPagesJdbcDriver})));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, staticPagesName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAXDB')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Static Pages db should be < ", get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Static Pages db should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAXDB'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesUserName}), get(allbinary_java:static_key('Initializer', 'MIN')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, erlang:get({This, staticPagesUserName}), erlang:get(allbinary_java:static_key('Initializer', 'MIN')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Static Pages db username should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Static Pages db username should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MIN'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, staticPagesPassword}), get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), get(allbinary_java:static_key('Initializer', 'MAX')))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, erlang:get({This, staticPagesPassword}), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD')), erlang:get(allbinary_java:static_key('Initializer', 'MAX')))) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Static Pages DB password should be < ", get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Static Pages DB password should be < ", erlang:get(allbinary_java:static_key('Initializer', 'MAX'))]), " and > "]), erlang:get(allbinary_java:static_key('Initializer', 'MINPASSWORD'))]), " characters in length.<br />"]));
             false -> ok
         end,
-        case (not get({local, isJdbcDriversValid})) of
+        case (not erlang:get({local, ?MODULE, 'N73465', isJdbcDriversValid})) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverSolutionInfo(This));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getJdbcDriverSolutionInfo(This));
             false -> ok
         end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 % throws Exception
 set(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Creating DB connection files", This, "set()"),
+        (fun(Target_N76719) -> (erlang:get({Target_N76719, '$class'})):putF(Target_N76719, "Creating DB connection files", This, "set()") end)(erlang:get({This, logUtil})),
         UserDbInitInfo = 'UserDbInitInfo':new(false),
-        (get({UserDbInitInfo, '$class'})):setJdbcDriver(UserDbInitInfo, get({This, userJdbcDriver})),
-        (get({UserDbInitInfo, '$class'})):setName(UserDbInitInfo, get({This, userName})),
-        (get({UserDbInitInfo, '$class'})):setUserName(UserDbInitInfo, get({This, userUserName})),
-        (get({UserDbInitInfo, '$class'})):setPassword(UserDbInitInfo, get({This, userPassword})),
-        (get({UserDbInitInfo, '$class'})):setSchema(UserDbInitInfo, get({This, userSchema})),
-        (get({UserDbInitInfo, '$class'})):setServer(UserDbInitInfo, get({This, userServer})),
-        (get({UserDbInitInfo, '$class'})):setPort(UserDbInitInfo, get({This, userPort})),
-        (get({UserDbInitInfo, '$class'})):setHasRead(UserDbInitInfo, true),
-        (get({UserDbInitInfo, '$class'})):write(UserDbInitInfo),
+        (erlang:get({UserDbInitInfo, '$class'})):setJdbcDriver(UserDbInitInfo, erlang:get({This, userJdbcDriver})),
+        (erlang:get({UserDbInitInfo, '$class'})):setName(UserDbInitInfo, erlang:get({This, userName})),
+        (erlang:get({UserDbInitInfo, '$class'})):setUserName(UserDbInitInfo, erlang:get({This, userUserName})),
+        (erlang:get({UserDbInitInfo, '$class'})):setPassword(UserDbInitInfo, erlang:get({This, userPassword})),
+        (erlang:get({UserDbInitInfo, '$class'})):setSchema(UserDbInitInfo, erlang:get({This, userSchema})),
+        (erlang:get({UserDbInitInfo, '$class'})):setServer(UserDbInitInfo, erlang:get({This, userServer})),
+        (erlang:get({UserDbInitInfo, '$class'})):setPort(UserDbInitInfo, erlang:get({This, userPort})),
+        (erlang:get({UserDbInitInfo, '$class'})):setHasRead(UserDbInitInfo, true),
+        (erlang:get({UserDbInitInfo, '$class'})):write(UserDbInitInfo),
         HistoryDbInitInfo = 'HistoryDbInitInfo':new(false),
-        (get({HistoryDbInitInfo, '$class'})):setJdbcDriver(HistoryDbInitInfo, get({This, historyJdbcDriver})),
-        (get({HistoryDbInitInfo, '$class'})):setName(HistoryDbInitInfo, get({This, historyName})),
-        (get({HistoryDbInitInfo, '$class'})):setUserName(HistoryDbInitInfo, get({This, historyUserName})),
-        (get({HistoryDbInitInfo, '$class'})):setPassword(HistoryDbInitInfo, get({This, historyPassword})),
-        (get({HistoryDbInitInfo, '$class'})):setSchema(HistoryDbInitInfo, get({This, historySchema})),
-        (get({HistoryDbInitInfo, '$class'})):setServer(HistoryDbInitInfo, get({This, historyServer})),
-        (get({HistoryDbInitInfo, '$class'})):setPort(HistoryDbInitInfo, get({This, historyPort})),
-        (get({HistoryDbInitInfo, '$class'})):setHasRead(HistoryDbInitInfo, true),
-        (get({HistoryDbInitInfo, '$class'})):write(HistoryDbInitInfo),
+        (erlang:get({HistoryDbInitInfo, '$class'})):setJdbcDriver(HistoryDbInitInfo, erlang:get({This, historyJdbcDriver})),
+        (erlang:get({HistoryDbInitInfo, '$class'})):setName(HistoryDbInitInfo, erlang:get({This, historyName})),
+        (erlang:get({HistoryDbInitInfo, '$class'})):setUserName(HistoryDbInitInfo, erlang:get({This, historyUserName})),
+        (erlang:get({HistoryDbInitInfo, '$class'})):setPassword(HistoryDbInitInfo, erlang:get({This, historyPassword})),
+        (erlang:get({HistoryDbInitInfo, '$class'})):setSchema(HistoryDbInitInfo, erlang:get({This, historySchema})),
+        (erlang:get({HistoryDbInitInfo, '$class'})):setServer(HistoryDbInitInfo, erlang:get({This, historyServer})),
+        (erlang:get({HistoryDbInitInfo, '$class'})):setPort(HistoryDbInitInfo, erlang:get({This, historyPort})),
+        (erlang:get({HistoryDbInitInfo, '$class'})):setHasRead(HistoryDbInitInfo, true),
+        (erlang:get({HistoryDbInitInfo, '$class'})):write(HistoryDbInitInfo),
         LogDbInitInfo = 'LogDbInitInfo':new(false),
-        (get({LogDbInitInfo, '$class'})):setJdbcDriver(LogDbInitInfo, get({This, logJdbcDriver})),
-        (get({LogDbInitInfo, '$class'})):setName(LogDbInitInfo, get({This, logName})),
-        (get({LogDbInitInfo, '$class'})):setUserName(LogDbInitInfo, get({This, logUserName})),
-        (get({LogDbInitInfo, '$class'})):setPassword(LogDbInitInfo, get({This, logPassword})),
-        (get({LogDbInitInfo, '$class'})):setSchema(LogDbInitInfo, get({This, logSchema})),
-        (get({LogDbInitInfo, '$class'})):setServer(LogDbInitInfo, get({This, logServer})),
-        (get({LogDbInitInfo, '$class'})):setPort(LogDbInitInfo, get({This, logPort})),
-        (get({LogDbInitInfo, '$class'})):setHasRead(LogDbInitInfo, true),
-        (get({LogDbInitInfo, '$class'})):write(LogDbInitInfo),
+        (erlang:get({LogDbInitInfo, '$class'})):setJdbcDriver(LogDbInitInfo, erlang:get({This, logJdbcDriver})),
+        (erlang:get({LogDbInitInfo, '$class'})):setName(LogDbInitInfo, erlang:get({This, logName})),
+        (erlang:get({LogDbInitInfo, '$class'})):setUserName(LogDbInitInfo, erlang:get({This, logUserName})),
+        (erlang:get({LogDbInitInfo, '$class'})):setPassword(LogDbInitInfo, erlang:get({This, logPassword})),
+        (erlang:get({LogDbInitInfo, '$class'})):setSchema(LogDbInitInfo, erlang:get({This, logSchema})),
+        (erlang:get({LogDbInitInfo, '$class'})):setServer(LogDbInitInfo, erlang:get({This, logServer})),
+        (erlang:get({LogDbInitInfo, '$class'})):setPort(LogDbInitInfo, erlang:get({This, logPort})),
+        (erlang:get({LogDbInitInfo, '$class'})):setHasRead(LogDbInitInfo, true),
+        (erlang:get({LogDbInitInfo, '$class'})):write(LogDbInitInfo),
         StaticPagesDbInitInfo = 'StaticPagesDbInitInfo':new(false),
-        (get({StaticPagesDbInitInfo, '$class'})):setJdbcDriver(StaticPagesDbInitInfo, get({This, staticPagesJdbcDriver})),
-        (get({StaticPagesDbInitInfo, '$class'})):setName(StaticPagesDbInitInfo, get({This, staticPagesName})),
-        (get({StaticPagesDbInitInfo, '$class'})):setUserName(StaticPagesDbInitInfo, get({This, staticPagesUserName})),
-        (get({StaticPagesDbInitInfo, '$class'})):setPassword(StaticPagesDbInitInfo, get({This, staticPagesPassword})),
-        (get({StaticPagesDbInitInfo, '$class'})):setSchema(StaticPagesDbInitInfo, get({This, staticPagesSchema})),
-        (get({StaticPagesDbInitInfo, '$class'})):setServer(StaticPagesDbInitInfo, get({This, staticPagesServer})),
-        (get({StaticPagesDbInitInfo, '$class'})):setPort(StaticPagesDbInitInfo, get({This, staticPagesPort})),
-        (get({StaticPagesDbInitInfo, '$class'})):setHasRead(StaticPagesDbInitInfo, true),
-        (get({StaticPagesDbInitInfo, '$class'})):write(StaticPagesDbInitInfo),
+        (erlang:get({StaticPagesDbInitInfo, '$class'})):setJdbcDriver(StaticPagesDbInitInfo, erlang:get({This, staticPagesJdbcDriver})),
+        (erlang:get({StaticPagesDbInitInfo, '$class'})):setName(StaticPagesDbInitInfo, erlang:get({This, staticPagesName})),
+        (erlang:get({StaticPagesDbInitInfo, '$class'})):setUserName(StaticPagesDbInitInfo, erlang:get({This, staticPagesUserName})),
+        (erlang:get({StaticPagesDbInitInfo, '$class'})):setPassword(StaticPagesDbInitInfo, erlang:get({This, staticPagesPassword})),
+        (erlang:get({StaticPagesDbInitInfo, '$class'})):setSchema(StaticPagesDbInitInfo, erlang:get({This, staticPagesSchema})),
+        (erlang:get({StaticPagesDbInitInfo, '$class'})):setServer(StaticPagesDbInitInfo, erlang:get({This, staticPagesServer})),
+        (erlang:get({StaticPagesDbInitInfo, '$class'})):setPort(StaticPagesDbInitInfo, erlang:get({This, staticPagesPort})),
+        (erlang:get({StaticPagesDbInitInfo, '$class'})):setHasRead(StaticPagesDbInitInfo, true),
+        (erlang:get({StaticPagesDbInitInfo, '$class'})):write(StaticPagesDbInitInfo),
         InventoryDbInitInfo = 'InventoryDbInitInfo':new(false),
-        (get({InventoryDbInitInfo, '$class'})):setJdbcDriver(InventoryDbInitInfo, get({This, inventoryJdbcDriver})),
-        (get({InventoryDbInitInfo, '$class'})):setName(InventoryDbInitInfo, get({This, inventoryName})),
-        (get({InventoryDbInitInfo, '$class'})):setUserName(InventoryDbInitInfo, get({This, inventoryUserName})),
-        (get({InventoryDbInitInfo, '$class'})):setPassword(InventoryDbInitInfo, get({This, inventoryPassword})),
-        (get({InventoryDbInitInfo, '$class'})):setSchema(InventoryDbInitInfo, get({This, inventorySchema})),
-        (get({InventoryDbInitInfo, '$class'})):setServer(InventoryDbInitInfo, get({This, inventoryServer})),
-        (get({InventoryDbInitInfo, '$class'})):setPort(InventoryDbInitInfo, get({This, inventoryPort})),
-        (get({InventoryDbInitInfo, '$class'})):setHasRead(InventoryDbInitInfo, true),
-        (get({InventoryDbInitInfo, '$class'})):write(InventoryDbInitInfo),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Created DB connection files", This, "set()").
+        (erlang:get({InventoryDbInitInfo, '$class'})):setJdbcDriver(InventoryDbInitInfo, erlang:get({This, inventoryJdbcDriver})),
+        (erlang:get({InventoryDbInitInfo, '$class'})):setName(InventoryDbInitInfo, erlang:get({This, inventoryName})),
+        (erlang:get({InventoryDbInitInfo, '$class'})):setUserName(InventoryDbInitInfo, erlang:get({This, inventoryUserName})),
+        (erlang:get({InventoryDbInitInfo, '$class'})):setPassword(InventoryDbInitInfo, erlang:get({This, inventoryPassword})),
+        (erlang:get({InventoryDbInitInfo, '$class'})):setSchema(InventoryDbInitInfo, erlang:get({This, inventorySchema})),
+        (erlang:get({InventoryDbInitInfo, '$class'})):setServer(InventoryDbInitInfo, erlang:get({This, inventoryServer})),
+        (erlang:get({InventoryDbInitInfo, '$class'})):setPort(InventoryDbInitInfo, erlang:get({This, inventoryPort})),
+        (erlang:get({InventoryDbInitInfo, '$class'})):setHasRead(InventoryDbInitInfo, true),
+        (erlang:get({InventoryDbInitInfo, '$class'})):write(InventoryDbInitInfo),
+        (fun(Target_N78411) -> (erlang:get({Target_N78411, '$class'})):putF(Target_N78411, "Created DB connection files", This, "set()") end)(erlang:get({This, logUtil})).
 

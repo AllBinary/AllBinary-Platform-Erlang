@@ -26,24 +26,24 @@ init_fields(This) ->
 new(Width, Height) when is_integer(Width), is_integer(Height) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height),
     This.
 
 '$init'(This, Width, Height) when is_integer(Width), is_integer(Height) ->
     init_fields(This),
-        (get({This, '$class'})):setWidth(This, Width),
-        (get({This, '$class'})):setHeight(This, Height).
+        (erlang:get({This, '$class'})):setWidth(This, Width),
+        (erlang:get({This, '$class'})):setHeight(This, Height).
 
 getWidth(This) ->
-        get({This, width}).
+        erlang:get({This, width}).
 
 setWidth(This, Width) when is_integer(Width) ->
-        put({This, width}, Width).
+        erlang:put({This, width}, Width).
 
 getHeight(This) ->
-        get({This, height}).
+        erlang:get({This, height}).
 
 setHeight(This, Height) when is_integer(Height) ->
-        put({This, height}, Height).
+        erlang:put({This, height}, Height).
 

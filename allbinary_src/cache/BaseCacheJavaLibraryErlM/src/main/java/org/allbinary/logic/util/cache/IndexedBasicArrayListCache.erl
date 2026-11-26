@@ -29,16 +29,16 @@
     apply('BaseBasicArrayListCache', Function, Arguments).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, size}, 0),
-    put({This, index}, 0),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, size}, 0),
+    erlang:put({This, index}, 0),
     ok.
 
 
 % throws Exception
 createCache(Size) when is_integer(Size) ->
         IndexedBasicArrayListCache = 'IndexedBasicArrayListCache':new(),
-        (get({IndexedBasicArrayListCache, '$class'})):init(IndexedBasicArrayListCache, Size),
+        (erlang:get({IndexedBasicArrayListCache, '$class'})):init(IndexedBasicArrayListCache, Size),
         IndexedBasicArrayListCache;
 createCache(Argument1) ->
     'BaseBasicArrayListCache':createCache(Argument1).
@@ -46,7 +46,7 @@ createCache(Argument1) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -57,20 +57,20 @@ new() ->
 
 % throws Exception
 init(This, Size) when is_integer(Size) ->
-        case (get({This, size}) < Size) of
+        case (erlang:get({This, size}) < Size) of
             true ->
-            (get({get({This, list}), '$class'})):ensureCapacity(get({This, list}), Size),
+            (fun(Target_N66084) -> (erlang:get({Target_N66084, '$class'})):ensureCapacity(Target_N66084, Size) end)(erlang:get({This, list})),
             lists:foreach(fun(Index) ->
-                (get({This, '$class'})):addDefault(This)
-            end, lists:seq((Size - 1), get({This, size}), -1)),
-            put({This, size}, Size);
+                (erlang:get({This, '$class'})):addDefault(This)
+            end, lists:seq((Size - 1), erlang:get({This, size}), -1)),
+            erlang:put({This, size}, Size);
             false -> ok
         end;
 init(This, Argument1) ->
     'BaseBasicArrayListCache':init(This, Argument1).
 
 getAt(This, Index) when is_integer(Index) ->
-        array:get(Index, get({get({This, list}), objectArray}));
+        array:get(Index, erlang:get({erlang:get({This, list}), objectArray}));
 getAt(This, Argument1) ->
     'BaseBasicArrayListCache':getAt(This, Argument1).
 
@@ -80,11 +80,11 @@ addDefault(This) ->
 
 % throws Exception
 addObject(This, AnyType) ->
-        (get({get({This, list}), '$class'})):add(get({This, list}), AnyType).
+        (fun(Target_N66456) -> (erlang:get({Target_N66456, '$class'})):add(Target_N66456, AnyType) end)(erlang:get({This, list})).
 
 % throws Exception
 add(This, CacheableInterface) ->
-        (get({get({This, list}), '$class'})):add(get({This, list}), CacheableInterface).
+        (fun(Target_N66557) -> (erlang:get({Target_N66557, '$class'})):add(Target_N66557, CacheableInterface) end)(erlang:get({This, list})).
 
 % throws Exception
 addArray(This, CacheableInterfaces) when (is_tuple(CacheableInterfaces) orelse CacheableInterfaces =:= undefined) ->
@@ -93,5 +93,5 @@ addArray(This, Argument1) ->
     'BaseBasicArrayListCache':addArray(This, Argument1).
 
 clear(This) ->
-        put({This, index}, 0).
+        erlang:put({This, index}, 0).
 

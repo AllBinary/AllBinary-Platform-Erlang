@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'SoundStrings':new()),
+    erlang:put({?MODULE, instance}, 'SoundStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'STOP_ALL'}, "stopAll"),
-    put({This, 'CLOSE_ALL'}, "closeAll"),
-    put({This, 'SOUND'}, " Sound: "),
-    put({This, 'INIT_SOUND'}, "Initializing Sound: "),
-    put({This, 'STOPPING_SOUND'}, "Stopping Sound: "),
-    put({This, 'CLOSING_SOUND'}, "Closing Sound: "),
+    erlang:put({This, 'STOP_ALL'}, "stopAll"),
+    erlang:put({This, 'CLOSE_ALL'}, "closeAll"),
+    erlang:put({This, 'SOUND'}, " Sound: "),
+    erlang:put({This, 'INIT_SOUND'}, "Initializing Sound: "),
+    erlang:put({This, 'STOPPING_SOUND'}, "Stopping Sound: "),
+    erlang:put({This, 'CLOSING_SOUND'}, "Closing Sound: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,5 +42,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SoundStrings', instance)).
+        erlang:get(allbinary_java:static_key('SoundStrings', instance)).
 

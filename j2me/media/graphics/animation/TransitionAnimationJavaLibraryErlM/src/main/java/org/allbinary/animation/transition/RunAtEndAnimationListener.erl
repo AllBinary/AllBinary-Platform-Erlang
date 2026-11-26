@@ -27,13 +27,13 @@ init_fields(This) ->
 new(Runnable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Runnable),
     This.
 
 '$init'(This, Runnable) ->
     init_fields(This),
-        put({This, runnable}, Runnable).
+        erlang:put({This, runnable}, Runnable).
 
 onPlatformAnimationStart(This) ->
         ok.

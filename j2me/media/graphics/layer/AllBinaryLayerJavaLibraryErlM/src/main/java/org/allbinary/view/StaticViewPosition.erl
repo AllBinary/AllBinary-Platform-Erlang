@@ -28,7 +28,7 @@ init_fields(This) ->
 new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, X, Y, Z),
     This.
 
@@ -37,11 +37,11 @@ new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         init_fields(This).
 
 getX(This) ->
-        (get({This, '$class'})):getRawX(This).
+        (erlang:get({This, '$class'})):getRawX(This).
 
 getY(This) ->
-        (get({This, '$class'})):getRawY(This).
+        (erlang:get({This, '$class'})):getRawY(This).
 
 getZ(This) ->
-        (get({This, '$class'})):getRawZ(This).
+        (erlang:get({This, '$class'})):getRawZ(This).
 

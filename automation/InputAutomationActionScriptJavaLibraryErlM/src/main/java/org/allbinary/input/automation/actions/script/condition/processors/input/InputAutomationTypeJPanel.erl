@@ -36,28 +36,28 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):initComponents(This).
+        (erlang:get({This, '$class'})):initComponents(This).
 
 getInputAutomationTypeJComboBox(This) ->
-        get({This, inputAutomationTypeJComboBox}).
+        erlang:get({This, inputAutomationTypeJComboBox}).
 
 setInputAutomationTypeJComboBox(This, InputAutomationTypeJComboBox) ->
-        put({This, inputAutomationTypeJComboBox}, InputAutomationTypeJComboBox).
+        erlang:put({This, inputAutomationTypeJComboBox}, InputAutomationTypeJComboBox).
 
 initComponents(This) ->
-        put({This, inputAutomationTypeJComboBox}, 'JComboBox':new()),
-        put({This, jLabel1}, 'JLabel':new()),
-        (get({get({This, inputAutomationTypeJComboBox}), '$class'})):setModel(get({This, inputAutomationTypeJComboBox}), 'DefaultComboBoxModel':new(array:from_list(["DirectX", "DirectX 8", "Low Level", "Java Robot"]))),
-        (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "Input Type:"),
+        erlang:put({This, inputAutomationTypeJComboBox}, 'JComboBox':new()),
+        erlang:put({This, jLabel1}, 'JLabel':new()),
+        (fun(Target_N65977) -> (erlang:get({Target_N65977, '$class'})):setModel(Target_N65977, 'DefaultComboBoxModel':new(array:from_list(["DirectX", "DirectX 8", "Low Level", "Java Robot"]))) end)(erlang:get({This, inputAutomationTypeJComboBox})),
+        (fun(Target_N66059) -> (erlang:get({Target_N66059, '$class'})):setText(Target_N66059, "Input Type:") end)(erlang:get({This, jLabel1})),
         Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66177) -> (get({Target_N66177, '$class'})):addGroup(Target_N66177, (fun(Target_N66229) -> (get({Target_N66229, '$class'})):addComponent(Target_N66229, get({This, inputAutomationTypeJComboBox}), 0, 98, 'Short':'MAX_VALUE'()) end)((fun(Target_N66236) -> (get({Target_N66236, '$class'})):addPreferredGap(Target_N66236, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N66243) -> (get({Target_N66243, '$class'})):addComponent(Target_N66243, get({This, jLabel1})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66367) -> (get({Target_N66367, '$class'})):addGroup(Target_N66367, (fun(Target_N66419) -> (get({Target_N66419, '$class'})):addComponent(Target_N66419, get({This, inputAutomationTypeJComboBox}), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((fun(Target_N66426) -> (get({Target_N66426, '$class'})):addComponent(Target_N66426, get({This, jLabel1})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'BASELINE'}))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
+        (erlang:get({This, '$class'})):setLayout(This, Layout),
+        (erlang:get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66177) -> (erlang:get({Target_N66177, '$class'})):addGroup(Target_N66177, (fun(Target_N66229) -> (erlang:get({Target_N66229, '$class'})):addComponent(Target_N66229, erlang:get({This, inputAutomationTypeJComboBox}), 0, 98, 'Short':'MAX_VALUE'()) end)((fun(Target_N66236) -> (erlang:get({Target_N66236, '$class'})):addPreferredGap(Target_N66236, erlang:get({erlang:get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N66243) -> (erlang:get({Target_N66243, '$class'})):addComponent(Target_N66243, erlang:get({This, jLabel1})) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (erlang:get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66367) -> (erlang:get({Target_N66367, '$class'})):addGroup(Target_N66367, (fun(Target_N66419) -> (erlang:get({Target_N66419, '$class'})):addComponent(Target_N66419, erlang:get({This, inputAutomationTypeJComboBox}), erlang:get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), erlang:get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((fun(Target_N66426) -> (erlang:get({Target_N66426, '$class'})):addComponent(Target_N66426, erlang:get({This, jLabel1})) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'BASELINE'}))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
 

@@ -22,21 +22,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PermissionItemsEntityFactory':new()),
+    erlang:put({?MODULE, instance}, 'PermissionItemsEntityFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PermissionItemsEntityFactory', instance)).
+        erlang:get(allbinary_java:static_key('PermissionItemsEntityFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,9 +51,9 @@ getPermissionItemsEntityInstance() ->
             throw({'$return', 'PermissionItemsEntity':new()})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (fun(Target_N66089) -> (get({Target_N66089, '$class'})):contains(Target_N66089, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66089) -> (erlang:get({Target_N66089, '$class'})):contains(Target_N66089, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "PermissionItemsEntityFactory", get({CommonStrings, 'GET_INSTANCE'}), E);
+                (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), "PermissionItemsEntityFactory", erlang:get({CommonStrings, 'GET_INSTANCE'}), E);
                 false -> ok
             end,
             throw({'$return', undefined})

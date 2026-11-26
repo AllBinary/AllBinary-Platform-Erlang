@@ -28,13 +28,13 @@ init_fields(This) ->
 new(Before, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Before, Name, Value, After),
     This.
 
 '$init'(This, Before, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
-        'HtmlLengthInput':'$init'(This, Before, get({'HtmlInputData':getInstance(), 'PASSWORD'}), Name, Value, After),
+        'HtmlLengthInput':'$init'(This, Before, erlang:get({'HtmlInputData':getInstance(), 'PASSWORD'}), Name, Value, After),
         init_fields(This),
-        (get({This, '$class'})):setSize(This, 32),
-        (get({This, '$class'})):setMaxLength(This, 128).
+        (erlang:get({This, '$class'})):setSize(This, 32),
+        (erlang:get({This, '$class'})):setMaxLength(This, 128).
 

@@ -36,7 +36,7 @@
     apply('CommandForm', Function, Arguments).
 
 init_fields(This) ->
-    put({This, meUtil}, 'MIDPUtil':getInstance()),
+    erlang:put({This, meUtil}, 'MIDPUtil':getInstance()),
     allbinary_java:init_field(This, areChoices, false),
     ok.
 
@@ -44,59 +44,59 @@ init_fields(This) ->
 new(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
         'CommandForm':'$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):update(This),
-        (get({This, '$class'})):initCommands(This, CommandListener).
+        (fun(Target_N66106) -> (erlang:get({Target_N66106, '$class'})):putF(Target_N66106, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):update(This),
+        (erlang:get({This, '$class'})):initCommands(This, CommandListener).
 
 initCommands(This, CmdListener) ->
         GameCommandsFactory = 'GameCommandsFactory':getInstance(),
-        (get({This, '$class'})):removeAllCommands(This),
-        (get({This, '$class'})):addCommand(This, get({GameCommandsFactory, 'LOAD_FILE'})),
-        (get({This, '$class'})):addCommand(This, get({GameCommandsFactory, 'DELETE_FILE'})),
-        (get({This, '$class'})):addCommand(This, get({GameCommandsFactory, 'CLOSE_AND_SHOW_GAME_CANVAS'})),
-        (get({This, '$class'})):setCommandListener(This, CmdListener).
+        (erlang:get({This, '$class'})):removeAllCommands(This),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({GameCommandsFactory, 'LOAD_FILE'})),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({GameCommandsFactory, 'DELETE_FILE'})),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({GameCommandsFactory, 'CLOSE_AND_SHOW_GAME_CANVAS'})),
+        (erlang:get({This, '$class'})):setCommandListener(This, CmdListener).
 
 % throws Exception
 update(This) ->
-        List = (fun(Target_N66617) -> (get({Target_N66617, '$class'})):getIds(Target_N66617) end)('GamePersistanceSingleton':getInstance()),
-        (get({This, '$class'})):deleteAll(This),
-        case ((get({List, '$class'})):size(List) > 0) of
+        List = (fun(Target_N66617) -> (erlang:get({Target_N66617, '$class'})):getIds(Target_N66617) end)('GamePersistanceSingleton':getInstance()),
+        (erlang:get({This, '$class'})):deleteAll(This),
+        case ((erlang:get({List, '$class'})):size(List) > 0) of
             true ->
-            (get({This, '$class'})):add(This, List, "Select A Saved Game", get(allbinary_java:static_key('Choice', 'EXCLUSIVE'))),
-            put({This, areChoices}, true);
+            (erlang:get({This, '$class'})):add(This, List, "Select A Saved Game", erlang:get(allbinary_java:static_key('Choice', 'EXCLUSIVE'))),
+            erlang:put({This, areChoices}, true);
             false ->
-            (get({get({This, meUtil}), '$class'})):appendItem(get({This, meUtil}), This, 'StringItem':new("No Saved Games", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Item', 'PLAIN')))),
-            put({This, areChoices}, false)
+            (fun(Target_N66708) -> (erlang:get({Target_N66708, '$class'})):appendItem(Target_N66708, This, 'StringItem':new("No Saved Games", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Item', 'PLAIN')))) end)(erlang:get({This, meUtil})),
+            erlang:put({This, areChoices}, false)
         end,
         'CommandForm':update(This).
 
 add(This, List, Name, Option) when (is_list(Name) orelse Name =:= undefined), is_integer(Option) ->
-        ChoiceGroup = (get({This, '$class'})):getChoiceGroup(This, List, Name, Option),
-        case ((get({List, '$class'})):size(List) > 0) of
+        ChoiceGroup = (erlang:get({This, '$class'})):getChoiceGroup(This, List, Name, Option),
+        case ((erlang:get({List, '$class'})):size(List) > 0) of
             true ->
-            (get({ChoiceGroup, '$class'})):setSelectedIndex(ChoiceGroup, 0, true);
+            (erlang:get({ChoiceGroup, '$class'})):setSelectedIndex(ChoiceGroup, 0, true);
             false -> ok
         end,
-        (get({get({This, meUtil}), '$class'})):appendItem(get({This, meUtil}), This, ChoiceGroup);
+        (fun(Target_N67094) -> (erlang:get({Target_N67094, '$class'})):appendItem(Target_N67094, This, ChoiceGroup) end)(erlang:get({This, meUtil}));
 add(This, Argument1, Argument2, Argument3) ->
     'CommandForm':add(This, Argument1, Argument2, Argument3).
 
 getChoiceGroup(This, List, Name, Option) when (is_list(Name) orelse Name =:= undefined), is_integer(Option) ->
         METHOD_NAME = "getChoiceGroup",
         ADDING_CHOICE = "Adding Choice: ",
-        ChoiceGroup = 'ChoiceGroup':new(Name, Option, (fun(Target_N67347) -> (get({Target_N67347, '$class'})):getArrayInstance(Target_N67347) end)('StringUtil':getInstance()), get(allbinary_java:static_key('NullImage', 'NULL_IMAGE_ARRAY'))),
-        Size = (get({List, '$class'})):size(List),
+        ChoiceGroup = 'ChoiceGroup':new(Name, Option, (fun(Target_N67347) -> (erlang:get({Target_N67347, '$class'})):getArrayInstance(Target_N67347) end)('StringUtil':getInstance()), erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE_ARRAY'))),
+        Size = (erlang:get({List, '$class'})):size(List),
         lists:foreach(fun(Index) ->
-            AnyType = array:get(Index, get({List, objectArray})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67537) -> (get({Target_N67537, '$class'})):toString(Target_N67537) end)((fun(Target_N67544) -> (get({Target_N67544, '$class'})):append(Target_N67544, (get({AnyType, '$class'})):toString(AnyType)) end)((fun(Target_N67551) -> (get({Target_N67551, '$class'})):append(Target_N67551, ADDING_CHOICE) end)('StringMaker':new()))), This, METHOD_NAME),
-            (get({ChoiceGroup, '$class'})):append(ChoiceGroup, (get({AnyType, '$class'})):toString(AnyType), get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')))
+            AnyType = array:get(Index, erlang:get({List, objectArray})),
+            (fun(Target_N67517) -> (erlang:get({Target_N67517, '$class'})):putF(Target_N67517, (fun(Target_N67537) -> (erlang:get({Target_N67537, '$class'})):toString(Target_N67537) end)((fun(Target_N67544) -> (erlang:get({Target_N67544, '$class'})):append(Target_N67544, (erlang:get({AnyType, '$class'})):toString(AnyType)) end)((fun(Target_N67551) -> (erlang:get({Target_N67551, '$class'})):append(Target_N67551, ADDING_CHOICE) end)('StringMaker':new()))), This, METHOD_NAME) end)(erlang:get({This, logUtil})),
+            (erlang:get({ChoiceGroup, '$class'})):append(ChoiceGroup, (erlang:get({AnyType, '$class'})):toString(AnyType), erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')))
         end, lists:seq(0, Size - 1)),
         ChoiceGroup;
 getChoiceGroup(This, Argument1, Argument2, Argument3) ->
@@ -104,10 +104,10 @@ getChoiceGroup(This, Argument1, Argument2, Argument3) ->
 
 getSelectedId(This) ->
         try
-        case get({This, areChoices}) of
+        case erlang:get({This, areChoices}) of
             true ->
-            ChoiceGroup = (get({This, '$class'})):get(This, 0),
-            throw({'$return', (get({ChoiceGroup, '$class'})):getSelectedIndex(ChoiceGroup)});
+            ChoiceGroup = (erlang:get({This, '$class'})):get(This, 0),
+            throw({'$return', (erlang:get({ChoiceGroup, '$class'})):getSelectedIndex(ChoiceGroup)});
             false ->
             throw({'$return', (-1)})
         end
@@ -115,10 +115,10 @@ getSelectedId(This) ->
 
 getSelectedText(This) ->
         try
-        case get({This, areChoices}) of
+        case erlang:get({This, areChoices}) of
             true ->
-            ChoiceGroup = (get({This, '$class'})):get(This, 0),
-            Value = (fun(Target_N68124) -> (get({Target_N68124, '$class'})):intValue(Target_N68124) end)(allbinary_java:to_string((get({ChoiceGroup, '$class'})):getString(ChoiceGroup, (get({ChoiceGroup, '$class'})):getSelectedIndex(ChoiceGroup)))),
+            ChoiceGroup = (erlang:get({This, '$class'})):get(This, 0),
+            Value = (fun(Target_N68124) -> (erlang:get({Target_N68124, '$class'})):intValue(Target_N68124) end)(allbinary_java:to_string((erlang:get({ChoiceGroup, '$class'})):getString(ChoiceGroup, (erlang:get({ChoiceGroup, '$class'})):getSelectedIndex(ChoiceGroup)))),
             throw({'$return', Value});
             false ->
             throw({'$return', (-1)})

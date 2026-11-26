@@ -30,43 +30,43 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, velocityInterface, undefined),
-    put({This, index}, 0),
+    erlang:put({This, index}, 0),
     ok.
 
 
 new(OwnerLayerInterface, GameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, OwnerLayerInterface, GameInput) ->
         'BasicAI':'$init'(This, OwnerLayerInterface, GameInput),
         init_fields(This),
-        VelocityInterfaceCompositeInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        put({This, velocityInterface}, (get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface)),
-        (fun(Target_N66005) -> (get({Target_N66005, '$class'})):setint(Target_N66005, 0) end)((get({get({This, velocityInterface}), '$class'})):getVelocityYBasicDecimalP(get({This, velocityInterface}))).
+        VelocityInterfaceCompositeInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        erlang:put({This, velocityInterface}, (erlang:get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface)),
+        (fun(Target_N66005) -> (erlang:get({Target_N66005, '$class'})):setint(Target_N66005, 0) end)((fun(Target_N66012) -> (erlang:get({Target_N66012, '$class'})):getVelocityYBasicDecimalP(Target_N66012) end)(erlang:get({This, velocityInterface}))).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        Y = ((fun(Target_N66146) -> (get({Target_N66146, '$class'})):getHeight(Target_N66146) end)((get({This, '$class'})):getOwnerLayerInterface(This)) * 270),
-        case (get({This, index}) < 5) of
+        Y = ((fun(Target_N66146) -> (erlang:get({Target_N66146, '$class'})):getHeight(Target_N66146) end)((erlang:get({This, '$class'})):getOwnerLayerInterface(This)) * 270),
+        case (erlang:get({This, index}) < 5) of
             true ->
-            put({local, basicDecimal}, (get({get({This, velocityInterface}), '$class'})):getVelocityYBasicDecimalP(get({This, velocityInterface}))),
-            (get({get({local, basicDecimal}), '$class'})):setint(get({local, basicDecimal}), 0),
-            (get({get({local, basicDecimal}), '$class'})):addint(get({local, basicDecimal}), Y),
-            put({This, index}, get({This, index}) + 1);
+            erlang:put({local, ?MODULE, 'N66116', basicDecimal}, (fun(Target_N66451) -> (erlang:get({Target_N66451, '$class'})):getVelocityYBasicDecimalP(Target_N66451) end)(erlang:get({This, velocityInterface}))),
+            (fun(Target_N66489) -> (erlang:get({Target_N66489, '$class'})):setint(Target_N66489, 0) end)(erlang:get({local, ?MODULE, 'N66116', basicDecimal})),
+            (fun(Target_N66516) -> (erlang:get({Target_N66516, '$class'})):addint(Target_N66516, Y) end)(erlang:get({local, ?MODULE, 'N66116', basicDecimal})),
+            erlang:put({This, index}, erlang:get({This, index}) + 1);
             false ->
-            case (get({This, index}) < 10) of
+            case (erlang:get({This, index}) < 10) of
             true ->
-            put({local, basicDecimal}, (get({get({This, velocityInterface}), '$class'})):getVelocityYBasicDecimalP(get({This, velocityInterface}))),
-            (get({get({local, basicDecimal}), '$class'})):setint(get({local, basicDecimal}), 0),
-            (get({get({local, basicDecimal}), '$class'})):subtractint(get({local, basicDecimal}), Y),
-            put({This, index}, get({This, index}) + 1);
+            erlang:put({local, ?MODULE, 'N66116', basicDecimal}, (fun(Target_N66312) -> (erlang:get({Target_N66312, '$class'})):getVelocityYBasicDecimalP(Target_N66312) end)(erlang:get({This, velocityInterface}))),
+            (fun(Target_N66350) -> (erlang:get({Target_N66350, '$class'})):setint(Target_N66350, 0) end)(erlang:get({local, ?MODULE, 'N66116', basicDecimal})),
+            (fun(Target_N66377) -> (erlang:get({Target_N66377, '$class'})):subtractint(Target_N66377, Y) end)(erlang:get({local, ?MODULE, 'N66116', basicDecimal})),
+            erlang:put({This, index}, erlang:get({This, index}) + 1);
             false ->
-            put({This, index}, 0),
-            (get({This, '$class'})):processAI(This, AllBinaryLayerManager)
+            erlang:put({This, index}, 0),
+            (erlang:get({This, '$class'})):processAI(This, AllBinaryLayerManager)
         end
         end.
 

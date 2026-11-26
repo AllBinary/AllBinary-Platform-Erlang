@@ -41,24 +41,24 @@
     apply('TrueTypeFontUtilBase', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'TrueTypeFontUtil':new()),
+    erlang:put({?MODULE, instance}, 'TrueTypeFontUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, preResourceImageUtil}, 'PreResourceImageUtil':getInstance()),
-    put({This, realFontSize}, 18),
-    put({This, fontImage}, get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, preResourceImageUtil}, 'PreResourceImageUtil':getInstance()),
+    erlang:put({This, realFontSize}, 18),
+    erlang:put({This, fontImage}, erlang:get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TrueTypeFontUtil', instance)).
+        erlang:get(allbinary_java:static_key('TrueTypeFontUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -68,145 +68,145 @@ new() ->
 
 saveFontAtlasAsFile(This) ->
         try
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            File = (fun(Target_N66495) -> (get({Target_N66495, '$class'})):getFilesDir(Target_N66495) end)((fun(Target_N66502) -> (get({Target_N66502, '$class'})):getContext(Target_N66502) end)('ResourceUtil':getInstance())),
-            Path = ((get({File, '$class'})):getAbsolutePath(File) + get({'CanvasStrings':getInstance(), 'FONT_ATLAS'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Path, This, get({get({local, commonStrings}), 'CONSTRUCTOR'})),
+            erlang:put({local, ?MODULE, 'N66411', commonStrings}, 'CommonStrings':getInstance()),
+            File = (fun(Target_N66495) -> (erlang:get({Target_N66495, '$class'})):getFilesDir(Target_N66495) end)((fun(Target_N66502) -> (erlang:get({Target_N66502, '$class'})):getContext(Target_N66502) end)('ResourceUtil':getInstance())),
+            Path = ((erlang:get({File, '$class'})):getAbsolutePath(File) + erlang:get({'CanvasStrings':getInstance(), 'FONT_ATLAS'})),
+            (fun(Target_N66625) -> (erlang:get({Target_N66625, '$class'})):putF(Target_N66625, Path, This, erlang:get({erlang:get({local, ?MODULE, 'N66411', commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
             Fos = 'FileOutputStream':new(Path),
-            Bitmap = (fun(Target_N66750) -> (get({Target_N66750, '$class'})):getBitmap(Target_N66750) end)(((get({get({get({This, fontImage}), openGLBitmap}), '$class'})):getImage(get({get({This, fontImage}), openGLBitmap})))),
-            (get({Bitmap, '$class'})):compress(Bitmap, get({get(allbinary_java:static_key('Bitmap', 'CompressFormat')), 'PNG'}), 100, Fos)
+            Bitmap = (fun(Target_N66750) -> (erlang:get({Target_N66750, '$class'})):getBitmap(Target_N66750) end)(((fun(Target_N66763) -> (erlang:get({Target_N66763, '$class'})):getImage(Target_N66763) end)(erlang:get({erlang:get({This, fontImage}), openGLBitmap})))),
+            (erlang:get({Bitmap, '$class'})):compress(Bitmap, erlang:get({erlang:get(allbinary_java:static_key('Bitmap', 'CompressFormat')), 'PNG'}), 100, Fos)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            'PreLogUtil':putOE(get({get({local, commonStrings}), 'EXCEPTION'}), This, get({get({local, commonStrings}), 'EXCEPTION'}), E)
+            erlang:put({local, ?MODULE, 'N66411', commonStrings}, 'CommonStrings':getInstance()),
+            'PreLogUtil':putOE(erlang:get({erlang:get({local, ?MODULE, 'N66411', commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({local, ?MODULE, 'N66411', commonStrings}), 'EXCEPTION'}), E)
         end.
 
 getFontBitmapGL(This, Gl, Filename, CellSize, BasicColor) when (is_list(Filename) orelse Filename =:= undefined), is_integer(CellSize) ->
         try
-        case (get({This, fontImage}) =:= get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))) of
+        case (erlang:get({This, fontImage}) =:= erlang:get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))) of
             true ->
-            CellsPerRow2 = (get({This, 'CELLS_PER_ROW'}) * 2),
-            CellsPerRow3 = (get({This, 'CELLS_PER_ROW'}) * 3),
-            CellsPerRow4 = (get({This, 'CELLS_PER_ROW'}) * 4),
-            CellsPerRow5 = (get({This, 'CELLS_PER_ROW'}) * 5),
-            CellsPerRow6 = (get({This, 'CELLS_PER_ROW'}) * 6),
-            CellsPerRow7 = (get({This, 'CELLS_PER_ROW'}) * 7),
-            Typeface = get(allbinary_java:static_key('Typeface', 'DEFAULT')),
-            TextureSize = (get({This, '$class'})):getAsTextureSize(This, (get({This, 'CELLS_PER_ROW'}) * CellSize)),
-            Bitmap = 'Bitmap':createBitmap(TextureSize, TextureSize, get({get(allbinary_java:static_key('Bitmap', 'Config')), 'ARGB_8888'})),
+            CellsPerRow2 = (erlang:get({This, 'CELLS_PER_ROW'}) * 2),
+            CellsPerRow3 = (erlang:get({This, 'CELLS_PER_ROW'}) * 3),
+            CellsPerRow4 = (erlang:get({This, 'CELLS_PER_ROW'}) * 4),
+            CellsPerRow5 = (erlang:get({This, 'CELLS_PER_ROW'}) * 5),
+            CellsPerRow6 = (erlang:get({This, 'CELLS_PER_ROW'}) * 6),
+            CellsPerRow7 = (erlang:get({This, 'CELLS_PER_ROW'}) * 7),
+            Typeface = erlang:get(allbinary_java:static_key('Typeface', 'DEFAULT')),
+            TextureSize = (erlang:get({This, '$class'})):getAsTextureSize(This, (erlang:get({This, 'CELLS_PER_ROW'}) * CellSize)),
+            Bitmap = 'Bitmap':createBitmap(TextureSize, TextureSize, erlang:get({erlang:get(allbinary_java:static_key('Bitmap', 'Config')), 'ARGB_8888'})),
             Canvas = 'Canvas':new(Bitmap),
             Paint = 'Paint':new(),
-            (get({Paint, '$class'})):setTypeface(Paint, Typeface),
-            (get({Paint, '$class'})):setTextSize(Paint, float(get({This, realFontSize}))),
-            (get({Paint, '$class'})):setAlpha(Paint, trunc(get({BasicColor, alpha}))),
-            (get({Paint, '$class'})):setColor(Paint, (get({BasicColor, '$class'})):intValue(BasicColor)),
-            put({local, biggestHeight}, 0),
+            (erlang:get({Paint, '$class'})):setTypeface(Paint, Typeface),
+            (erlang:get({Paint, '$class'})):setTextSize(Paint, float(erlang:get({This, realFontSize}))),
+            (erlang:get({Paint, '$class'})):setAlpha(Paint, trunc(erlang:get({BasicColor, alpha}))),
+            (erlang:get({Paint, '$class'})):setColor(Paint, (erlang:get({BasicColor, '$class'})):intValue(BasicColor)),
+            erlang:put({local, ?MODULE, 'N67047', biggestHeight}, 0),
             Bounds = 'Rect':new(),
-            put({local, x}, 0),
-            put({local, y}, 0),
+            erlang:put({local, ?MODULE, 'N67047', x}, 0),
+            erlang:put({local, ?MODULE, 'N67047', y}, 0),
             lists:foreach(fun(Index) ->
-                put({This, characterArray}, array:set(0, (get({get({This, pattern}), '$class'})):charAt(get({This, pattern}), Index), get({This, characterArray}))),
-                (get({Paint, '$class'})):getTextBounds(Paint, get({This, characterArray}), 0, 1, Bounds),
-                put({This, '_characterWidth'}, array:set(Index, get({Bounds, right}), get({This, '_characterWidth'}))),
-                case ((get({Bounds, bottom}) - get({Bounds, top})) > get({local, biggestHeight})) of
+                erlang:put({This, characterArray}, array:set(0, (fun(Target_N68059) -> (erlang:get({Target_N68059, '$class'})):charAt(Target_N68059, Index) end)(erlang:get({This, pattern})), erlang:get({This, characterArray}))),
+                (erlang:get({Paint, '$class'})):getTextBounds(Paint, erlang:get({This, characterArray}), 0, 1, Bounds),
+                erlang:put({This, '_characterWidth'}, array:set(Index, erlang:get({Bounds, right}), erlang:get({This, '_characterWidth'}))),
+                case ((erlang:get({Bounds, bottom}) - erlang:get({Bounds, top})) > erlang:get({local, ?MODULE, 'N67047', biggestHeight})) of
                     true ->
-                    put({local, biggestHeight}, (get({Bounds, bottom}) - get({Bounds, top})));
+                    erlang:put({local, ?MODULE, 'N67047', biggestHeight}, (erlang:get({Bounds, bottom}) - erlang:get({Bounds, top})));
                     false -> ok
                 end,
-                put({local, x}, (((Index rem get({This, 'CELLS_PER_ROW'}))) * CellSize)),
-                put({local, x}, (get({local, x}) + ((CellSize bsr 1)))),
-                put({local, x}, (get({local, x}) - ((array:get(Index, get({This, '_characterWidth'})) bsr 1)))),
-                put({local, y}, 0),
-                case (Index >= get({This, 'CELLS_PER_ROW'})) of
+                erlang:put({local, ?MODULE, 'N67047', x}, (((Index rem erlang:get({This, 'CELLS_PER_ROW'}))) * CellSize)),
+                erlang:put({local, ?MODULE, 'N67047', x}, (erlang:get({local, ?MODULE, 'N67047', x}) + ((CellSize bsr 1)))),
+                erlang:put({local, ?MODULE, 'N67047', x}, (erlang:get({local, ?MODULE, 'N67047', x}) - ((array:get(Index, erlang:get({This, '_characterWidth'})) bsr 1)))),
+                erlang:put({local, ?MODULE, 'N67047', y}, 0),
+                case (Index >= erlang:get({This, 'CELLS_PER_ROW'})) of
                     true ->
-                    put({local, y}, (get({local, y}) + CellSize));
+                    erlang:put({local, ?MODULE, 'N67047', y}, (erlang:get({local, ?MODULE, 'N67047', y}) + CellSize));
                     false -> ok
                 end,
                 case (Index >= CellsPerRow2) of
                     true ->
-                    put({local, y}, (get({local, y}) + CellSize));
+                    erlang:put({local, ?MODULE, 'N67047', y}, (erlang:get({local, ?MODULE, 'N67047', y}) + CellSize));
                     false -> ok
                 end,
                 case (Index >= CellsPerRow3) of
                     true ->
-                    put({local, y}, (get({local, y}) + CellSize));
+                    erlang:put({local, ?MODULE, 'N67047', y}, (erlang:get({local, ?MODULE, 'N67047', y}) + CellSize));
                     false -> ok
                 end,
                 case (Index >= CellsPerRow4) of
                     true ->
-                    put({local, y}, (get({local, y}) + CellSize));
+                    erlang:put({local, ?MODULE, 'N67047', y}, (erlang:get({local, ?MODULE, 'N67047', y}) + CellSize));
                     false -> ok
                 end,
                 case (Index >= CellsPerRow5) of
                     true ->
-                    put({local, y}, (get({local, y}) + CellSize));
+                    erlang:put({local, ?MODULE, 'N67047', y}, (erlang:get({local, ?MODULE, 'N67047', y}) + CellSize));
                     false -> ok
                 end,
                 case (Index >= CellsPerRow6) of
                     true ->
-                    put({local, y}, (get({local, y}) + CellSize));
+                    erlang:put({local, ?MODULE, 'N67047', y}, (erlang:get({local, ?MODULE, 'N67047', y}) + CellSize));
                     false -> ok
                 end,
                 case (Index >= CellsPerRow7) of
                     true ->
-                    put({local, y}, (get({local, y}) + CellSize));
+                    erlang:put({local, ?MODULE, 'N67047', y}, (erlang:get({local, ?MODULE, 'N67047', y}) + CellSize));
                     false -> ok
                 end,
-                put({local, y}, (get({local, y}) + CellSize)),
-                put({local, y}, (get({local, y}) - ((CellSize bsr 2)))),
-                (get({Canvas, '$class'})):drawText(Canvas, get({This, characterArray}), 0, 1, (float(get({local, x})) - 3.0), (float(get({local, y})) - 6.0), Paint)
-            end, lists:seq(0, get({This, size}) - 1)),
-            (get({Canvas, '$class'})):save(Canvas),
+                erlang:put({local, ?MODULE, 'N67047', y}, (erlang:get({local, ?MODULE, 'N67047', y}) + CellSize)),
+                erlang:put({local, ?MODULE, 'N67047', y}, (erlang:get({local, ?MODULE, 'N67047', y}) - ((CellSize bsr 2)))),
+                (erlang:get({Canvas, '$class'})):drawText(Canvas, erlang:get({This, characterArray}), 0, 1, (float(erlang:get({local, ?MODULE, 'N67047', x})) - 3.0), (float(erlang:get({local, ?MODULE, 'N67047', y})) - 6.0), Paint)
+            end, lists:seq(0, erlang:get({This, size}) - 1)),
+            (erlang:get({Canvas, '$class'})):save(Canvas),
             Image = 'AndroidImmutableImage':create(Bitmap),
-            put({This, fontImage}, (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), Image)),
-            throw({'$return', get({This, fontImage})});
+            erlang:put({This, fontImage}, (fun(Target_N69210) -> (erlang:get({Target_N69210, '$class'})):encapsulate(Target_N69210, Image) end)(erlang:get({This, preResourceImageUtil}))),
+            throw({'$return', erlang:get({This, fontImage})});
             false ->
-            throw({'$return', get({This, fontImage})})
+            throw({'$return', erlang:get({This, fontImage})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getFontBitmapGL(This, Argument1, Argument2, Argument3, Argument4) ->
     'TrueTypeFontUtilBase':getFontBitmapGL(This, Argument1, Argument2, Argument3, Argument4).
 
 getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename =:= undefined), is_integer(FontSize) ->
-        Typeface = get(allbinary_java:static_key('Typeface', 'DEFAULT')),
+        Typeface = erlang:get(allbinary_java:static_key('Typeface', 'DEFAULT')),
         Paint = 'Paint':new(),
-        (get({Paint, '$class'})):setTypeface(Paint, Typeface),
-        (get({Paint, '$class'})):setTextSize(Paint, float(FontSize)),
-        (get({Paint, '$class'})):setARGB(Paint, 255, 255, 255, 255),
+        (erlang:get({Paint, '$class'})):setTypeface(Paint, Typeface),
+        (erlang:get({Paint, '$class'})):setTextSize(Paint, float(FontSize)),
+        (erlang:get({Paint, '$class'})):setARGB(Paint, 255, 255, 255, 255),
         Bounds = 'Rect':new(),
         lists:foreach(fun(Index) ->
-            put({This, characterArray}, array:set(0, (get({get({This, pattern}), '$class'})):charAt(get({This, pattern}), Index), get({This, characterArray}))),
-            (get({Paint, '$class'})):getTextBounds(Paint, get({This, characterArray}), 0, 1, Bounds),
-            case (Index < get({This, lastCapIndex})) of
+            erlang:put({This, characterArray}, array:set(0, (fun(Target_N69687) -> (erlang:get({Target_N69687, '$class'})):charAt(Target_N69687, Index) end)(erlang:get({This, pattern})), erlang:get({This, characterArray}))),
+            (erlang:get({Paint, '$class'})):getTextBounds(Paint, erlang:get({This, characterArray}), 0, 1, Bounds),
+            case (Index < erlang:get({This, lastCapIndex})) of
                 true ->
-                case (array:get(0, get({This, characterArray})) =:= $1) of
+                case (array:get(0, erlang:get({This, characterArray})) =:= $1) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 3), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) + 3), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case (((((((array:get(0, get({This, characterArray})) =:= $J) orelse (array:get(0, get({This, characterArray})) =:= $V)) orelse (array:get(0, get({This, characterArray})) =:= $2)) orelse (array:get(0, get({This, characterArray})) =:= $9)) orelse (array:get(0, get({This, characterArray})) =:= $I)) orelse (array:get(0, get({This, characterArray})) =:= $N)) orelse (array:get(0, get({This, characterArray})) =:= $U)) of
+                    case (((((((array:get(0, erlang:get({This, characterArray})) =:= $J) orelse (array:get(0, erlang:get({This, characterArray})) =:= $V)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $2)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $9)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $I)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $N)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $U)) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 1), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) + 1), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case ((((array:get(0, get({This, characterArray})) =:= $4) orelse (array:get(0, get({This, characterArray})) =:= $C)) orelse (array:get(0, get({This, characterArray})) =:= $E)) orelse (array:get(0, get({This, characterArray})) =:= $O)) of
+                    case ((((array:get(0, erlang:get({This, characterArray})) =:= $4) orelse (array:get(0, erlang:get({This, characterArray})) =:= $C)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $E)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $O)) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 2), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) - 2), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case ((((((array:get(0, get({This, characterArray})) =:= $B) orelse (array:get(0, get({This, characterArray})) =:= $D)) orelse (array:get(0, get({This, characterArray})) =:= $G)) orelse (array:get(0, get({This, characterArray})) =:= $H)) orelse (array:get(0, get({This, characterArray})) =:= $T)) orelse (array:get(0, get({This, characterArray})) =:= $W)) of
+                    case ((((((array:get(0, erlang:get({This, characterArray})) =:= $B) orelse (array:get(0, erlang:get({This, characterArray})) =:= $D)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $G)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $H)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $T)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $W)) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 3), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) - 3), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case (((array:get(0, get({This, characterArray})) =:= $A) orelse (array:get(0, get({This, characterArray})) =:= $Q)) orelse (array:get(0, get({This, characterArray})) =:= $R)) of
+                    case (((array:get(0, erlang:get({This, characterArray})) =:= $A) orelse (array:get(0, erlang:get({This, characterArray})) =:= $Q)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $R)) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 5), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) - 5), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case (array:get(0, get({This, characterArray})) =:= $M) of
+                    case (array:get(0, erlang:get({This, characterArray})) =:= $M) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 6), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) - 6), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case (array:get(0, get({This, characterArray})) =:= $m) of
+                    case (array:get(0, erlang:get({This, characterArray})) =:= $m) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 8), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) - 8), erlang:get({This, '_characterWidth'})));
                     false ->
-                    put({This, '_characterWidth'}, array:set(Index, get({Bounds, right}), get({This, '_characterWidth'})))
+                    erlang:put({This, '_characterWidth'}, array:set(Index, erlang:get({Bounds, right}), erlang:get({This, '_characterWidth'})))
                 end
                 end
                 end
@@ -215,35 +215,35 @@ getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename 
                 end
                 end;
                 false ->
-                case (array:get(0, get({This, characterArray})) =:= $\s) of
+                case (array:get(0, erlang:get({This, characterArray})) =:= $\s) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 10), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) + 10), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case ((((((array:get(0, get({This, characterArray})) =:= $l) orelse (array:get(0, get({This, characterArray})) =:= $i)) orelse (array:get(0, get({This, characterArray})) =:= $j)) orelse (array:get(0, get({This, characterArray})) =:= $.)) orelse (array:get(0, get({This, characterArray})) =:= $!)) orelse (array:get(0, get({This, characterArray})) =:= $|)) of
+                    case ((((((array:get(0, erlang:get({This, characterArray})) =:= $l) orelse (array:get(0, erlang:get({This, characterArray})) =:= $i)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $j)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $.)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $!)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $|)) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 6), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) + 6), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case ((((array:get(0, get({This, characterArray})) =:= $f) orelse (array:get(0, get({This, characterArray})) =:= $t)) orelse (array:get(0, get({This, characterArray})) =:= $u)) orelse (array:get(0, get({This, characterArray})) =:= $v)) of
+                    case ((((array:get(0, erlang:get({This, characterArray})) =:= $f) orelse (array:get(0, erlang:get({This, characterArray})) =:= $t)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $u)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $v)) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 1), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) + 1), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case (array:get(0, get({This, characterArray})) =:= $r) of
+                    case (array:get(0, erlang:get({This, characterArray})) =:= $r) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 2), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) + 2), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case ((((array:get(0, get({This, characterArray})) =:= $a) orelse (array:get(0, get({This, characterArray})) =:= $b)) orelse (array:get(0, get({This, characterArray})) =:= $g)) orelse (array:get(0, get({This, characterArray})) =:= $u)) of
+                    case ((((array:get(0, erlang:get({This, characterArray})) =:= $a) orelse (array:get(0, erlang:get({This, characterArray})) =:= $b)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $g)) orelse (array:get(0, erlang:get({This, characterArray})) =:= $u)) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 1), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) - 1), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case ((array:get(0, get({This, characterArray})) =:= $o) orelse (array:get(0, get({This, characterArray})) =:= $e)) of
+                    case ((array:get(0, erlang:get({This, characterArray})) =:= $o) orelse (array:get(0, erlang:get({This, characterArray})) =:= $e)) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 2), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) - 2), erlang:get({This, '_characterWidth'})));
                     false ->
-                    case (array:get(0, get({This, characterArray})) =:= $m) of
+                    case (array:get(0, erlang:get({This, characterArray})) =:= $m) of
                     true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 7), get({This, '_characterWidth'})));
+                    erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, right}) - 7), erlang:get({This, '_characterWidth'})));
                     false ->
-                    put({This, '_characterWidth'}, array:set(Index, get({Bounds, right}), get({This, '_characterWidth'})))
+                    erlang:put({This, '_characterWidth'}, array:set(Index, erlang:get({Bounds, right}), erlang:get({This, '_characterWidth'})))
                 end
                 end
                 end
@@ -252,9 +252,9 @@ getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename 
                 end
                 end
             end
-        end, lists:seq(0, get({This, size}) - 1)),
-        put({This, '_characterWidth'}, array:set(0, (((FontSize bsr 1)) - 2), get({This, '_characterWidth'}))),
-        get({This, '_characterWidth'});
+        end, lists:seq(0, erlang:get({This, size}) - 1)),
+        erlang:put({This, '_characterWidth'}, array:set(0, (((FontSize bsr 1)) - 2), erlang:get({This, '_characterWidth'}))),
+        erlang:get({This, '_characterWidth'});
 getFontWidths(This, Argument1, Argument2) ->
     'TrueTypeFontUtilBase':getFontWidths(This, Argument1, Argument2).
 

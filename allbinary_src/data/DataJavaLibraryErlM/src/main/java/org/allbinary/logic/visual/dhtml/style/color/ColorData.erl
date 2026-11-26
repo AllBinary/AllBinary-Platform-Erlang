@@ -18,21 +18,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ColorData':new()),
+    erlang:put({?MODULE, instance}, 'ColorData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "COLOR_NAME"),
+    erlang:put({This, 'NAME'}, "COLOR_NAME"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ColorData', instance)).
+        erlang:get(allbinary_java:static_key('ColorData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

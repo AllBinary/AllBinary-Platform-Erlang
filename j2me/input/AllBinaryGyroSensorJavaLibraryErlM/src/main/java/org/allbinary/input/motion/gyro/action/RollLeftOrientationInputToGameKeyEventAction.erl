@@ -26,7 +26,7 @@
     apply('GameKeyCompleteMotionGestureInputEvent', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -34,21 +34,21 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('RollLeftOrientationInputToGameKeyEventAction', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('RollLeftOrientationInputToGameKeyEventAction', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('RollLeftOrientationInputToGameKeyEventAction', instance), 'RollLeftOrientationInputToGameKeyEventAction':new());
+            erlang:put(allbinary_java:static_key('RollLeftOrientationInputToGameKeyEventAction', instance), 'RollLeftOrientationInputToGameKeyEventAction':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('RollLeftOrientationInputToGameKeyEventAction', instance)).
+        erlang:get(allbinary_java:static_key('RollLeftOrientationInputToGameKeyEventAction', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'GameKeyCompleteMotionGestureInputEvent':'$init'(This, "Roll Left Action", get({'OrientationMotionGestureFactory':getInstance(), 'ROLL_LEFT'}), (fun(Target_N65988) -> (get({Target_N65988, '$class'})):getInputMapping(Target_N65988) end)((fun(Target_N65995) -> (get({Target_N65995, '$class'})):getPersistentInputMappingInstance(Target_N65995) end)('PlatformInputMappingFactory':getInstance()))),
+        'GameKeyCompleteMotionGestureInputEvent':'$init'(This, "Roll Left Action", erlang:get({'OrientationMotionGestureFactory':getInstance(), 'ROLL_LEFT'}), (fun(Target_N65988) -> (erlang:get({Target_N65988, '$class'})):getInputMapping(Target_N65988) end)((fun(Target_N65995) -> (erlang:get({Target_N65995, '$class'})):getPersistentInputMappingInstance(Target_N65995) end)('PlatformInputMappingFactory':getInstance()))),
         init_fields(This).
 

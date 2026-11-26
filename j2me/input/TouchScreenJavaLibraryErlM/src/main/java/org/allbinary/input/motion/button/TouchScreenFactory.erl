@@ -22,71 +22,71 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'TouchScreenFactory':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'TouchScreenFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, touch, false),
     allbinary_java:init_field(This, multiTouch, false),
     allbinary_java:init_field(This, multiTouchDistinct, false),
-    put({This, touchScreenType}, get({'TouchScreenTypesFactory':getInstance(), 'NOTOUCH'})),
+    erlang:put({This, touchScreenType}, erlang:get({'TouchScreenTypesFactory':getInstance(), 'NOTOUCH'})),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         try
-            (get({This, '$class'})):setTouch(This, true),
-            (get({This, '$class'})):setMultiTouch(This, false)
+            (erlang:get({This, '$class'})):setTouch(This, true),
+            (erlang:get({This, '$class'})):setMultiTouch(This, false)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), get(allbinary_java:static_key('TouchScreenFactory', 'SINGLETON')), get({CommonStrings, 'GET_INSTANCE'}), E)
+            (fun(Target_N66073) -> (erlang:get({Target_N66073, '$class'})):put(Target_N66073, erlang:get({CommonStrings, 'EXCEPTION'}), erlang:get(allbinary_java:static_key('TouchScreenFactory', 'SINGLETON')), erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getInstance() ->
-        get(allbinary_java:static_key('TouchScreenFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('TouchScreenFactory', 'SINGLETON')).
 
 setMultiTouch(This, MultiTouch) when is_boolean(MultiTouch) ->
-        put({This, multiTouch}, MultiTouch).
+        erlang:put({This, multiTouch}, MultiTouch).
 
 isMultiTouch(This) ->
-        get({This, multiTouch}).
+        erlang:get({This, multiTouch}).
 
 setTouch(This, Touch) when is_boolean(Touch) ->
-        put({This, touch}, Touch).
+        erlang:put({This, touch}, Touch).
 
 isTouch(This) ->
-        get({This, touch}).
+        erlang:get({This, touch}).
 
 setMultiTouchDistinct(This, MultiTouchDistinct) when is_boolean(MultiTouchDistinct) ->
-        put({This, multiTouchDistinct}, MultiTouchDistinct).
+        erlang:put({This, multiTouchDistinct}, MultiTouchDistinct).
 
 isMultiTouchDistinct(This) ->
-        get({This, multiTouchDistinct}).
+        erlang:get({This, multiTouchDistinct}).
 
 setTouchScreenType(This, TouchScreenType) ->
-        put({This, touchScreenType}, TouchScreenType).
+        erlang:put({This, touchScreenType}, TouchScreenType).
 
 getTouchScreenType(This) ->
-        get({This, touchScreenType}).
+        erlang:get({This, touchScreenType}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "TouchScreen: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isTouch(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " MultiTouch: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isMultiTouch(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Distinct MultiTouch: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isMultiTouchDistinct(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " TouchScreenType: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66975) -> (get({Target_N66975, '$class'})):toString(Target_N66975, (get({This, '$class'})):getTouchScreenType(This)) end)('StringUtil':getInstance())),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "TouchScreen: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isTouch(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " MultiTouch: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isMultiTouch(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Distinct MultiTouch: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isMultiTouchDistinct(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " TouchScreenType: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66975) -> (erlang:get({Target_N66975, '$class'})):toString(Target_N66975, (erlang:get({This, '$class'})):getTouchScreenType(This)) end)('StringUtil':getInstance())),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

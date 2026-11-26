@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,29 +46,29 @@ new() ->
 doStartTag(This) ->
         try
         try
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N65811) -> (get({Target_N65811, '$class'})):compareTo(Target_N65811, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N65811) -> (erlang:get({Target_N65811, '$class'})):compareTo(Target_N65811, erlang:get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.TaxValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.TaxValidationView");
                     false ->
-                    case ((fun(Target_N65861) -> (get({Target_N65861, '$class'})):compareTo(Target_N65861, get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65861) -> (erlang:get({Target_N65861, '$class'})):compareTo(Target_N65861, erlang:get(allbinary_java:static_key('GLOBALS2', 'NEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.NewValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.NewValidationView");
                     false ->
-                    case ((fun(Target_N65911) -> (get({Target_N65911, '$class'})):compareTo(Target_N65911, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65911) -> (erlang:get({Target_N65911, '$class'})):compareTo(Target_N65911, erlang:get({erlang:get({This, commonStrings}), 'INSERT'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.AddTaxValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.AddTaxValidationView");
                     false ->
-                    case ((fun(Target_N65964) -> (get({Target_N65964, '$class'})):compareTo(Target_N65964, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N65964) -> (erlang:get({Target_N65964, '$class'})):compareTo(Target_N65964, erlang:get({erlang:get({This, commonStrings}), 'UPDATE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.UpdateTaxValidationView");
+                    (erlang:get({This, '$class'})):setName(This, "Basic Shipping Address View"),
+                    (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.UpdateTaxValidationView");
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (erlang:get({This, '$class'})):getCommand(This)])})
                 end
                 end
                 end
@@ -78,8 +78,8 @@ doStartTag(This) ->
             end,
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

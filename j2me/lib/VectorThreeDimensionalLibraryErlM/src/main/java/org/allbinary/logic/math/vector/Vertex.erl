@@ -22,16 +22,16 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, x}, 'BasicDecimal':new(0)),
-    put({This, y}, 'BasicDecimal':new(0)),
-    put({This, z}, 'BasicDecimal':new(0)),
+    erlang:put({This, x}, 'BasicDecimal':new(0)),
+    erlang:put({This, y}, 'BasicDecimal':new(0)),
+    erlang:put({This, z}, 'BasicDecimal':new(0)),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,13 +42,13 @@ new() ->
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
         PositionStrings = 'PositionStrings':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'X_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, x}), '$class'})):toString(get({This, x}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'Y_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, y}), '$class'})):toString(get({This, y}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'Z_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, z}), '$class'})):toString(get({This, z}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'X_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66016) -> (erlang:get({Target_N66016, '$class'})):toString(Target_N66016) end)(erlang:get({This, x}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'Y_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66144) -> (erlang:get({Target_N66144, '$class'})):toString(Target_N66144) end)(erlang:get({This, y}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'Z_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66272) -> (erlang:get({Target_N66272, '$class'})):toString(Target_N66272) end)(erlang:get({This, z}))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

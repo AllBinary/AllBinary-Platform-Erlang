@@ -25,7 +25,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'DisplaysUtil':new()),
+    erlang:put({?MODULE, instance}, 'DisplaysUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,25 +43,25 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DisplaysUtil', instance)).
+        erlang:get(allbinary_java:static_key('DisplaysUtil', instance)).
 
 getPrimaryScreenSize(This) ->
-        Dimension = (fun(Target_N65866) -> (get({Target_N65866, '$class'})):getScreenSize(Target_N65866) end)('Toolkit':getDefaultToolkit()),
-        'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), get({Dimension, width}), get({Dimension, height})).
+        Dimension = (fun(Target_N65866) -> (erlang:get({Target_N65866, '$class'})):getScreenSize(Target_N65866) end)('Toolkit':getDefaultToolkit()),
+        'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), erlang:get({Dimension, width}), erlang:get({Dimension, height})).
 
 getScreenSizesAsRectangleArray(This) ->
         GraphicsEnvironment = 'GraphicsEnvironment':getLocalGraphicsEnvironment(),
-        GraphicsDeviceArray = (get({GraphicsEnvironment, '$class'})):getScreenDevices(GraphicsEnvironment),
-        put({local, graphicsDevice}, undefined),
-        put({local, displayMode}, undefined),
-        put({local, rectangle}, undefined),
+        GraphicsDeviceArray = (erlang:get({GraphicsEnvironment, '$class'})):getScreenDevices(GraphicsEnvironment),
+        erlang:put({local, ?MODULE, 'N66003', graphicsDevice}, undefined),
+        erlang:put({local, ?MODULE, 'N66003', displayMode}, undefined),
+        erlang:put({local, ?MODULE, 'N66003', rectangle}, undefined),
         Size = array:size(GraphicsDeviceArray),
-        RectangleArray = array:new(Size, {default, undefined}),
+        erlang:put({local, ?MODULE, 'N66003', rectangleArray}, array:new(Size, {default, undefined})),
         lists:foreach(fun(Index) ->
-            put({local, graphicsDevice}, array:get(Index, GraphicsDeviceArray)),
-            put({local, displayMode}, (get({get({local, graphicsDevice}), '$class'})):getDisplayMode(get({local, graphicsDevice}))),
-            put({local, rectangle}, 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), (get({get({local, displayMode}), '$class'})):getWidth(get({local, displayMode})), (get({get({local, displayMode}), '$class'})):getHeight(get({local, displayMode})))),
-            array:set(Index, get({local, rectangle}), RectangleArray)
+            erlang:put({local, ?MODULE, 'N66003', graphicsDevice}, array:get(Index, GraphicsDeviceArray)),
+            erlang:put({local, ?MODULE, 'N66003', displayMode}, (fun(Target_N66369) -> (erlang:get({Target_N66369, '$class'})):getDisplayMode(Target_N66369) end)(erlang:get({local, ?MODULE, 'N66003', graphicsDevice}))),
+            erlang:put({local, ?MODULE, 'N66003', rectangle}, 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), (fun(Target_N66439) -> (erlang:get({Target_N66439, '$class'})):getWidth(Target_N66439) end)(erlang:get({local, ?MODULE, 'N66003', displayMode})), (fun(Target_N66455) -> (erlang:get({Target_N66455, '$class'})):getHeight(Target_N66455) end)(erlang:get({local, ?MODULE, 'N66003', displayMode})))),
+            erlang:put({local, ?MODULE, 'N66003', rectangleArray}, array:set(Index, erlang:get({local, ?MODULE, 'N66003', rectangle}), erlang:get({local, ?MODULE, 'N66003', rectangleArray})))
         end, lists:seq(0, Size - 1)),
-        RectangleArray.
+        erlang:get({local, ?MODULE, 'N66003', rectangleArray}).
 

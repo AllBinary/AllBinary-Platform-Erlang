@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TouchScreenTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'TouchScreenTypeFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,41 +40,41 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TouchScreenTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('TouchScreenTypeFactory', instance)).
 
 update(This, Activity) ->
         CommonStrings = 'CommonStrings':getInstance(),
         TouchScreenFactory = 'TouchScreenFactory':getInstance(),
         TouchScreenTypesFactory = 'TouchScreenTypesFactory':getInstance(),
-        Configuration = (fun(Target_N65970) -> (get({Target_N65970, '$class'})):getConfiguration(Target_N65970) end)((get({Activity, '$class'})):getResources(Activity)),
-        TouchScreen = get({Configuration, touchscreen}),
-        case (TouchScreen =:= get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_FINGER'))) of
+        Configuration = (fun(Target_N65970) -> (erlang:get({Target_N65970, '$class'})):getConfiguration(Target_N65970) end)((erlang:get({Activity, '$class'})):getResources(Activity)),
+        TouchScreen = erlang:get({Configuration, touchscreen}),
+        case (TouchScreen =:= erlang:get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_FINGER'))) of
             true ->
-            (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'FINGER'})),
-            case (not (get({TouchScreenFactory, '$class'})):isTouch(TouchScreenFactory)) of
+            (erlang:get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, erlang:get({TouchScreenTypesFactory, 'FINGER'})),
+            case (not (erlang:get({TouchScreenFactory, '$class'})):isTouch(TouchScreenFactory)) of
                 true ->
-                'PreLogUtil':put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", This, get({CommonStrings, 'PROCESS'})),
-                (get({TouchScreenFactory, '$class'})):setTouch(TouchScreenFactory, true);
+                'PreLogUtil':put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", This, erlang:get({CommonStrings, 'PROCESS'})),
+                (erlang:get({TouchScreenFactory, '$class'})):setTouch(TouchScreenFactory, true);
                 false -> ok
             end;
             false ->
-            case (TouchScreen =:= get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_STYLUS'))) of
+            case (TouchScreen =:= erlang:get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_STYLUS'))) of
             true ->
-            (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'STYLUS'})),
-            case (not (get({TouchScreenFactory, '$class'})):isTouch(TouchScreenFactory)) of
+            (erlang:get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, erlang:get({TouchScreenTypesFactory, 'STYLUS'})),
+            case (not (erlang:get({TouchScreenFactory, '$class'})):isTouch(TouchScreenFactory)) of
                 true ->
-                'PreLogUtil':put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", This, get({CommonStrings, 'PROCESS'})),
-                (get({TouchScreenFactory, '$class'})):setTouch(TouchScreenFactory, true);
+                'PreLogUtil':put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", This, erlang:get({CommonStrings, 'PROCESS'})),
+                (erlang:get({TouchScreenFactory, '$class'})):setTouch(TouchScreenFactory, true);
                 false -> ok
             end;
             false ->
-            case (TouchScreen =:= get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_NOTOUCH'))) of
+            case (TouchScreen =:= erlang:get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_NOTOUCH'))) of
             true ->
-            (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'NOTOUCH'}));
+            (erlang:get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, erlang:get({TouchScreenTypesFactory, 'NOTOUCH'}));
             false ->
-            case (TouchScreen =:= get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_UNDEFINED'))) of
+            case (TouchScreen =:= erlang:get(allbinary_java:static_key('Configuration', 'TOUCHSCREEN_UNDEFINED'))) of
             true ->
-            (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'UNDEFINED'}));
+            (erlang:get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, erlang:get({TouchScreenTypesFactory, 'UNDEFINED'}));
             false -> ok
         end
         end

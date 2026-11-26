@@ -26,7 +26,7 @@
 -allbinary_implements(['CryptInterface']).
 
 init_fields(This) ->
-    put({This, byteUtil}, 'ByteUtil':getInstance()),
+    erlang:put({This, byteUtil}, 'ByteUtil':getInstance()),
     allbinary_java:init_field(This, key, undefined),
     ok.
 
@@ -34,47 +34,47 @@ init_fields(This) ->
 new(KeyAsString) when (is_list(KeyAsString) orelse KeyAsString =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, KeyAsString),
     This.
 
 '$init'(This, KeyAsString) when (is_list(KeyAsString) orelse KeyAsString =:= undefined) ->
     init_fields(This),
-        put({local, key}, get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})),
+        erlang:put({local, ?MODULE, 'N65873', key}, erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})),
         try
-            put({local, key}, (fun(Target_N65956) -> (get({Target_N65956, '$class'})):getByteArray(Target_N65956, KeyAsString) end)('TsUtil':getInstance()))
+            erlang:put({local, ?MODULE, 'N65873', key}, (fun(Target_N65956) -> (erlang:get({Target_N65956, '$class'})):getByteArray(Target_N65956, KeyAsString) end)('TsUtil':getInstance()))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, "AbCrypt(alg,key)", E)
+            'PreLogUtil':putOE(erlang:get({CommonStrings, 'EXCEPTION'}), This, "AbCrypt(alg,key)", E)
         end,
-        put({This, key}, get({local, key})).
+        erlang:put({This, key}, erlang:get({local, ?MODULE, 'N65873', key})).
 
 encrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         try
         try
-            throw({'$return', (get({This, '$class'})):mutilate(This, Array)})
+            throw({'$return', (erlang:get({This, '$class'})):mutilate(This, Array)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putOE("Encrypt Failed", This, "encrypt", E),
-            throw({'$return', get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
+            throw({'$return', erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 decrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
         try
         try
-            throw({'$return', (get({This, '$class'})):mutilate(This, Array)})
+            throw({'$return', (erlang:get({This, '$class'})):mutilate(This, Array)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putOE("decrypt Failed", This, "decrypt", E),
-            throw({'$return', get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
+            throw({'$return', erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 mutilate(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
-        put({local, array}, Array),
-        put({local, value}, 0),
+        erlang:put({local, ?MODULE, 'N66629', array}, Array),
+        erlang:put({local, ?MODULE, 'N66629', value}, 0),
         lists:foreach(fun(Index) ->
-            put({local, value}, array:get(Index, get({This, key}))),
-            put({local, array}, (get({get({This, byteUtil}), '$class'})):'xor'(get({This, byteUtil}), get({local, array}), get({local, value})))
-        end, lists:seq(0, array:size(get({This, key})) - 1)),
-        get({local, array}).
+            erlang:put({local, ?MODULE, 'N66629', value}, array:get(Index, erlang:get({This, key}))),
+            erlang:put({local, ?MODULE, 'N66629', array}, (fun(Target_N66723) -> (erlang:get({Target_N66723, '$class'})):'xor'(Target_N66723, erlang:get({local, ?MODULE, 'N66629', array}), erlang:get({local, ?MODULE, 'N66629', value})) end)(erlang:get({This, byteUtil})))
+        end, lists:seq(0, array:size(erlang:get({This, key})) - 1)),
+        erlang:get({local, ?MODULE, 'N66629', array}).
 

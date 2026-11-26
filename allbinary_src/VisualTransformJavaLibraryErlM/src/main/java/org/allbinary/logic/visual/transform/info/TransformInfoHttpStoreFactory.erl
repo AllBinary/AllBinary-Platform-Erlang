@@ -22,7 +22,7 @@
 -allbinary_implements(['TransformInfoFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'TransformInfoHttpStoreFactory':new()),
+    erlang:put({?MODULE, instance}, 'TransformInfoHttpStoreFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -30,12 +30,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TransformInfoHttpStoreFactory', instance)).
+        erlang:get(allbinary_java:static_key('TransformInfoHttpStoreFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

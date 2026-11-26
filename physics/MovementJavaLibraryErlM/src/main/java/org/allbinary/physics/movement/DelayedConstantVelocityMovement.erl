@@ -27,14 +27,14 @@
     apply('BasicConstantVelocityMovement', Function, Arguments).
 
 init_fields(This) ->
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(60)),
+    erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(60)),
     ok.
 
 
 new(BasicDecimal, VelocityProperties) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicDecimal, VelocityProperties),
     This.
 
@@ -49,7 +49,7 @@ init(This, Argument1, Argument2, Argument3) ->
 
 % throws Exception
 process(This, Layer) ->
-        case (get({get({This, timeDelayHelper}), '$class'})):isTime(get({This, timeDelayHelper}), get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) of
+        case (fun(Target_N65964) -> (erlang:get({Target_N65964, '$class'})):isTime(Target_N65964, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, timeDelayHelper})) of
             true ->
             'BasicConstantVelocityMovement':process(This, Layer);
             false -> ok

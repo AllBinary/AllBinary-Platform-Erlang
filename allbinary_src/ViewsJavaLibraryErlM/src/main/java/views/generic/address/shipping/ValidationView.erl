@@ -36,7 +36,7 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -46,23 +46,23 @@ new(TransformInfoInterface) ->
 
 isValid(This) ->
         try
-        BillingAddressesEntity = 'ShippingAddressesEntity':new((fun(Target_N65911) -> (get({Target_N65911, '$class'})):getUserName(Target_N65911) end)((get({This, '$class'})):getWeblisketSession(This))),
-        put({This, streetAddressList}, (get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity)),
-        case (get({This, streetAddressList}) =:= undefined) of
+        BillingAddressesEntity = 'ShippingAddressesEntity':new((fun(Target_N65911) -> (erlang:get({Target_N65911, '$class'})):getUserName(Target_N65911) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
+        erlang:put({This, streetAddressList}, (erlang:get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity)),
+        case (erlang:get({This, streetAddressList}) =:= undefined) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        Size = (get({get({This, streetAddressList}), '$class'})):size(get({This, streetAddressList})),
+        Size = (fun(Target_N66052) -> (erlang:get({Target_N66052, '$class'})):size(Target_N66052) end)(erlang:get({This, streetAddressList})),
         lists:foreach(fun(Index) ->
-            StreetAddress = (get({get({This, streetAddressList}), '$class'})):get(get({This, streetAddressList}), Index),
-            case ((get({StreetAddress, '$class'})):isValid(StreetAddress) =:= false) of
+            StreetAddress = (fun(Target_N66105) -> (erlang:get({Target_N66105, '$class'})):get(Target_N66105, Index) end)(erlang:get({This, streetAddressList})),
+            case ((erlang:get({StreetAddress, '$class'})):isValid(StreetAddress) =:= false) of
                 true ->
-                (get({get({This, streetAddressList}), '$class'})):remove(get({This, streetAddressList}), StreetAddress);
+                (fun(Target_N66205) -> (erlang:get({Target_N66205, '$class'})):remove(Target_N66205, StreetAddress) end)(erlang:get({This, streetAddressList}));
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        case ((get({get({This, streetAddressList}), '$class'})):size(get({This, streetAddressList})) < 1) of
+        case ((fun(Target_N66309) -> (erlang:get({Target_N66309, '$class'})):size(Target_N66309) end)(erlang:get({This, streetAddressList})) < 1) of
             true ->
             throw({'$return', false});
             false -> ok

@@ -32,25 +32,25 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, image, undefined),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, AngleInfo, TotalAngle, AnimationBehavior),
     This.
 
 '$init'(This, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
-        'RotationAnimation':'$init'(This, AngleInfo, 'CircularIndexUtil':createInstance((TotalAngle / (fun(Target_N65913) -> (get({Target_N65913, '$class'})):getAngleIncrement(Target_N65913) end)((get({AngleInfo, '$class'})):getAngleIncrementInfo(AngleInfo)))), AnimationBehavior),
+        'RotationAnimation':'$init'(This, AngleInfo, 'CircularIndexUtil':createInstance(allbinary_java:divide(TotalAngle, (fun(Target_N65913) -> (erlang:get({Target_N65913, '$class'})):getAngleIncrement(Target_N65913) end)((erlang:get({AngleInfo, '$class'})):getAngleIncrementInfo(AngleInfo)))), AnimationBehavior),
         init_fields(This),
-        put({This, image}, Image).
+        erlang:put({This, image}, Image).
 
 % throws Exception
 getAnimationSize(This) ->
-        (get({This, '$class'})):getSize(This).
+        (erlang:get({This, '$class'})):getSize(This).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
         ok;
@@ -61,24 +61,24 @@ getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, image}), X, Y, get({This, anchor}));
+        (erlang:get({Graphics, '$class'})):drawImage(Graphics, erlang:get({This, image}), X, Y, erlang:get({This, anchor}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'RotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 getImage(This) ->
-        get({This, image}).
+        erlang:get({This, image}).
 
 getWidth(This) ->
-        (get({get({This, image}), '$class'})):getWidth(get({This, image})).
+        (fun(Target_N66546) -> (erlang:get({Target_N66546, '$class'})):getWidth(Target_N66546) end)(erlang:get({This, image})).
 
 getHeight(This) ->
-        (get({get({This, image}), '$class'})):getHeight(get({This, image})).
+        (fun(Target_N66606) -> (erlang:get({Target_N66606, '$class'})):getHeight(Target_N66606) end)(erlang:get({This, image})).
 
 % throws Exception
 close(This) ->
-        (fun(Target_N66666) -> (get({Target_N66666, '$class'})):disposeImage(Target_N66666, get({This, image})) end)('DisposalUtil':getInstance()).
+        (fun(Target_N66666) -> (erlang:get({Target_N66666, '$class'})):disposeImage(Target_N66666, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
 
 % throws Throwable
 finalize(This) ->
-        (fun(Target_N66748) -> (get({Target_N66748, '$class'})):disposeImage(Target_N66748, get({This, image})) end)('DisposalUtil':getInstance()).
+        (fun(Target_N66748) -> (erlang:get({Target_N66748, '$class'})):disposeImage(Target_N66748, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
 

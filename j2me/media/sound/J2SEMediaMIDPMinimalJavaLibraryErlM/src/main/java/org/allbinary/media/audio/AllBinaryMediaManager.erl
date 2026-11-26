@@ -34,8 +34,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'THIS'}, "AllBinaryMediaManagerPC"),
-    put({?MODULE, 'CREATE_PLAYER'}, "createPlayer"),
+    erlang:put({?MODULE, 'THIS'}, "AllBinaryMediaManagerPC"),
+    erlang:put({?MODULE, 'CREATE_PLAYER'}, "createPlayer"),
     ok.
 
 init_fields(This) ->
@@ -45,7 +45,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -66,37 +66,37 @@ update() ->
 init(SoundsFactoryInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonString = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), get({CommonString, 'INIT'})),
-        (fun(Target_N66390) -> (get({Target_N66390, '$class'})):addNormalPortion(Target_N66390, 50, "Media Manager") end)('ProgressCanvasFactory':getInstance()),
-        (fun(Target_N66429) -> (get({Target_N66429, '$class'})):init(Target_N66429) end)('Sounds':new(SoundsFactoryInterface)).
+        (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({CommonString, 'START'}), erlang:get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), erlang:get({CommonString, 'INIT'})),
+        (fun(Target_N66390) -> (erlang:get({Target_N66390, '$class'})):addNormalPortion(Target_N66390, 50, "Media Manager") end)('ProgressCanvasFactory':getInstance()),
+        (fun(Target_N66429) -> (erlang:get({Target_N66429, '$class'})):init(Target_N66429) end)('Sounds':new(SoundsFactoryInterface)).
 
 % throws Exception
 shutdown(SoundsFactoryInterface) ->
-        (fun(Target_N66531) -> (get({Target_N66531, '$class'})):stopAll(Target_N66531) end)('Sounds':new(SoundsFactoryInterface)),
-        (fun(Target_N66566) -> (get({Target_N66566, '$class'})):closeAll(Target_N66566) end)('Sounds':new(SoundsFactoryInterface)),
-        (fun(Target_N66601) -> (get({Target_N66601, '$class'})):gc(Target_N66601) end)('TsUtil':getInstance()).
+        (fun(Target_N66531) -> (erlang:get({Target_N66531, '$class'})):stopAll(Target_N66531) end)('Sounds':new(SoundsFactoryInterface)),
+        (fun(Target_N66566) -> (erlang:get({Target_N66566, '$class'})):closeAll(Target_N66566) end)('Sounds':new(SoundsFactoryInterface)),
+        (fun(Target_N66601) -> (erlang:get({Target_N66601, '$class'})):gc(Target_N66601) end)('TsUtil':getInstance()).
 
 % throws Exception
 createPlayer(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
         try
-        case lists:prefix(get(allbinary_java:static_key('Manager', 'TONE_DEVICE_LOCATOR')), Resource) of
+        case lists:prefix(erlang:get(allbinary_java:static_key('Manager', 'TONE_DEVICE_LOCATOR')), Resource) of
             true ->
-            throw({'$return', 'AllBinaryMediaManager':createPlayerFromInputStream('ByteArrayInputStream':new(get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})), (fun(Target_N67316) -> (get({Target_N67316, '$class'})):getName(Target_N67316) end)(get({'AudioContentTypeDataFactory':getInstance(), 'MIME_AUDIO_TONE'})))});
+            throw({'$return', 'AllBinaryMediaManager':createPlayerFromInputStream('ByteArrayInputStream':new(erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})), (fun(Target_N67316) -> (erlang:get({Target_N67316, '$class'})):getName(Target_N67316) end)(erlang:get({'AudioContentTypeDataFactory':getInstance(), 'MIME_AUDIO_TONE'})))});
             false ->
-            case (fun(Target_N66776) -> (get({Target_N66776, '$class'})):isFeature(Target_N66776, get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
+            case (fun(Target_N66776) -> (erlang:get({Target_N66776, '$class'})):isFeature(Target_N66776, erlang:get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
             true ->
             try
-                InputStream = (fun(Target_N66885) -> (get({Target_N66885, '$class'})):getResourceAsStream(Target_N66885, Resource) end)('ResourceUtil':getInstance()),
+                InputStream = (fun(Target_N66885) -> (erlang:get({Target_N66885, '$class'})):getResourceAsStream(Target_N66885, Resource) end)('ResourceUtil':getInstance()),
                 BufferedInputStream = 'BufferedInputStream':new(InputStream),
                 throw({'$return', 'PCClipWavPlayer':new(BufferedInputStream)})
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 LogUtil = 'LogUtil':getInstance(),
                 CommonString = 'CommonStrings':getInstance(),
-                (get({LogUtil, '$class'})):put(LogUtil, get({CommonString, 'EXCEPTION'}), get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), get(allbinary_java:static_key('AllBinaryMediaManager', 'CREATE_PLAYER')), E),
-                throw({'$return', get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
+                (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonString, 'EXCEPTION'}), erlang:get(allbinary_java:static_key('AllBinaryMediaManager', 'THIS')), erlang:get(allbinary_java:static_key('AllBinaryMediaManager', 'CREATE_PLAYER')), E),
+                throw({'$return', erlang:get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
             end;
             false ->
-            throw({'$return', get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))})
         end
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

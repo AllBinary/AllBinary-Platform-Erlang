@@ -29,31 +29,31 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, vector}, 'BasicArrayListD':new()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, vector}, 'BasicArrayListD':new()),
     ok.
 
 
 new(Options) when (is_tuple(Options) orelse Options =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Options),
     This.
 
 '$init'(This, Options) when (is_tuple(Options) orelse Options =:= undefined) ->
     init_fields(This),
-        (fun(Target_N66001) -> (get({Target_N66001, '$class'})):setFilePath(Target_N66001, (get(allbinary_java:static_key('PrintLicenseInitInfo', 'PATH')) + get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'}))) end)('LicenseInitInfoUtil':getInstance()),
+        (fun(Target_N66001) -> (erlang:get({Target_N66001, '$class'})):setFilePath(Target_N66001, (erlang:get(allbinary_java:static_key('PrintLicenseInitInfo', 'PATH')) + erlang:get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'}))) end)('LicenseInitInfoUtil':getInstance()),
         lists:foreach(fun(Index) ->
-            (get({get({This, vector}), '$class'})):add(get({This, vector}), array:get(Index, Options))
+            (fun(Target_N66089) -> (erlang:get({Target_N66089, '$class'})):add(Target_N66089, array:get(Index, Options)) end)(erlang:get({This, vector}))
         end, lists:seq(1, array:size(Options) - 1)),
         case (array:size(Options) < 2) of
             true ->
-            File = 'JavaFile':new(allbinary_java:string_concat([get(allbinary_java:static_key('PrintLicenseInitInfo', 'PATH')), "testlicenseservers.txt"])),
+            File = 'JavaFile':new(allbinary_java:string_concat([erlang:get(allbinary_java:static_key('PrintLicenseInitInfo', 'PATH')), "testlicenseservers.txt"])),
             Reader = 'FileReader':new(File),
             LineNumberReader = 'LineNumberReader':new(Reader),
-            (fun Loop() -> case (get({LineNumberReader, '$class'})):ready(LineNumberReader) of true ->
-                (get({get({This, vector}), '$class'})):add(get({This, vector}), (get({LineNumberReader, '$class'})):readLine(LineNumberReader)),
+            (fun Loop() -> case (erlang:get({LineNumberReader, '$class'})):ready(LineNumberReader) of true ->
+                (fun(Target_N66417) -> (erlang:get({Target_N66417, '$class'})):add(Target_N66417, (erlang:get({LineNumberReader, '$class'})):readLine(LineNumberReader)) end)(erlang:get({This, vector})),
                 Loop();
             false -> ok end end)();
             false -> ok
@@ -67,42 +67,42 @@ test(This) ->
             PROCESSING = "Processing: <br/>",
             END = "<br/>End<br/>",
             RESULT = "Test Result: ",
-            Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
+            Size = (fun(Target_N66796) -> (erlang:get({Target_N66796, '$class'})):size(Target_N66796) end)(erlang:get({This, vector})),
             lists:foreach(fun(Index) ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, TESTING),
-                ServerName = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, TESTING),
+                ServerName = (fun(Target_N66880) -> (erlang:get({Target_N66880, '$class'})):get(Target_N66880, Index) end)(erlang:get({This, vector})),
                 try
                     LicenseInitInfo = 'LicenseInitInfo':new(),
-                    (get({LicenseInitInfo, '$class'})):addServer(LicenseInitInfo, ServerName),
-                    (fun(Target_N67016) -> (get({Target_N67016, '$class'})):write(Target_N67016, LicenseInitInfo) end)('LicenseInitInfoUtil':getInstance()),
+                    (erlang:get({LicenseInitInfo, '$class'})):addServer(LicenseInitInfo, ServerName),
+                    (fun(Target_N67016) -> (erlang:get({Target_N67016, '$class'})):write(Target_N67016, LicenseInitInfo) end)('LicenseInitInfoUtil':getInstance()),
                     AbeClientInformation = 'AbeClientInformationInterfaceFactory':getInstance(),
                     XmlRpcAbeLicenseClient = 'XmlRpcAbeLicenseRetrievalClient':new(AbeClientInformation),
-                    AbeLicenseInterface = (get({XmlRpcAbeLicenseClient, '$class'})):get(XmlRpcAbeLicenseClient, undefined),
+                    AbeLicenseInterface = (erlang:get({XmlRpcAbeLicenseClient, '$class'})):get(XmlRpcAbeLicenseClient, undefined),
                     case (AbeLicenseInterface =/= undefined) of
                         true ->
-                        (get({StringBuffer, '$class'})):append(StringBuffer, PROCESSING),
-                        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AbeLicenseInterface, '$class'})):toString(AbeLicenseInterface));
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, PROCESSING),
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AbeLicenseInterface, '$class'})):toString(AbeLicenseInterface));
                         false -> ok
                     end,
-                    (get({StringBuffer, '$class'})):append(StringBuffer, END),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([RESULT, (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "test"),
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer))
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, END),
+                    (fun(Target_N67341) -> (erlang:get({Target_N67341, '$class'})):putF(Target_N67341, allbinary_java:string_concat([RESULT, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "test") end)(erlang:get({This, logUtil})),
+                    (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer))
                 catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                    (get({List, '$class'})):add(List, ServerName),
-                    (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Test Error: ", (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "test", E)
+                    (erlang:get({List, '$class'})):add(List, ServerName),
+                    (fun(Target_N67489) -> (erlang:get({Target_N67489, '$class'})):put(Target_N67489, allbinary_java:string_concat(["Test Error: ", (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "test", E) end)(erlang:get({This, logUtil}))
                 end
             end, lists:seq(0, Size - 1)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Total Servers Failed: ", (get({List, '$class'})):size(List)]), " Failed Servers: "]), (get({List, '$class'})):toString(List)]), This, "test")
+            (fun(Target_N67643) -> (erlang:get({Target_N67643, '$class'})):putF(Target_N67643, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Total Servers Failed: ", (erlang:get({List, '$class'})):size(List)]), " Failed Servers: "]), (erlang:get({List, '$class'})):toString(List)]), This, "test") end)(erlang:get({This, logUtil}))
         catch _:E_N67732 when E_N67732 =/= '$break', E_N67732 =/= '$continue', (not is_tuple(E_N67732) orelse element(1, E_N67732) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Test Error: ", (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "test", E_N67732)
+            (fun(Target_N67743) -> (erlang:get({Target_N67743, '$class'})):put(Target_N67743, allbinary_java:string_concat(["Test Error: ", (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "test", E_N67732) end)(erlang:get({This, logUtil}))
         end.
 
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         try
             LicensingTest = 'LicenseClientAndServerTest':new(Args),
-            (get({LicensingTest, '$class'})):test(LicensingTest)
+            (erlang:get({LicensingTest, '$class'})):test(LicensingTest)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             LogUtil = 'LogUtil':getInstance(),
-            (get({LogUtil, '$class'})):put(LogUtil, get({'CommonStrings':getInstance(), 'EXCEPTION'}), "main()", "main()", E)
+            (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({'CommonStrings':getInstance(), 'EXCEPTION'}), "main()", "main()", E)
         end.
 

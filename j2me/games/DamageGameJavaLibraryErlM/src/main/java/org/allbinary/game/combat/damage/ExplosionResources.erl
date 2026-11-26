@@ -18,24 +18,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ExplosionResources':new()),
+    erlang:put({?MODULE, instance}, 'ExplosionResources':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EXPLOSION_90_RESOURCE'}, "/explosion_sprite_90_by_90.png"),
-    put({This, 'EXPLOSION_60_RESOURCE'}, "/explosion_sprite_60_by_60.png"),
-    put({This, 'HALF_EXPLOSION_RESOURCE'}, "/explosion_sprite_30_by_30.png"),
-    put({This, 'THIRD_EXPLOSION_RESOURCE'}, "/explosion_sprite_15_by_15.png"),
+    erlang:put({This, 'EXPLOSION_90_RESOURCE'}, "/explosion_sprite_90_by_90.png"),
+    erlang:put({This, 'EXPLOSION_60_RESOURCE'}, "/explosion_sprite_60_by_60.png"),
+    erlang:put({This, 'HALF_EXPLOSION_RESOURCE'}, "/explosion_sprite_30_by_30.png"),
+    erlang:put({This, 'THIRD_EXPLOSION_RESOURCE'}, "/explosion_sprite_15_by_15.png"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ExplosionResources', instance)).
+        erlang:get(allbinary_java:static_key('ExplosionResources', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

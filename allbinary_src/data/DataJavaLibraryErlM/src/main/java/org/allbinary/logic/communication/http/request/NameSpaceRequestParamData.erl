@@ -18,12 +18,12 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "NAMESPACE_REQUESTDATA_NAME"),
-    put({?MODULE, 'VALUE'}, "INPUT_VALUE"),
-    put({?MODULE, 'PROPERTIES'}, "_PROPERTIES_"),
-    put({?MODULE, 'SEP'}, "_DOT_"),
-    put({?MODULE, 'PROPERTIESSEPARATOR'}, "_PROPDOT_"),
-    put({?MODULE, 'DOCUMENT'}, "NAMESPACE_REQUESTDATA_DOCUMENT"),
+    erlang:put({?MODULE, 'NAME'}, "NAMESPACE_REQUESTDATA_NAME"),
+    erlang:put({?MODULE, 'VALUE'}, "INPUT_VALUE"),
+    erlang:put({?MODULE, 'PROPERTIES'}, "_PROPERTIES_"),
+    erlang:put({?MODULE, 'SEP'}, "_DOT_"),
+    erlang:put({?MODULE, 'PROPERTIESSEPARATOR'}, "_PROPDOT_"),
+    erlang:put({?MODULE, 'DOCUMENT'}, "NAMESPACE_REQUESTDATA_DOCUMENT"),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

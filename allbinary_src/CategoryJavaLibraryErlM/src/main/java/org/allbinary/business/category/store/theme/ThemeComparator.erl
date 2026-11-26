@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,5 +38,5 @@ new() ->
 compare(This, AnyType, Object2) ->
         String = AnyType,
         String2 = Object2,
-        (get({String, '$class'})):compareTo(String, String2).
+        (erlang:get({String, '$class'})):compareTo(String, String2).
 

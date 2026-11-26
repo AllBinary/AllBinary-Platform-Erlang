@@ -32,7 +32,7 @@
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, paymentGatewayInterface, undefined),
     ok.
 
@@ -40,32 +40,32 @@ init_fields(This) ->
 new(TransformInfoInterface, PaymentGatewayInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, PaymentGatewayInterface),
     This.
 
 '$init'(This, TransformInfoInterface, PaymentGatewayInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, paymentGatewayInterface}, PaymentGatewayInterface).
+        erlang:put({This, paymentGatewayInterface}, PaymentGatewayInterface).
 
 % throws Exception
 addDomNodeInterfaces(This) ->
-        PaymentType = (fun(Target_N66252) -> (get({Target_N66252, '$class'})):get(Target_N66252, (get({get({This, paymentGatewayInterface}), '$class'})):getName(get({This, paymentGatewayInterface}))) end)('BasicPaymentTypeUtil':getInstance()),
-        PaymentGatewayDomNodeFactoryInterface = (get({PaymentType, '$class'})):getPaymentGatewayDomNodeFactoryInterface(PaymentType),
-        DomNodeInterface = (get({PaymentGatewayDomNodeFactoryInterface, '$class'})):getInstance(PaymentGatewayDomNodeFactoryInterface, get({This, paymentGatewayInterface})),
-        (get({This, '$class'})):addDomNodeInterface(This, DomNodeInterface).
+        PaymentType = (fun(Target_N66252) -> (erlang:get({Target_N66252, '$class'})):get(Target_N66252, (fun(Target_N66277) -> (erlang:get({Target_N66277, '$class'})):getName(Target_N66277) end)(erlang:get({This, paymentGatewayInterface}))) end)('BasicPaymentTypeUtil':getInstance()),
+        PaymentGatewayDomNodeFactoryInterface = (erlang:get({PaymentType, '$class'})):getPaymentGatewayDomNodeFactoryInterface(PaymentType),
+        DomNodeInterface = (erlang:get({PaymentGatewayDomNodeFactoryInterface, '$class'})):getInstance(PaymentGatewayDomNodeFactoryInterface, erlang:get({This, paymentGatewayInterface})),
+        (erlang:get({This, '$class'})):addDomNodeInterface(This, DomNodeInterface).
 
 view(This) ->
         try
         try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
+            (erlang:get({This, '$class'})):addDomNodeInterfaces(This),
             throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to view payment gateway",
-            case (fun(Target_N66572) -> (get({Target_N66572, '$class'})):contains(Target_N66572, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66572) -> (erlang:get({Target_N66572, '$class'})):contains(Target_N66572, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N66631) -> (erlang:get({Target_N66631, '$class'})):put(Target_N66631, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})

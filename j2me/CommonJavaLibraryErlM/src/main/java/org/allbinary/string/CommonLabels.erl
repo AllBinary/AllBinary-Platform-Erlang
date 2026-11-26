@@ -21,31 +21,31 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CommonLabels':new()),
+    erlang:put({?MODULE, instance}, 'CommonLabels':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'WIDTH_LABEL'}, " Width: "),
-    put({This, 'HEIGHT_LABEL'}, " Height: "),
-    put({This, 'END_LABEL'}, "End: "),
-    put({This, 'TOTAL_LABEL'}, "Total: "),
-    put({This, 'INDEX_LABEL'}, "index: "),
-    put({This, 'START_LABEL'}, "Start: "),
-    put({This, 'COMMAND_LABEL'}, "Command: "),
-    put({This, 'NAME_LABEL'}, "Name: "),
-    put({This, 'START'}, get({This, 'START_LABEL'})),
-    put({This, 'ELAPSED'}, " Elapsed: "),
-    put({This, 'CURRENT'}, " Current: "),
-    put({This, 'NEXT'}, "Next"),
-    put({This, 'ITEM_LABEL'}, "Item: "),
-    put({This, 'RESULT_'}, "Result: "),
-    put({This, 'COLON_SEP'}, ": "),
+    erlang:put({This, 'WIDTH_LABEL'}, " Width: "),
+    erlang:put({This, 'HEIGHT_LABEL'}, " Height: "),
+    erlang:put({This, 'END_LABEL'}, "End: "),
+    erlang:put({This, 'TOTAL_LABEL'}, "Total: "),
+    erlang:put({This, 'INDEX_LABEL'}, "index: "),
+    erlang:put({This, 'START_LABEL'}, "Start: "),
+    erlang:put({This, 'COMMAND_LABEL'}, "Command: "),
+    erlang:put({This, 'NAME_LABEL'}, "Name: "),
+    erlang:put({This, 'START'}, erlang:get({This, 'START_LABEL'})),
+    erlang:put({This, 'ELAPSED'}, " Elapsed: "),
+    erlang:put({This, 'CURRENT'}, " Current: "),
+    erlang:put({This, 'NEXT'}, "Next"),
+    erlang:put({This, 'ITEM_LABEL'}, "Item: "),
+    erlang:put({This, 'RESULT_'}, "Result: "),
+    erlang:put({This, 'COLON_SEP'}, ": "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,5 +54,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CommonLabels', instance)).
+        erlang:get(allbinary_java:static_key('CommonLabels', instance)).
 

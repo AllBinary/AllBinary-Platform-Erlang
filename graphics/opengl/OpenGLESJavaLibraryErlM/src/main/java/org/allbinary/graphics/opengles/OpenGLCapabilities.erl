@@ -34,35 +34,35 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLCapabilities':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLCapabilities':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'CUSTOM_GL_SURFACE_VIEW'}, true),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, initialized}, false),
-    put({This, glVersionString}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, glShaderVersionString}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, shaderVersion}, 0),
-    put({This, glRenderer}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, glVendor}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, glExtensions}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'CUSTOM_GL_SURFACE_VIEW'}, true),
+    erlang:put({This, stringUtil}, 'StringUtil':getInstance()),
+    erlang:put({This, initialized}, false),
+    erlang:put({This, glVersionString}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, glShaderVersionString}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, shaderVersion}, 0),
+    erlang:put({This, glRenderer}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, glVendor}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, glExtensions}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
     allbinary_java:init_field(This, possiblyAccelerated, false),
-    put({This, acceleratedString}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, maxTextureSize}, 64),
-    put({This, 'VERSION_1_0'}, "1.0"),
-    put({This, 'VERSION_1_1'}, "1.1"),
-    put({This, 'VERSION_2_0'}, "2.0"),
-    put({This, 'VERSION_3_0'}, "3.0"),
-    put({This, 'VERSION_3_1'}, "3.1"),
-    put({This, 'VERSION_3_2'}, "3.2"),
-    put({This, 'VERSION_HIGHER_THAN_EXISTS'}, "999.999"),
-    put({This, 'VERSION_UNK'}, "Unk"),
-    put({This, 'GL_EXT_GPU_SHADER_100'}, "GL_ARB_shading_language_100"),
-    put({This, 'GL_EXT_GPU_SHADER4'}, "GL_EXT_gpu_shader4"),
-    put({This, glVersion}, get({This, glVersionString})),
-    put({This, glInstanceVersion}, get({This, 'VERSION_UNK'})),
+    erlang:put({This, acceleratedString}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+    erlang:put({This, maxTextureSize}, 64),
+    erlang:put({This, 'VERSION_1_0'}, "1.0"),
+    erlang:put({This, 'VERSION_1_1'}, "1.1"),
+    erlang:put({This, 'VERSION_2_0'}, "2.0"),
+    erlang:put({This, 'VERSION_3_0'}, "3.0"),
+    erlang:put({This, 'VERSION_3_1'}, "3.1"),
+    erlang:put({This, 'VERSION_3_2'}, "3.2"),
+    erlang:put({This, 'VERSION_HIGHER_THAN_EXISTS'}, "999.999"),
+    erlang:put({This, 'VERSION_UNK'}, "Unk"),
+    erlang:put({This, 'GL_EXT_GPU_SHADER_100'}, "GL_ARB_shading_language_100"),
+    erlang:put({This, 'GL_EXT_GPU_SHADER4'}, "GL_EXT_gpu_shader4"),
+    erlang:put({This, glVersion}, erlang:get({This, glVersionString})),
+    erlang:put({This, glInstanceVersion}, erlang:get({This, 'VERSION_UNK'})),
     allbinary_java:init_field(This, glExtensionDrawTexture, false),
     allbinary_java:init_field(This, glThreedDrawTexture, false),
     allbinary_java:init_field(This, glExtensionGPUShader4, false),
@@ -72,12 +72,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLCapabilities', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLCapabilities', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -86,7 +86,7 @@ new() ->
         ok.
 
 isInitialized(This) ->
-        get({This, initialized}).
+        erlang:get({This, initialized}).
 
 requireInitialization(This) ->
         ok.
@@ -98,100 +98,100 @@ initCapabilities(This, Gl) ->
             OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
             OpenGLImageSpecificFactory = 'OpenGLImageSpecificFactory':getInstance(),
             StringBuffer = 'StringMaker':new(),
-            put({This, glVersionString}, (get({Gl, '$class'})):glGetString(Gl, get(allbinary_java:static_key('GL10', 'GL_VERSION')))),
+            erlang:put({This, glVersionString}, (erlang:get({Gl, '$class'})):glGetString(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_VERSION')))),
             GL_SHADING_LANGUAGE_VERSION = 16#8b8c,
-            put({This, glShaderVersionString}, (get({Gl, '$class'})):glGetString(Gl, GL_SHADING_LANGUAGE_VERSION)),
-            case (get({This, glShaderVersionString}) =:= undefined) of
+            erlang:put({This, glShaderVersionString}, (erlang:get({Gl, '$class'})):glGetString(Gl, GL_SHADING_LANGUAGE_VERSION)),
+            case (erlang:get({This, glShaderVersionString}) =:= undefined) of
                 true ->
-                put({This, glShaderVersionString}, get({get({This, stringUtil}), 'EMPTY_STRING'}));
+                erlang:put({This, glShaderVersionString}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'}));
                 false -> ok
             end,
             try
-                case ((get({This, glShaderVersionString}) =/= undefined) andalso (allbinary_java:index_of(get({This, glShaderVersionString}), $.) >= 0)) of
+                case ((erlang:get({This, glShaderVersionString}) =/= undefined) andalso (allbinary_java:index_of(erlang:get({This, glShaderVersionString}), $.) >= 0)) of
                     true ->
-                    StartIndex = allbinary_java:last_index_of(get({This, glShaderVersionString}), $\s),
+                    StartIndex = allbinary_java:last_index_of(erlang:get({This, glShaderVersionString}), $\s),
                     case (StartIndex >= 0) of
                         true ->
-                        put({This, glShaderVersionString}, string:slice(get({This, glShaderVersionString}), (StartIndex + 1)));
+                        erlang:put({This, glShaderVersionString}, string:slice(erlang:get({This, glShaderVersionString}), (StartIndex + 1)));
                         false -> ok
                     end,
-                    put({This, shaderVersion}, list_to_integer((get({get({This, glShaderVersionString}), '$class'})):replace(get({This, glShaderVersionString}), get({'CommonSeps':getInstance(), 'PERIOD'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))));
+                    erlang:put({This, shaderVersion}, list_to_integer((fun(Target_N68089) -> (erlang:get({Target_N68089, '$class'})):replace(Target_N68089, erlang:get({'CommonSeps':getInstance(), 'PERIOD'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)(erlang:get({This, glShaderVersionString}))));
                     false -> ok
                 end
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                put({local, commonStrings}, 'CommonStrings':getInstance()),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E)
+                erlang:put({local, ?MODULE, 'N67377', commonStrings}, 'CommonStrings':getInstance()),
+                (fun(Target_N68231) -> (erlang:get({Target_N68231, '$class'})):put(Target_N68231, erlang:get({erlang:get({local, ?MODULE, 'N67377', commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E) end)(erlang:get({This, logUtil}))
             end,
-            put({This, glRenderer}, (get({Gl, '$class'})):glGetString(Gl, get(allbinary_java:static_key('GL10', 'GL_RENDERER')))),
-            put({This, glVendor}, (get({Gl, '$class'})):glGetString(Gl, get(allbinary_java:static_key('GL10', 'GL_VENDOR')))),
-            put({This, glExtensions}, (get({Gl, '$class'})):glGetString(Gl, get(allbinary_java:static_key('GL10', 'GL_EXTENSIONS')))),
-            case (allbinary_java:index_of(get({This, glExtensions}), get({This, 'GL_EXT_GPU_SHADER_100'})) >= 0) of
+            erlang:put({This, glRenderer}, (erlang:get({Gl, '$class'})):glGetString(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_RENDERER')))),
+            erlang:put({This, glVendor}, (erlang:get({Gl, '$class'})):glGetString(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_VENDOR')))),
+            erlang:put({This, glExtensions}, (erlang:get({Gl, '$class'})):glGetString(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_EXTENSIONS')))),
+            case (allbinary_java:index_of(erlang:get({This, glExtensions}), erlang:get({This, 'GL_EXT_GPU_SHADER_100'})) >= 0) of
                 true ->
-                put({This, glExtensionGPUShader100}, true);
+                erlang:put({This, glExtensionGPUShader100}, true);
                 false ->
-                put({This, glExtensionGPUShader100}, false)
+                erlang:put({This, glExtensionGPUShader100}, false)
             end,
-            case (allbinary_java:index_of(get({This, glExtensions}), get({This, 'GL_EXT_GPU_SHADER4'})) >= 0) of
+            case (allbinary_java:index_of(erlang:get({This, glExtensions}), erlang:get({This, 'GL_EXT_GPU_SHADER4'})) >= 0) of
                 true ->
-                put({This, glExtensionGPUShader4}, true);
+                erlang:put({This, glExtensionGPUShader4}, true);
                 false ->
-                put({This, glExtensionGPUShader4}, false)
+                erlang:put({This, glExtensionGPUShader4}, false)
             end,
-            case (get({This, glRenderer}) =:= undefined) of
+            case (erlang:get({This, glRenderer}) =:= undefined) of
                 true ->
-                put({This, glRenderer}, get({get({This, stringUtil}), 'EMPTY_STRING'}));
+                erlang:put({This, glRenderer}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'}));
                 false -> ok
             end,
-            case (allbinary_java:index_of(string:lowercase(get({This, glRenderer})), "pixelflinger") >= 0) of
+            case (allbinary_java:index_of(string:lowercase(erlang:get({This, glRenderer})), "pixelflinger") >= 0) of
                 true ->
-                put({This, acceleratedString}, allbinary_java:string_concat(["Probably Not for ", get({This, glRenderer})])),
-                put({This, possiblyAccelerated}, false);
+                erlang:put({This, acceleratedString}, allbinary_java:string_concat(["Probably Not for ", erlang:get({This, glRenderer})])),
+                erlang:put({This, possiblyAccelerated}, false);
                 false ->
-                put({This, acceleratedString}, allbinary_java:string_concat(["Probably for ", get({This, glRenderer})])),
-                put({This, possiblyAccelerated}, true)
+                erlang:put({This, acceleratedString}, allbinary_java:string_concat(["Probably for ", erlang:get({This, glRenderer})])),
+                erlang:put({This, possiblyAccelerated}, true)
             end,
-            put({This, glExtensionDrawTexture}, false),
-            case (get({This, glVersionString}) =:= undefined) of
+            erlang:put({This, glExtensionDrawTexture}, false),
+            case (erlang:get({This, glVersionString}) =:= undefined) of
                 true ->
-                put({This, glVersionString}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-                put({This, glVersion}, get({This, 'VERSION_UNK'}));
+                erlang:put({This, glVersionString}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'})),
+                erlang:put({This, glVersion}, erlang:get({This, 'VERSION_UNK'}));
                 false ->
-                case (allbinary_java:index_of(get({This, glVersionString}), " 1.0") >= 0) of
+                case (allbinary_java:index_of(erlang:get({This, glVersionString}), " 1.0") >= 0) of
                 true ->
-                put({This, glVersion}, get({This, 'VERSION_1_0'}));
+                erlang:put({This, glVersion}, erlang:get({This, 'VERSION_1_0'}));
                 false ->
-                case (allbinary_java:index_of(get({This, glVersionString}), " 1.1") >= 0) of
+                case (allbinary_java:index_of(erlang:get({This, glVersionString}), " 1.1") >= 0) of
                 true ->
-                put({This, glVersion}, get({This, 'VERSION_1_1'}));
+                erlang:put({This, glVersion}, erlang:get({This, 'VERSION_1_1'}));
                 false ->
-                put({This, glVersion}, get({This, 'VERSION_UNK'}))
+                erlang:put({This, glVersion}, erlang:get({This, 'VERSION_UNK'}))
             end
             end
             end,
             case allbinary_java:instance_of(Gl, 'GL11') of
                 true ->
-                put({This, glInstanceVersion}, get({This, 'VERSION_1_1'}));
+                erlang:put({This, glInstanceVersion}, erlang:get({This, 'VERSION_1_1'}));
                 false ->
                 case allbinary_java:instance_of(Gl, 'GL10') of
                 true ->
-                put({This, glInstanceVersion}, get({This, 'VERSION_1_0'}));
+                erlang:put({This, glInstanceVersion}, erlang:get({This, 'VERSION_1_0'}));
                 false -> ok
             end
             end,
-            case (get({This, glVendor}) =:= undefined) of
+            case (erlang:get({This, glVendor}) =:= undefined) of
                 true ->
-                put({This, glVendor}, get({get({This, stringUtil}), 'EMPTY_STRING'}));
+                erlang:put({This, glVendor}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'}));
                 false -> ok
             end,
-            case (get({This, glExtensions}) =:= undefined) of
+            case (erlang:get({This, glExtensions}) =:= undefined) of
                 true ->
-                put({This, glExtensions}, get({get({This, stringUtil}), 'EMPTY_STRING'}));
+                erlang:put({This, glExtensions}, erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'}));
                 false -> ok
             end,
-            case get({This, possiblyAccelerated}) of
+            case erlang:get({This, possiblyAccelerated}) of
                 true ->
-                'PreLogUtil':put((fun(Target_N69574) -> (get({Target_N69574, '$class'})):toString(Target_N69574) end)((fun(Target_N69581) -> (get({Target_N69581, '$class'})):appendboolean(Target_N69581, (get({This, '$class'})):isExtension(This, get({OpenGLFeatureFactory, 'OPENGL_VERTEX_BUFFER_OBJECT'}))) end)((fun(Target_N69588) -> (get({Target_N69588, '$class'})):append(Target_N69588, "||") end)((fun(Target_N69595) -> (get({Target_N69595, '$class'})):appendboolean(Target_N69595, ((get({This, glInstanceVersion}) =:= get({This, 'VERSION_1_1'})))) end)((fun(Target_N69602) -> (get({Target_N69602, '$class'})):append(Target_N69602, "VBO:?") end)('StringMaker':new()))))), This, METHOD_NAME),
-                case (((get({This, glInstanceVersion}) =:= get({This, 'VERSION_1_1'})) orelse (get({This, '$class'})):isExtension(This, get({OpenGLFeatureFactory, 'OPENGL_VERTEX_BUFFER_OBJECT'})))) of
+                'PreLogUtil':put((fun(Target_N69574) -> (erlang:get({Target_N69574, '$class'})):toString(Target_N69574) end)((fun(Target_N69581) -> (erlang:get({Target_N69581, '$class'})):appendboolean(Target_N69581, (erlang:get({This, '$class'})):isExtension(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_VERTEX_BUFFER_OBJECT'}))) end)((fun(Target_N69588) -> (erlang:get({Target_N69588, '$class'})):append(Target_N69588, "||") end)((fun(Target_N69595) -> (erlang:get({Target_N69595, '$class'})):appendboolean(Target_N69595, ((erlang:get({This, glInstanceVersion}) =:= erlang:get({This, 'VERSION_1_1'})))) end)((fun(Target_N69602) -> (erlang:get({Target_N69602, '$class'})):append(Target_N69602, "VBO:?") end)('StringMaker':new()))))), This, METHOD_NAME),
+                case (((erlang:get({This, glInstanceVersion}) =:= erlang:get({This, 'VERSION_1_1'})) orelse (erlang:get({This, '$class'})):isExtension(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_VERTEX_BUFFER_OBJECT'})))) of
                     true ->
                     case 'AndroidUtil':isAndroid() of
                         true ->
@@ -204,36 +204,36 @@ initCapabilities(This, Gl) ->
                 false -> ok
             end,
             StringUtil = 'StringUtil':getInstance(),
-            case (get({Features, '$class'})):isDefault(Features, get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'})) of
+            case (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'})) of
                 true ->
-                case get({This, vertexBufferObjectSupport}) of
+                case erlang:get({This, vertexBufferObjectSupport}) of
                     true ->
-                    (get({OpenGLImageSpecificFactory, '$class'})):setImageFactory(OpenGLImageSpecificFactory, 'OpenGLESGL11VBOImageFactory':new());
+                    (erlang:get({OpenGLImageSpecificFactory, '$class'})):setImageFactory(OpenGLImageSpecificFactory, 'OpenGLESGL11VBOImageFactory':new());
                     false ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "OpenGL is on but "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, get({OpenGLFeatureFactory, 'OPENGL_DRAW_TEXTURE'}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " was not available"),
-                    'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, METHOD_NAME),
-                    (get({OpenGLImageSpecificFactory, '$class'})):setImageFactory(OpenGLImageSpecificFactory, 'OpenGLESGL10ImageFactory':new())
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "OpenGL is on but "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, erlang:get({OpenGLFeatureFactory, 'OPENGL_DRAW_TEXTURE'}))),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " was not available"),
+                    'PreLogUtil':put((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, METHOD_NAME),
+                    (erlang:get({OpenGLImageSpecificFactory, '$class'})):setImageFactory(OpenGLImageSpecificFactory, 'OpenGLESGL10ImageFactory':new())
                 end;
                 false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " is not on"),
-                'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, METHOD_NAME),
-                (get({OpenGLImageSpecificFactory, '$class'})):setImageFactory(OpenGLImageSpecificFactory, 'OpenGLESGL10ImageFactory':new())
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, erlang:get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " is not on"),
+                'PreLogUtil':put((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, METHOD_NAME),
+                (erlang:get({OpenGLImageSpecificFactory, '$class'})):setImageFactory(OpenGLImageSpecificFactory, 'OpenGLESGL10ImageFactory':new())
             end,
             MaxTextureSizeArray = array:new(1, {default, 0}),
-            (get({Gl, '$class'})):glGetIntegerv(Gl, get(allbinary_java:static_key('GL10', 'GL_MAX_TEXTURE_SIZE')), MaxTextureSizeArray, 0),
-            put({This, maxTextureSize}, array:get(0, MaxTextureSizeArray)),
-            put({This, initialized}, true)
+            (erlang:get({Gl, '$class'})):glGetIntegerv(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_MAX_TEXTURE_SIZE')), MaxTextureSizeArray, 0),
+            erlang:put({This, maxTextureSize}, array:get(0, MaxTextureSizeArray)),
+            erlang:put({This, initialized}, true)
         catch _:E_N70630 when E_N70630 =/= '$break', E_N70630 =/= '$continue', (not is_tuple(E_N70630) orelse element(1, E_N70630) =/= '$return') ->
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E_N70630)
+            erlang:put({local, ?MODULE, 'N67377', commonStrings}, 'CommonStrings':getInstance()),
+            (fun(Target_N70691) -> (erlang:get({Target_N70691, '$class'})):put(Target_N70691, erlang:get({erlang:get({local, ?MODULE, 'N67377', commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E_N70630) end)(erlang:get({This, logUtil}))
         end.
 
 isExtension(This, GameFeature) ->
         try
-        Index = allbinary_java:index_of(get({This, glExtensions}), (get({GameFeature, '$class'})):getName(GameFeature)),
+        Index = allbinary_java:index_of(erlang:get({This, glExtensions}), (erlang:get({GameFeature, '$class'})):getName(GameFeature)),
         case (Index >= 0) of
             true ->
             throw({'$return', true});
@@ -243,44 +243,44 @@ isExtension(This, GameFeature) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isGlExtensionDrawTexture(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glExtensionDrawTexture}).
+        (erlang:get({This, '$class'})):requireInitialization(This),
+        erlang:get({This, glExtensionDrawTexture}).
 
 isGlExtensionGPUShader100(This) ->
-        get({This, glExtensionGPUShader100}).
+        erlang:get({This, glExtensionGPUShader100}).
 
 isGlExtensionGPUShader4(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glExtensionGPUShader4}).
+        (erlang:get({This, '$class'})):requireInitialization(This),
+        erlang:get({This, glExtensionGPUShader4}).
 
 getGlVersion(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glVersion}).
+        (erlang:get({This, '$class'})):requireInitialization(This),
+        erlang:get({This, glVersion}).
 
 getGlVersionString(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glVersionString}).
+        (erlang:get({This, '$class'})):requireInitialization(This),
+        erlang:get({This, glVersionString}).
 
 getGlShaderVersion(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glShaderVersionString}).
+        (erlang:get({This, '$class'})):requireInitialization(This),
+        erlang:get({This, glShaderVersionString}).
 
 isGlThreedDrawTexture(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glThreedDrawTexture}).
+        (erlang:get({This, '$class'})):requireInitialization(This),
+        erlang:get({This, glThreedDrawTexture}).
 
 getGlRenderer(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glRenderer}).
+        (erlang:get({This, '$class'})):requireInitialization(This),
+        erlang:get({This, glRenderer}).
 
 isVertexBufferObjectSupport(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, vertexBufferObjectSupport}).
+        (erlang:get({This, '$class'})):requireInitialization(This),
+        erlang:get({This, vertexBufferObjectSupport}).
 
 isTextureSizeValid(This, WidthAndHeight) when is_integer(WidthAndHeight) ->
         try
-        (get({This, '$class'})):requireInitialization(This),
-        case (get({This, maxTextureSize}) >= WidthAndHeight) of
+        (erlang:get({This, '$class'})):requireInitialization(This),
+        case (erlang:get({This, maxTextureSize}) >= WidthAndHeight) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -291,36 +291,36 @@ isTextureSizeValid(This, WidthAndHeight) when is_integer(WidthAndHeight) ->
 toString(This) ->
         CommonSeps = 'CommonSeps':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "GL_VERSION: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, glVersionString})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " GL_SHADING_LANGUAGE_VERSION: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, glShaderVersionString})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " GL_RENDERER: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, glRenderer})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " GL_VENDOR: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, glVendor})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Is Accelerated: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, acceleratedString})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " VBO Support: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isVertexBufferObjectSupport(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Max Texture Size: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, maxTextureSize})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " GL_EXTENSIONS: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "GL_VERSION: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, glVersionString})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " GL_SHADING_LANGUAGE_VERSION: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, glShaderVersionString})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " GL_RENDERER: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, glRenderer})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " GL_VENDOR: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, glVendor})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Is Accelerated: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, acceleratedString})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " VBO Support: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isVertexBufferObjectSupport(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Max Texture Size: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, maxTextureSize})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " GL_EXTENSIONS: "),
         try
-            Tokenizer = 'Tokenizer':new(get({CommonSeps, 'SPACE'})),
-            List = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, get({This, glExtensions}), 'BasicArrayListD':new()),
-            Size = (get({List, '$class'})):size(List),
+            Tokenizer = 'Tokenizer':new(erlang:get({CommonSeps, 'SPACE'})),
+            List = (erlang:get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, erlang:get({This, glExtensions}), 'BasicArrayListD':new()),
+            Size = (erlang:get({List, '$class'})):size(List),
             lists:foreach(fun(Index) ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), array:get(Index, get({List, objectArray}))))
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72548) -> (erlang:get({Target_N72548, '$class'})):toString(Target_N72548, array:get(Index, erlang:get({List, objectArray}))) end)(erlang:get({This, stringUtil})))
             end, lists:seq(0, Size - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'TOSTRING'}), E)
+            'PreLogUtil':putOE(erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'TOSTRING'}), E)
         end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

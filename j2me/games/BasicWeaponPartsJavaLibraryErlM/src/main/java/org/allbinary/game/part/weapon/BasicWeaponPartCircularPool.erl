@@ -22,17 +22,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_BASIC_WEAPON_PART_CIRCULAR_POOL'}, 'BasicWeaponPartCircularPool':new()),
+    erlang:put({?MODULE, 'NULL_BASIC_WEAPON_PART_CIRCULAR_POOL'}, 'BasicWeaponPartCircularPool':new()),
     ok.
 
 init_fields(This) ->
-    put({This, basicWeaponPart}, get(allbinary_java:static_key('BasicWeaponPart', 'NULL_BASIC_WEAPON_PART'))),
+    erlang:put({This, basicWeaponPart}, erlang:get(allbinary_java:static_key('BasicWeaponPart', 'NULL_BASIC_WEAPON_PART'))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,10 +42,10 @@ new() ->
 
 % throws Exception
 init(This, BasicWeaponPartFactoryInterface) ->
-        put({This, basicWeaponPart}, (get({BasicWeaponPartFactoryInterface, '$class'})):getInstance(BasicWeaponPartFactoryInterface)).
+        erlang:put({This, basicWeaponPart}, (erlang:get({BasicWeaponPartFactoryInterface, '$class'})):getInstance(BasicWeaponPartFactoryInterface)).
 
 % throws Exception
 getInstance(This, SourceLayerInterface, WeaponProperties, ScoreableInterface, RelativeRelationship) ->
-        (get({get({This, basicWeaponPart}), '$class'})):init(get({This, basicWeaponPart}), SourceLayerInterface, WeaponProperties, ScoreableInterface, RelativeRelationship),
-        get({This, basicWeaponPart}).
+        (fun(Target_N65913) -> (erlang:get({Target_N65913, '$class'})):init(Target_N65913, SourceLayerInterface, WeaponProperties, ScoreableInterface, RelativeRelationship) end)(erlang:get({This, basicWeaponPart})),
+        erlang:get({This, basicWeaponPart}).
 

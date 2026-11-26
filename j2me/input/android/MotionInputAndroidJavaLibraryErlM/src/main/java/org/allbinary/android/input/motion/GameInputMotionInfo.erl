@@ -26,12 +26,12 @@ init_fields(This) ->
 new(MaxApi, MaxPointers) when is_integer(MaxApi), is_integer(MaxPointers) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MaxApi, MaxPointers),
     This.
 
 '$init'(This, MaxApi, MaxPointers) when is_integer(MaxApi), is_integer(MaxPointers) ->
     init_fields(This),
-        put({This, 'MAX_API'}, MaxApi),
-        put({This, 'MAX_POINTERS'}, MaxPointers).
+        erlang:put({This, 'MAX_API'}, MaxApi),
+        erlang:put({This, 'MAX_POINTERS'}, MaxPointers).
 

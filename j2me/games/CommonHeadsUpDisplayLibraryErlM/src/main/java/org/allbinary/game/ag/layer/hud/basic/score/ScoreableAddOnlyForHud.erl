@@ -30,15 +30,15 @@ init_fields(This) ->
 new(ScoreVectorGraphic) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ScoreVectorGraphic),
     This.
 
 '$init'(This, ScoreVectorGraphic) ->
         'Scoreable':'$init'(This, 0),
         init_fields(This),
-        put({This, scoreHudWidget}, ScoreVectorGraphic),
-        (fun(Target_N65729) -> (get({Target_N65729, '$class'})):set(Target_N65729, 0) end)((get({This, '$class'})):getScoreHudWidget(This)).
+        erlang:put({This, scoreHudWidget}, ScoreVectorGraphic),
+        (fun(Target_N65729) -> (erlang:get({Target_N65729, '$class'})):set(Target_N65729, 0) end)((erlang:get({This, '$class'})):getScoreHudWidget(This)).
 
 removePoints(This, Points) when is_integer(Points) ->
         ok;
@@ -47,10 +47,10 @@ removePoints(This, Argument1) ->
 
 addPoints(This, Points) when is_integer(Points) ->
         'Scoreable':addPoints(This, Points),
-        (fun(Target_N65875) -> (get({Target_N65875, '$class'})):add(Target_N65875, Points) end)((get({This, '$class'})):getScoreHudWidget(This));
+        (fun(Target_N65875) -> (erlang:get({Target_N65875, '$class'})):add(Target_N65875, Points) end)((erlang:get({This, '$class'})):getScoreHudWidget(This));
 addPoints(This, Argument1) ->
     'Scoreable':addPoints(This, Argument1).
 
 getScoreHudWidget(This) ->
-        get({This, scoreHudWidget}).
+        erlang:get({This, scoreHudWidget}).
 

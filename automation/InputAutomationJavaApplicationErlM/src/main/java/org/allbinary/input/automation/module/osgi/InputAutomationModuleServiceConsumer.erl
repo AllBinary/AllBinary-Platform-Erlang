@@ -31,11 +31,11 @@ init_fields(This) ->
 new(BundleContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BundleContext),
     This.
 
 '$init'(This, BundleContext) ->
-        'InputAutomationServiceConsumer':'$init'(This, (get({'InputAutomationModuleServiceInterface', '$class'})):getName('InputAutomationModuleServiceInterface'), BundleContext, 'InputAutomationModuleOSGIServiceVisitor':new()),
+        'InputAutomationServiceConsumer':'$init'(This, (erlang:get({'InputAutomationModuleServiceInterface', '$class'})):getName('InputAutomationModuleServiceInterface'), BundleContext, 'InputAutomationModuleOSGIServiceVisitor':new()),
         init_fields(This).
 

@@ -21,7 +21,7 @@
 -allbinary_implements(['KeyInputViewCompositeInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_KEY_INPUT_VIEW_COMPOSITE'}, 'NullKeyInputViewComposite':new()),
+    erlang:put({?MODULE, 'NULL_KEY_INPUT_VIEW_COMPOSITE'}, 'NullKeyInputViewComposite':new()),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

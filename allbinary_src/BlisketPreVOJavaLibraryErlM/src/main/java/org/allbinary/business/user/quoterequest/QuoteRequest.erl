@@ -35,8 +35,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, id, undefined),
     allbinary_java:init_field(This, userName, undefined),
     allbinary_java:init_field(This, projectInfo, undefined),
@@ -50,88 +50,88 @@ init_fields(This) ->
 new(UserName, Request) when (is_list(UserName) orelse UserName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UserName, Request),
     This.
 
 '$init'(This, UserName, Request) when (is_list(UserName) orelse UserName =:= undefined) ->
     init_fields(This),
         QuoteRequestData = 'QuoteRequestData':getInstance(),
-        put({This, id}, (fun(Target_N66472) -> (get({Target_N66472, '$class'})):getNext(Target_N66472) end)('QuoteRequestIdGenerator':new())),
-        (get({This, '$class'})):setUserName(This, UserName),
-        (get({This, '$class'})):setProjectInfo(This, (get({Request, '$class'})):getParameter(Request, get({QuoteRequestData, 'PROJECT_INFO'}))),
-        (get({This, '$class'})):setUserComments(This, (get({Request, '$class'})):getParameter(Request, get({QuoteRequestData, 'CUSTOMER_COMMENTS'}))),
-        (get({This, '$class'})):setBudget(This, (get({Request, '$class'})):getParameter(Request, get({QuoteRequestData, 'BUDGET'}))),
-        (get({This, '$class'})):setTimeFrame(This, (get({Request, '$class'})):getParameter(Request, get({QuoteRequestData, 'TIMEFRAME'}))),
-        (get({This, '$class'})):setComments(This, (get({Request, '$class'})):getParameter(Request, get({QuoteRequestData, 'COMMENTS'}))),
-        case (fun(Target_N66852) -> (get({Target_N66852, '$class'})):contains(Target_N66852, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        erlang:put({This, id}, (fun(Target_N66472) -> (erlang:get({Target_N66472, '$class'})):getNext(Target_N66472) end)('QuoteRequestIdGenerator':new())),
+        (erlang:get({This, '$class'})):setUserName(This, UserName),
+        (erlang:get({This, '$class'})):setProjectInfo(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get({QuoteRequestData, 'PROJECT_INFO'}))),
+        (erlang:get({This, '$class'})):setUserComments(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get({QuoteRequestData, 'CUSTOMER_COMMENTS'}))),
+        (erlang:get({This, '$class'})):setBudget(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get({QuoteRequestData, 'BUDGET'}))),
+        (erlang:get({This, '$class'})):setTimeFrame(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get({QuoteRequestData, 'TIMEFRAME'}))),
+        (erlang:get({This, '$class'})):setComments(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get({QuoteRequestData, 'COMMENTS'}))),
+        case (fun(Target_N66852) -> (erlang:get({Target_N66852, '$class'})):contains(Target_N66852, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Created with: ", (get({This, '$class'})):toHashMap(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66911) -> (erlang:get({Target_N66911, '$class'})):putF(Target_N66911, allbinary_java:string_concat(["Created with: ", (erlang:get({This, '$class'})):toHashMap(This)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
         QuoteRequestData = 'QuoteRequestData':getInstance(),
-        put({This, id}, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'ID'}))),
-        (get({This, '$class'})):setUserName(This, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('UserData', 'USERNAME')))),
-        (get({This, '$class'})):setProjectInfo(This, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'PROJECT_INFO'}))),
-        (get({This, '$class'})):setUserComments(This, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'CUSTOMER_COMMENTS'}))),
-        (get({This, '$class'})):setBudget(This, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'BUDGET'}))),
-        (get({This, '$class'})):setTimeFrame(This, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'TIMEFRAME'}))),
-        (get({This, '$class'})):setComments(This, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'COMMENTS'}))),
-        case (fun(Target_N67552) -> (get({Target_N67552, '$class'})):contains(Target_N67552, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        erlang:put({This, id}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({QuoteRequestData, 'ID'}))),
+        (erlang:get({This, '$class'})):setUserName(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('UserData', 'USERNAME')))),
+        (erlang:get({This, '$class'})):setProjectInfo(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({QuoteRequestData, 'PROJECT_INFO'}))),
+        (erlang:get({This, '$class'})):setUserComments(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({QuoteRequestData, 'CUSTOMER_COMMENTS'}))),
+        (erlang:get({This, '$class'})):setBudget(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({QuoteRequestData, 'BUDGET'}))),
+        (erlang:get({This, '$class'})):setTimeFrame(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({QuoteRequestData, 'TIMEFRAME'}))),
+        (erlang:get({This, '$class'})):setComments(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({QuoteRequestData, 'COMMENTS'}))),
+        case (fun(Target_N67552) -> (erlang:get({Target_N67552, '$class'})):contains(Target_N67552, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Created with: ", (get({This, '$class'})):toHashMap(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N67611) -> (erlang:get({Target_N67611, '$class'})):putF(Target_N67611, allbinary_java:string_concat(["Created with: ", (erlang:get({This, '$class'})):toHashMap(This)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 isValid(This) ->
         try
         try
-            put({local, valid}, true),
-            case (((get({This, userName}) =:= undefined) orelse (string:length(get({This, userName})) < 4)) orelse (string:length(get({This, userName})) > 250)) of
+            erlang:put({local, ?MODULE, 'N67724', valid}, true),
+            case (((erlang:get({This, userName}) =:= undefined) orelse (string:length(erlang:get({This, userName})) < 4)) orelse (string:length(erlang:get({This, userName})) > 250)) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N67724', valid}, false);
                 false -> ok
             end,
-            case (((get({This, projectInfo}) =:= undefined) orelse (string:length(get({This, projectInfo})) < 0)) orelse (string:length(get({This, projectInfo})) > get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
+            case (((erlang:get({This, projectInfo}) =:= undefined) orelse (string:length(erlang:get({This, projectInfo})) < 0)) orelse (string:length(erlang:get({This, projectInfo})) > erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N67724', valid}, false);
                 false -> ok
             end,
-            case (((get({This, userComments}) =:= undefined) orelse (string:length(get({This, userComments})) < 0)) orelse (string:length(get({This, userComments})) > get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
+            case (((erlang:get({This, userComments}) =:= undefined) orelse (string:length(erlang:get({This, userComments})) < 0)) orelse (string:length(erlang:get({This, userComments})) > erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N67724', valid}, false);
                 false -> ok
             end,
-            case (((get({This, budget}) =:= undefined) orelse (string:length(get({This, budget})) < 0)) orelse (string:length(get({This, budget})) > get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
+            case (((erlang:get({This, budget}) =:= undefined) orelse (string:length(erlang:get({This, budget})) < 0)) orelse (string:length(erlang:get({This, budget})) > erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N67724', valid}, false);
                 false -> ok
             end,
-            case (((get({This, timeFrame}) =:= undefined) orelse (string:length(get({This, timeFrame})) < 0)) orelse (string:length(get({This, timeFrame})) > get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
+            case (((erlang:get({This, timeFrame}) =:= undefined) orelse (string:length(erlang:get({This, timeFrame})) < 0)) orelse (string:length(erlang:get({This, timeFrame})) > erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N67724', valid}, false);
                 false -> ok
             end,
-            case (((get({This, comments}) =:= undefined) orelse (string:length(get({This, comments})) < 0)) orelse (string:length(get({This, comments})) > get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
+            case (((erlang:get({This, comments}) =:= undefined) orelse (string:length(erlang:get({This, comments})) < 0)) orelse (string:length(erlang:get({This, comments})) > erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N67724', valid}, false);
                 false -> ok
             end,
-            throw({'$return', get({local, valid})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N67724', valid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68644) -> (get({Target_N68644, '$class'})):contains(Target_N68644, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68644) -> (erlang:get({Target_N68644, '$class'})):contains(Target_N68644, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N68703) -> (erlang:get({Target_N68703, '$class'})):put(Target_N68703, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -142,41 +142,41 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            case (((get({This, userName}) =:= undefined) orelse (string:length(get({This, userName})) < 4)) orelse (string:length(get({This, userName})) > 250)) of
+            case (((erlang:get({This, userName}) =:= undefined) orelse (string:length(erlang:get({This, userName})) < 4)) orelse (string:length(erlang:get({This, userName})) > 250)) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a User Name with more than 4 characters.<br>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a User Name with more than 4 characters.<br>");
                 false -> ok
             end,
-            case (((get({This, projectInfo}) =:= undefined) orelse (string:length(get({This, projectInfo})) < 0)) orelse (string:length(get({This, projectInfo})) > get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
+            case (((erlang:get({This, projectInfo}) =:= undefined) orelse (string:length(erlang:get({This, projectInfo})) < 0)) orelse (string:length(erlang:get({This, projectInfo})) > erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Please enter Project Info with less than ", get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))]), " characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Please enter Project Info with less than ", erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))]), " characters.<br>"]));
                 false -> ok
             end,
-            case (((get({This, userComments}) =:= undefined) orelse (string:length(get({This, userComments})) < 0)) orelse (string:length(get({This, userComments})) > get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
+            case (((erlang:get({This, userComments}) =:= undefined) orelse (string:length(erlang:get({This, userComments})) < 0)) orelse (string:length(erlang:get({This, userComments})) > erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Please enter User Comments with less than ", get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))]), " characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Please enter User Comments with less than ", erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))]), " characters.<br>"]));
                 false -> ok
             end,
-            case (((get({This, budget}) =:= undefined) orelse (string:length(get({This, budget})) < 0)) orelse (string:length(get({This, budget})) > get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
+            case (((erlang:get({This, budget}) =:= undefined) orelse (string:length(erlang:get({This, budget})) < 0)) orelse (string:length(erlang:get({This, budget})) > erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Please enter Budget with less than ", get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))]), " characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Please enter Budget with less than ", erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))]), " characters.<br>"]));
                 false -> ok
             end,
-            case (((get({This, timeFrame}) =:= undefined) orelse (string:length(get({This, timeFrame})) < 0)) orelse (string:length(get({This, timeFrame})) > get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
+            case (((erlang:get({This, timeFrame}) =:= undefined) orelse (string:length(erlang:get({This, timeFrame})) < 0)) orelse (string:length(erlang:get({This, timeFrame})) > erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Please enter time frame with less than ", get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))]), " characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Please enter time frame with less than ", erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))]), " characters.<br>"]));
                 false -> ok
             end,
-            case (((get({This, comments}) =:= undefined) orelse (string:length(get({This, comments})) < 0)) orelse (string:length(get({This, comments})) > get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
+            case (((erlang:get({This, comments}) =:= undefined) orelse (string:length(erlang:get({This, comments})) < 0)) orelse (string:length(erlang:get({This, comments})) > erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB')))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Please enter comments with less than ", get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))]), " characters.<br>"]));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([allbinary_java:string_concat(["Please enter comments with less than ", erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))]), " characters.<br>"]));
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N69865) -> (get({Target_N69865, '$class'})):contains(Target_N69865, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69865) -> (erlang:get({Target_N69865, '$class'})):contains(Target_N69865, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N69924) -> (erlang:get({Target_N69924, '$class'})):put(Target_N69924, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})
@@ -185,72 +185,72 @@ validationInfo(This) ->
 
 toVector(This) ->
         Values = 'BasicArrayListD':new(),
-        (get({Values, '$class'})):add(Values, get({This, id})),
-        (get({Values, '$class'})):add(Values, get({This, userName})),
-        (get({Values, '$class'})):add(Values, get({This, projectInfo})),
-        (get({Values, '$class'})):add(Values, get({This, userComments})),
-        (get({Values, '$class'})):add(Values, get({This, budget})),
-        (get({Values, '$class'})):add(Values, get({This, timeFrame})),
-        (get({Values, '$class'})):add(Values, get({This, comments})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, id})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, userName})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, projectInfo})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, userComments})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, budget})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, timeFrame})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, comments})),
         Calendar = 'JavaCalendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N70377) -> (get({Target_N70377, '$class'})):toString(Target_N70377) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):add(Values, Time),
-        (get({Values, '$class'})):add(Values, Time),
+        Time = allbinary_java:to_string((fun(Target_N70377) -> (erlang:get({Target_N70377, '$class'})):toString(Target_N70377) end)((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        (erlang:get({Values, '$class'})):add(Values, Time),
+        (erlang:get({Values, '$class'})):add(Values, Time),
         Values.
 
 toHashMap(This) ->
         QuoteRequestData = 'QuoteRequestData':getInstance(),
-        Values = (fun(Target_N70592) -> (get({Target_N70592, '$class'})):createHashMap(Target_N70592) end)('StdUtil':getInstance()),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('UserData', 'USERNAME')), get({This, userName})),
-        (get({Values, '$class'})):put(Values, get({QuoteRequestData, 'PROJECT_INFO'}), get({This, projectInfo})),
-        (get({Values, '$class'})):put(Values, get({QuoteRequestData, 'CUSTOMER_COMMENTS'}), get({This, userComments})),
-        (get({Values, '$class'})):put(Values, get({QuoteRequestData, 'BUDGET'}), get({This, budget})),
-        (get({Values, '$class'})):put(Values, get({QuoteRequestData, 'TIMEFRAME'}), get({This, timeFrame})),
-        (get({Values, '$class'})):put(Values, get({QuoteRequestData, 'COMMENTS'}), get({This, comments})),
+        Values = (fun(Target_N70592) -> (erlang:get({Target_N70592, '$class'})):createHashMap(Target_N70592) end)('StdUtil':getInstance()),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('UserData', 'USERNAME')), erlang:get({This, userName})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get({QuoteRequestData, 'PROJECT_INFO'}), erlang:get({This, projectInfo})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get({QuoteRequestData, 'CUSTOMER_COMMENTS'}), erlang:get({This, userComments})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get({QuoteRequestData, 'BUDGET'}), erlang:get({This, budget})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get({QuoteRequestData, 'TIMEFRAME'}), erlang:get({This, timeFrame})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get({QuoteRequestData, 'COMMENTS'}), erlang:get({This, comments})),
         Calendar = 'JavaCalendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N70996) -> (get({Target_N70996, '$class'})):toString(Target_N70996) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
+        Time = allbinary_java:to_string((fun(Target_N70996) -> (erlang:get({Target_N70996, '$class'})):toString(Target_N70996) end)((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
         Values.
 
 setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userName}, Value).
+        erlang:put({This, userName}, Value).
 
 setProjectInfo(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, projectInfo}, Value).
+        erlang:put({This, projectInfo}, Value).
 
 setUserComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userComments}, Value).
+        erlang:put({This, userComments}, Value).
 
 setBudget(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, budget}, Value).
+        erlang:put({This, budget}, Value).
 
 setTimeFrame(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, timeFrame}, Value).
+        erlang:put({This, timeFrame}, Value).
 
 setComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, comments}, Value),
+        erlang:put({This, comments}, Value),
         StringUtil = 'StringUtil':getInstance(),
-        case (get({This, comments}) =:= undefined) of
+        case (erlang:get({This, comments}) =:= undefined) of
             true ->
-            put({This, comments}, get({StringUtil, 'EMPTY_STRING'}));
+            erlang:put({This, comments}, erlang:get({StringUtil, 'EMPTY_STRING'}));
             false -> ok
         end.
 
 getUserName(This) ->
-        get({This, userName}).
+        erlang:get({This, userName}).
 
 getProjectInfo(This) ->
-        get({This, projectInfo}).
+        erlang:get({This, projectInfo}).
 
 getUserComments(This) ->
-        get({This, userComments}).
+        erlang:get({This, userComments}).
 
 getBudget(This) ->
-        get({This, budget}).
+        erlang:get({This, budget}).
 
 getTimeFrame(This) ->
-        get({This, timeFrame}).
+        erlang:get({This, timeFrame}).
 
 getComments(This) ->
-        get({This, comments}).
+        erlang:get({This, comments}).
 

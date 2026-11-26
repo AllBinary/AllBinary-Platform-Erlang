@@ -24,7 +24,7 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, eventHandler}, 'TechEventHandler':new()),
+    erlang:put({?MODULE, eventHandler}, 'TechEventHandler':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,10 +44,10 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('TechEventHandler', eventHandler)).
+        erlang:get(allbinary_java:static_key('TechEventHandler', eventHandler)).
 
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         TechEventListenerInterface = (EventListenerInterface),
-        (get({TechEventListenerInterface, '$class'})):onTechEvent(TechEventListenerInterface, EventObject).
+        (erlang:get({TechEventListenerInterface, '$class'})):onTechEvent(TechEventListenerInterface, EventObject).
 

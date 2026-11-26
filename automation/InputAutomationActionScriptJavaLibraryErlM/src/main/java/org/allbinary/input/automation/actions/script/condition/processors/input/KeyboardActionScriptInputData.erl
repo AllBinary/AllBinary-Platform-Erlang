@@ -18,11 +18,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "KEY_ACTION_INPUT_NAME"),
-    put({?MODULE, 'KEY'}, "KEY_ACTION_INPUT_KEY"),
-    put({?MODULE, 'DELAY_BETWEEN_KEYS'}, "KEY_ACTION_INPUT_DELAY_BETWEEN_KEYS"),
-    put({?MODULE, 'PRESS'}, "KEY_ACTION_INPUT_PRESS"),
-    put({?MODULE, 'RELEASE'}, "KEY_ACTION_INPUT_RELEASE"),
+    erlang:put({?MODULE, 'NAME'}, "KEY_ACTION_INPUT_NAME"),
+    erlang:put({?MODULE, 'KEY'}, "KEY_ACTION_INPUT_KEY"),
+    erlang:put({?MODULE, 'DELAY_BETWEEN_KEYS'}, "KEY_ACTION_INPUT_DELAY_BETWEEN_KEYS"),
+    erlang:put({?MODULE, 'PRESS'}, "KEY_ACTION_INPUT_PRESS"),
+    erlang:put({?MODULE, 'RELEASE'}, "KEY_ACTION_INPUT_RELEASE"),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

@@ -42,12 +42,12 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, index}, 0),
+    erlang:put({?MODULE, index}, 0),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, running, false),
     allbinary_java:init_field(This, screenScavangerRobot, undefined),
     allbinary_java:init_field(This, savedCaptureGenericProfileDataWorkerType, undefined),
@@ -57,60 +57,60 @@ init_fields(This) ->
 new(SavedCaptureGenericProfileDataWorkerType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SavedCaptureGenericProfileDataWorkerType),
     This.
 
 '$init'(This, SavedCaptureGenericProfileDataWorkerType) ->
     'BasicEventHandler':'$init'(This),
     init_fields(This),
-        put({This, savedCaptureGenericProfileDataWorkerType}, SavedCaptureGenericProfileDataWorkerType),
-        put({This, screenScavangerRobot}, 'ScreenScavangerRobot':new()),
-        put(allbinary_java:static_key('SavedCaptureImagesWorker', index), 'ProcessingFrameIndexFactory':next()).
+        erlang:put({This, savedCaptureGenericProfileDataWorkerType}, SavedCaptureGenericProfileDataWorkerType),
+        erlang:put({This, screenScavangerRobot}, 'ScreenScavangerRobot':new()),
+        erlang:put(allbinary_java:static_key('SavedCaptureImagesWorker', index), 'ProcessingFrameIndexFactory':next()).
 
 % throws Exception
 setThread(This, Thread) ->
         ok.
 
 isRunning(This) ->
-        get({This, running}).
+        erlang:get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running);
+        erlang:put({This, running}, Running);
 setRunning(This, Argument1) ->
     'BasicEventHandler':setRunning(This, Argument1).
 
 run(This) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, true),
+            (fun(Target_N66774) -> (erlang:get({Target_N66774, '$class'})):putF(Target_N66774, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):setRunning(This, true),
             TimeHelper = 'TimeDelayHelper':new(1000),
-            (fun Loop() -> case (get({This, '$class'})):isRunning(This) of true ->
-                (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-                Frame = get(allbinary_java:static_key('SavedCaptureImagesWorker', index)),
+            (fun Loop() -> case (erlang:get({This, '$class'})):isRunning(This) of true ->
+                (erlang:get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
+                Frame = erlang:get(allbinary_java:static_key('SavedCaptureImagesWorker', index)),
                 FilePathStringBuffer = 'StringMaker':new(),
-                (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, (get({get({This, savedCaptureGenericProfileDataWorkerType}), '$class'})):getPath(get({This, savedCaptureGenericProfileDataWorkerType}))),
-                (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((get({Frame, '$class'})):toString(Frame))),
-                (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, (fun(Target_N67143) -> (get({Target_N67143, '$class'})):getExtension(Target_N67143) end)(get({'MediaDataFactory':getInstance(), 'JPG'}))),
-                FilePath = (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Loading Image File Path: ", FilePath]), This, get({get({This, commonStrings}), 'RUN'})),
+                (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, (fun(Target_N67043) -> (erlang:get({Target_N67043, '$class'})):getPath(Target_N67043) end)(erlang:get({This, savedCaptureGenericProfileDataWorkerType}))),
+                (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((erlang:get({Frame, '$class'})):toString(Frame))),
+                (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, (fun(Target_N67143) -> (erlang:get({Target_N67143, '$class'})):getExtension(Target_N67143) end)(erlang:get({'MediaDataFactory':getInstance(), 'JPG'}))),
+                FilePath = (erlang:get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
+                (fun(Target_N67224) -> (erlang:get({Target_N67224, '$class'})):putF(Target_N67224, allbinary_java:string_concat(["Loading Image File Path: ", FilePath]), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
                 File = 'JavaFile':new(FilePath),
-                case (get({File, '$class'})):isFile(File) of
+                case (erlang:get({File, '$class'})):isFile(File) of
                     true ->
                     BufferedImage = 'ImageIO':read(File),
-                    put(allbinary_java:static_key('SavedCaptureImagesWorker', index), get(allbinary_java:static_key('SavedCaptureImagesWorker', index)) + 1),
-                    (fun(Target_N67514) -> (get({Target_N67514, '$class'})):add(Target_N67514, 'BufferedImageFrameCacheable':new(BufferedImage, Frame)) end)('CapturedBufferedImagesCacheSingleton':getInstance()),
+                    erlang:put(allbinary_java:static_key('SavedCaptureImagesWorker', index), erlang:get(allbinary_java:static_key('SavedCaptureImagesWorker', index)) + 1),
+                    (fun(Target_N67514) -> (erlang:get({Target_N67514, '$class'})):add(Target_N67514, 'BufferedImageFrameCacheable':new(BufferedImage, Frame)) end)('CapturedBufferedImagesCacheSingleton':getInstance()),
                     CapturedImageEvent = 'CapturedImageWorkerResultsEvent':new(This, Frame, BufferedImage),
-                    (get({This, '$class'})):fireEvent(This, CapturedImageEvent);
+                    (erlang:get({This, '$class'})):fireEvent(This, CapturedImageEvent);
                     false ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Could Not Load File: ", FilePath]), This, get({get({This, commonStrings}), 'RUN'}))
+                    (fun(Target_N67363) -> (erlang:get({Target_N67363, '$class'})):putF(Target_N67363, allbinary_java:string_concat(["Could Not Load File: ", FilePath]), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil}))
                 end,
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'ELAPSED'}) + (get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, get({get({This, commonStrings}), 'RUN'})),
-                (get({This, '$class'})):setRunning(This, false),
+                (fun(Target_N67666) -> (erlang:get({Target_N67666, '$class'})):putF(Target_N67666, (erlang:get({'CommonLabels':getInstance(), 'ELAPSED'}) + (erlang:get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+                (erlang:get({This, '$class'})):setRunning(This, false),
                 Loop();
             false -> ok end end)(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'RUN'}))
+            (fun(Target_N67795) -> (erlang:get({Target_N67795, '$class'})):putF(Target_N67795, erlang:get({erlang:get({This, commonStrings}), 'END'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
+            (fun(Target_N67874) -> (erlang:get({Target_N67874, '$class'})):put(Target_N67874, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 

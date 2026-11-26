@@ -15,7 +15,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -25,11 +25,11 @@ new() ->
 
 millisForHourLocal(Hour) when is_integer(Hour) ->
         Cal = 'JavaCalendar':getInstance(),
-        (get({Cal, '$class'})):set(Cal, 'JavaCalendar':'HOUR_OF_DAY'(), Hour),
-        (get({Cal, '$class'})):set(Cal, 'JavaCalendar':'MINUTE'(), 0),
-        (get({Cal, '$class'})):set(Cal, 'JavaCalendar':'SECOND'(), 0),
-        (get({Cal, '$class'})):set(Cal, 'JavaCalendar':'MILLISECOND'(), 0),
-        (get({Cal, '$class'})):getTimeInMillis(Cal).
+        (erlang:get({Cal, '$class'})):set(Cal, 'JavaCalendar':'HOUR_OF_DAY'(), Hour),
+        (erlang:get({Cal, '$class'})):set(Cal, 'JavaCalendar':'MINUTE'(), 0),
+        (erlang:get({Cal, '$class'})):set(Cal, 'JavaCalendar':'SECOND'(), 0),
+        (erlang:get({Cal, '$class'})):set(Cal, 'JavaCalendar':'MILLISECOND'(), 0),
+        (erlang:get({Cal, '$class'})):getTimeInMillis(Cal).
 
 isNight_returnsTrue_for_hours_less_than_6(This) ->
         ok % Otherwise - statement - ForEachStmt
@@ -45,9 +45,9 @@ isNight_returnsFalse_for_boundary_hours_6_and_18(This) ->
 
 getNightOrDay_returns_expected_label(This) ->
         NightUtil = 'TestableTimeTypeUtil':new(0),
-        'Assertions':assertEquals(get({NightUtil, 'NIGHT'}), (get({NightUtil, '$class'})):getNightOrDay(NightUtil)),
+        'Assertions':assertEquals(erlang:get({NightUtil, 'NIGHT'}), (erlang:get({NightUtil, '$class'})):getNightOrDay(NightUtil)),
         DayUtil = 'TestableTimeTypeUtil':new(12),
-        'Assertions':assertEquals(get({DayUtil, 'DAY'}), (get({DayUtil, '$class'})):getNightOrDay(DayUtil)).
+        'Assertions':assertEquals(erlang:get({DayUtil, 'DAY'}), (erlang:get({DayUtil, '$class'})):getNightOrDay(DayUtil)).
 
 getHourOfDay_long_converts_epoch_to_local_hour(This) ->
         Util = 'TimeTypeUtil':new(),
@@ -65,8 +65,8 @@ getNightOrDay_long_consistency(This) ->
         Util = 'TimeTypeUtil':new(),
         NightMillis = 'TimeTypeTest':millisForHourLocal(0),
         DayMillis = 'TimeTypeTest':millisForHourLocal(12),
-        'Assertions':assertEquals(get({Util, 'NIGHT'}), (get({Util, '$class'})):getNightOrDay(Util, NightMillis)),
-        'Assertions':assertEquals(get({Util, 'DAY'}), (get({Util, '$class'})):getNightOrDay(Util, DayMillis)).
+        'Assertions':assertEquals(erlang:get({Util, 'NIGHT'}), (erlang:get({Util, '$class'})):getNightOrDay(Util, NightMillis)),
+        'Assertions':assertEquals(erlang:get({Util, 'DAY'}), (erlang:get({Util, '$class'})):getNightOrDay(Util, DayMillis)).
 
 boundaries_day_for_long_based_api(This) ->
         Util = 'TimeTypeUtil':new(),
@@ -75,8 +75,8 @@ boundaries_day_for_long_based_api(This) ->
 
 constants_accessible_and_stable(This) ->
         Util = 'TimeTypeUtil':new(),
-        'Assertions':assertEquals("Night", get({Util, 'NIGHT'})),
-        'Assertions':assertEquals("Day", get({Util, 'DAY'})).
+        'Assertions':assertEquals("Night", erlang:get({Util, 'NIGHT'})),
+        'Assertions':assertEquals("Day", erlang:get({Util, 'DAY'})).
 
 getInstance_returns_same_singleton(This) ->
         A = 'TimeTypeUtil':getInstance(),

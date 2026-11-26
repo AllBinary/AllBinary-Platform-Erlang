@@ -66,63 +66,63 @@ init_fields(This) ->
     allbinary_java:init_field(This, structureToCloseCollisionGameNotificationEvent, undefined),
     allbinary_java:init_field(This, buildingGameNotificationEvent, undefined),
     allbinary_java:init_field(This, mapEdgeGameNotificationEvent, undefined),
-    put({This, dropCellPositionHistory}, 'DropCellPositionHistory':getInstance()),
+    erlang:put({This, dropCellPositionHistory}, 'DropCellPositionHistory':getInstance()),
     ok.
 
 
 new(GroupInterface, IsUnitProducer) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), is_boolean(IsUnitProducer) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GroupInterface, IsUnitProducer),
     This.
 
 '$init'(This, GroupInterface, IsUnitProducer) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), is_boolean(IsUnitProducer) ->
         'RTSFormInput':'$init'(This, GroupInterface),
         init_fields(This),
-        put({This, isUnitProducer}, IsUnitProducer),
+        erlang:put({This, isUnitProducer}, IsUnitProducer),
         SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
         BasicColorFactory = 'BasicColorFactory':getInstance(),
-        put({This, buildOnPathGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'BUILD_ON_PATH'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        put({This, spotTakenGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'SPOT_TAKEN'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        put({This, selectBuildSpotGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'SELECT_BUILD_SPOT'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        put({This, roadCollisionGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'ROAD_COLLISION'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        put({This, noMoneyGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'NO_MONEY'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        put({This, buildingCollisionGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'BUILDING_COLLISION'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        put({This, structureToCloseCollisionGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'STRUCTURE_TO_CLOSE'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        put({This, buildingGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'BUILDING'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        put({This, mapEdgeGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'MAP_EDGE'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))).
+        erlang:put({This, buildOnPathGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'BUILD_ON_PATH'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
+        erlang:put({This, spotTakenGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'SPOT_TAKEN'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
+        erlang:put({This, selectBuildSpotGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'SELECT_BUILD_SPOT'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
+        erlang:put({This, roadCollisionGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'ROAD_COLLISION'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
+        erlang:put({This, noMoneyGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'NO_MONEY'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
+        erlang:put({This, buildingCollisionGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'BUILDING_COLLISION'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
+        erlang:put({This, structureToCloseCollisionGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'STRUCTURE_TO_CLOSE'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
+        erlang:put({This, buildingGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'BUILDING'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
+        erlang:put({This, mapEdgeGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'MAP_EDGE'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))).
 
 % throws Exception
 setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
         'RTSFormInput':setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager),
         GeographicMapCompositeInterface = AllBinaryGameLayerManager,
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        (get({get({This, buildOnPathGameNotificationEvent}), '$class'})):setBasicColorP(get({This, buildOnPathGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)),
-        (get({get({This, spotTakenGameNotificationEvent}), '$class'})):setBasicColorP(get({This, spotTakenGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)),
-        (get({get({This, selectBuildSpotGameNotificationEvent}), '$class'})):setBasicColorP(get({This, selectBuildSpotGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)),
-        (get({get({This, roadCollisionGameNotificationEvent}), '$class'})):setBasicColorP(get({This, roadCollisionGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)),
-        (get({get({This, noMoneyGameNotificationEvent}), '$class'})):setBasicColorP(get({This, noMoneyGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)),
-        (get({get({This, buildingCollisionGameNotificationEvent}), '$class'})):setBasicColorP(get({This, buildingCollisionGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)),
-        (get({get({This, structureToCloseCollisionGameNotificationEvent}), '$class'})):setBasicColorP(get({This, structureToCloseCollisionGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)),
-        (get({get({This, buildingGameNotificationEvent}), '$class'})):setBasicColorP(get({This, buildingGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)),
-        (get({get({This, mapEdgeGameNotificationEvent}), '$class'})):setBasicColorP(get({This, mapEdgeGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)).
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        (fun(Target_N68635) -> (erlang:get({Target_N68635, '$class'})):setBasicColorP(Target_N68635, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, buildOnPathGameNotificationEvent})),
+        (fun(Target_N68677) -> (erlang:get({Target_N68677, '$class'})):setBasicColorP(Target_N68677, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, spotTakenGameNotificationEvent})),
+        (fun(Target_N68719) -> (erlang:get({Target_N68719, '$class'})):setBasicColorP(Target_N68719, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, selectBuildSpotGameNotificationEvent})),
+        (fun(Target_N68761) -> (erlang:get({Target_N68761, '$class'})):setBasicColorP(Target_N68761, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, roadCollisionGameNotificationEvent})),
+        (fun(Target_N68803) -> (erlang:get({Target_N68803, '$class'})):setBasicColorP(Target_N68803, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, noMoneyGameNotificationEvent})),
+        (fun(Target_N68845) -> (erlang:get({Target_N68845, '$class'})):setBasicColorP(Target_N68845, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, buildingCollisionGameNotificationEvent})),
+        (fun(Target_N68887) -> (erlang:get({Target_N68887, '$class'})):setBasicColorP(Target_N68887, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, structureToCloseCollisionGameNotificationEvent})),
+        (fun(Target_N68929) -> (erlang:get({Target_N68929, '$class'})):setBasicColorP(Target_N68929, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, buildingGameNotificationEvent})),
+        (fun(Target_N68971) -> (erlang:get({Target_N68971, '$class'})):setBasicColorP(Target_N68971, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, mapEdgeGameNotificationEvent})).
 
 % throws Exception
 processGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, ItemIndex) when is_integer(ItemIndex) ->
         'RTSFormInput':process(This, LayerManager),
-        (get({This, '$class'})):buildFromMotionInput(This, RtsPlayerLayerInterface, LayerManager, Item, ItemIndex);
+        (erlang:get({This, '$class'})):buildFromMotionInput(This, RtsPlayerLayerInterface, LayerManager, Item, ItemIndex);
 processGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'RTSFormInput':processGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 isPositionBlocked(This) ->
-        (get({get({This, dropCellPositionHistory}), '$class'})):isCellPositionWithDrop(get({This, dropCellPositionHistory}), (get({This, '$class'})):getSelectedGeographicCellPosition(This)).
+        (fun(Target_N69329) -> (erlang:get({Target_N69329, '$class'})):isCellPositionWithDrop(Target_N69329, (erlang:get({This, '$class'})):getSelectedGeographicCellPosition(This)) end)(erlang:get({This, dropCellPositionHistory})).
 
 isDemoLocked(This, Item) ->
         try
         FactoryItem = Item,
-        LayerInterfaceFactoryInterface = (get({FactoryItem, '$class'})):getLayerInterfaceFactoryInterface(FactoryItem),
-        case ((fun(Target_N69512) -> (get({Target_N69512, '$class'})):isLocked(Target_N69512) end)('LockedUtil':getInstance()) andalso (get({LayerInterfaceFactoryInterface, '$class'})):isDemoLocked(LayerInterfaceFactoryInterface)) of
+        LayerInterfaceFactoryInterface = (erlang:get({FactoryItem, '$class'})):getLayerInterfaceFactoryInterface(FactoryItem),
+        case ((fun(Target_N69512) -> (erlang:get({Target_N69512, '$class'})):isLocked(Target_N69512) end)('LockedUtil':getInstance()) andalso (erlang:get({LayerInterfaceFactoryInterface, '$class'})):isDemoLocked(LayerInterfaceFactoryInterface)) of
             true ->
             throw({'$return', true});
             false ->
@@ -134,62 +134,62 @@ isDemoLocked(This, Item) ->
 buildFromMotionInput(This, RtsPlayerLayerInterface, LayerManager, Item, ItemIndex) when is_integer(ItemIndex) ->
         try
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, "buildFromMotionInput"),
+        (fun(Target_N69690) -> (erlang:get({Target_N69690, '$class'})):putF(Target_N69690, erlang:get({CommonStrings, 'START'}), This, "buildFromMotionInput") end)(erlang:get({This, logUtil})),
         case (LayerManager =:= undefined) of
             true ->
             erlang:error({'RuntimeException'});
             false -> ok
         end,
         GeographicMapCompositeInterface = LayerManager,
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        case (get({This, '$class'})):isDemoLocked(This, Item) of
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        case (erlang:get({This, '$class'})):isDemoLocked(This, Item) of
             true ->
-            (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-            (fun(Target_N69963) -> (get({Target_N69963, '$class'})):fireWithColor(Target_N69963, (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)('LockedFeatureNotificationUtil':getInstance()),
+            (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
+            (fun(Target_N69963) -> (erlang:get({Target_N69963, '$class'})):fireWithColor(Target_N69963, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)('LockedFeatureNotificationUtil':getInstance()),
             throw({'$return', ok});
             false -> ok
         end,
-        GeographicMapCellPosition = (get({This, '$class'})):getSelectedGeographicCellPosition(This),
-        case (GeographicMapCellPosition =/= get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) of
+        GeographicMapCellPosition = (erlang:get({This, '$class'})):getSelectedGeographicCellPosition(This),
+        case (GeographicMapCellPosition =/= erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))) of
             true ->
-            case (not (get({This, '$class'})):isPositionBlocked(This)) of
+            case (not (erlang:get({This, '$class'})):isPositionBlocked(This)) of
                 true ->
-                GeographicMapCellType = (get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, GeographicMapCellPosition),
-                RaceTrackGeographicMapCellTypeFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellTypeFactory(GeographicMapInterface),
-                case (not (get({RaceTrackGeographicMapCellTypeFactory, '$class'})):isPath(RaceTrackGeographicMapCellTypeFactory, GeographicMapCellType)) of
+                GeographicMapCellType = (erlang:get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, GeographicMapCellPosition),
+                RaceTrackGeographicMapCellTypeFactory = (erlang:get({GeographicMapInterface, '$class'})):getGeographicMapCellTypeFactory(GeographicMapInterface),
+                case (not (erlang:get({RaceTrackGeographicMapCellTypeFactory, '$class'})):isPath(RaceTrackGeographicMapCellTypeFactory, GeographicMapCellType)) of
                     true ->
-                    case (array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray})) =:= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
+                    case (array:get(ItemIndex, erlang:get({This, newUnconstructedRTSLayerInterfaceArray})) =:= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
                         true ->
-                        put({This, newUnconstructedRTSLayerInterfaceArray}, array:set(ItemIndex, (get({This, '$class'})):getInstance(This, LayerManager, Item, GeographicMapCellPosition), get({This, newUnconstructedRTSLayerInterfaceArray})));
+                        erlang:put({This, newUnconstructedRTSLayerInterfaceArray}, array:set(ItemIndex, (erlang:get({This, '$class'})):getInstance(This, LayerManager, Item, GeographicMapCellPosition), erlang:get({This, newUnconstructedRTSLayerInterfaceArray})));
                         false ->
-                        PositionedLayer = array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray})),
-                        CellPoint = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
-                        (get({PositionedLayer, '$class'})):setPosition(PositionedLayer, (get({CellPoint, '$class'})):getX(CellPoint), (get({CellPoint, '$class'})):getY(CellPoint), (get({CellPoint, '$class'})):getZ(CellPoint)),
-                        (get({get({PositionedLayer, geographicMapCellPositionAreaBase}), '$class'})):update(get({PositionedLayer, geographicMapCellPositionAreaBase}), GeographicMapInterface)
+                        PositionedLayer = array:get(ItemIndex, erlang:get({This, newUnconstructedRTSLayerInterfaceArray})),
+                        CellPoint = (erlang:get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
+                        (erlang:get({PositionedLayer, '$class'})):setPosition(PositionedLayer, (erlang:get({CellPoint, '$class'})):getX(CellPoint), (erlang:get({CellPoint, '$class'})):getY(CellPoint), (erlang:get({CellPoint, '$class'})):getZ(CellPoint)),
+                        (fun(Target_N70895) -> (erlang:get({Target_N70895, '$class'})):update(Target_N70895, GeographicMapInterface) end)(erlang:get({PositionedLayer, geographicMapCellPositionAreaBase}))
                     end,
-                    RtsLayer = array:get(ItemIndex, get({This, newUnconstructedRTSLayerInterfaceArray})),
-                    (get({This, '$class'})):attemptBuild(This, RtsPlayerLayerInterface, LayerManager, RtsLayer, ItemIndex);
+                    RtsLayer = array:get(ItemIndex, erlang:get({This, newUnconstructedRTSLayerInterfaceArray})),
+                    (erlang:get({This, '$class'})):attemptBuild(This, RtsPlayerLayerInterface, LayerManager, RtsLayer, ItemIndex);
                     false ->
-                    (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-                    case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
+                    (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
+                    case (not (erlang:get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                         true ->
-                        (fun(Target_N70597) -> (get({Target_N70597, '$class'})):fireEvent(Target_N70597, get({This, buildOnPathGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                        (fun(Target_N70597) -> (erlang:get({Target_N70597, '$class'})):fireEvent(Target_N70597, erlang:get({This, buildOnPathGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                         false -> ok
                     end
                 end;
                 false ->
-                (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-                case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
+                (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
+                case (not (erlang:get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                     true ->
-                    (fun(Target_N70314) -> (get({Target_N70314, '$class'})):fireEvent(Target_N70314, get({This, spotTakenGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                    (fun(Target_N70314) -> (erlang:get({Target_N70314, '$class'})):fireEvent(Target_N70314, erlang:get({This, spotTakenGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                     false -> ok
                 end
             end;
             false ->
-            (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-            case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
+            (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
+            case (not (erlang:get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N70170) -> (get({Target_N70170, '$class'})):fireEvent(Target_N70170, get({This, selectBuildSpotGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N70170) -> (erlang:get({Target_N70170, '$class'})):fireEvent(Target_N70170, erlang:get({This, selectBuildSpotGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end
         end
@@ -200,54 +200,54 @@ buildFromMotionInput(This, Argument1, Argument2, Argument3, Argument4) ->
 % throws Exception
 attemptBuild(This, RtsPlayerLayerInterface, LayerManager, LayerInterface, ItemIndex) when is_integer(ItemIndex) ->
         try
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N71297) -> (get({Target_N71297, '$class'})):toString(Target_N71297) end)((fun(Target_N71304) -> (get({Target_N71304, '$class'})):append(Target_N71304, (fun(Target_N71340) -> (get({Target_N71340, '$class'})):toString(Target_N71340, LayerInterface) end)('StringUtil':getInstance())) end)((fun(Target_N71311) -> (get({Target_N71311, '$class'})):append(Target_N71311, "Layer: ") end)('StringMaker':new()))), This, "attemptBuild"),
-        GeographicMapCellPositionArea = get({LayerInterface, geographicMapCellPositionAreaBase}),
-        OccupyList = (get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
-        case (not (get({This, '$class'})):isBuildAttemptValid(This, RtsPlayerLayerInterface, LayerInterface)) of
+        (fun(Target_N71277) -> (erlang:get({Target_N71277, '$class'})):putF(Target_N71277, (fun(Target_N71297) -> (erlang:get({Target_N71297, '$class'})):toString(Target_N71297) end)((fun(Target_N71304) -> (erlang:get({Target_N71304, '$class'})):append(Target_N71304, (fun(Target_N71340) -> (erlang:get({Target_N71340, '$class'})):toString(Target_N71340, LayerInterface) end)('StringUtil':getInstance())) end)((fun(Target_N71311) -> (erlang:get({Target_N71311, '$class'})):append(Target_N71311, "Layer: ") end)('StringMaker':new()))), This, "attemptBuild") end)(erlang:get({This, logUtil})),
+        GeographicMapCellPositionArea = erlang:get({LayerInterface, geographicMapCellPositionAreaBase}),
+        OccupyList = (erlang:get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
+        case (not (erlang:get({This, '$class'})):isBuildAttemptValid(This, RtsPlayerLayerInterface, LayerInterface)) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        put({local, geographicMapCellType}, undefined),
+        erlang:put({local, ?MODULE, 'N71266', geographicMapCellType}, undefined),
         lists:foreach(fun(Index) ->
             GeographicMapCompositeInterface = LayerManager,
-            GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-            put({local, geographicMapCellType}, (get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, (get({OccupyList, '$class'})):get(OccupyList, Index))),
-            RaceTrackGeographicMapCellTypeFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellTypeFactory(GeographicMapInterface),
-            case (get({RaceTrackGeographicMapCellTypeFactory, '$class'})):isPath(RaceTrackGeographicMapCellTypeFactory, get({local, geographicMapCellType})) of
+            GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+            erlang:put({local, ?MODULE, 'N71266', geographicMapCellType}, (erlang:get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, (erlang:get({OccupyList, '$class'})):get(OccupyList, Index))),
+            RaceTrackGeographicMapCellTypeFactory = (erlang:get({GeographicMapInterface, '$class'})):getGeographicMapCellTypeFactory(GeographicMapInterface),
+            case (erlang:get({RaceTrackGeographicMapCellTypeFactory, '$class'})):isPath(RaceTrackGeographicMapCellTypeFactory, erlang:get({local, ?MODULE, 'N71266', geographicMapCellType})) of
                 true ->
-                (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-                case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
+                (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
+                case (not (erlang:get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                     true ->
-                    (fun(Target_N71936) -> (get({Target_N71936, '$class'})):fireEvent(Target_N71936, get({This, roadCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                    (fun(Target_N71936) -> (erlang:get({Target_N71936, '$class'})):fireEvent(Target_N71936, erlang:get({This, roadCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                     false -> ok
                 end,
                 throw({'$return', false});
                 false -> ok
             end
-        end, lists:seq(((get({OccupyList, '$class'})):size(OccupyList) - 1), 0, -1)),
-        Cost = (get({LayerInterface, '$class'})):getCost(LayerInterface),
-        Capital = (get({RtsPlayerLayerInterface, '$class'})):getCapital(RtsPlayerLayerInterface),
+        end, lists:seq(((erlang:get({OccupyList, '$class'})):size(OccupyList) - 1), 0, -1)),
+        Cost = (erlang:get({LayerInterface, '$class'})):getCost(LayerInterface),
+        Capital = (erlang:get({RtsPlayerLayerInterface, '$class'})):getCapital(RtsPlayerLayerInterface),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Trying to Build: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({LayerInterface, '$class'})):getName(LayerInterface)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " for: $"),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Cost),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " with "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((get({Capital, '$class'})):getTotalMoney(Capital))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "attemptBuild"),
-        case (Cost =< (get({Capital, '$class'})):getTotalMoney(Capital)) of
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Trying to Build: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({LayerInterface, '$class'})):getName(LayerInterface)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " for: $"),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Cost),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " with "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((erlang:get({Capital, '$class'})):getTotalMoney(Capital))),
+        (fun(Target_N72407) -> (erlang:get({Target_N72407, '$class'})):putF(Target_N72407, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "attemptBuild") end)(erlang:get({This, logUtil})),
+        case (Cost =< (erlang:get({Capital, '$class'})):getTotalMoney(Capital)) of
             true ->
-            (get({LayerInterface, '$class'})):construct(LayerInterface, RtsPlayerLayerInterface),
-            put({This, newUnconstructedRTSLayerInterfaceArray}, array:set(ItemIndex, 'CollidableDestroyableDamageableLayer':getNullInstance(), get({This, newUnconstructedRTSLayerInterfaceArray}))),
-            (get({Capital, '$class'})):removeMoney(Capital, Cost),
-            (get({This, '$class'})):add(This, RtsPlayerLayerInterface, LayerManager, LayerInterface),
+            (erlang:get({LayerInterface, '$class'})):construct(LayerInterface, RtsPlayerLayerInterface),
+            erlang:put({This, newUnconstructedRTSLayerInterfaceArray}, array:set(ItemIndex, 'CollidableDestroyableDamageableLayer':getNullInstance(), erlang:get({This, newUnconstructedRTSLayerInterfaceArray}))),
+            (erlang:get({Capital, '$class'})):removeMoney(Capital, Cost),
+            (erlang:get({This, '$class'})):add(This, RtsPlayerLayerInterface, LayerManager, LayerInterface),
             throw({'$return', true});
             false ->
-            (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-            case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
+            (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
+            case (not (erlang:get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N72561) -> (get({Target_N72561, '$class'})):fireEvent(Target_N72561, get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N72561) -> (erlang:get({Target_N72561, '$class'})):fireEvent(Target_N72561, erlang:get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end,
             throw({'$return', false})
@@ -259,35 +259,35 @@ attemptBuild(This, Argument1, Argument2, Argument3, Argument4) ->
 % throws Exception
 isBuildAttemptValid(This, RtsPlayerLayerInterface, LayerInterface) ->
         try
-        GeographicMapCellPositionArea = get({LayerInterface, geographicMapCellPositionAreaBase}),
-        OccupyList = (get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
-        case (get({get({This, dropCellPositionHistory}), '$class'})):anyCellPositionWithDrop(get({This, dropCellPositionHistory}), OccupyList) of
+        GeographicMapCellPositionArea = erlang:get({LayerInterface, geographicMapCellPositionAreaBase}),
+        OccupyList = (erlang:get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
+        case (fun(Target_N73016) -> (erlang:get({Target_N73016, '$class'})):anyCellPositionWithDrop(Target_N73016, OccupyList) end)(erlang:get({This, dropCellPositionHistory})) of
             true ->
-            (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-            case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
+            (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
+            case (not (erlang:get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N73122) -> (get({Target_N73122, '$class'})):fireEvent(Target_N73122, get({This, buildingCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N73122) -> (erlang:get({Target_N73122, '$class'})):fireEvent(Target_N73122, erlang:get({This, buildingCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end,
             throw({'$return', false});
             false -> ok
         end,
-        case (get({This, isUnitProducer}) andalso (get({get({This, dropCellPositionHistory}), '$class'})):anyCellPositionWithDrop(get({This, dropCellPositionHistory}), (get({GeographicMapCellPositionArea, '$class'})):getSurroundingGeographicMapCellPositionList(GeographicMapCellPositionArea))) of
+        case (erlang:get({This, isUnitProducer}) andalso (fun(Target_N73193) -> (erlang:get({Target_N73193, '$class'})):anyCellPositionWithDrop(Target_N73193, (erlang:get({GeographicMapCellPositionArea, '$class'})):getSurroundingGeographicMapCellPositionList(GeographicMapCellPositionArea)) end)(erlang:get({This, dropCellPositionHistory}))) of
             true ->
-            (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-            case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
+            (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
+            case (not (erlang:get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                 true ->
-                (fun(Target_N73469) -> (get({Target_N73469, '$class'})):fireEvent(Target_N73469, get({This, structureToCloseCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                (fun(Target_N73469) -> (erlang:get({Target_N73469, '$class'})):fireEvent(Target_N73469, erlang:get({This, structureToCloseCollisionGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                 false -> ok
             end,
             throw({'$return', false});
             false ->
-            case (get({This, '$class'})):isSurroundingCellsOffMap(This, LayerInterface) of
+            case (erlang:get({This, '$class'})):isSurroundingCellsOffMap(This, LayerInterface) of
                 true ->
-                (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-                case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
+                (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
+                case (not (erlang:get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
                     true ->
-                    (fun(Target_N73338) -> (get({Target_N73338, '$class'})):fireEvent(Target_N73338, get({This, mapEdgeGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                    (fun(Target_N73338) -> (erlang:get({Target_N73338, '$class'})):fireEvent(Target_N73338, erlang:get({This, mapEdgeGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                     false -> ok
                 end,
                 throw({'$return', false});
@@ -299,46 +299,46 @@ isBuildAttemptValid(This, RtsPlayerLayerInterface, LayerInterface) ->
 
 % throws Exception
 add(This, RtsPlayerLayerInterface, LayerManager, LayerInterface) ->
-        GeographicMapCellPositionArea = get({LayerInterface, geographicMapCellPositionAreaBase}),
-        OccupyList = (get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
-        (get({get({This, dropCellPositionHistory}), '$class'})):addAll(get({This, dropCellPositionHistory}), OccupyList, LayerInterface),
-        RtsPlayerGameInput = (get({RtsPlayerLayerInterface, '$class'})):getPlayerGameInput(RtsPlayerLayerInterface),
-        (get({RtsPlayerGameInput, '$class'})):setSelectedRTSLayer(RtsPlayerGameInput, LayerInterface, (get({This, '$class'})):getSelectedGeographicCellPosition(This)),
-        (get({LayerManager, '$class'})):append(LayerManager, LayerInterface),
-        (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'BuildingSound':getInstance()),
-        case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
+        GeographicMapCellPositionArea = erlang:get({LayerInterface, geographicMapCellPositionAreaBase}),
+        OccupyList = (erlang:get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
+        (fun(Target_N73721) -> (erlang:get({Target_N73721, '$class'})):addAll(Target_N73721, OccupyList, LayerInterface) end)(erlang:get({This, dropCellPositionHistory})),
+        RtsPlayerGameInput = (erlang:get({RtsPlayerLayerInterface, '$class'})):getPlayerGameInput(RtsPlayerLayerInterface),
+        (erlang:get({RtsPlayerGameInput, '$class'})):setSelectedRTSLayer(RtsPlayerGameInput, LayerInterface, (erlang:get({This, '$class'})):getSelectedGeographicCellPosition(This)),
+        (erlang:get({LayerManager, '$class'})):append(LayerManager, LayerInterface),
+        (erlang:get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'BuildingSound':getInstance()),
+        case (not (erlang:get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
             true ->
-            (fun(Target_N73966) -> (get({Target_N73966, '$class'})):fireEvent(Target_N73966, get({This, buildingGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+            (fun(Target_N73966) -> (erlang:get({Target_N73966, '$class'})):fireEvent(Target_N73966, erlang:get({This, buildingGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
             false -> ok
         end.
 
 isSurroundingCellsOffMap(This, LayerInterface) ->
         try
-        GeographicMapCellPositionArea = get({LayerInterface, geographicMapCellPositionAreaBase}),
-        OccupyList = (get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
-        SurroundList = (get({GeographicMapCellPositionArea, '$class'})):getSurroundingGeographicMapCellPositionList(GeographicMapCellPositionArea),
-        OccupySize = (get({OccupyList, '$class'})):size(OccupyList),
-        SurroundSize = (get({SurroundList, '$class'})):size(SurroundList),
+        GeographicMapCellPositionArea = erlang:get({LayerInterface, geographicMapCellPositionAreaBase}),
+        OccupyList = (erlang:get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
+        SurroundList = (erlang:get({GeographicMapCellPositionArea, '$class'})):getSurroundingGeographicMapCellPositionList(GeographicMapCellPositionArea),
+        OccupySize = (erlang:get({OccupyList, '$class'})):size(OccupyList),
+        SurroundSize = (erlang:get({SurroundList, '$class'})):size(SurroundList),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "occupySize: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, OccupySize),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " surroundSize: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, SurroundSize),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " surroundList: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74539) -> (get({Target_N74539, '$class'})):toString(Target_N74539, SurroundList) end)('StringUtil':getInstance())),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "isSurroundingCellsOffMap"),
-        put({local, isSurroundOffMap}, false),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "occupySize: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, OccupySize),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " surroundSize: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, SurroundSize),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " surroundList: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N74539) -> (erlang:get({Target_N74539, '$class'})):toString(Target_N74539, SurroundList) end)('StringUtil':getInstance())),
+        (fun(Target_N74580) -> (erlang:get({Target_N74580, '$class'})):putF(Target_N74580, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "isSurroundingCellsOffMap") end)(erlang:get({This, logUtil})),
+        erlang:put({local, ?MODULE, 'N74111', isSurroundOffMap}, false),
         case ((OccupySize =:= 1) andalso (SurroundSize =/= 8)) of
             true ->
-            put({local, isSurroundOffMap}, true);
+            erlang:put({local, ?MODULE, 'N74111', isSurroundOffMap}, true);
             false ->
             case ((OccupySize =:= 4) andalso (SurroundSize =/= 12)) of
             true ->
-            put({local, isSurroundOffMap}, true);
+            erlang:put({local, ?MODULE, 'N74111', isSurroundOffMap}, true);
             false -> ok
         end
         end,
-        case ((OccupySize =:= 0) orelse get({local, isSurroundOffMap})) of
+        case ((OccupySize =:= 0) orelse erlang:get({local, ?MODULE, 'N74111', isSurroundOffMap})) of
             true ->
             throw({'$return', true});
             false ->

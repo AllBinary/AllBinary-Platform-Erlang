@@ -25,7 +25,7 @@
 -allbinary_implements(['BoundsVisitorInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, velocityInterface, undefined),
     allbinary_java:init_field(This, layerInterface, undefined),
     ok.
@@ -34,47 +34,47 @@ init_fields(This) ->
 new(LayerInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface),
     This.
 
 '$init'(This, LayerInterface) ->
     init_fields(This),
-        put({This, layerInterface}, LayerInterface),
+        erlang:put({This, layerInterface}, LayerInterface),
         VelocityInterfaceCompositeInterface = LayerInterface,
-        put({This, velocityInterface}, (get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface)).
+        erlang:put({This, velocityInterface}, (erlang:get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface)).
 
 getX(This) ->
-        (get({get({This, layerInterface}), '$class'})):getXP(get({This, layerInterface})).
+        (fun(Target_N66056) -> (erlang:get({Target_N66056, '$class'})):getXP(Target_N66056) end)(erlang:get({This, layerInterface})).
 
 getY(This) ->
-        (get({get({This, layerInterface}), '$class'})):getYP(get({This, layerInterface})).
+        (fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):getYP(Target_N66116) end)(erlang:get({This, layerInterface})).
 
 minX(This) ->
-        case ((fun(Target_N66180) -> (get({Target_N66180, '$class'})):getUnscaled(Target_N66180) end)((get({get({This, velocityInterface}), '$class'})):getVelocityXBasicDecimalP(get({This, velocityInterface}))) < 0) of
+        case ((fun(Target_N66180) -> (erlang:get({Target_N66180, '$class'})):getUnscaled(Target_N66180) end)((fun(Target_N66187) -> (erlang:get({Target_N66187, '$class'})):getVelocityXBasicDecimalP(Target_N66187) end)(erlang:get({This, velocityInterface}))) < 0) of
             true ->
-            (fun(Target_N66215) -> (get({Target_N66215, '$class'})):multiplyint(Target_N66215, (-1)) end)((get({get({This, velocityInterface}), '$class'})):getVelocityXBasicDecimalP(get({This, velocityInterface})));
+            (fun(Target_N66215) -> (erlang:get({Target_N66215, '$class'})):multiplyint(Target_N66215, (-1)) end)((fun(Target_N66222) -> (erlang:get({Target_N66222, '$class'})):getVelocityXBasicDecimalP(Target_N66222) end)(erlang:get({This, velocityInterface})));
             false -> ok
         end.
 
 maxX(This) ->
-        case ((fun(Target_N66303) -> (get({Target_N66303, '$class'})):getUnscaled(Target_N66303) end)((get({get({This, velocityInterface}), '$class'})):getVelocityXBasicDecimalP(get({This, velocityInterface}))) > 0) of
+        case ((fun(Target_N66303) -> (erlang:get({Target_N66303, '$class'})):getUnscaled(Target_N66303) end)((fun(Target_N66310) -> (erlang:get({Target_N66310, '$class'})):getVelocityXBasicDecimalP(Target_N66310) end)(erlang:get({This, velocityInterface}))) > 0) of
             true ->
-            (fun(Target_N66338) -> (get({Target_N66338, '$class'})):multiplyint(Target_N66338, (-1)) end)((get({get({This, velocityInterface}), '$class'})):getVelocityXBasicDecimalP(get({This, velocityInterface})));
+            (fun(Target_N66338) -> (erlang:get({Target_N66338, '$class'})):multiplyint(Target_N66338, (-1)) end)((fun(Target_N66345) -> (erlang:get({Target_N66345, '$class'})):getVelocityXBasicDecimalP(Target_N66345) end)(erlang:get({This, velocityInterface})));
             false -> ok
         end.
 
 minY(This) ->
-        case ((fun(Target_N66426) -> (get({Target_N66426, '$class'})):getUnscaled(Target_N66426) end)((get({get({This, velocityInterface}), '$class'})):getVelocityYBasicDecimalP(get({This, velocityInterface}))) < 0) of
+        case ((fun(Target_N66426) -> (erlang:get({Target_N66426, '$class'})):getUnscaled(Target_N66426) end)((fun(Target_N66433) -> (erlang:get({Target_N66433, '$class'})):getVelocityYBasicDecimalP(Target_N66433) end)(erlang:get({This, velocityInterface}))) < 0) of
             true ->
-            (fun(Target_N66461) -> (get({Target_N66461, '$class'})):multiplyint(Target_N66461, (-1)) end)((get({get({This, velocityInterface}), '$class'})):getVelocityYBasicDecimalP(get({This, velocityInterface})));
+            (fun(Target_N66461) -> (erlang:get({Target_N66461, '$class'})):multiplyint(Target_N66461, (-1)) end)((fun(Target_N66468) -> (erlang:get({Target_N66468, '$class'})):getVelocityYBasicDecimalP(Target_N66468) end)(erlang:get({This, velocityInterface})));
             false -> ok
         end.
 
 maxY(This) ->
-        case ((fun(Target_N66549) -> (get({Target_N66549, '$class'})):getUnscaled(Target_N66549) end)((get({get({This, velocityInterface}), '$class'})):getVelocityYBasicDecimalP(get({This, velocityInterface}))) > 0) of
+        case ((fun(Target_N66549) -> (erlang:get({Target_N66549, '$class'})):getUnscaled(Target_N66549) end)((fun(Target_N66556) -> (erlang:get({Target_N66556, '$class'})):getVelocityYBasicDecimalP(Target_N66556) end)(erlang:get({This, velocityInterface}))) > 0) of
             true ->
-            (fun(Target_N66584) -> (get({Target_N66584, '$class'})):multiplyint(Target_N66584, (-1)) end)((get({get({This, velocityInterface}), '$class'})):getVelocityYBasicDecimalP(get({This, velocityInterface})));
+            (fun(Target_N66584) -> (erlang:get({Target_N66584, '$class'})):multiplyint(Target_N66584, (-1)) end)((fun(Target_N66591) -> (erlang:get({Target_N66591, '$class'})):getVelocityYBasicDecimalP(Target_N66591) end)(erlang:get({This, velocityInterface})));
             false -> ok
         end.
 

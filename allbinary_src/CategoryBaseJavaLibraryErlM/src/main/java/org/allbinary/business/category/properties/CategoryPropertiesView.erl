@@ -32,18 +32,18 @@ init_fields(This) ->
 new(CategoryPropertiesInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryPropertiesInterface),
     This.
 
 '$init'(This, CategoryPropertiesInterface) ->
     init_fields(This),
-        put({This, categoryPropertiesInterface}, CategoryPropertiesInterface).
+        erlang:put({This, categoryPropertiesInterface}, CategoryPropertiesInterface).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        CategoryNode = (get({Document, '$class'})):createElement(Document, get({'CategoryData':getInstance(), 'NAME'})),
+        CategoryNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'CategoryData':getInstance(), 'NAME'})),
         NewCategoryNode = CategoryNode,
-        (get({NewCategoryNode, '$class'})):setAttribute(NewCategoryNode, get({'CategoryData':getInstance(), 'LABEL'}), (get({get({This, categoryPropertiesInterface}), '$class'})):getValue(get({This, categoryPropertiesInterface}))),
+        (erlang:get({NewCategoryNode, '$class'})):setAttribute(NewCategoryNode, erlang:get({'CategoryData':getInstance(), 'LABEL'}), (fun(Target_N66008) -> (erlang:get({Target_N66008, '$class'})):getValue(Target_N66008) end)(erlang:get({This, categoryPropertiesInterface}))),
         CategoryNode.
 

@@ -29,7 +29,7 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
     allbinary_java:init_field(This, colorP, 0),
     ok.
 
@@ -37,27 +37,27 @@ init_fields(This) ->
 new(BasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),
     This.
 
 '$init'(This, BasicColor) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setBasicColorP(This, BasicColor).
+        (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor).
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor),
-        (get({This, '$class'})):setColor(This, (fun(Target_N65949) -> (get({Target_N65949, '$class'})):intValue(Target_N65949) end)((get({This, '$class'})):getBasicColorP(This))).
+        erlang:put({This, basicColor}, BasicColor),
+        (erlang:get({This, '$class'})):setColor(This, (fun(Target_N65949) -> (erlang:get({Target_N65949, '$class'})):intValue(Target_N65949) end)((erlang:get({This, '$class'})):getBasicColorP(This))).
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 
 getColor(This) ->
-        get({This, colorP}).
+        erlang:get({This, colorP}).
 
 setColor(This, Color) when is_integer(Color) ->
-        put({This, colorP}, Color);
+        erlang:put({This, colorP}, Color);
 setColor(This, Argument1) ->
     'Paintable':setColor(This, Argument1).
 

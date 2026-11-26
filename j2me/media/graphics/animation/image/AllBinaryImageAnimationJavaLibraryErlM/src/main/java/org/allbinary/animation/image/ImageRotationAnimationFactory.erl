@@ -36,31 +36,31 @@ init_fields(This) ->
 new(Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory),
     This.
 
 '$init'(This, Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement) ->
         'BaseImageAnimationFactory':'$init'(This, Image, 'PrimitiveIntUtil':getArrayInstance(), Width, Height, 0, 0, AnimationBehaviorFactory),
         init_fields(This),
-        put({This, angleIncrement}, AngleIncrement),
-        put({get({This, animationFactoryInitializationVisitor}), dx}, Dx),
-        put({get({This, animationFactoryInitializationVisitor}), dy}, Dy).
+        erlang:put({This, angleIncrement}, AngleIncrement),
+        erlang:put({erlang:get({This, animationFactoryInitializationVisitor}), dx}, Dx),
+        erlang:put({erlang:get({This, animationFactoryInitializationVisitor}), dy}, Dy).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         try
-        case ((get({get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (get({get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
+        case ((erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
             true ->
-            (get({get({This, animationFactoryImageScaleUtil}), '$class'})):processAdjust(get({This, animationFactoryImageScaleUtil}), This),
-            throw({'$return', 'AdjustedImageBaseRotationAnimation':new((get({This, '$class'})):getImage(This), 'AngleInfo':getInstance(get({This, angleIncrement})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), get({get({This, animationFactoryInitializationVisitor}), dx}), get({get({This, animationFactoryInitializationVisitor}), dy}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))});
+            (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):processAdjust(Target_N66355, This) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+            throw({'$return', 'AdjustedImageBaseRotationAnimation':new((erlang:get({This, '$class'})):getImage(This), 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N66500) -> (erlang:get({Target_N66500, '$class'})):getOrCreateInstance(Target_N66500) end)(erlang:get({This, animationBehaviorFactory})))});
             false ->
-            throw({'$return', 'ImageBaseRotationAnimation':new((get({This, '$class'})):getImage(This), 'AngleInfo':getInstance(get({This, angleIncrement})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
+            throw({'$return', 'ImageBaseRotationAnimation':new((erlang:get({This, '$class'})):getImage(This), 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N66323) -> (erlang:get({Target_N66323, '$class'})):getOrCreateInstance(Target_N66323) end)(erlang:get({This, animationBehaviorFactory})))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getInstance(This, Argument1) ->
     'BaseImageAnimationFactory':getInstance(This, Argument1).
 
 getAngleIncrementP(This) ->
-        get({This, angleIncrement}).
+        erlang:get({This, angleIncrement}).
 

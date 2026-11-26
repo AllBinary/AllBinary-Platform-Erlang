@@ -38,22 +38,22 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'AllBinaryLayer':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
+        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
         init_fields(This).
 
 paint(This, Graphics) ->
         ok.
 
 visit(This, HealthInterface) ->
-        case (get({HealthInterface, '$class'})):isAlive(HealthInterface) of
+        case (erlang:get({HealthInterface, '$class'})):isAlive(HealthInterface) of
             true ->
-            (get({HealthInterface, '$class'})):healMax(HealthInterface);
+            (erlang:get({HealthInterface, '$class'})):healMax(HealthInterface);
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Heal attempt on dead: Does not currently occur", This, "visit")
+            (fun(Target_N66050) -> (erlang:get({Target_N66050, '$class'})):putF(Target_N66050, "Heal attempt on dead: Does not currently occur", This, "visit") end)(erlang:get({This, logUtil}))
         end.
 

@@ -30,15 +30,15 @@ init_fields(This) ->
 new(KeyValueDrawCharArray) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, KeyValueDrawCharArray),
     This.
 
 '$init'(This, KeyValueDrawCharArray) ->
     'MyFontProcessor':'$init'(This),
     init_fields(This),
-        put({This, updateMeasurementProcessor}, KeyValueDrawCharArray).
+        erlang:put({This, updateMeasurementProcessor}, KeyValueDrawCharArray).
 
 process(This, Graphics) ->
-        (get({get({This, updateMeasurementProcessor}), '$class'})):updateMeasurement(get({This, updateMeasurementProcessor}), Graphics).
+        (fun(Target_N65745) -> (erlang:get({Target_N65745, '$class'})):updateMeasurement(Target_N65745, Graphics) end)(erlang:get({This, updateMeasurementProcessor})).
 

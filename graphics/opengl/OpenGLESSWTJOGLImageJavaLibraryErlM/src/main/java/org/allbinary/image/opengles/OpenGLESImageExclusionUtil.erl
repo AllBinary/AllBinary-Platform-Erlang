@@ -21,22 +21,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLESImageExclusionUtil':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLESImageExclusionUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EXCLUSION'}, "font"),
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, 'EXCLUSION'}, "font"),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLESImageExclusionUtil', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLESImageExclusionUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,24 +46,24 @@ new() ->
 
 isCustomScaling(This, Image) ->
         try
-        ImageName = (get({Image, '$class'})):getName(Image),
-        put({local, isNormalScaling}, (((get({get({This, list}), '$class'})):size(get({This, list})) =:= 0) orelse lists:prefix(get({This, 'EXCLUSION'}), ImageName))),
-        case get({local, isNormalScaling}) of
+        ImageName = (erlang:get({Image, '$class'})):getName(Image),
+        erlang:put({local, ?MODULE, 'N65872', isNormalScaling}, (((fun(Target_N65949) -> (erlang:get({Target_N65949, '$class'})):size(Target_N65949) end)(erlang:get({This, list})) =:= 0) orelse lists:prefix(erlang:get({This, 'EXCLUSION'}), ImageName))),
+        case erlang:get({local, ?MODULE, 'N65872', isNormalScaling}) of
             true ->
             throw({'$return', false});
             false ->
-            Size = (get({get({This, list}), '$class'})):size(get({This, list})),
-            put({local, name}, undefined),
+            Size = (fun(Target_N66050) -> (erlang:get({Target_N66050, '$class'})):size(Target_N66050) end)(erlang:get({This, list})),
+            erlang:put({local, ?MODULE, 'N65872', name}, undefined),
             lists:foreach(fun(Index) ->
-                put({local, name}, (get({get({This, list}), '$class'})):get(get({This, list}), Index)),
-                case lists:prefix(get({local, name}), ImageName) of
+                erlang:put({local, ?MODULE, 'N65872', name}, (fun(Target_N66134) -> (erlang:get({Target_N66134, '$class'})):get(Target_N66134, Index) end)(erlang:get({This, list}))),
+                case lists:prefix(erlang:get({local, ?MODULE, 'N65872', name}), ImageName) of
                     true ->
-                    put({local, isNormalScaling}, true);
+                    erlang:put({local, ?MODULE, 'N65872', isNormalScaling}, true);
                     false -> ok
                 end
             end, lists:seq(0, Size - 1))
         end,
-        case get({local, isNormalScaling}) of
+        case erlang:get({local, ?MODULE, 'N65872', isNormalScaling}) of
             true ->
             throw({'$return', false});
             false ->

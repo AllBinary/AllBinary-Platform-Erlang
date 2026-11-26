@@ -21,21 +21,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ToolFactory':new()),
+    erlang:put({?MODULE, instance}, 'ToolFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, selectedTool}, undefined),
-    put({This, tool}, undefined),
-    put({This, 'SELECTED_LABEL'}, "Selected: "),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, selectedTool}, undefined),
+    erlang:put({This, tool}, undefined),
+    erlang:put({This, 'SELECTED_LABEL'}, "Selected: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,24 +44,24 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ToolFactory', instance)).
+        erlang:get(allbinary_java:static_key('ToolFactory', instance)).
 
 setSelectedTool(This, Tool) when (is_list(Tool) orelse Tool =:= undefined) ->
         try
-            (fun(Target_N66018) -> (get({Target_N66018, '$class'})):setStatus(Target_N66018, allbinary_java:string_concat([get({This, 'SELECTED_LABEL'}), Tool])) end)('StatusFactory':getInstance()),
-            put({This, tool}, Tool)
+            (fun(Target_N66018) -> (erlang:get({Target_N66018, '$class'})):setStatus(Target_N66018, allbinary_java:string_concat([erlang:get({This, 'SELECTED_LABEL'}), Tool])) end)('StatusFactory':getInstance()),
+            erlang:put({This, tool}, Tool)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setSelectionTool", E)
+            (fun(Target_N66113) -> (erlang:get({Target_N66113, '$class'})):put(Target_N66113, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "setSelectionTool", E) end)(erlang:get({This, logUtil}))
         end.
 
 getSelectedToolFactory(This) ->
         try
-        (fun(Target_N66240) -> (get({Target_N66240, '$class'})):setStatus(Target_N66240, allbinary_java:string_concat(["Tool In Use: ", get({This, tool})])) end)('StatusFactory':getInstance()),
-        case (get({This, tool}) =/= undefined) of
+        (fun(Target_N66240) -> (erlang:get({Target_N66240, '$class'})):setStatus(Target_N66240, allbinary_java:string_concat(["Tool In Use: ", erlang:get({This, tool})])) end)('StatusFactory':getInstance()),
+        case (erlang:get({This, tool}) =/= undefined) of
             true ->
-            put({This, selectedTool}, (fun(Target_N66347) -> (get({Target_N66347, '$class'})):getInstance(Target_N66347, get({This, tool})) end)('GraphicItemFactory':getInstance())),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["New Tool: ", get({This, selectedTool})]), This, "getSelectedToolFactory"),
-            throw({'$return', get({This, selectedTool})});
+            erlang:put({This, selectedTool}, (fun(Target_N66347) -> (erlang:get({Target_N66347, '$class'})):getInstance(Target_N66347, erlang:get({This, tool})) end)('GraphicItemFactory':getInstance())),
+            (fun(Target_N66390) -> (erlang:get({Target_N66390, '$class'})):putF(Target_N66390, allbinary_java:string_concat(["New Tool: ", erlang:get({This, selectedTool})]), This, "getSelectedToolFactory") end)(erlang:get({This, logUtil})),
+            throw({'$return', erlang:get({This, selectedTool})});
             false ->
             throw({'$return', undefined})
         end

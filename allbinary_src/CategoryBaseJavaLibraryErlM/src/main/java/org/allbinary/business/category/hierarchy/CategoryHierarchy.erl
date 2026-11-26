@@ -33,60 +33,60 @@ init_fields(This) ->
 new(RootCategoryInterface, ParentCategoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RootCategoryInterface, ParentCategoryInterface),
     This.
 
 '$init'(This, RootCategoryInterface, ParentCategoryInterface) ->
     init_fields(This),
-        put({This, level}, 0),
-        (get({This, '$class'})):setRoot(This, RootCategoryInterface),
-        (get({This, '$class'})):setParent(This, ParentCategoryInterface).
+        erlang:put({This, level}, 0),
+        (erlang:get({This, '$class'})):setRoot(This, RootCategoryInterface),
+        (erlang:get({This, '$class'})):setParent(This, ParentCategoryInterface).
 
 new(RootCategoryInterface, ParentCategoryInterface, Level) when is_integer(Level) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RootCategoryInterface, ParentCategoryInterface, Level),
     This;
 new(RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesHashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesHashMap),
     This.
 
 '$init'(This, RootCategoryInterface, ParentCategoryInterface, Level) when is_integer(Level) ->
     init_fields(This),
-        put({This, level}, Level),
-        (get({This, '$class'})):setRoot(This, RootCategoryInterface),
-        (get({This, '$class'})):setParent(This, ParentCategoryInterface);
+        erlang:put({This, level}, Level),
+        (erlang:get({This, '$class'})):setRoot(This, RootCategoryInterface),
+        (erlang:get({This, '$class'})):setParent(This, ParentCategoryInterface);
 '$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesHashMap) ->
     init_fields(This),
-        LevelString = (fun(Target_N66105) -> (get({Target_N66105, '$class'})):getNonNull(Target_N66105, (get({CategoryPropertiesHashMap, '$class'})):get(CategoryPropertiesHashMap, get({'CategoryData':getInstance(), 'LEVEL'}))) end)('StringUtil':getInstance()),
-        put({This, level}, (fun(Target_N66221) -> (get({Target_N66221, '$class'})):intValue(Target_N66221) end)(allbinary_java:to_string(LevelString))),
-        (get({This, '$class'})):setRoot(This, RootCategoryInterface),
-        (get({This, '$class'})):setParent(This, ParentCategoryInterface).
+        LevelString = (fun(Target_N66105) -> (erlang:get({Target_N66105, '$class'})):getNonNull(Target_N66105, (erlang:get({CategoryPropertiesHashMap, '$class'})):get(CategoryPropertiesHashMap, erlang:get({'CategoryData':getInstance(), 'LEVEL'}))) end)('StringUtil':getInstance()),
+        erlang:put({This, level}, (fun(Target_N66221) -> (erlang:get({Target_N66221, '$class'})):intValue(Target_N66221) end)(allbinary_java:to_string(LevelString))),
+        (erlang:get({This, '$class'})):setRoot(This, RootCategoryInterface),
+        (erlang:get({This, '$class'})):setParent(This, ParentCategoryInterface).
 
 
 getLevel(This) ->
-        get({This, level}).
+        erlang:get({This, level}).
 
 getLevelString(This) ->
-        allbinary_java:to_string(get({This, level})).
+        allbinary_java:to_string(erlang:get({This, level})).
 
 setLevel(This, Level) when is_integer(Level) ->
-        put({This, level}, Level).
+        erlang:put({This, level}, Level).
 
 setParent(This, CategoryInterface) ->
-        put({This, parentCategoryInterface}, CategoryInterface).
+        erlang:put({This, parentCategoryInterface}, CategoryInterface).
 
 setRoot(This, CategoryInterface) ->
-        put({This, rootCategoryInterface}, CategoryInterface).
+        erlang:put({This, rootCategoryInterface}, CategoryInterface).
 
 getRoot(This) ->
-        get({This, rootCategoryInterface}).
+        erlang:get({This, rootCategoryInterface}).
 
 getParent(This) ->
-        get({This, parentCategoryInterface}).
+        erlang:get({This, parentCategoryInterface}).
 

@@ -28,19 +28,19 @@
     apply('ProgressCanvas', Function, Arguments).
 
 init_fields(This) ->
-    put({This, showTitleProgressBarRunnable}, 'ShowTitleProgressBarRunnable':new(This)),
-    put({This, dismissTitleProgressBarRunnable}, 'DismissTitleProgressBarRunnable':new(This)),
-    put({This, progressDialogPortionSetProgressRunnable}, 'TitleProgressBarPortionSetProgressRunnable':new(This)),
-    put({This, progressDialogSetProgressRunnable}, 'TitleProgressBarSetProgressRunnable':new(This)),
-    put({This, progressActivity}, get(allbinary_java:static_key('NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'))),
-    put({This, portion}, 0),
+    erlang:put({This, showTitleProgressBarRunnable}, 'ShowTitleProgressBarRunnable':new(This)),
+    erlang:put({This, dismissTitleProgressBarRunnable}, 'DismissTitleProgressBarRunnable':new(This)),
+    erlang:put({This, progressDialogPortionSetProgressRunnable}, 'TitleProgressBarPortionSetProgressRunnable':new(This)),
+    erlang:put({This, progressDialogSetProgressRunnable}, 'TitleProgressBarSetProgressRunnable':new(This)),
+    erlang:put({This, progressActivity}, erlang:get(allbinary_java:static_key('NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'))),
+    erlang:put({This, portion}, 0),
     ok.
 
 
 new(Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
@@ -49,11 +49,11 @@ new(Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orel
         init_fields(This).
 
 init(This, Activity) ->
-        put({This, progressActivity}, Activity).
+        erlang:put({This, progressActivity}, Activity).
 
 isInitialized(This) ->
         try
-        case (get({This, progressActivity}) =/= get(allbinary_java:static_key('NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'))) of
+        case (erlang:get({This, progressActivity}) =/= erlang:get(allbinary_java:static_key('NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'))) of
             true ->
             throw({'$return', true});
             false ->
@@ -63,29 +63,29 @@ isInitialized(This) ->
 
 start(This) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'START_METHOD_NAME'})),
+            (fun(Target_N68240) -> (erlang:get({Target_N68240, '$class'})):putF(Target_N68240, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'START_METHOD_NAME'})) end)(erlang:get({This, logUtil})),
             'ProgressCanvas':start(This),
-            (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, showTitleProgressBarRunnable}))
+            (fun(Target_N68322) -> (erlang:get({Target_N68322, '$class'})):runOnUiThread(Target_N68322, erlang:get({This, showTitleProgressBarRunnable})) end)(erlang:get({This, progressActivity}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'START_METHOD_NAME'}), E)
+            (fun(Target_N68375) -> (erlang:get({Target_N68375, '$class'})):put(Target_N68375, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'START_METHOD_NAME'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 'end'(This) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'END_METHOD_NAME'})),
-            (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, dismissTitleProgressBarRunnable})),
+            (fun(Target_N68516) -> (erlang:get({Target_N68516, '$class'})):putF(Target_N68516, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'END_METHOD_NAME'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N68583) -> (erlang:get({Target_N68583, '$class'})):runOnUiThread(Target_N68583, erlang:get({This, dismissTitleProgressBarRunnable})) end)(erlang:get({This, progressActivity})),
             'ProgressCanvas':'end'(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'END_METHOD_NAME'}), E)
+            (fun(Target_N68651) -> (erlang:get({Target_N68651, '$class'})):put(Target_N68651, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'END_METHOD_NAME'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 addPortion(This, Value, Text, Index) when is_integer(Value), (is_list(Text) orelse Text =:= undefined), is_integer(Index) ->
         try
             'ProgressCanvas':addPortion(This, Value, Text, Index),
-            put({This, portion}, Value),
-            (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, progressDialogPortionSetProgressRunnable}))
+            erlang:put({This, portion}, Value),
+            (fun(Target_N68866) -> (erlang:get({Target_N68866, '$class'})):runOnUiThread(Target_N68866, erlang:get({This, progressDialogPortionSetProgressRunnable})) end)(erlang:get({This, progressActivity}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'ADD_PORTION'}), E)
+            (fun(Target_N68915) -> (erlang:get({Target_N68915, '$class'})):put(Target_N68915, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({This, 'ADD_PORTION'}), E) end)(erlang:get({This, logUtil}))
         end;
 addPortion(This, Argument1, Argument2, Argument3) ->
     'ProgressCanvas':addPortion(This, Argument1, Argument2, Argument3).
@@ -93,10 +93,10 @@ addPortion(This, Argument1, Argument2, Argument3) ->
 addNormalPortion(This, Value, Text) when is_integer(Value), (is_list(Text) orelse Text =:= undefined) ->
         try
             'ProgressCanvas':addNormalPortion(This, Value, Text),
-            put({This, portion}, Value),
-            (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, progressDialogPortionSetProgressRunnable}))
+            erlang:put({This, portion}, Value),
+            (fun(Target_N69160) -> (erlang:get({Target_N69160, '$class'})):runOnUiThread(Target_N69160, erlang:get({This, progressDialogPortionSetProgressRunnable})) end)(erlang:get({This, progressActivity}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'ADD_PORTION'}), E)
+            (fun(Target_N69209) -> (erlang:get({Target_N69209, '$class'})):put(Target_N69209, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({This, 'ADD_PORTION'}), E) end)(erlang:get({This, logUtil}))
         end;
 addNormalPortion(This, Argument1, Argument2) ->
     'ProgressCanvas':addNormalPortion(This, Argument1, Argument2).
@@ -104,9 +104,9 @@ addNormalPortion(This, Argument1, Argument2) ->
 setValue(This, Value) when is_integer(Value) ->
         try
             'ProgressCanvas':setValue(This, Value),
-            (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, progressDialogSetProgressRunnable}))
+            (fun(Target_N69401) -> (erlang:get({Target_N69401, '$class'})):runOnUiThread(Target_N69401, erlang:get({This, progressDialogSetProgressRunnable})) end)(erlang:get({This, progressActivity}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setValue", E)
+            (fun(Target_N69450) -> (erlang:get({Target_N69450, '$class'})):put(Target_N69450, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "setValue", E) end)(erlang:get({This, logUtil}))
         end;
 setValue(This, Argument1) ->
     'ProgressCanvas':setValue(This, Argument1).

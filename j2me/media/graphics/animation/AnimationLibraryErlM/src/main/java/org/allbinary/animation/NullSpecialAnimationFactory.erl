@@ -23,7 +23,7 @@
 -allbinary_implements(['AnimationInterfaceFactoryInterface', 'ProceduralAnimationInterfaceFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_SPECIAL_ANIMATION_FACTORY'}, 'NullSpecialAnimationFactory':new()),
+    erlang:put({?MODULE, 'NULL_SPECIAL_ANIMATION_FACTORY'}, 'NullSpecialAnimationFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,7 +42,7 @@ new() ->
         ok.
 
 getFactoryInstance() ->
-        get(allbinary_java:static_key('NullSpecialAnimationFactory', 'NULL_SPECIAL_ANIMATION_FACTORY')).
+        erlang:get(allbinary_java:static_key('NullSpecialAnimationFactory', 'NULL_SPECIAL_ANIMATION_FACTORY')).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->

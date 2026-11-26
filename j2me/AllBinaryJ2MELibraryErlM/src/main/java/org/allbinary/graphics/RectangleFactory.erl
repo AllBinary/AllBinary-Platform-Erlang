@@ -18,8 +18,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0)),
-    put({?MODULE, 'ARRAY_OF_ARRAYS'}, array:new(0, {default, array:new(0, {default, undefined})})),
+    erlang:put({?MODULE, 'SINGLETON'}, 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0)),
+    erlang:put({?MODULE, 'ARRAY_OF_ARRAYS'}, array:new(0, {default, array:new(0, {default, undefined})})),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

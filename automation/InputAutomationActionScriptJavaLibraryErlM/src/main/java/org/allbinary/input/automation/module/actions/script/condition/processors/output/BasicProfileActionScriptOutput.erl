@@ -33,7 +33,7 @@ init_fields(This) ->
 new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Node),
     This.
 
@@ -44,7 +44,7 @@ new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
 new(Label) when (is_list(Label) orelse Label =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label),
     This.
 
@@ -54,6 +54,6 @@ new(Label) when (is_list(Label) orelse Label =:= undefined) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('GenericProfileActionScriptOutputData', 'NAME'))),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('GenericProfileActionScriptOutputData', 'NAME'))),
         Node.
 

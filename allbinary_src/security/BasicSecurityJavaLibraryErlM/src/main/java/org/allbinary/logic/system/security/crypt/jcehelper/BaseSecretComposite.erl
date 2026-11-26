@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_SECRET_COMPOSITE'}, 'BaseSecretComposite':new()),
+    erlang:put({?MODULE, 'NULL_SECRET_COMPOSITE'}, 'BaseSecretComposite':new()),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,9 +38,9 @@ new() ->
 
 % throws Exception
 encrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
-        get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'}).
+        erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'}).
 
 % throws Exception
 decrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
-        get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'}).
+        erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'}).
 

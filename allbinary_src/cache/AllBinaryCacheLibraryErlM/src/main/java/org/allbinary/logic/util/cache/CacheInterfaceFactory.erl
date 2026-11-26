@@ -24,7 +24,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -34,5 +34,5 @@ new() ->
 
 % throws Exception
 getInstance(CacheType, CachePolicy) ->
-        erlang:error({'Exception', allbinary_java:string_concat(["No such ", (get({CacheType, '$class'})):toString(CacheType)])}).
+        erlang:error({'Exception', allbinary_java:string_concat(["No such ", (erlang:get({CacheType, '$class'})):toString(CacheType)])}).
 

@@ -29,14 +29,14 @@
     apply('TransformTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,14 +49,14 @@ new() ->
 isValid(This) ->
         try
         try
-            HelperClass = get({(get({This, '$class'})):getHelper(This), '$class'}),
-            Method = 'Class':getMethod(HelperClass, get({get({This, commonStrings}), 'IS_VALID'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, (get({This, '$class'})):getHelper(This), undefined),
-            throw({'$return', (get({Result, '$class'})):booleanValue(Result)})
+            HelperClass = erlang:get({(erlang:get({This, '$class'})):getHelper(This), '$class'}),
+            Method = 'Class':getMethod(HelperClass, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, (erlang:get({This, '$class'})):getHelper(This), undefined),
+            throw({'$return', (erlang:get({Result, '$class'})):booleanValue(Result)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66136) -> (get({Target_N66136, '$class'})):contains(Target_N66136, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66136) -> (erlang:get({Target_N66136, '$class'})):contains(Target_N66136, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N66195) -> (erlang:get({Target_N66195, '$class'})):put(Target_N66195, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -67,18 +67,18 @@ isValid(This) ->
 doStartTag(This) ->
         try
         try
-            (get({This, '$class'})):setHelper(This),
-            case (get({This, '$class'})):isValid(This) of
+            (erlang:get({This, '$class'})):setHelper(This),
+            case (erlang:get({This, '$class'})):isValid(This) of
                 true ->
                 'TransformTag':doStartTag(This),
-                throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
+                throw({'$return', erlang:get({This, 'EVAL_BODY_INCLUDE'})});
                 false ->
                 'TransformTag':doStartTag(This),
-                throw({'$return', get({This, 'SKIP_BODY'})})
+                throw({'$return', erlang:get({This, 'SKIP_BODY'})})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('TransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('TransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

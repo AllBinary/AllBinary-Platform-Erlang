@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,11 +37,11 @@ new() ->
 % throws Exception
 getInstance(This, LayerInterface, HealthInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
         try
-        case (fun(Target_N65674) -> (get({Target_N65674, '$class'})):isAnyThreed(Target_N65674) end)('OpenGLFeatureUtil':getInstance()) of
+        case (fun(Target_N65674) -> (erlang:get({Target_N65674, '$class'})):isAnyThreed(Target_N65674) end)('OpenGLFeatureUtil':getInstance()) of
             true ->
             FeaturedAnimationInterfaceFactoryInterfaceFactory = 'FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance(),
-            HealthBarAnimationInterfaceFactory = (get({FeaturedAnimationInterfaceFactoryInterfaceFactory, '$class'})):get(FeaturedAnimationInterfaceFactoryInterfaceFactory, get(allbinary_java:static_key('Health', 'NAME'))),
-            throw({'$return', 'HealthBar':new(LayerInterface, HealthInterface, (get({HealthBarAnimationInterfaceFactory, '$class'})):getInstanceByLocation(HealthBarAnimationInterfaceFactory, LayerInterface, Location), Direction)});
+            HealthBarAnimationInterfaceFactory = (erlang:get({FeaturedAnimationInterfaceFactoryInterfaceFactory, '$class'})):get(FeaturedAnimationInterfaceFactoryInterfaceFactory, erlang:get(allbinary_java:static_key('Health', 'NAME'))),
+            throw({'$return', 'HealthBar':new(LayerInterface, HealthInterface, (erlang:get({HealthBarAnimationInterfaceFactory, '$class'})):getInstanceByLocation(HealthBarAnimationInterfaceFactory, LayerInterface, Location), Direction)});
             false ->
             throw({'$return', 'HealthBar':new(LayerInterface, HealthInterface, 'HealthBarTwodAnimation':new(LayerInterface, Location), Direction)})
         end

@@ -30,25 +30,25 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'JavaHelpUtil':new()),
+    erlang:put({?MODULE, instance}, 'JavaHelpUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, point}, 'Point':new(0, 0)),
-    put({This, dimension}, 'Dimension':new(640, 480)),
-    put({This, contextSensitiveHelpActionEvent}, 'ActionEvent':new('JLabel':new(), get(allbinary_java:static_key('ActionEvent', 'ACTION_FIRST')), undefined)),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, point}, 'Point':new(0, 0)),
+    erlang:put({This, dimension}, 'Dimension':new(640, 480)),
+    erlang:put({This, contextSensitiveHelpActionEvent}, 'ActionEvent':new('JLabel':new(), erlang:get(allbinary_java:static_key('ActionEvent', 'ACTION_FIRST')), undefined)),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('JavaHelpUtil', instance)).
+        erlang:get(allbinary_java:static_key('JavaHelpUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -59,11 +59,11 @@ new() ->
 getHelpSet(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         try
         try
-            HelpSetURI = (fun(Target_N66287) -> (get({Target_N66287, '$class'})):toURI(Target_N66287) end)('JavaFile':new(FilePath)),
-            HelpSetURL = (get({HelpSetURI, '$class'})):toURL(HelpSetURI),
-            throw({'$return', (get({This, '$class'})):getHelpSet(This, HelpSetURL)})
+            HelpSetURI = (fun(Target_N66287) -> (erlang:get({Target_N66287, '$class'})):toURI(Target_N66287) end)('JavaFile':new(FilePath)),
+            HelpSetURL = (erlang:get({HelpSetURI, '$class'})):toURL(HelpSetURI),
+            throw({'$return', (erlang:get({This, '$class'})):getHelpSet(This, HelpSetURL)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "set", E),
+            (fun(Target_N66418) -> (erlang:get({Target_N66418, '$class'})):put(Target_N66418, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "set", E) end)(erlang:get({This, logUtil})),
             throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
@@ -72,7 +72,7 @@ getHelpSet(This, Url) ->
         try
             throw({'$return', 'HelpSet':new(undefined, Url)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "set", E),
+            (fun(Target_N66612) -> (erlang:get({Target_N66612, '$class'})):put(Target_N66612, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "set", E) end)(erlang:get({This, logUtil})),
             throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -80,19 +80,19 @@ getHelpSet(This, Url) ->
 
 show(This, HelpSet) ->
         try
-            HelpBroker = (get({HelpSet, '$class'})):createHelpBroker(HelpSet),
-            (get({HelpBroker, '$class'})):setLocation(HelpBroker, get({This, point})),
-            (get({HelpBroker, '$class'})):setSize(HelpBroker, get({This, dimension})),
-            (fun(Target_N66875) -> (get({Target_N66875, '$class'})):actionPerformed(Target_N66875, get({This, contextSensitiveHelpActionEvent})) end)('DisplayHelpFromSource':new(HelpBroker)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "CSH Action", getInstance(), "show")
+            HelpBroker = (erlang:get({HelpSet, '$class'})):createHelpBroker(HelpSet),
+            (erlang:get({HelpBroker, '$class'})):setLocation(HelpBroker, erlang:get({This, point})),
+            (erlang:get({HelpBroker, '$class'})):setSize(HelpBroker, erlang:get({This, dimension})),
+            (fun(Target_N66875) -> (erlang:get({Target_N66875, '$class'})):actionPerformed(Target_N66875, erlang:get({This, contextSensitiveHelpActionEvent})) end)('DisplayHelpFromSource':new(HelpBroker)),
+            (fun(Target_N66932) -> (erlang:get({Target_N66932, '$class'})):putF(Target_N66932, "CSH Action", getInstance(), "show") end)(erlang:get({This, logUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "show", E)
+            (fun(Target_N66986) -> (erlang:get({Target_N66986, '$class'})):put(Target_N66986, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "show", E) end)(erlang:get({This, logUtil}))
         end.
 
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         try
             JavaHelpUtil = 'JavaHelpUtil':getInstance(),
-            (get({JavaHelpUtil, '$class'})):show(JavaHelpUtil, (get({JavaHelpUtil, '$class'})):getHelpSet(JavaHelpUtil, "G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
+            (erlang:get({JavaHelpUtil, '$class'})):show(JavaHelpUtil, (erlang:get({JavaHelpUtil, '$class'})):getHelpSet(JavaHelpUtil, "G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             ok
         end.

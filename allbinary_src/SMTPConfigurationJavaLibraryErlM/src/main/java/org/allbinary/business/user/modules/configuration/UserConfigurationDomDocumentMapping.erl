@@ -32,22 +32,22 @@ init_fields(This) ->
 new(UserConfigurationInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UserConfigurationInterface),
     This.
 
 '$init'(This, UserConfigurationInterface) ->
     init_fields(This),
-        put({This, userConfigurationInterface}, UserConfigurationInterface).
+        erlang:put({This, userConfigurationInterface}, UserConfigurationInterface).
 
 % throws Exception
 toXmlDoc(This) ->
         Document = 'DomDocumentHelper':create(),
-        Node = (fun(Target_N65941) -> (get({Target_N65941, '$class'})):toXmlNode(Target_N65941, Document) end)('UserConfigurationView':new(get({This, userConfigurationInterface}))),
-        (get({Document, '$class'})):appendChild(Document, Node),
+        Node = (fun(Target_N65941) -> (erlang:get({Target_N65941, '$class'})):toXmlNode(Target_N65941, Document) end)('UserConfigurationView':new(erlang:get({This, userConfigurationInterface}))),
+        (erlang:get({Document, '$class'})):appendChild(Document, Node),
         Document.
 
 % throws Exception
 toDomDocumentString(This) ->
-        'XmlDocumentHelper':toString((get({This, '$class'})):toXmlDoc(This)).
+        'XmlDocumentHelper':toString((erlang:get({This, '$class'})):toXmlDoc(This)).
 

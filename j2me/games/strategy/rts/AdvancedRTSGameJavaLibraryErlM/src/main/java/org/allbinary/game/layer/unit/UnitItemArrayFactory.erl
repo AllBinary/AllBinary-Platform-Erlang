@@ -37,12 +37,12 @@
 -allbinary_implements(['ItemArraySingletonFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'ITEMS'}, get({'CustomItemUtil':getInstance(), 'CUSTOM_ITEM_ARRAY'})),
+    erlang:put({?MODULE, 'ITEMS'}, erlang:get({'CustomItemUtil':getInstance(), 'CUSTOM_ITEM_ARRAY'})),
     ok.
 
 init_fields(This) ->
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
+    erlang:put({This, commonSeps}, 'CommonSeps':getInstance()),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
     allbinary_java:init_field(This, resources, undefined),
     ok.
 
@@ -50,48 +50,48 @@ init_fields(This) ->
 new(Resources) when (is_tuple(Resources) orelse Resources =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Resources),
     This.
 
 '$init'(This, Resources) when (is_tuple(Resources) orelse Resources =:= undefined) ->
     init_fields(This),
-        put({This, resources}, Resources).
+        erlang:put({This, resources}, Resources).
 
 % throws Exception
 createFlagItem(This, FlagResources, LayerInterfaceFactoryInterface) ->
-        put({local, name}, get({FlagResources, 'NAME'})),
-        Index = allbinary_java:index_of(get({local, name}), get({get({This, commonSeps}), 'SPACE'})),
+        erlang:put({local, ?MODULE, 'N66398', name}, erlang:get({FlagResources, 'NAME'})),
+        Index = allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66398', name}), erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
         case (Index >= 0) of
             true ->
-            put({local, name}, string:slice(get({local, name}), Index));
+            erlang:put({local, ?MODULE, 'N66398', name}, string:slice(erlang:get({local, ?MODULE, 'N66398', name}), Index));
             false -> ok
         end,
-        (get({This, '$class'})):createNamedFlagItem(This, FlagResources, get({local, name}), LayerInterfaceFactoryInterface).
+        (erlang:get({This, '$class'})):createNamedFlagItem(This, FlagResources, erlang:get({local, ?MODULE, 'N66398', name}), LayerInterfaceFactoryInterface).
 
 % throws Exception
 createNamedFlagItem(This, FlagResources, Name, LayerInterfaceFactoryInterface) when (is_list(Name) orelse Name =:= undefined) ->
         IMAGE_CACHE = 'GameFeatureImageCacheFactory':getInstance(),
-        Image = (get({IMAGE_CACHE, '$class'})):getWithKey(IMAGE_CACHE, get({FlagResources, 'RESOURCE_ICON'})),
-        Item = 'LayerInterfaceFactoryImageItem':new(Name, Image, get(allbinary_java:static_key('ImageItem', 'LAYOUT_DEFAULT')), get({FlagResources, 'NAME'}), get({This, basicColor}), array:from_list(['RTSLayerTextAnimation':new(get({'RTSGameStrings':getInstance(), 'DRAGGABLE'}), Image)]), LayerInterfaceFactoryInterface),
+        Image = (erlang:get({IMAGE_CACHE, '$class'})):getWithKey(IMAGE_CACHE, erlang:get({FlagResources, 'RESOURCE_ICON'})),
+        Item = 'LayerInterfaceFactoryImageItem':new(Name, Image, erlang:get(allbinary_java:static_key('ImageItem', 'LAYOUT_DEFAULT')), erlang:get({FlagResources, 'NAME'}), erlang:get({This, basicColor}), array:from_list(['RTSLayerTextAnimation':new(erlang:get({'RTSGameStrings':getInstance(), 'DRAGGABLE'}), Image)]), LayerInterfaceFactoryInterface),
         Item.
 
 % throws Exception
 getItems(This) ->
-        get(allbinary_java:static_key('UnitItemArrayFactory', 'ITEMS')).
+        erlang:get(allbinary_java:static_key('UnitItemArrayFactory', 'ITEMS')).
 
 getResources(This) ->
-        get({This, resources}).
+        erlang:get({This, resources}).
 
 indexOf(This, BasicGameResources) ->
         try
         lists:foreach(fun(Index) ->
-            case (array:get(Index, get({This, resources})) =:= BasicGameResources) of
+            case (array:get(Index, erlang:get({This, resources})) =:= BasicGameResources) of
                 true ->
                 throw({'$return', Index});
                 false -> ok
             end
-        end, lists:seq((array:size(get({This, resources})) - 1), 0, -1)),
+        end, lists:seq((array:size(erlang:get({This, resources})) - 1), 0, -1)),
         (-1)
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

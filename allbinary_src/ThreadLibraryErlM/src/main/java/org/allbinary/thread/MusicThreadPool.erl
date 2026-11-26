@@ -25,7 +25,7 @@
     apply('ThreadPool', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'THREAD_POOL'}, 'ThreadPool':new("Music", 2, get(allbinary_java:static_key('ThreadPool', 'NORMAL_PRIORITY')))),
+    erlang:put({?MODULE, 'THREAD_POOL'}, 'ThreadPool':new("Music", 2, erlang:get(allbinary_java:static_key('ThreadPool', 'NORMAL_PRIORITY')))),
     ok.
 
 init_fields(This) ->
@@ -33,12 +33,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MusicThreadPool', 'THREAD_POOL')).
+        erlang:get(allbinary_java:static_key('MusicThreadPool', 'THREAD_POOL')).
 
 new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PoolName, NumThreads, Priority),
     This.
 
@@ -47,12 +47,12 @@ new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= 
         init_fields(This).
 
 runTask(This, Task) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N65975) -> (get({Target_N65975, '$class'})):toString(Target_N65975) end)((fun(Target_N65982) -> (get({Target_N65982, '$class'})):appendlong(Target_N65982, trunc(erlang:system_time(millisecond))) end)((fun(Target_N65989) -> (get({Target_N65989, '$class'})):append(Target_N65989, (fun(Target_N66010) -> (get({Target_N66010, '$class'})):toString(Target_N66010, Task) end)('StringUtil':getInstance())) end)('StringMaker':new()))), This, get({get({This, threadPoolStrings}), 'ADD_TASK'})),
+        (fun(Target_N65955) -> (erlang:get({Target_N65955, '$class'})):putF(Target_N65955, (fun(Target_N65975) -> (erlang:get({Target_N65975, '$class'})):toString(Target_N65975) end)((fun(Target_N65982) -> (erlang:get({Target_N65982, '$class'})):appendlong(Target_N65982, trunc(erlang:system_time(millisecond))) end)((fun(Target_N65989) -> (erlang:get({Target_N65989, '$class'})):append(Target_N65989, (fun(Target_N66010) -> (erlang:get({Target_N66010, '$class'})):toString(Target_N66010, Task) end)('StringUtil':getInstance())) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, threadPoolStrings}), 'ADD_TASK'})) end)(erlang:get({This, logUtil})),
         'ThreadPool':runTask(This, Task).
 
 startTask(This, Task) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66198) -> (get({Target_N66198, '$class'})):toString(Target_N66198) end)((fun(Target_N66205) -> (get({Target_N66205, '$class'})):appendlong(Target_N66205, trunc(erlang:system_time(millisecond))) end)((fun(Target_N66212) -> (get({Target_N66212, '$class'})):append(Target_N66212, (fun(Target_N66263) -> (get({Target_N66263, '$class'})):toString(Target_N66263, Task) end)('StringUtil':getInstance())) end)((fun(Target_N66219) -> (get({Target_N66219, '$class'})):append(Target_N66219, get({get({This, threadPoolStrings}), 'START_TASK'})) end)('StringMaker':new())))), This, get({get({This, commonStrings}), 'RUN'})).
+        (fun(Target_N66178) -> (erlang:get({Target_N66178, '$class'})):putF(Target_N66178, (fun(Target_N66198) -> (erlang:get({Target_N66198, '$class'})):toString(Target_N66198) end)((fun(Target_N66205) -> (erlang:get({Target_N66205, '$class'})):appendlong(Target_N66205, trunc(erlang:system_time(millisecond))) end)((fun(Target_N66212) -> (erlang:get({Target_N66212, '$class'})):append(Target_N66212, (fun(Target_N66263) -> (erlang:get({Target_N66263, '$class'})):toString(Target_N66263, Task) end)('StringUtil':getInstance())) end)((fun(Target_N66219) -> (erlang:get({Target_N66219, '$class'})):append(Target_N66219, erlang:get({erlang:get({This, threadPoolStrings}), 'START_TASK'})) end)('StringMaker':new())))), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})).
 
 completedTask(This, Task) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66425) -> (get({Target_N66425, '$class'})):toString(Target_N66425) end)((fun(Target_N66432) -> (get({Target_N66432, '$class'})):appendlong(Target_N66432, trunc(erlang:system_time(millisecond))) end)((fun(Target_N66439) -> (get({Target_N66439, '$class'})):append(Target_N66439, (fun(Target_N66490) -> (get({Target_N66490, '$class'})):toString(Target_N66490, Task) end)('StringUtil':getInstance())) end)((fun(Target_N66446) -> (get({Target_N66446, '$class'})):append(Target_N66446, get({get({This, threadPoolStrings}), 'COMPLETE_TASK'})) end)('StringMaker':new())))), This, get({get({This, commonStrings}), 'RUN'})).
+        (fun(Target_N66405) -> (erlang:get({Target_N66405, '$class'})):putF(Target_N66405, (fun(Target_N66425) -> (erlang:get({Target_N66425, '$class'})):toString(Target_N66425) end)((fun(Target_N66432) -> (erlang:get({Target_N66432, '$class'})):appendlong(Target_N66432, trunc(erlang:system_time(millisecond))) end)((fun(Target_N66439) -> (erlang:get({Target_N66439, '$class'})):append(Target_N66439, (fun(Target_N66490) -> (erlang:get({Target_N66490, '$class'})):toString(Target_N66490, Task) end)('StringUtil':getInstance())) end)((fun(Target_N66446) -> (erlang:get({Target_N66446, '$class'})):append(Target_N66446, erlang:get({erlang:get({This, threadPoolStrings}), 'COMPLETE_TASK'})) end)('StringMaker':new())))), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})).
 

@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ErrorData':new()),
+    erlang:put({?MODULE, instance}, 'ErrorData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "ERROR_NAME"),
-    put({This, 'TEXT'}, "ERROR_TEXT"),
+    erlang:put({This, 'NAME'}, "ERROR_NAME"),
+    erlang:put({This, 'TEXT'}, "ERROR_TEXT"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ErrorData', instance)).
+        erlang:get(allbinary_java:static_key('ErrorData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

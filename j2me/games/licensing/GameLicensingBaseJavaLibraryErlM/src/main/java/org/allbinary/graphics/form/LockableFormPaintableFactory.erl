@@ -29,16 +29,16 @@ init_fields(This) ->
 new(LockedIndex) when is_integer(LockedIndex) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LockedIndex),
     This.
 
 '$init'(This, LockedIndex) when is_integer(LockedIndex) ->
     'ItemPaintableFactory':'$init'(This),
     init_fields(This),
-        put({This, lockedIndex}, LockedIndex).
+        erlang:put({This, lockedIndex}, LockedIndex).
 
 % throws Exception
 getInstanceItemPaintable(This, PaintableForm) ->
-        'LockablePaintable':new(get({This, lockedIndex})).
+        'LockablePaintable':new(erlang:get({This, lockedIndex})).
 

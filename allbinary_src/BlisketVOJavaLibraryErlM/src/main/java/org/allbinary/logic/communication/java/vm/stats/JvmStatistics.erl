@@ -25,104 +25,104 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, runtime}, 'Runtime':getRuntime()).
+        erlang:put({This, runtime}, 'Runtime':getRuntime()).
 
 getFreeMemoryBytes(This) ->
-        (get({get({This, runtime}), '$class'})):freeMemory(get({This, runtime})).
+        (fun(Target_N65694) -> (erlang:get({Target_N65694, '$class'})):freeMemory(Target_N65694) end)(erlang:get({This, runtime})).
 
 getFreeMemoryKilobytes(This) ->
-        ((get({This, '$class'})):getFreeMemoryBytes(This) div 1024).
+        ((erlang:get({This, '$class'})):getFreeMemoryBytes(This) div 1024).
 
 getFreeMemoryMegabytes(This) ->
-        ((get({This, '$class'})):getFreeMemoryKilobytes(This) div 1024).
+        ((erlang:get({This, '$class'})):getFreeMemoryKilobytes(This) div 1024).
 
 getMaxMemoryBytes(This) ->
-        (get({get({This, runtime}), '$class'})):maxMemory(get({This, runtime})).
+        (fun(Target_N65843) -> (erlang:get({Target_N65843, '$class'})):maxMemory(Target_N65843) end)(erlang:get({This, runtime})).
 
 getMaxMemoryKilobytes(This) ->
-        ((get({This, '$class'})):getMaxMemoryBytes(This) div 1024).
+        ((erlang:get({This, '$class'})):getMaxMemoryBytes(This) div 1024).
 
 getMaxMemoryMegabytes(This) ->
-        ((get({This, '$class'})):getMaxMemoryKilobytes(This) div 1024).
+        ((erlang:get({This, '$class'})):getMaxMemoryKilobytes(This) div 1024).
 
 getTotalMemoryBytes(This) ->
-        (get({get({This, runtime}), '$class'})):totalMemory(get({This, runtime})).
+        (fun(Target_N65992) -> (erlang:get({Target_N65992, '$class'})):totalMemory(Target_N65992) end)(erlang:get({This, runtime})).
 
 getTotalMemoryKilobytes(This) ->
-        ((get({This, '$class'})):getTotalMemoryBytes(This) div 1024).
+        ((erlang:get({This, '$class'})):getTotalMemoryBytes(This) div 1024).
 
 getTotalMemoryMegabytes(This) ->
-        ((get({This, '$class'})):getTotalMemoryKilobytes(This) div 1024).
+        ((erlang:get({This, '$class'})):getTotalMemoryKilobytes(This) div 1024).
 
 getFreeMemoryBytesLong(This) ->
-        (get({This, '$class'})):getFreeMemoryBytes(This).
+        (erlang:get({This, '$class'})):getFreeMemoryBytes(This).
 
 getFreeMemoryKilobytesLong(This) ->
-        (get({This, '$class'})):getFreeMemoryKilobytes(This).
+        (erlang:get({This, '$class'})):getFreeMemoryKilobytes(This).
 
 getFreeMemoryMegabytesLong(This) ->
-        (get({This, '$class'})):getFreeMemoryMegabytes(This).
+        (erlang:get({This, '$class'})):getFreeMemoryMegabytes(This).
 
 getMaxMemoryBytesLong(This) ->
-        (get({This, '$class'})):getMaxMemoryBytes(This).
+        (erlang:get({This, '$class'})):getMaxMemoryBytes(This).
 
 getMaxMemoryKilobytesLong(This) ->
-        (get({This, '$class'})):getMaxMemoryKilobytes(This).
+        (erlang:get({This, '$class'})):getMaxMemoryKilobytes(This).
 
 getMaxMemoryMegabytesLong(This) ->
-        (get({This, '$class'})):getMaxMemoryMegabytes(This).
+        (erlang:get({This, '$class'})):getMaxMemoryMegabytes(This).
 
 getTotalMemoryBytesLong(This) ->
-        (get({This, '$class'})):getTotalMemoryBytes(This).
+        (erlang:get({This, '$class'})):getTotalMemoryBytes(This).
 
 getTotalMemoryKilobytesLong(This) ->
-        (get({This, '$class'})):getTotalMemoryKilobytes(This).
+        (erlang:get({This, '$class'})):getTotalMemoryKilobytes(This).
 
 getTotalMemoryMegabytesLong(This) ->
-        (get({This, '$class'})):getTotalMemoryMegabytes(This).
+        (erlang:get({This, '$class'})):getTotalMemoryMegabytes(This).
 
 getFreeMemoryBytesString(This) ->
-        (fun(Target_N66681) -> (get({Target_N66681, '$class'})):toString(Target_N66681) end)((get({This, '$class'})):getFreeMemoryBytesLong(This)).
+        (fun(Target_N66681) -> (erlang:get({Target_N66681, '$class'})):toString(Target_N66681) end)((erlang:get({This, '$class'})):getFreeMemoryBytesLong(This)).
 
 getFreeMemoryKilobytesString(This) ->
-        (fun(Target_N66734) -> (get({Target_N66734, '$class'})):toString(Target_N66734) end)((get({This, '$class'})):getFreeMemoryKilobytesLong(This)).
+        (fun(Target_N66734) -> (erlang:get({Target_N66734, '$class'})):toString(Target_N66734) end)((erlang:get({This, '$class'})):getFreeMemoryKilobytesLong(This)).
 
 getFreeMemoryMegabytesString(This) ->
-        (fun(Target_N66787) -> (get({Target_N66787, '$class'})):toString(Target_N66787) end)((get({This, '$class'})):getFreeMemoryMegabytesLong(This)).
+        (fun(Target_N66787) -> (erlang:get({Target_N66787, '$class'})):toString(Target_N66787) end)((erlang:get({This, '$class'})):getFreeMemoryMegabytesLong(This)).
 
 getMaxMemoryBytesString(This) ->
-        (fun(Target_N66840) -> (get({Target_N66840, '$class'})):toString(Target_N66840) end)((get({This, '$class'})):getMaxMemoryBytesLong(This)).
+        (fun(Target_N66840) -> (erlang:get({Target_N66840, '$class'})):toString(Target_N66840) end)((erlang:get({This, '$class'})):getMaxMemoryBytesLong(This)).
 
 getMaxMemoryKilobytesString(This) ->
-        (fun(Target_N66893) -> (get({Target_N66893, '$class'})):toString(Target_N66893) end)((get({This, '$class'})):getMaxMemoryKilobytesLong(This)).
+        (fun(Target_N66893) -> (erlang:get({Target_N66893, '$class'})):toString(Target_N66893) end)((erlang:get({This, '$class'})):getMaxMemoryKilobytesLong(This)).
 
 getMaxMemoryMegabytesString(This) ->
-        (fun(Target_N66946) -> (get({Target_N66946, '$class'})):toString(Target_N66946) end)((get({This, '$class'})):getMaxMemoryMegabytesLong(This)).
+        (fun(Target_N66946) -> (erlang:get({Target_N66946, '$class'})):toString(Target_N66946) end)((erlang:get({This, '$class'})):getMaxMemoryMegabytesLong(This)).
 
 getTotalMemoryBytesString(This) ->
-        (fun(Target_N66999) -> (get({Target_N66999, '$class'})):toString(Target_N66999) end)((get({This, '$class'})):getTotalMemoryBytesLong(This)).
+        (fun(Target_N66999) -> (erlang:get({Target_N66999, '$class'})):toString(Target_N66999) end)((erlang:get({This, '$class'})):getTotalMemoryBytesLong(This)).
 
 getTotalMemoryKilobytesString(This) ->
-        (fun(Target_N67052) -> (get({Target_N67052, '$class'})):toString(Target_N67052) end)((get({This, '$class'})):getTotalMemoryKilobytesLong(This)).
+        (fun(Target_N67052) -> (erlang:get({Target_N67052, '$class'})):toString(Target_N67052) end)((erlang:get({This, '$class'})):getTotalMemoryKilobytesLong(This)).
 
 getTotalMemoryMegabytesString(This) ->
-        (fun(Target_N67105) -> (get({Target_N67105, '$class'})):toString(Target_N67105) end)((get({This, '$class'})):getTotalMemoryMegabytesLong(This)).
+        (fun(Target_N67105) -> (erlang:get({Target_N67105, '$class'})):toString(Target_N67105) end)((erlang:get({This, '$class'})):getTotalMemoryMegabytesLong(This)).
 
 getNumberOfThreads(This) ->
         'Thread':activeCount().
 
 getNumberOfThreadsLong(This) ->
-        (get({This, '$class'})):getNumberOfThreads(This).
+        (erlang:get({This, '$class'})):getNumberOfThreads(This).
 
 getNumberOfThreadsString(This) ->
-        (fun(Target_N67264) -> (get({Target_N67264, '$class'})):toString(Target_N67264) end)((get({This, '$class'})):getNumberOfThreadsLong(This)).
+        (fun(Target_N67264) -> (erlang:get({Target_N67264, '$class'})):toString(Target_N67264) end)((erlang:get({This, '$class'})):getNumberOfThreadsLong(This)).
 
 collectGarbage(This) ->
-        (get({get({This, runtime}), '$class'})):gc(get({This, runtime})).
+        (fun(Target_N67317) -> (erlang:get({Target_N67317, '$class'})):gc(Target_N67317) end)(erlang:get({This, runtime})).
 

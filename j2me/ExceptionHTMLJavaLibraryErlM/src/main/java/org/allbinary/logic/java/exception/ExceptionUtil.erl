@@ -19,22 +19,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ExceptionUtil':new()),
-    put({?MODULE, 'PRETEND_EXCEPTION'}, {'Exception', "Not Really An Exception"}),
+    erlang:put({?MODULE, instance}, 'ExceptionUtil':new()),
+    erlang:put({?MODULE, 'PRETEND_EXCEPTION'}, {'Exception', "Not Really An Exception"}),
     ok.
 
 init_fields(This) ->
-    put({This, 'NONE'}, "No Stack Trace"),
+    erlang:put({This, 'NONE'}, "No Stack Trace"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ExceptionUtil', instance)).
+        erlang:get(allbinary_java:static_key('ExceptionUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,5 +44,5 @@ new() ->
 
 getStackTrace(This, E) ->
         io:format("~p~n", [E]),
-        get({This, 'NONE'}).
+        erlang:get({This, 'NONE'}).
 

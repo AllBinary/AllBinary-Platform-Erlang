@@ -30,25 +30,25 @@ init_fields(This) ->
 new(AnyType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
     This.
 
 '$init'(This, AnyType) ->
     init_fields(This),
-        put({This, anyType}, AnyType).
+        erlang:put({This, anyType}, AnyType).
 
 newInstance(AnyType) ->
-        'Proxy':newProxyInstance((get({get({AnyType, '$class'}), '$class'})):getClassLoader(get({AnyType, '$class'})), (get({get({AnyType, '$class'}), '$class'})):getInterfaces(get({AnyType, '$class'})), 'InterfaceCastProxy':new(AnyType)).
+        'Proxy':newProxyInstance((fun(Target_N65806) -> (erlang:get({Target_N65806, '$class'})):getClassLoader(Target_N65806) end)(erlang:get({AnyType, '$class'})), (fun(Target_N65830) -> (erlang:get({Target_N65830, '$class'})):getInterfaces(Target_N65830) end)(erlang:get({AnyType, '$class'})), 'InterfaceCastProxy':new(AnyType)).
 
 % throws Throwable
 invoke(This, ProxyObject, ProxyMethod, ProxyArgs) when (is_tuple(ProxyArgs) orelse ProxyArgs =:= undefined) ->
-        MethodName = (get({ProxyMethod, '$class'})):getName(ProxyMethod),
-        RealMethod = (get({get({get({This, anyType}), '$class'}), '$class'})):getMethod(get({get({This, anyType}), '$class'}), MethodName, (get({ProxyMethod, '$class'})):getParameterTypes(ProxyMethod)),
-        case (not (get({RealMethod, '$class'})):isAccessible(RealMethod)) of
+        MethodName = (erlang:get({ProxyMethod, '$class'})):getName(ProxyMethod),
+        RealMethod = (fun(Target_N65992) -> (erlang:get({Target_N65992, '$class'})):getMethod(Target_N65992, MethodName, (erlang:get({ProxyMethod, '$class'})):getParameterTypes(ProxyMethod)) end)(erlang:get({erlang:get({This, anyType}), '$class'})),
+        case (not (erlang:get({RealMethod, '$class'})):isAccessible(RealMethod)) of
             true ->
-            (get({RealMethod, '$class'})):setAccessible(RealMethod, true);
+            (erlang:get({RealMethod, '$class'})):setAccessible(RealMethod, true);
             false -> ok
         end,
-        (get({ProxyMethod, '$class'})):invoke(ProxyMethod, get({This, anyType}), ProxyArgs).
+        (erlang:get({ProxyMethod, '$class'})):invoke(ProxyMethod, erlang:get({This, anyType}), ProxyArgs).
 

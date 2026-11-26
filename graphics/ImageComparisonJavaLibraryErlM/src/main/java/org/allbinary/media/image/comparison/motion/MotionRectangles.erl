@@ -24,35 +24,35 @@ init_fields(This) ->
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, rectangleVector, undefined),
     allbinary_java:init_field(This, imageComparisonResult, undefined),
-    put({This, 'MAX_PIXEL_DISTANCE_THRESHOLD'}, 2),
+    erlang:put({This, 'MAX_PIXEL_DISTANCE_THRESHOLD'}, 2),
     ok.
 
 
 new(Name, ImageComparisonResult) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, ImageComparisonResult),
     This.
 
 '$init'(This, Name, ImageComparisonResult) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name),
-        (get({This, '$class'})):setImageComparisonResult(This, ImageComparisonResult),
-        (get({This, '$class'})):setVector(This, 'BasicArrayListD':new()).
+        erlang:put({This, name}, Name),
+        (erlang:get({This, '$class'})):setImageComparisonResult(This, ImageComparisonResult),
+        (erlang:get({This, '$class'})):setVector(This, 'BasicArrayListD':new()).
 
 getVector(This) ->
-        get({This, rectangleVector}).
+        erlang:get({This, rectangleVector}).
 
 setVector(This, RectangleVector) ->
-        put({This, rectangleVector}, RectangleVector).
+        erlang:put({This, rectangleVector}, RectangleVector).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getImageComparisonResult(This) ->
-        get({This, imageComparisonResult}).
+        erlang:get({This, imageComparisonResult}).
 
 setImageComparisonResult(This, ImageComparisonResult) ->
-        put({This, imageComparisonResult}, ImageComparisonResult).
+        erlang:put({This, imageComparisonResult}, ImageComparisonResult).
 

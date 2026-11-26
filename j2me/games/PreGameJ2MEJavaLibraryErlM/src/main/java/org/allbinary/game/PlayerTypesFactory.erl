@@ -18,19 +18,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'PlayerTypesFactory':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'PlayerTypesFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'PLAYER_TYPE_ONE'}, 'PlayerType':new("Player Type One", 0)),
-    put({This, 'PLAYER_TYPE_TWO'}, 'PlayerType':new("Player Type Two", 1)),
-    put({This, 'PLAYER_TYPE_THREE'}, 'PlayerType':new("Player Type Three", 2)),
+    erlang:put({This, 'PLAYER_TYPE_ONE'}, 'PlayerType':new("Player Type One", 0)),
+    erlang:put({This, 'PLAYER_TYPE_TWO'}, 'PlayerType':new("Player Type Two", 1)),
+    erlang:put({This, 'PLAYER_TYPE_THREE'}, 'PlayerType':new("Player Type Three", 2)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PlayerTypesFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('PlayerTypesFactory', 'SINGLETON')).
 

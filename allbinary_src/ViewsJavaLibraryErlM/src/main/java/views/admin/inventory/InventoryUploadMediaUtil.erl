@@ -35,17 +35,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, mediaUtil}, 'MediaUtil':getInstance()),
-    put({This, 'LARGEWIDTH'}, 1024),
-    put({This, 'LARGEHEIGHT'}, 1024),
-    put({This, 'MEDIUMWIDTH'}, 256),
-    put({This, 'MEDIUMHEIGHT'}, 256),
-    put({This, 'SMALLWIDTH'}, 128),
-    put({This, 'SMALLHEIGHT'}, 128),
-    put({This, 'SMALL'}, "Small"),
-    put({This, 'MEDIUM'}, "Medium"),
-    put({This, 'LARGE'}, "Large"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, mediaUtil}, 'MediaUtil':getInstance()),
+    erlang:put({This, 'LARGEWIDTH'}, 1024),
+    erlang:put({This, 'LARGEHEIGHT'}, 1024),
+    erlang:put({This, 'MEDIUMWIDTH'}, 256),
+    erlang:put({This, 'MEDIUMHEIGHT'}, 256),
+    erlang:put({This, 'SMALLWIDTH'}, 128),
+    erlang:put({This, 'SMALLHEIGHT'}, 128),
+    erlang:put({This, 'SMALL'}, "Small"),
+    erlang:put({This, 'MEDIUM'}, "Medium"),
+    erlang:put({This, 'LARGE'}, "Large"),
     allbinary_java:init_field(This, storeFrontInterface, undefined),
     allbinary_java:init_field(This, itemInterface, undefined),
     ok.
@@ -54,159 +54,159 @@ init_fields(This) ->
 new(StoreFrontInterface, ItemInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface, ItemInterface),
     This.
 
 '$init'(This, StoreFrontInterface, ItemInterface) ->
     init_fields(This),
-        put({This, storeFrontInterface}, StoreFrontInterface),
-        put({This, itemInterface}, ItemInterface).
+        erlang:put({This, storeFrontInterface}, StoreFrontInterface),
+        erlang:put({This, itemInterface}, ItemInterface).
 
 % throws Exception
 saveFiles(This, ByteArray, FileName, MediaData) when (is_tuple(ByteArray) orelse ByteArray =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
-        case (fun(Target_N66790) -> (get({Target_N66790, '$class'})):contains(Target_N66790, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66790) -> (erlang:get({Target_N66790, '$class'})):contains(Target_N66790, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Start FileName: ", FileName]), This, "saveFiles()");
+            (fun(Target_N66849) -> (erlang:get({Target_N66849, '$class'})):putF(Target_N66849, allbinary_java:string_concat(["Start FileName: ", FileName]), This, "saveFiles()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        case (fun(Target_N66902) -> (get({Target_N66902, '$class'})):isEmpty(Target_N66902, FileName) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N66902) -> (erlang:get({Target_N66902, '$class'})):isEmpty(Target_N66902, FileName) end)('StringValidationUtil':getInstance()) of
             true ->
             erlang:error({'Exception', "Image File Name Was Null"});
             false -> ok
         end,
         FileUtil = 'FileUtil':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, storeFrontInterface}), '$class'})):getCurrentHostNamePath(get({This, storeFrontInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))),
-        FullPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67109) -> (erlang:get({Target_N67109, '$class'})):getCurrentHostNamePath(Target_N67109) end)(erlang:get({This, storeFrontInterface}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67151) -> (erlang:get({Target_N67151, '$class'})):getCategory(Target_N67151) end)(erlang:get({This, itemInterface}))),
+        FullPath = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
         ImageDirectoryFile = 'AbFile':createAbFile(FullPath),
-        case (not (get({ImageDirectoryFile, '$class'})):isDirectory(ImageDirectoryFile)) of
+        case (not (erlang:get({ImageDirectoryFile, '$class'})):isDirectory(ImageDirectoryFile)) of
             true ->
             erlang:error({'Exception', "Unable to save file to non existant directory"});
             false -> ok
         end,
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, FullPath),
-        (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({MediaData, '$class'})):getName(MediaData)),
-        OriginalImageFile = 'AbFile':createAbFile((get({StringBuffer, '$class'})):toString(StringBuffer)),
-        case (fun(Target_N67585) -> (get({Target_N67585, '$class'})):contains(Target_N67585, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, FullPath),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, FileName),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({MediaData, '$class'})):getName(MediaData)),
+        OriginalImageFile = 'AbFile':createAbFile((erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        case (fun(Target_N67585) -> (erlang:get({Target_N67585, '$class'})):contains(Target_N67585, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Saving Original Image: ", OriginalImageFile]), This, "saveFiles()");
+            (fun(Target_N67644) -> (erlang:get({Target_N67644, '$class'})):putF(Target_N67644, allbinary_java:string_concat(["Saving Original Image: ", OriginalImageFile]), This, "saveFiles()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({OriginalImageFile, '$class'})):createNewFile(OriginalImageFile),
-        (get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), OriginalImageFile),
+        (erlang:get({OriginalImageFile, '$class'})):createNewFile(OriginalImageFile),
+        (erlang:get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), OriginalImageFile),
         UploadMedia = 'UploadMediaSingleton':getInstance(),
-        IsMediaSupported = ((get({UploadMedia, '$class'})):isWriterSupported(UploadMedia, (get({MediaData, '$class'})):getName(MediaData)) orelse (get({UploadMedia, '$class'})):isReaderSupported(UploadMedia, (get({MediaData, '$class'})):getName(MediaData))),
-        case (fun(Target_N67916) -> (get({Target_N67916, '$class'})):contains(Target_N67916, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        IsMediaSupported = ((erlang:get({UploadMedia, '$class'})):isWriterSupported(UploadMedia, (erlang:get({MediaData, '$class'})):getName(MediaData)) orelse (erlang:get({UploadMedia, '$class'})):isReaderSupported(UploadMedia, (erlang:get({MediaData, '$class'})):getName(MediaData))),
+        case (fun(Target_N67916) -> (erlang:get({Target_N67916, '$class'})):contains(Target_N67916, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Is Image Type: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({MediaData, '$class'})):getName(MediaData)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " supported: "),
-            (get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsMediaSupported),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "saveFiles()");
+            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Is Image Type: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({MediaData, '$class'})):getName(MediaData)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " supported: "),
+            (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsMediaSupported),
+            (fun(Target_N68142) -> (erlang:get({Target_N68142, '$class'})):putF(Target_N68142, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "saveFiles()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         DefaultMediaData = 'MediaData':getDefault(),
-        (get({This, '$class'})):setFileNames(This, FileName),
+        (erlang:get({This, '$class'})):setFileNames(This, FileName),
         case IsMediaSupported of
             true ->
-            IsMediaResizable = (get({UploadMedia, '$class'})):isWriterMedia(UploadMedia, (get({MediaData, '$class'})):getName(MediaData), get({'MediaTypeData':getInstance(), 'RESIZABLE_MEDIA'})),
-            case (fun(Target_N68361) -> (get({Target_N68361, '$class'})):contains(Target_N68361, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            IsMediaResizable = (erlang:get({UploadMedia, '$class'})):isWriterMedia(UploadMedia, (erlang:get({MediaData, '$class'})):getName(MediaData), erlang:get({'MediaTypeData':getInstance(), 'RESIZABLE_MEDIA'})),
+            case (fun(Target_N68361) -> (erlang:get({Target_N68361, '$class'})):contains(Target_N68361, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Is "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({MediaData, '$class'})):toString(MediaData)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Image Resize Supported:"),
-                (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({UploadMedia, '$class'})):isSupported(UploadMedia, (get({MediaData, '$class'})):getName(MediaData))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " WriterMedia: "),
-                (get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsMediaResizable),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "saveFiles()");
+                (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Is "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({MediaData, '$class'})):toString(MediaData)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Image Resize Supported:"),
+                (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({UploadMedia, '$class'})):isSupported(UploadMedia, (erlang:get({MediaData, '$class'})):getName(MediaData))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " WriterMedia: "),
+                (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsMediaResizable),
+                (fun(Target_N68672) -> (erlang:get({Target_N68672, '$class'})):putF(Target_N68672, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "saveFiles()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             case IsMediaResizable of
                 true ->
-                case (fun(Target_N69996) -> (get({Target_N69996, '$class'})):contains(Target_N69996, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N69996) -> (erlang:get({Target_N69996, '$class'})):contains(Target_N69996, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Saving Small Image: ", (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))]), This, "saveFiles()");
+                    (fun(Target_N70055) -> (erlang:get({Target_N70055, '$class'})):putF(Target_N70055, allbinary_java:string_concat(["Saving Small Image: ", (fun(Target_N70083) -> (erlang:get({Target_N70083, '$class'})):getSmallImage(Target_N70083) end)(erlang:get({This, itemInterface}))]), This, "saveFiles()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface})), FullPath, MediaData, get({This, 'SMALLWIDTH'}), get({This, 'SMALLHEIGHT'})),
-                (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getMediumImage(get({This, itemInterface})), FullPath, MediaData, get({This, 'MEDIUMWIDTH'}), get({This, 'MEDIUMHEIGHT'})),
-                (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getLargeImage(get({This, itemInterface})), FullPath, MediaData, get({This, 'LARGEWIDTH'}), get({This, 'LARGEHEIGHT'}));
+                (fun(Target_N70119) -> (erlang:get({Target_N70119, '$class'})):saveImageFile(Target_N70119, OriginalImageFile, (fun(Target_N70147) -> (erlang:get({Target_N70147, '$class'})):getSmallImage(Target_N70147) end)(erlang:get({This, itemInterface})), FullPath, MediaData, erlang:get({This, 'SMALLWIDTH'}), erlang:get({This, 'SMALLHEIGHT'})) end)(erlang:get({This, mediaUtil})),
+                (fun(Target_N70210) -> (erlang:get({Target_N70210, '$class'})):saveImageFile(Target_N70210, OriginalImageFile, (fun(Target_N70238) -> (erlang:get({Target_N70238, '$class'})):getMediumImage(Target_N70238) end)(erlang:get({This, itemInterface})), FullPath, MediaData, erlang:get({This, 'MEDIUMWIDTH'}), erlang:get({This, 'MEDIUMHEIGHT'})) end)(erlang:get({This, mediaUtil})),
+                (fun(Target_N70301) -> (erlang:get({Target_N70301, '$class'})):saveImageFile(Target_N70301, OriginalImageFile, (fun(Target_N70329) -> (erlang:get({Target_N70329, '$class'})):getLargeImage(Target_N70329) end)(erlang:get({This, itemInterface})), FullPath, MediaData, erlang:get({This, 'LARGEWIDTH'}), erlang:get({This, 'LARGEHEIGHT'})) end)(erlang:get({This, mediaUtil}));
                 false ->
-                IsConvertable = (get({MediaData, '$class'})):isConvertableTo(MediaData, DefaultMediaData),
-                case (fun(Target_N68794) -> (get({Target_N68794, '$class'})):contains(Target_N68794, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                IsConvertable = (erlang:get({MediaData, '$class'})):isConvertableTo(MediaData, DefaultMediaData),
+                case (fun(Target_N68794) -> (erlang:get({Target_N68794, '$class'})):contains(Target_N68794, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Converting: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({DefaultMediaData, '$class'})):getName(DefaultMediaData)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " into "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({MediaData, '$class'})):getName(MediaData)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " if Convertable is it: "),
-                    (get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsConvertable),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "saveFiles()");
+                    (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Converting: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({DefaultMediaData, '$class'})):getName(DefaultMediaData)),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " into "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({MediaData, '$class'})):getName(MediaData)),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " if Convertable is it: "),
+                    (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsConvertable),
+                    (fun(Target_N69086) -> (erlang:get({Target_N69086, '$class'})):putF(Target_N69086, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "saveFiles()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 case IsConvertable of
                     true ->
-                    case (fun(Target_N69590) -> (get({Target_N69590, '$class'})):contains(Target_N69590, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    case (fun(Target_N69590) -> (erlang:get({Target_N69590, '$class'})):contains(Target_N69590, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Saving Small Image: ", (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))]), This, "saveFiles()");
+                        (fun(Target_N69649) -> (erlang:get({Target_N69649, '$class'})):putF(Target_N69649, allbinary_java:string_concat(["Saving Small Image: ", (fun(Target_N69677) -> (erlang:get({Target_N69677, '$class'})):getSmallImage(Target_N69677) end)(erlang:get({This, itemInterface}))]), This, "saveFiles()") end)(erlang:get({This, logUtil}));
                         false -> ok
                     end,
-                    (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface})), FullPath, DefaultMediaData, get({This, 'SMALLWIDTH'}), get({This, 'SMALLHEIGHT'})),
-                    (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getMediumImage(get({This, itemInterface})), FullPath, DefaultMediaData, get({This, 'MEDIUMWIDTH'}), get({This, 'MEDIUMHEIGHT'})),
-                    (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getLargeImage(get({This, itemInterface})), FullPath, DefaultMediaData, get({This, 'LARGEWIDTH'}), get({This, 'LARGEHEIGHT'}));
+                    (fun(Target_N69713) -> (erlang:get({Target_N69713, '$class'})):saveImageFile(Target_N69713, OriginalImageFile, (fun(Target_N69741) -> (erlang:get({Target_N69741, '$class'})):getSmallImage(Target_N69741) end)(erlang:get({This, itemInterface})), FullPath, DefaultMediaData, erlang:get({This, 'SMALLWIDTH'}), erlang:get({This, 'SMALLHEIGHT'})) end)(erlang:get({This, mediaUtil})),
+                    (fun(Target_N69804) -> (erlang:get({Target_N69804, '$class'})):saveImageFile(Target_N69804, OriginalImageFile, (fun(Target_N69832) -> (erlang:get({Target_N69832, '$class'})):getMediumImage(Target_N69832) end)(erlang:get({This, itemInterface})), FullPath, DefaultMediaData, erlang:get({This, 'MEDIUMWIDTH'}), erlang:get({This, 'MEDIUMHEIGHT'})) end)(erlang:get({This, mediaUtil})),
+                    (fun(Target_N69895) -> (erlang:get({Target_N69895, '$class'})):saveImageFile(Target_N69895, OriginalImageFile, (fun(Target_N69923) -> (erlang:get({Target_N69923, '$class'})):getLargeImage(Target_N69923) end)(erlang:get({This, itemInterface})), FullPath, DefaultMediaData, erlang:get({This, 'LARGEWIDTH'}), erlang:get({This, 'LARGEHEIGHT'})) end)(erlang:get({This, mediaUtil}));
                     false ->
-                    SmallImageFile = 'AbFile':createAbFile((get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))),
-                    (get({SmallImageFile, '$class'})):createNewFile(SmallImageFile),
-                    (get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), SmallImageFile),
-                    MediumImageFile = 'AbFile':createAbFile((get({get({This, itemInterface}), '$class'})):getMediumImage(get({This, itemInterface}))),
-                    (get({SmallImageFile, '$class'})):createNewFile(SmallImageFile),
-                    (get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), MediumImageFile),
-                    LargeImageFile = 'AbFile':createAbFile((get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))),
-                    (get({LargeImageFile, '$class'})):createNewFile(LargeImageFile),
-                    (get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), LargeImageFile)
+                    SmallImageFile = 'AbFile':createAbFile((fun(Target_N69179) -> (erlang:get({Target_N69179, '$class'})):getSmallImage(Target_N69179) end)(erlang:get({This, itemInterface}))),
+                    (erlang:get({SmallImageFile, '$class'})):createNewFile(SmallImageFile),
+                    (erlang:get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), SmallImageFile),
+                    MediumImageFile = 'AbFile':createAbFile((fun(Target_N69322) -> (erlang:get({Target_N69322, '$class'})):getMediumImage(Target_N69322) end)(erlang:get({This, itemInterface}))),
+                    (erlang:get({SmallImageFile, '$class'})):createNewFile(SmallImageFile),
+                    (erlang:get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), MediumImageFile),
+                    LargeImageFile = 'AbFile':createAbFile((fun(Target_N69465) -> (erlang:get({Target_N69465, '$class'})):getSmallImage(Target_N69465) end)(erlang:get({This, itemInterface}))),
+                    (erlang:get({LargeImageFile, '$class'})):createNewFile(LargeImageFile),
+                    (erlang:get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), LargeImageFile)
                 end
             end;
             false -> ok
         end,
-        case (fun(Target_N70402) -> (get({Target_N70402, '$class'})):contains(Target_N70402, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N70402) -> (erlang:get({Target_N70402, '$class'})):contains(Target_N70402, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'END'}), This, "saveFiles()");
+            (fun(Target_N70511) -> (erlang:get({Target_N70511, '$class'})):putF(Target_N70511, erlang:get({CommonStrings, 'END'}), This, "saveFiles()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        get({This, itemInterface}).
+        erlang:get({This, itemInterface}).
 
 setFileNames(This, FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, itemInterface}), '$class'})):getId(get({This, itemInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70819) -> (get({Target_N70819, '$class'})):getName(Target_N70819) end)('MediaData':getDefault())),
-        END = (get({StringBuffer, '$class'})):toString(StringBuffer),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'SMALL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, END),
-        put({local, newImageFileName}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({get({This, itemInterface}), '$class'})):setSmallImage(get({This, itemInterface}), get({local, newImageFileName})),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'MEDIUM'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, END),
-        put({local, newImageFileName}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({get({This, itemInterface}), '$class'})):setMediumImage(get({This, itemInterface}), get({local, newImageFileName})),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'LARGE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, END),
-        put({local, newImageFileName}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({get({This, itemInterface}), '$class'})):setLargeImage(get({This, itemInterface}), get({local, newImageFileName})).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70730) -> (erlang:get({Target_N70730, '$class'})):getId(Target_N70730) end)(erlang:get({This, itemInterface}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70819) -> (erlang:get({Target_N70819, '$class'})):getName(Target_N70819) end)('MediaData':getDefault())),
+        END = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, FileName),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'SMALL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, END),
+        erlang:put({local, ?MODULE, 'N70663', newImageFileName}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (fun(Target_N71074) -> (erlang:get({Target_N71074, '$class'})):setSmallImage(Target_N71074, erlang:get({local, ?MODULE, 'N70663', newImageFileName})) end)(erlang:get({This, itemInterface})),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, FileName),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'MEDIUM'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, END),
+        erlang:put({local, ?MODULE, 'N70663', newImageFileName}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (fun(Target_N71280) -> (erlang:get({Target_N71280, '$class'})):setMediumImage(Target_N71280, erlang:get({local, ?MODULE, 'N70663', newImageFileName})) end)(erlang:get({This, itemInterface})),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, FileName),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'LARGE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, END),
+        erlang:put({local, ?MODULE, 'N70663', newImageFileName}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (fun(Target_N71486) -> (erlang:get({Target_N71486, '$class'})):setLargeImage(Target_N71486, erlang:get({local, ?MODULE, 'N70663', newImageFileName})) end)(erlang:get({This, itemInterface})).
 

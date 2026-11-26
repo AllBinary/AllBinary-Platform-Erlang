@@ -36,18 +36,18 @@ init_fields(This) ->
 new(Points) when is_integer(Points) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Points),
     This.
 
 '$init'(This, Points) when is_integer(Points) ->
-        'AllBinaryLayer':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
+        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
         init_fields(This),
-        put({This, points}, Points).
+        erlang:put({This, points}, Points).
 
 paint(This, Graphics) ->
         ok.
 
 visit(This, ScoreableInterface) ->
-        (get({ScoreableInterface, '$class'})):addPoints(ScoreableInterface, get({This, points})).
+        (erlang:get({ScoreableInterface, '$class'})):addPoints(ScoreableInterface, erlang:get({This, points})).
 

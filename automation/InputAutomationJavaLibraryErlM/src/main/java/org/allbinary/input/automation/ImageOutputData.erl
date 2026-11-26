@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SAVE_PATH'}, (fun(Target_N65689) -> (get({Target_N65689, '$class'})):toString(Target_N65689) end)((fun(Target_N65696) -> (get({Target_N65696, '$class'})):appendchar(Target_N65696, get({'FilePathData':getInstance(), 'SEPARATORCHAR'})) end)((fun(Target_N65703) -> (get({Target_N65703, '$class'})):append(Target_N65703, "saves") end)((fun(Target_N65710) -> (get({Target_N65710, '$class'})):appendchar(Target_N65710, get({'FilePathData':getInstance(), 'SEPARATORCHAR'})) end)((fun(Target_N65717) -> (get({Target_N65717, '$class'})):append(Target_N65717, 'System':getProperty("user.dir")) end)('StringMaker':new())))))),
+    erlang:put({?MODULE, 'SAVE_PATH'}, (fun(Target_N65689) -> (erlang:get({Target_N65689, '$class'})):toString(Target_N65689) end)((fun(Target_N65696) -> (erlang:get({Target_N65696, '$class'})):appendchar(Target_N65696, erlang:get({'FilePathData':getInstance(), 'SEPARATORCHAR'})) end)((fun(Target_N65703) -> (erlang:get({Target_N65703, '$class'})):append(Target_N65703, "saves") end)((fun(Target_N65710) -> (erlang:get({Target_N65710, '$class'})):appendchar(Target_N65710, erlang:get({'FilePathData':getInstance(), 'SEPARATORCHAR'})) end)((fun(Target_N65717) -> (erlang:get({Target_N65717, '$class'})):append(Target_N65717, 'System':getProperty("user.dir")) end)('StringMaker':new())))))),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

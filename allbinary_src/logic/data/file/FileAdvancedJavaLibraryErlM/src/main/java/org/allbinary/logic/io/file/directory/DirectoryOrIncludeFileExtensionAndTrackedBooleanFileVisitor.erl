@@ -28,8 +28,8 @@
     apply('IncludeFileExtensionsBooleanFileVisitor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, trackedStrings}, 'TrackedStrings':getInstance()),
-    put({This, gitProcessHelper}, 'GitProcessHelper':getInstance()),
+    erlang:put({This, trackedStrings}, 'TrackedStrings':getInstance()),
+    erlang:put({This, gitProcessHelper}, 'GitProcessHelper':getInstance()),
     allbinary_java:init_field(This, includesString, undefined),
     ok.
 
@@ -37,35 +37,35 @@ init_fields(This) ->
 new(FilterStringBasicArrayList) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FilterStringBasicArrayList),
     This.
 
 '$init'(This, FilterStringBasicArrayList) ->
         'IncludeFileExtensionsBooleanFileVisitor':'$init'(This, FilterStringBasicArrayList),
         init_fields(This),
-        put({This, includesString}, undefined).
+        erlang:put({This, includesString}, undefined).
 
 new(FilterStringBasicArrayList, IncludesString) when (is_list(IncludesString) orelse IncludesString =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FilterStringBasicArrayList, IncludesString),
     This.
 
 '$init'(This, FilterStringBasicArrayList, IncludesString) when (is_list(IncludesString) orelse IncludesString =:= undefined) ->
         'IncludeFileExtensionsBooleanFileVisitor':'$init'(This, FilterStringBasicArrayList),
         init_fields(This),
-        put({This, includesString}, IncludesString).
+        erlang:put({This, includesString}, IncludesString).
 
 visit(This, File) ->
         try
-        case (get({File, '$class'})):isDirectory(File) of
+        case (erlang:get({File, '$class'})):isDirectory(File) of
             true ->
             throw({'$return', true});
             false -> ok
         end,
-        case ((get({This, includesString}) =:= undefined) orelse ((fun(Target_N66228) -> (get({Target_N66228, '$class'})):indexOf(Target_N66228, get({This, includesString})) end)((get({File, '$class'})):getAbsolutePath(File)) >= 0)) of
+        case ((erlang:get({This, includesString}) =:= undefined) orelse ((fun(Target_N66228) -> (erlang:get({Target_N66228, '$class'})):indexOf(Target_N66228, erlang:get({This, includesString})) end)((erlang:get({File, '$class'})):getAbsolutePath(File)) >= 0)) of
             true ->
             throw({'$return', 'IncludeFileExtensionsBooleanFileVisitor':visit(This, File)});
             false ->
@@ -75,14 +75,14 @@ visit(This, File) ->
 
 visit(This, File, FileNameString) when (is_list(FileNameString) orelse FileNameString =:= undefined) ->
         try
-        FilePath = (get({File, '$class'})):getPath(File),
+        FilePath = (erlang:get({File, '$class'})):getPath(File),
         case 'IncludeFileExtensionsBooleanFileVisitor':visit(This, File, FileNameString) of
             true ->
-            case (not (((string:find(FilePath, get({get({This, trackedStrings}), 'APPLICATION'})) =/= nomatch) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'APP'})) =/= nomatch)) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'HTML_TEMP'})) =/= nomatch))) of
+            case (not (((string:find(FilePath, erlang:get({erlang:get({This, trackedStrings}), 'APPLICATION'})) =/= nomatch) orelse (string:find(FilePath, erlang:get({erlang:get({This, trackedStrings}), 'APP'})) =/= nomatch)) orelse (string:find(FilePath, erlang:get({erlang:get({This, trackedStrings}), 'HTML_TEMP'})) =/= nomatch))) of
                 true ->
-                case (not ((string:find(FilePath, get({get({This, trackedStrings}), 'TARGET_PATH_WINDOWS'})) =/= nomatch) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'TARGET_PATH_UNIX'})) =/= nomatch))) of
+                case (not ((string:find(FilePath, erlang:get({erlang:get({This, trackedStrings}), 'TARGET_PATH_WINDOWS'})) =/= nomatch) orelse (string:find(FilePath, erlang:get({erlang:get({This, trackedStrings}), 'TARGET_PATH_UNIX'})) =/= nomatch))) of
                     true ->
-                    case (get({get({This, gitProcessHelper}), '$class'})):isTracked(get({This, gitProcessHelper}), File) of
+                    case (fun(Target_N66730) -> (erlang:get({Target_N66730, '$class'})):isTracked(Target_N66730, File) end)(erlang:get({This, gitProcessHelper})) of
                         true ->
                         throw({'$return', true});
                         false ->
@@ -104,9 +104,9 @@ visit(This, Argument1, Argument2) ->
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         CommonFileStrings = 'CommonDataFileStrings':getInstance(),
         List = 'BasicArrayListD':new(),
-        (get({List, '$class'})):add(List, get({CommonFileStrings, 'JAVA'})),
+        (erlang:get({List, '$class'})):add(List, erlang:get({CommonFileStrings, 'JAVA'})),
         FilePath = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java",
-        Result = (fun(Target_N67106) -> (get({Target_N67106, '$class'})):visit(Target_N67106, 'AbFile':createAbFileFromRawPath(FilePath)) end)('DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor':new(List)),
+        Result = (fun(Target_N67106) -> (erlang:get({Target_N67106, '$class'})):visit(Target_N67106, 'AbFile':createAbFileFromRawPath(FilePath)) end)('DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor':new(List)),
         io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat([allbinary_java:string_concat([FilePath, " is Tracked: "]), Result]))]);
 main(Argument1) ->
     'IncludeFileExtensionsBooleanFileVisitor':main(Argument1).

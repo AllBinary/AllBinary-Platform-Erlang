@@ -24,7 +24,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -34,5 +34,5 @@ new() ->
 
 getKey(AnyType) ->
         GameKeyEvent = AnyType,
-        (get({GameKeyEvent, '$class'})):getKey(GameKeyEvent).
+        (erlang:get({GameKeyEvent, '$class'})):getKey(GameKeyEvent).
 

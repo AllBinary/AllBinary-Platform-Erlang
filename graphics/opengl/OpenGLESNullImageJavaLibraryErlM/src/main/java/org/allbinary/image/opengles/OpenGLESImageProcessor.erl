@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLESImageProcessor':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLESImageProcessor':new()),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,7 +37,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLESImageProcessor', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLESImageProcessor', instance)).
 
 translate(This, Gl, TranslateX, TranslateY) when is_number(TranslateX), is_number(TranslateY) ->
         ok.

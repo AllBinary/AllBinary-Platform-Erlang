@@ -20,17 +20,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BasicUserRoles':new()),
+    erlang:put({?MODULE, instance}, 'BasicUserRoles':new()),
     ok.
 
 init_fields(This) ->
-    put({This, roleVector}, 'BasicArrayListD':new()),
+    erlang:put({This, roleVector}, 'BasicArrayListD':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,16 +39,16 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BasicUserRoles', instance)).
+        erlang:get(allbinary_java:static_key('BasicUserRoles', instance)).
 
 % throws Exception
 getRole(This, Role) when (is_list(Role) orelse Role =:= undefined) ->
         try
-        RoleVector = (get({This, '$class'})):getAll(This),
-        Size = (get({RoleVector, '$class'})):size(RoleVector),
+        RoleVector = (erlang:get({This, '$class'})):getAll(This),
+        Size = (erlang:get({RoleVector, '$class'})):size(RoleVector),
         lists:foreach(fun(Index) ->
-            UserRole = (get({RoleVector, '$class'})):get(RoleVector, Index),
-            case ((get({Role, '$class'})):compareTo(Role, (get({UserRole, '$class'})):toString(UserRole)) =:= 0) of
+            UserRole = (erlang:get({RoleVector, '$class'})):get(RoleVector, Index),
+            case ((erlang:get({Role, '$class'})):compareTo(Role, (erlang:get({UserRole, '$class'})):toString(UserRole)) =:= 0) of
                 true ->
                 throw({'$return', UserRole});
                 false -> ok
@@ -58,5 +58,5 @@ getRole(This, Role) when (is_list(Role) orelse Role =:= undefined) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getAll(This) ->
-        get({This, roleVector}).
+        erlang:get({This, roleVector}).
 

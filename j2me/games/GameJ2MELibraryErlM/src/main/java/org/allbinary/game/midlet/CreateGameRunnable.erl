@@ -26,8 +26,8 @@
 -allbinary_implements(['Runnable']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, demoGameMidlet, undefined),
     allbinary_java:init_field(This, hashtable, undefined),
     allbinary_java:init_field(This, startGameMidletEvent, undefined),
@@ -37,28 +37,28 @@ init_fields(This) ->
 new(DemoGameMidlet, Hashtable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DemoGameMidlet, Hashtable),
     This.
 
 '$init'(This, DemoGameMidlet, Hashtable) ->
     init_fields(This),
-        put({This, demoGameMidlet}, DemoGameMidlet),
-        put({This, hashtable}, Hashtable),
-        put({This, startGameMidletEvent}, 'DemoGameMidletEvent':new(This, get({'DemoGameMidletStateFactory':getInstance(), 'START_GAME'}))).
+        erlang:put({This, demoGameMidlet}, DemoGameMidlet),
+        erlang:put({This, hashtable}, Hashtable),
+        erlang:put({This, startGameMidletEvent}, 'DemoGameMidletEvent':new(This, erlang:get({'DemoGameMidletStateFactory':getInstance(), 'START_GAME'}))).
 
 run(This) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START_RUNNABLE'}), This, get({get({This, commonStrings}), 'RUN'})),
+            (fun(Target_N66244) -> (erlang:get({Target_N66244, '$class'})):putF(Target_N66244, erlang:get({erlang:get({This, commonStrings}), 'START_RUNNABLE'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
             ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-            (get({get({This, demoGameMidlet}), '$class'})):commandAction(get({This, demoGameMidlet}), get({'MyCommandsFactory':getInstance(), 'SET_DISPLAYABLE'}), ProgressCanvas),
-            (get({get({This, demoGameMidlet}), '$class'})):stopGameCanvasRunnableInterface(get({This, demoGameMidlet})),
-            (get({get({This, demoGameMidlet}), '$class'})):setGameCanvasRunnableInterface(get({This, demoGameMidlet}), (get({get({This, demoGameMidlet}), '$class'})):createGameCanvasRunnableInterface(get({This, demoGameMidlet}))),
-            (fun(Target_N66495) -> (get({Target_N66495, '$class'})):setLoadStateHashtable(Target_N66495, get({This, hashtable})) end)((get({get({This, demoGameMidlet}), '$class'})):getGameCanvasRunnableInterface(get({This, demoGameMidlet}))),
-            (get({get({This, demoGameMidlet}), '$class'})):startGameCanvasRunnableInterface(get({This, demoGameMidlet})),
-            (fun(Target_N66567) -> (get({Target_N66567, '$class'})):fireEvent(Target_N66567, get({This, startGameMidletEvent})) end)('DemoGameMidletEventHandler':getInstance()),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END_RUNNABLE'}), This, get({get({This, commonStrings}), 'RUN'}))
+            (fun(Target_N66361) -> (erlang:get({Target_N66361, '$class'})):commandAction(Target_N66361, erlang:get({'MyCommandsFactory':getInstance(), 'SET_DISPLAYABLE'}), ProgressCanvas) end)(erlang:get({This, demoGameMidlet})),
+            (fun(Target_N66419) -> (erlang:get({Target_N66419, '$class'})):stopGameCanvasRunnableInterface(Target_N66419) end)(erlang:get({This, demoGameMidlet})),
+            (fun(Target_N66446) -> (erlang:get({Target_N66446, '$class'})):setGameCanvasRunnableInterface(Target_N66446, (fun(Target_N66466) -> (erlang:get({Target_N66466, '$class'})):createGameCanvasRunnableInterface(Target_N66466) end)(erlang:get({This, demoGameMidlet}))) end)(erlang:get({This, demoGameMidlet})),
+            (fun(Target_N66495) -> (erlang:get({Target_N66495, '$class'})):setLoadStateHashtable(Target_N66495, erlang:get({This, hashtable})) end)((fun(Target_N66502) -> (erlang:get({Target_N66502, '$class'})):getGameCanvasRunnableInterface(Target_N66502) end)(erlang:get({This, demoGameMidlet}))),
+            (fun(Target_N66540) -> (erlang:get({Target_N66540, '$class'})):startGameCanvasRunnableInterface(Target_N66540) end)(erlang:get({This, demoGameMidlet})),
+            (fun(Target_N66567) -> (erlang:get({Target_N66567, '$class'})):fireEvent(Target_N66567, erlang:get({This, startGameMidletEvent})) end)('DemoGameMidletEventHandler':getInstance()),
+            (fun(Target_N66609) -> (erlang:get({Target_N66609, '$class'})):putF(Target_N66609, erlang:get({erlang:get({This, commonStrings}), 'END_RUNNABLE'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
+            (fun(Target_N66688) -> (erlang:get({Target_N66688, '$class'})):put(Target_N66688, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 

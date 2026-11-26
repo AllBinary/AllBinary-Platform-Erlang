@@ -32,28 +32,28 @@ init_fields(This) ->
 new(EmailServerConfigurationInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, EmailServerConfigurationInterface),
     This.
 
 '$init'(This, EmailServerConfigurationInterface) ->
     init_fields(This),
-        put({This, emailServerConfigurationInterface}, EmailServerConfigurationInterface).
+        erlang:put({This, emailServerConfigurationInterface}, EmailServerConfigurationInterface).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N65853) -> (get({Target_N65853, '$class'})):createHashMap(Target_N65853) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailServerConfigurationData', 'SERVER')), (get({get({This, emailServerConfigurationInterface}), '$class'})):getSmtpServer(get({This, emailServerConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailServerConfigurationData', 'ACCOUNT')), (get({get({This, emailServerConfigurationInterface}), '$class'})):getAccountName(get({This, emailServerConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('EmailServerConfigurationData', 'PASSWORD')), (get({get({This, emailServerConfigurationInterface}), '$class'})):getPassword(get({This, emailServerConfigurationInterface}))),
+        HashMap = (fun(Target_N65853) -> (erlang:get({Target_N65853, '$class'})):createHashMap(Target_N65853) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('EmailServerConfigurationData', 'SERVER')), (fun(Target_N65929) -> (erlang:get({Target_N65929, '$class'})):getSmtpServer(Target_N65929) end)(erlang:get({This, emailServerConfigurationInterface}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('EmailServerConfigurationData', 'ACCOUNT')), (fun(Target_N65987) -> (erlang:get({Target_N65987, '$class'})):getAccountName(Target_N65987) end)(erlang:get({This, emailServerConfigurationInterface}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('EmailServerConfigurationData', 'PASSWORD')), (fun(Target_N66045) -> (erlang:get({Target_N66045, '$class'})):getPassword(Target_N66045) end)(erlang:get({This, emailServerConfigurationInterface}))),
         HashMap.
 
 % throws Exception
 getKey(This) ->
-        get(allbinary_java:static_key('EmailServerConfigurationData', 'NAME')).
+        erlang:get(allbinary_java:static_key('EmailServerConfigurationData', 'NAME')).
 
 % throws Exception
 toVector(This) ->
         Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, (get({get({This, emailServerConfigurationInterface}), '$class'})):getSmtpServer(get({This, emailServerConfigurationInterface}))),
+        (erlang:get({Vector, '$class'})):add(Vector, (fun(Target_N66229) -> (erlang:get({Target_N66229, '$class'})):getSmtpServer(Target_N66229) end)(erlang:get({This, emailServerConfigurationInterface}))),
         Vector.
 

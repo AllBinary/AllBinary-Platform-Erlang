@@ -40,9 +40,9 @@
     apply('JPanel', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, defaultMutableTreeNode}, 'DefaultMutableTreeNode':new("Root")),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, defaultMutableTreeNode}, 'DefaultMutableTreeNode':new("Root")),
     allbinary_java:init_field(This, genericProfileActionScript, undefined),
     allbinary_java:init_field(This, actionScriptJTree, undefined),
     allbinary_java:init_field(This, jScrollPane1, undefined),
@@ -52,59 +52,59 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):initComponents(This).
+        (fun(Target_N66230) -> (erlang:get({Target_N66230, '$class'})):putF(Target_N66230, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):initComponents(This).
 
 updateJTree(This) ->
-        DefaultTreeModel = 'DefaultTreeModel':new((get({This, '$class'})):getGenericProfileActionScript(This)),
-        (fun(Target_N66391) -> (get({Target_N66391, '$class'})):setModel(Target_N66391, DefaultTreeModel) end)((get({This, '$class'})):getActionScriptJTree(This)),
-        (get({This, '$class'})):repaint(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Updated UI", This, "updateJTree").
+        DefaultTreeModel = 'DefaultTreeModel':new((erlang:get({This, '$class'})):getGenericProfileActionScript(This)),
+        (fun(Target_N66391) -> (erlang:get({Target_N66391, '$class'})):setModel(Target_N66391, DefaultTreeModel) end)((erlang:get({This, '$class'})):getActionScriptJTree(This)),
+        (erlang:get({This, '$class'})):repaint(This),
+        (fun(Target_N66440) -> (erlang:get({Target_N66440, '$class'})):putF(Target_N66440, "Updated UI", This, "updateJTree") end)(erlang:get({This, logUtil})).
 
 getGenericProfileActionScript(This) ->
-        get({This, genericProfileActionScript}).
+        erlang:get({This, genericProfileActionScript}).
 
 setGenericProfileActionScript(This, GenericProfileActionScript) ->
-        put({This, genericProfileActionScript}, GenericProfileActionScript).
+        erlang:put({This, genericProfileActionScript}, GenericProfileActionScript).
 
 getActionScriptJTree(This) ->
-        get({This, actionScriptJTree}).
+        erlang:get({This, actionScriptJTree}).
 
 setActionScriptJTree(This, ActionScriptJTree) ->
-        put({This, actionScriptJTree}, ActionScriptJTree).
+        erlang:put({This, actionScriptJTree}, ActionScriptJTree).
 
 initComponents(This) ->
-        put({This, jScrollPane1}, 'JScrollPane':new()),
-        put({This, actionScriptJTree}, 'JTree':new()),
-        (get({This, '$class'})):setLayout(This, 'GridLayout':new(1, 0)),
-        (get({get({This, actionScriptJTree}), '$class'})):setPreferredSize(get({This, actionScriptJTree}), 'Dimension':new(500, 500)),
-        (get({get({This, actionScriptJTree}), '$class'})):addMouseListener(get({This, actionScriptJTree}), 'MouseAdapter':new() % Java anonymous class body: implement it as a module
+        erlang:put({This, jScrollPane1}, 'JScrollPane':new()),
+        erlang:put({This, actionScriptJTree}, 'JTree':new()),
+        (erlang:get({This, '$class'})):setLayout(This, 'GridLayout':new(1, 0)),
+        (fun(Target_N66840) -> (erlang:get({Target_N66840, '$class'})):setPreferredSize(Target_N66840, 'Dimension':new(500, 500)) end)(erlang:get({This, actionScriptJTree})),
+        (fun(Target_N66889) -> (erlang:get({Target_N66889, '$class'})):addMouseListener(Target_N66889, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
 %             ok % mouseClicked
 %             ok % mouseReleased
-),
-        (get({get({This, jScrollPane1}), '$class'})):setViewportView(get({This, jScrollPane1}), get({This, actionScriptJTree})),
-        (get({This, '$class'})):add(This, get({This, jScrollPane1})).
+) end)(erlang:get({This, actionScriptJTree})),
+        (fun(Target_N67066) -> (erlang:get({Target_N67066, '$class'})):setViewportView(Target_N67066, erlang:get({This, actionScriptJTree})) end)(erlang:get({This, jScrollPane1})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({This, jScrollPane1})).
 
 actionScriptJTreeMouseReleased(This, Evt) ->
-        Button = (get({Evt, '$class'})):getButton(Evt),
-        case (Button =:= get(allbinary_java:static_key('MouseEvent', 'BUTTON3'))) of
+        Button = (erlang:get({Evt, '$class'})):getButton(Evt),
+        case (Button =:= erlang:get(allbinary_java:static_key('MouseEvent', 'BUTTON3'))) of
             true ->
-            TreePath = (fun(Target_N67246) -> (get({Target_N67246, '$class'})):getSelectionPath(Target_N67246) end)((get({This, '$class'})):getActionScriptJTree(This)),
+            TreePath = (fun(Target_N67246) -> (erlang:get({Target_N67246, '$class'})):getSelectionPath(Target_N67246) end)((erlang:get({This, '$class'})):getActionScriptJTree(This)),
             case (TreePath =/= undefined) of
                 true ->
-                AnyType = (get({TreePath, '$class'})):getLastPathComponent(TreePath),
+                AnyType = (erlang:get({TreePath, '$class'})):getLastPathComponent(TreePath),
                 case allbinary_java:instance_of(AnyType, 'CustomTreeNodeInterface') of
                     true ->
                     CustomTreeNodeInterface = AnyType,
-                    JPopupMenu = (get({CustomTreeNodeInterface, '$class'})):getJPopupMenu(CustomTreeNodeInterface),
-                    (get({JPopupMenu, '$class'})):show(JPopupMenu, (get({Evt, '$class'})):getSource(Evt), (get({Evt, '$class'})):getX(Evt), (get({Evt, '$class'})):getY(Evt));
+                    JPopupMenu = (erlang:get({CustomTreeNodeInterface, '$class'})):getJPopupMenu(CustomTreeNodeInterface),
+                    (erlang:get({JPopupMenu, '$class'})):show(JPopupMenu, (erlang:get({Evt, '$class'})):getSource(Evt), (erlang:get({Evt, '$class'})):getX(Evt), (erlang:get({Evt, '$class'})):getY(Evt));
                     false -> ok
                 end;
                 false -> ok

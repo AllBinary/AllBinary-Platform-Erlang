@@ -20,7 +20,7 @@ init_fields(This) ->
 new(Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
@@ -39,7 +39,7 @@ paintUnselected(This, Argument1, Argument2, Argument3) ->
     'CustomCustomItem':paintUnselected(This, Argument1, Argument2, Argument3).
 
 getLabelStringComponent(This) ->
-        get(allbinary_java:static_key('ABStringComponent', 'NULL_STRING_COMPONENT')).
+        erlang:get(allbinary_java:static_key('ABStringComponent', 'NULL_STRING_COMPONENT')).
 
 getMinimumWidth(This) ->
         'CustomCustomItem':getMinimumWidth(This).

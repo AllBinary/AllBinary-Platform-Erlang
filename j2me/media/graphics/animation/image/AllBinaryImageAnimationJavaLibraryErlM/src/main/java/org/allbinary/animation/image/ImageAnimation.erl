@@ -30,25 +30,25 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, image, undefined),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(Image, AnimationBehavior) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, AnimationBehavior),
     This.
 
 '$init'(This, Image, AnimationBehavior) ->
         'IndexedAnimation':'$init'(This, AnimationBehavior),
         init_fields(This),
-        put({This, image}, Image).
+        erlang:put({This, image}, Image).
 
 % throws Exception
 getAnimationSize(This) ->
-        (get({This, '$class'})):getSize(This).
+        (erlang:get({This, '$class'})):getSize(This).
 
 nextFrame(This) ->
         ok.
@@ -76,18 +76,18 @@ getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, image}), X, Y, get({This, anchor}));
+        (erlang:get({Graphics, '$class'})):drawImage(Graphics, erlang:get({This, image}), X, Y, erlang:get({This, anchor}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 getImage(This) ->
-        get({This, image}).
+        erlang:get({This, image}).
 
 % throws Exception
 close(This) ->
-        (fun(Target_N66565) -> (get({Target_N66565, '$class'})):disposeImage(Target_N66565, get({This, image})) end)('DisposalUtil':getInstance()).
+        (fun(Target_N66565) -> (erlang:get({Target_N66565, '$class'})):disposeImage(Target_N66565, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
 
 % throws Throwable
 finalize(This) ->
-        (fun(Target_N66647) -> (get({Target_N66647, '$class'})):disposeImage(Target_N66647, get({This, image})) end)('DisposalUtil':getInstance()).
+        (fun(Target_N66647) -> (erlang:get({Target_N66647, '$class'})):disposeImage(Target_N66647, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
 

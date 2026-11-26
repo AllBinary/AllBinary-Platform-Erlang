@@ -32,13 +32,13 @@
     apply('RaceTracksPathPrinter', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,14 +50,14 @@ new() ->
 printAllPaths(This, RaceTrackGeographicMapInterfaceFactoryInterface, PathFindingInfo, Size) when is_integer(Size) ->
         try
             lists:foreach(fun(Index) ->
-                GeographicMapInterface = (get({RaceTrackGeographicMapInterfaceFactoryInterface, '$class'})):getTrackInstance(RaceTrackGeographicMapInterfaceFactoryInterface, (fun(Target_N66090) -> (get({Target_N66090, '$class'})):getAt(Target_N66090, Index) end)('SmallIntegerSingletonFactory':getInstance())),
-                List = (fun(Target_N66154) -> (get({Target_N66154, '$class'})):createList(Target_N66154, GeographicMapInterface, 'RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance(), PathFindingInfo, 10) end)('PathGenerator':getInstance()),
+                GeographicMapInterface = (erlang:get({RaceTrackGeographicMapInterfaceFactoryInterface, '$class'})):getTrackInstance(RaceTrackGeographicMapInterfaceFactoryInterface, (fun(Target_N66090) -> (erlang:get({Target_N66090, '$class'})):getAt(Target_N66090, Index) end)('SmallIntegerSingletonFactory':getInstance())),
+                List = (fun(Target_N66154) -> (erlang:get({Target_N66154, '$class'})):createList(Target_N66154, GeographicMapInterface, 'RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance(), PathFindingInfo, 10) end)('PathGenerator':getInstance()),
                 io:format("~ts~n", [allbinary_java:to_string(allbinary_java:string_concat(["Track ", Index]))]),
-                (get({This, '$class'})):printPaths(This, List)
+                (erlang:get({This, '$class'})):printPaths(This, List)
             end, lists:seq(0, Size - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'PROCESS'}), E)
+            (fun(Target_N66442) -> (erlang:get({Target_N66442, '$class'})):put(Target_N66442, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
         end;
 printAllPaths(This, Argument1, Argument2, Argument3) ->
     'RaceTracksPathPrinter':printAllPaths(This, Argument1, Argument2, Argument3).

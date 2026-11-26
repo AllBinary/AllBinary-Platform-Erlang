@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,10 +46,10 @@ getInstance() ->
 % throws Exception
 getInstance(TransformInfoInterface) ->
         HttpTransformInfoInterface = TransformInfoInterface,
-        HttpServletRequest = (fun(Target_N65966) -> (get({Target_N65966, '$class'})):getRequest(Target_N65966) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)),
-        HashMap = (fun(Target_N66026) -> (get({Target_N66026, '$class'})):toHashMap(Target_N66026) end)('RequestParams':new(HttpServletRequest)),
-        Role = (fun(Target_N66087) -> (get({Target_N66087, '$class'})):get(Target_N66087, (fun(Target_N66112) -> (get({Target_N66112, '$class'})):toString(Target_N66112) end)(get(allbinary_java:static_key('UserRoleData', 'NAME')))) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface)),
-        (get({HashMap, '$class'})):put(HashMap, (fun(Target_N66183) -> (get({Target_N66183, '$class'})):toString(Target_N66183) end)(get(allbinary_java:static_key('UserRoleData', 'NAME'))), Role),
+        HttpServletRequest = (fun(Target_N65966) -> (erlang:get({Target_N65966, '$class'})):getRequest(Target_N65966) end)((erlang:get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)),
+        HashMap = (fun(Target_N66026) -> (erlang:get({Target_N66026, '$class'})):toHashMap(Target_N66026) end)('RequestParams':new(HttpServletRequest)),
+        Role = (fun(Target_N66087) -> (erlang:get({Target_N66087, '$class'})):get(Target_N66087, (fun(Target_N66112) -> (erlang:get({Target_N66112, '$class'})):toString(Target_N66112) end)(erlang:get(allbinary_java:static_key('UserRoleData', 'NAME')))) end)((erlang:get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, (fun(Target_N66183) -> (erlang:get({Target_N66183, '$class'})):toString(Target_N66183) end)(erlang:get(allbinary_java:static_key('UserRoleData', 'NAME'))), Role),
         'CreateUserFactory':getInstance(HashMap).
 
 % throws Exception
@@ -57,9 +57,9 @@ getInstance(HttpServletRequest, PropertiesHashMap) ->
         try
         case (PropertiesHashMap =/= undefined) of
             true ->
-            RequestHashMap = (fun(Target_N66383) -> (get({Target_N66383, '$class'})):toHashMap(Target_N66383) end)('RequestParams':new(HttpServletRequest)),
-            RoleString = (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, (fun(Target_N66461) -> (get({Target_N66461, '$class'})):toString(Target_N66461) end)(get(allbinary_java:static_key('UserRoleData', 'NAME')))),
-            (get({RequestHashMap, '$class'})):put(RequestHashMap, (fun(Target_N66532) -> (get({Target_N66532, '$class'})):toString(Target_N66532) end)(get(allbinary_java:static_key('UserRoleData', 'NAME'))), RoleString),
+            RequestHashMap = (fun(Target_N66383) -> (erlang:get({Target_N66383, '$class'})):toHashMap(Target_N66383) end)('RequestParams':new(HttpServletRequest)),
+            RoleString = (erlang:get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, (fun(Target_N66461) -> (erlang:get({Target_N66461, '$class'})):toString(Target_N66461) end)(erlang:get(allbinary_java:static_key('UserRoleData', 'NAME')))),
+            (erlang:get({RequestHashMap, '$class'})):put(RequestHashMap, (fun(Target_N66532) -> (erlang:get({Target_N66532, '$class'})):toString(Target_N66532) end)(erlang:get(allbinary_java:static_key('UserRoleData', 'NAME'))), RoleString),
             throw({'$return', 'CreateUserFactory':getInstance(RequestHashMap)});
             false ->
             erlang:error({'Exception', "Null HashMap"})

@@ -29,7 +29,7 @@ init_fields(This) ->
 new(InitialCapacity) when is_integer(InitialCapacity) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, InitialCapacity),
     This.
 
@@ -40,7 +40,7 @@ new(InitialCapacity) when is_integer(InitialCapacity) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

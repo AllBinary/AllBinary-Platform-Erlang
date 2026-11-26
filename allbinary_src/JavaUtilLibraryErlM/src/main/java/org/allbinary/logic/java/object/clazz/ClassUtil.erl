@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,7 +40,7 @@ viewAll(AnyType, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undefi
         try
         case (AnyType =/= undefined) of
             true ->
-            throw({'$return', 'ClassUtil':viewAll(get({AnyType, '$class'}), LineBreak)});
+            throw({'$return', 'ClassUtil':viewAll(erlang:get({AnyType, '$class'}), LineBreak)});
             false ->
             throw({'$return', "Object Null"})
         end
@@ -52,7 +52,7 @@ viewAll__LAny_2LString_2(AnyType, LineBreak) when (is_list(LineBreak) orelse Lin
         try
         case (AnyType =/= undefined) of
             true ->
-            throw({'$return', 'ClassUtil':viewAll(get({AnyType, '$class'}), LineBreak)});
+            throw({'$return', 'ClassUtil':viewAll(erlang:get({AnyType, '$class'}), LineBreak)});
             false ->
             throw({'$return', "Object Null"})
         end
@@ -64,27 +64,27 @@ viewAll__LClass_2LString_2(MyClass, LineBreak) when (is_list(LineBreak) orelse L
             true ->
             StringBuffer = 'StringMaker':new(),
             Classes = 'Class':getClasses(MyClass),
-            (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Class: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(MyClass)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " uses "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, array:size(Classes)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " other classes"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
-            (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Classes: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Class: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(MyClass)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " uses "),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, array:size(Classes)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " other classes"),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Classes: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
             lists:foreach(fun(Index) ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Class: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66395) -> (get({Target_N66395, '$class'})):getName(Target_N66395) end)(array:get(Index, Classes))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak)
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Class: "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66395) -> (erlang:get({Target_N66395, '$class'})):getName(Target_N66395) end)(array:get(Index, Classes))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak)
             end, lists:seq(0, array:size(Classes) - 1)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'InterfaceUtil':viewAll(MyClass, LineBreak)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'ConstructorUtil':viewAll(MyClass, LineBreak)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'MethodUtil':viewAll(MyClass, LineBreak)),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'InterfaceUtil':viewAll(MyClass, LineBreak)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'ConstructorUtil':viewAll(MyClass, LineBreak)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'MethodUtil':viewAll(MyClass, LineBreak)),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
             false ->
             throw({'$return', "Class Null"})
         end

@@ -22,7 +22,7 @@
     apply('RaceTrackGeographicMapCellTypeFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'NormalRaceTrackGeographicMapCellTypeFactory':new()),
+    erlang:put({?MODULE, instanceC}, 'NormalRaceTrackGeographicMapCellTypeFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -30,19 +30,19 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NormalRaceTrackGeographicMapCellTypeFactory', instanceC)).
+        erlang:get(allbinary_java:static_key('NormalRaceTrackGeographicMapCellTypeFactory', instanceC)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'RaceTrackGeographicMapCellTypeFactory':'$init'(This),
     init_fields(This),
-        put({This, 'EMPTY_CELL_TYPE'}, get({'EmptyRaceRaceTrackGeographicMapCellTypeFactory':getInstance(), 'EMPTY_CELL_TYPE'})),
-        put({This, 'EASY_CELL_TYPE'}, get({This, 'EMPTY_CELL_TYPE'})),
-        put({This, 'FINISH_LINE_ROAD_CELL_TYPE'}, get({This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE'})).
+        erlang:put({This, 'EMPTY_CELL_TYPE'}, erlang:get({'EmptyRaceRaceTrackGeographicMapCellTypeFactory':getInstance(), 'EMPTY_CELL_TYPE'})),
+        erlang:put({This, 'EASY_CELL_TYPE'}, erlang:get({This, 'EMPTY_CELL_TYPE'})),
+        erlang:put({This, 'FINISH_LINE_ROAD_CELL_TYPE'}, erlang:get({This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE'})).
 

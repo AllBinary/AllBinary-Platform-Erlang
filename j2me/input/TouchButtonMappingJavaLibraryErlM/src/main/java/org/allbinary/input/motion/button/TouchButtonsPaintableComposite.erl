@@ -42,71 +42,71 @@
     apply('ProcessPaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, inputMappingInterface, undefined),
     allbinary_java:init_field(This, touchButtonsPaintable, undefined),
-    put({This, timeHelper}, 'TimeDelayHelper':new(250)),
-    put({This, released}, true),
-    put({This, 'METHOD_NAME'}, "onCompleteMotionGestureInputEvent"),
-    put({This, 'RELEASE'}, "Ignoring: MotionGestureInput Release"),
-    put({This, 'FAST_REPEAT'}, "Ignoring: MotionGestureInput Repeated To Quickly"),
-    put({This, 'IGNORE'}, "Ignoring: Until Released"),
+    erlang:put({This, timeHelper}, 'TimeDelayHelper':new(250)),
+    erlang:put({This, released}, true),
+    erlang:put({This, 'METHOD_NAME'}, "onCompleteMotionGestureInputEvent"),
+    erlang:put({This, 'RELEASE'}, "Ignoring: MotionGestureInput Release"),
+    erlang:put({This, 'FAST_REPEAT'}, "Ignoring: MotionGestureInput Repeated To Quickly"),
+    erlang:put({This, 'IGNORE'}, "Ignoring: Until Released"),
     ok.
 
 
 new(InputMappingInterface, BasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, InputMappingInterface, BasicColor),
     This.
 
 '$init'(This, InputMappingInterface, BasicColor) ->
     'ProcessPaintable':'$init'(This),
     init_fields(This),
-        put({This, inputMappingInterface}, InputMappingInterface),
-        (fun(Target_N66467) -> (get({Target_N66467, '$class'})):addListenerInterface(Target_N66467, This) end)('CompleteMotionGestureInputEventHandler':getInstance()),
-        put({This, touchButtonsPaintable}, 'TouchButtonsMappingPaintable':new(BasicColor)).
+        erlang:put({This, inputMappingInterface}, InputMappingInterface),
+        (fun(Target_N66467) -> (erlang:get({Target_N66467, '$class'})):addListenerInterface(Target_N66467, This) end)('CompleteMotionGestureInputEventHandler':getInstance()),
+        erlang:put({This, touchButtonsPaintable}, 'TouchButtonsMappingPaintable':new(BasicColor)).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onCompleteMotionGestureInputEvent(This, CompleteMotionGestureInputEvent) ->
         try
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "onCompleteMotionGestureInputEvent"),
+            (fun(Target_N66890) -> (erlang:get({Target_N66890, '$class'})):putF(Target_N66890, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "onCompleteMotionGestureInputEvent") end)(erlang:get({This, logUtil})),
             TouchMotionGestureFactory = 'TouchMotionGestureFactory':getInstance(),
             GameKeyCompleteMotionGestureInputEvent = CompleteMotionGestureInputEvent,
-            GameKey = (get({GameKeyCompleteMotionGestureInputEvent, '$class'})):getGameKey(GameKeyCompleteMotionGestureInputEvent),
-            MotionGestureInput = (get({CompleteMotionGestureInputEvent, '$class'})):getMotionGestureInput(CompleteMotionGestureInputEvent),
-            case (MotionGestureInput =:= get({TouchMotionGestureFactory, 'RELEASED'})) of
+            GameKey = (erlang:get({GameKeyCompleteMotionGestureInputEvent, '$class'})):getGameKey(GameKeyCompleteMotionGestureInputEvent),
+            MotionGestureInput = (erlang:get({CompleteMotionGestureInputEvent, '$class'})):getMotionGestureInput(CompleteMotionGestureInputEvent),
+            case (MotionGestureInput =:= erlang:get({TouchMotionGestureFactory, 'RELEASED'})) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'RELEASE'}), This, get({This, 'METHOD_NAME'})),
-                put({This, released}, true),
+                (fun(Target_N67183) -> (erlang:get({Target_N67183, '$class'})):putF(Target_N67183, erlang:get({This, 'RELEASE'}), This, erlang:get({This, 'METHOD_NAME'})) end)(erlang:get({This, logUtil})),
+                erlang:put({This, released}, true),
                 throw({'$return', ok});
                 false -> ok
             end,
-            case ((MotionGestureInput =:= get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})) andalso (not (get({get({This, timeHelper}), '$class'})):isTimeTNT(get({This, timeHelper})))) of
+            case ((MotionGestureInput =:= erlang:get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})) andalso (not (fun(Target_N67313) -> (erlang:get({Target_N67313, '$class'})):isTimeTNT(Target_N67313) end)(erlang:get({This, timeHelper})))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'FAST_REPEAT'}), This, get({This, 'METHOD_NAME'})),
+                (fun(Target_N67342) -> (erlang:get({Target_N67342, '$class'})):putF(Target_N67342, erlang:get({This, 'FAST_REPEAT'}), This, erlang:get({This, 'METHOD_NAME'})) end)(erlang:get({This, logUtil})),
                 throw({'$return', ok});
                 false -> ok
             end,
-            case (not get({This, released})) of
+            case (not erlang:get({This, released})) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'IGNORE'}), This, get({This, 'METHOD_NAME'})),
+                (fun(Target_N67427) -> (erlang:get({Target_N67427, '$class'})):putF(Target_N67427, erlang:get({This, 'IGNORE'}), This, erlang:get({This, 'METHOD_NAME'})) end)(erlang:get({This, logUtil})),
                 throw({'$return', ok});
                 false -> ok
             end,
-            put({This, released}, false),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67532) -> (get({Target_N67532, '$class'})):toString(Target_N67532) end)((fun(Target_N67539) -> (get({Target_N67539, '$class'})):append(Target_N67539, (fun(Target_N67636) -> (get({Target_N67636, '$class'})):toString(Target_N67636, MotionGestureInput) end)('StringUtil':getInstance())) end)((fun(Target_N67546) -> (get({Target_N67546, '$class'})):append(Target_N67546, " MotionGestureInput: ") end)((fun(Target_N67553) -> (get({Target_N67553, '$class'})):append(Target_N67553, (fun(Target_N67589) -> (get({Target_N67589, '$class'})):toString(Target_N67589, GameKey) end)('StringUtil':getInstance())) end)((fun(Target_N67560) -> (get({Target_N67560, '$class'})):append(Target_N67560, "GameKey: ") end)('StringMaker':new()))))), This, get({This, 'METHOD_NAME'})),
-            (get({get({This, inputMappingInterface}), '$class'})):processInputMapping(get({This, inputMappingInterface}), GameKey, MotionGestureInput)
+            erlang:put({This, released}, false),
+            (fun(Target_N67512) -> (erlang:get({Target_N67512, '$class'})):putF(Target_N67512, (fun(Target_N67532) -> (erlang:get({Target_N67532, '$class'})):toString(Target_N67532) end)((fun(Target_N67539) -> (erlang:get({Target_N67539, '$class'})):append(Target_N67539, (fun(Target_N67636) -> (erlang:get({Target_N67636, '$class'})):toString(Target_N67636, MotionGestureInput) end)('StringUtil':getInstance())) end)((fun(Target_N67546) -> (erlang:get({Target_N67546, '$class'})):append(Target_N67546, " MotionGestureInput: ") end)((fun(Target_N67553) -> (erlang:get({Target_N67553, '$class'})):append(Target_N67553, (fun(Target_N67589) -> (erlang:get({Target_N67589, '$class'})):toString(Target_N67589, GameKey) end)('StringUtil':getInstance())) end)((fun(Target_N67560) -> (erlang:get({Target_N67560, '$class'})):append(Target_N67560, "GameKey: ") end)('StringMaker':new()))))), This, erlang:get({This, 'METHOD_NAME'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N67694) -> (erlang:get({Target_N67694, '$class'})):processInputMapping(Target_N67694, GameKey, MotionGestureInput) end)(erlang:get({This, inputMappingInterface}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'METHOD_NAME'}), E)
+            (fun(Target_N67748) -> (erlang:get({Target_N67748, '$class'})):put(Target_N67748, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({This, 'METHOD_NAME'}), E) end)(erlang:get({This, logUtil}))
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 process(This) ->
-        (fun(Target_N67900) -> (get({Target_N67900, '$class'})):removeListener(Target_N67900, This) end)('CompleteMotionGestureInputEventHandler':getInstance()).
+        (fun(Target_N67900) -> (erlang:get({Target_N67900, '$class'})):removeListener(Target_N67900, This) end)('CompleteMotionGestureInputEventHandler':getInstance()).
 

@@ -20,24 +20,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'TouchButtonFactory':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'TouchButtonFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'LIST'}, (fun(Target_N65761) -> (get({Target_N65761, '$class'})):getImmutableInstance(Target_N65761) end)('BasicArrayListUtil':getInstance())),
-    put({This, list}, get({This, 'LIST'})),
-    put({This, savedList}, get({This, 'LIST'})),
-    put({This, saved}, false),
+    erlang:put({This, 'LIST'}, (fun(Target_N65761) -> (erlang:get({Target_N65761, '$class'})):getImmutableInstance(Target_N65761) end)('BasicArrayListUtil':getInstance())),
+    erlang:put({This, list}, erlang:get({This, 'LIST'})),
+    erlang:put({This, savedList}, erlang:get({This, 'LIST'})),
+    erlang:put({This, saved}, false),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TouchButtonFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('TouchButtonFactory', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,32 +46,32 @@ new() ->
         ok.
 
 defaultList(This) ->
-        put({This, list}, get({This, 'LIST'})),
-        (get({This, '$class'})):toggle(This, false, get({This, 'LIST'})).
+        erlang:put({This, list}, erlang:get({This, 'LIST'})),
+        (erlang:get({This, '$class'})):toggle(This, false, erlang:get({This, 'LIST'})).
 
 toggle(This, Save, List) when is_boolean(Save) ->
-        case (List =/= (fun(Target_N66046) -> (get({Target_N66046, '$class'})):getImmutableInstance(Target_N66046) end)('BasicArrayListUtil':getInstance())) of
+        case (List =/= (fun(Target_N66046) -> (erlang:get({Target_N66046, '$class'})):getImmutableInstance(Target_N66046) end)('BasicArrayListUtil':getInstance())) of
             true ->
-            put({This, savedList}, List),
-            case (not get({This, saved})) of
+            erlang:put({This, savedList}, List),
+            case (not erlang:get({This, saved})) of
                 true ->
-                put({This, list}, get({This, savedList}));
+                erlang:put({This, list}, erlang:get({This, savedList}));
                 false -> ok
             end;
             false ->
             case Save of
                 true ->
-                case (not get({This, saved})) of
+                case (not erlang:get({This, saved})) of
                     true ->
-                    put({This, saved}, true),
-                    put({This, savedList}, get({This, list})),
-                    put({This, list}, get({This, 'LIST'}));
+                    erlang:put({This, saved}, true),
+                    erlang:put({This, savedList}, erlang:get({This, list})),
+                    erlang:put({This, list}, erlang:get({This, 'LIST'}));
                     false ->
                     ok
                 end;
                 false ->
-                put({This, list}, get({This, savedList})),
-                put({This, saved}, false)
+                erlang:put({This, list}, erlang:get({This, savedList})),
+                erlang:put({This, saved}, false)
             end
         end.
 
@@ -82,8 +82,8 @@ setList(This, List) ->
             erlang:error({'Exception', "Null List"});
             false -> ok
         end,
-        put({This, list}, List).
+        erlang:put({This, list}, List).
 
 getList(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 

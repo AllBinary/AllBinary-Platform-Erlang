@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PaintableToImageUtil':new()),
+    erlang:put({?MODULE, instance}, 'PaintableToImageUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,8 +40,8 @@ new() ->
 
 % throws Exception
 getImage(PaintableInterface, Width, Height) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N65727) -> (get({Target_N65727, '$class'})):get(Target_N65727, atom_to_list(get({get(allbinary_java:static_key('PaintableToImageUtil', instance)), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
-        Graphics = (get({Image, '$class'})):getGraphics(Image),
-        (get({PaintableInterface, '$class'})):paint(PaintableInterface, Graphics),
+        Image = (fun(Target_N65727) -> (erlang:get({Target_N65727, '$class'})):get(Target_N65727, atom_to_list(erlang:get({erlang:get(allbinary_java:static_key('PaintableToImageUtil', instance)), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
+        Graphics = (erlang:get({Image, '$class'})):getGraphics(Image),
+        (erlang:get({PaintableInterface, '$class'})):paint(PaintableInterface, Graphics),
         Image.
 

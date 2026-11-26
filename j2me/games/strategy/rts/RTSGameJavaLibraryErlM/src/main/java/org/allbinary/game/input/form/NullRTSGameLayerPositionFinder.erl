@@ -24,7 +24,7 @@
 -allbinary_implements(['LayerPositionFinderInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'NullRTSGameLayerPositionFinder':new()),
+    erlang:put({?MODULE, instance}, 'NullRTSGameLayerPositionFinder':new()),
     ok.
 
 init_fields(This) ->
@@ -32,12 +32,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NullRTSGameLayerPositionFinder', instance)).
+        erlang:get(allbinary_java:static_key('NullRTSGameLayerPositionFinder', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,6 +46,6 @@ new() ->
         ok.
 
 getLayerInterface(This, GeographicMapCellPosition) ->
-        LayerInterface = (fun(Target_N65888) -> (get({Target_N65888, '$class'})):getLayerInterface(Target_N65888, GeographicMapCellPosition) end)('DropCellPositionHistory':getInstance()),
+        LayerInterface = (fun(Target_N65888) -> (erlang:get({Target_N65888, '$class'})):getLayerInterface(Target_N65888, GeographicMapCellPosition) end)('DropCellPositionHistory':getInstance()),
         LayerInterface.
 

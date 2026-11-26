@@ -38,62 +38,62 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):initComponents(This).
+        (erlang:get({This, '$class'})):initComponents(This).
 
 getNewActionScriptInputJPanel(This) ->
-        get({This, newActionScriptInputJPanel}).
+        erlang:get({This, newActionScriptInputJPanel}).
 
 setNewActionScriptInputJPanel(This, NewActionScriptInputJPanel) ->
-        put({This, newActionScriptInputJPanel}, NewActionScriptInputJPanel).
+        erlang:put({This, newActionScriptInputJPanel}, NewActionScriptInputJPanel).
 
 getRemoveJPanel(This) ->
-        get({This, removeJPanel}).
+        erlang:get({This, removeJPanel}).
 
 setRemoveJPanel(This, RemoveJPanel) ->
-        put({This, removeJPanel}, RemoveJPanel).
+        erlang:put({This, removeJPanel}, RemoveJPanel).
 
 getScriptItemJPanel(This) ->
-        get({This, scriptItemJPanel}).
+        erlang:get({This, scriptItemJPanel}).
 
 setScriptItemJPanel(This, ScriptItemJPanel) ->
-        put({This, scriptItemJPanel}, ScriptItemJPanel).
+        erlang:put({This, scriptItemJPanel}, ScriptItemJPanel).
 
 getNewActionScriptConditionJPanel(This) ->
-        get({This, newActionScriptConditionJPanel}).
+        erlang:get({This, newActionScriptConditionJPanel}).
 
 setNewActionScriptConditionJPanel(This, NewActionScriptConditionJPanel) ->
-        put({This, newActionScriptConditionJPanel}, NewActionScriptConditionJPanel).
+        erlang:put({This, newActionScriptConditionJPanel}, NewActionScriptConditionJPanel).
 
 getChildActionScriptConditionJPanel(This) ->
-        get({This, childActionScriptConditionJPanel}).
+        erlang:get({This, childActionScriptConditionJPanel}).
 
 setChildActionScriptConditionJPanel(This, ChildActionScriptConditionJPanel) ->
-        put({This, childActionScriptConditionJPanel}, ChildActionScriptConditionJPanel).
+        erlang:put({This, childActionScriptConditionJPanel}, ChildActionScriptConditionJPanel).
 
 initComponents(This) ->
-        put({This, newActionScriptInputJPanel}, 'JPanel':new()),
-        put({This, childActionScriptConditionJPanel}, 'JPanel':new()),
-        put({This, newActionScriptConditionJPanel}, 'JPanel':new()),
-        put({This, scriptItemJPanel}, 'JPanel':new()),
-        put({This, removeJPanel}, 'JPanel':new()),
-        (get({get({This, newActionScriptInputJPanel}), '$class'})):setLayout(get({This, newActionScriptInputJPanel}), 'GridLayout':new(1, 0)),
-        ChildActionScriptConditionJPanelLayout = 'GroupLayout':new(get({This, childActionScriptConditionJPanel})),
-        (get({get({This, childActionScriptConditionJPanel}), '$class'})):setLayout(get({This, childActionScriptConditionJPanel}), ChildActionScriptConditionJPanelLayout),
-        (get({ChildActionScriptConditionJPanelLayout, '$class'})):setHorizontalGroup(ChildActionScriptConditionJPanelLayout, (fun(Target_N66683) -> (get({Target_N66683, '$class'})):addGap(Target_N66683, 0, 229, 'Short':'MAX_VALUE'()) end)((get({ChildActionScriptConditionJPanelLayout, '$class'})):createParallelGroup(ChildActionScriptConditionJPanelLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
-        (get({ChildActionScriptConditionJPanelLayout, '$class'})):setVerticalGroup(ChildActionScriptConditionJPanelLayout, (fun(Target_N66784) -> (get({Target_N66784, '$class'})):addGap(Target_N66784, 0, 8, 'Short':'MAX_VALUE'()) end)((get({ChildActionScriptConditionJPanelLayout, '$class'})):createParallelGroup(ChildActionScriptConditionJPanelLayout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
-        (get({get({This, newActionScriptConditionJPanel}), '$class'})):setLayout(get({This, newActionScriptConditionJPanel}), 'GridLayout':new(1, 0)),
-        (get({get({This, scriptItemJPanel}), '$class'})):setLayout(get({This, scriptItemJPanel}), 'GridLayout':new(1, 1)),
-        (get({get({This, removeJPanel}), '$class'})):setLayout(get({This, removeJPanel}), 'GridLayout':new(1, 1)),
-        (get({get({This, removeJPanel}), '$class'})):setMinimumSize(get({This, removeJPanel}), 'Dimension':new(30, 20)),
+        erlang:put({This, newActionScriptInputJPanel}, 'JPanel':new()),
+        erlang:put({This, childActionScriptConditionJPanel}, 'JPanel':new()),
+        erlang:put({This, newActionScriptConditionJPanel}, 'JPanel':new()),
+        erlang:put({This, scriptItemJPanel}, 'JPanel':new()),
+        erlang:put({This, removeJPanel}, 'JPanel':new()),
+        (fun(Target_N66530) -> (erlang:get({Target_N66530, '$class'})):setLayout(Target_N66530, 'GridLayout':new(1, 0)) end)(erlang:get({This, newActionScriptInputJPanel})),
+        ChildActionScriptConditionJPanelLayout = 'GroupLayout':new(erlang:get({This, childActionScriptConditionJPanel})),
+        (fun(Target_N66632) -> (erlang:get({Target_N66632, '$class'})):setLayout(Target_N66632, ChildActionScriptConditionJPanelLayout) end)(erlang:get({This, childActionScriptConditionJPanel})),
+        (erlang:get({ChildActionScriptConditionJPanelLayout, '$class'})):setHorizontalGroup(ChildActionScriptConditionJPanelLayout, (fun(Target_N66683) -> (erlang:get({Target_N66683, '$class'})):addGap(Target_N66683, 0, 229, 'Short':'MAX_VALUE'()) end)((erlang:get({ChildActionScriptConditionJPanelLayout, '$class'})):createParallelGroup(ChildActionScriptConditionJPanelLayout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (erlang:get({ChildActionScriptConditionJPanelLayout, '$class'})):setVerticalGroup(ChildActionScriptConditionJPanelLayout, (fun(Target_N66784) -> (erlang:get({Target_N66784, '$class'})):addGap(Target_N66784, 0, 8, 'Short':'MAX_VALUE'()) end)((erlang:get({ChildActionScriptConditionJPanelLayout, '$class'})):createParallelGroup(ChildActionScriptConditionJPanelLayout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (fun(Target_N66868) -> (erlang:get({Target_N66868, '$class'})):setLayout(Target_N66868, 'GridLayout':new(1, 0)) end)(erlang:get({This, newActionScriptConditionJPanel})),
+        (fun(Target_N66917) -> (erlang:get({Target_N66917, '$class'})):setLayout(Target_N66917, 'GridLayout':new(1, 1)) end)(erlang:get({This, scriptItemJPanel})),
+        (fun(Target_N66966) -> (erlang:get({Target_N66966, '$class'})):setLayout(Target_N66966, 'GridLayout':new(1, 1)) end)(erlang:get({This, removeJPanel})),
+        (fun(Target_N67015) -> (erlang:get({Target_N67015, '$class'})):setMinimumSize(Target_N67015, 'Dimension':new(30, 20)) end)(erlang:get({This, removeJPanel})),
         Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N67152) -> (get({Target_N67152, '$class'})):addComponent(Target_N67152, get({This, childActionScriptConditionJPanel}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 'Short':'MAX_VALUE'()) end)((fun(Target_N67159) -> (get({Target_N67159, '$class'})):addComponent(Target_N67159, get({This, newActionScriptConditionJPanel}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 229, 'Short':'MAX_VALUE'()) end)((fun(Target_N67166) -> (get({Target_N67166, '$class'})):addComponent(Target_N67166, get({This, newActionScriptInputJPanel}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 229, 'Short':'MAX_VALUE'()) end)((fun(Target_N67173) -> (get({Target_N67173, '$class'})):addGroup(Target_N67173, (fun(Target_N67225) -> (get({Target_N67225, '$class'})):addComponent(Target_N67225, get({This, removeJPanel}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 56, 'Short':'MAX_VALUE'()) end)((fun(Target_N67232) -> (get({Target_N67232, '$class'})):addPreferredGap(Target_N67232, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N67239) -> (get({Target_N67239, '$class'})):addComponent(Target_N67239, get({This, scriptItemJPanel}), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), 167, get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N67567) -> (get({Target_N67567, '$class'})):addGroup(Target_N67567, (fun(Target_N67619) -> (get({Target_N67619, '$class'})):addComponent(Target_N67619, get({This, newActionScriptInputJPanel}), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), 30, get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((fun(Target_N67626) -> (get({Target_N67626, '$class'})):addPreferredGap(Target_N67626, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N67633) -> (get({Target_N67633, '$class'})):addComponent(Target_N67633, get({This, newActionScriptConditionJPanel}), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), 28, get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((fun(Target_N67640) -> (get({Target_N67640, '$class'})):addPreferredGap(Target_N67640, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N67647) -> (get({Target_N67647, '$class'})):addComponent(Target_N67647, get({This, childActionScriptConditionJPanel}), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((fun(Target_N67654) -> (get({Target_N67654, '$class'})):addPreferredGap(Target_N67654, get({get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N67661) -> (get({Target_N67661, '$class'})):addGroup(Target_N67661, (fun(Target_N67686) -> (get({Target_N67686, '$class'})):addComponent(Target_N67686, get({This, removeJPanel}), get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'TRAILING'}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 31, 'Short':'MAX_VALUE'()) end)((fun(Target_N67693) -> (get({Target_N67693, '$class'})):addComponent(Target_N67693, get({This, scriptItemJPanel}), get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 31, 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
+        (erlang:get({This, '$class'})):setLayout(This, Layout),
+        (erlang:get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N67152) -> (erlang:get({Target_N67152, '$class'})):addComponent(Target_N67152, erlang:get({This, childActionScriptConditionJPanel}), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 'Short':'MAX_VALUE'()) end)((fun(Target_N67159) -> (erlang:get({Target_N67159, '$class'})):addComponent(Target_N67159, erlang:get({This, newActionScriptConditionJPanel}), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 229, 'Short':'MAX_VALUE'()) end)((fun(Target_N67166) -> (erlang:get({Target_N67166, '$class'})):addComponent(Target_N67166, erlang:get({This, newActionScriptInputJPanel}), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 229, 'Short':'MAX_VALUE'()) end)((fun(Target_N67173) -> (erlang:get({Target_N67173, '$class'})):addGroup(Target_N67173, (fun(Target_N67225) -> (erlang:get({Target_N67225, '$class'})):addComponent(Target_N67225, erlang:get({This, removeJPanel}), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 56, 'Short':'MAX_VALUE'()) end)((fun(Target_N67232) -> (erlang:get({Target_N67232, '$class'})):addPreferredGap(Target_N67232, erlang:get({erlang:get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N67239) -> (erlang:get({Target_N67239, '$class'})):addComponent(Target_N67239, erlang:get({This, scriptItemJPanel}), erlang:get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), 167, erlang:get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))))),
+        (erlang:get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N67567) -> (erlang:get({Target_N67567, '$class'})):addGroup(Target_N67567, (fun(Target_N67619) -> (erlang:get({Target_N67619, '$class'})):addComponent(Target_N67619, erlang:get({This, newActionScriptInputJPanel}), erlang:get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), 30, erlang:get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((fun(Target_N67626) -> (erlang:get({Target_N67626, '$class'})):addPreferredGap(Target_N67626, erlang:get({erlang:get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N67633) -> (erlang:get({Target_N67633, '$class'})):addComponent(Target_N67633, erlang:get({This, newActionScriptConditionJPanel}), erlang:get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), 28, erlang:get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((fun(Target_N67640) -> (erlang:get({Target_N67640, '$class'})):addPreferredGap(Target_N67640, erlang:get({erlang:get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N67647) -> (erlang:get({Target_N67647, '$class'})):addComponent(Target_N67647, erlang:get({This, childActionScriptConditionJPanel}), erlang:get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE')), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), erlang:get(allbinary_java:static_key('GroupLayout', 'PREFERRED_SIZE'))) end)((fun(Target_N67654) -> (erlang:get({Target_N67654, '$class'})):addPreferredGap(Target_N67654, erlang:get({erlang:get(allbinary_java:static_key('LayoutStyle', 'ComponentPlacement')), 'RELATED'})) end)((fun(Target_N67661) -> (erlang:get({Target_N67661, '$class'})):addGroup(Target_N67661, (fun(Target_N67686) -> (erlang:get({Target_N67686, '$class'})):addComponent(Target_N67686, erlang:get({This, removeJPanel}), erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'TRAILING'}), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 31, 'Short':'MAX_VALUE'()) end)((fun(Target_N67693) -> (erlang:get({Target_N67693, '$class'})):addComponent(Target_N67693, erlang:get({This, scriptItemJPanel}), erlang:get(allbinary_java:static_key('GroupLayout', 'DEFAULT_SIZE')), 31, 'Short':'MAX_VALUE'()) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'}))))) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout))))))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
 

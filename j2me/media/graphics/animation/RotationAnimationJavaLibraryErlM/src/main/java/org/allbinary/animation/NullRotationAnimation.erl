@@ -17,17 +17,17 @@ init_fields(This) ->
 
 
 createTotalAngle(AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
-        'NullRotationAnimation':new(AngleInfo, 'CircularIndexUtil':createInstance((TotalAngle / (fun(Target_N65721) -> (get({Target_N65721, '$class'})):getAngleIncrement(Target_N65721) end)((get({AngleInfo, '$class'})):getAngleIncrementInfo(AngleInfo)))), AnimationBehavior);
+        'NullRotationAnimation':new(AngleInfo, 'CircularIndexUtil':createInstance(allbinary_java:divide(TotalAngle, (fun(Target_N65721) -> (erlang:get({Target_N65721, '$class'})):getAngleIncrement(Target_N65721) end)((erlang:get({AngleInfo, '$class'})):getAngleIncrementInfo(AngleInfo)))), AnimationBehavior);
 createTotalAngle(Argument1, Argument2, Argument3) ->
     'RotationAnimation':createTotalAngle(Argument1, Argument2, Argument3).
 
 createQuarter(AnimationBehavior) ->
-        'NullRotationAnimation':new('AngleInfo':getInstance(get({'AngleFactory':getInstance(), 'QUARTER_TOTAL_ANGLE'})), 'CircularIndexUtil':createInstance(4), AnimationBehavior).
+        'NullRotationAnimation':new('AngleInfo':getInstance(erlang:get({'AngleFactory':getInstance(), 'QUARTER_TOTAL_ANGLE'})), 'CircularIndexUtil':createInstance(4), AnimationBehavior).
 
 new(AngleInfo, CircularIndexUtil, AnimationBehavior) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AngleInfo, CircularIndexUtil, AnimationBehavior),
     This.
 

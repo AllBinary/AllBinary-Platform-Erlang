@@ -25,7 +25,7 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'ScrolledMotionGesturesHandler':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'ScrolledMotionGesturesHandler':new()),
     ok.
 
 init_fields(This) ->
@@ -33,12 +33,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ScrolledMotionGesturesHandler', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('ScrolledMotionGesturesHandler', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,5 +50,5 @@ new() ->
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         BaseMotionGestureEventListener = EventListenerInterface,
-        (get({BaseMotionGestureEventListener, '$class'})):onScrolledMotionGestureEvent(BaseMotionGestureEventListener, EventObject).
+        (erlang:get({BaseMotionGestureEventListener, '$class'})):onScrolledMotionGestureEvent(BaseMotionGestureEventListener, EventObject).
 

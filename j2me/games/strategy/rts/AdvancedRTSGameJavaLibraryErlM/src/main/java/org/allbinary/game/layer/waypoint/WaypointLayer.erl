@@ -43,23 +43,23 @@ init_fields(This) ->
 new(RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y),
     This.
 
 '$init'(This, RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
         'AdvancedRTSGameLayer':'$init'(This, RemoteInfo, ParentLayer, 'AdvancedRTSProperties':createProperties(), GroupInterface, RootName, Name, 'Health':new(1000), 'NullRTSFormInputFactory':getInstance(), AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, 'TileLayerPositionIntoViewPosition':new()),
         init_fields(This),
-        (get({This, '$class'})):setCollidableInferface(This, 'CollidableWaypointBehavior':new(true)),
-        (fun(Target_N66274) -> (get({Target_N66274, '$class'})):setWaypoint(Target_N66274, 'Waypoint':new(This, 'AttackSound':getInstance())) end)((get({This, '$class'})):getWaypointBehavior(This)),
-        (get({This, '$class'})):setAnimationInterface(This, get({This, indexedButShouldBeRotationAnimationInterface})).
+        (erlang:get({This, '$class'})):setCollidableInferface(This, 'CollidableWaypointBehavior':new(true)),
+        (fun(Target_N66274) -> (erlang:get({Target_N66274, '$class'})):setWaypoint(Target_N66274, 'Waypoint':new(This, 'AttackSound':getInstance())) end)((erlang:get({This, '$class'})):getWaypointBehavior(This)),
+        (erlang:get({This, '$class'})):setAnimationInterface(This, erlang:get({This, indexedButShouldBeRotationAnimationInterface})).
 
 construct(This, RtsPlayerLayerInterface) ->
-        put({This, percentCompleteP}, 100),
-        (get({This, '$class'})):initVisibility(This, RtsPlayerLayerInterface).
+        erlang:put({This, percentCompleteP}, 100),
+        (erlang:get({This, '$class'})):initVisibility(This, RtsPlayerLayerInterface).
 
 paint(This, Graphics) ->
-        case (get({This, '$class'})):isVisible(This) of
+        case (erlang:get({This, '$class'})):isVisible(This) of
             true ->
             'AdvancedRTSGameLayer':paint(This, Graphics);
             false -> ok
@@ -67,9 +67,9 @@ paint(This, Graphics) ->
 
 processTick(This, AllBinaryLayerManager) ->
         try
-            (get({get({This, indexedButShouldBeRotationAnimationInterface}), '$class'})):nextFrame(get({This, indexedButShouldBeRotationAnimationInterface}))
+            (fun(Target_N66863) -> (erlang:get({Target_N66863, '$class'})):nextFrame(Target_N66863) end)(erlang:get({This, indexedButShouldBeRotationAnimationInterface}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "processTick", E)
+            (fun(Target_N66898) -> (erlang:get({Target_N66898, '$class'})):put(Target_N66898, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "processTick", E) end)(erlang:get({This, logUtil}))
         end.
 
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
@@ -86,9 +86,9 @@ getDamage(This, Argument1) ->
 % throws Exception
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         'AdvancedRTSGameLayer':setDestroyed(This, Destroyed),
-        case (get({This, '$class'})):isDestroyed(This) of
+        case (erlang:get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N67214) -> (get({Target_N67214, '$class'})):removeLayer(Target_N67214, This) end)('WaypointCellPositionHistory':getInstance());
+            (fun(Target_N67214) -> (erlang:get({Target_N67214, '$class'})):removeLayer(Target_N67214, This) end)('WaypointCellPositionHistory':getInstance());
             false -> ok
         end;
 setDestroyed(This, Argument1) ->

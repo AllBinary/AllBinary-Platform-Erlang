@@ -36,31 +36,31 @@
 -allbinary_implements(['GraphicItemInterface']).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "Selection Tool"),
+    erlang:put({?MODULE, 'NAME'}, "Selection Tool"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, canvasJPanel, undefined),
-    put({This, active}, true),
+    erlang:put({This, active}, true),
     allbinary_java:init_field(This, controlIdDown, false),
-    put({This, rectColor}, 'Color':new((fun(Target_N67810) -> (get({Target_N67810, '$class'})):intValue(Target_N67810) end)(get({'BasicColorFactory':getInstance(), 'RED'})))),
-    put({This, startPoint}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
-    put({This, endPoint}, get({This, startPoint})),
+    erlang:put({This, rectColor}, 'Color':new((fun(Target_N67810) -> (erlang:get({Target_N67810, '$class'})):intValue(Target_N67810) end)(erlang:get({'BasicColorFactory':getInstance(), 'RED'})))),
+    erlang:put({This, startPoint}, erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
+    erlang:put({This, endPoint}, erlang:get({This, startPoint})),
     ok.
 
 
 new(CanvasJPanel) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CanvasJPanel),
     This.
 
 '$init'(This, CanvasJPanel) ->
     init_fields(This),
-        put({This, canvasJPanel}, CanvasJPanel).
+        erlang:put({This, canvasJPanel}, CanvasJPanel).
 
 setColor(This, Color) ->
         ok.
@@ -78,7 +78,7 @@ isValid(This) ->
         true.
 
 isActive(This) ->
-        get({This, active}).
+        erlang:get({This, active}).
 
 deactivate(This) ->
         ok.
@@ -109,26 +109,26 @@ getAngle(This) ->
         0.0.
 
 makeSelection(This) ->
-        XRect = (get({This, '$class'})):getXRect(This),
-        XRect2 = (erlang:abs(((get({get({This, endPoint}), '$class'})):getX(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getX(get({This, startPoint})))) + XRect),
-        YRect = (get({This, '$class'})):getYRect(This),
-        YRect2 = (erlang:abs(((get({get({This, endPoint}), '$class'})):getY(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getY(get({This, startPoint})))) + YRect),
-        HashMap = (get({get({This, canvasJPanel}), '$class'})):getGraphicItemHashMap(get({This, canvasJPanel})),
-        GraphicItemArray = (fun(Target_N67201) -> (get({Target_N67201, '$class'})):toArray(Target_N67201) end)((get({HashMap, '$class'})):keySet(HashMap)),
+        XRect = (erlang:get({This, '$class'})):getXRect(This),
+        XRect2 = (erlang:abs(((fun(Target_N66943) -> (erlang:get({Target_N66943, '$class'})):getX(Target_N66943) end)(erlang:get({This, endPoint})) - (fun(Target_N66962) -> (erlang:get({Target_N66962, '$class'})):getX(Target_N66962) end)(erlang:get({This, startPoint})))) + XRect),
+        YRect = (erlang:get({This, '$class'})):getYRect(This),
+        YRect2 = (erlang:abs(((fun(Target_N67075) -> (erlang:get({Target_N67075, '$class'})):getY(Target_N67075) end)(erlang:get({This, endPoint})) - (fun(Target_N67094) -> (erlang:get({Target_N67094, '$class'})):getY(Target_N67094) end)(erlang:get({This, startPoint})))) + YRect),
+        HashMap = (fun(Target_N67148) -> (erlang:get({Target_N67148, '$class'})):getGraphicItemHashMap(Target_N67148) end)(erlang:get({This, canvasJPanel})),
+        GraphicItemArray = (fun(Target_N67201) -> (erlang:get({Target_N67201, '$class'})):toArray(Target_N67201) end)((erlang:get({HashMap, '$class'})):keySet(HashMap)),
         Size = array:size(GraphicItemArray),
         lists:foreach(fun(Index) ->
-            Item = (get({HashMap, '$class'})):get(HashMap, array:get(Index, GraphicItemArray)),
-            case ((get({Item, '$class'})):getName(Item) =:= 'LinesGraphicItem':getStaticName()) of
+            Item = (erlang:get({HashMap, '$class'})):get(HashMap, array:get(Index, GraphicItemArray)),
+            case ((erlang:get({Item, '$class'})):getName(Item) =:= 'LinesGraphicItem':getStaticName()) of
                 true ->
-                case 'RectangleCollisionPointUtil':allPointsInsideCell(XRect, YRect, XRect2, YRect2, (fun(Target_N67475) -> (get({Target_N67475, '$class'})):getPoints(Target_N67475) end)((get({Item, '$class'})):getPointsInterface(Item)), (get({get({This, canvasJPanel}), '$class'})):getXPixelsPerWorkAreaPixel(get({This, canvasJPanel})), (get({get({This, canvasJPanel}), '$class'})):getYPixelsPerWorkAreaPixel(get({This, canvasJPanel}))) of
+                case 'RectangleCollisionPointUtil':allPointsInsideCell(XRect, YRect, XRect2, YRect2, (fun(Target_N67475) -> (erlang:get({Target_N67475, '$class'})):getPoints(Target_N67475) end)((erlang:get({Item, '$class'})):getPointsInterface(Item)), (fun(Target_N67499) -> (erlang:get({Target_N67499, '$class'})):getXPixelsPerWorkAreaPixel(Target_N67499) end)(erlang:get({This, canvasJPanel})), (fun(Target_N67518) -> (erlang:get({Target_N67518, '$class'})):getYPixelsPerWorkAreaPixel(Target_N67518) end)(erlang:get({This, canvasJPanel}))) of
                     true ->
-                    (get({Item, '$class'})):setColor(Item, get(allbinary_java:static_key('Color', 'YELLOW'))),
-                    (get({Item, '$class'})):activate(Item);
+                    (erlang:get({Item, '$class'})):setColor(Item, erlang:get(allbinary_java:static_key('Color', 'YELLOW'))),
+                    (erlang:get({Item, '$class'})):activate(Item);
                     false ->
-                    case (not get({This, controlIdDown})) of
+                    case (not erlang:get({This, controlIdDown})) of
                     true ->
-                    (get({Item, '$class'})):setColor(Item, get(allbinary_java:static_key('Color', 'WHITE'))),
-                    (get({Item, '$class'})):deactivate(Item);
+                    (erlang:get({Item, '$class'})):setColor(Item, erlang:get(allbinary_java:static_key('Color', 'WHITE'))),
+                    (erlang:get({Item, '$class'})):deactivate(Item);
                     false -> ok
                 end
                 end;
@@ -137,32 +137,32 @@ makeSelection(This) ->
         end, lists:seq(0, Size - 1)).
 
 getXRect(This) ->
-        XDiff = ((get({get({This, endPoint}), '$class'})):getX(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getX(get({This, startPoint}))),
-        put({local, xRect}, (get({get({This, startPoint}), '$class'})):getX(get({This, startPoint}))),
+        XDiff = ((fun(Target_N67882) -> (erlang:get({Target_N67882, '$class'})):getX(Target_N67882) end)(erlang:get({This, endPoint})) - (fun(Target_N67901) -> (erlang:get({Target_N67901, '$class'})):getX(Target_N67901) end)(erlang:get({This, startPoint}))),
+        erlang:put({local, ?MODULE, 'N67859', xRect}, (fun(Target_N67944) -> (erlang:get({Target_N67944, '$class'})):getX(Target_N67944) end)(erlang:get({This, startPoint}))),
         case (XDiff < 0) of
             true ->
-            put({local, xRect}, (get({get({This, endPoint}), '$class'})):getX(get({This, endPoint})));
+            erlang:put({local, ?MODULE, 'N67859', xRect}, (fun(Target_N68015) -> (erlang:get({Target_N68015, '$class'})):getX(Target_N68015) end)(erlang:get({This, endPoint})));
             false -> ok
         end,
-        get({local, xRect}).
+        erlang:get({local, ?MODULE, 'N67859', xRect}).
 
 getYRect(This) ->
-        YDiff = ((get({get({This, endPoint}), '$class'})):getY(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getY(get({This, startPoint}))),
-        put({local, yRect}, (get({get({This, startPoint}), '$class'})):getY(get({This, startPoint}))),
+        YDiff = ((fun(Target_N68092) -> (erlang:get({Target_N68092, '$class'})):getY(Target_N68092) end)(erlang:get({This, endPoint})) - (fun(Target_N68111) -> (erlang:get({Target_N68111, '$class'})):getY(Target_N68111) end)(erlang:get({This, startPoint}))),
+        erlang:put({local, ?MODULE, 'N68069', yRect}, (fun(Target_N68154) -> (erlang:get({Target_N68154, '$class'})):getY(Target_N68154) end)(erlang:get({This, startPoint}))),
         case (YDiff < 0) of
             true ->
-            put({local, yRect}, (get({get({This, endPoint}), '$class'})):getY(get({This, endPoint})));
+            erlang:put({local, ?MODULE, 'N68069', yRect}, (fun(Target_N68225) -> (erlang:get({Target_N68225, '$class'})):getY(Target_N68225) end)(erlang:get({This, endPoint})));
             false -> ok
         end,
-        get({local, yRect}).
+        erlang:get({local, ?MODULE, 'N68069', yRect}).
 
 paint(This, G, CanvasAngle, Dimension, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({G, '$class'})):setColor(G, get({This, rectColor})),
-        XRect = (get({This, '$class'})):getXRect(This),
-        Width = erlang:abs(((get({get({This, endPoint}), '$class'})):getX(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getX(get({This, startPoint})))),
-        YRect = (get({This, '$class'})):getYRect(This),
-        Height = erlang:abs(((get({get({This, endPoint}), '$class'})):getY(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getY(get({This, startPoint})))),
-        (get({G, '$class'})):drawRect(G, XRect, YRect, Width, Height).
+        (erlang:get({G, '$class'})):setColor(G, erlang:get({This, rectColor})),
+        XRect = (erlang:get({This, '$class'})):getXRect(This),
+        Width = erlang:abs(((fun(Target_N68391) -> (erlang:get({Target_N68391, '$class'})):getX(Target_N68391) end)(erlang:get({This, endPoint})) - (fun(Target_N68410) -> (erlang:get({Target_N68410, '$class'})):getX(Target_N68410) end)(erlang:get({This, startPoint})))),
+        YRect = (erlang:get({This, '$class'})):getYRect(This),
+        Height = erlang:abs(((fun(Target_N68510) -> (erlang:get({Target_N68510, '$class'})):getY(Target_N68510) end)(erlang:get({This, endPoint})) - (fun(Target_N68529) -> (erlang:get({Target_N68529, '$class'})):getY(Target_N68529) end)(erlang:get({This, startPoint})))),
+        (erlang:get({G, '$class'})):drawRect(G, XRect, YRect, Width, Height).
 
 % throws Exception
 toDom(This, CanvasDom) ->
@@ -175,10 +175,10 @@ addPoint(This, Point) ->
         ok.
 
 getName(This) ->
-        get(allbinary_java:static_key('SelectionTool', 'NAME')).
+        erlang:get(allbinary_java:static_key('SelectionTool', 'NAME')).
 
 getStaticName() ->
-        get(allbinary_java:static_key('SelectionTool', 'NAME')).
+        erlang:get(allbinary_java:static_key('SelectionTool', 'NAME')).
 
 mouseClicked(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
         ok.
@@ -193,30 +193,30 @@ mouseExited(This, MouseEvent) ->
         ok.
 
 mousePressed(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({'MouseStrings':getInstance(), 'MOUSE_PRESSED'})),
-        put({This, startPoint}, (fun(Target_N69420) -> (get({Target_N69420, '$class'})):createXY(Target_N69420, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())),
-        put({This, endPoint}, get({This, startPoint})).
+        (fun(Target_N69333) -> (erlang:get({Target_N69333, '$class'})):putF(Target_N69333, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({'MouseStrings':getInstance(), 'MOUSE_PRESSED'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, startPoint}, (fun(Target_N69420) -> (erlang:get({Target_N69420, '$class'})):createXY(Target_N69420, (erlang:get({MouseEvent, '$class'})):getX(MouseEvent), (erlang:get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())),
+        erlang:put({This, endPoint}, erlang:get({This, startPoint})).
 
 mouseReleased(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({'MouseStrings':getInstance(), 'MOUSE_RELEASED'})),
-        put({This, endPoint}, (fun(Target_N69673) -> (get({Target_N69673, '$class'})):createXY(Target_N69673, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())),
-        put({This, active}, false),
-        (get({This, '$class'})):makeSelection(This).
+        (fun(Target_N69586) -> (erlang:get({Target_N69586, '$class'})):putF(Target_N69586, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({'MouseStrings':getInstance(), 'MOUSE_RELEASED'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, endPoint}, (fun(Target_N69673) -> (erlang:get({Target_N69673, '$class'})):createXY(Target_N69673, (erlang:get({MouseEvent, '$class'})):getX(MouseEvent), (erlang:get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())),
+        erlang:put({This, active}, false),
+        (erlang:get({This, '$class'})):makeSelection(This).
 
 mouseDragged(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        put({This, endPoint}, (fun(Target_N69862) -> (get({Target_N69862, '$class'})):createXY(Target_N69862, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())).
+        erlang:put({This, endPoint}, (fun(Target_N69862) -> (erlang:get({Target_N69862, '$class'})):createXY(Target_N69862, (erlang:get({MouseEvent, '$class'})):getX(MouseEvent), (erlang:get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())).
 
 keyPressed(This, KeyEvent) ->
-        case ((get({KeyEvent, '$class'})):getKeyCode(KeyEvent) =:= get({KeyEvent, 'VK_CONTROL'})) of
+        case ((erlang:get({KeyEvent, '$class'})):getKeyCode(KeyEvent) =:= erlang:get({KeyEvent, 'VK_CONTROL'})) of
             true ->
-            put({This, controlIdDown}, true);
+            erlang:put({This, controlIdDown}, true);
             false -> ok
         end.
 
 keyReleased(This, KeyEvent) ->
-        case ((get({KeyEvent, '$class'})):getKeyCode(KeyEvent) =:= get({KeyEvent, 'VK_CONTROL'})) of
+        case ((erlang:get({KeyEvent, '$class'})):getKeyCode(KeyEvent) =:= erlang:get({KeyEvent, 'VK_CONTROL'})) of
             true ->
-            put({This, controlIdDown}, false);
+            erlang:put({This, controlIdDown}, false);
             false -> ok
         end.
 

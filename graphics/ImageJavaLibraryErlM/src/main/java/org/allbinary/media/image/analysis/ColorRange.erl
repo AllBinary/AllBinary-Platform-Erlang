@@ -35,58 +35,58 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, minRed}, 0),
-        put({This, maxRed}, 0),
-        put({This, minGreen}, 0),
-        put({This, maxGreen}, 0),
-        put({This, minBlue}, 0),
-        put({This, maxBlue}, 0).
+        erlang:put({This, minRed}, 0),
+        erlang:put({This, maxRed}, 0),
+        erlang:put({This, minGreen}, 0),
+        erlang:put({This, maxGreen}, 0),
+        erlang:put({This, minBlue}, 0),
+        erlang:put({This, maxBlue}, 0).
 
 getMinRed(This) ->
-        get({This, minRed}).
+        erlang:get({This, minRed}).
 
 setMinRed(This, MinRed) when is_integer(MinRed) ->
-        put({This, minRed}, MinRed).
+        erlang:put({This, minRed}, MinRed).
 
 getMaxRed(This) ->
-        get({This, maxRed}).
+        erlang:get({This, maxRed}).
 
 setMaxRed(This, MaxRed) when is_integer(MaxRed) ->
-        put({This, maxRed}, MaxRed).
+        erlang:put({This, maxRed}, MaxRed).
 
 getMinGreen(This) ->
-        get({This, minGreen}).
+        erlang:get({This, minGreen}).
 
 setMinGreen(This, MinGreen) when is_integer(MinGreen) ->
-        put({This, minGreen}, MinGreen).
+        erlang:put({This, minGreen}, MinGreen).
 
 getMaxGreen(This) ->
-        get({This, maxGreen}).
+        erlang:get({This, maxGreen}).
 
 setMaxGreen(This, MaxGreen) when is_integer(MaxGreen) ->
-        put({This, maxGreen}, MaxGreen).
+        erlang:put({This, maxGreen}, MaxGreen).
 
 getMinBlue(This) ->
-        get({This, minBlue}).
+        erlang:get({This, minBlue}).
 
 setMinBlue(This, MinBlue) when is_integer(MinBlue) ->
-        put({This, minBlue}, MinBlue).
+        erlang:put({This, minBlue}, MinBlue).
 
 getMaxBlue(This) ->
-        get({This, maxBlue}).
+        erlang:get({This, maxBlue}).
 
 setMaxBlue(This, MaxBlue) when is_integer(MaxBlue) ->
-        put({This, maxBlue}, MaxBlue).
+        erlang:put({This, maxBlue}, MaxBlue).
 
 isInRange(This, Color) ->
         try
-        case (((((((get({Color, '$class'})):getRed(Color) >= (get({This, '$class'})):getMinRed(This)) andalso ((get({Color, '$class'})):getRed(Color) =< (get({This, '$class'})):getMaxRed(This))) andalso ((get({Color, '$class'})):getGreen(Color) >= (get({This, '$class'})):getMinGreen(This))) andalso ((get({Color, '$class'})):getGreen(Color) =< (get({This, '$class'})):getMaxGreen(This))) andalso ((get({Color, '$class'})):getBlue(Color) >= (get({This, '$class'})):getMinBlue(This))) andalso ((get({Color, '$class'})):getBlue(Color) =< (get({This, '$class'})):getMaxBlue(This))) of
+        case (((((((erlang:get({Color, '$class'})):getRed(Color) >= (erlang:get({This, '$class'})):getMinRed(This)) andalso ((erlang:get({Color, '$class'})):getRed(Color) =< (erlang:get({This, '$class'})):getMaxRed(This))) andalso ((erlang:get({Color, '$class'})):getGreen(Color) >= (erlang:get({This, '$class'})):getMinGreen(This))) andalso ((erlang:get({Color, '$class'})):getGreen(Color) =< (erlang:get({This, '$class'})):getMaxGreen(This))) andalso ((erlang:get({Color, '$class'})):getBlue(Color) >= (erlang:get({This, '$class'})):getMinBlue(This))) andalso ((erlang:get({Color, '$class'})):getBlue(Color) =< (erlang:get({This, '$class'})):getMaxBlue(This))) of
             true ->
             throw({'$return', true});
             false ->
@@ -96,22 +96,22 @@ isInRange(This, Color) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "getMinRed(): "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getMinRed(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "getMaxRed(): "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getMaxRed(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "getMinGreen(): "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getMinGreen(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "getMaxGreen(): "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getMaxGreen(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "getMinBlue(): "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getMinGreen(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "getMaxBlue(): "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getMaxBlue(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "getMinRed(): "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getMinRed(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "getMaxRed(): "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getMaxRed(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "getMinGreen(): "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getMinGreen(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "getMaxGreen(): "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getMaxGreen(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "getMinBlue(): "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getMinGreen(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "getMaxBlue(): "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getMaxBlue(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

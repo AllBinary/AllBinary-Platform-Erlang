@@ -31,45 +31,45 @@
     apply('GameCommandCanvas', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'DISPLAY'}, 'Command':new("Help", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({?MODULE, 'CLOSE'}, 'Command':new("Close", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
-    put({?MODULE, 'NAME'}, "GameInputMappingInstructionsCanvas"),
+    erlang:put({?MODULE, 'DISPLAY'}, 'Command':new("Help", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({?MODULE, 'CLOSE'}, 'Command':new("Close", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 1)),
+    erlang:put({?MODULE, 'NAME'}, "GameInputMappingInstructionsCanvas"),
     ok.
 
 init_fields(This) ->
-    put({This, drawStringUtil}, 'DrawStringUtil':getInstance()),
-    put({This, 'TITLE'}, "Input Instructions"),
-    put({This, instructions}, array:from_list(["Add Input Mapping:", "1. Select the desired action by generating a currently defined input for a given action.", "(Example: Press the '1' key to select the Fire action)", "2. Make the newly desired input for the selected action.", "(Example: Press 'f' to add it to the selected action)", "Note: If the input is already mapped to another action then it will not be added. You", "will need to deleted from the other action before adding it to another.", "Warning: Not all keys map for a given platform and show as Unknown.", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), "Remove Input Mapping:", "1. Select the desired action by generating a currently defined input for a given action.", "(Example: Press the key '1' to select the Fire action)", "2. Select a mapped input for the selected action.", "(Example: Press the key '1' to select the '1' key input for the selected Fire action)", "3. Press the Delete Key."])),
+    erlang:put({This, drawStringUtil}, 'DrawStringUtil':getInstance()),
+    erlang:put({This, 'TITLE'}, "Input Instructions"),
+    erlang:put({This, instructions}, array:from_list(["Add Input Mapping:", "1. Select the desired action by generating a currently defined input for a given action.", "(Example: Press the '1' key to select the Fire action)", "2. Make the newly desired input for the selected action.", "(Example: Press 'f' to add it to the selected action)", "Note: If the input is already mapped to another action then it will not be added. You", "will need to deleted from the other action before adding it to another.", "Warning: Not all keys map for a given platform and show as Unknown.", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), "Remove Input Mapping:", "1. Select the desired action by generating a currently defined input for a given action.", "(Example: Press the key '1' to select the Fire action)", "2. Select a mapped input for the selected action.", "(Example: Press the key '1' to select the '1' key input for the selected Fire action)", "3. Press the Delete Key."])),
     allbinary_java:init_field(This, colorFillPaintable, undefined),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(CommandListener, AllBinaryGameLayerManager) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, AllBinaryGameLayerManager),
     This.
 
 '$init'(This, CommandListener, AllBinaryGameLayerManager) ->
-        'GameCommandCanvas':'$init'(This, CommandListener, get(allbinary_java:static_key('GameInputMappingInstructionsCanvas', 'NAME')), (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
+        'GameCommandCanvas':'$init'(This, CommandListener, erlang:get(allbinary_java:static_key('GameInputMappingInstructionsCanvas', 'NAME')), (erlang:get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (erlang:get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, colorFillPaintable}, (fun(Target_N66540) -> (get({Target_N66540, '$class'})):getInstance(Target_N66540, (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), false) end)('ColorFillPaintableFactory':getInstance())).
+        (fun(Target_N66458) -> (erlang:get({Target_N66458, '$class'})):putF(Target_N66458, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, colorFillPaintable}, (fun(Target_N66540) -> (erlang:get({Target_N66540, '$class'})):getInstance(Target_N66540, (erlang:get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), false) end)('ColorFillPaintableFactory':getInstance())).
 
 initCommands(This, CmdListener) ->
-        (get({This, '$class'})):removeAllCommands(This),
-        (get({This, '$class'})):addCommand(This, get(allbinary_java:static_key('GameInputMappingInstructionsCanvas', 'CLOSE'))),
-        (get({This, '$class'})):setCommandListener(This, CmdListener).
+        (erlang:get({This, '$class'})):removeAllCommands(This),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get(allbinary_java:static_key('GameInputMappingInstructionsCanvas', 'CLOSE'))),
+        (erlang:get({This, '$class'})):setCommandListener(This, CmdListener).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({get({This, colorFillPaintable}), '$class'})):paint(get({This, colorFillPaintable}), Graphics),
-        HalfWidth = (get({get({This, displayInfo}), '$class'})):getLastHalfWidth(get({This, displayInfo})),
-        BeginWidth = (((fun(Target_N66922) -> (get({Target_N66922, '$class'})):stringWidth(Target_N66922, get({This, 'TITLE'})) end)((get({Graphics, '$class'})):getFont(Graphics)) bsr 1)),
-        (get({Graphics, '$class'})):setColor(Graphics, get({This, foregroundColor})),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'TITLE'}), (HalfWidth - BeginWidth), get({This, fontHeight}), get({This, anchor})),
-        (get({get({This, drawStringUtil}), '$class'})):drawCenterStrings(get({This, drawStringUtil}), Graphics, get({This, instructions}), (get({get({This, displayInfo}), '$class'})):getLastWidth(get({This, displayInfo})), get({This, fontHeight}), HalfWidth, (3 * get({This, fontHeight}))),
+        (fun(Target_N66793) -> (erlang:get({Target_N66793, '$class'})):process(Target_N66793, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N66831) -> (erlang:get({Target_N66831, '$class'})):paint(Target_N66831, Graphics) end)(erlang:get({This, colorFillPaintable})),
+        HalfWidth = (fun(Target_N66873) -> (erlang:get({Target_N66873, '$class'})):getLastHalfWidth(Target_N66873) end)(erlang:get({This, displayInfo})),
+        BeginWidth = (((fun(Target_N66922) -> (erlang:get({Target_N66922, '$class'})):stringWidth(Target_N66922, erlang:get({This, 'TITLE'})) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1)),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, foregroundColor})),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'TITLE'}), (HalfWidth - BeginWidth), erlang:get({This, fontHeight}), erlang:get({This, anchor})),
+        (fun(Target_N67092) -> (erlang:get({Target_N67092, '$class'})):drawCenterStrings(Target_N67092, Graphics, erlang:get({This, instructions}), (fun(Target_N67131) -> (erlang:get({Target_N67131, '$class'})):getLastWidth(Target_N67131) end)(erlang:get({This, displayInfo})), erlang:get({This, fontHeight}), HalfWidth, (3 * erlang:get({This, fontHeight}))) end)(erlang:get({This, drawStringUtil})),
         'GameCommandCanvas':paint(This, Graphics).
 

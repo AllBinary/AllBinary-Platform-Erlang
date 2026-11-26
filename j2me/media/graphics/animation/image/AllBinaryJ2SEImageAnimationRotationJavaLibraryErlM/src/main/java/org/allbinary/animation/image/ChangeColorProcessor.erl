@@ -25,7 +25,7 @@
     apply('ModifierBaseProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'ChangeColorProcessor':new()),
+    erlang:put({?MODULE, instanceC}, 'ChangeColorProcessor':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,10 +44,10 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ChangeColorProcessor', instanceC)).
+        erlang:get(allbinary_java:static_key('ChangeColorProcessor', instanceC)).
 
 updateColor(This, ImageModifierUtil, OriginalImage, ImageToShow, Index, BasicColor) when is_integer(Index) ->
-        (get({ImageModifierUtil, '$class'})):changeColor(ImageModifierUtil, OriginalImage, ImageToShow, Index, BasicColor);
+        (erlang:get({ImageModifierUtil, '$class'})):changeColor(ImageModifierUtil, OriginalImage, ImageToShow, Index, BasicColor);
 updateColor(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'ModifierBaseProcessor':updateColor(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

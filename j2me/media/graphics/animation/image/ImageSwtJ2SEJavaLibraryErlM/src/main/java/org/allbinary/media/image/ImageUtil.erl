@@ -34,129 +34,129 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, 'IIOIMAGE_POOL_NAME'}, "IIOIMAGE_POOL_NAME"),
-    put({This, 'CREATE_BUFFERED_IMAGE'}, "createBufferedImage"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonSeps}, 'CommonSeps':getInstance()),
+    erlang:put({This, 'IIOIMAGE_POOL_NAME'}, "IIOIMAGE_POOL_NAME"),
+    erlang:put({This, 'CREATE_BUFFERED_IMAGE'}, "createBufferedImage"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}))
+            (fun(Target_N66396) -> (erlang:get({Target_N66396, '$class'})):putF(Target_N66396, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
+            (fun(Target_N66475) -> (erlang:get({Target_N66475, '$class'})):put(Target_N66475, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 create(This, Width, Height) when is_integer(Width), is_integer(Height) ->
-        Display = (fun(Target_N66609) -> (get({Target_N66609, '$class'})):getDisplay(Target_N66609) end)(get(allbinary_java:static_key('BareMain', shell))),
+        Display = (fun(Target_N66609) -> (erlang:get({Target_N66609, '$class'})):getDisplay(Target_N66609) end)(erlang:get(allbinary_java:static_key('BareMain', shell))),
         'Image':new(Display, Width, Height).
 
 % throws Exception
 createBufferedImage(This, BufferedImageArray, Percent, Scale) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(Percent), is_boolean(Scale) ->
         Size = array:size(BufferedImageArray),
-        ScaledBufferedImageArray = array:new(Size, {default, undefined}),
-        put({local, bufferedImage}, undefined),
-        put({local, imageData}, undefined),
+        erlang:put({local, ?MODULE, 'N66757', scaledBufferedImageArray}, array:new(Size, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N66757', bufferedImage}, undefined),
+        erlang:put({local, ?MODULE, 'N66757', imageData}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, bufferedImage}, array:get(Index, BufferedImageArray)),
-            put({local, imageData}, (get({get({local, bufferedImage}), '$class'})):getImageData(get({local, bufferedImage}))),
-            NewWidth = trunc((((get({get({local, imageData}), width}) * Percent) / 100))),
-            NewHeight = trunc((((get({get({local, imageData}), height}) * Percent) / 100))),
-            array:set(Index, (get({This, '$class'})):createBufferedImage5(This, get({local, bufferedImage}), NewWidth, NewHeight, Scale), ScaledBufferedImageArray)
+            erlang:put({local, ?MODULE, 'N66757', bufferedImage}, array:get(Index, BufferedImageArray)),
+            erlang:put({local, ?MODULE, 'N66757', imageData}, (fun(Target_N66991) -> (erlang:get({Target_N66991, '$class'})):getImageData(Target_N66991) end)(erlang:get({local, ?MODULE, 'N66757', bufferedImage}))),
+            NewWidth = trunc((allbinary_java:divide((erlang:get({erlang:get({local, ?MODULE, 'N66757', imageData}), width}) * Percent), 100))),
+            NewHeight = trunc((allbinary_java:divide((erlang:get({erlang:get({local, ?MODULE, 'N66757', imageData}), height}) * Percent), 100))),
+            erlang:put({local, ?MODULE, 'N66757', scaledBufferedImageArray}, array:set(Index, (erlang:get({This, '$class'})):createBufferedImage5(This, erlang:get({local, ?MODULE, 'N66757', bufferedImage}), NewWidth, NewHeight, Scale), erlang:get({local, ?MODULE, 'N66757', scaledBufferedImageArray})))
         end, lists:seq(0, Size - 1)),
-        ScaledBufferedImageArray.
+        erlang:get({local, ?MODULE, 'N66757', scaledBufferedImageArray}).
 
 % throws Exception
 createBufferedImage2(This, BufferedImageArray, Percent, Scale) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_number(Percent), is_boolean(Scale) ->
         Size = array:size(BufferedImageArray),
-        ScaledBufferedImageArray = array:new(Size, {default, undefined}),
-        put({local, bufferedImage}, undefined),
-        put({local, imageData}, undefined),
+        erlang:put({local, ?MODULE, 'N67432', scaledBufferedImageArray}, array:new(Size, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N67432', bufferedImage}, undefined),
+        erlang:put({local, ?MODULE, 'N67432', imageData}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, bufferedImage}, array:get(Index, BufferedImageArray)),
-            put({local, imageData}, (get({get({local, bufferedImage}), '$class'})):getImageData(get({local, bufferedImage}))),
-            NewWidth = trunc(((get({get({local, imageData}), width}) * Percent))),
-            NewHeight = trunc(((get({get({local, imageData}), height}) * Percent))),
-            array:set(Index, (get({This, '$class'})):createBufferedImage5(This, get({local, bufferedImage}), NewWidth, NewHeight, Scale), ScaledBufferedImageArray)
+            erlang:put({local, ?MODULE, 'N67432', bufferedImage}, array:get(Index, BufferedImageArray)),
+            erlang:put({local, ?MODULE, 'N67432', imageData}, (fun(Target_N67666) -> (erlang:get({Target_N67666, '$class'})):getImageData(Target_N67666) end)(erlang:get({local, ?MODULE, 'N67432', bufferedImage}))),
+            NewWidth = trunc(((erlang:get({erlang:get({local, ?MODULE, 'N67432', imageData}), width}) * Percent))),
+            NewHeight = trunc(((erlang:get({erlang:get({local, ?MODULE, 'N67432', imageData}), height}) * Percent))),
+            erlang:put({local, ?MODULE, 'N67432', scaledBufferedImageArray}, array:set(Index, (erlang:get({This, '$class'})):createBufferedImage5(This, erlang:get({local, ?MODULE, 'N67432', bufferedImage}), NewWidth, NewHeight, Scale), erlang:get({local, ?MODULE, 'N67432', scaledBufferedImageArray})))
         end, lists:seq(0, Size - 1)),
-        ScaledBufferedImageArray.
+        erlang:get({local, ?MODULE, 'N67432', scaledBufferedImageArray}).
 
 % throws Exception
 createBufferedImage3(This, BufferedImageArray, Width, Height, Scale) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(Width), is_integer(Height), is_boolean(Scale) ->
         Size = array:size(BufferedImageArray),
-        ScaledBufferedImageArray = array:new(Size, {default, undefined}),
+        erlang:put({local, ?MODULE, 'N68089', scaledBufferedImageArray}, array:new(Size, {default, undefined})),
         lists:foreach(fun(Index) ->
-            array:set(Index, (get({This, '$class'})):createBufferedImage5(This, array:get(Index, BufferedImageArray), Width, Height, Scale), ScaledBufferedImageArray)
+            erlang:put({local, ?MODULE, 'N68089', scaledBufferedImageArray}, array:set(Index, (erlang:get({This, '$class'})):createBufferedImage5(This, array:get(Index, BufferedImageArray), Width, Height, Scale), erlang:get({local, ?MODULE, 'N68089', scaledBufferedImageArray})))
         end, lists:seq(0, Size - 1)),
-        ScaledBufferedImageArray.
+        erlang:get({local, ?MODULE, 'N68089', scaledBufferedImageArray}).
 
 % throws Exception
 createBufferedImage4(This, BufferedImage, NewWidth, NewHeight) when is_integer(NewWidth), is_integer(NewHeight) ->
-        (get({This, '$class'})):createBufferedImage5(This, BufferedImage, NewWidth, NewHeight, true).
+        (erlang:get({This, '$class'})):createBufferedImage5(This, BufferedImage, NewWidth, NewHeight, true).
 
 % throws Exception
 createBufferedImage5(This, BufferedImage, NewWidth, NewHeight, Scale) when is_integer(NewWidth), is_integer(NewHeight), is_boolean(Scale) ->
-        (get({This, '$class'})):createBufferedImage6(This, BufferedImage, NewWidth, NewHeight, Scale, false).
+        (erlang:get({This, '$class'})):createBufferedImage6(This, BufferedImage, NewWidth, NewHeight, Scale, false).
 
 % throws Exception
 createBufferedImage6(This, BufferedImage, NewWidth, NewHeight, Scale, AllowTranslate) when is_integer(NewWidth), is_integer(NewHeight), is_boolean(Scale), is_boolean(AllowTranslate) ->
-        ImageData = (get({BufferedImage, '$class'})):getImageData(BufferedImage),
-        Width = get({ImageData, width}),
-        Height = get({ImageData, height}),
+        ImageData = (erlang:get({BufferedImage, '$class'})):getImageData(BufferedImage),
+        Width = erlang:get({ImageData, width}),
+        Height = erlang:get({ImageData, height}),
         D_newWidth = float(NewWidth),
         D_newHeight = float(NewHeight),
         WidthRatio = (D_newWidth / Width),
         HeightRatio = (D_newHeight / Height),
-        put({local, ratioX}, 1.0),
-        put({local, ratioY}, 1.0),
+        erlang:put({local, ?MODULE, 'N68834', ratioX}, 1.0),
+        erlang:put({local, ?MODULE, 'N68834', ratioY}, 1.0),
         case Scale of
             true ->
-            put({local, ratioX}, WidthRatio),
-            put({local, ratioY}, HeightRatio);
+            erlang:put({local, ?MODULE, 'N68834', ratioX}, WidthRatio),
+            erlang:put({local, ?MODULE, 'N68834', ratioY}, HeightRatio);
             false -> ok
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69308) -> (get({Target_N69308, '$class'})):toString(Target_N69308) end)((fun(Target_N69315) -> (get({Target_N69315, '$class'})):appendfloat(Target_N69315, HeightRatio) end)((fun(Target_N69322) -> (get({Target_N69322, '$class'})):append(Target_N69322, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69329) -> (get({Target_N69329, '$class'})):appendfloat(Target_N69329, WidthRatio) end)((fun(Target_N69336) -> (get({Target_N69336, '$class'})):append(Target_N69336, get({get({This, commonSeps}), 'COLON'})) end)((fun(Target_N69343) -> (get({Target_N69343, '$class'})):appendint(Target_N69343, NewHeight) end)((fun(Target_N69350) -> (get({Target_N69350, '$class'})):append(Target_N69350, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69357) -> (get({Target_N69357, '$class'})):appendint(Target_N69357, NewWidth) end)((fun(Target_N69364) -> (get({Target_N69364, '$class'})):append(Target_N69364, get({get({This, commonSeps}), 'COLON'})) end)((fun(Target_N69371) -> (get({Target_N69371, '$class'})):appendfloat(Target_N69371, Height) end)((fun(Target_N69378) -> (get({Target_N69378, '$class'})):append(Target_N69378, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69385) -> (get({Target_N69385, '$class'})):appendfloat(Target_N69385, Width) end)('StringMaker':new())))))))))))), This, get({This, 'CREATE_BUFFERED_IMAGE'})),
-        put({local, dx}, 0.0),
-        put({local, dy}, 0.0),
+        (fun(Target_N69288) -> (erlang:get({Target_N69288, '$class'})):putF(Target_N69288, (fun(Target_N69308) -> (erlang:get({Target_N69308, '$class'})):toString(Target_N69308) end)((fun(Target_N69315) -> (erlang:get({Target_N69315, '$class'})):appendfloat(Target_N69315, HeightRatio) end)((fun(Target_N69322) -> (erlang:get({Target_N69322, '$class'})):append(Target_N69322, erlang:get({erlang:get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69329) -> (erlang:get({Target_N69329, '$class'})):appendfloat(Target_N69329, WidthRatio) end)((fun(Target_N69336) -> (erlang:get({Target_N69336, '$class'})):append(Target_N69336, erlang:get({erlang:get({This, commonSeps}), 'COLON'})) end)((fun(Target_N69343) -> (erlang:get({Target_N69343, '$class'})):appendint(Target_N69343, NewHeight) end)((fun(Target_N69350) -> (erlang:get({Target_N69350, '$class'})):append(Target_N69350, erlang:get({erlang:get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69357) -> (erlang:get({Target_N69357, '$class'})):appendint(Target_N69357, NewWidth) end)((fun(Target_N69364) -> (erlang:get({Target_N69364, '$class'})):append(Target_N69364, erlang:get({erlang:get({This, commonSeps}), 'COLON'})) end)((fun(Target_N69371) -> (erlang:get({Target_N69371, '$class'})):appendfloat(Target_N69371, Height) end)((fun(Target_N69378) -> (erlang:get({Target_N69378, '$class'})):append(Target_N69378, erlang:get({erlang:get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69385) -> (erlang:get({Target_N69385, '$class'})):appendfloat(Target_N69385, Width) end)('StringMaker':new())))))))))))), This, erlang:get({This, 'CREATE_BUFFERED_IMAGE'})) end)(erlang:get({This, logUtil})),
+        erlang:put({local, ?MODULE, 'N68834', dx}, 0.0),
+        erlang:put({local, ?MODULE, 'N68834', dy}, 0.0),
         case ((not Scale) andalso AllowTranslate) of
             true ->
-            put({local, dx}, (((float(NewWidth) - Width)) / 2.0)),
-            put({local, dy}, (((float(NewHeight) - Height)) / 2.0)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69822) -> (get({Target_N69822, '$class'})):toString(Target_N69822) end)((fun(Target_N69829) -> (get({Target_N69829, '$class'})):appendfloat(Target_N69829, get({local, dy})) end)((fun(Target_N69836) -> (get({Target_N69836, '$class'})):append(Target_N69836, " dy: ") end)((fun(Target_N69843) -> (get({Target_N69843, '$class'})):appendfloat(Target_N69843, get({local, dx})) end)((fun(Target_N69850) -> (get({Target_N69850, '$class'})):append(Target_N69850, "Translate dx: ") end)('StringMaker':new()))))), This, get({This, 'CREATE_BUFFERED_IMAGE'}));
+            erlang:put({local, ?MODULE, 'N68834', dx}, (((float(NewWidth) - Width)) / 2.0)),
+            erlang:put({local, ?MODULE, 'N68834', dy}, (((float(NewHeight) - Height)) / 2.0)),
+            (fun(Target_N69802) -> (erlang:get({Target_N69802, '$class'})):putF(Target_N69802, (fun(Target_N69822) -> (erlang:get({Target_N69822, '$class'})):toString(Target_N69822) end)((fun(Target_N69829) -> (erlang:get({Target_N69829, '$class'})):appendfloat(Target_N69829, erlang:get({local, ?MODULE, 'N68834', dy})) end)((fun(Target_N69836) -> (erlang:get({Target_N69836, '$class'})):append(Target_N69836, " dy: ") end)((fun(Target_N69843) -> (erlang:get({Target_N69843, '$class'})):appendfloat(Target_N69843, erlang:get({local, ?MODULE, 'N68834', dx})) end)((fun(Target_N69850) -> (erlang:get({Target_N69850, '$class'})):append(Target_N69850, "Translate dx: ") end)('StringMaker':new()))))), This, erlang:get({This, 'CREATE_BUFFERED_IMAGE'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        NewBufferedImage = 'Image':new((fun(Target_N69961) -> (get({Target_N69961, '$class'})):getDisplay(Target_N69961) end)(get(allbinary_java:static_key('BareMain', shell))), NewWidth, NewHeight),
+        NewBufferedImage = 'Image':new((fun(Target_N69961) -> (erlang:get({Target_N69961, '$class'})):getDisplay(Target_N69961) end)(erlang:get(allbinary_java:static_key('BareMain', shell))), NewWidth, NewHeight),
         Gc = 'GC':new(NewBufferedImage),
-        AffineTransform = 'Transform':new((get({Gc, '$class'})):getDevice(Gc)),
-        (get({AffineTransform, '$class'})):scale(AffineTransform, get({local, ratioX}), get({local, ratioY})),
-        (get({AffineTransform, '$class'})):translate(AffineTransform, get({local, dx}), get({local, dy})),
-        (get({Gc, '$class'})):setTransform(Gc, AffineTransform),
-        (get({Gc, '$class'})):setAntialias(Gc, get(allbinary_java:static_key('SWT', 'ON'))),
-        (get({Gc, '$class'})):setInterpolation(Gc, get(allbinary_java:static_key('SWT', 'HIGH'))),
-        (get({Gc, '$class'})):drawImage(Gc, BufferedImage, 0, 0, get({(get({BufferedImage, '$class'})):getBounds(BufferedImage), width}), get({(get({BufferedImage, '$class'})):getBounds(BufferedImage), height}), 0, 0, NewWidth, NewHeight),
-        (get({Gc, '$class'})):dispose(Gc),
+        AffineTransform = 'Transform':new((erlang:get({Gc, '$class'})):getDevice(Gc)),
+        (erlang:get({AffineTransform, '$class'})):scale(AffineTransform, erlang:get({local, ?MODULE, 'N68834', ratioX}), erlang:get({local, ?MODULE, 'N68834', ratioY})),
+        (erlang:get({AffineTransform, '$class'})):translate(AffineTransform, erlang:get({local, ?MODULE, 'N68834', dx}), erlang:get({local, ?MODULE, 'N68834', dy})),
+        (erlang:get({Gc, '$class'})):setTransform(Gc, AffineTransform),
+        (erlang:get({Gc, '$class'})):setAntialias(Gc, erlang:get(allbinary_java:static_key('SWT', 'ON'))),
+        (erlang:get({Gc, '$class'})):setInterpolation(Gc, erlang:get(allbinary_java:static_key('SWT', 'HIGH'))),
+        (erlang:get({Gc, '$class'})):drawImage(Gc, BufferedImage, 0, 0, erlang:get({(erlang:get({BufferedImage, '$class'})):getBounds(BufferedImage), width}), erlang:get({(erlang:get({BufferedImage, '$class'})):getBounds(BufferedImage), height}), 0, 0, NewWidth, NewHeight),
+        (erlang:get({Gc, '$class'})):dispose(Gc),
         NewBufferedImage.
 
 drawTransformedImage(This, Image, Parent, Dx, Dy, Width, Height) when is_integer(Dx), is_integer(Dy), is_integer(Width), is_integer(Height) ->
-        ImageCanvas = 'Canvas':new(Parent, get(allbinary_java:static_key('SWT', 'NONE'))),
-        (get({ImageCanvas, '$class'})):addPaintListener(ImageCanvas, 'PaintListener':new() % Java anonymous class body: implement it as a module
+        ImageCanvas = 'Canvas':new(Parent, erlang:get(allbinary_java:static_key('SWT', 'NONE'))),
+        (erlang:get({ImageCanvas, '$class'})):addPaintListener(ImageCanvas, 'PaintListener':new() % Java anonymous class body: implement it as a module
 %             ok % paintControl
 ),
         ImageCanvas.
@@ -164,13 +164,13 @@ drawTransformedImage(This, Image, Parent, Dx, Dy, Width, Height) when is_integer
 toString(This, BufferedImage) ->
         CommonLabels = 'CommonLabels':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        ImageData = (get({BufferedImage, '$class'})):getImageData(BufferedImage),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " org.eclipse.swt.graphics.Image: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'WIDTH_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({ImageData, width}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'HEIGHT_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({ImageData, height}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({ImageData, type}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        ImageData = (erlang:get({BufferedImage, '$class'})):getImageData(BufferedImage),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " org.eclipse.swt.graphics.Image: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'WIDTH_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({ImageData, width}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'HEIGHT_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({ImageData, height}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({ImageData, type}))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

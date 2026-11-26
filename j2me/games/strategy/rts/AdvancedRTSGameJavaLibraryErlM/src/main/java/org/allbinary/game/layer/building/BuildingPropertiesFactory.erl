@@ -31,17 +31,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BuildingPropertiesFactory':new()),
+    erlang:put({?MODULE, instance}, 'BuildingPropertiesFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, damageFloatersPaintableInterface}, 'NullPaintable':getInstance()),
+    erlang:put({This, damageFloatersPaintableInterface}, 'NullPaintable':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,34 +50,34 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BuildingPropertiesFactory', instance)).
+        erlang:get(allbinary_java:static_key('BuildingPropertiesFactory', instance)).
 
 getEfficiencyPerLevel(This, BuildingLayer) ->
-        ((10000 / (get({BuildingLayer, '$class'})):getMaxLevel(BuildingLayer)) + (10000 rem (get({BuildingLayer, '$class'})):getMaxLevel(BuildingLayer))).
+        (allbinary_java:divide(10000, (erlang:get({BuildingLayer, '$class'})):getMaxLevel(BuildingLayer)) + (10000 rem (erlang:get({BuildingLayer, '$class'})):getMaxLevel(BuildingLayer))).
 
 getDamageFloaters(This, BuildingLayer) ->
-        put({local, damageFloaters}, 'DamageFloaters':getInstance()),
-        case (fun(Target_N66312) -> (get({Target_N66312, '$class'})):isFeature(Target_N66312, get({'GameFeatureFactory':getInstance(), 'DAMAGE_FLOATERS'})) end)('Features':getInstance()) of
+        erlang:put({local, ?MODULE, 'N66258', damageFloaters}, 'DamageFloaters':getInstance()),
+        case (fun(Target_N66312) -> (erlang:get({Target_N66312, '$class'})):isFeature(Target_N66312, erlang:get({'GameFeatureFactory':getInstance(), 'DAMAGE_FLOATERS'})) end)('Features':getInstance()) of
             true ->
-            put({local, damageFloaters}, 'PtsDamageFloaters':new(BuildingLayer)),
-            put({This, damageFloatersPaintableInterface}, get({local, damageFloaters}));
+            erlang:put({local, ?MODULE, 'N66258', damageFloaters}, 'PtsDamageFloaters':new(BuildingLayer)),
+            erlang:put({This, damageFloatersPaintableInterface}, erlang:get({local, ?MODULE, 'N66258', damageFloaters}));
             false ->
-            put({local, damageFloaters}, 'DamageFloaters':new())
+            erlang:put({local, ?MODULE, 'N66258', damageFloaters}, 'DamageFloaters':new())
         end,
-        get({local, damageFloaters}).
+        erlang:get({local, ?MODULE, 'N66258', damageFloaters}).
 
 % throws Exception
 getHealthBar(This, BuildingLayer) ->
-        put({local, healthBar}, 'NullPaintable':getInstance()),
-        case (fun(Target_N66590) -> (get({Target_N66590, '$class'})):isFeature(Target_N66590, get({'GameFeatureFactory':getInstance(), 'HEALTH_BARS'})) end)('Features':getInstance()) of
+        erlang:put({local, ?MODULE, 'N66536', healthBar}, 'NullPaintable':getInstance()),
+        case (fun(Target_N66590) -> (erlang:get({Target_N66590, '$class'})):isFeature(Target_N66590, erlang:get({'GameFeatureFactory':getInstance(), 'HEALTH_BARS'})) end)('Features':getInstance()) of
             true ->
-            put({local, healthBar}, 'HealthBar':new(BuildingLayer, (get({BuildingLayer, '$class'})):getHealthInterface(BuildingLayer), 'HealthBarTwodAnimation':new(BuildingLayer, get({'BasicHudFactory':getInstance(), 'BOTTOMLEFT'})), (-1)));
+            erlang:put({local, ?MODULE, 'N66536', healthBar}, 'HealthBar':new(BuildingLayer, (erlang:get({BuildingLayer, '$class'})):getHealthInterface(BuildingLayer), 'HealthBarTwodAnimation':new(BuildingLayer, erlang:get({'BasicHudFactory':getInstance(), 'BOTTOMLEFT'})), (-1)));
             false -> ok
         end,
-        get({local, healthBar}).
+        erlang:get({local, ?MODULE, 'N66536', healthBar}).
 
 getHashtable(This) ->
-        (fun(Target_N66856) -> (get({Target_N66856, '$class'})):createHashtable(Target_N66856) end)('StdUtil':getInstance()).
+        (fun(Target_N66856) -> (erlang:get({Target_N66856, '$class'})):createHashtable(Target_N66856) end)('StdUtil':getInstance()).
 
 getTrackingEvent(This, BuildingLayer) ->
         'TrackingEvent':new(BuildingLayer).

@@ -25,8 +25,8 @@
 -allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "taghelpers.StoreTagWorkFlowHelper"),
-    put({?MODULE, 'FACTORYNAME'}, "taghelpers.StoreTagWorkFlowHelperFactory"),
+    erlang:put({?MODULE, 'CLASSNAME'}, "taghelpers.StoreTagWorkFlowHelper"),
+    erlang:put({?MODULE, 'FACTORYNAME'}, "taghelpers.StoreTagWorkFlowHelperFactory"),
     ok.
 
 init_fields(This) ->
@@ -36,7 +36,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,5 +46,5 @@ new() ->
 
 % throws Exception, LicensingException
 getInstance(This, PropertiesHashMap, PageContext) ->
-        'HelperFactory':getInstance(get(allbinary_java:static_key('StoreTagWorkFlowHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('StoreTagWorkFlowHelperFactory', 'CLASSNAME')), PropertiesHashMap, PageContext).
+        'HelperFactory':getInstance(erlang:get(allbinary_java:static_key('StoreTagWorkFlowHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('StoreTagWorkFlowHelperFactory', 'CLASSNAME')), PropertiesHashMap, PageContext).
 

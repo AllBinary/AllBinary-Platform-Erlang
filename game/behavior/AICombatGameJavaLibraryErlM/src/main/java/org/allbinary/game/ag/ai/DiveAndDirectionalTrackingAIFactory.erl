@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,14 +43,14 @@ new() ->
 
 % throws Exception
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
-        put({local, visitorCanBeNull}, (get({Hashtable, '$class'})):get(Hashtable, get(allbinary_java:static_key('BasicAI', 'AI_VISITOR')))),
-        case (get({local, visitorCanBeNull}) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N65839', visitorCanBeNull}, (erlang:get({Hashtable, '$class'})):get(Hashtable, erlang:get(allbinary_java:static_key('BasicAI', 'AI_VISITOR')))),
+        case (erlang:get({local, ?MODULE, 'N65839', visitorCanBeNull}) =:= undefined) of
             true ->
-            put({local, visitorCanBeNull}, 'ThrustAIVisitorFactory':getInstance());
+            erlang:put({local, ?MODULE, 'N65839', visitorCanBeNull}, 'ThrustAIVisitorFactory':getInstance());
             false -> ok
         end,
-        Hashtable2 = (fun(Target_N65999) -> (get({Target_N65999, '$class'})):getInstance(Target_N65999) end)('BasicProbabilityAIDataFactory':new()),
-        (get({Hashtable2, '$class'})):put(Hashtable2, get(allbinary_java:static_key('BasicAI', 'AI_VISITOR')), 'LastKeyAIVisitorFactory':getInstance()),
-        ArtificialIntelligenceInterface = (fun(Target_N66127) -> (get({Target_N66127, '$class'})):getInstance(Target_N66127, Hashtable2, OwnerLayerInterface, GameInput) end)('BasicRandomAIFactory':new()),
-        'DiveAndDirectionalTrackingAI':new(OwnerLayerInterface, ArtificialIntelligenceInterface, GameInput, get({local, visitorCanBeNull})).
+        Hashtable2 = (fun(Target_N65999) -> (erlang:get({Target_N65999, '$class'})):getInstance(Target_N65999) end)('BasicProbabilityAIDataFactory':new()),
+        (erlang:get({Hashtable2, '$class'})):put(Hashtable2, erlang:get(allbinary_java:static_key('BasicAI', 'AI_VISITOR')), 'LastKeyAIVisitorFactory':getInstance()),
+        ArtificialIntelligenceInterface = (fun(Target_N66127) -> (erlang:get({Target_N66127, '$class'})):getInstance(Target_N66127, Hashtable2, OwnerLayerInterface, GameInput) end)('BasicRandomAIFactory':new()),
+        'DiveAndDirectionalTrackingAI':new(OwnerLayerInterface, ArtificialIntelligenceInterface, GameInput, erlang:get({local, ?MODULE, 'N65839', visitorCanBeNull})).
 

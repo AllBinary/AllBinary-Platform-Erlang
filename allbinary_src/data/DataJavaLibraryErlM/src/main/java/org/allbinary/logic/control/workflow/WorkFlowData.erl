@@ -18,24 +18,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'WorkFlowData':new()),
+    erlang:put({?MODULE, instance}, 'WorkFlowData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'WORKFLOWS'}, "WORKFLOWS"),
-    put({This, 'WORKFLOW'}, "WORKFLOW"),
-    put({This, 'NAME'}, "WORKFLOW_NAME"),
-    put({This, 'DATA'}, "WORKFLOW_DATA"),
+    erlang:put({This, 'WORKFLOWS'}, "WORKFLOWS"),
+    erlang:put({This, 'WORKFLOW'}, "WORKFLOW"),
+    erlang:put({This, 'NAME'}, "WORKFLOW_NAME"),
+    erlang:put({This, 'DATA'}, "WORKFLOW_DATA"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('WorkFlowData', instance)).
+        erlang:get(allbinary_java:static_key('WorkFlowData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

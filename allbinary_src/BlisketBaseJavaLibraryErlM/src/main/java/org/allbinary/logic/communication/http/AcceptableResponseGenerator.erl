@@ -23,21 +23,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AcceptableResponseGenerator':new()),
+    erlang:put({?MODULE, instance}, 'AcceptableResponseGenerator':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AcceptableResponseGenerator', instance)).
+        erlang:get(allbinary_java:static_key('AcceptableResponseGenerator', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,35 +51,35 @@ get(This, HttpServletRequest) ->
         CommonStrings = 'CommonStrings':getInstance(),
         try
             AcceptableResponseUtil = 'AcceptableResponseUtil':getInstance(),
-            Acceptable = (get({HttpServletRequest, '$class'})):getHeader(HttpServletRequest, "accept"),
-            put({local, result}, (get({AcceptableResponseUtil, '$class'})):getTagName(AcceptableResponseUtil, 0)),
-            case (fun(Target_N66147) -> (get({Target_N66147, '$class'})):contains(Target_N66147, get({'LogConfigTypeFactory':getInstance(), 'HTTP'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Acceptable = (erlang:get({HttpServletRequest, '$class'})):getHeader(HttpServletRequest, "accept"),
+            erlang:put({local, ?MODULE, 'N65935', result}, (erlang:get({AcceptableResponseUtil, '$class'})):getTagName(AcceptableResponseUtil, 0)),
+            case (fun(Target_N66147) -> (erlang:get({Target_N66147, '$class'})):contains(Target_N66147, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTP'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Request Type: ", Acceptable]), This, get({CommonStrings, 'GET'}));
+                (fun(Target_N66206) -> (erlang:get({Target_N66206, '$class'})):putF(Target_N66206, allbinary_java:string_concat(["Request Type: ", Acceptable]), This, erlang:get({CommonStrings, 'GET'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             case (Acceptable =/= undefined) of
                 true ->
-                Size = (get({AcceptableResponseUtil, '$class'})):size(AcceptableResponseUtil),
+                Size = (erlang:get({AcceptableResponseUtil, '$class'})):size(AcceptableResponseUtil),
                 lists:foreach(fun(Index) ->
-                    case ((get({Acceptable, '$class'})):compareTo(Acceptable, (get({AcceptableResponseUtil, '$class'})):get(AcceptableResponseUtil, Index)) =:= 0) of
+                    case ((erlang:get({Acceptable, '$class'})):compareTo(Acceptable, (erlang:get({AcceptableResponseUtil, '$class'})):get(AcceptableResponseUtil, Index)) =:= 0) of
                         true ->
-                        put({local, result}, (get({AcceptableResponseUtil, '$class'})):getTagName(AcceptableResponseUtil, Index));
+                        erlang:put({local, ?MODULE, 'N65935', result}, (erlang:get({AcceptableResponseUtil, '$class'})):getTagName(AcceptableResponseUtil, Index));
                         false -> ok
                     end
                 end, lists:seq(0, Size - 1));
                 false -> ok
             end,
-            case (fun(Target_N66525) -> (get({Target_N66525, '$class'})):contains(Target_N66525, get({'LogConfigTypeFactory':getInstance(), 'HTTP'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66525) -> (erlang:get({Target_N66525, '$class'})):contains(Target_N66525, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTP'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Response Type: ", get({local, result})]), This, get({CommonStrings, 'GET'}));
+                (fun(Target_N66584) -> (erlang:get({Target_N66584, '$class'})):putF(Target_N66584, allbinary_java:string_concat(["Response Type: ", erlang:get({local, ?MODULE, 'N65935', result})]), This, erlang:get({CommonStrings, 'GET'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', get({local, result})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N65935', result})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66673) -> (get({Target_N66673, '$class'})):contains(Target_N66673, get({'LogConfigTypeFactory':getInstance(), 'HTTPERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66673) -> (erlang:get({Target_N66673, '$class'})):contains(Target_N66673, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET'}), E);
+                (fun(Target_N66732) -> (erlang:get({Target_N66732, '$class'})):put(Target_N66732, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'GET'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

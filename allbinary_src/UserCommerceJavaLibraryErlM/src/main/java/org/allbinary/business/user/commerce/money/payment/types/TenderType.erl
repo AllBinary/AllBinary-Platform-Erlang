@@ -25,17 +25,17 @@ init_fields(This) ->
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name).
+        erlang:put({This, name}, Name).
 
 isEqual(This, TenderType) ->
         try
-        case ((fun(Target_N65715) -> (get({Target_N65715, '$class'})):compareTo(Target_N65715, (get({TenderType, '$class'})):toString(TenderType)) end)((get({This, '$class'})):toString(This)) =:= 0) of
+        case ((fun(Target_N65715) -> (erlang:get({Target_N65715, '$class'})):compareTo(Target_N65715, (erlang:get({TenderType, '$class'})):toString(TenderType)) end)((erlang:get({This, '$class'})):toString(This)) =:= 0) of
             true ->
             throw({'$return', true});
             false ->
@@ -44,5 +44,5 @@ isEqual(This, TenderType) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toString(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

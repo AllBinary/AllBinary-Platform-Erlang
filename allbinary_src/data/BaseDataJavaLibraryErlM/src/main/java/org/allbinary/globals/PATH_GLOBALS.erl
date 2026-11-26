@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PATH_GLOBALS':new()),
+    erlang:put({?MODULE, instance}, 'PATH_GLOBALS':new()),
     ok.
 
 init_fields(This) ->
@@ -34,12 +34,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PATH_GLOBALS', instance)).
+        erlang:get(allbinary_java:static_key('PATH_GLOBALS', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,27 +47,27 @@ new() ->
     init_fields(This),
         StringBuffer = 'StringMaker':new(),
         AbPathData = 'AbPathData':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "data"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({AbPathData, 'SEPARATOR'})),
-        put({This, 'DATA_PATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'DATA_PATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonStrings':getInstance(), 'INIT'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({AbPathData, 'SEPARATOR'})),
-        put({This, 'INIT_PATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'DATA_PATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "log"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({AbPathData, 'SEPARATOR'})),
-        put({This, 'LOG_PATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'DATA_PATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "backup"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({AbPathData, 'SEPARATOR'})),
-        put({This, 'BACKUP_PATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'INIT_PATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "views"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({AbPathData, 'SEPARATOR'})),
-        put({This, 'VIEWS_PATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "data"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({AbPathData, 'SEPARATOR'})),
+        erlang:put({This, 'DATA_PATH'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'DATA_PATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonStrings':getInstance(), 'INIT'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({AbPathData, 'SEPARATOR'})),
+        erlang:put({This, 'INIT_PATH'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'DATA_PATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "log"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({AbPathData, 'SEPARATOR'})),
+        erlang:put({This, 'LOG_PATH'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'DATA_PATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "backup"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({AbPathData, 'SEPARATOR'})),
+        erlang:put({This, 'BACKUP_PATH'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'INIT_PATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "views"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({AbPathData, 'SEPARATOR'})),
+        erlang:put({This, 'VIEWS_PATH'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)).
 

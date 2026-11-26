@@ -30,7 +30,7 @@ init_fields(This) ->
 new(SelectedRTSLayersPlayerGameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SelectedRTSLayersPlayerGameInput),
     This.
 
@@ -40,5 +40,5 @@ new(SelectedRTSLayersPlayerGameInput) ->
 
 % throws Exception
 processEvent(This, AllbinaryLayerManager, GameKeyEvent) ->
-        (get({get({This, selectedRTSLayersPlayerGameInput}), '$class'})):upgrade(get({This, selectedRTSLayersPlayerGameInput})).
+        (fun(Target_N65723) -> (erlang:get({Target_N65723, '$class'})):upgrade(Target_N65723) end)(erlang:get({This, selectedRTSLayersPlayerGameInput})).
 

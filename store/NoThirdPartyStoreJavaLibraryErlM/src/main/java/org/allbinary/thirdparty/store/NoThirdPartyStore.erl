@@ -30,14 +30,14 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'ThirdPartyStore':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        'ThirdPartyStore':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         init_fields(This).
 
 authorize(This, ClientInformationInterface) ->
-        (get({This, '$class'})):setAuthorized(This, true).
+        (erlang:get({This, '$class'})):setAuthorized(This, true).
 

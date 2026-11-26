@@ -31,18 +31,18 @@ init_fields(This) ->
 new(Image, SequenceArray, AnimationBehaviorFactory) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, SequenceArray, AnimationBehaviorFactory),
     This.
 
 '$init'(This, Image, SequenceArray, AnimationBehaviorFactory) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined) ->
-        'BaseImageAnimationFactory':'$init'(This, Image, SequenceArray, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), 0, 0, AnimationBehaviorFactory),
+        'BaseImageAnimationFactory':'$init'(This, Image, SequenceArray, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image), 0, 0, AnimationBehaviorFactory),
         init_fields(This).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        ScaledImage = (get({get({This, animationFactoryImageScaleUtil}), '$class'})):createImage(get({This, animationFactoryImageScaleUtil}), (get({This, '$class'})):getImage(This), get({get({This, animationFactoryInitializationVisitor}), width}), get({get({This, animationFactoryInitializationVisitor}), height}), get({get({This, scaleProperties}), scaleWidth}), get({get({This, scaleProperties}), scaleHeight})),
-        'TopToBottomImageAnimation':new(ScaledImage, (get({This, '$class'})):getSequenceArray(This), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})));
+        ScaledImage = (fun(Target_N65901) -> (erlang:get({Target_N65901, '$class'})):createImage(Target_N65901, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+        'TopToBottomImageAnimation':new(ScaledImage, (erlang:get({This, '$class'})):getSequenceArray(This), (fun(Target_N66061) -> (erlang:get({Target_N66061, '$class'})):getOrCreateInstance(Target_N66061) end)(erlang:get({This, animationBehaviorFactory})));
 getInstance(This, Argument1) ->
     'BaseImageAnimationFactory':getInstance(This, Argument1).
 

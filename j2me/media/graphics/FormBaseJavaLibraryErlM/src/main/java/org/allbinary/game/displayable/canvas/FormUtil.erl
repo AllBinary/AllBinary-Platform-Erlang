@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FormUtil':new()),
+    erlang:put({?MODULE, instance}, 'FormUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,11 +40,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FormUtil', instance)).
+        erlang:get(allbinary_java:static_key('FormUtil', instance)).
 
 createFormRectangle(This) ->
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
         PointFactory = 'PointFactory':getInstance(),
-        Rectangle = 'Rectangle':new((get({PointFactory, '$class'})):createXY(PointFactory, 30, 10), ((get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - 30), ((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - 35)),
+        Rectangle = 'Rectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 30, 10), ((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - 30), ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - 35)),
         Rectangle.
 

@@ -20,21 +20,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CurrentlyPressedTouchButtonSingleton':new()),
+    erlang:put({?MODULE, instance}, 'CurrentlyPressedTouchButtonSingleton':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CurrentlyPressedTouchButtonSingleton', instance)).
+        erlang:get(allbinary_java:static_key('CurrentlyPressedTouchButtonSingleton', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,20 +43,20 @@ new() ->
         ok.
 
 size(This) ->
-        (get({get({This, list}), '$class'})):size(get({This, list})).
+        (fun(Target_N65817) -> (erlang:get({Target_N65817, '$class'})):size(Target_N65817) end)(erlang:get({This, list})).
 
 removeAt(This, Index) when is_integer(Index) ->
-        (get({get({This, list}), '$class'})):removeAt(get({This, list}), Index).
+        (fun(Target_N65869) -> (erlang:get({Target_N65869, '$class'})):removeAt(Target_N65869, Index) end)(erlang:get({This, list})).
 
 remove(This, TouchButtonInput) ->
-        (get({get({This, list}), '$class'})):remove(get({This, list}), TouchButtonInput).
+        (fun(Target_N65958) -> (erlang:get({Target_N65958, '$class'})):remove(Target_N65958, TouchButtonInput) end)(erlang:get({This, list})).
 
 get(This, Index) when is_integer(Index) ->
-        array:get(Index, get({get({This, list}), objectArray})).
+        array:get(Index, erlang:get({erlang:get({This, list}), objectArray})).
 
 contains(This, TouchButtonInput) ->
-        (get({get({This, list}), '$class'})):contains(get({This, list}), TouchButtonInput).
+        (fun(Target_N66131) -> (erlang:get({Target_N66131, '$class'})):contains(Target_N66131, TouchButtonInput) end)(erlang:get({This, list})).
 
 add(This, TouchButtonInput) ->
-        (get({get({This, list}), '$class'})):add(get({This, list}), TouchButtonInput).
+        (fun(Target_N66211) -> (erlang:get({Target_N66211, '$class'})):add(Target_N66211, TouchButtonInput) end)(erlang:get({This, list})).
 

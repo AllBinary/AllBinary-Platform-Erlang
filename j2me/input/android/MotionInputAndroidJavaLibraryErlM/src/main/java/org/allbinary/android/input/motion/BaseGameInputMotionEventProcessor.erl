@@ -27,7 +27,7 @@
     apply('MotionEventProcessor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, gameMotionGestureListener, undefined),
     ok.
 
@@ -35,20 +35,20 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'MotionEventProcessor':'$init'(This),
     init_fields(This),
-        put({This, gameMotionGestureListener}, 'GameMotionGestureListener':new('MotionGestureReceiveInterfaceFactory':getInstance())),
-        (get({This, '$class'})):addListener(This).
+        erlang:put({This, gameMotionGestureListener}, 'GameMotionGestureListener':new('MotionGestureReceiveInterfaceFactory':getInstance())),
+        (erlang:get({This, '$class'})):addListener(This).
 
 process(This, MotionEvent) ->
         ok.
 
 addListener(This) ->
         MotionGesturesHandler = 'BasicMotionGesturesHandler':getInstance(),
-        (get({MotionGesturesHandler, '$class'})):addListenerInterface(MotionGesturesHandler, get({This, gameMotionGestureListener})).
+        (erlang:get({MotionGesturesHandler, '$class'})):addListenerInterface(MotionGesturesHandler, erlang:get({This, gameMotionGestureListener})).
 

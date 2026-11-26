@@ -32,7 +32,7 @@ init_fields(This) ->
 new(ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput),
     This.
 
@@ -42,10 +42,10 @@ new(ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tu
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        ArtificialIntelligenceInterfaceArray = (get({This, '$class'})):getArtificialIntelligenceInterface(This),
+        ArtificialIntelligenceInterfaceArray = (erlang:get({This, '$class'})):getArtificialIntelligenceInterface(This),
         Size = array:size(ArtificialIntelligenceInterfaceArray),
         lists:foreach(fun(Index) ->
-            (get({This, '$class'})):setIndex(This, Index),
+            (erlang:get({This, '$class'})):setIndex(This, Index),
             'SequenceAI':processAI(This, AllBinaryLayerManager)
         end, lists:seq(0, Size - 1)).
 

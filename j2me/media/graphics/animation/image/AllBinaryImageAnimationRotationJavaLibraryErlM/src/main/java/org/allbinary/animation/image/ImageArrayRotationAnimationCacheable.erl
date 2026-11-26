@@ -34,17 +34,17 @@ init_fields(This) ->
 new(AnyType, AnimationBehavior) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, AnimationBehavior),
     This.
 
 '$init'(This, AnyType, AnimationBehavior) ->
-        'AdjustedImageArrayRotationAnimation':'$init'(This, (get({(AnyType), '$class'})):getImageArray((AnyType)), (get({(AnyType), '$class'})):getAngleInfoP((AnyType)), (get({(AnyType), '$class'})):getTotalAngle((AnyType)), (get({(AnyType), '$class'})):getDx((AnyType)), (get({(AnyType), '$class'})):getDy((AnyType)), AnimationBehavior),
+        'AdjustedImageArrayRotationAnimation':'$init'(This, (erlang:get({(AnyType), '$class'})):getImageArray((AnyType)), (erlang:get({(AnyType), '$class'})):getAngleInfoP((AnyType)), (erlang:get({(AnyType), '$class'})):getTotalAngle((AnyType)), (erlang:get({(AnyType), '$class'})):getDx((AnyType)), (erlang:get({(AnyType), '$class'})):getDy((AnyType)), AnimationBehavior),
         init_fields(This).
 
 getKey(This) ->
-        get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
+        erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 
 toString(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 

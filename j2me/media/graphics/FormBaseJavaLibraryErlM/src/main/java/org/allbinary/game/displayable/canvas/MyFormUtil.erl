@@ -30,19 +30,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MyFormUtil':new()),
+    erlang:put({?MODULE, instance}, 'MyFormUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, popupMenuRectangle}, get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, popupMenuRectangle}, erlang:get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,23 +51,23 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MyFormUtil', instance)).
+        erlang:get(allbinary_java:static_key('MyFormUtil', instance)).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
         Features = 'Features':getInstance(),
-        IsOpenGL = (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
-        TOTAL_CHAR_WIDTH = case ((fun(Target_N66438) -> (get({Target_N66438, '$class'})):isJOGL(Target_N66438) end)('SWTJOGLProcessor':getInstance()) andalso IsOpenGL) of true -> 2; false -> 3 end,
+        IsOpenGL = (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
+        TOTAL_CHAR_WIDTH = case ((fun(Target_N66438) -> (erlang:get({Target_N66438, '$class'})):isJOGL(Target_N66438) end)('SWTJOGLProcessor':getInstance()) andalso IsOpenGL) of true -> 2; false -> 3 end,
         Width = 'MyFontProcessor':defaultStringWidth(Font, TOTAL_CHAR_WIDTH),
         PointFactory = 'PointFactory':getInstance(),
-        case ((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) < 320) of
+        case ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) < 320) of
             true ->
-            put({This, popupMenuRectangle}, 'Rectangle':new((get({PointFactory, '$class'})):createXY(PointFactory, 0, 25), Width, ((((get({Font, '$class'})):getHeight(Font) * 4)) + 2)));
+            erlang:put({This, popupMenuRectangle}, 'Rectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 0, 25), Width, ((((erlang:get({Font, '$class'})):getHeight(Font) * 4)) + 2)));
             false ->
-            put({This, popupMenuRectangle}, 'Rectangle':new((get({PointFactory, '$class'})):createXY(PointFactory, 0, ((get({DisplayInfo, '$class'})):getLastHalfHeight(DisplayInfo) - 70)), Width, (((get({Font, '$class'})):getHeight(Font) * 5))))
+            erlang:put({This, popupMenuRectangle}, 'Rectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 0, ((erlang:get({DisplayInfo, '$class'})):getLastHalfHeight(DisplayInfo) - 70)), Width, (((erlang:get({Font, '$class'})):getHeight(Font) * 5))))
         end.
 
 getPopupMenuRectangle(This) ->
-        get({This, popupMenuRectangle}).
+        erlang:get({This, popupMenuRectangle}).
 

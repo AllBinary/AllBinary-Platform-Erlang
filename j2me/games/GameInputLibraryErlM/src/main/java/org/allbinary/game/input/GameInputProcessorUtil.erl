@@ -23,7 +23,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -32,13 +32,14 @@ new() ->
 
 
 init(InputProcessorArray) when (is_tuple(InputProcessorArray) orelse InputProcessorArray =:= undefined) ->
+        erlang:put({local, ?MODULE, 'N65580', inputProcessorArray}, InputProcessorArray),
         NoInputProcessor = 'GameInputProcessor':getInstance(),
-        Total = get({'InputFactory':getInstance(), 'MAX'}),
+        Total = erlang:get({'InputFactory':getInstance(), 'MAX'}),
         lists:foreach(fun(Index) ->
-            InputProcessorCanBeNull = array:get(Index, InputProcessorArray),
+            InputProcessorCanBeNull = array:get(Index, erlang:get({local, ?MODULE, 'N65580', inputProcessorArray})),
             case (InputProcessorCanBeNull =:= undefined) of
                 true ->
-                array:set(Index, NoInputProcessor, InputProcessorArray);
+                erlang:put({local, ?MODULE, 'N65580', inputProcessorArray}, array:set(Index, NoInputProcessor, erlang:get({local, ?MODULE, 'N65580', inputProcessorArray})));
                 false -> ok
             end
         end, lists:seq(0, Total - 1)).

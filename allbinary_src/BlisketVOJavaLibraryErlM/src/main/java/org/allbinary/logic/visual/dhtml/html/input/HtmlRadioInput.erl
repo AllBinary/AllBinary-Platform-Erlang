@@ -23,21 +23,21 @@
     apply('HtmlValueInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'CHECKED'}, "checked"),
+    erlang:put({This, 'CHECKED'}, "checked"),
     ok.
 
 
 new(Before, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Before, Name, Value, After),
     This.
 
 '$init'(This, Before, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
-        'HtmlValueInput':'$init'(This, Before, get({'HtmlInputData':getInstance(), 'RADIO'}), Name, Value, After),
+        'HtmlValueInput':'$init'(This, Before, erlang:get({'HtmlInputData':getInstance(), 'RADIO'}), Name, Value, After),
         init_fields(This).
 
 setSelected(This) ->
-        'HtmlValueInput':addAttribute(This, get({This, 'CHECKED'}), get({'BooleanFactory':getInstance(), 'TRUE_STRING'})).
+        'HtmlValueInput':addAttribute(This, erlang:get({This, 'CHECKED'}), erlang:get({'BooleanFactory':getInstance(), 'TRUE_STRING'})).
 

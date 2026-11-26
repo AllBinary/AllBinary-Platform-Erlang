@@ -18,8 +18,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'XML_FILE_STATUS'}, "XMLOPTIONITEM_XML_FILE_STATUS"),
-    put({?MODULE, 'OPTION_XML_FILE'}, "XMLOPTIONITEM_OPTION_XML_FILE"),
+    erlang:put({?MODULE, 'XML_FILE_STATUS'}, "XMLOPTIONITEM_XML_FILE_STATUS"),
+    erlang:put({?MODULE, 'OPTION_XML_FILE'}, "XMLOPTIONITEM_OPTION_XML_FILE"),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

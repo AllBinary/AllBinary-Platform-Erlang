@@ -111,94 +111,94 @@
     apply('RunnableCanvas', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, id}, 0),
-    put({?MODULE, 'BOT_GAME_STATS'}, "Bot Game Statistics: "),
+    erlang:put({?MODULE, id}, 0),
+    erlang:put({?MODULE, 'BOT_GAME_STATS'}, "Bot Game Statistics: "),
     ok.
 
 init_fields(This) ->
-    put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
-    put({This, features}, 'Features':getInstance()),
-    put({This, openGLFeatureFactory}, 'OpenGLFeatureFactory':getInstance()),
-    put({This, myCommandsFactory}, 'MyCommandsFactory':getInstance()),
-    put({This, gameAdStateFactory}, 'GameAdStateFactory':getInstance()),
-    put({This, gameStateFactory}, 'GameStateFactory':getInstance()),
-    put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
-    put({This, formUtil}, 'FormUtil':getInstance()),
-    put({This, basicGameDemoPaintable}, 'StatePaintableFactory':getInstance()),
-    put({This, specialAnimationInterface}, 'SpecialAnimation':getInstance()),
-    put({This, paintedSpecialAnimationInterface}, 'SpecialAnimation':getInstance()),
-    put({This, fullScreenUtil}, 'FullScreenUtil':getInstance()),
-    put({This, highScoresHelper}, 'HighScoresHelper':new()),
-    put({This, realHighScoresPaintable}, 'HighScoresPaintable':new()),
-    put({This, highScoresPaintable}, 'NullPaintable':getInstance()),
-    put({This, state}, 0),
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(6000)),
+    erlang:put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
+    erlang:put({This, features}, 'Features':getInstance()),
+    erlang:put({This, openGLFeatureFactory}, 'OpenGLFeatureFactory':getInstance()),
+    erlang:put({This, myCommandsFactory}, 'MyCommandsFactory':getInstance()),
+    erlang:put({This, gameAdStateFactory}, 'GameAdStateFactory':getInstance()),
+    erlang:put({This, gameStateFactory}, 'GameStateFactory':getInstance()),
+    erlang:put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
+    erlang:put({This, formUtil}, 'FormUtil':getInstance()),
+    erlang:put({This, basicGameDemoPaintable}, 'StatePaintableFactory':getInstance()),
+    erlang:put({This, specialAnimationInterface}, 'SpecialAnimation':getInstance()),
+    erlang:put({This, paintedSpecialAnimationInterface}, 'SpecialAnimation':getInstance()),
+    erlang:put({This, fullScreenUtil}, 'FullScreenUtil':getInstance()),
+    erlang:put({This, highScoresHelper}, 'HighScoresHelper':new()),
+    erlang:put({This, realHighScoresPaintable}, 'HighScoresPaintable':new()),
+    erlang:put({This, highScoresPaintable}, 'NullPaintable':getInstance()),
+    erlang:put({This, state}, 0),
+    erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(6000)),
     allbinary_java:init_field(This, highScoresFactoryInterface, undefined),
-    put({This, menuInputProcessor}, 'NoMenuInputProcessor':getInstance()),
-    put({This, menuForm}, 'ScrollSelectionForm':getNullScrollSelectionForm()),
+    erlang:put({This, menuInputProcessor}, 'NoMenuInputProcessor':getInstance()),
+    erlang:put({This, menuForm}, 'ScrollSelectionForm':getNullScrollSelectionForm()),
     allbinary_java:init_field(This, gameInitializationInterfaceFactoryInterface, undefined),
     allbinary_java:init_field(This, initialized, false),
-    put({This, defaultPaintableInterface}, 'NullPaintable':getInstance()),
-    put({This, paintableInterface}, 'NullPaintable':getInstance()),
+    erlang:put({This, defaultPaintableInterface}, 'NullPaintable':getInstance()),
+    erlang:put({This, paintableInterface}, 'NullPaintable':getInstance()),
     allbinary_java:init_field(This, overlayPaintable, undefined),
-    put({This, tempWait}, get({'NullWaitGameRunnable':getInstance(), 'WAIT'})),
-    put({This, inputToGameKeyMapping}, (fun(Target_N69459) -> (get({Target_N69459, '$class'})):getInputMapping(Target_N69459) end)((fun(Target_N69466) -> (get({Target_N69466, '$class'})):getPersistentInputMappingInstance(Target_N69466) end)('PlatformInputMappingFactory':getInstance()))),
-    put({This, gameRunnable}, 'NullWaitGameRunnable':getInstance()),
-    put({This, progressPaintable}, 'ProgressCanvasFactory':getLazyInstance()),
-    put({This, isSingleKeyRepeatableProcessing}, (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_REPEAT_PRESS'}))),
-    put({This, 'NONE'}, get({'GameKeyFactory':getInstance(), 'NONE'})),
-    put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
-    put({This, 'SET_STATE'}, "setState"),
-    put({This, baseGameStatistics}, 'GameStatisticsFactory':getInstance()),
+    erlang:put({This, tempWait}, erlang:get({'NullWaitGameRunnable':getInstance(), 'WAIT'})),
+    erlang:put({This, inputToGameKeyMapping}, (fun(Target_N69459) -> (erlang:get({Target_N69459, '$class'})):getInputMapping(Target_N69459) end)((fun(Target_N69466) -> (erlang:get({Target_N69466, '$class'})):getPersistentInputMappingInstance(Target_N69466) end)('PlatformInputMappingFactory':getInstance()))),
+    erlang:put({This, gameRunnable}, 'NullWaitGameRunnable':getInstance()),
+    erlang:put({This, progressPaintable}, 'ProgressCanvasFactory':getLazyInstance()),
+    erlang:put({This, isSingleKeyRepeatableProcessing}, (fun(Target_N73305) -> (erlang:get({Target_N73305, '$class'})):isFeature(Target_N73305, erlang:get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_REPEAT_PRESS'})) end)(erlang:get({This, features}))),
+    erlang:put({This, 'NONE'}, erlang:get({'GameKeyFactory':getInstance(), 'NONE'})),
+    erlang:put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
+    erlang:put({This, 'SET_STATE'}, "setState"),
+    erlang:put({This, baseGameStatistics}, 'GameStatisticsFactory':getInstance()),
     ok.
 
 
 new(AbeClientInformation, CommandListener, HighScoresFactoryInterface, Paintable, OverlayPaintable, GameInitializationInterfaceFactoryInterface, IsContinue) when is_boolean(IsContinue) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, CommandListener, HighScoresFactoryInterface, Paintable, OverlayPaintable, GameInitializationInterfaceFactoryInterface, IsContinue),
     This.
 
 '$init'(This, AbeClientInformation, CommandListener, HighScoresFactoryInterface, Paintable, OverlayPaintable, GameInitializationInterfaceFactoryInterface, IsContinue) when is_boolean(IsContinue) ->
-        'RunnableCanvas':'$init'(This, CommandListener, get({'CurrentDisplayableFactory':getInstance(), 'DEFAULT_CHILD_NAME_LIST'}), true),
+        'RunnableCanvas':'$init'(This, CommandListener, erlang:get({'CurrentDisplayableFactory':getInstance(), 'DEFAULT_CHILD_NAME_LIST'}), true),
         init_fields(This),
-        (get({This, '$class'})):setWait(This, get({'NullWaitGameRunnable':getInstance(), 'WAIT'})),
-        put({This, gameInitializationInterfaceFactoryInterface}, GameInitializationInterfaceFactoryInterface),
-        (fun(Target_N69727) -> (get({Target_N69727, '$class'})):initDemo(Target_N69727, AbeClientInformation, This, GameInitializationInterfaceFactoryInterface) end)('GameInitializationUtil':getInstance()),
-        (fun(Target_N69777) -> (get({Target_N69777, '$class'})):fireEvent(Target_N69777, false) end)('ResizableListenerHandler':getInstance()),
-        put({This, overlayPaintable}, OverlayPaintable),
-        put({This, highScoresFactoryInterface}, HighScoresFactoryInterface),
-        (get({This, '$class'})):setDefaultPaintableInterface(This, Paintable),
-        (get({This, '$class'})):setPaintableInterface(This, (get({This, '$class'})):getDefaultPaintableInterface(This)),
+        (erlang:get({This, '$class'})):setWait(This, erlang:get({'NullWaitGameRunnable':getInstance(), 'WAIT'})),
+        erlang:put({This, gameInitializationInterfaceFactoryInterface}, GameInitializationInterfaceFactoryInterface),
+        (fun(Target_N69727) -> (erlang:get({Target_N69727, '$class'})):initDemo(Target_N69727, AbeClientInformation, This, GameInitializationInterfaceFactoryInterface) end)('GameInitializationUtil':getInstance()),
+        (fun(Target_N69777) -> (erlang:get({Target_N69777, '$class'})):fireEvent(Target_N69777, false) end)('ResizableListenerHandler':getInstance()),
+        erlang:put({This, overlayPaintable}, OverlayPaintable),
+        erlang:put({This, highScoresFactoryInterface}, HighScoresFactoryInterface),
+        (erlang:get({This, '$class'})):setDefaultPaintableInterface(This, Paintable),
+        (erlang:get({This, '$class'})):setPaintableInterface(This, (erlang:get({This, '$class'})):getDefaultPaintableInterface(This)),
         case IsContinue of
             true ->
-            (get({This, '$class'})):addCommand(This, get({'GameCommandsFactory':getInstance(), 'CONTINUE_COMMAND'}));
+            (erlang:get({This, '$class'})):addCommand(This, erlang:get({'GameCommandsFactory':getInstance(), 'CONTINUE_COMMAND'}));
             false -> ok
         end,
-        case (fun(Target_N69988) -> (get({Target_N69988, '$class'})):isChangedFeature(Target_N69988, get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('ChangedGameFeatureListener':getInstance()) of
+        case (fun(Target_N69988) -> (erlang:get({Target_N69988, '$class'})):isChangedFeature(Target_N69988, erlang:get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('ChangedGameFeatureListener':getInstance()) of
             true ->
-            (get({This, '$class'})):mediaInit(This);
+            (erlang:get({This, '$class'})):mediaInit(This);
             false -> ok
         end,
-        (fun(Target_N70065) -> (get({Target_N70065, '$class'})):addListenerInterface(Target_N70065, This) end)('DisplayChangeEventHandler':getInstance()).
+        (fun(Target_N70065) -> (erlang:get({Target_N70065, '$class'})):addListenerInterface(Target_N70065, This) end)('DisplayChangeEventHandler':getInstance()).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onDisplayChangeEvent(This, DisplayChangeEvent) ->
         try
-            ScrollSelectionForm = (get({This, '$class'})):getMenuForm(This),
+            ScrollSelectionForm = (erlang:get({This, '$class'})):getMenuForm(This),
             case (ScrollSelectionForm =/= undefined) of
                 true ->
-                FormType = (fun(Target_N70491) -> (get({Target_N70491, '$class'})):getFormType(Target_N70491) end)('FormTypeFactory':getInstance()),
-                Rectangle = (get({get({This, formUtil}), '$class'})):createFormRectangle(get({This, formUtil})),
-                (get({ScrollSelectionForm, '$class'})):init(ScrollSelectionForm, Rectangle, FormType);
+                FormType = (fun(Target_N70491) -> (erlang:get({Target_N70491, '$class'})):getFormType(Target_N70491) end)('FormTypeFactory':getInstance()),
+                Rectangle = (fun(Target_N70542) -> (erlang:get({Target_N70542, '$class'})):createFormRectangle(Target_N70542) end)(erlang:get({This, formUtil})),
+                (erlang:get({ScrollSelectionForm, '$class'})):init(ScrollSelectionForm, Rectangle, FormType);
                 false -> ok
             end,
-            (get({get({This, overlayPaintable}), '$class'})):init(get({This, overlayPaintable}))
+            (fun(Target_N70622) -> (erlang:get({Target_N70622, '$class'})):init(Target_N70622) end)(erlang:get({This, overlayPaintable}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, canvasStrings}), 'ON_DISPLAY_CHANGE_EVENT'}), E)
+            (fun(Target_N70657) -> (erlang:get({Target_N70657, '$class'})):put(Target_N70657, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, canvasStrings}), 'ON_DISPLAY_CHANGE_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getCustomCommands(This) ->
@@ -206,55 +206,55 @@ getCustomCommands(This) ->
         GameCommandsFactory = 'GameCommandsFactory':getInstance(),
         case 'J2MEUtil':isHTML() of
             true ->
-            put({local, commandArray}, array:from_list([get({GameCommandsFactory, 'START_COMMAND'}), get({'HighScoreCommands':getInstance(), 'DISPLAY'}), get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY')), get({GameCommandsFactory, 'DISPLAY_ABOUT'})])),
-            throw({'$return', get({local, commandArray})});
+            erlang:put({local, ?MODULE, 'N70799', commandArray}, array:from_list([erlang:get({GameCommandsFactory, 'START_COMMAND'}), erlang:get({'HighScoreCommands':getInstance(), 'DISPLAY'}), erlang:get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY')), erlang:get({GameCommandsFactory, 'DISPLAY_ABOUT'})])),
+            throw({'$return', erlang:get({local, ?MODULE, 'N70799', commandArray})});
             false ->
             CommandList = 'BasicArrayListD':new(),
-            (get({CommandList, '$class'})):add(CommandList, get({GameCommandsFactory, 'START_COMMAND'})),
+            (erlang:get({CommandList, '$class'})):add(CommandList, erlang:get({GameCommandsFactory, 'START_COMMAND'})),
             InApplicationPurchaseFactory = 'InApplicationPurchaseFactory':getInstance(),
-            case (get({InApplicationPurchaseFactory, '$class'})):isEnabled(InApplicationPurchaseFactory) of
+            case (erlang:get({InApplicationPurchaseFactory, '$class'})):isEnabled(InApplicationPurchaseFactory) of
                 true ->
-                List = (fun(Target_N71058) -> (get({Target_N71058, '$class'})):getList(Target_N71058) end)('LockableFeatureFactory':getInstance()),
-                case (((get({List, '$class'})):size(List) > 0) andalso (not (get({InApplicationPurchaseFactory, '$class'})):isPurchased(InApplicationPurchaseFactory, (get({List, '$class'})):get(List, 0)))) of
+                List = (fun(Target_N71058) -> (erlang:get({Target_N71058, '$class'})):getList(Target_N71058) end)('LockableFeatureFactory':getInstance()),
+                case (((erlang:get({List, '$class'})):size(List) > 0) andalso (not (erlang:get({InApplicationPurchaseFactory, '$class'})):isPurchased(InApplicationPurchaseFactory, (erlang:get({List, '$class'})):get(List, 0)))) of
                     true ->
-                    (get({CommandList, '$class'})):add(CommandList, get({GameCommandsFactory, 'BUY_COMMAND'}));
+                    (erlang:get({CommandList, '$class'})):add(CommandList, erlang:get({GameCommandsFactory, 'BUY_COMMAND'}));
                     false -> ok
                 end;
                 false -> ok
             end,
-            (get({CommandList, '$class'})):add(CommandList, get({'HighScoreCommands':getInstance(), 'DISPLAY'})),
+            (erlang:get({CommandList, '$class'})):add(CommandList, erlang:get({'HighScoreCommands':getInstance(), 'DISPLAY'})),
             try
-                IsOverScan = (fun(Target_N71313) -> (get({Target_N71313, '$class'})):isOverScan(Target_N71313) end)((fun(Target_N71320) -> (get({Target_N71320, '$class'})):getOperatingSystemInstance(Target_N71320) end)('OperatingSystemFactory':getInstance())),
-                case get(allbinary_java:static_key('SWTUtil', isSWT)) of
+                IsOverScan = (fun(Target_N71313) -> (erlang:get({Target_N71313, '$class'})):isOverScan(Target_N71313) end)((fun(Target_N71320) -> (erlang:get({Target_N71320, '$class'})):getOperatingSystemInstance(Target_N71320) end)('OperatingSystemFactory':getInstance())),
+                case erlang:get(allbinary_java:static_key('SWTUtil', isSWT)) of
                     true ->
-                    (get({CommandList, '$class'})):add(CommandList, get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY')));
+                    (erlang:get({CommandList, '$class'})):add(CommandList, erlang:get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY')));
                     false ->
                     case (not IsOverScan) of
                     true ->
-                    (get({CommandList, '$class'})):add(CommandList, get({GameCommandsFactory, 'DISPLAY_OPTIONS'})),
-                    (get({CommandList, '$class'})):add(CommandList, get({GameCommandsFactory, 'DISPLAY_LOAD_FORM'})),
-                    (get({CommandList, '$class'})):add(CommandList, get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY')));
+                    (erlang:get({CommandList, '$class'})):add(CommandList, erlang:get({GameCommandsFactory, 'DISPLAY_OPTIONS'})),
+                    (erlang:get({CommandList, '$class'})):add(CommandList, erlang:get({GameCommandsFactory, 'DISPLAY_LOAD_FORM'})),
+                    (erlang:get({CommandList, '$class'})):add(CommandList, erlang:get(allbinary_java:static_key('GameInputMappingCanvas', 'DISPLAY')));
                     false -> ok
                 end
                 end
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 ok
             end,
-            (get({CommandList, '$class'})):add(CommandList, get({GameCommandsFactory, 'DISPLAY_ABOUT'})),
-            put({local, commandArray}, (get({CommandList, '$class'})):toArray(CommandList)),
-            throw({'$return', get({local, commandArray})})
+            (erlang:get({CommandList, '$class'})):add(CommandList, erlang:get({GameCommandsFactory, 'DISPLAY_ABOUT'})),
+            erlang:put({local, ?MODULE, 'N70799', commandArray}, (erlang:get({CommandList, '$class'})):toArray(CommandList)),
+            throw({'$return', erlang:get({local, ?MODULE, 'N70799', commandArray})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 initCommands(This, CmdListener) ->
-        (get({This, '$class'})):removeAllCommands(This),
-        CommandArray = (get({This, '$class'})):getCustomCommands(This),
+        (erlang:get({This, '$class'})):removeAllCommands(This),
+        CommandArray = (erlang:get({This, '$class'})):getCustomCommands(This),
         Size = array:size(CommandArray),
         lists:foreach(fun(Index) ->
-            (get({This, '$class'})):addCommand(This, array:get(Index, CommandArray))
+            (erlang:get({This, '$class'})):addCommand(This, array:get(Index, CommandArray))
         end, lists:seq(0, Size - 1)),
         'CustomGameMenuUtil':add(This),
-        (get({This, '$class'})):setCommandListener(This, CmdListener).
+        (erlang:get({This, '$class'})):setCommandListener(This, CmdListener).
 
 % throws Exception
 initPostPaint(This) ->
@@ -265,53 +265,53 @@ mediaInit(This) ->
         'AllBinaryMediaManager':init('EarlySoundsFactory':getInstance()).
 
 itemStateChanged(This, Item) ->
-        'ForcedLogUtil':log(get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This).
+        'ForcedLogUtil':log(erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This).
 
 % throws Exception
 initMenu(This) ->
-        (get({This, '$class'})):close(This),
-        (get({This, '$class'})):open(This).
+        (erlang:get({This, '$class'})):close(This),
+        (erlang:get({This, '$class'})):open(This).
 
 open(This) ->
-        (fun(Target_N72522) -> (get({Target_N72522, '$class'})):addListenerInterface(Target_N72522, (get({This, '$class'})):getMenuInputProcessor(This)) end)('BasicMotionGesturesHandler':getInstance()),
-        (fun(Target_N72564) -> (get({Target_N72564, '$class'})):addListener(Target_N72564, (get({This, '$class'})):getMenuInputProcessor(This)) end)('GameKeyEventHandler':getInstance()).
+        (fun(Target_N72522) -> (erlang:get({Target_N72522, '$class'})):addListenerInterface(Target_N72522, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('BasicMotionGesturesHandler':getInstance()),
+        (fun(Target_N72564) -> (erlang:get({Target_N72564, '$class'})):addListener(Target_N72564, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('GameKeyEventHandler':getInstance()).
 
 close(This) ->
-        (fun(Target_N72642) -> (get({Target_N72642, '$class'})):removeListener(Target_N72642, (get({This, '$class'})):getMenuInputProcessor(This)) end)('BasicMotionGesturesHandler':getInstance()),
-        (fun(Target_N72684) -> (get({Target_N72684, '$class'})):removeListener(Target_N72684, (get({This, '$class'})):getMenuInputProcessor(This)) end)('GameKeyEventHandler':getInstance()).
+        (fun(Target_N72642) -> (erlang:get({Target_N72642, '$class'})):removeListener(Target_N72642, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('BasicMotionGesturesHandler':getInstance()),
+        (fun(Target_N72684) -> (erlang:get({Target_N72684, '$class'})):removeListener(Target_N72684, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('GameKeyEventHandler':getInstance()).
 
 getSourceId(This) ->
-        get(allbinary_java:static_key('StartCanvas', id)).
+        erlang:get(allbinary_java:static_key('StartCanvas', id)).
 
 keyPressed(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyPressedByDevice(This, KeyCode, 0);
+        (erlang:get({This, '$class'})):keyPressedByDevice(This, KeyCode, 0);
 keyPressed(This, Argument1) ->
     'RunnableCanvas':keyPressed(This, Argument1).
 
 keyReleased(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyReleasedByDevice(This, KeyCode, 0);
+        (erlang:get({This, '$class'})):keyReleasedByDevice(This, KeyCode, 0);
 keyReleased(This, Argument1) ->
     'RunnableCanvas':keyReleased(This, Argument1).
 
 keyRepeated(This, KeyCode) when is_integer(KeyCode) ->
-        (get({This, '$class'})):keyRepeatedByDevice(This, KeyCode, 0);
+        (erlang:get({This, '$class'})):keyRepeatedByDevice(This, KeyCode, 0);
 keyRepeated(This, Argument1) ->
     'RunnableCanvas':keyRepeated(This, Argument1).
 
 keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        (get({This, '$class'})):addGameKeyEvent(This, KeyCode, false);
+        (erlang:get({This, '$class'})):addGameKeyEvent(This, KeyCode, false);
 keyPressedByDevice(This, Argument1, Argument2) ->
     'RunnableCanvas':keyPressedByDevice(This, Argument1, Argument2).
 
 keyReleasedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        (get({This, '$class'})):removeGameKeyEvent(This, KeyCode, false);
+        (erlang:get({This, '$class'})):removeGameKeyEvent(This, KeyCode, false);
 keyReleasedByDevice(This, Argument1, Argument2) ->
     'RunnableCanvas':keyReleasedByDevice(This, Argument1, Argument2).
 
 keyRepeatedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        case get({This, isSingleKeyRepeatableProcessing}) of
+        case erlang:get({This, isSingleKeyRepeatableProcessing}) of
             true ->
-            (get({This, '$class'})):addGameKeyEvent(This, KeyCode, true);
+            (erlang:get({This, '$class'})):addGameKeyEvent(This, KeyCode, true);
             false -> ok
         end;
 keyRepeatedByDevice(This, Argument1, Argument2) ->
@@ -319,47 +319,47 @@ keyRepeatedByDevice(This, Argument1, Argument2) ->
 
 addGameKeyEvent(This, KeyCode, Repeated) when is_integer(KeyCode), is_boolean(Repeated) ->
         try
-            GameKey = (get({get({This, inputToGameKeyMapping}), '$class'})):getInstanceForCanvas(get({This, inputToGameKeyMapping}), This, KeyCode),
-            case (GameKey =/= get({This, 'NONE'})) of
+            GameKey = (fun(Target_N73618) -> (erlang:get({Target_N73618, '$class'})):getInstanceForCanvas(Target_N73618, This, KeyCode) end)(erlang:get({This, inputToGameKeyMapping})),
+            case (GameKey =/= erlang:get({This, 'NONE'})) of
                 true ->
-                GameKeyEvent = (get({get({This, gameKeyEventFactory}), '$class'})):getInstanceForInput(get({This, gameKeyEventFactory}), This, GameKey),
-                (fun(Target_N73890) -> (get({Target_N73890, '$class'})):fireEvent(Target_N73890, GameKeyEvent) end)('DownGameKeyEventHandler':getInstance());
+                GameKeyEvent = (fun(Target_N73838) -> (erlang:get({Target_N73838, '$class'})):getInstanceForInput(Target_N73838, This, GameKey) end)(erlang:get({This, gameKeyEventFactory})),
+                (fun(Target_N73890) -> (erlang:get({Target_N73890, '$class'})):fireEvent(Target_N73890, GameKeyEvent) end)('DownGameKeyEventHandler':getInstance());
                 false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N73726) -> (get({Target_N73726, '$class'})):toString(Target_N73726) end)((fun(Target_N73733) -> (get({Target_N73733, '$class'})):appendint(Target_N73733, KeyCode) end)((fun(Target_N73740) -> (get({Target_N73740, '$class'})):append(Target_N73740, get({get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, get({get({This, gameInputStrings}), 'ADD_KEY_EVENT'}))
+                (fun(Target_N73706) -> (erlang:get({Target_N73706, '$class'})):putF(Target_N73706, (fun(Target_N73726) -> (erlang:get({Target_N73726, '$class'})):toString(Target_N73726) end)((fun(Target_N73733) -> (erlang:get({Target_N73733, '$class'})):appendint(Target_N73733, KeyCode) end)((fun(Target_N73740) -> (erlang:get({Target_N73740, '$class'})):append(Target_N73740, erlang:get({erlang:get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'})) end)(erlang:get({This, logUtil}))
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E)
+            (fun(Target_N73952) -> (erlang:get({Target_N73952, '$class'})):put(Target_N73952, "Key Event Error", This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end;
 addGameKeyEvent(This, Argument1, Argument2) ->
     'RunnableCanvas':addGameKeyEvent(This, Argument1, Argument2).
 
 removeGameKeyEvent(This, KeyCode, Repeated) when is_integer(KeyCode), is_boolean(Repeated) ->
         try
-            GameKey = (get({get({This, inputToGameKeyMapping}), '$class'})):getInstanceForCanvas(get({This, inputToGameKeyMapping}), This, KeyCode),
-            case (GameKey =/= get({This, 'NONE'})) of
+            GameKey = (fun(Target_N74104) -> (erlang:get({Target_N74104, '$class'})):getInstanceForCanvas(Target_N74104, This, KeyCode) end)(erlang:get({This, inputToGameKeyMapping})),
+            case (GameKey =/= erlang:get({This, 'NONE'})) of
                 true ->
-                GameKeyEvent = (get({get({This, gameKeyEventFactory}), '$class'})):getInstanceForInput(get({This, gameKeyEventFactory}), This, GameKey),
-                (fun(Target_N74376) -> (get({Target_N74376, '$class'})):fireEvent(Target_N74376, GameKeyEvent) end)('UpGameKeyEventHandler':getInstance());
+                GameKeyEvent = (fun(Target_N74324) -> (erlang:get({Target_N74324, '$class'})):getInstanceForInput(Target_N74324, This, GameKey) end)(erlang:get({This, gameKeyEventFactory})),
+                (fun(Target_N74376) -> (erlang:get({Target_N74376, '$class'})):fireEvent(Target_N74376, GameKeyEvent) end)('UpGameKeyEventHandler':getInstance());
                 false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N74212) -> (get({Target_N74212, '$class'})):toString(Target_N74212) end)((fun(Target_N74219) -> (get({Target_N74219, '$class'})):appendint(Target_N74219, KeyCode) end)((fun(Target_N74226) -> (get({Target_N74226, '$class'})):append(Target_N74226, get({get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, get({get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}))
+                (fun(Target_N74192) -> (erlang:get({Target_N74192, '$class'})):putF(Target_N74192, (fun(Target_N74212) -> (erlang:get({Target_N74212, '$class'})):toString(Target_N74212) end)((fun(Target_N74219) -> (erlang:get({Target_N74219, '$class'})):appendint(Target_N74219, KeyCode) end)((fun(Target_N74226) -> (erlang:get({Target_N74226, '$class'})):append(Target_N74226, erlang:get({erlang:get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'})) end)(erlang:get({This, logUtil}))
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}), E)
+            (fun(Target_N74438) -> (erlang:get({Target_N74438, '$class'})):put(Target_N74438, "Key Event Error", This, erlang:get({erlang:get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end;
 removeGameKeyEvent(This, Argument1, Argument2) ->
     'RunnableCanvas':removeGameKeyEvent(This, Argument1, Argument2).
 
 pause(This) ->
-        (get({This, '$class'})):close(This),
-        (get({This, '$class'})):setPaused(This, true).
+        (erlang:get({This, '$class'})):close(This),
+        (erlang:get({This, '$class'})):setPaused(This, true).
 
 unPause(This) ->
-        (get({This, '$class'})):open(This),
-        (get({This, '$class'})):setPaused(This, false).
+        (erlang:get({This, '$class'})):open(This),
+        (erlang:get({This, '$class'})):setPaused(This, false).
 
 isPausable(This) ->
         try
-        case ((fun(Target_N74732) -> (get({Target_N74732, '$class'})):getUsedRunnable(Target_N74732) end)('CurrentDisplayableFactory':getInstance()) =:= 'NullWaitGameRunnable':getInstance()) of
+        case ((fun(Target_N74732) -> (erlang:get({Target_N74732, '$class'})):getUsedRunnable(Target_N74732) end)('CurrentDisplayableFactory':getInstance()) =:= 'NullWaitGameRunnable':getInstance()) of
             true ->
             throw({'$return', true});
             false ->
@@ -368,22 +368,22 @@ isPausable(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isGameOver(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N74868) -> (get({Target_N74868, '$class'})):toString(Target_N74868) end)((fun(Target_N74875) -> (get({Target_N74875, '$class'})):append(Target_N74875, " since not a game") end)((fun(Target_N74882) -> (get({Target_N74882, '$class'})):append(Target_N74882, get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})) end)('StringMaker':new()))), This, "isGameOver"),
+        (fun(Target_N74848) -> (erlang:get({Target_N74848, '$class'})):putF(Target_N74848, (fun(Target_N74868) -> (erlang:get({Target_N74868, '$class'})):toString(Target_N74868) end)((fun(Target_N74875) -> (erlang:get({Target_N74875, '$class'})):append(Target_N74875, " since not a game") end)((fun(Target_N74882) -> (erlang:get({Target_N74882, '$class'})):append(Target_N74882, erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})) end)('StringMaker':new()))), This, "isGameOver") end)(erlang:get({This, logUtil})),
         false.
 
 % throws Exception
 setLoadStateHashtable(This, Hashtable) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Trying to continue a demo lol - only continue a game canvas not the demo", This, "setLoadStateHashtable").
+        (fun(Target_N74991) -> (erlang:get({Target_N74991, '$class'})):putF(Target_N74991, "Trying to continue a demo lol - only continue a game canvas not the demo", This, "setLoadStateHashtable") end)(erlang:get({This, logUtil})).
 
 % throws Exception
 getLoadStateHashtable(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Trying to continue a demo lol - only continue a game canvas not the demo", This, "getLoadStateHashtable"),
-        get({get({This, stdUtil}), 'NULL_TABLE'}).
+        (fun(Target_N75114) -> (erlang:get({Target_N75114, '$class'})):putF(Target_N75114, "Trying to continue a demo lol - only continue a game canvas not the demo", This, "getLoadStateHashtable") end)(erlang:get({This, logUtil})),
+        erlang:get({erlang:get({This, stdUtil}), 'NULL_TABLE'}).
 
 % throws Exception
 getCurrentStateHashtable(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Trying to save the AI lol", This, "getCurrentStateHashtable"),
-        get({get({This, stdUtil}), 'NULL_TABLE'}).
+        (fun(Target_N75245) -> (erlang:get({Target_N75245, '$class'})):putF(Target_N75245, "Trying to save the AI lol", This, "getCurrentStateHashtable") end)(erlang:get({This, logUtil})),
+        erlang:get({erlang:get({This, stdUtil}), 'NULL_TABLE'}).
 
 setHighScoreSubmitted(This, IsNotUsed) when is_boolean(IsNotUsed) ->
         ok;
@@ -391,110 +391,110 @@ setHighScoreSubmitted(This, Argument1) ->
     'RunnableCanvas':setHighScoreSubmitted(This, Argument1).
 
 paint(This, Graphics) ->
-        (get({get({This, paintableInterface}), '$class'})):paint(get({This, paintableInterface}), Graphics),
-        (get({get({This, paintedSpecialAnimationInterface}), '$class'})):paintXY(get({This, paintedSpecialAnimationInterface}), Graphics, 0, 0),
-        (get({get({This, highScoresPaintable}), '$class'})):paint(get({This, highScoresPaintable}), Graphics),
-        (fun(Target_N75546) -> (get({Target_N75546, '$class'})):paint(Target_N75546, Graphics) end)((get({This, '$class'})):getBasicGameDemoPaintable(This)),
-        (get({get({This, overlayPaintable}), '$class'})):paint(get({This, overlayPaintable}), Graphics),
-        (get({get({This, progressPaintable}), '$class'})):paint(get({This, progressPaintable}), Graphics).
+        (fun(Target_N75424) -> (erlang:get({Target_N75424, '$class'})):paint(Target_N75424, Graphics) end)(erlang:get({This, paintableInterface})),
+        (fun(Target_N75462) -> (erlang:get({Target_N75462, '$class'})):paintXY(Target_N75462, Graphics, 0, 0) end)(erlang:get({This, paintedSpecialAnimationInterface})),
+        (fun(Target_N75508) -> (erlang:get({Target_N75508, '$class'})):paint(Target_N75508, Graphics) end)(erlang:get({This, highScoresPaintable})),
+        (fun(Target_N75546) -> (erlang:get({Target_N75546, '$class'})):paint(Target_N75546, Graphics) end)((erlang:get({This, '$class'})):getBasicGameDemoPaintable(This)),
+        (fun(Target_N75584) -> (erlang:get({Target_N75584, '$class'})):paint(Target_N75584, Graphics) end)(erlang:get({This, overlayPaintable})),
+        (fun(Target_N75618) -> (erlang:get({Target_N75618, '$class'})):paint(Target_N75618, Graphics) end)(erlang:get({This, progressPaintable})).
 
 paintThreed(This, Graphics) ->
-        (get({get({This, paintableInterface}), '$class'})):paintThreed(get({This, paintableInterface}), Graphics),
-        (get({get({This, paintedSpecialAnimationInterface}), '$class'})):paintThreedXYZ(get({This, paintedSpecialAnimationInterface}), Graphics, 0, 0, 0).
+        (fun(Target_N75708) -> (erlang:get({Target_N75708, '$class'})):paintThreed(Target_N75708, Graphics) end)(erlang:get({This, paintableInterface})),
+        (fun(Target_N75742) -> (erlang:get({Target_N75742, '$class'})):paintThreedXYZ(Target_N75742, Graphics, 0, 0, 0) end)(erlang:get({This, paintedSpecialAnimationInterface})).
 
 processGameOver(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Not Implemented since not a game", This, "setGameOver").
+        (fun(Target_N75848) -> (erlang:get({Target_N75848, '$class'})):putF(Target_N75848, "Not Implemented since not a game", This, "setGameOver") end)(erlang:get({This, logUtil})).
 
 demoStateChange(This) ->
-        put({local, newState}, (get({This, state}) + 1)),
-        case (get({local, newState}) > 2) of
+        erlang:put({local, ?MODULE, 'N75914', newState}, (erlang:get({This, state}) + 1)),
+        case (erlang:get({local, ?MODULE, 'N75914', newState}) > 2) of
             true ->
-            put({local, newState}, 0);
+            erlang:put({local, ?MODULE, 'N75914', newState}, 0);
             false ->
-            case (get({local, newState}) =:= 2) of
+            case (erlang:get({local, ?MODULE, 'N75914', newState}) =:= 2) of
             true ->
-            case (not (get({get({This, highScoresHelper}), '$class'})):isAnyHighScores(get({This, highScoresHelper}))) of
+            case (not (fun(Target_N76017) -> (erlang:get({Target_N76017, '$class'})):isAnyHighScores(Target_N76017) end)(erlang:get({This, highScoresHelper}))) of
                 true ->
-                put({local, newState}, 0);
+                erlang:put({local, ?MODULE, 'N75914', newState}, 0);
                 false ->
-                HighScores = (get({get({This, highScoresHelper}), '$class'})):getNextHighScores(get({This, highScoresHelper})),
+                HighScores = (fun(Target_N76060) -> (erlang:get({Target_N76060, '$class'})):getNextHighScores(Target_N76060) end)(erlang:get({This, highScoresHelper})),
                 case (HighScores =:= 'NullHighScoresSingletonFactory':getInstance()) of
                     true ->
-                    put({local, newState}, 0);
+                    erlang:put({local, ?MODULE, 'N75914', newState}, 0);
                     false ->
-                    (fun(Target_N76135) -> (get({Target_N76135, '$class'})):setHighScores(Target_N76135, HighScores) end)((get({This, '$class'})):getRealHighScoresPaintable(This))
+                    (fun(Target_N76135) -> (erlang:get({Target_N76135, '$class'})):setHighScores(Target_N76135, HighScores) end)((erlang:get({This, '$class'})):getRealHighScoresPaintable(This))
                 end
             end;
             false -> ok
         end
         end,
-        (get({This, '$class'})):setState(This, get({local, newState})),
-        (get({This, '$class'})):updateDemoState(This).
+        (erlang:get({This, '$class'})):setState(This, erlang:get({local, ?MODULE, 'N75914', newState})),
+        (erlang:get({This, '$class'})):updateDemoState(This).
 
 updateDemoState(This) ->
-        'PreLogUtil':put((fun(Target_N76388) -> (get({Target_N76388, '$class'})):toString(Target_N76388) end)((fun(Target_N76395) -> (get({Target_N76395, '$class'})):createInstance(Target_N76395, get({This, state})) end)('SmallIntegerSingletonFactory':getInstance())), This, get({This, 'SET_STATE'})),
-        (fun(Target_N76454) -> (get({Target_N76454, '$class'})):setState(Target_N76454, get({This, state})) end)((get({This, '$class'})):getBasicGameDemoPaintable(This)),
-        case (get({This, state}) =:= 0) of
+        'PreLogUtil':put((fun(Target_N76388) -> (erlang:get({Target_N76388, '$class'})):toString(Target_N76388) end)((fun(Target_N76395) -> (erlang:get({Target_N76395, '$class'})):createInstance(Target_N76395, erlang:get({This, state})) end)('SmallIntegerSingletonFactory':getInstance())), This, erlang:get({This, 'SET_STATE'})),
+        (fun(Target_N76454) -> (erlang:get({Target_N76454, '$class'})):setState(Target_N76454, erlang:get({This, state})) end)((erlang:get({This, '$class'})):getBasicGameDemoPaintable(This)),
+        case (erlang:get({This, state}) =:= 0) of
             true ->
-            put({This, highScoresPaintable}, 'NullPaintable':getInstance()),
-            put({This, paintedSpecialAnimationInterface}, (get({This, '$class'})):getSpecialAnimationInterface(This)),
-            (fun(Target_N76727) -> (get({Target_N76727, '$class'})):reset(Target_N76727) end)((get({This, '$class'})):getSpecialAnimationInterface(This));
+            erlang:put({This, highScoresPaintable}, 'NullPaintable':getInstance()),
+            erlang:put({This, paintedSpecialAnimationInterface}, (erlang:get({This, '$class'})):getSpecialAnimationInterface(This)),
+            (fun(Target_N76727) -> (erlang:get({Target_N76727, '$class'})):reset(Target_N76727) end)((erlang:get({This, '$class'})):getSpecialAnimationInterface(This));
             false ->
-            case (get({This, state}) =:= 1) of
+            case (erlang:get({This, state}) =:= 1) of
             true ->
-            put({This, paintedSpecialAnimationInterface}, 'SpecialAnimation':getInstance());
+            erlang:put({This, paintedSpecialAnimationInterface}, 'SpecialAnimation':getInstance());
             false ->
-            case (get({This, state}) =:= 2) of
+            case (erlang:get({This, state}) =:= 2) of
             true ->
-            put({This, highScoresPaintable}, (get({This, '$class'})):getRealHighScoresPaintable(This));
+            erlang:put({This, highScoresPaintable}, (erlang:get({This, '$class'})):getRealHighScoresPaintable(This));
             false -> ok
         end
         end
         end,
-        GameAdState = (get({get({This, gameAdStateFactory}), '$class'})):getCurrentInstance(get({This, gameAdStateFactory})),
-        (get({GameAdState, '$class'})):processPageAdState(GameAdState).
+        GameAdState = (fun(Target_N76765) -> (erlang:get({Target_N76765, '$class'})):getCurrentInstance(Target_N76765) end)(erlang:get({This, gameAdStateFactory})),
+        (erlang:get({GameAdState, '$class'})):processPageAdState(GameAdState).
 
 % throws Exception
 getNextRandom(This) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 % throws Exception
 createGameLayerManager(This, RandomValue) when is_integer(RandomValue) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
 createGameLayerManager(This, Argument1) ->
     'RunnableCanvas':createGameLayerManager(This, Argument1).
 
 % throws Exception
 createRunnable(This, RandomLevel) when is_integer(RandomLevel) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})});
 createRunnable(This, Argument1) ->
     'RunnableCanvas':createRunnable(This, Argument1).
 
 % throws Exception
 createCanvas(This) ->
-        put({This, highScoresPaintable}, 'NullPaintable':getInstance()),
-        RandomLevel = (get({This, '$class'})):getNextRandom(This).
+        erlang:put({This, highScoresPaintable}, 'NullPaintable':getInstance()),
+        RandomLevel = (erlang:get({This, '$class'})):getNextRandom(This).
 
 % throws Exception
 start(This) ->
         ok.
 
 preDemoProcess(This) ->
-        (get({get({This, overlayPaintable}), '$class'})):update(get({This, overlayPaintable})).
+        (fun(Target_N77255) -> (erlang:get({Target_N77255, '$class'})):update(Target_N77255) end)(erlang:get({This, overlayPaintable})).
 
 % throws Exception
 process(This) ->
-        (fun(Target_N77307) -> (get({Target_N77307, '$class'})):processInputList(Target_N77307) end)((get({This, '$class'})):getMenuInputProcessor(This)),
-        (get({This, '$class'})):preDemoProcess(This),
-        case (get({This, state}) =:= 0) of
+        (fun(Target_N77307) -> (erlang:get({Target_N77307, '$class'})):processInputList(Target_N77307) end)((erlang:get({This, '$class'})):getMenuInputProcessor(This)),
+        (erlang:get({This, '$class'})):preDemoProcess(This),
+        case (erlang:get({This, state}) =:= 0) of
             true ->
-            IndexedAnimationBehavior = (fun(Target_N77391) -> (get({Target_N77391, '$class'})):getAnimationBehavior(Target_N77391) end)((get({This, '$class'})):getSpecialAnimationInterface(This)),
-            case (get({IndexedAnimationBehavior, loopIndex}) < 1) of
+            IndexedAnimationBehavior = (fun(Target_N77391) -> (erlang:get({Target_N77391, '$class'})):getAnimationBehavior(Target_N77391) end)((erlang:get({This, '$class'})):getSpecialAnimationInterface(This)),
+            case (erlang:get({IndexedAnimationBehavior, loopIndex}) < 1) of
                 true ->
-                (get({get({This, timeDelayHelper}), '$class'})):setStartTimeTNT(get({This, timeDelayHelper}));
+                (fun(Target_N77475) -> (erlang:get({Target_N77475, '$class'})):setStartTimeTNT(Target_N77475) end)(erlang:get({This, timeDelayHelper}));
                 false -> ok
             end,
-            DemoGameMidlet = (get({This, '$class'})):getCustomCommandListener(This);
+            DemoGameMidlet = (erlang:get({This, '$class'})):getCustomCommandListener(This);
             false -> ok
         end.
 
@@ -504,61 +504,61 @@ startDemoGame(This) ->
 
 % throws Exception
 processGame(This) ->
-        (get({get({This, gameRunnable}), '$class'})):run(get({This, gameRunnable})),
-        (get({get({This, specialAnimationInterface}), '$class'})):nextFrame(get({This, specialAnimationInterface})),
-        (get({This, '$class'})):process(This).
+        (fun(Target_N77641) -> (erlang:get({Target_N77641, '$class'})):run(Target_N77641) end)(erlang:get({This, gameRunnable})),
+        (fun(Target_N77668) -> (erlang:get({Target_N77668, '$class'})):nextFrame(Target_N77668) end)(erlang:get({This, specialAnimationInterface})),
+        (erlang:get({This, '$class'})):process(This).
 
 run(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START_RUNNABLE'}), This, get({get({This, commonStrings}), 'RUN'})),
+        (fun(Target_N77754) -> (erlang:get({Target_N77754, '$class'})):putF(Target_N77754, erlang:get({erlang:get({This, commonStrings}), 'START_RUNNABLE'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
         try
             ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-            (get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 50, "Demo Thread"),
-            (get({This, '$class'})):setCurrentThread(This),
-            (get({This, '$class'})):setRunning(This, true),
-            case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({'MainFeatureFactory':getInstance(), 'LOAD_ONDEMAND'})) of
+            (erlang:get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 50, "Demo Thread"),
+            (erlang:get({This, '$class'})):setCurrentThread(This),
+            (erlang:get({This, '$class'})):setRunning(This, true),
+            case (fun(Target_N77947) -> (erlang:get({Target_N77947, '$class'})):isFeature(Target_N77947, erlang:get({'MainFeatureFactory':getInstance(), 'LOAD_ONDEMAND'})) end)(erlang:get({This, features})) of
                 true ->
-                (get({ProgressCanvas, '$class'})):'end'(ProgressCanvas);
+                (erlang:get({ProgressCanvas, '$class'})):'end'(ProgressCanvas);
                 false ->
-                (get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 50, "Demo Thread Running")
+                (erlang:get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 50, "Demo Thread Running")
             end,
-            (get({get({This, fullScreenUtil}), '$class'})):initOnRun(get({This, fullScreenUtil}), This, (get({This, '$class'})):getCustomCommandListener(This)),
-            (get({This, '$class'})):initMenu(This),
-            (get({This, '$class'})):initPostPaint(This),
-            (get({This, '$class'})):updateDemoState(This),
-            case (get({get({This, features}), '$class'})):isDefault(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL_AS_GAME_THREAD'})) of
+            (fun(Target_N78066) -> (erlang:get({Target_N78066, '$class'})):initOnRun(Target_N78066, This, (erlang:get({This, '$class'})):getCustomCommandListener(This)) end)(erlang:get({This, fullScreenUtil})),
+            (erlang:get({This, '$class'})):initMenu(This),
+            (erlang:get({This, '$class'})):initPostPaint(This),
+            (erlang:get({This, '$class'})):updateDemoState(This),
+            case (fun(Target_N78151) -> (erlang:get({Target_N78151, '$class'})):isDefault(Target_N78151, erlang:get({erlang:get({This, openGLFeatureFactory}), 'OPENGL_AS_GAME_THREAD'})) end)(erlang:get({This, features})) of
                 true ->
-                (fun(Target_N78200) -> (get({Target_N78200, '$class'})):onResume(Target_N78200) end)('OpenGLThreadUtil':getInstance());
+                (fun(Target_N78200) -> (erlang:get({Target_N78200, '$class'})):onResume(Target_N78200) end)('OpenGLThreadUtil':getInstance());
                 false -> ok
             end,
-            case ((get({get({This, features}), '$class'})):isDefault(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL_AS_GAME_THREAD'})) orelse 'J2MEUtil':isHTML()) of
+            case ((fun(Target_N78243) -> (erlang:get({Target_N78243, '$class'})):isDefault(Target_N78243, erlang:get({erlang:get({This, openGLFeatureFactory}), 'OPENGL_AS_GAME_THREAD'})) end)(erlang:get({This, features})) orelse 'J2MEUtil':isHTML()) of
                 true ->
                 ok;
                 false ->
-                (fun Loop() -> case (get({This, '$class'})):isRunning(This) of true ->
-                    (get({get({This, loopTimeHelper}), '$class'})):setStartTimeTNT(get({This, loopTimeHelper})),
-                    (get({This, '$class'})):processGame(This),
-                    (get({This, '$class'})):processLoopSleep(This),
+                (fun Loop() -> case (erlang:get({This, '$class'})):isRunning(This) of true ->
+                    (fun(Target_N78317) -> (erlang:get({Target_N78317, '$class'})):setStartTimeTNT(Target_N78317) end)(erlang:get({This, loopTimeHelper})),
+                    (erlang:get({This, '$class'})):processGame(This),
+                    (erlang:get({This, '$class'})):processLoopSleep(This),
                     Loop();
                 false -> ok end end)(),
-                (get({This, '$class'})):'end'(This)
+                (erlang:get({This, '$class'})):'end'(This)
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
+            (fun(Target_N78421) -> (erlang:get({Target_N78421, '$class'})):put(Target_N78421, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END_RUNNABLE'}), This, get({get({This, commonStrings}), 'RUN'})).
+        (fun(Target_N78518) -> (erlang:get({Target_N78518, '$class'})):putF(Target_N78518, erlang:get({erlang:get({This, commonStrings}), 'END_RUNNABLE'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})).
 
 setRunning(This, Running) when is_boolean(Running) ->
         'RunnableCanvas':setRunning(This, Running),
         try
-            case ((((get({get({This, features}), '$class'})):isDefault(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL'})) orelse 'J2MEUtil':isHTML())) andalso (not Running)) of
+            case ((((fun(Target_N78666) -> (erlang:get({Target_N78666, '$class'})):isDefault(Target_N78666, erlang:get({erlang:get({This, openGLFeatureFactory}), 'OPENGL'})) end)(erlang:get({This, features})) orelse 'J2MEUtil':isHTML())) andalso (not Running)) of
                 true ->
                 CurrentDisplayableFactory = 'CurrentDisplayableFactory':getInstance(),
-                (get({CurrentDisplayableFactory, '$class'})):clearRunnable(CurrentDisplayableFactory),
-                (get({This, '$class'})):'end'(This);
+                (erlang:get({CurrentDisplayableFactory, '$class'})):clearRunnable(CurrentDisplayableFactory),
+                (erlang:get({This, '$class'})):'end'(This);
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'SET_RUNNING'}), E)
+            (fun(Target_N78851) -> (erlang:get({Target_N78851, '$class'})):put(Target_N78851, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({This, 'SET_RUNNING'}), E) end)(erlang:get({This, logUtil}))
         end;
 setRunning(This, Argument1) ->
     'RunnableCanvas':setRunning(This, Argument1).
@@ -566,109 +566,109 @@ setRunning(This, Argument1) ->
 % throws Exception
 'end'(This) ->
         ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-        (get({get({This, baseGameStatistics}), '$class'})):add(get({This, baseGameStatistics}), (fun(Target_N79154) -> (get({Target_N79154, '$class'})):toString(Target_N79154) end)((fun(Target_N79161) -> (get({Target_N79161, '$class'})):append(Target_N79161, get({'CommonSeps':getInstance(), 'NEW_LINE'})) end)((fun(Target_N79168) -> (get({Target_N79168, '$class'})):append(Target_N79168, (get({get({This, baseGameStatistics}), '$class'})):toString(get({This, baseGameStatistics}))) end)((fun(Target_N79175) -> (get({Target_N79175, '$class'})):append(Target_N79175, get(allbinary_java:static_key('StartCanvas', 'BOT_GAME_STATS'))) end)('StringMaker':new()))))),
-        (get({get({This, baseGameStatistics}), '$class'})):init(get({This, baseGameStatistics})),
-        case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({'MainFeatureFactory':getInstance(), 'LOAD_ONDEMAND'})) of
+        (fun(Target_N79134) -> (erlang:get({Target_N79134, '$class'})):add(Target_N79134, (fun(Target_N79154) -> (erlang:get({Target_N79154, '$class'})):toString(Target_N79154) end)((fun(Target_N79161) -> (erlang:get({Target_N79161, '$class'})):append(Target_N79161, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})) end)((fun(Target_N79168) -> (erlang:get({Target_N79168, '$class'})):append(Target_N79168, (fun(Target_N79216) -> (erlang:get({Target_N79216, '$class'})):toString(Target_N79216) end)(erlang:get({This, baseGameStatistics}))) end)((fun(Target_N79175) -> (erlang:get({Target_N79175, '$class'})):append(Target_N79175, erlang:get(allbinary_java:static_key('StartCanvas', 'BOT_GAME_STATS'))) end)('StringMaker':new()))))) end)(erlang:get({This, baseGameStatistics})),
+        (fun(Target_N79272) -> (erlang:get({Target_N79272, '$class'})):init(Target_N79272) end)(erlang:get({This, baseGameStatistics})),
+        case (fun(Target_N79295) -> (erlang:get({Target_N79295, '$class'})):isFeature(Target_N79295, erlang:get({'MainFeatureFactory':getInstance(), 'LOAD_ONDEMAND'})) end)(erlang:get({This, features})) of
             true ->
-            (get({ProgressCanvas, '$class'})):start(ProgressCanvas);
+            (erlang:get({ProgressCanvas, '$class'})):start(ProgressCanvas);
             false -> ok
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Demo End", This, get({get({This, commonStrings}), 'RUN'})),
-        (get({This, '$class'})):close(This),
-        (fun(Target_N79439) -> (get({Target_N79439, '$class'})):removeListener(Target_N79439, This) end)('DisplayChangeEventHandler':getInstance()).
+        (fun(Target_N79372) -> (erlang:get({Target_N79372, '$class'})):putF(Target_N79372, "Demo End", This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):close(This),
+        (fun(Target_N79439) -> (erlang:get({Target_N79439, '$class'})):removeListener(Target_N79439, This) end)('DisplayChangeEventHandler':getInstance()).
 
 setGameState(This, GameState) ->
         ok.
 
 getGameState(This) ->
-        get({get({This, gameStateFactory}), 'PLAYING_GAME_STATE'}).
+        erlang:get({erlang:get({This, gameStateFactory}), 'PLAYING_GAME_STATE'}).
 
 getState(This) ->
-        get({This, state}).
+        erlang:get({This, state}).
 
 setState(This, State) when is_integer(State) ->
-        put({This, state}, State);
+        erlang:put({This, state}, State);
 setState(This, Argument1) ->
     'RunnableCanvas':setState(This, Argument1).
 
 isHighScoreSubmitted(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Wow the AI got a high score!", This, "isHighScoreSubmitted"),
+        (fun(Target_N79739) -> (erlang:get({Target_N79739, '$class'})):putF(Target_N79739, "Wow the AI got a high score!", This, "isHighScoreSubmitted") end)(erlang:get({This, logUtil})),
         false.
 
 getRealHighScoresPaintable(This) ->
-        get({This, realHighScoresPaintable}).
+        erlang:get({This, realHighScoresPaintable}).
 
 setSpecialAnimationInterface(This, SpecialAnimationInterface) ->
-        (get({SpecialAnimationInterface, '$class'})):setFrame(SpecialAnimationInterface, 0),
-        put({This, specialAnimationInterface}, SpecialAnimationInterface).
+        (erlang:get({SpecialAnimationInterface, '$class'})):setFrame(SpecialAnimationInterface, 0),
+        erlang:put({This, specialAnimationInterface}, SpecialAnimationInterface).
 
 getSpecialAnimationInterface(This) ->
-        get({This, specialAnimationInterface}).
+        erlang:get({This, specialAnimationInterface}).
 
 setPaintableInterface(This, PaintableInterface) ->
-        put({This, paintableInterface}, PaintableInterface).
+        erlang:put({This, paintableInterface}, PaintableInterface).
 
 getPaintableInterface(This) ->
-        get({This, paintableInterface}).
+        erlang:get({This, paintableInterface}).
 
 setDefaultPaintableInterface(This, DefaultPaintableInterface) ->
-        put({This, defaultPaintableInterface}, DefaultPaintableInterface).
+        erlang:put({This, defaultPaintableInterface}, DefaultPaintableInterface).
 
 getDefaultPaintableInterface(This) ->
-        get({This, defaultPaintableInterface}).
+        erlang:get({This, defaultPaintableInterface}).
 
 getHighScoresFactoryInterface(This) ->
-        get({This, highScoresFactoryInterface}).
+        erlang:get({This, highScoresFactoryInterface}).
 
 setMenuInputProcessor(This, MenuInputProcessor) ->
-        put({This, menuInputProcessor}, MenuInputProcessor).
+        erlang:put({This, menuInputProcessor}, MenuInputProcessor).
 
 getMenuInputProcessor(This) ->
-        get({This, menuInputProcessor}).
+        erlang:get({This, menuInputProcessor}).
 
 getMenuForm(This) ->
-        get({This, menuForm}).
+        erlang:get({This, menuForm}).
 
 setMenuForm(This, MenuForm) ->
-        put({This, menuForm}, MenuForm).
+        erlang:put({This, menuForm}, MenuForm).
 
 isInitialized(This) ->
-        get({This, initialized}).
+        erlang:get({This, initialized}).
 
 getOverlayPaintable(This) ->
-        get({This, overlayPaintable}).
+        erlang:get({This, overlayPaintable}).
 
 setBasicGameDemoPaintable(This, BasicGameDemoPaintable) ->
-        put({This, basicGameDemoPaintable}, BasicGameDemoPaintable).
+        erlang:put({This, basicGameDemoPaintable}, BasicGameDemoPaintable).
 
 getBasicGameDemoPaintable(This) ->
-        get({This, basicGameDemoPaintable}).
+        erlang:get({This, basicGameDemoPaintable}).
 
 setTempWait(This, TempWait) when is_integer(TempWait) ->
-        put({This, tempWait}, TempWait);
+        erlang:put({This, tempWait}, TempWait);
 setTempWait(This, Argument1) ->
     'RunnableCanvas':setTempWait(This, Argument1).
 
 getTempWait(This) ->
-        get({This, tempWait}).
+        erlang:get({This, tempWait}).
 
 isSingleThread(This) ->
-        ((fun(Target_N80881) -> (get({Target_N80881, '$class'})):isAnyThreed(Target_N80881) end)('OpenGLFeatureUtil':getInstance()) orelse get(allbinary_java:static_key('SWTUtil', isSWT))).
+        ((fun(Target_N80881) -> (erlang:get({Target_N80881, '$class'})):isAnyThreed(Target_N80881) end)('OpenGLFeatureUtil':getInstance()) orelse erlang:get(allbinary_java:static_key('SWTUtil', isSWT))).
 
 isRunningInAnotherThread(This) ->
         try
         Features = 'Features':getInstance(),
         OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
-        case (get({Features, '$class'})):isDefault(Features, get({OpenGLFeatureFactory, 'OPENGL_AS_GAME_THREAD'})) of
+        case (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({OpenGLFeatureFactory, 'OPENGL_AS_GAME_THREAD'})) of
             true ->
             throw({'$return', true});
             false ->
-            throw({'$return', (get({This, '$class'})):isRunning(This)})
+            throw({'$return', (erlang:get({This, '$class'})):isRunning(This)})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getGameInitializationInterfaceFactoryInterface(This) ->
-        get({This, gameInitializationInterfaceFactoryInterface}).
+        erlang:get({This, gameInitializationInterfaceFactoryInterface}).
 
 getTitle(This) ->
         'RunnableCanvas':getTitle(This).

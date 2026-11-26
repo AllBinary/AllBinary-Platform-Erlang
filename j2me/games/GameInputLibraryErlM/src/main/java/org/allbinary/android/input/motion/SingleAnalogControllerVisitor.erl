@@ -32,16 +32,16 @@ init_fields(This) ->
 new(PlayerInputId) when is_integer(PlayerInputId) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PlayerInputId),
     This.
 
 '$init'(This, PlayerInputId) when is_integer(PlayerInputId) ->
     'AnalogControllerVisitor':'$init'(This),
     init_fields(This),
-        put({This, playerInputId}, PlayerInputId).
+        erlang:put({This, playerInputId}, PlayerInputId).
 
 process(This, AllbinaryLayerManager, AnalogLocationInputProcessor) ->
-        AnalogLocationInput = (fun(Target_N65823) -> (get({Target_N65823, '$class'})):getInstanceForPlayer(Target_N65823, get({This, playerInputId})) end)('AnalogLocationInputFactory':getInstance()),
-        (get({AnalogLocationInputProcessor, '$class'})):process(AnalogLocationInputProcessor, AllbinaryLayerManager, AnalogLocationInput).
+        AnalogLocationInput = (fun(Target_N65823) -> (erlang:get({Target_N65823, '$class'})):getInstanceForPlayer(Target_N65823, erlang:get({This, playerInputId})) end)('AnalogLocationInputFactory':getInstance()),
+        (erlang:get({AnalogLocationInputProcessor, '$class'})):process(AnalogLocationInputProcessor, AllbinaryLayerManager, AnalogLocationInput).
 

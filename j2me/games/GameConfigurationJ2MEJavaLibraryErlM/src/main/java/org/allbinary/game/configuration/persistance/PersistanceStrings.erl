@@ -18,27 +18,27 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PersistanceStrings':new()),
+    erlang:put({?MODULE, instance}, 'PersistanceStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'SAVING'}, "Saving: "),
-    put({This, 'NUMBER_OF_RECORDS'}, "Number of records: "),
-    put({This, 'LOADING_ID'}, "Loading data with id: "),
-    put({This, 'LOAD_ALL'}, "loadAll"),
-    put({This, 'DELETING_WITH_ID'}, "Deleting data with id: "),
-    put({This, 'CLOSING_RECORDSTORE'}, "Closing RecordStore"),
-    put({This, 'NOT_SAVING'}, "Not Saving: "),
-    put({This, 'ERROR_LOADING'}, "Error Loading gameActionInput: "),
-    put({This, 'ERROR_LOADING_ID'}, "Error Loading id: "),
-    put({This, 'ID'}, " id: "),
-    put({This, 'GAME_ACTION_INPUT'}, " GameActionInput: "),
+    erlang:put({This, 'SAVING'}, "Saving: "),
+    erlang:put({This, 'NUMBER_OF_RECORDS'}, "Number of records: "),
+    erlang:put({This, 'LOADING_ID'}, "Loading data with id: "),
+    erlang:put({This, 'LOAD_ALL'}, "loadAll"),
+    erlang:put({This, 'DELETING_WITH_ID'}, "Deleting data with id: "),
+    erlang:put({This, 'CLOSING_RECORDSTORE'}, "Closing RecordStore"),
+    erlang:put({This, 'NOT_SAVING'}, "Not Saving: "),
+    erlang:put({This, 'ERROR_LOADING'}, "Error Loading gameActionInput: "),
+    erlang:put({This, 'ERROR_LOADING_ID'}, "Error Loading id: "),
+    erlang:put({This, 'ID'}, " id: "),
+    erlang:put({This, 'GAME_ACTION_INPUT'}, " GameActionInput: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,5 +47,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PersistanceStrings', instance)).
+        erlang:get(allbinary_java:static_key('PersistanceStrings', instance)).
 

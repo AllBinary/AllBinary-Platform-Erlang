@@ -47,16 +47,16 @@
     apply('HighScores', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, hashTable}, (fun(Target_N66287) -> (get({Target_N66287, '$class'})):createHashtable(Target_N66287) end)('StdUtil':getInstance())),
+    erlang:put({?MODULE, hashTable}, (fun(Target_N66287) -> (erlang:get({Target_N66287, '$class'})):createHashtable(Target_N66287) end)('StdUtil':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, platformRecordIdUtil}, 'PlatformRecordIdUtil':getInstance()),
-    put({This, tsUtil}, 'TsUtil':getInstance()),
-    put({This, 'RECORD_ID'}, "_HS"),
-    put({This, 'MAXHIGHSCORES'}, 100),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, platformRecordIdUtil}, 'PlatformRecordIdUtil':getInstance()),
+    erlang:put({This, tsUtil}, 'TsUtil':getInstance()),
+    erlang:put({This, 'RECORD_ID'}, "_HS"),
+    erlang:put({This, 'MAXHIGHSCORES'}, 100),
     allbinary_java:init_field(This, gameInfo, undefined),
     allbinary_java:init_field(This, abeClientInformation, undefined),
     allbinary_java:init_field(This, recordComparatorInterface, undefined),
@@ -66,25 +66,25 @@ init_fields(This) ->
 new(AbeClientInformation, GameInfo, Name, Heading, ColumnTwoHeading, RecordComparatorInterface) when (is_list(Name) orelse Name =:= undefined), (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, GameInfo, Name, Heading, ColumnTwoHeading, RecordComparatorInterface),
     This.
 
 '$init'(This, AbeClientInformation, GameInfo, Name, Heading, ColumnTwoHeading, RecordComparatorInterface) when (is_list(Name) orelse Name =:= undefined), (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined) ->
         'HighScores':'$init'(This, Name, Heading, ColumnTwoHeading),
         init_fields(This),
-        put({This, abeClientInformation}, AbeClientInformation),
-        put({This, gameInfo}, GameInfo),
-        put({This, recordComparatorInterface}, RecordComparatorInterface),
-        (get({This, '$class'})):load(This).
+        erlang:put({This, abeClientInformation}, AbeClientInformation),
+        erlang:put({This, gameInfo}, GameInfo),
+        erlang:put({This, recordComparatorInterface}, RecordComparatorInterface),
+        (erlang:get({This, '$class'})):load(This).
 
 getInstance(AbeClientInformation, GameInfo, HighScoreName, Heading, ColumnTwoHeading, RecordComparatorInterface) when (is_list(HighScoreName) orelse HighScoreName =:= undefined), (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined) ->
         try
-        HighScoresCanBeNull = (fun(Target_N67061) -> (get({Target_N67061, '$class'})):get(Target_N67061, HighScoreName) end)(get(allbinary_java:static_key('RecordStoreHighScores', hashTable))),
+        HighScoresCanBeNull = (fun(Target_N67061) -> (erlang:get({Target_N67061, '$class'})):get(Target_N67061, HighScoreName) end)(erlang:get(allbinary_java:static_key('RecordStoreHighScores', hashTable))),
         case (HighScoresCanBeNull =:= undefined) of
             true ->
             HighScores = 'RecordStoreHighScores':new(AbeClientInformation, GameInfo, HighScoreName, Heading, ColumnTwoHeading, RecordComparatorInterface),
-            (fun(Target_N67248) -> (get({Target_N67248, '$class'})):put(Target_N67248, (get({HighScores, '$class'})):getName(HighScores), HighScores) end)(get(allbinary_java:static_key('RecordStoreHighScores', hashTable))),
+            (fun(Target_N67248) -> (erlang:get({Target_N67248, '$class'})):put(Target_N67248, (erlang:get({HighScores, '$class'})):getName(HighScores), HighScores) end)(erlang:get(allbinary_java:static_key('RecordStoreHighScores', hashTable))),
             throw({'$return', HighScores});
             false -> ok
         end,
@@ -94,122 +94,122 @@ getInstance(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
     'HighScores':getInstance(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 getRecordId(This, AbeClientInformation) ->
-        (get({get({This, platformRecordIdUtil}), '$class'})):getRecordId(get({This, platformRecordIdUtil}), AbeClientInformation, (fun(Target_N67555) -> (get({Target_N67555, '$class'})):toString(Target_N67555) end)((fun(Target_N67562) -> (get({Target_N67562, '$class'})):append(Target_N67562, get({This, 'RECORD_ID'})) end)((fun(Target_N67569) -> (get({Target_N67569, '$class'})):append(Target_N67569, (get({This, '$class'})):getName(This)) end)((fun(Target_N67576) -> (get({Target_N67576, '$class'})):append(Target_N67576, get({'CommonSeps':getInstance(), 'UNDERSCORE'})) end)('StringMaker':new()))))).
+        (fun(Target_N67527) -> (erlang:get({Target_N67527, '$class'})):getRecordId(Target_N67527, AbeClientInformation, (fun(Target_N67555) -> (erlang:get({Target_N67555, '$class'})):toString(Target_N67555) end)((fun(Target_N67562) -> (erlang:get({Target_N67562, '$class'})):append(Target_N67562, erlang:get({This, 'RECORD_ID'})) end)((fun(Target_N67569) -> (erlang:get({Target_N67569, '$class'})):append(Target_N67569, (erlang:get({This, '$class'})):getName(This)) end)((fun(Target_N67576) -> (erlang:get({Target_N67576, '$class'})):append(Target_N67576, erlang:get({'CommonSeps':getInstance(), 'UNDERSCORE'})) end)('StringMaker':new()))))) end)(erlang:get({This, platformRecordIdUtil})).
 
 addHighScore(This, NewHighScore) ->
-        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
+        erlang:put({local, ?MODULE, 'N67706', recordStore}, erlang:get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68008) -> (get({Target_N68008, '$class'})):toString(Target_N68008) end)((fun(Target_N68015) -> (get({Target_N68015, '$class'})):appendlong(Target_N68015, trunc((get({NewHighScore, '$class'})):getScore(NewHighScore))) end)((fun(Target_N68022) -> (get({Target_N68022, '$class'})):append(Target_N68022, "Adding HighScore: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'ADD'})),
-            case (get({This, '$class'})):isTooManyHighScores(This) of
+            (fun(Target_N67988) -> (erlang:get({Target_N67988, '$class'})):putF(Target_N67988, (fun(Target_N68008) -> (erlang:get({Target_N68008, '$class'})):toString(Target_N68008) end)((fun(Target_N68015) -> (erlang:get({Target_N68015, '$class'})):appendlong(Target_N68015, trunc((erlang:get({NewHighScore, '$class'})):getScore(NewHighScore))) end)((fun(Target_N68022) -> (erlang:get({Target_N68022, '$class'})):append(Target_N68022, "Adding HighScore: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'ADD'})) end)(erlang:get({This, logUtil})),
+            case (erlang:get({This, '$class'})):isTooManyHighScores(This) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Removing Lowest Score", This, get({get({This, commonStrings}), 'ADD'})),
-                (get({This, '$class'})):removeLowestHighScore(This);
+                (fun(Target_N68117) -> (erlang:get({Target_N68117, '$class'})):putF(Target_N68117, "Removing Lowest Score", This, erlang:get({erlang:get({This, commonStrings}), 'ADD'})) end)(erlang:get({This, logUtil})),
+                (erlang:get({This, '$class'})):removeLowestHighScore(This);
                 false -> ok
             end,
-            put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, get({This, abeClientInformation})), true)),
-            HighScoreBytes = (get({NewHighScore, '$class'})):getAsBytes(NewHighScore),
-            RecordId = (get({get({local, recordStore}), '$class'})):addRecord(get({local, recordStore}), HighScoreBytes, 0, array:size(HighScoreBytes)),
-            (get({This, '$class'})):load(This)
+            erlang:put({local, ?MODULE, 'N67706', recordStore}, 'RecordStore':openRecordStore((erlang:get({This, '$class'})):getRecordId(This, erlang:get({This, abeClientInformation})), true)),
+            HighScoreBytes = (erlang:get({NewHighScore, '$class'})):getAsBytes(NewHighScore),
+            RecordId = (fun(Target_N68322) -> (erlang:get({Target_N68322, '$class'})):addRecord(Target_N68322, HighScoreBytes, 0, array:size(HighScoreBytes)) end)(erlang:get({local, ?MODULE, 'N67706', recordStore})),
+            (erlang:get({This, '$class'})):load(This)
         catch _:E_N68404 when E_N68404 =/= '$break', E_N68404 =/= '$continue', (not is_tuple(E_N68404) orelse element(1, E_N68404) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'ADD'}), E_N68404)
+            (fun(Target_N68415) -> (erlang:get({Target_N68415, '$class'})):put(Target_N68415, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'ADD'}), E_N68404) end)(erlang:get({This, logUtil}))
         after
             try
-                case (get({local, recordStore}) =/= undefined) of
+                case (erlang:get({local, ?MODULE, 'N67706', recordStore}) =/= undefined) of
                     true ->
-                    'PreLogUtil':put("Closing RecordStore", This, get({get({This, commonStrings}), 'ADD'})),
-                    (get({get({local, recordStore}), '$class'})):closeRecordStore(get({local, recordStore}));
+                    'PreLogUtil':put("Closing RecordStore", This, erlang:get({erlang:get({This, commonStrings}), 'ADD'})),
+                    (fun(Target_N67849) -> (erlang:get({Target_N67849, '$class'})):closeRecordStore(Target_N67849) end)(erlang:get({local, ?MODULE, 'N67706', recordStore}));
                     false -> ok
                 end
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'ADD'}), E)
+                (fun(Target_N67884) -> (erlang:get({Target_N67884, '$class'})):put(Target_N67884, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'ADD'}), E) end)(erlang:get({This, logUtil}))
             end
         end.
 
 removeLowestHighScore(This) ->
-        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
+        erlang:put({local, ?MODULE, 'N68788', recordStore}, erlang:get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
-            put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, get({This, abeClientInformation})), true)),
-            RecordEnum = (get({get({local, recordStore}), '$class'})):enumerateRecords(get({local, recordStore}), get(allbinary_java:static_key('NullRecordFilter', 'NULL_RECORD_FILTER')), get(allbinary_java:static_key('NullRecordComparator', 'NULL_RECORD_COMPARATOR')), true),
-            ScoreComparator = (get({This, recordComparatorInterface})),
-            put({local, bestHighScore}, 'HighScore':new((-1), "none", get(allbinary_java:static_key('GameInfo', 'NONE')), (get({ScoreComparator, '$class'})):getBestScore(ScoreComparator))),
-            put({local, recordAsBytes}, undefined),
-            put({local, byteArrayInputStream}, undefined),
-            put({local, inputStream}, undefined),
-            (fun Loop() -> case (get({RecordEnum, '$class'})):hasNextElement(RecordEnum) of true ->
-                Id = (get({RecordEnum, '$class'})):nextRecordId(RecordEnum),
-                put({local, recordAsBytes}, (get({get({This, tsUtil}), '$class'})):getRecord(get({This, tsUtil}), get({local, recordStore}), Id)),
-                case (get({local, recordAsBytes}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N68788', recordStore}, 'RecordStore':openRecordStore((erlang:get({This, '$class'})):getRecordId(This, erlang:get({This, abeClientInformation})), true)),
+            RecordEnum = (fun(Target_N69120) -> (erlang:get({Target_N69120, '$class'})):enumerateRecords(Target_N69120, erlang:get(allbinary_java:static_key('NullRecordFilter', 'NULL_RECORD_FILTER')), erlang:get(allbinary_java:static_key('NullRecordComparator', 'NULL_RECORD_COMPARATOR')), true) end)(erlang:get({local, ?MODULE, 'N68788', recordStore})),
+            ScoreComparator = (erlang:get({This, recordComparatorInterface})),
+            erlang:put({local, ?MODULE, 'N68788', bestHighScore}, 'HighScore':new((-1), "none", erlang:get(allbinary_java:static_key('GameInfo', 'NONE')), (erlang:get({ScoreComparator, '$class'})):getBestScore(ScoreComparator))),
+            erlang:put({local, ?MODULE, 'N68788', recordAsBytes}, undefined),
+            erlang:put({local, ?MODULE, 'N68788', byteArrayInputStream}, undefined),
+            erlang:put({local, ?MODULE, 'N68788', inputStream}, undefined),
+            (fun Loop() -> case (erlang:get({RecordEnum, '$class'})):hasNextElement(RecordEnum) of true ->
+                Id = (erlang:get({RecordEnum, '$class'})):nextRecordId(RecordEnum),
+                erlang:put({local, ?MODULE, 'N68788', recordAsBytes}, (fun(Target_N69490) -> (erlang:get({Target_N69490, '$class'})):getRecord(Target_N69490, erlang:get({local, ?MODULE, 'N68788', recordStore}), Id) end)(erlang:get({This, tsUtil}))),
+                case (erlang:get({local, ?MODULE, 'N68788', recordAsBytes}) =/= undefined) of
                     true ->
-                    put({local, byteArrayInputStream}, 'ByteArrayInputStream':new(get({local, recordAsBytes}))),
-                    put({local, inputStream}, 'DataInputStream':new(get({local, byteArrayInputStream}))),
-                    Name = (get({get({local, inputStream}), '$class'})):readUTF(get({local, inputStream})),
-                    NextScore = (get({get({local, inputStream}), '$class'})):readLong(get({local, inputStream})),
-                    NextCurrentHighScore = 'HighScore':new(Id, Name, get(allbinary_java:static_key('GameInfo', 'NONE')), NextScore),
-                    case ((get({get({This, recordComparatorInterface}), '$class'})):compare(get({This, recordComparatorInterface}), (get({NextCurrentHighScore, '$class'})):getAsBytes(NextCurrentHighScore), (get({get({local, bestHighScore}), '$class'})):getAsBytes(get({local, bestHighScore}))) =:= get(allbinary_java:static_key('RecordComparator', 'FOLLOWS'))) of
+                    erlang:put({local, ?MODULE, 'N68788', byteArrayInputStream}, 'ByteArrayInputStream':new(erlang:get({local, ?MODULE, 'N68788', recordAsBytes}))),
+                    erlang:put({local, ?MODULE, 'N68788', inputStream}, 'DataInputStream':new(erlang:get({local, ?MODULE, 'N68788', byteArrayInputStream}))),
+                    Name = (fun(Target_N69652) -> (erlang:get({Target_N69652, '$class'})):readUTF(Target_N69652) end)(erlang:get({local, ?MODULE, 'N68788', inputStream})),
+                    NextScore = (fun(Target_N69702) -> (erlang:get({Target_N69702, '$class'})):readLong(Target_N69702) end)(erlang:get({local, ?MODULE, 'N68788', inputStream})),
+                    NextCurrentHighScore = 'HighScore':new(Id, Name, erlang:get(allbinary_java:static_key('GameInfo', 'NONE')), NextScore),
+                    case ((fun(Target_N69826) -> (erlang:get({Target_N69826, '$class'})):compare(Target_N69826, (erlang:get({NextCurrentHighScore, '$class'})):getAsBytes(NextCurrentHighScore), (fun(Target_N69862) -> (erlang:get({Target_N69862, '$class'})):getAsBytes(Target_N69862) end)(erlang:get({local, ?MODULE, 'N68788', bestHighScore}))) end)(erlang:get({This, recordComparatorInterface})) =:= erlang:get(allbinary_java:static_key('RecordComparator', 'FOLLOWS'))) of
                         true ->
-                        put({local, bestHighScore}, NextCurrentHighScore);
+                        erlang:put({local, ?MODULE, 'N68788', bestHighScore}, NextCurrentHighScore);
                         false -> ok
                     end;
                     false -> ok
                 end,
                 Loop();
             false -> ok end end)(),
-            case ((get({get({local, bestHighScore}), '$class'})):getId(get({local, bestHighScore})) =/= (-1)) of
+            case ((fun(Target_N69959) -> (erlang:get({Target_N69959, '$class'})):getId(Target_N69959) end)(erlang:get({local, ?MODULE, 'N68788', bestHighScore})) =/= (-1)) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70013) -> (get({Target_N70013, '$class'})):toString(Target_N70013) end)((fun(Target_N70020) -> (get({Target_N70020, '$class'})):appendlong(Target_N70020, trunc((get({get({local, bestHighScore}), '$class'})):getScore(get({local, bestHighScore})))) end)((fun(Target_N70027) -> (get({Target_N70027, '$class'})):append(Target_N70027, "Removing Lowest HighScore: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'LOAD'})),
-                (get({get({local, recordStore}), '$class'})):deleteRecord(get({local, recordStore}), (get({get({local, bestHighScore}), '$class'})):getId(get({local, bestHighScore})));
+                (fun(Target_N69993) -> (erlang:get({Target_N69993, '$class'})):putF(Target_N69993, (fun(Target_N70013) -> (erlang:get({Target_N70013, '$class'})):toString(Target_N70013) end)((fun(Target_N70020) -> (erlang:get({Target_N70020, '$class'})):appendlong(Target_N70020, trunc((fun(Target_N70056) -> (erlang:get({Target_N70056, '$class'})):getScore(Target_N70056) end)(erlang:get({local, ?MODULE, 'N68788', bestHighScore})))) end)((fun(Target_N70027) -> (erlang:get({Target_N70027, '$class'})):append(Target_N70027, "Removing Lowest HighScore: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'LOAD'})) end)(erlang:get({This, logUtil})),
+                (fun(Target_N70103) -> (erlang:get({Target_N70103, '$class'})):deleteRecord(Target_N70103, (fun(Target_N70120) -> (erlang:get({Target_N70120, '$class'})):getId(Target_N70120) end)(erlang:get({local, ?MODULE, 'N68788', bestHighScore}))) end)(erlang:get({local, ?MODULE, 'N68788', recordStore}));
                 false -> ok
             end
         catch _:E_N70146 when E_N70146 =/= '$break', E_N70146 =/= '$continue', (not is_tuple(E_N70146) orelse element(1, E_N70146) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "removeLowestHighScore", E_N70146)
+            (fun(Target_N70157) -> (erlang:get({Target_N70157, '$class'})):put(Target_N70157, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "removeLowestHighScore", E_N70146) end)(erlang:get({This, logUtil}))
         after
             try
-                case (get({local, recordStore}) =/= undefined) of
+                case (erlang:get({local, ?MODULE, 'N68788', recordStore}) =/= undefined) of
                     true ->
                     'PreLogUtil':put("Closing RecordStore", This, "removeLowestHighScore"),
-                    (get({get({local, recordStore}), '$class'})):closeRecordStore(get({local, recordStore}));
+                    (fun(Target_N68916) -> (erlang:get({Target_N68916, '$class'})):closeRecordStore(Target_N68916) end)(erlang:get({local, ?MODULE, 'N68788', recordStore}));
                     false -> ok
                 end
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "removeLowestHighScore", E)
+                (fun(Target_N68951) -> (erlang:get({Target_N68951, '$class'})):put(Target_N68951, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "removeLowestHighScore", E) end)(erlang:get({This, logUtil}))
             end
         end.
 
 load(This) ->
-        put({local, recordStore}, get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
+        erlang:put({local, ?MODULE, 'N70351', recordStore}, erlang:get(allbinary_java:static_key('NullRecordStore', 'NULL_RECORD_STORE'))),
         try
-            put({local, recordStore}, 'RecordStore':openRecordStore((get({This, '$class'})):getRecordId(This, get({This, abeClientInformation})), true)),
-            (get({This, '$class'})):setList(This, 'BasicArrayListD':new()),
-            RecordEnum = (get({get({local, recordStore}), '$class'})):enumerateRecords(get({local, recordStore}), get(allbinary_java:static_key('NullRecordFilter', 'NULL_RECORD_FILTER')), get(allbinary_java:static_key('NullRecordComparator', 'NULL_RECORD_COMPARATOR')), true),
-            put({local, recordAsBytes}, undefined),
-            put({local, byteArrayInputStream}, undefined),
-            put({local, inputStream}, undefined),
-            (fun Loop() -> case (get({RecordEnum, '$class'})):hasNextElement(RecordEnum) of true ->
-                Id = (get({RecordEnum, '$class'})):nextRecordId(RecordEnum),
-                put({local, recordAsBytes}, (get({get({This, tsUtil}), '$class'})):getRecord(get({This, tsUtil}), get({local, recordStore}), Id)),
-                case (get({local, recordAsBytes}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N70351', recordStore}, 'RecordStore':openRecordStore((erlang:get({This, '$class'})):getRecordId(This, erlang:get({This, abeClientInformation})), true)),
+            (erlang:get({This, '$class'})):setList(This, 'BasicArrayListD':new()),
+            RecordEnum = (fun(Target_N70747) -> (erlang:get({Target_N70747, '$class'})):enumerateRecords(Target_N70747, erlang:get(allbinary_java:static_key('NullRecordFilter', 'NULL_RECORD_FILTER')), erlang:get(allbinary_java:static_key('NullRecordComparator', 'NULL_RECORD_COMPARATOR')), true) end)(erlang:get({local, ?MODULE, 'N70351', recordStore})),
+            erlang:put({local, ?MODULE, 'N70351', recordAsBytes}, undefined),
+            erlang:put({local, ?MODULE, 'N70351', byteArrayInputStream}, undefined),
+            erlang:put({local, ?MODULE, 'N70351', inputStream}, undefined),
+            (fun Loop() -> case (erlang:get({RecordEnum, '$class'})):hasNextElement(RecordEnum) of true ->
+                Id = (erlang:get({RecordEnum, '$class'})):nextRecordId(RecordEnum),
+                erlang:put({local, ?MODULE, 'N70351', recordAsBytes}, (fun(Target_N70973) -> (erlang:get({Target_N70973, '$class'})):getRecord(Target_N70973, erlang:get({local, ?MODULE, 'N70351', recordStore}), Id) end)(erlang:get({This, tsUtil}))),
+                case (erlang:get({local, ?MODULE, 'N70351', recordAsBytes}) =/= undefined) of
                     true ->
-                    put({local, byteArrayInputStream}, 'ByteArrayInputStream':new(get({local, recordAsBytes}))),
-                    put({local, inputStream}, 'DataInputStream':new(get({local, byteArrayInputStream}))),
+                    erlang:put({local, ?MODULE, 'N70351', byteArrayInputStream}, 'ByteArrayInputStream':new(erlang:get({local, ?MODULE, 'N70351', recordAsBytes}))),
+                    erlang:put({local, ?MODULE, 'N70351', inputStream}, 'DataInputStream':new(erlang:get({local, ?MODULE, 'N70351', byteArrayInputStream}))),
                     try
-                        Name = (get({get({local, inputStream}), '$class'})):readUTF(get({local, inputStream})),
-                        Score = (get({get({local, inputStream}), '$class'})):readLong(get({local, inputStream})),
-                        NewHighScore = 'HighScore':new(Id, Name, get(allbinary_java:static_key('GameInfo', 'NONE')), Score),
-                        List = (get({This, '$class'})):getList(This),
-                        Size = (get({List, '$class'})):size(List),
-                        put({local, lastIndex}, Size),
+                        Name = (fun(Target_N71147) -> (erlang:get({Target_N71147, '$class'})):readUTF(Target_N71147) end)(erlang:get({local, ?MODULE, 'N70351', inputStream})),
+                        Score = (fun(Target_N71197) -> (erlang:get({Target_N71197, '$class'})):readLong(Target_N71197) end)(erlang:get({local, ?MODULE, 'N70351', inputStream})),
+                        NewHighScore = 'HighScore':new(Id, Name, erlang:get(allbinary_java:static_key('GameInfo', 'NONE')), Score),
+                        List = (erlang:get({This, '$class'})):getList(This),
+                        Size = (erlang:get({List, '$class'})):size(List),
+                        erlang:put({local, ?MODULE, 'N70351', lastIndex}, Size),
                         try lists:foreach(fun(Index) ->
-                            HighScore = array:get(Index, get({List, objectArray})),
-                            case ((get({get({This, recordComparatorInterface}), '$class'})):compare(get({This, recordComparatorInterface}), (get({NewHighScore, '$class'})):getAsBytes(NewHighScore), (get({HighScore, '$class'})):getAsBytes(HighScore)) =:= get(allbinary_java:static_key('RecordComparator', 'PRECEDES'))) of
+                            HighScore = array:get(Index, erlang:get({List, objectArray})),
+                            case ((fun(Target_N71522) -> (erlang:get({Target_N71522, '$class'})):compare(Target_N71522, (erlang:get({NewHighScore, '$class'})):getAsBytes(NewHighScore), (erlang:get({HighScore, '$class'})):getAsBytes(HighScore)) end)(erlang:get({This, recordComparatorInterface})) =:= erlang:get(allbinary_java:static_key('RecordComparator', 'PRECEDES'))) of
                                 true ->
-                                put({local, lastIndex}, Index),
+                                erlang:put({local, ?MODULE, 'N70351', lastIndex}, Index),
                                 throw('$break');
                                 false -> ok
                             end
                         end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
-                        (get({List, '$class'})):addAt(List, get({local, lastIndex}), NewHighScore)
+                        (erlang:get({List, '$class'})):addAt(List, erlang:get({local, ?MODULE, 'N70351', lastIndex}), NewHighScore)
                     catch _:E_N71746 when E_N71746 =/= '$break', E_N71746 =/= '$continue', (not is_tuple(E_N71746) orelse element(1, E_N71746) =/= '$return') ->
-                        (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "EOF", This, get({get({This, commonStrings}), 'LOAD'}), E_N71746),
+                        (fun(Target_N71757) -> (erlang:get({Target_N71757, '$class'})):put(Target_N71757, "EOF", This, erlang:get({erlang:get({This, commonStrings}), 'LOAD'}), E_N71746) end)(erlang:get({This, logUtil})),
                         erlang:error(E_N71746)
                     end;
                     false -> ok
@@ -217,27 +217,27 @@ load(This) ->
                 Loop();
             false -> ok end end)()
         catch _:E_N71878 when E_N71878 =/= '$break', E_N71878 =/= '$continue', (not is_tuple(E_N71878) orelse element(1, E_N71878) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "No High Scores", This, get({get({This, commonStrings}), 'LOAD'}), E_N71878)
+            (fun(Target_N71889) -> (erlang:get({Target_N71889, '$class'})):put(Target_N71889, "No High Scores", This, erlang:get({erlang:get({This, commonStrings}), 'LOAD'}), E_N71878) end)(erlang:get({This, logUtil}))
         after
             try
-                case (get({local, recordStore}) =/= undefined) of
+                case (erlang:get({local, ?MODULE, 'N70351', recordStore}) =/= undefined) of
                     true ->
-                    'PreLogUtil':put("Closing RecordStore", This, get({get({This, commonStrings}), 'LOAD'})),
-                    (get({get({local, recordStore}), '$class'})):closeRecordStore(get({local, recordStore}));
+                    'PreLogUtil':put("Closing RecordStore", This, erlang:get({erlang:get({This, commonStrings}), 'LOAD'})),
+                    (fun(Target_N70494) -> (erlang:get({Target_N70494, '$class'})):closeRecordStore(Target_N70494) end)(erlang:get({local, ?MODULE, 'N70351', recordStore}));
                     false -> ok
                 end
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'LOAD'}), E)
+                (fun(Target_N70529) -> (erlang:get({Target_N70529, '$class'})):put(Target_N70529, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'LOAD'}), E) end)(erlang:get({This, logUtil}))
             end
         end.
 
 isTooManyHighScores(This) ->
         try
-        case (((get({This, '$class'})):getList(This) =/= undefined) andalso ((fun(Target_N72346) -> (get({Target_N72346, '$class'})):size(Target_N72346) end)((get({This, '$class'})):getList(This)) < get({This, 'MAXHIGHSCORES'}))) of
+        case (((erlang:get({This, '$class'})):getList(This) =/= undefined) andalso ((fun(Target_N72346) -> (erlang:get({Target_N72346, '$class'})):size(Target_N72346) end)((erlang:get({This, '$class'})):getList(This)) < erlang:get({This, 'MAXHIGHSCORES'}))) of
             true ->
             throw({'$return', false});
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N72406) -> (get({Target_N72406, '$class'})):toString(Target_N72406) end)((fun(Target_N72413) -> (get({Target_N72413, '$class'})):appendint(Target_N72413, get({This, 'MAXHIGHSCORES'})) end)((fun(Target_N72420) -> (get({Target_N72420, '$class'})):append(Target_N72420, "HighScores RecordStore Max Reached: ") end)('StringMaker':new()))), This, "isTooManyHighScores"),
+            (fun(Target_N72386) -> (erlang:get({Target_N72386, '$class'})):putF(Target_N72386, (fun(Target_N72406) -> (erlang:get({Target_N72406, '$class'})):toString(Target_N72406) end)((fun(Target_N72413) -> (erlang:get({Target_N72413, '$class'})):appendint(Target_N72413, erlang:get({This, 'MAXHIGHSCORES'})) end)((fun(Target_N72420) -> (erlang:get({Target_N72420, '$class'})):append(Target_N72420, "HighScores RecordStore Max Reached: ") end)('StringMaker':new()))), This, "isTooManyHighScores") end)(erlang:get({This, logUtil})),
             throw({'$return', true})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -246,40 +246,40 @@ isTooManyHighScores(This) ->
 isBestScore(This, NewHighScore) ->
         try
         try
-            case (not (get({This, '$class'})):isTooManyHighScores(This)) of
+            case (not (erlang:get({This, '$class'})):isTooManyHighScores(This)) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Slot Available for a High Score", This, "isBestScore"),
+                (fun(Target_N72949) -> (erlang:get({Target_N72949, '$class'})):putF(Target_N72949, "Slot Available for a High Score", This, "isBestScore") end)(erlang:get({This, logUtil})),
                 throw({'$return', true});
                 false ->
-                List = (get({This, '$class'})):getList(This),
-                Size = (get({List, '$class'})):size(List),
+                List = (erlang:get({This, '$class'})):getList(This),
+                Size = (erlang:get({List, '$class'})):size(List),
                 lists:foreach(fun(Index) ->
-                    HighScore = array:get(Index, get({List, objectArray})),
-                    case ((get({get({This, recordComparatorInterface}), '$class'})):compare(get({This, recordComparatorInterface}), (get({NewHighScore, '$class'})):getAsBytes(NewHighScore), (get({HighScore, '$class'})):getAsBytes(HighScore)) =:= get(allbinary_java:static_key('RecordComparator', 'FOLLOWS'))) of
+                    HighScore = array:get(Index, erlang:get({List, objectArray})),
+                    case ((fun(Target_N72745) -> (erlang:get({Target_N72745, '$class'})):compare(Target_N72745, (erlang:get({NewHighScore, '$class'})):getAsBytes(NewHighScore), (erlang:get({HighScore, '$class'})):getAsBytes(HighScore)) end)(erlang:get({This, recordComparatorInterface})) =:= erlang:get(allbinary_java:static_key('RecordComparator', 'FOLLOWS'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Obtained a High Score", This, "isBestScore"),
+                        (fun(Target_N72828) -> (erlang:get({Target_N72828, '$class'})):putF(Target_N72828, "Obtained a High Score", This, "isBestScore") end)(erlang:get({This, logUtil})),
                         throw({'$return', true});
                         false -> ok
                     end
                 end, lists:seq(0, Size - 1))
             end,
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Not a High Score", This, "isBestScore"),
+            (fun(Target_N73001) -> (erlang:get({Target_N73001, '$class'})):putF(Target_N73001, "Not a High Score", This, "isBestScore") end)(erlang:get({This, logUtil})),
             throw({'$return', false})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'ADD'}), E),
+            (fun(Target_N73058) -> (erlang:get({Target_N73058, '$class'})):put(Target_N73058, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'ADD'}), E) end)(erlang:get({This, logUtil})),
             erlang:error(E)
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'HighScores':toString(This)),
-        List = (get({This, '$class'})):getList(This),
-        Size = (get({List, '$class'})):size(List),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'HighScores':toString(This)),
+        List = (erlang:get({This, '$class'})):getList(This),
+        Size = (erlang:get({List, '$class'})):size(List),
         lists:foreach(fun(Index) ->
-            HighScore = array:get(Index, get({List, objectArray})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({HighScore, '$class'})):getScoreString(HighScore)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'COMMA_SEP'}))
+            HighScore = array:get(Index, erlang:get({List, objectArray})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({HighScore, '$class'})):getScoreString(HighScore)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'COMMA_SEP'}))
         end, lists:seq(0, Size - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -27,9 +27,9 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, bufferedImages}, array:new(2, {default, undefined})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, bufferedImages}, array:new(2, {default, undefined})),
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, isSameHeight, false),
     allbinary_java:init_field(This, isSameWidth, false),
@@ -41,90 +41,90 @@ init_fields(This) ->
     allbinary_java:init_field(This, pixelsThatMatch, 0),
     allbinary_java:init_field(This, pixelsIgnored, 0),
     allbinary_java:init_field(This, tolerance, 0),
-    put({This, matchingPercent}, float((-1))),
+    erlang:put({This, matchingPercent}, float((-1))),
     ok.
 
 
 new(Name, BufferedImage, BufferedImage2, FrameOne, FrameTwo, Tolerance) when (is_list(Name) orelse Name =:= undefined), is_integer(Tolerance) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, BufferedImage, BufferedImage2, FrameOne, FrameTwo, Tolerance),
     This.
 
 '$init'(This, Name, BufferedImage, BufferedImage2, FrameOne, FrameTwo, Tolerance) when (is_list(Name) orelse Name =:= undefined), is_integer(Tolerance) ->
     init_fields(This),
-        put({This, name}, Name),
-        put({This, nonMatchingPixelVector}, 'BasicArrayListD':new()),
-        put({This, bufferedImages}, array:set(0, BufferedImage, get({This, bufferedImages}))),
-        put({This, bufferedImages}, array:set(1, BufferedImage2, get({This, bufferedImages}))),
-        put({This, frameOne}, FrameOne),
-        put({This, frameTwo}, FrameTwo),
-        (get({This, '$class'})):setTolerance(This, 0),
-        put({local, imageHeight}, (get({BufferedImage, '$class'})):getHeight(BufferedImage)),
-        put({local, imageWidth}, (get({BufferedImage, '$class'})):getWidth(BufferedImage)),
-        case ((get({BufferedImage, '$class'})):getHeight(BufferedImage) =/= (get({BufferedImage2, '$class'})):getHeight(BufferedImage2)) of
+        erlang:put({This, name}, Name),
+        erlang:put({This, nonMatchingPixelVector}, 'BasicArrayListD':new()),
+        erlang:put({This, bufferedImages}, array:set(0, BufferedImage, erlang:get({This, bufferedImages}))),
+        erlang:put({This, bufferedImages}, array:set(1, BufferedImage2, erlang:get({This, bufferedImages}))),
+        erlang:put({This, frameOne}, FrameOne),
+        erlang:put({This, frameTwo}, FrameTwo),
+        (erlang:get({This, '$class'})):setTolerance(This, 0),
+        erlang:put({local, ?MODULE, 'N66379', imageHeight}, (erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage)),
+        erlang:put({local, ?MODULE, 'N66379', imageWidth}, (erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage)),
+        case ((erlang:get({BufferedImage, '$class'})):getHeight(BufferedImage) =/= (erlang:get({BufferedImage2, '$class'})):getHeight(BufferedImage2)) of
             true ->
-            put({This, isSameHeight}, false),
-            case (get({local, imageHeight}) > (get({BufferedImage2, '$class'})):getHeight(BufferedImage2)) of
+            erlang:put({This, isSameHeight}, false),
+            case (erlang:get({local, ?MODULE, 'N66379', imageHeight}) > (erlang:get({BufferedImage2, '$class'})):getHeight(BufferedImage2)) of
                 true ->
-                put({local, imageHeight}, (get({BufferedImage2, '$class'})):getHeight(BufferedImage2));
+                erlang:put({local, ?MODULE, 'N66379', imageHeight}, (erlang:get({BufferedImage2, '$class'})):getHeight(BufferedImage2));
                 false -> ok
             end;
             false ->
-            put({This, isSameHeight}, true)
+            erlang:put({This, isSameHeight}, true)
         end,
-        case ((get({BufferedImage, '$class'})):getWidth(BufferedImage) =/= (get({BufferedImage2, '$class'})):getWidth(BufferedImage2)) of
+        case ((erlang:get({BufferedImage, '$class'})):getWidth(BufferedImage) =/= (erlang:get({BufferedImage2, '$class'})):getWidth(BufferedImage2)) of
             true ->
-            put({This, isSameWidth}, false),
-            case (get({local, imageWidth}) > (get({BufferedImage2, '$class'})):getWidth(BufferedImage2)) of
+            erlang:put({This, isSameWidth}, false),
+            case (erlang:get({local, ?MODULE, 'N66379', imageWidth}) > (erlang:get({BufferedImage2, '$class'})):getWidth(BufferedImage2)) of
                 true ->
-                put({local, imageWidth}, (get({BufferedImage2, '$class'})):getWidth(BufferedImage2));
+                erlang:put({local, ?MODULE, 'N66379', imageWidth}, (erlang:get({BufferedImage2, '$class'})):getWidth(BufferedImage2));
                 false -> ok
             end;
             false ->
-            put({This, isSameWidth}, true)
+            erlang:put({This, isSameWidth}, true)
         end,
-        put({This, imageWidth}, get({local, imageWidth})),
-        put({This, imageHeight}, get({local, imageHeight})),
-        case ((not get({This, isSameWidth})) orelse (not get({This, isSameHeight}))) of
+        erlang:put({This, imageWidth}, erlang:get({local, ?MODULE, 'N66379', imageWidth})),
+        erlang:put({This, imageHeight}, erlang:get({local, ?MODULE, 'N66379', imageHeight})),
+        case ((not erlang:get({This, isSameWidth})) orelse (not erlang:get({This, isSameHeight}))) of
             true ->
             ImageUtil = 'ImageUtil':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Images were not the same size? Most likely a resolution change.", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["1: ", (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["2: ", (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage2)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N67181) -> (erlang:get({Target_N67181, '$class'})):putF(Target_N67181, "Images were not the same size? Most likely a resolution change.", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N67233) -> (erlang:get({Target_N67233, '$class'})):putF(Target_N67233, allbinary_java:string_concat(["1: ", (erlang:get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N67317) -> (erlang:get({Target_N67317, '$class'})):putF(Target_N67317, allbinary_java:string_concat(["2: ", (erlang:get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage2)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 getMatchingPercent(This) ->
-        case (get({This, matchingPercent}) == float((-1))) of
+        case (erlang:get({This, matchingPercent}) == float((-1))) of
             true ->
-            put({This, matchingPercent}, (float(get({This, pixelsThatMatch})) / float(((get({This, imageWidth}) * get({This, imageHeight}))))));
+            erlang:put({This, matchingPercent}, (float(erlang:get({This, pixelsThatMatch})) / float(((erlang:get({This, imageWidth}) * erlang:get({This, imageHeight}))))));
             false -> ok
         end,
-        get({This, matchingPercent}).
+        erlang:get({This, matchingPercent}).
 
 add(This, Pixel) ->
-        (get({get({This, nonMatchingPixelVector}), '$class'})):add(get({This, nonMatchingPixelVector}), Pixel).
+        (fun(Target_N67721) -> (erlang:get({Target_N67721, '$class'})):add(Target_N67721, Pixel) end)(erlang:get({This, nonMatchingPixelVector})).
 
 getNonMatchingPixelVector(This) ->
-        get({This, nonMatchingPixelVector}).
+        erlang:get({This, nonMatchingPixelVector}).
 
 toString(This) ->
-        (fun(Target_N67845) -> (get({Target_N67845, '$class'})):toString(Target_N67845) end)((fun(Target_N67852) -> (get({Target_N67852, '$class'})):appendfloat(Target_N67852, (get({This, '$class'})):getMatchingPercent(This)) end)((fun(Target_N67859) -> (get({Target_N67859, '$class'})):append(Target_N67859, "\nMatching Percentage: ") end)((fun(Target_N67866) -> (get({Target_N67866, '$class'})):appendint(Target_N67866, get({This, pixelsIgnored})) end)((fun(Target_N67873) -> (get({Target_N67873, '$class'})):append(Target_N67873, "\nNumber Of Pixels Ignored: ") end)((fun(Target_N67880) -> (get({Target_N67880, '$class'})):appendint(Target_N67880, (fun(Target_N67990) -> (get({Target_N67990, '$class'})):size(Target_N67990) end)((get({This, '$class'})):getNonMatchingPixelVector(This))) end)((fun(Target_N67887) -> (get({Target_N67887, '$class'})):append(Target_N67887, "\nNumber Of Non-Matching Pixels: ") end)((fun(Target_N67894) -> (get({Target_N67894, '$class'})):appendint(Target_N67894, get({This, pixelsThatMatch})) end)((fun(Target_N67901) -> (get({Target_N67901, '$class'})):append(Target_N67901, " Number Of Matching Pixels: ") end)((fun(Target_N67908) -> (get({Target_N67908, '$class'})):append(Target_N67908, get({This, name})) end)((fun(Target_N67915) -> (get({Target_N67915, '$class'})):append(Target_N67915, "ImageComparisonInfo: ") end)('StringMaker':new()))))))))))).
+        (fun(Target_N67845) -> (erlang:get({Target_N67845, '$class'})):toString(Target_N67845) end)((fun(Target_N67852) -> (erlang:get({Target_N67852, '$class'})):appendfloat(Target_N67852, (erlang:get({This, '$class'})):getMatchingPercent(This)) end)((fun(Target_N67859) -> (erlang:get({Target_N67859, '$class'})):append(Target_N67859, "\nMatching Percentage: ") end)((fun(Target_N67866) -> (erlang:get({Target_N67866, '$class'})):appendint(Target_N67866, erlang:get({This, pixelsIgnored})) end)((fun(Target_N67873) -> (erlang:get({Target_N67873, '$class'})):append(Target_N67873, "\nNumber Of Pixels Ignored: ") end)((fun(Target_N67880) -> (erlang:get({Target_N67880, '$class'})):appendint(Target_N67880, (fun(Target_N67990) -> (erlang:get({Target_N67990, '$class'})):size(Target_N67990) end)((erlang:get({This, '$class'})):getNonMatchingPixelVector(This))) end)((fun(Target_N67887) -> (erlang:get({Target_N67887, '$class'})):append(Target_N67887, "\nNumber Of Non-Matching Pixels: ") end)((fun(Target_N67894) -> (erlang:get({Target_N67894, '$class'})):appendint(Target_N67894, erlang:get({This, pixelsThatMatch})) end)((fun(Target_N67901) -> (erlang:get({Target_N67901, '$class'})):append(Target_N67901, " Number Of Matching Pixels: ") end)((fun(Target_N67908) -> (erlang:get({Target_N67908, '$class'})):append(Target_N67908, erlang:get({This, name})) end)((fun(Target_N67915) -> (erlang:get({Target_N67915, '$class'})):append(Target_N67915, "ImageComparisonInfo: ") end)('StringMaker':new()))))))))))).
 
 getBufferedImages(This) ->
-        get({This, bufferedImages}).
+        erlang:get({This, bufferedImages}).
 
 getTolerance(This) ->
-        get({This, tolerance}).
+        erlang:get({This, tolerance}).
 
 setTolerance(This, Tolerance) when is_integer(Tolerance) ->
-        put({This, tolerance}, Tolerance).
+        erlang:put({This, tolerance}, Tolerance).
 
 getFrameOne(This) ->
-        get({This, frameOne}).
+        erlang:get({This, frameOne}).
 
 getFrameTwo(This) ->
-        get({This, frameTwo}).
+        erlang:get({This, frameTwo}).
 

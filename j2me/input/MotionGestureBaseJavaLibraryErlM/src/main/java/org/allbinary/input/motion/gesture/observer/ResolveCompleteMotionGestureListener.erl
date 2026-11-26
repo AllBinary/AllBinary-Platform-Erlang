@@ -29,34 +29,34 @@
 -allbinary_implements(['CompleteMotionGestureListenerInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "MotionGesture to CompleteMotionGesture Reciever", This, get({CommonStrings, 'CONSTRUCTOR'})),
-        (fun(Target_N66074) -> (get({Target_N66074, '$class'})):addListener(Target_N66074, 'GameKeyFromMotionGestureEventListener':new()) end)('CompleteMotionGestureInputEventHandler':getInstance()).
+        (fun(Target_N66025) -> (erlang:get({Target_N66025, '$class'})):putF(Target_N66025, "MotionGesture to CompleteMotionGesture Reciever", This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N66074) -> (erlang:get({Target_N66074, '$class'})):addListener(Target_N66074, 'GameKeyFromMotionGestureEventListener':new()) end)('CompleteMotionGestureInputEventHandler':getInstance()).
 
 % throws Exception
 onMotionGestureCompleted(This, List) ->
         Configuration = 'MotionGestureConfigurationFactory':getInstance(),
-        CommandActionsList = (get({Configuration, '$class'})):getAssociateCommandActionsList(Configuration),
-        Size = (get({CommandActionsList, '$class'})):size(CommandActionsList),
+        CommandActionsList = (erlang:get({Configuration, '$class'})):getAssociateCommandActionsList(Configuration),
+        Size = (erlang:get({CommandActionsList, '$class'})):size(CommandActionsList),
         try lists:foreach(fun(Index) ->
-            Association = array:get(Index, get({CommandActionsList, objectArray})),
-            case ((get({Association, '$class'})):isMotionGestureArrayEquals(Association, List) =:= true) of
+            Association = array:get(Index, erlang:get({CommandActionsList, objectArray})),
+            case ((erlang:get({Association, '$class'})):isMotionGestureArrayEquals(Association, List) =:= true) of
                 true ->
-                CompleteMotionGestureInputEvent = (get({Association, '$class'})):getCommandAction(Association),
-                (fun(Target_N66446) -> (get({Target_N66446, '$class'})):fireEvent(Target_N66446, CompleteMotionGestureInputEvent) end)('CompleteMotionGestureInputEventHandler':getInstance()),
+                CompleteMotionGestureInputEvent = (erlang:get({Association, '$class'})):getCommandAction(Association),
+                (fun(Target_N66446) -> (erlang:get({Target_N66446, '$class'})):fireEvent(Target_N66446, CompleteMotionGestureInputEvent) end)('CompleteMotionGestureInputEventHandler':getInstance()),
                 throw('$break');
                 false -> ok
             end

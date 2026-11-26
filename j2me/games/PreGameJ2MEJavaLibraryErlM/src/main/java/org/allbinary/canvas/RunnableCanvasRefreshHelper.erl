@@ -30,15 +30,15 @@ init_fields(This) ->
 new(RunnableCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RunnableCanvas),
     This.
 
 '$init'(This, RunnableCanvas) ->
     'Processor':'$init'(This),
     init_fields(This),
-        put({This, runnableCanvas}, RunnableCanvas).
+        erlang:put({This, runnableCanvas}, RunnableCanvas).
 
 process(This) ->
-        (get({get({This, runnableCanvas}), '$class'})):repaint(get({This, runnableCanvas})).
+        (fun(Target_N65734) -> (erlang:get({Target_N65734, '$class'})):repaint(Target_N65734) end)(erlang:get({This, runnableCanvas})).
 

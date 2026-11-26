@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,12 +36,12 @@ new() ->
 
 % throws Exception
 getInstance(Node) ->
-        put({local, profileActionScriptOutputInterface}, undefined),
-        case ('DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('ImageActionScriptOutputData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
+        erlang:put({local, ?MODULE, 'N65691', profileActionScriptOutputInterface}, undefined),
+        case ('DomSearchHelper':getNodeNoThrow(erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'NAME')), (erlang:get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
             true ->
-            put({local, profileActionScriptOutputInterface}, 'ImageActionScriptOutput':new(Node));
+            erlang:put({local, ?MODULE, 'N65691', profileActionScriptOutputInterface}, 'ImageActionScriptOutput':new(Node));
             false ->
             erlang:error({'Exception', "No Such ActionScript Output"})
         end,
-        get({local, profileActionScriptOutputInterface}).
+        erlang:get({local, ?MODULE, 'N65691', profileActionScriptOutputInterface}).
 

@@ -25,30 +25,30 @@ init_fields(This) ->
 new(Time) when (is_list(Time) orelse Time =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Time),
     This;
 new(Time) when is_integer(Time) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Time),
     This.
 
 '$init'(This, Time) when (is_list(Time) orelse Time =:= undefined) ->
     init_fields(This),
-        put({This, timeLong}, Time);
+        erlang:put({This, timeLong}, Time);
 '$init'(This, Time) when is_integer(Time) ->
     init_fields(This),
-        put({This, timeLong}, Time).
+        erlang:put({This, timeLong}, Time).
 
 
 getLong(This) ->
-        get({This, timeLong}).
+        erlang:get({This, timeLong}).
 
 getlong(This) ->
-        (get({get({This, timeLong}), '$class'})):longValue(get({This, timeLong})).
+        (fun(Target_N65832) -> (erlang:get({Target_N65832, '$class'})):longValue(Target_N65832) end)(erlang:get({This, timeLong})).
 
 toString(This) ->
-        (fun(Target_N65881) -> (get({Target_N65881, '$class'})):toString(Target_N65881) end)((get({This, '$class'})):getLong(This)).
+        (fun(Target_N65881) -> (erlang:get({Target_N65881, '$class'})):toString(Target_N65881) end)((erlang:get({This, '$class'})):getLong(This)).
 

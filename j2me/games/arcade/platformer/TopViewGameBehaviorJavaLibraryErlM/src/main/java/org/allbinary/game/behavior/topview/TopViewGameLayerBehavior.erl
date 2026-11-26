@@ -26,71 +26,71 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, maxGravityActionIndex, 0),
-    put({This, isJumpAction}, true),
-    put({This, isJumpOver}, false),
-    put({This, isFallingWithoutJumpAttempt}, false),
-    put({This, gravityActionIndex}, 0),
+    erlang:put({This, isJumpAction}, true),
+    erlang:put({This, isJumpOver}, false),
+    erlang:put({This, isFallingWithoutJumpAttempt}, false),
+    erlang:put({This, gravityActionIndex}, 0),
     ok.
 
 
 new(MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MaxGravityActionIndex),
     This.
 
 '$init'(This, MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
     'GameLayerBehavior':'$init'(This),
     init_fields(This),
-        put({This, maxGravityActionIndex}, MaxGravityActionIndex).
+        erlang:put({This, maxGravityActionIndex}, MaxGravityActionIndex).
 
 gravity(This) ->
-        case (get({This, gravityActionIndex}) =:= 0) of
+        case (erlang:get({This, gravityActionIndex}) =:= 0) of
             true ->
-            put({This, gravityActionIndex}, get({This, gravityActionIndex}) + 1),
-            put({This, isFallingWithoutJumpAttempt}, true);
+            erlang:put({This, gravityActionIndex}, erlang:get({This, gravityActionIndex}) + 1),
+            erlang:put({This, isFallingWithoutJumpAttempt}, true);
             false -> ok
         end.
 
 land(This, VelocityProperties) ->
-        (fun(Target_N66050) -> (get({Target_N66050, '$class'})):setint(Target_N66050, 0) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)),
-        (get({This, '$class'})):landReset(This).
+        (fun(Target_N66050) -> (erlang:get({Target_N66050, '$class'})):setint(Target_N66050, 0) end)((erlang:get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)),
+        (erlang:get({This, '$class'})):landReset(This).
 
 landReset(This) ->
-        put({This, gravityActionIndex}, 0),
-        put({This, isFallingWithoutJumpAttempt}, false),
-        put({This, isJumpAction}, true),
-        put({This, isJumpOver}, false).
+        erlang:put({This, gravityActionIndex}, 0),
+        erlang:put({This, isFallingWithoutJumpAttempt}, false),
+        erlang:put({This, isJumpAction}, true),
+        erlang:put({This, isJumpOver}, false).
 
 up(This, VelocityProperties, Acceleration, JumpBehavior, AccelerationMultiplier) when is_integer(AccelerationMultiplier) ->
-        case (not get({This, isJumpOver})) of
+        case (not erlang:get({This, isJumpOver})) of
             true ->
-            case (get({This, gravityActionIndex}) < get({This, maxGravityActionIndex})) of
+            case (erlang:get({This, gravityActionIndex}) < erlang:get({This, maxGravityActionIndex})) of
                 true ->
-                Acceleration2 = ((-(get({Acceleration, '$class'})):getForward(Acceleration)) * AccelerationMultiplier),
-                (fun(Target_N66406) -> (get({Target_N66406, '$class'})):addint(Target_N66406, Acceleration2) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)),
-                (get({VelocityProperties, '$class'})):limitXYToForwardAndReverseMaxVelocity(VelocityProperties),
-                put({This, gravityActionIndex}, get({This, gravityActionIndex}) + 1);
+                Acceleration2 = ((-(erlang:get({Acceleration, '$class'})):getForward(Acceleration)) * AccelerationMultiplier),
+                (fun(Target_N66406) -> (erlang:get({Target_N66406, '$class'})):addint(Target_N66406, Acceleration2) end)((erlang:get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)),
+                (erlang:get({VelocityProperties, '$class'})):limitXYToForwardAndReverseMaxVelocity(VelocityProperties),
+                erlang:put({This, gravityActionIndex}, erlang:get({This, gravityActionIndex}) + 1);
                 false ->
                 ok
             end;
             false ->
             ok
         end,
-        case get({This, isJumpAction}) of
+        case erlang:get({This, isJumpAction}) of
             true ->
-            (get({JumpBehavior, '$class'})):process(JumpBehavior),
-            put({This, isJumpAction}, false);
+            (erlang:get({JumpBehavior, '$class'})):process(JumpBehavior),
+            erlang:put({This, isJumpAction}, false);
             false -> ok
         end;
 up(This, Argument1, Argument2, Argument3, Argument4) ->
     'GameLayerBehavior':up(This, Argument1, Argument2, Argument3, Argument4).
 
 inputFrames(This, VelocityProperties) ->
-        case ((get({This, gravityActionIndex}) > 0) andalso ((fun(Target_N66721) -> (get({Target_N66721, '$class'})):getUnscaled(Target_N66721) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)) > 0)) of
+        case ((erlang:get({This, gravityActionIndex}) > 0) andalso ((fun(Target_N66721) -> (erlang:get({Target_N66721, '$class'})):getUnscaled(Target_N66721) end)((erlang:get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)) > 0)) of
             true ->
-            put({This, isJumpOver}, true);
+            erlang:put({This, isJumpOver}, true);
             false -> ok
         end.
 

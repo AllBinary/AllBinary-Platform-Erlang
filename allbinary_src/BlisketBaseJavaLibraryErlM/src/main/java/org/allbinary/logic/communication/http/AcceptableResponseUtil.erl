@@ -22,19 +22,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AcceptableResponseUtil':new()),
-        (fun(Target_N65799) -> (get({Target_N65799, '$class'})):hashCode(Target_N65799, get({'AcceptableResponseFactory':getInstance(), 'HTML'})) end)('TsUtil':getInstance()),
+    erlang:put({?MODULE, instance}, 'AcceptableResponseUtil':new()),
+        (fun(Target_N65799) -> (erlang:get({Target_N65799, '$class'})):hashCode(Target_N65799, erlang:get({'AcceptableResponseFactory':getInstance(), 'HTML'})) end)('TsUtil':getInstance()),
     ok.
 
 init_fields(This) ->
-    put({This, candidateVector}, 'BasicArrayListD':new()),
-    put({This, tagNameVector}, 'BasicArrayListD':new()),
+    erlang:put({This, candidateVector}, 'BasicArrayListD':new()),
+    erlang:put({This, tagNameVector}, 'BasicArrayListD':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,14 +43,14 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AcceptableResponseUtil', instance)).
+        erlang:get(allbinary_java:static_key('AcceptableResponseUtil', instance)).
 
 get(This, Index) when is_integer(Index) ->
-        (get({get({This, candidateVector}), '$class'})):get(get({This, candidateVector}), Index).
+        (fun(Target_N65960) -> (erlang:get({Target_N65960, '$class'})):get(Target_N65960, Index) end)(erlang:get({This, candidateVector})).
 
 getTagName(This, Index) when is_integer(Index) ->
-        (get({get({This, tagNameVector}), '$class'})):get(get({This, tagNameVector}), Index).
+        (fun(Target_N66052) -> (erlang:get({Target_N66052, '$class'})):get(Target_N66052, Index) end)(erlang:get({This, tagNameVector})).
 
 size(This) ->
-        (get({get({This, candidateVector}), '$class'})):size(get({This, candidateVector})).
+        (fun(Target_N66141) -> (erlang:get({Target_N66141, '$class'})):size(Target_N66141) end)(erlang:get({This, candidateVector})).
 

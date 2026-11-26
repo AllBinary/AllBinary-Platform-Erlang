@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,38 +47,38 @@ encode(Value) when (is_tuple(Value) orelse Value =:= undefined) ->
             Array = Value,
             StringBuffer = 'StringMaker':new(),
             lists:foreach(fun(Index) ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65996) -> (get({Target_N65996, '$class'})):toString(Target_N65996) end)(array:get(Index, Array))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65996) -> (erlang:get({Target_N65996, '$class'})):toString(Target_N65996) end)(array:get(Index, Array))),
                 case (Index < (array:size(Array) - 1)) of
                     true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'}));
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'}));
                     false -> ok
                 end
             end, lists:seq(0, array:size(Array) - 1)),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), "DatabaseEncoder", "decode", E),
-            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+            'PreLogUtil':putOE(erlang:get({CommonStrings, 'EXCEPTION'}), "DatabaseEncoder", "decode", E),
+            throw({'$return', erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 decode(Value) when (is_list(Value) orelse Value =:= undefined) ->
         try
         try
-            Tokenizer = 'Tokenizer':new(get({'CommonSeps':getInstance(), 'SPACE'})),
-            Vector = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, Value, 'BasicArrayListD':new()),
-            Size = (get({Vector, '$class'})):size(Vector),
-            Decode = array:new(Size, {default, 0}),
-            put({local, byteOfData}, undefined),
+            Tokenizer = 'Tokenizer':new(erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+            Vector = (erlang:get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, Value, 'BasicArrayListD':new()),
+            Size = (erlang:get({Vector, '$class'})):size(Vector),
+            erlang:put({local, ?MODULE, 'N66454', decode}, array:new(Size, {default, 0})),
+            erlang:put({local, ?MODULE, 'N66454', byteOfData}, undefined),
             lists:foreach(fun(Index) ->
-                put({local, byteOfData}, array:get(Index, get({Vector, objectArray}))),
-                array:set(Index, 'Byte':parseByte(get({local, byteOfData})), Decode)
+                erlang:put({local, ?MODULE, 'N66454', byteOfData}, array:get(Index, erlang:get({Vector, objectArray}))),
+                erlang:put({local, ?MODULE, 'N66454', decode}, array:set(Index, 'Byte':parseByte(erlang:get({local, ?MODULE, 'N66454', byteOfData})), erlang:get({local, ?MODULE, 'N66454', decode})))
             end, lists:seq(0, Size - 1)),
-            throw({'$return', Decode})
+            throw({'$return', erlang:get({local, ?MODULE, 'N66454', decode})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putSE(get({CommonStrings, 'EXCEPTION'}), "DatabaseEncoder", "decode", E),
-            throw({'$return', get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
+            'PreLogUtil':putSE(erlang:get({CommonStrings, 'EXCEPTION'}), "DatabaseEncoder", "decode", E),
+            throw({'$return', erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,17 +45,17 @@ new() ->
 % throws Exception
 process(This) ->
         SensorFeatureFactory = 'SensorFeatureFactory':getInstance(),
-        case (fun(Target_N65853) -> (get({Target_N65853, '$class'})):isFeature(Target_N65853, get({SensorFeatureFactory, 'ORIENTATION_SENSORS'})) end)('Features':getInstance()) of
+        case (fun(Target_N65853) -> (erlang:get({Target_N65853, '$class'})):isFeature(Target_N65853, erlang:get({SensorFeatureFactory, 'ORIENTATION_SENSORS'})) end)('Features':getInstance()) of
             true ->
-            (fun(Target_N66132) -> (get({Target_N66132, '$class'})):setCompleteMotionGestureInputEventListener(Target_N66132, 'SingleKeyPressGameKeyFromMotionGestureEventListener':new()) end)('AccelerometerSensorFactory':getInstance());
+            (fun(Target_N66132) -> (erlang:get({Target_N66132, '$class'})):setCompleteMotionGestureInputEventListener(Target_N66132, 'SingleKeyPressGameKeyFromMotionGestureEventListener':new()) end)('AccelerometerSensorFactory':getInstance());
             false ->
-            case (fun(Target_N65899) -> (get({Target_N65899, '$class'})):isFeature(Target_N65899, get({SensorFeatureFactory, 'SIMULATED_ORIENTATION_SENSORS'})) end)('Features':getInstance()) of
+            case (fun(Target_N65899) -> (erlang:get({Target_N65899, '$class'})):isFeature(Target_N65899, erlang:get({SensorFeatureFactory, 'SIMULATED_ORIENTATION_SENSORS'})) end)('Features':getInstance()) of
             true ->
-            (fun(Target_N66081) -> (get({Target_N66081, '$class'})):setCompleteMotionGestureInputEventListener(Target_N66081, 'SingleKeyPressGameKeyFromMotionGestureEventListener':new()) end)('AccelerometerSensorFactory':getInstance());
+            (fun(Target_N66081) -> (erlang:get({Target_N66081, '$class'})):setCompleteMotionGestureInputEventListener(Target_N66081, 'SingleKeyPressGameKeyFromMotionGestureEventListener':new()) end)('AccelerometerSensorFactory':getInstance());
             false ->
-            case (fun(Target_N65945) -> (get({Target_N65945, '$class'})):isFeature(Target_N65945, get({SensorFeatureFactory, 'NO_ORIENTATION'})) end)('Features':getInstance()) of
+            case (fun(Target_N65945) -> (erlang:get({Target_N65945, '$class'})):isFeature(Target_N65945, erlang:get({SensorFeatureFactory, 'NO_ORIENTATION'})) end)('Features':getInstance()) of
             true ->
-            (fun(Target_N66026) -> (get({Target_N66026, '$class'})):setCompleteMotionGestureInputEventListener(Target_N66026, 'NoCompleteMotionGestureInputEventListener':getInstance()) end)('AccelerometerSensorFactory':getInstance());
+            (fun(Target_N66026) -> (erlang:get({Target_N66026, '$class'})):setCompleteMotionGestureInputEventListener(Target_N66026, 'NoCompleteMotionGestureInputEventListener':getInstance()) end)('AccelerometerSensorFactory':getInstance());
             false ->
             erlang:error({'Exception', "Sensor Feature Not Set"})
         end

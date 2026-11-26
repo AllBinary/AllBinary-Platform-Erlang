@@ -24,17 +24,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, poolInterface}, undefined),
+    erlang:put({?MODULE, poolInterface}, undefined),
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
         STATIC_BLOCK = "Static Block",
         Instance = "BufferedImagePoolSingleton",
         try
-            (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'START'}), Instance, STATIC_BLOCK),
-            put(allbinary_java:static_key('BufferedImagePoolSingleton', poolInterface), 'PoolInterfaceFactory':getInstance('BufferedImageCacheableFactory':new(), get({'PoolTypeFactory':getInstance(), 'VECTOR_POOL'}), get({'CachePolicyFactory':getInstance(), 'MAX_TIME_THOUSAND_MAX'}))),
-            (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'END'}), Instance, STATIC_BLOCK)
+            (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({CommonStrings, 'START'}), Instance, STATIC_BLOCK),
+            erlang:put(allbinary_java:static_key('BufferedImagePoolSingleton', poolInterface), 'PoolInterfaceFactory':getInstance('BufferedImageCacheableFactory':new(), erlang:get({'PoolTypeFactory':getInstance(), 'VECTOR_POOL'}), erlang:get({'CachePolicyFactory':getInstance(), 'MAX_TIME_THOUSAND_MAX'}))),
+            (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({CommonStrings, 'END'}), Instance, STATIC_BLOCK)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), Instance, STATIC_BLOCK, E)
+            (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), Instance, STATIC_BLOCK, E)
         end,
     ok.
 
@@ -45,7 +45,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,5 +54,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('BufferedImagePoolSingleton', poolInterface)).
+        erlang:get(allbinary_java:static_key('BufferedImagePoolSingleton', poolInterface)).
 

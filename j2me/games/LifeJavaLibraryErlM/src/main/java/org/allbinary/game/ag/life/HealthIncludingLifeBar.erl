@@ -48,26 +48,26 @@ createHealthIncludingLifeBar(Argument1, Argument2, Argument3, Argument4, Argumen
 new(LayerInterface, Life, HealthInterface, AnimationInterface, Direction) when is_integer(Direction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface, Life, HealthInterface, AnimationInterface, Direction),
     This.
 
 '$init'(This, LayerInterface, Life, HealthInterface, AnimationInterface, Direction) when is_integer(Direction) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, allbinaryLayer}, LayerInterface),
-        put({This, animationInterface}, AnimationInterface),
-        put({This, life}, Life),
-        put({This, healthInterface}, HealthInterface),
-        (get({get({This, healthInterface}), '$class'})):addListener(get({This, healthInterface}), This),
-        (get({This, '$class'})):onHealthChange(This).
+        erlang:put({This, allbinaryLayer}, LayerInterface),
+        erlang:put({This, animationInterface}, AnimationInterface),
+        erlang:put({This, life}, Life),
+        erlang:put({This, healthInterface}, HealthInterface),
+        (fun(Target_N66345) -> (erlang:get({Target_N66345, '$class'})):addListener(Target_N66345, This) end)(erlang:get({This, healthInterface})),
+        (erlang:get({This, '$class'})):onHealthChange(This).
 
 onHealthChange(This) ->
-        (get({get({This, animationInterface}), '$class'})):onHealthChange(get({This, animationInterface}), ((((((get({get({This, healthInterface}), '$class'})):getHealth(get({This, healthInterface})) + (((get({get({This, healthInterface}), '$class'})):getMaxHealth(get({This, healthInterface})) * (get({get({This, life}), '$class'})):get(get({This, life})))))) * (get({get({This, allbinaryLayer}), '$class'})):getWidth(get({This, allbinaryLayer})))) / (((get({get({This, healthInterface}), '$class'})):getMaxHealth(get({This, healthInterface})) + (((get({get({This, healthInterface}), '$class'})):getMaxHealth(get({This, healthInterface})) * (get({get({This, life}), '$class'})):getStartLives(get({This, life})))))))).
+        (fun(Target_N66541) -> (erlang:get({Target_N66541, '$class'})):onHealthChange(Target_N66541, allbinary_java:divide((((((fun(Target_N66579) -> (erlang:get({Target_N66579, '$class'})):getHealth(Target_N66579) end)(erlang:get({This, healthInterface})) + (((fun(Target_N66605) -> (erlang:get({Target_N66605, '$class'})):getMaxHealth(Target_N66605) end)(erlang:get({This, healthInterface})) * (fun(Target_N66624) -> (erlang:get({Target_N66624, '$class'})):get(Target_N66624) end)(erlang:get({This, life})))))) * (fun(Target_N66647) -> (erlang:get({Target_N66647, '$class'})):getWidth(Target_N66647) end)(erlang:get({This, allbinaryLayer})))), (((fun(Target_N66675) -> (erlang:get({Target_N66675, '$class'})):getMaxHealth(Target_N66675) end)(erlang:get({This, healthInterface})) + (((fun(Target_N66701) -> (erlang:get({Target_N66701, '$class'})):getMaxHealth(Target_N66701) end)(erlang:get({This, healthInterface})) * (fun(Target_N66720) -> (erlang:get({Target_N66720, '$class'})):getStartLives(Target_N66720) end)(erlang:get({This, life})))))))) end)(erlang:get({This, animationInterface})).
 
 paint(This, Graphics) ->
-        (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, 0, 0).
+        (fun(Target_N66786) -> (erlang:get({Target_N66786, '$class'})):paintXY(Target_N66786, Graphics, 0, 0) end)(erlang:get({This, animationInterface})).
 
 paintThreed(This, Graphics) ->
-        (get({get({This, animationInterface}), '$class'})):paintThreedXYZ(get({This, animationInterface}), Graphics, 0, 0, 0).
+        (fun(Target_N66884) -> (erlang:get({Target_N66884, '$class'})):paintThreedXYZ(Target_N66884, Graphics, 0, 0, 0) end)(erlang:get({This, animationInterface})).
 

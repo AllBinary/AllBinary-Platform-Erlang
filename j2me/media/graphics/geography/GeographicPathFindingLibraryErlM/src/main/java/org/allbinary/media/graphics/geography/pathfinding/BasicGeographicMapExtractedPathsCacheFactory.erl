@@ -13,7 +13,7 @@
     apply('BaseBasicArrayListCache', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'BasicGeographicMapExtractedPathsCacheFactory':new()),
+    erlang:put({?MODULE, instance}, 'BasicGeographicMapExtractedPathsCacheFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -23,12 +23,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BasicGeographicMapExtractedPathsCacheFactory', instance)).
+        erlang:get(allbinary_java:static_key('BasicGeographicMapExtractedPathsCacheFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,32 +38,32 @@ new() ->
         ok.
 
 init(This, MaxConcurrentPaths, MaxPaths) when is_integer(MaxConcurrentPaths), is_integer(MaxPaths) ->
-        case (MaxConcurrentPaths =/= get({This, maxConcurrentPaths})) of
+        case (MaxConcurrentPaths =/= erlang:get({This, maxConcurrentPaths})) of
             true ->
             lists:foreach(fun(Index) ->
-                (get({get({This, list}), '$class'})):add(get({This, list}), 'BasicArrayListS':new(MaxPaths))
-            end, lists:seq(MaxConcurrentPaths, get({This, maxConcurrentPaths}), -1)),
-            put({This, maxConcurrentPaths}, MaxConcurrentPaths);
+                (fun(Target_N65918) -> (erlang:get({Target_N65918, '$class'})):add(Target_N65918, 'BasicArrayListS':new(MaxPaths)) end)(erlang:get({This, list}))
+            end, lists:seq(MaxConcurrentPaths, erlang:get({This, maxConcurrentPaths}), -1)),
+            erlang:put({This, maxConcurrentPaths}, MaxConcurrentPaths);
             false -> ok
         end,
-        put({This, maxPaths}, MaxPaths);
+        erlang:put({This, maxPaths}, MaxPaths);
 init(This, Argument1, Argument2) ->
     'BaseBasicArrayListCache':init(This, Argument1, Argument2).
 
 getPaths(This) ->
         try
-        case ((get({get({This, list}), '$class'})):size(get({This, list})) > 0) of
+        case ((fun(Target_N66161) -> (erlang:get({Target_N66161, '$class'})):size(Target_N66161) end)(erlang:get({This, list})) > 0) of
             true ->
-            throw({'$return', (get({get({This, list}), '$class'})):removeAt(get({This, list}), 0)});
+            throw({'$return', (fun(Target_N66233) -> (erlang:get({Target_N66233, '$class'})):removeAt(Target_N66233, 0) end)(erlang:get({This, list}))});
             false ->
-            throw({'$return', 'BasicArrayListS':new(get({This, maxPaths}))})
+            throw({'$return', 'BasicArrayListS':new(erlang:get({This, maxPaths}))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 release(This, List) ->
         lists:foreach(fun(Index) ->
-            (fun(Target_N66313) -> (get({Target_N66313, '$class'})):release(Target_N66313, (get({List, '$class'})):get(List, Index)) end)('BasicGeographicMapExtractedPathCacheFactory':getInstance())
-        end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
-        (get({List, '$class'})):clear(List),
-        (get({get({This, list}), '$class'})):add(get({This, list}), List).
+            (fun(Target_N66313) -> (erlang:get({Target_N66313, '$class'})):release(Target_N66313, (erlang:get({List, '$class'})):get(List, Index)) end)('BasicGeographicMapExtractedPathCacheFactory':getInstance())
+        end, lists:seq(((erlang:get({List, '$class'})):size(List) - 1), 0, -1)),
+        (erlang:get({List, '$class'})):clear(List),
+        (fun(Target_N66490) -> (erlang:get({Target_N66490, '$class'})):add(Target_N66490, List) end)(erlang:get({This, list})).
 

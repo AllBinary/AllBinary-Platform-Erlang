@@ -39,7 +39,7 @@ createFromAbFile(File) ->
 
 % throws FileNotFoundException
 createFromAbFileAppend(File, Append) when is_boolean(Append) ->
-        'AbFileOutputStream':new('FileOutputStream':new((get({File, '$class'})):getPath(File)));
+        'AbFileOutputStream':new('FileOutputStream':new((erlang:get({File, '$class'})):getPath(File)));
 createFromAbFileAppend(Argument1, Argument2) ->
     'OutputStream':createFromAbFileAppend(Argument1, Argument2).
 
@@ -58,34 +58,34 @@ createFromFilePathAppend(Argument1, Argument2) ->
 new(FileOutputStream) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FileOutputStream),
     This.
 
 '$init'(This, FileOutputStream) ->
     'OutputStream':'$init'(This),
     init_fields(This),
-        put({This, fileOutputStream}, FileOutputStream).
+        erlang:put({This, fileOutputStream}, FileOutputStream).
 
 % throws IOException
 close(This) ->
-        (get({get({This, fileOutputStream}), '$class'})):close(get({This, fileOutputStream})).
+        (fun(Target_N66430) -> (erlang:get({Target_N66430, '$class'})):close(Target_N66430) end)(erlang:get({This, fileOutputStream})).
 
 getChannel(This) ->
-        (get({get({This, fileOutputStream}), '$class'})):getChannel(get({This, fileOutputStream})).
+        (fun(Target_N66500) -> (erlang:get({Target_N66500, '$class'})):getChannel(Target_N66500) end)(erlang:get({This, fileOutputStream})).
 
 % throws IOException
 write(This, Buffer) when (is_tuple(Buffer) orelse Buffer =:= undefined) ->
-        (get({get({This, fileOutputStream}), '$class'})):write(get({This, fileOutputStream}), Buffer);
+        (fun(Target_N66553) -> (erlang:get({Target_N66553, '$class'})):write(Target_N66553, Buffer) end)(erlang:get({This, fileOutputStream}));
 % throws IOException
 write(This, B) when is_integer(B) ->
-        (get({get({This, fileOutputStream}), '$class'})):write(get({This, fileOutputStream}), B);
+        (fun(Target_N66803) -> (erlang:get({Target_N66803, '$class'})):write(Target_N66803, B) end)(erlang:get({This, fileOutputStream}));
 write(This, Argument1) ->
     'OutputStream':write(This, Argument1).
 
 % throws IOException
 write(This, Buffer, Offset, Count) when (is_tuple(Buffer) orelse Buffer =:= undefined), is_integer(Offset), is_integer(Count) ->
-        (get({get({This, fileOutputStream}), '$class'})):write(get({This, fileOutputStream}), Buffer, Offset, Count);
+        (fun(Target_N66659) -> (erlang:get({Target_N66659, '$class'})):write(Target_N66659, Buffer, Offset, Count) end)(erlang:get({This, fileOutputStream}));
 write(This, Argument1, Argument2, Argument3) ->
     'OutputStream':write(This, Argument1, Argument2, Argument3).
 

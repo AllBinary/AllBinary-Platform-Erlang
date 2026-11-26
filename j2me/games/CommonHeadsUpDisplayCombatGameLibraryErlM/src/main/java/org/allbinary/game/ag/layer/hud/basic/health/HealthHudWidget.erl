@@ -41,78 +41,78 @@ init_fields(This) ->
     allbinary_java:init_field(This, healthInterface, undefined),
     allbinary_java:init_field(This, max, 0),
     allbinary_java:init_field(This, xArray, undefined),
-    put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
-    put({This, timeDelayHelper}, get(allbinary_java:static_key('NoTimeDelayHelper', 'SINGLETON'))),
-    put({This, slowBeatTimeDelayHelper}, 'TimeDelayHelper':new(1280)),
-    put({This, mediumBeatTimeDelayHelper}, 'TimeDelayHelper':new(640)),
-    put({This, fastBeatTimeDelayHelper}, 'TimeDelayHelper':new(320)),
+    erlang:put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
+    erlang:put({This, timeDelayHelper}, erlang:get(allbinary_java:static_key('NoTimeDelayHelper', 'SINGLETON'))),
+    erlang:put({This, slowBeatTimeDelayHelper}, 'TimeDelayHelper':new(1280)),
+    erlang:put({This, mediumBeatTimeDelayHelper}, 'TimeDelayHelper':new(640)),
+    erlang:put({This, fastBeatTimeDelayHelper}, 'TimeDelayHelper':new(320)),
     ok.
 
 
 new(AnimationInterface, HealthInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, HealthInterface, Location, Direction),
     This.
 
 '$init'(This, AnimationInterface, HealthInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
-        'BasicHud':'$init'(This, Location, Direction, 2, get({'BasicColorFactory':getInstance(), 'WHITE'})),
+        'BasicHud':'$init'(This, Location, Direction, 2, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
         init_fields(This),
-        put({This, animationInterface}, AnimationInterface),
-        put({This, healthInterface}, HealthInterface),
-        (get({get({This, healthInterface}), '$class'})):addListener(get({This, healthInterface}), This),
-        put({This, healthScale}, ((((get({get({This, healthInterface}), '$class'})):getMaxHealth(get({This, healthInterface})) / 6)) + 1)),
-        (get({This, '$class'})):onHealthChange(This),
-        put({This, updateMaxWidth}, ((get({HealthInterface, '$class'})):getMaxHealth(HealthInterface) * 16)),
-        put({This, updateMaxHeight}, 16),
-        put({This, xArray}, array:new(30, {default, 0})),
-        (get({This, '$class'})):update(This).
+        erlang:put({This, animationInterface}, AnimationInterface),
+        erlang:put({This, healthInterface}, HealthInterface),
+        (fun(Target_N66247) -> (erlang:get({Target_N66247, '$class'})):addListener(Target_N66247, This) end)(erlang:get({This, healthInterface})),
+        erlang:put({This, healthScale}, ((allbinary_java:divide((fun(Target_N66302) -> (erlang:get({Target_N66302, '$class'})):getMaxHealth(Target_N66302) end)(erlang:get({This, healthInterface})), 6)) + 1)),
+        (erlang:get({This, '$class'})):onHealthChange(This),
+        erlang:put({This, updateMaxWidth}, ((erlang:get({HealthInterface, '$class'})):getMaxHealth(HealthInterface) * 16)),
+        erlang:put({This, updateMaxHeight}, 16),
+        erlang:put({This, xArray}, array:new(30, {default, 0})),
+        (erlang:get({This, '$class'})):update(This).
 
 update(This) ->
-        case (get({This, xArray}) =/= undefined) of
+        case (erlang:get({This, xArray}) =/= undefined) of
             true ->
             lists:foreach(fun(Index) ->
-                put({This, xArray}, array:set(Index, ((get({This, '$class'})):getX(This) + ((Index * 16))), get({This, xArray})))
-            end, lists:seq(0, array:size(get({This, xArray})) - 1));
+                erlang:put({This, xArray}, array:set(Index, ((erlang:get({This, '$class'})):getX(This) + ((Index * 16))), erlang:get({This, xArray})))
+            end, lists:seq(0, array:size(erlang:get({This, xArray})) - 1));
             false -> ok
         end.
 
 setX(This, X) when is_integer(X) ->
         'BasicHud':setX(This, X),
-        (get({This, '$class'})):update(This);
+        (erlang:get({This, '$class'})):update(This);
 setX(This, Argument1) ->
     'BasicHud':setX(This, Argument1).
 
 onHealthChange(This) ->
-        put({This, max}, (((get({get({This, healthInterface}), '$class'})):getHealth(get({This, healthInterface})) / get({This, healthScale})))),
-        put({This, timeDelayHelper}, get(allbinary_java:static_key('NoTimeDelayHelper', 'SINGLETON'))),
-        case ((get({This, max}) =< 1) andalso (get({get({This, healthInterface}), '$class'})):isAlive(get({This, healthInterface}))) of
+        erlang:put({This, max}, (allbinary_java:divide((fun(Target_N67116) -> (erlang:get({Target_N67116, '$class'})):getHealth(Target_N67116) end)(erlang:get({This, healthInterface})), erlang:get({This, healthScale})))),
+        erlang:put({This, timeDelayHelper}, erlang:get(allbinary_java:static_key('NoTimeDelayHelper', 'SINGLETON'))),
+        case ((erlang:get({This, max}) =< 1) andalso (fun(Target_N67213) -> (erlang:get({Target_N67213, '$class'})):isAlive(Target_N67213) end)(erlang:get({This, healthInterface}))) of
             true ->
-            put({This, max}, 1),
-            case ((get({This, healthScale}) - (get({get({This, healthInterface}), '$class'})):getHealth(get({This, healthInterface}))) > (((get({This, healthScale}) * 2)) div 3)) of
+            erlang:put({This, max}, 1),
+            case ((erlang:get({This, healthScale}) - (fun(Target_N67284) -> (erlang:get({Target_N67284, '$class'})):getHealth(Target_N67284) end)(erlang:get({This, healthInterface}))) > (((erlang:get({This, healthScale}) * 2)) div 3)) of
                 true ->
-                put({This, timeDelayHelper}, get({This, slowBeatTimeDelayHelper}));
+                erlang:put({This, timeDelayHelper}, erlang:get({This, slowBeatTimeDelayHelper}));
                 false ->
-                case ((get({This, healthScale}) - (get({get({This, healthInterface}), '$class'})):getHealth(get({This, healthInterface}))) > (get({This, healthScale}) div 3)) of
+                case ((erlang:get({This, healthScale}) - (fun(Target_N67360) -> (erlang:get({Target_N67360, '$class'})):getHealth(Target_N67360) end)(erlang:get({This, healthInterface}))) > (erlang:get({This, healthScale}) div 3)) of
                 true ->
-                put({This, timeDelayHelper}, get({This, mediumBeatTimeDelayHelper}));
+                erlang:put({This, timeDelayHelper}, erlang:get({This, mediumBeatTimeDelayHelper}));
                 false ->
-                put({This, timeDelayHelper}, get({This, fastBeatTimeDelayHelper}))
+                erlang:put({This, timeDelayHelper}, erlang:get({This, fastBeatTimeDelayHelper}))
             end
             end;
             false -> ok
         end.
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
+        (fun(Target_N67559) -> (erlang:get({Target_N67559, '$class'})):process(Target_N67559, Graphics) end)(erlang:get({This, myFontProcessor})),
         lists:foreach(fun(Index) ->
-            case (get({get({This, timeDelayHelper}), '$class'})):isTime(get({This, timeDelayHelper}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
+            case (fun(Target_N67601) -> (erlang:get({Target_N67601, '$class'})):isTime(Target_N67601, erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime})) end)(erlang:get({This, timeDelayHelper})) of
                 true ->
-                (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, array:get(Index, get({This, xArray})), (get({This, '$class'})):getY(This));
+                (fun(Target_N67650) -> (erlang:get({Target_N67650, '$class'})):paintXY(Target_N67650, Graphics, array:get(Index, erlang:get({This, xArray})), (erlang:get({This, '$class'})):getY(This)) end)(erlang:get({This, animationInterface}));
                 false -> ok
             end
-        end, lists:seq(0, get({This, max}) - 1)).
+        end, lists:seq(0, erlang:get({This, max}) - 1)).
 
 paintThreed(This, Graphics) ->
         ok.

@@ -31,42 +31,42 @@ init_fields(This) ->
 new(ImageArray, AngleIncrement, TotalAngle, Dx, Dy) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(AngleIncrement), is_integer(TotalAngle), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ImageArray, AngleIncrement, TotalAngle, Dx, Dy),
     This.
 
 '$init'(This, ImageArray, AngleIncrement, TotalAngle, Dx, Dy) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(AngleIncrement), is_integer(TotalAngle), is_integer(Dx), is_integer(Dy) ->
     init_fields(This),
-        put({This, imageArray}, ImageArray),
-        put({This, angleIncrement}, AngleIncrement),
-        put({This, totalAngle}, TotalAngle),
-        put({This, dx}, Dx),
-        put({This, dy}, Dy).
+        erlang:put({This, imageArray}, ImageArray),
+        erlang:put({This, angleIncrement}, AngleIncrement),
+        erlang:put({This, totalAngle}, TotalAngle),
+        erlang:put({This, dx}, Dx),
+        erlang:put({This, dy}, Dy).
 
 setImageArray(This, ImageArray) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
-        put({This, imageArray}, ImageArray).
+        erlang:put({This, imageArray}, ImageArray).
 
 getImageArray(This) ->
-        get({This, imageArray}).
+        erlang:get({This, imageArray}).
 
 getAngleInfoP(This) ->
-        'AngleInfo':getInstance(get({This, angleIncrement})).
+        'AngleInfo':getInstance(erlang:get({This, angleIncrement})).
 
 setTotalAngle(This, TotalAngle) when is_integer(TotalAngle) ->
-        put({This, totalAngle}, TotalAngle).
+        erlang:put({This, totalAngle}, TotalAngle).
 
 getTotalAngle(This) ->
-        get({This, totalAngle}).
+        erlang:get({This, totalAngle}).
 
 setDx(This, Dx) when is_integer(Dx) ->
-        put({This, dx}, Dx).
+        erlang:put({This, dx}, Dx).
 
 getDx(This) ->
-        get({This, dx}).
+        erlang:get({This, dx}).
 
 setDy(This, Dy) when is_integer(Dy) ->
-        put({This, dy}, Dy).
+        erlang:put({This, dy}, Dy).
 
 getDy(This) ->
-        get({This, dy}).
+        erlang:get({This, dy}).
 

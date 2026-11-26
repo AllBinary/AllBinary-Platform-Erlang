@@ -36,7 +36,7 @@ init_fields(This) ->
 new(MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MaxGravityActionIndex),
     This.
 
@@ -46,19 +46,19 @@ new(MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
 
 % throws Exception
 getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined), is_integer(X), is_integer(Y) ->
-        get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
+        erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
 getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
     'TopViewGameLayerBehavior':getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 
 % throws Exception
 getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition, VelocityProperties, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
+        erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
 getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'TopViewGameLayerBehavior':getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPositionList, VelocityProperties, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
+        erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
 getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'TopViewGameLayerBehavior':getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
@@ -95,10 +95,10 @@ right(This, Argument1, Argument2, Argument3, Argument4) ->
 hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
         try
         Size = array:size(GeographicMapInterfaceArray),
-        put({local, basicTopViewGeographicMapCellTypeFactory}, undefined),
+        erlang:put({local, ?MODULE, 'N67367', basicTopViewGeographicMapCellTypeFactory}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, basicTopViewGeographicMapCellTypeFactory}, (fun(Target_N67474) -> (get({Target_N67474, '$class'})):getGeographicMapCellTypeFactory(Target_N67474) end)(array:get(Index, GeographicMapInterfaceArray))),
-            case (get({get({get({local, basicTopViewGeographicMapCellTypeFactory}), 'BLOCK_CELL_TYPE'}), '$class'})):isType(get({get({local, basicTopViewGeographicMapCellTypeFactory}), 'BLOCK_CELL_TYPE'}), array:get(Index, GeographicMapCellTypeArray)) of
+            erlang:put({local, ?MODULE, 'N67367', basicTopViewGeographicMapCellTypeFactory}, (fun(Target_N67474) -> (erlang:get({Target_N67474, '$class'})):getGeographicMapCellTypeFactory(Target_N67474) end)(array:get(Index, GeographicMapInterfaceArray))),
+            case (fun(Target_N67516) -> (erlang:get({Target_N67516, '$class'})):isType(Target_N67516, array:get(Index, GeographicMapCellTypeArray)) end)(erlang:get({erlang:get({local, ?MODULE, 'N67367', basicTopViewGeographicMapCellTypeFactory}), 'BLOCK_CELL_TYPE'})) of
                 true ->
                 throw({'$return', true});
                 false -> ok
@@ -112,10 +112,10 @@ hasSolidBlock(This, Argument1, Argument2) ->
 isOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
         try
         Size = array:size(GeographicMapInterfaceArray),
-        put({local, basicTopViewGeographicMapCellTypeFactory}, undefined),
+        erlang:put({local, ?MODULE, 'N67732', basicTopViewGeographicMapCellTypeFactory}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, basicTopViewGeographicMapCellTypeFactory}, (fun(Target_N67839) -> (get({Target_N67839, '$class'})):getGeographicMapCellTypeFactory(Target_N67839) end)(array:get(Index, GeographicMapInterfaceArray))),
-            case (get({get({get({local, basicTopViewGeographicMapCellTypeFactory}), 'OFF_MAP_CELL_TYPE'}), '$class'})):isType(get({get({local, basicTopViewGeographicMapCellTypeFactory}), 'OFF_MAP_CELL_TYPE'}), array:get(Index, GeographicMapCellTypeArray)) of
+            erlang:put({local, ?MODULE, 'N67732', basicTopViewGeographicMapCellTypeFactory}, (fun(Target_N67839) -> (erlang:get({Target_N67839, '$class'})):getGeographicMapCellTypeFactory(Target_N67839) end)(array:get(Index, GeographicMapInterfaceArray))),
+            case (fun(Target_N67881) -> (erlang:get({Target_N67881, '$class'})):isType(Target_N67881, array:get(Index, GeographicMapCellTypeArray)) end)(erlang:get({erlang:get({local, ?MODULE, 'N67732', basicTopViewGeographicMapCellTypeFactory}), 'OFF_MAP_CELL_TYPE'})) of
                 true ->
                 throw({'$return', true});
                 false -> ok

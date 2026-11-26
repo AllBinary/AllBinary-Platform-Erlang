@@ -25,21 +25,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AndroidServicesUtil':new()),
+    erlang:put({?MODULE, instance}, 'AndroidServicesUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, resourceUtil}, 'ResourceUtil':getInstance()),
-    put({This, 'SERVICE_LIMIT_MAX'}, 1000),
-    put({This, 'IS_SERVICE_RUNNING'}, "isServiceRunning"),
-    put({This, 'SERVICE_NOT_FOUND_RUNNING'}, "Service not found Running: "),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, resourceUtil}, 'ResourceUtil':getInstance()),
+    erlang:put({This, 'SERVICE_LIMIT_MAX'}, 1000),
+    erlang:put({This, 'IS_SERVICE_RUNNING'}, "isServiceRunning"),
+    erlang:put({This, 'SERVICE_NOT_FOUND_RUNNING'}, "Service not found Running: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,27 +48,27 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AndroidServicesUtil', instance)).
+        erlang:get(allbinary_java:static_key('AndroidServicesUtil', instance)).
 
 isServiceRunning(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
         try
-        ActivityManager = (fun(Target_N66107) -> (get({Target_N66107, '$class'})):getSystemService(Target_N66107, get(allbinary_java:static_key('Context', 'ACTIVITY_SERVICE'))) end)((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil}))),
-        RunningServicesList = (get({ActivityManager, '$class'})):getRunningServices(ActivityManager, get({This, 'SERVICE_LIMIT_MAX'})),
-        put({local, runningServiceInfo}, undefined),
-        put({local, serviceComponent}, undefined),
-        put({local, serviceName}, undefined),
-        Size = (get({RunningServicesList, '$class'})):size(RunningServicesList),
+        ActivityManager = (fun(Target_N66107) -> (erlang:get({Target_N66107, '$class'})):getSystemService(Target_N66107, erlang:get(allbinary_java:static_key('Context', 'ACTIVITY_SERVICE'))) end)((fun(Target_N66114) -> (erlang:get({Target_N66114, '$class'})):getContext(Target_N66114) end)(erlang:get({This, resourceUtil}))),
+        RunningServicesList = (erlang:get({ActivityManager, '$class'})):getRunningServices(ActivityManager, erlang:get({This, 'SERVICE_LIMIT_MAX'})),
+        erlang:put({local, ?MODULE, 'N66078', runningServiceInfo}, undefined),
+        erlang:put({local, ?MODULE, 'N66078', serviceComponent}, undefined),
+        erlang:put({local, ?MODULE, 'N66078', serviceName}, undefined),
+        Size = (erlang:get({RunningServicesList, '$class'})):size(RunningServicesList),
         lists:foreach(fun(Index) ->
-            put({local, runningServiceInfo}, (get({RunningServicesList, '$class'})):get(RunningServicesList, Index)),
-            put({local, serviceComponent}, get({get({local, runningServiceInfo}), service})),
-            put({local, serviceName}, (get({get({local, serviceComponent}), '$class'})):toString(get({local, serviceComponent}))),
-            case (allbinary_java:index_of(get({local, serviceName}), Name) >= 0) of
+            erlang:put({local, ?MODULE, 'N66078', runningServiceInfo}, (erlang:get({RunningServicesList, '$class'})):get(RunningServicesList, Index)),
+            erlang:put({local, ?MODULE, 'N66078', serviceComponent}, erlang:get({erlang:get({local, ?MODULE, 'N66078', runningServiceInfo}), service})),
+            erlang:put({local, ?MODULE, 'N66078', serviceName}, (fun(Target_N66484) -> (erlang:get({Target_N66484, '$class'})):toString(Target_N66484) end)(erlang:get({local, ?MODULE, 'N66078', serviceComponent}))),
+            case (allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66078', serviceName}), Name) >= 0) of
                 true ->
                 throw({'$return', true});
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'SERVICE_NOT_FOUND_RUNNING'}), Name]), This, get({This, 'IS_SERVICE_RUNNING'})),
+        (fun(Target_N66634) -> (erlang:get({Target_N66634, '$class'})):putF(Target_N66634, allbinary_java:string_concat([erlang:get({This, 'SERVICE_NOT_FOUND_RUNNING'}), Name]), This, erlang:get({This, 'IS_SERVICE_RUNNING'})) end)(erlang:get({This, logUtil})),
         false
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

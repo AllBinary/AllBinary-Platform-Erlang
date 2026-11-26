@@ -33,9 +33,9 @@
 -allbinary_implements(['WorkFlowInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
     allbinary_java:init_field(This, validationDomNodeInterface, undefined),
     allbinary_java:init_field(This, propertiesHashMap, undefined),
     allbinary_java:init_field(This, pageContext, undefined),
@@ -45,46 +45,46 @@ init_fields(This) ->
 new(PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
     This.
 
 '$init'(This, PropertiesHashMap, PageContext) ->
     init_fields(This),
-        case (fun(Target_N66285) -> (get({Target_N66285, '$class'})):contains(Target_N66285, get({'LogConfigTypeFactory':getInstance(), 'WORKFLOW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66285) -> (erlang:get({Target_N66285, '$class'})):contains(Target_N66285, erlang:get({'LogConfigTypeFactory':getInstance(), 'WORKFLOW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "BasicWorkFlow()");
+            (fun(Target_N66344) -> (erlang:get({Target_N66344, '$class'})):putF(Target_N66344, allbinary_java:string_concat(["Properties: ", (erlang:get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "BasicWorkFlow()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, propertiesHashMap}, PropertiesHashMap),
-        put({This, pageContext}, PageContext),
-        put({This, validationDomNodeInterface}, (fun(Target_N66479) -> (get({Target_N66479, '$class'})):getInstance(Target_N66479, get({This, abeClientInformation}), PropertiesHashMap, PageContext) end)('TransformFactory':getInstance())).
+        erlang:put({This, propertiesHashMap}, PropertiesHashMap),
+        erlang:put({This, pageContext}, PageContext),
+        erlang:put({This, validationDomNodeInterface}, (fun(Target_N66479) -> (erlang:get({Target_N66479, '$class'})):getInstance(Target_N66479, erlang:get({This, abeClientInformation}), PropertiesHashMap, PageContext) end)('TransformFactory':getInstance())).
 
 % throws Exception
 getName(This) ->
-        (fun(Target_N66620) -> (get({Target_N66620, '$class'})):get(Target_N66620, get({'WorkFlowData':getInstance(), 'NAME'})) end)((get({This, '$class'})):getPropertiesHashMap(This)).
+        (fun(Target_N66620) -> (erlang:get({Target_N66620, '$class'})):get(Target_N66620, erlang:get({'WorkFlowData':getInstance(), 'NAME'})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This)).
 
 getPropertiesHashMap(This) ->
-        get({This, propertiesHashMap}).
+        erlang:get({This, propertiesHashMap}).
 
 getPageContext(This) ->
-        get({This, pageContext}).
+        erlang:get({This, pageContext}).
 
 % throws Exception
 process(This) ->
         try
-        case (fun(Target_N66810) -> (get({Target_N66810, '$class'})):contains(Target_N66810, get({'LogConfigTypeFactory':getInstance(), 'WORKFLOW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66810) -> (erlang:get({Target_N66810, '$class'})):contains(Target_N66810, erlang:get({'LogConfigTypeFactory':getInstance(), 'WORKFLOW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'PROCESS'}));
+            (fun(Target_N66869) -> (erlang:get({Target_N66869, '$class'})):putF(Target_N66869, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        case (fun(Target_N66939) -> (get({Target_N66939, '$class'})):booleanValue(Target_N66939) end)((get({get({This, validationDomNodeInterface}), '$class'})):isValid(get({This, validationDomNodeInterface}))) of
+        case (fun(Target_N66939) -> (erlang:get({Target_N66939, '$class'})):booleanValue(Target_N66939) end)((fun(Target_N66946) -> (erlang:get({Target_N66946, '$class'})):isValid(Target_N66946) end)(erlang:get({This, validationDomNodeInterface}))) of
             true ->
-            (fun(Target_N67077) -> (get({Target_N67077, '$class'})):print(Target_N67077, (get({get({This, validationDomNodeInterface}), '$class'})):view(get({This, validationDomNodeInterface}))) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-            throw({'$return', allbinary_java:to_string(get(allbinary_java:static_key('TagSupport', 'EVAL_BODY_INCLUDE')))});
+            (fun(Target_N67077) -> (erlang:get({Target_N67077, '$class'})):print(Target_N67077, (fun(Target_N67105) -> (erlang:get({Target_N67105, '$class'})):view(Target_N67105) end)(erlang:get({This, validationDomNodeInterface}))) end)((fun(Target_N67084) -> (erlang:get({Target_N67084, '$class'})):getOut(Target_N67084) end)(erlang:get({This, pageContext}))),
+            throw({'$return', allbinary_java:to_string(erlang:get(allbinary_java:static_key('TagSupport', 'EVAL_BODY_INCLUDE')))});
             false ->
-            (fun(Target_N66974) -> (get({Target_N66974, '$class'})):print(Target_N66974, (get({get({This, validationDomNodeInterface}), '$class'})):validationInfo(get({This, validationDomNodeInterface}))) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-            throw({'$return', allbinary_java:to_string(get(allbinary_java:static_key('TagSupport', 'SKIP_BODY')))})
+            (fun(Target_N66974) -> (erlang:get({Target_N66974, '$class'})):print(Target_N66974, (fun(Target_N67002) -> (erlang:get({Target_N67002, '$class'})):validationInfo(Target_N67002) end)(erlang:get({This, validationDomNodeInterface}))) end)((fun(Target_N66981) -> (erlang:get({Target_N66981, '$class'})):getOut(Target_N66981) end)(erlang:get({This, pageContext}))),
+            throw({'$return', allbinary_java:to_string(erlang:get(allbinary_java:static_key('TagSupport', 'SKIP_BODY')))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

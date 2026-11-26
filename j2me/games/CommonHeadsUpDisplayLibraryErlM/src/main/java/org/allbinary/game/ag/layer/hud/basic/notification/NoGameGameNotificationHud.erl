@@ -30,13 +30,13 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'GameNotificationHud':'$init'(This, get({'BasicHudFactory':getInstance(), 'TOPCENTER'}), get({'BasicHudFactory':getInstance(), 'HORIZONTAL'}), 2, get({'BasicColorFactory':getInstance(), 'RED'})),
+        'GameNotificationHud':'$init'(This, erlang:get({'BasicHudFactory':getInstance(), 'TOPCENTER'}), erlang:get({'BasicHudFactory':getInstance(), 'HORIZONTAL'}), 2, erlang:get({'BasicColorFactory':getInstance(), 'RED'})),
         init_fields(This),
-        put({This, updateMaxWidth}, 40),
-        put({This, updateMaxHeight}, 14).
+        erlang:put({This, updateMaxWidth}, 40),
+        erlang:put({This, updateMaxHeight}, 14).
 

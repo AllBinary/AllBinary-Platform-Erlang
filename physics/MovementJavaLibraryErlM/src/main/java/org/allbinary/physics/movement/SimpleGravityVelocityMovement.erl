@@ -26,23 +26,23 @@
     apply('BasicConstantVelocityMovement', Function, Arguments).
 
 init_fields(This) ->
-    put({This, gravityUtil}, 'GravityUtil':getInstance()),
+    erlang:put({This, gravityUtil}, 'GravityUtil':getInstance()),
     ok.
 
 
 new(SpeedBasicDecimal) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SpeedBasicDecimal),
     This.
 
 '$init'(This, SpeedBasicDecimal) ->
-        'BasicConstantVelocityMovement':'$init'(This, SpeedBasicDecimal, 'VelocityProperties':new(trunc((get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)), trunc((get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)))),
+        'BasicConstantVelocityMovement':'$init'(This, SpeedBasicDecimal, 'VelocityProperties':new(trunc((erlang:get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)), trunc((erlang:get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)))),
         init_fields(This).
 
 % throws Exception
 process(This, Layer) ->
-        (get({get({This, gravityUtil}), '$class'})):process(get({This, gravityUtil}), (get({This, '$class'})):getVelocityProperties(This), get({get({This, gravityUtil}), 'GAME_GRAVITY_VELOCITY'})),
+        (fun(Target_N65910) -> (erlang:get({Target_N65910, '$class'})):process(Target_N65910, (erlang:get({This, '$class'})):getVelocityProperties(This), erlang:get({erlang:get({This, gravityUtil}), 'GAME_GRAVITY_VELOCITY'})) end)(erlang:get({This, gravityUtil})),
         'BasicConstantVelocityMovement':process(This, Layer).
 

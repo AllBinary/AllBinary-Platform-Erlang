@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,12 +48,12 @@ toString(This) ->
         CommonSeps = 'CommonSeps':getInstance(),
         CommonLabels = 'CommonLabels':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (fun(Target_N66026) -> (get({Target_N66026, '$class'})):appendfloat(Target_N66026, float(get({This, dx}))) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({'PositionStrings':getInstance(), 'DX_LABEL'}))),
-        (fun(Target_N66103) -> (get({Target_N66103, '$class'})):appendfloat(Target_N66103, float(get({This, dy}))) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({'PositionStrings':getInstance(), 'DY_LABEL'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'WIDTH_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, width})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'HEIGHT_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, height})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (fun(Target_N66026) -> (erlang:get({Target_N66026, '$class'})):appendfloat(Target_N66026, float(erlang:get({This, dx}))) end)((erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'PositionStrings':getInstance(), 'DX_LABEL'}))),
+        (fun(Target_N66103) -> (erlang:get({Target_N66103, '$class'})):appendfloat(Target_N66103, float(erlang:get({This, dy}))) end)((erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'PositionStrings':getInstance(), 'DY_LABEL'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'WIDTH_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, width})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'HEIGHT_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, height})),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

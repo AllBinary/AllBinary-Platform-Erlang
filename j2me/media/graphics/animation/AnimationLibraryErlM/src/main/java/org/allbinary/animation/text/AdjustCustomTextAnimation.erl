@@ -32,34 +32,34 @@ init_fields(This) ->
 new(Text, FontSize, Dx, Dy, AnimationBehavior) when (is_list(Text) orelse Text =:= undefined), is_integer(FontSize), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Text, FontSize, Dx, Dy, AnimationBehavior),
     This.
 
 '$init'(This, Text, FontSize, Dx, Dy, AnimationBehavior) when (is_list(Text) orelse Text =:= undefined), is_integer(FontSize), is_integer(Dx), is_integer(Dy) ->
         'CustomTextAnimation':'$init'(This, Text, FontSize, AnimationBehavior),
         init_fields(This),
-        put({This, dx}, Dx),
-        put({This, dy}, Dy).
+        erlang:put({This, dx}, Dx),
+        erlang:put({This, dy}, Dy).
 
 getDx(This) ->
-        get({This, dx}).
+        erlang:get({This, dx}).
 
 setDx(This, Dx) when is_integer(Dx) ->
-        put({This, dx}, Dx);
+        erlang:put({This, dx}, Dx);
 setDx(This, Argument1) ->
     'CustomTextAnimation':setDx(This, Argument1).
 
 getDy(This) ->
-        get({This, dy}).
+        erlang:get({This, dy}).
 
 setDy(This, Dy) when is_integer(Dy) ->
-        put({This, dy}, Dy);
+        erlang:put({This, dy}, Dy);
 setDy(This, Argument1) ->
     'CustomTextAnimation':setDy(This, Argument1).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'CustomTextAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy})));
+        'CustomTextAnimation':paintXY(This, Graphics, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy})));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'CustomTextAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

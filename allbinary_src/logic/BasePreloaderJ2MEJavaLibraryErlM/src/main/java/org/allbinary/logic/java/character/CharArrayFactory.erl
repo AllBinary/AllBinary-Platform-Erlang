@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CharArrayFactory':new()),
+    erlang:put({?MODULE, instance}, 'CharArrayFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, zeroCharArray}, array:new(0, {default, 0})),
+    erlang:put({This, zeroCharArray}, array:new(0, {default, 0})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,8 +37,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CharArrayFactory', instance)).
+        erlang:get(allbinary_java:static_key('CharArrayFactory', instance)).
 
 getZeroCharArray(This) ->
-        get({This, zeroCharArray}).
+        erlang:get({This, zeroCharArray}).
 

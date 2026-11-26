@@ -30,41 +30,41 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, motionGestureInput}, get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, name}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, motionGestureInput}, erlang:get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})),
     ok.
 
 
 new(Name, MotionGestureInput) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, MotionGestureInput),
     This.
 
 '$init'(This, Name, MotionGestureInput) when (is_list(Name) orelse Name =:= undefined) ->
         'AllBinaryEventObject':'$init'(This, MotionGestureInput),
         init_fields(This),
-        (get({This, '$class'})):setName(This, Name),
+        (erlang:get({This, '$class'})):setName(This, Name),
         try
-            (get({This, '$class'})):setMotionGestureInput(This, MotionGestureInput)
+            (erlang:get({This, '$class'})):setMotionGestureInput(This, MotionGestureInput)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "InputToGameKeyEventAction", E)
+            (fun(Target_N66107) -> (erlang:get({Target_N66107, '$class'})):put(Target_N66107, erlang:get({CommonStrings, 'EXCEPTION'}), This, "InputToGameKeyEventAction", E) end)(erlang:get({This, logUtil}))
         end.
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name);
+        erlang:put({This, name}, Name);
 setName(This, Argument1) ->
     'AllBinaryEventObject':setName(This, Argument1).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 setMotionGestureInput(This, MotionGestureInput) ->
-        put({This, motionGestureInput}, MotionGestureInput).
+        erlang:put({This, motionGestureInput}, MotionGestureInput).
 
 getMotionGestureInput(This) ->
-        get({This, motionGestureInput}).
+        erlang:get({This, motionGestureInput}).
 

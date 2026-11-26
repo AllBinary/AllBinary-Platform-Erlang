@@ -57,8 +57,8 @@
 -allbinary_implements(['ThemeInterface', 'ValidationInterface', 'DomNodeInterface', 'CompositeTransformInfoInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, transformInfoInterface, undefined),
     allbinary_java:init_field(This, styleValidationInterface, undefined),
     allbinary_java:init_field(This, themeName, undefined),
@@ -72,126 +72,126 @@ init_fields(This) ->
 new(TransformInfoInterface, CssStyleValidation, CategoryThemePath) when (is_list(CategoryThemePath) orelse CategoryThemePath =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, CssStyleValidation, CategoryThemePath),
     This.
 
 '$init'(This, TransformInfoInterface, CssStyleValidation, CategoryThemePath) when (is_list(CategoryThemePath) orelse CategoryThemePath =:= undefined) ->
     init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
         PathData = 'AbPathData':getInstance(),
         PathUtil = 'PathUtil':getInstance(),
-        put({This, categoryAbPath}, (get({PathUtil, '$class'})):removeNameFromPath(PathUtil, CategoryThemePath)),
-        put({This, themeName}, (get({PathData, '$class'})):getNameFromPath(PathData, CategoryThemePath)),
-        put({This, styleValidationInterface}, CssStyleValidation),
-        (get({This, '$class'})):init(This).
+        erlang:put({This, categoryAbPath}, (erlang:get({PathUtil, '$class'})):removeNameFromPath(PathUtil, CategoryThemePath)),
+        erlang:put({This, themeName}, (erlang:get({PathData, '$class'})):getNameFromPath(PathData, CategoryThemePath)),
+        erlang:put({This, styleValidationInterface}, CssStyleValidation),
+        (erlang:get({This, '$class'})):init(This).
 
 new(TransformInfoInterface, HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, HashMap),
     This.
 
 '$init'(This, TransformInfoInterface, HashMap) ->
     init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        CategoryThemeAbPath = 'AbPath':new((get({HashMap, '$class'})):get(HashMap, get({'ThemeData':getInstance(), 'PATH'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
+        CategoryThemeAbPath = 'AbPath':new((erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'ThemeData':getInstance(), 'PATH'})), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         PathData = 'AbPathData':getInstance(),
         PathUtil = 'PathUtil':getInstance(),
-        put({This, categoryAbPath}, (get({PathUtil, '$class'})):removeNameFromPath(PathUtil, (get({CategoryThemeAbPath, '$class'})):toString(CategoryThemeAbPath))),
-        put({This, themeName}, (get({PathData, '$class'})):getNameFromPath(PathData, (get({CategoryThemeAbPath, '$class'})):toString(CategoryThemeAbPath))),
-        case (fun(Target_N67830) -> (get({Target_N67830, '$class'})):contains(Target_N67830, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        erlang:put({This, categoryAbPath}, (erlang:get({PathUtil, '$class'})):removeNameFromPath(PathUtil, (erlang:get({CategoryThemeAbPath, '$class'})):toString(CategoryThemeAbPath))),
+        erlang:put({This, themeName}, (erlang:get({PathData, '$class'})):getNameFromPath(PathData, (erlang:get({CategoryThemeAbPath, '$class'})):toString(CategoryThemeAbPath))),
+        case (fun(Target_N67830) -> (erlang:get({Target_N67830, '$class'})):contains(Target_N67830, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "CategoryThemePath: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({CategoryThemeAbPath, '$class'})):toString(CategoryThemeAbPath)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " & CategoryPath: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, categoryAbPath}), '$class'})):toString(get({This, categoryAbPath}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " & ThemeName: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, themeName})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Http Request Constructor", This, (get({StringBuffer, '$class'})):toString(StringBuffer));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "CategoryThemePath: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({CategoryThemeAbPath, '$class'})):toString(CategoryThemeAbPath)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " & CategoryPath: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68038) -> (erlang:get({Target_N68038, '$class'})):toString(Target_N68038) end)(erlang:get({This, categoryAbPath}))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " & ThemeName: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, themeName})),
+            (fun(Target_N68124) -> (erlang:get({Target_N68124, '$class'})):putF(Target_N68124, "Http Request Constructor", This, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):init(This)
+        (erlang:get({This, '$class'})):init(This)
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 % throws Exception
 init(This) ->
-        CategoryFactoryInterface = 'StoreThemeCategoryFactory':new((get({This, '$class'})):getTransformInfoInterface(This)),
+        CategoryFactoryInterface = 'StoreThemeCategoryFactory':new((erlang:get({This, '$class'})):getTransformInfoInterface(This)),
         CategoryLoaderInterface = 'CategoryLoaderFactory':getInstance(CategoryFactoryInterface),
-        RootStoreThemeCategoryInterface = (get({CategoryFactoryInterface, '$class'})):getRootInstance(CategoryFactoryInterface),
-        (get({This, '$class'})):init(This, RootStoreThemeCategoryInterface).
+        RootStoreThemeCategoryInterface = (erlang:get({CategoryFactoryInterface, '$class'})):getRootInstance(CategoryFactoryInterface),
+        (erlang:get({This, '$class'})):init(This, RootStoreThemeCategoryInterface).
 
 % throws Exception
 init(This, StoreThemeCategoryInterface) ->
-        put({This, fileAbPath}, 'AbPath':new(allbinary_java:string_concat([(fun(Target_N69151) -> (get({Target_N69151, '$class'})):toString(Target_N69151) end)((get({StoreThemeCategoryInterface, '$class'})):getRootFilePath(StoreThemeCategoryInterface)), (get({get({This, categoryAbPath}), '$class'})):toString(get({This, categoryAbPath}))]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        put({This, webAppAbPath}, (get({StoreThemeCategoryInterface, '$class'})):getWebAppPath(StoreThemeCategoryInterface)).
+        erlang:put({This, fileAbPath}, 'AbPath':new(allbinary_java:string_concat([(fun(Target_N69151) -> (erlang:get({Target_N69151, '$class'})):toString(Target_N69151) end)((erlang:get({StoreThemeCategoryInterface, '$class'})):getRootFilePath(StoreThemeCategoryInterface)), (fun(Target_N69175) -> (erlang:get({Target_N69175, '$class'})):toString(Target_N69175) end)(erlang:get({This, categoryAbPath}))]), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+        erlang:put({This, webAppAbPath}, (erlang:get({StoreThemeCategoryInterface, '$class'})):getWebAppPath(StoreThemeCategoryInterface)).
 
 % throws Exception
 getTransformInfoInterface(This) ->
-        get({This, transformInfoInterface}).
+        erlang:get({This, transformInfoInterface}).
 
 getName(This) ->
-        get({This, themeName}).
+        erlang:get({This, themeName}).
 
 getPreviewImageName(This) ->
-        get({This, themePreviewImageName}).
+        erlang:get({This, themePreviewImageName}).
 
 getPreviewImagePath(This) ->
-        allbinary_java:string_concat([(get({get({This, webAppAbPath}), '$class'})):toString(get({This, webAppAbPath})), (get({get({This, categoryAbPath}), '$class'})):toString(get({This, categoryAbPath}))]).
+        allbinary_java:string_concat([(fun(Target_N69468) -> (erlang:get({Target_N69468, '$class'})):toString(Target_N69468) end)(erlang:get({This, webAppAbPath})), (fun(Target_N69487) -> (erlang:get({Target_N69487, '$class'})):toString(Target_N69487) end)(erlang:get({This, categoryAbPath}))]).
 
 getPath(This) ->
-        (get({get({This, categoryAbPath}), '$class'})):toString(get({This, categoryAbPath})).
+        (fun(Target_N69541) -> (erlang:get({Target_N69541, '$class'})):toString(Target_N69541) end)(erlang:get({This, categoryAbPath})).
 
 % throws Exception
 getCssStyleValidation(This) ->
-        case (get({This, styleValidationInterface}) =:= undefined) of
+        case (erlang:get({This, styleValidationInterface}) =:= undefined) of
             true ->
-            CssStyleFileAbPath = 'AbPath':new((get({get({This, fileAbPath}), '$class'})):toString(get({This, fileAbPath})), allbinary_java:string_concat([allbinary_java:string_concat([get({This, themeName}), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})])),
-            CryptFileReader = 'CryptFileReader':new(get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'CategoryData':getInstance(), 'ENCRYPTED_EXTENSION'})),
-            Document = 'DomDocumentHelper':create((get({CryptFileReader, '$class'})):get(CryptFileReader, CssStyleFileAbPath)),
-            put({This, styleValidationInterface}, 'CssStyleValidation':new(Document));
+            CssStyleFileAbPath = 'AbPath':new((fun(Target_N69642) -> (erlang:get({Target_N69642, '$class'})):toString(Target_N69642) end)(erlang:get({This, fileAbPath})), allbinary_java:string_concat([allbinary_java:string_concat([erlang:get({This, themeName}), erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), erlang:get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})])),
+            CryptFileReader = 'CryptFileReader':new(erlang:get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'}), erlang:get({'CategoryData':getInstance(), 'ENCRYPTED_EXTENSION'})),
+            Document = 'DomDocumentHelper':create((erlang:get({CryptFileReader, '$class'})):get(CryptFileReader, CssStyleFileAbPath)),
+            erlang:put({This, styleValidationInterface}, 'CssStyleValidation':new(Document));
             false -> ok
         end,
-        get({This, styleValidationInterface}).
+        erlang:get({This, styleValidationInterface}).
 
 isValid(This) ->
         try
         try
-            put({local, isValid}, true),
-            case (fun(Target_N70083) -> (get({Target_N70083, '$class'})):contains(Target_N70083, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({local, ?MODULE, 'N70021', isValid}, true),
+            case (fun(Target_N70083) -> (erlang:get({Target_N70083, '$class'})):contains(Target_N70083, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N70142) -> (erlang:get({Target_N70142, '$class'})):putF(Target_N70142, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            case (not (fun(Target_N70216) -> (get({Target_N70216, '$class'})):isValidRequired(Target_N70216, (get({get({This, categoryAbPath}), '$class'})):toString(get({This, categoryAbPath})), get(allbinary_java:static_key('AbSqlData', 'MINSTRING')), get(allbinary_java:static_key('AbSqlData', 'MAXSTRING'))) end)('StringValidationUtil':getInstance())) of
+            case (not (fun(Target_N70216) -> (erlang:get({Target_N70216, '$class'})):isValidRequired(Target_N70216, (fun(Target_N70241) -> (erlang:get({Target_N70241, '$class'})):toString(Target_N70241) end)(erlang:get({This, categoryAbPath})), erlang:get(allbinary_java:static_key('AbSqlData', 'MINSTRING')), erlang:get(allbinary_java:static_key('AbSqlData', 'MAXSTRING'))) end)('StringValidationUtil':getInstance())) of
                 true ->
-                put({local, isValid}, false);
+                erlang:put({local, ?MODULE, 'N70021', isValid}, false);
                 false -> ok
             end,
-            case (not (fun(Target_N70343) -> (get({Target_N70343, '$class'})):isValidRequired(Target_N70343, get({This, themeName}), get(allbinary_java:static_key('AbSqlData', 'MINSTRING')), get(allbinary_java:static_key('AbSqlData', 'MAXSTRING'))) end)('StringValidationUtil':getInstance())) of
+            case (not (fun(Target_N70343) -> (erlang:get({Target_N70343, '$class'})):isValidRequired(Target_N70343, erlang:get({This, themeName}), erlang:get(allbinary_java:static_key('AbSqlData', 'MINSTRING')), erlang:get(allbinary_java:static_key('AbSqlData', 'MAXSTRING'))) end)('StringValidationUtil':getInstance())) of
                 true ->
-                put({local, isValid}, false);
+                erlang:put({local, ?MODULE, 'N70021', isValid}, false);
                 false -> ok
             end,
-            case (not (fun(Target_N70462) -> (get({Target_N70462, '$class'})):booleanValue(Target_N70462) end)((fun(Target_N70469) -> (get({Target_N70469, '$class'})):isValid(Target_N70469) end)((get({This, '$class'})):getCssStyleValidation(This)))) of
+            case (not (fun(Target_N70462) -> (erlang:get({Target_N70462, '$class'})):booleanValue(Target_N70462) end)((fun(Target_N70469) -> (erlang:get({Target_N70469, '$class'})):isValid(Target_N70469) end)((erlang:get({This, '$class'})):getCssStyleValidation(This)))) of
                 true ->
-                put({local, isValid}, false);
+                erlang:put({local, ?MODULE, 'N70021', isValid}, false);
                 false -> ok
             end,
-            case (fun(Target_N70534) -> (get({Target_N70534, '$class'})):contains(Target_N70534, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70534) -> (erlang:get({Target_N70534, '$class'})):contains(Target_N70534, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["End: ", get({local, isValid})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N70593) -> (erlang:get({Target_N70593, '$class'})):putF(Target_N70593, allbinary_java:string_concat(["End: ", erlang:get({local, ?MODULE, 'N70021', isValid})]), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', get({local, isValid})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N70021', isValid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N70685) -> (get({Target_N70685, '$class'})):contains(Target_N70685, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70685) -> (erlang:get({Target_N70685, '$class'})):contains(Target_N70685, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N70744) -> (erlang:get({Target_N70744, '$class'})):put(Target_N70744, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -202,12 +202,12 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Theme Validation Error"),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Theme Validation Error"),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N70985) -> (get({Target_N70985, '$class'})):contains(Target_N70985, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70985) -> (erlang:get({Target_N70985, '$class'})):contains(Target_N70985, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N71044) -> (erlang:get({Target_N71044, '$class'})):put(Target_N71044, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})
@@ -221,29 +221,29 @@ toValidationInfoNode(This, Document) ->
         undefined.
 
 getKey(This) ->
-        (get({This, '$class'})):getName(This).
+        (erlang:get({This, '$class'})):getName(This).
 
 toVector(This) ->
         Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getName(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getPath(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getPreviewImageName(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getPreviewImagePath(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getName(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getPath(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getPreviewImageName(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getPreviewImagePath(This)),
         Vector.
 
 toHashMap(This) ->
         ThemeData = 'ThemeData':getInstance(),
-        HashMap = (fun(Target_N71571) -> (get({Target_N71571, '$class'})):createHashMap(Target_N71571) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({ThemeData, 'NAME'}), (get({This, '$class'})):getName(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({ThemeData, 'PATH'}), (get({This, '$class'})):getPath(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({ThemeData, 'PREVIEW_IMAGE_NAME'}), (get({This, '$class'})):getPreviewImageName(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({ThemeData, 'PREVIEW_IMAGE_PATH'}), (get({This, '$class'})):getPreviewImagePath(This)),
+        HashMap = (fun(Target_N71571) -> (erlang:get({Target_N71571, '$class'})):createHashMap(Target_N71571) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({ThemeData, 'NAME'}), (erlang:get({This, '$class'})):getName(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({ThemeData, 'PATH'}), (erlang:get({This, '$class'})):getPath(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({ThemeData, 'PREVIEW_IMAGE_NAME'}), (erlang:get({This, '$class'})):getPreviewImageName(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({ThemeData, 'PREVIEW_IMAGE_PATH'}), (erlang:get({This, '$class'})):getPreviewImagePath(This)),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'ThemeData':getInstance(), 'NAME'}), (get({This, '$class'})):toHashMap(This)),
-        DomNodeInterface = (get({This, '$class'})):getCssStyleValidation(This),
-        (get({Node, '$class'})):appendChild(Node, (get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, Document)),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get({'ThemeData':getInstance(), 'NAME'}), (erlang:get({This, '$class'})):toHashMap(This)),
+        DomNodeInterface = (erlang:get({This, '$class'})):getCssStyleValidation(This),
+        (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, Document)),
         Node.
 

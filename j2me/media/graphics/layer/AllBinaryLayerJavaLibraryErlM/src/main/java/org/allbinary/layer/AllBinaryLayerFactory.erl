@@ -30,14 +30,14 @@ init_fields(This) ->
 new(Rectangle) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Rectangle),
     This.
 
 '$init'(This, Rectangle) ->
     init_fields(This),
-        put({This, rectangle}, Rectangle).
+        erlang:put({This, rectangle}, Rectangle).
 
 getInstance(This) ->
-        'AllBinaryLayer':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({This, rectangle}), 'ViewPosition':getInstanceD()).
+        'AllBinaryLayer':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({This, rectangle}), 'ViewPosition':getInstanceD()).
 

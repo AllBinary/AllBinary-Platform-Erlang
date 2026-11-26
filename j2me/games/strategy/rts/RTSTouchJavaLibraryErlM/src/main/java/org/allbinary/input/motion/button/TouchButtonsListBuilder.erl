@@ -24,13 +24,13 @@
     apply('BaseTouchInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, baseTouchInputList}, 'BasicArrayListD':new()),
+    erlang:put({This, baseTouchInputList}, 'BasicArrayListD':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,13 +40,13 @@ new() ->
 
 
 addList(This, List) ->
-        Size = (get({get({This, baseTouchInputList}), '$class'})):size(get({This, baseTouchInputList})),
-        put({local, baseTouchInput}, undefined),
+        Size = (fun(Target_N65721) -> (erlang:get({Target_N65721, '$class'})):size(Target_N65721) end)(erlang:get({This, baseTouchInputList})),
+        erlang:put({local, ?MODULE, 'N65695', baseTouchInput}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, baseTouchInput}, (get({get({This, baseTouchInputList}), '$class'})):get(get({This, baseTouchInputList}), Index)),
-            (get({List, '$class'})):addAllList(List, (get({get({local, baseTouchInput}), '$class'})):getList(get({local, baseTouchInput})))
+            erlang:put({local, ?MODULE, 'N65695', baseTouchInput}, (fun(Target_N65805) -> (erlang:get({Target_N65805, '$class'})):get(Target_N65805, Index) end)(erlang:get({This, baseTouchInputList}))),
+            (erlang:get({List, '$class'})):addAllList(List, (fun(Target_N65866) -> (erlang:get({Target_N65866, '$class'})):getList(Target_N65866) end)(erlang:get({local, ?MODULE, 'N65695', baseTouchInput})))
         end, lists:seq(0, Size - 1)).
 
 add(This, BaseTouchInput) ->
-        (get({get({This, baseTouchInputList}), '$class'})):add(get({This, baseTouchInputList}), BaseTouchInput).
+        (fun(Target_N66006) -> (erlang:get({Target_N66006, '$class'})):add(Target_N66006, BaseTouchInput) end)(erlang:get({This, baseTouchInputList})).
 

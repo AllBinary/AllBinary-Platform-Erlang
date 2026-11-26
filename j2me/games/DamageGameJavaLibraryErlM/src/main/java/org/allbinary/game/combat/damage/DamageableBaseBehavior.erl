@@ -20,7 +20,7 @@
 -allbinary_implements(['DamageableInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'DamageableBaseBehavior':new()),
+    erlang:put({?MODULE, instance}, 'DamageableBaseBehavior':new()),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,10 +38,10 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DamageableBaseBehavior', instance)).
+        erlang:get(allbinary_java:static_key('DamageableBaseBehavior', instance)).
 
 getName(This) ->
-        atom_to_list(get({This, '$class'})).
+        atom_to_list(erlang:get({This, '$class'})).
 
 % throws Exception
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->

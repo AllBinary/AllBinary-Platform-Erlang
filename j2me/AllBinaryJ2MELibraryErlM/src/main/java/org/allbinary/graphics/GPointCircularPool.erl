@@ -30,16 +30,16 @@ init_fields(This) ->
 new(Size) when is_integer(Size) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Size),
     This.
 
 '$init'(This, Size) when is_integer(Size) ->
     'BaseCircularPool':'$init'(This),
     init_fields(This),
-        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(Size)),
-        put({This, 'OBJECT_ARRAY'}, array:new(Size, {default, undefined})),
+        erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(Size)),
+        erlang:put({This, 'OBJECT_ARRAY'}, array:new(Size, {default, undefined})),
         lists:foreach(fun(Index) ->
-            put({This, 'OBJECT_ARRAY'}, array:set(Index, 'CustomGPoint':getInstance3(0, 0), get({This, 'OBJECT_ARRAY'})))
+            erlang:put({This, 'OBJECT_ARRAY'}, array:set(Index, 'CustomGPoint':getInstance3(0, 0), erlang:get({This, 'OBJECT_ARRAY'})))
         end, lists:seq((Size - 1), 0, -1)).
 

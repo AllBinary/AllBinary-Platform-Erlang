@@ -21,8 +21,8 @@
 -allbinary_implements(['ArtificialIntelligenceInterface']).
 
 static_init() ->
-    put({?MODULE, 'AI_ID'}, 2),
-    put({?MODULE, instance}, 'ArtificialIntelligence':new()),
+    erlang:put({?MODULE, 'AI_ID'}, 2),
+    erlang:put({?MODULE, instance}, 'ArtificialIntelligence':new()),
     ok.
 
 init_fields(This) ->
@@ -30,12 +30,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ArtificialIntelligence', instance)).
+        erlang:get(allbinary_java:static_key('ArtificialIntelligence', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

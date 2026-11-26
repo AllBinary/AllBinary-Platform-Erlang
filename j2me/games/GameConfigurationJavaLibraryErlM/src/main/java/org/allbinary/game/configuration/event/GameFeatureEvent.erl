@@ -30,18 +30,18 @@ init_fields(This) ->
 new(AnyType, WhatChanged) when (is_list(WhatChanged) orelse WhatChanged =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, WhatChanged),
     This.
 
 '$init'(This, AnyType, WhatChanged) when (is_list(WhatChanged) orelse WhatChanged =:= undefined) ->
         'AllBinaryEventObject':'$init'(This, AnyType),
         init_fields(This),
-        put({This, whatChanged}, WhatChanged).
+        erlang:put({This, whatChanged}, WhatChanged).
 
 getWhatChanged(This) ->
-        get({This, whatChanged}).
+        erlang:get({This, whatChanged}).
 
 getGameOption(This) ->
-        (get({This, '$class'})):getSource(This).
+        (erlang:get({This, '$class'})):getSource(This).
 

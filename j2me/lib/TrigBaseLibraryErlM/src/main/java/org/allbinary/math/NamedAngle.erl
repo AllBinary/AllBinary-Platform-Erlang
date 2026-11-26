@@ -32,12 +32,12 @@ init_fields(This) ->
 new(Angle, Name) when is_integer(Angle), (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Angle, Name),
     This.
 
 '$init'(This, Angle, Name) when is_integer(Angle), (is_list(Name) orelse Name =:= undefined) ->
         'Angle':'$init'(This, Angle),
         init_fields(This),
-        put({This, name}, Name).
+        erlang:put({This, name}, Name).
 

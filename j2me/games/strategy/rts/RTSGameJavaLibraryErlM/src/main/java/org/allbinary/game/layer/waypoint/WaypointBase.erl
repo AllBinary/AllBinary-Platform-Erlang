@@ -33,39 +33,39 @@
 -allbinary_implements(['EventListenerInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_WAYPOINT_BASE'}, 'WaypointBase':new('NoSound':getInstance())),
+    erlang:put({?MODULE, 'NULL_WAYPOINT_BASE'}, 'WaypointBase':new('NoSound':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, connectedWaypointList}, 'BasicArrayListD':new()),
+    erlang:put({This, connectedWaypointList}, 'BasicArrayListD':new()),
     allbinary_java:init_field(This, sound, undefined),
-    put({This, allBinaryGameLayerManagerP}, 'AllBinaryGameLayerManager':getNullInstance()),
+    erlang:put({This, allBinaryGameLayerManagerP}, 'AllBinaryGameLayerManager':getNullInstance()),
     ok.
 
 
 new(Sound) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Sound),
     This.
 
 '$init'(This, Sound) ->
     init_fields(This),
-        put({This, sound}, Sound).
+        erlang:put({This, sound}, Sound).
 
 getSound(This) ->
-        get({This, sound}).
+        erlang:get({This, sound}).
 
 % throws Exception
 setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
-        put({This, allBinaryGameLayerManagerP}, AllBinaryGameLayerManager).
+        erlang:put({This, allBinaryGameLayerManagerP}, AllBinaryGameLayerManager).
 
 getConnectedWaypointList(This) ->
-        get({This, connectedWaypointList}).
+        erlang:get({This, connectedWaypointList}).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 % throws Exception
 getPathFindingInfo(This, GeographicMapCellPosition) ->

@@ -22,19 +22,19 @@
     apply('ShaderUpdater', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'AppRendererShaderUpdaterFactory':new()),
+    erlang:put({?MODULE, instanceC}, 'AppRendererShaderUpdaterFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NULL_SHADER_COMPOSITE_ARRAY'}, array:new(0, {default, undefined})),
-    put({This, shaderCompositeArray}, get({This, 'NULL_SHADER_COMPOSITE_ARRAY'})),
-    put({This, shaderOpenGLProcessorArray}, array:new(0, {default, undefined})),
+    erlang:put({This, 'NULL_SHADER_COMPOSITE_ARRAY'}, array:new(0, {default, undefined})),
+    erlang:put({This, shaderCompositeArray}, erlang:get({This, 'NULL_SHADER_COMPOSITE_ARRAY'})),
+    erlang:put({This, shaderOpenGLProcessorArray}, array:new(0, {default, undefined})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,10 +44,10 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AppRendererShaderUpdaterFactory', instanceC)).
+        erlang:get(allbinary_java:static_key('AppRendererShaderUpdaterFactory', instanceC)).
 
 getTestShaders(This) ->
-        get({This, shaderOpenGLProcessorArray}).
+        erlang:get({This, shaderOpenGLProcessorArray}).
 
 setShaderComposite(This, Object3d) ->
         ok.

@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'RemoteHighScoresData':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'RemoteHighScoresData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'HIGH_SCORES'}, "HIGH_SCORES"),
-    put({This, 'CUSTOMER_USER_NAME'}, "CUSTOMER_USER_NAME"),
-    put({This, 'DISPLAY_NAME'}, "DISPLAY_NAME"),
-    put({This, 'SCORE'}, "SCORE"),
-    put({This, 'GAME_INFO'}, "GAME_INFO"),
-    put({This, 'GAME_CONFIGURATION'}, "GAME_CONFIGURATION"),
+    erlang:put({This, 'HIGH_SCORES'}, "HIGH_SCORES"),
+    erlang:put({This, 'CUSTOMER_USER_NAME'}, "CUSTOMER_USER_NAME"),
+    erlang:put({This, 'DISPLAY_NAME'}, "DISPLAY_NAME"),
+    erlang:put({This, 'SCORE'}, "SCORE"),
+    erlang:put({This, 'GAME_INFO'}, "GAME_INFO"),
+    erlang:put({This, 'GAME_CONFIGURATION'}, "GAME_CONFIGURATION"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,5 +42,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RemoteHighScoresData', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('RemoteHighScoresData', 'SINGLETON')).
 

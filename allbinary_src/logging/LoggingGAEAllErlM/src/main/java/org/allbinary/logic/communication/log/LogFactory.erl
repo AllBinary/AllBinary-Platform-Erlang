@@ -24,7 +24,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,5 +36,5 @@ getInstance(SpecialMessage, AnyType, FunctionName, Exception) when (is_list(Spec
         'Log':new(SpecialMessage, AnyType, FunctionName, Exception).
 
 getInstanceF(SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        'Log':new(SpecialMessage, AnyType, FunctionName, get({'NullUtil':getInstance(), 'NULL_OBJECT'})).
+        'Log':new(SpecialMessage, AnyType, FunctionName, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})).
 

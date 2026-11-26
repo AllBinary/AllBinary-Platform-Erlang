@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,7 +38,7 @@ new() ->
 
 
 getName(This) ->
-        atom_to_list(get({This, '$class'})).
+        atom_to_list(erlang:get({This, '$class'})).
 
 % throws Exception
 update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->

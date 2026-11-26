@@ -21,44 +21,44 @@
 init_fields(This) ->
     allbinary_java:init_field(This, command, undefined),
     allbinary_java:init_field(This, treeNode, undefined),
-    put({This, angle}, 0.0),
+    erlang:put({This, angle}, 0.0),
     ok.
 
 
 new(Command, TreeNode) when (is_list(Command) orelse Command =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Command, TreeNode),
     This.
 
 '$init'(This, Command, TreeNode) when (is_list(Command) orelse Command =:= undefined) ->
     init_fields(This),
-        put({This, command}, Command),
-        put({This, treeNode}, TreeNode).
+        erlang:put({This, command}, Command),
+        erlang:put({This, treeNode}, TreeNode).
 
 new(Command, Angle, TreeNode) when (is_list(Command) orelse Command =:= undefined), is_number(Angle) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Command, Angle, TreeNode),
     This.
 
 '$init'(This, Command, Angle, TreeNode) when (is_list(Command) orelse Command =:= undefined), is_number(Angle) ->
     init_fields(This),
-        put({This, command}, Command),
-        put({This, treeNode}, TreeNode),
-        (get({This, '$class'})):setAngle(This, Angle).
+        erlang:put({This, command}, Command),
+        erlang:put({This, treeNode}, TreeNode),
+        (erlang:get({This, '$class'})):setAngle(This, Angle).
 
 getCommand(This) ->
-        get({This, command}).
+        erlang:get({This, command}).
 
 getTreeNode(This) ->
-        get({This, treeNode}).
+        erlang:get({This, treeNode}).
 
 getAngle(This) ->
-        get({This, angle}).
+        erlang:get({This, angle}).
 
 setAngle(This, Angle) when is_number(Angle) ->
-        put({This, angle}, Angle).
+        erlang:put({This, angle}, Angle).
 

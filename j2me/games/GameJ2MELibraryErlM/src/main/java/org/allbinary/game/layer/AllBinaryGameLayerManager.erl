@@ -33,42 +33,42 @@
     apply('AllBinaryLayerManager', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_ALLBINARY_LAYER_MANAGER'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({?MODULE, 'ID'}, (fun(Target_N66205) -> (get({Target_N66205, '$class'})):getAt(Target_N66205, 22) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'NULL_ALLBINARY_LAYER_MANAGER'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'ID'}, (fun(Target_N66205) -> (erlang:get({Target_N66205, '$class'})):getAt(Target_N66205, 22) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
     allbinary_java:init_field(This, backgroundBasicColor, undefined),
     allbinary_java:init_field(This, foregroundBasicColor, undefined),
     allbinary_java:init_field(This, gameInfo, undefined),
-    put({This, playerGameInputCompositeInterface}, get(allbinary_java:static_key('NullPlayerGameInputComposite', 'NULL_PLAYER_GAME_INPUT_COMPOSITE'))),
+    erlang:put({This, playerGameInputCompositeInterface}, erlang:get(allbinary_java:static_key('NullPlayerGameInputComposite', 'NULL_PLAYER_GAME_INPUT_COMPOSITE'))),
     ok.
 
 
 getNullInstance() ->
-        case (get(allbinary_java:static_key('AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER'), 'AllBinaryGameLayerManager':new(get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'}), get(allbinary_java:static_key('GameInfo', 'NONE'))));
+            erlang:put(allbinary_java:static_key('AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER'), 'AllBinaryGameLayerManager':new(erlang:get({'BasicColorFactory':getInstance(), 'BLACK'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}), erlang:get(allbinary_java:static_key('GameInfo', 'NONE'))));
             false -> ok
         end,
-        get(allbinary_java:static_key('AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER')).
+        erlang:get(allbinary_java:static_key('AllBinaryGameLayerManager', 'NULL_ALLBINARY_LAYER_MANAGER')).
 
 new(BackgroundBasicColor, ForegroundBasicColor, GameInfo) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BackgroundBasicColor, ForegroundBasicColor, GameInfo),
     This.
 
 '$init'(This, BackgroundBasicColor, ForegroundBasicColor, GameInfo) ->
     'AllBinaryLayerManager':'$init'(This),
     init_fields(This),
-        put({This, backgroundBasicColor}, BackgroundBasicColor),
-        put({This, foregroundBasicColor}, ForegroundBasicColor),
+        erlang:put({This, backgroundBasicColor}, BackgroundBasicColor),
+        erlang:put({This, foregroundBasicColor}, ForegroundBasicColor),
         ItemColorFactory = 'ItemColorFactory':getInstance(),
-        put({ItemColorFactory, 'INVERT_PAINT'}, (get({get({This, backgroundBasicColor}), '$class'})):intValue(get({This, backgroundBasicColor}))),
-        put({ItemColorFactory, 'PAINT'}, (get({get({This, foregroundBasicColor}), '$class'})):intValue(get({This, foregroundBasicColor}))),
-        put({This, gameInfo}, GameInfo).
+        erlang:put({ItemColorFactory, 'INVERT_PAINT'}, (fun(Target_N66517) -> (erlang:get({Target_N66517, '$class'})):intValue(Target_N66517) end)(erlang:get({This, backgroundBasicColor}))),
+        erlang:put({ItemColorFactory, 'PAINT'}, (fun(Target_N66561) -> (erlang:get({Target_N66561, '$class'})):intValue(Target_N66561) end)(erlang:get({This, foregroundBasicColor}))),
+        erlang:put({This, gameInfo}, GameInfo).
 
 getLayerManager(This) ->
         This.
@@ -77,36 +77,36 @@ init(This) ->
         ok.
 
 getBackgroundBasicColor(This) ->
-        get({This, backgroundBasicColor}).
+        erlang:get({This, backgroundBasicColor}).
 
 setBackgroundBasicColor(This, BackgroundBasicColor) ->
-        put({This, backgroundBasicColor}, BackgroundBasicColor),
-        put({'ItemColorFactory':getInstance(), 'INVERT_PAINT'}, (get({get({This, backgroundBasicColor}), '$class'})):intValue(get({This, backgroundBasicColor}))).
+        erlang:put({This, backgroundBasicColor}, BackgroundBasicColor),
+        erlang:put({'ItemColorFactory':getInstance(), 'INVERT_PAINT'}, (fun(Target_N66869) -> (erlang:get({Target_N66869, '$class'})):intValue(Target_N66869) end)(erlang:get({This, backgroundBasicColor}))).
 
 getForegroundBasicColor(This) ->
-        get({This, foregroundBasicColor}).
+        erlang:get({This, foregroundBasicColor}).
 
 setForegroundBasicColor(This, ForegroundBasicColor) ->
-        put({This, foregroundBasicColor}, ForegroundBasicColor),
-        put({'ItemColorFactory':getInstance(), 'PAINT'}, (get({get({This, foregroundBasicColor}), '$class'})):intValue(get({This, foregroundBasicColor}))).
+        erlang:put({This, foregroundBasicColor}, ForegroundBasicColor),
+        erlang:put({'ItemColorFactory':getInstance(), 'PAINT'}, (fun(Target_N67046) -> (erlang:get({Target_N67046, '$class'})):intValue(Target_N67046) end)(erlang:get({This, foregroundBasicColor}))).
 
 getGameInfo(This) ->
-        get({This, gameInfo}).
+        erlang:get({This, gameInfo}).
 
 setGameInfo(This, GameInfo) ->
-        put({This, gameInfo}, GameInfo).
+        erlang:put({This, gameInfo}, GameInfo).
 
 setLayerProcessorList(This, List) ->
-        LayerProcessorInterfaceArray = array:new((get({List, '$class'})):size(List), {default, undefined}),
-        Size = array:size(LayerProcessorInterfaceArray),
+        erlang:put({local, ?MODULE, 'N67236', layerProcessorInterfaceArray}, array:new((erlang:get({List, '$class'})):size(List), {default, undefined})),
+        Size = array:size(erlang:get({local, ?MODULE, 'N67236', layerProcessorInterfaceArray})),
         lists:foreach(fun(Index) ->
-            array:set(Index, array:get(Index, get({List, objectArray})), LayerProcessorInterfaceArray)
+            erlang:put({local, ?MODULE, 'N67236', layerProcessorInterfaceArray}, array:set(Index, array:get(Index, erlang:get({List, objectArray})), erlang:get({local, ?MODULE, 'N67236', layerProcessorInterfaceArray})))
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):setLayerProcessorArray(This, LayerProcessorInterfaceArray).
+        (erlang:get({This, '$class'})):setLayerProcessorArray(This, erlang:get({local, ?MODULE, 'N67236', layerProcessorInterfaceArray})).
 
 setPlayerGameInputCompositeInterface(This, PlayerGameInputCompositeInterface) ->
-        put({This, playerGameInputCompositeInterface}, PlayerGameInputCompositeInterface).
+        erlang:put({This, playerGameInputCompositeInterface}, PlayerGameInputCompositeInterface).
 
 getPlayerGameInputCompositeInterface(This) ->
-        get({This, playerGameInputCompositeInterface}).
+        erlang:get({This, playerGameInputCompositeInterface}).
 

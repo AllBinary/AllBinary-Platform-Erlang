@@ -26,27 +26,27 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'InitInfo':new()),
+    erlang:put({?MODULE, instance}, 'InitInfo':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'TESTING'}, "TESTING"),
-    put({This, 'MAINPATH'}, "MAINPATH"),
-    put({This, 'TESTHTMLPATH'}, "TESTHTMLPATH"),
-    put({This, testing}, undefined),
-    put({This, mainPath}, undefined),
-    put({This, testHtmlPath}, undefined),
-    put({This, hasRead}, false),
+    erlang:put({This, 'TESTING'}, "TESTING"),
+    erlang:put({This, 'MAINPATH'}, "MAINPATH"),
+    erlang:put({This, 'TESTHTMLPATH'}, "TESTHTMLPATH"),
+    erlang:put({This, testing}, undefined),
+    erlang:put({This, mainPath}, undefined),
+    erlang:put({This, testHtmlPath}, undefined),
+    erlang:put({This, hasRead}, false),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('InitInfo', instance)).
+        erlang:get(allbinary_java:static_key('InitInfo', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -58,30 +58,30 @@ new() ->
 set(This) ->
         try
             InitInfoEntity = 'InitInfoEntity':new(),
-            case (fun(Target_N66284) -> (get({Target_N66284, '$class'})):contains(Target_N66284, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66284) -> (erlang:get({Target_N66284, '$class'})):contains(Target_N66284, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':put("created entity", "InitInfo", "set()");
                 false -> ok
             end,
-            case (not (get({InitInfoEntity, '$class'})):is(InitInfoEntity)) of
+            case (not (erlang:get({InitInfoEntity, '$class'})):is(InitInfoEntity)) of
                 true ->
-                case (fun(Target_N66534) -> (get({Target_N66534, '$class'})):contains(Target_N66534, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N66534) -> (erlang:get({Target_N66534, '$class'})):contains(Target_N66534, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     'PreLogUtil':put("adding", "InitInfo", "set()");
                     false -> ok
                 end,
-                (get({InitInfoEntity, '$class'})):add(InitInfoEntity);
+                (erlang:get({InitInfoEntity, '$class'})):add(InitInfoEntity);
                 false ->
-                case (fun(Target_N66410) -> (get({Target_N66410, '$class'})):contains(Target_N66410, get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N66410) -> (erlang:get({Target_N66410, '$class'})):contains(Target_N66410, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     'PreLogUtil':put("update", "InitInfo", "set()");
                     false -> ok
                 end,
-                (get({InitInfoEntity, '$class'})):update(InitInfoEntity)
+                (erlang:get({InitInfoEntity, '$class'})):update(InitInfoEntity)
             end,
-            put({This, hasRead}, false)
+            erlang:put({This, hasRead}, false)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66690) -> (get({Target_N66690, '$class'})):contains(Target_N66690, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66690) -> (erlang:get({Target_N66690, '$class'})):contains(Target_N66690, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE("error", "InitInfo", "set()", E);
                 false -> ok
@@ -90,11 +90,11 @@ set(This) ->
 
 set(This, HashMap) ->
         try
-            put({This, testing}, (get({HashMap, '$class'})):get(HashMap, get({This, 'TESTING'}))),
-            put({This, mainPath}, 'AbPath':new((get({HashMap, '$class'})):get(HashMap, get({This, 'MAINPATH'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-            put({This, testHtmlPath}, 'AbPath':new((get({HashMap, '$class'})):get(HashMap, get({This, 'TESTHTMLPATH'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))
+            erlang:put({This, testing}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({This, 'TESTING'}))),
+            erlang:put({This, mainPath}, 'AbPath':new((erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({This, 'MAINPATH'})), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+            erlang:put({This, testHtmlPath}, 'AbPath':new((erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({This, 'TESTHTMLPATH'})), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67145) -> (get({Target_N67145, '$class'})):contains(Target_N67145, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67145) -> (erlang:get({Target_N67145, '$class'})):contains(Target_N67145, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE("error", "InitInfo", "set()", E);
                 false -> ok
@@ -104,13 +104,13 @@ set(This, HashMap) ->
 get(This) ->
         try
         try
-            put({This, testing}, undefined),
-            put({This, mainPath}, undefined),
-            put({This, testHtmlPath}, undefined),
+            erlang:put({This, testing}, undefined),
+            erlang:put({This, mainPath}, undefined),
+            erlang:put({This, testHtmlPath}, undefined),
             InitInfoEntity = 'InitInfoEntity':new(),
-            (get({InitInfoEntity, '$class'})):get(InitInfoEntity)
+            (erlang:get({InitInfoEntity, '$class'})):get(InitInfoEntity)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67469) -> (get({Target_N67469, '$class'})):contains(Target_N67469, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67469) -> (erlang:get({Target_N67469, '$class'})):contains(Target_N67469, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE("error", "InitInfo", "set()", E);
                 false -> ok
@@ -120,19 +120,19 @@ get(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setHasRead(This, Value) when is_boolean(Value) ->
-        put({This, hasRead}, Value).
+        erlang:put({This, hasRead}, Value).
 
 updateIfNeeded(This) ->
         try
         try
-            case (not get({This, hasRead})) of
+            case (not erlang:get({This, hasRead})) of
                 true ->
-                put({This, hasRead}, true),
-                (get({This, '$class'})):get(This);
+                erlang:put({This, hasRead}, true),
+                (erlang:get({This, '$class'})):get(This);
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67787) -> (get({Target_N67787, '$class'})):contains(Target_N67787, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67787) -> (erlang:get({Target_N67787, '$class'})):contains(Target_N67787, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE("error", "InitInfo", "updateIfNeeded()", E);
                 false -> ok
@@ -144,10 +144,10 @@ updateIfNeeded(This) ->
 isTesting(This) ->
         try
         try
-            (get({This, '$class'})):updateIfNeeded(This),
-            throw({'$return', (fun(Target_N67969) -> (get({Target_N67969, '$class'})):getFromString(Target_N67969, get({This, testing})) end)('BooleanUtil':getInstance())})
+            (erlang:get({This, '$class'})):updateIfNeeded(This),
+            throw({'$return', (fun(Target_N67969) -> (erlang:get({Target_N67969, '$class'})):getFromString(Target_N67969, erlang:get({This, testing})) end)('BooleanUtil':getInstance())})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68023) -> (get({Target_N68023, '$class'})):contains(Target_N68023, get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68023) -> (erlang:get({Target_N68023, '$class'})):contains(Target_N68023, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 'PreLogUtil':putOE("error", "InitInfo", "updateIfNeeded()", E);
                 false -> ok
@@ -157,15 +157,15 @@ isTesting(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTesting(This) ->
-        (get({This, '$class'})):updateIfNeeded(This),
-        get({This, testing}).
+        (erlang:get({This, '$class'})):updateIfNeeded(This),
+        erlang:get({This, testing}).
 
 getTestHtmlPath(This) ->
         try
-        (get({This, '$class'})):updateIfNeeded(This),
-        case (get({This, testHtmlPath}) =/= undefined) of
+        (erlang:get({This, '$class'})):updateIfNeeded(This),
+        case (erlang:get({This, testHtmlPath}) =/= undefined) of
             true ->
-            throw({'$return', (get({get({This, testHtmlPath}), '$class'})):toString(get({This, testHtmlPath}))});
+            throw({'$return', (fun(Target_N68300) -> (erlang:get({Target_N68300, '$class'})):toString(Target_N68300) end)(erlang:get({This, testHtmlPath}))});
             false ->
             throw({'$return', undefined})
         end
@@ -173,23 +173,23 @@ getTestHtmlPath(This) ->
 
 getMainPath(This) ->
         try
-        (get({This, '$class'})):updateIfNeeded(This),
-        case (get({This, mainPath}) =/= undefined) of
+        (erlang:get({This, '$class'})):updateIfNeeded(This),
+        case (erlang:get({This, mainPath}) =/= undefined) of
             true ->
-            throw({'$return', (get({get({This, mainPath}), '$class'})):toString(get({This, mainPath}))});
+            throw({'$return', (fun(Target_N68412) -> (erlang:get({Target_N68412, '$class'})):toString(Target_N68412) end)(erlang:get({This, mainPath}))});
             false ->
             throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setTesting(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testing}, Value).
+        erlang:put({This, testing}, Value).
 
 setTestHtmlPath(This, Value) ->
-        put({This, testHtmlPath}, Value).
+        erlang:put({This, testHtmlPath}, Value).
 
 setMainPath(This, Value) ->
-        put({This, mainPath}, Value).
+        erlang:put({This, mainPath}, Value).
 
 isMainPathValid(This, AbPath) ->
         true.
@@ -199,12 +199,12 @@ isTestHtmlPathValid(This, AbPath) ->
 
 % throws Exception
 isTestingValid(This, Testing) when (is_list(Testing) orelse Testing =:= undefined) ->
-        (fun(Target_N68795) -> (get({Target_N68795, '$class'})):isStringBoolean(Target_N68795, Testing) end)('BooleanUtil':getInstance()).
+        (fun(Target_N68795) -> (erlang:get({Target_N68795, '$class'})):isStringBoolean(Target_N68795, Testing) end)('BooleanUtil':getInstance()).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N68899) -> (get({Target_N68899, '$class'})):createHashMap(Target_N68899) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({This, 'TESTING'}), (get({This, '$class'})):getTesting(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({This, 'MAINPATH'}), (get({This, '$class'})):getMainPath(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({This, 'TESTHTMLPATH'}), (get({This, '$class'})):getTestHtmlPath(This)),
+        HashMap = (fun(Target_N68899) -> (erlang:get({Target_N68899, '$class'})):createHashMap(Target_N68899) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({This, 'TESTING'}), (erlang:get({This, '$class'})):getTesting(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({This, 'MAINPATH'}), (erlang:get({This, '$class'})):getMainPath(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({This, 'TESTHTMLPATH'}), (erlang:get({This, '$class'})):getTestHtmlPath(This)),
         HashMap.
 

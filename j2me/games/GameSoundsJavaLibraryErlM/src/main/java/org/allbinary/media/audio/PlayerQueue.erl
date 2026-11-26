@@ -24,12 +24,12 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'TOTAL'}, "Sounds In Queue: "),
+    erlang:put({?MODULE, 'TOTAL'}, "Sounds In Queue: "),
     ok.
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     allbinary_java:init_field(This, max, 0),
     ok.
 
@@ -37,61 +37,61 @@ init_fields(This) ->
 new(Max) when is_integer(Max) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Max),
     This.
 
 '$init'(This, Max) when is_integer(Max) ->
     init_fields(This),
-        put({This, max}, Max).
+        erlang:put({This, max}, Max).
 
 add(This, Sound) ->
         try
-            case (not (get({get({This, list}), '$class'})):contains(get({This, list}), Sound)) of
+            case (not (fun(Target_N66003) -> (erlang:get({Target_N66003, '$class'})):contains(Target_N66003, Sound) end)(erlang:get({This, list}))) of
                 true ->
-                (get({get({This, list}), '$class'})):add(get({This, list}), Sound);
+                (fun(Target_N66042) -> (erlang:get({Target_N66042, '$class'})):add(Target_N66042, Sound) end)(erlang:get({This, list}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'PreLogUtil':put(get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'ADD'}))
+            'PreLogUtil':put(erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'ADD'}))
         end.
 
 process(This) ->
         try
-        put({local, sound}, 'NoSound':getInstance()),
+        erlang:put({local, ?MODULE, 'N66215', sound}, 'NoSound':getInstance()),
         try
-            put({local, played}, false),
-            case ((get({get({This, list}), '$class'})):size(get({This, list})) > 0) of
+            erlang:put({local, ?MODULE, 'N66215', played}, false),
+            case ((fun(Target_N66308) -> (erlang:get({Target_N66308, '$class'})):size(Target_N66308) end)(erlang:get({This, list})) > 0) of
                 true ->
-                put({local, sound}, (get({get({This, list}), '$class'})):removeAt(get({This, list}), 0)),
-                case (get({local, sound}) =/= undefined) of
+                erlang:put({local, ?MODULE, 'N66215', sound}, (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):removeAt(Target_N66355, 0) end)(erlang:get({This, list}))),
+                case (erlang:get({local, ?MODULE, 'N66215', sound}) =/= undefined) of
                     true ->
-                    (fun(Target_N66419) -> (get({Target_N66419, '$class'})):start(Target_N66419) end)((get({get({local, sound}), '$class'})):getPlayerP(get({local, sound})));
+                    (fun(Target_N66419) -> (erlang:get({Target_N66419, '$class'})):start(Target_N66419) end)((fun(Target_N66426) -> (erlang:get({Target_N66426, '$class'})):getPlayerP(Target_N66426) end)(erlang:get({local, ?MODULE, 'N66215', sound})));
                     false -> ok
                 end,
-                (fun Loop() -> case ((get({get({This, list}), '$class'})):size(get({This, list})) > get({This, max})) of true ->
-                    (get({get({This, list}), '$class'})):removeAt(get({This, list}), 0),
+                (fun Loop() -> case ((fun(Target_N66499) -> (erlang:get({Target_N66499, '$class'})):size(Target_N66499) end)(erlang:get({This, list})) > erlang:get({This, max})) of true ->
+                    (fun(Target_N66466) -> (erlang:get({Target_N66466, '$class'})):removeAt(Target_N66466, 0) end)(erlang:get({This, list})),
                     Loop();
                 false -> ok end end)(),
-                put({local, played}, true);
+                erlang:put({local, ?MODULE, 'N66215', played}, true);
                 false -> ok
             end,
-            throw({'$return', get({local, played})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N66215', played})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, resource}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            case (get({local, sound}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N66215', resource}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            case (erlang:get({local, ?MODULE, 'N66215', sound}) =/= undefined) of
                 true ->
-                put({local, resource}, (get({get({local, sound}), '$class'})):getResource(get({local, sound})));
+                erlang:put({local, ?MODULE, 'N66215', resource}, (fun(Target_N66669) -> (erlang:get({Target_N66669, '$class'})):getResource(Target_N66669) end)(erlang:get({local, ?MODULE, 'N66215', sound})));
                 false -> ok
             end,
-            'PreLogUtil':put((fun(Target_N66710) -> (get({Target_N66710, '$class'})):toString(Target_N66710) end)((fun(Target_N66717) -> (get({Target_N66717, '$class'})):append(Target_N66717, get({local, resource})) end)((fun(Target_N66724) -> (get({Target_N66724, '$class'})):append(Target_N66724, get({get({This, commonStrings}), 'EXCEPTION_LABEL'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'PROCESS'})),
+            'PreLogUtil':put((fun(Target_N66710) -> (erlang:get({Target_N66710, '$class'})):toString(Target_N66710) end)((fun(Target_N66717) -> (erlang:get({Target_N66717, '$class'})):append(Target_N66717, erlang:get({local, ?MODULE, 'N66215', resource})) end)((fun(Target_N66724) -> (erlang:get({Target_N66724, '$class'})):append(Target_N66724, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'})),
             throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 clear(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})).
+        (fun(Target_N66867) -> (erlang:get({Target_N66867, '$class'})):clear(Target_N66867) end)(erlang:get({This, list})).
 
 toString(This) ->
-        (fun(Target_N66915) -> (get({Target_N66915, '$class'})):toString(Target_N66915) end)((fun(Target_N66922) -> (get({Target_N66922, '$class'})):appendint(Target_N66922, (get({get({This, list}), '$class'})):size(get({This, list}))) end)((fun(Target_N66929) -> (get({Target_N66929, '$class'})):append(Target_N66929, get(allbinary_java:static_key('PlayerQueue', 'TOTAL'))) end)('StringMaker':new()))).
+        (fun(Target_N66915) -> (erlang:get({Target_N66915, '$class'})):toString(Target_N66915) end)((fun(Target_N66922) -> (erlang:get({Target_N66922, '$class'})):appendint(Target_N66922, (fun(Target_N66970) -> (erlang:get({Target_N66970, '$class'})):size(Target_N66970) end)(erlang:get({This, list}))) end)((fun(Target_N66929) -> (erlang:get({Target_N66929, '$class'})):append(Target_N66929, erlang:get(allbinary_java:static_key('PlayerQueue', 'TOTAL'))) end)('StringMaker':new()))).
 

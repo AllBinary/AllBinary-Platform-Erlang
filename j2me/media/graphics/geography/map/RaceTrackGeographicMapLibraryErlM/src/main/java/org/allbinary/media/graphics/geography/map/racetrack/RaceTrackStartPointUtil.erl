@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,9 +40,9 @@ new() ->
 
 % throws Exception
 get(GeographicMapInterface, PathFindingInfo, Index) when is_integer(Index) ->
-        List = (get({PathFindingInfo, '$class'})):getStartPathFindingNodeList(PathFindingInfo),
-        StartPathFindingNode = (get({List, '$class'})):get(List, Index),
-        GeographicMapCellPosition = get({StartPathFindingNode, geographicMapCellPosition}),
-        Point = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
-        (fun(Target_N66067) -> (get({Target_N66067, '$class'})):createXY(Target_N66067, (get({Point, '$class'})):getX(Point), ((get({Point, '$class'})):getY(Point) + (fun(Target_N66128) -> (get({Target_N66128, '$class'})):getHalfCellHeight(Target_N66128) end)((get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)))) end)('PointFactory':getInstance()).
+        List = (erlang:get({PathFindingInfo, '$class'})):getStartPathFindingNodeList(PathFindingInfo),
+        StartPathFindingNode = (erlang:get({List, '$class'})):get(List, Index),
+        GeographicMapCellPosition = erlang:get({StartPathFindingNode, geographicMapCellPosition}),
+        Point = (erlang:get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
+        (fun(Target_N66067) -> (erlang:get({Target_N66067, '$class'})):createXY(Target_N66067, (erlang:get({Point, '$class'})):getX(Point), ((erlang:get({Point, '$class'})):getY(Point) + (fun(Target_N66128) -> (erlang:get({Target_N66128, '$class'})):getHalfCellHeight(Target_N66128) end)((erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)))) end)('PointFactory':getInstance()).
 

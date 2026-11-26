@@ -34,7 +34,7 @@
     apply('UserView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, userName, undefined),
     ok.
 
@@ -42,22 +42,22 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'UserView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, userName}, (fun(Target_N66072) -> (get({Target_N66072, '$class'})):getUserName(Target_N66072) end)((get({This, '$class'})):getWeblisketSession(This))).
+        erlang:put({This, userName}, (fun(Target_N66072) -> (erlang:get({Target_N66072, '$class'})):getUserName(Target_N66072) end)((erlang:get({This, '$class'})):getWeblisketSession(This))).
 
 isValid(This) ->
         try
         try
-            case ((fun(Target_N66165) -> (get({Target_N66165, '$class'})):isValid(Target_N66165, get({This, userName})) end)('UserName':getInstance()) =:= true) of
+            case ((fun(Target_N66165) -> (erlang:get({Target_N66165, '$class'})):isValid(Target_N66165, erlang:get({This, userName})) end)('UserName':getInstance()) =:= true) of
                 true ->
-                put({This, user}, (fun(Target_N66263) -> (get({Target_N66263, '$class'})):getUser(Target_N66263, get({This, userName})) end)('UserEntityFactory':getInstance())),
-                case (get({This, user}) =:= undefined) of
+                erlang:put({This, user}, (fun(Target_N66263) -> (erlang:get({Target_N66263, '$class'})):getUser(Target_N66263, erlang:get({This, userName})) end)('UserEntityFactory':getInstance())),
+                case (erlang:get({This, user}) =:= undefined) of
                     true ->
                     throw({'$return', false});
                     false -> ok
@@ -65,11 +65,11 @@ isValid(This) ->
                 false ->
                 throw({'$return', false})
             end,
-            throw({'$return', (get({get({This, user}), '$class'})):isValid(get({This, user}))})
+            throw({'$return', (fun(Target_N66359) -> (erlang:get({Target_N66359, '$class'})):isValid(Target_N66359) end)(erlang:get({This, user}))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66394) -> (get({Target_N66394, '$class'})):contains(Target_N66394, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66394) -> (erlang:get({Target_N66394, '$class'})):contains(Target_N66394, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N66453) -> (erlang:get({Target_N66453, '$class'})):put(Target_N66453, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -80,40 +80,40 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            case (fun(Target_N66635) -> (get({Target_N66635, '$class'})):booleanValue(Target_N66635) end)((fun(Target_N66642) -> (get({Target_N66642, '$class'})):isValid(Target_N66642, get({This, userName})) end)('UserName':getInstance())) of
+            case (fun(Target_N66635) -> (erlang:get({Target_N66635, '$class'})):booleanValue(Target_N66635) end)((fun(Target_N66642) -> (erlang:get({Target_N66642, '$class'})):isValid(Target_N66642, erlang:get({This, userName})) end)('UserName':getInstance())) of
                 true ->
-                case (fun(Target_N66743) -> (get({Target_N66743, '$class'})):contains(Target_N66743, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N66743) -> (erlang:get({Target_N66743, '$class'})):contains(Target_N66743, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "User Name is valid", This, "validationInfo()");
+                    (fun(Target_N66802) -> (erlang:get({Target_N66802, '$class'})):putF(Target_N66802, "User Name is valid", This, "validationInfo()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                put({This, user}, (fun(Target_N66857) -> (get({Target_N66857, '$class'})):getUser(Target_N66857, get({This, userName})) end)('UserEntityFactory':getInstance())),
-                case (get({This, user}) =:= undefined) of
+                erlang:put({This, user}, (fun(Target_N66857) -> (erlang:get({Target_N66857, '$class'})):getUser(Target_N66857, erlang:get({This, userName})) end)('UserEntityFactory':getInstance())),
+                case (erlang:get({This, user}) =:= undefined) of
                     true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "User does not exist.<br />"),
-                    throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "User does not exist.<br />"),
+                    throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
                     false -> ok
                 end;
                 false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "User Name is not valid.<br />"),
-                throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "User Name is not valid.<br />"),
+                throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
             end,
-            case ((get({get({This, user}), '$class'})):isValid(get({This, user})) =:= false) of
+            case ((fun(Target_N66984) -> (erlang:get({Target_N66984, '$class'})):isValid(Target_N66984) end)(erlang:get({This, user})) =:= false) of
                 true ->
-                case (fun(Target_N67028) -> (get({Target_N67028, '$class'})):contains(Target_N67028, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67028) -> (erlang:get({Target_N67028, '$class'})):contains(Target_N67028, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "User exists but is invalid - Probably manually modified", This, "validationInfo()");
+                    (fun(Target_N67087) -> (erlang:get({Target_N67087, '$class'})):putF(Target_N67087, "User exists but is invalid - Probably manually modified", This, "validationInfo()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                (get({StringBuffer, '$class'})):append(StringBuffer, "User data is not valid - Please call administrator.<br />"),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, user}), '$class'})):validationInfo(get({This, user})));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "User data is not valid - Please call administrator.<br />"),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67171) -> (erlang:get({Target_N67171, '$class'})):validationInfo(Target_N67171) end)(erlang:get({This, user})));
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67231) -> (get({Target_N67231, '$class'})):contains(Target_N67231, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67231) -> (erlang:get({Target_N67231, '$class'})):contains(Target_N67231, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N67290) -> (erlang:get({Target_N67290, '$class'})):put(Target_N67290, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})

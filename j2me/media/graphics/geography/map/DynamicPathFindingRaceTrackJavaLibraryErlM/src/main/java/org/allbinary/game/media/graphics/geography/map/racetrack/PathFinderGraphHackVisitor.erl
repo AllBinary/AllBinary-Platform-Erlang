@@ -35,14 +35,14 @@
     apply('BasePathFinderGraphVisitor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight),
     This.
 
@@ -52,102 +52,102 @@ new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_i
 
 % throws Exception
 visit(This, Graph, StartPathFindingNodeList, EndPathFindingNodeList) ->
-        (get({This, '$class'})):fixStart(This, Graph, StartPathFindingNodeList),
-        (get({This, '$class'})):fixEnd(This, Graph, EndPathFindingNodeList),
-        (get({This, '$class'})):fixOverPassEdges(This, Graph).
+        (erlang:get({This, '$class'})):fixStart(This, Graph, StartPathFindingNodeList),
+        (erlang:get({This, '$class'})):fixEnd(This, Graph, EndPathFindingNodeList),
+        (erlang:get({This, '$class'})):fixOverPassEdges(This, Graph).
 
 % throws Exception
 fixStart(This, Graph, StartPathFindingNodeList) ->
-        GeographicMapCellPositionFactory = (get({get({This, geographicMapInterface}), '$class'})):getGeographicMapCellPositionFactory(get({This, geographicMapInterface})),
-        TiledLayer = (get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})),
+        GeographicMapCellPositionFactory = (fun(Target_N66471) -> (erlang:get({Target_N66471, '$class'})):getGeographicMapCellPositionFactory(Target_N66471) end)(erlang:get({This, geographicMapInterface})),
+        TiledLayer = (fun(Target_N66517) -> (erlang:get({Target_N66517, '$class'})):getAllBinaryTiledLayer(Target_N66517) end)(erlang:get({This, geographicMapInterface})),
         lists:foreach(fun(Index) ->
-            StartPathFindingNode = (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, Index),
-            GeographicMapCellPosition = get({StartPathFindingNode, geographicMapCellPosition}),
-            Column = (get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition),
-            Row = (get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition),
+            StartPathFindingNode = (erlang:get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, Index),
+            GeographicMapCellPosition = erlang:get({StartPathFindingNode, geographicMapCellPosition}),
+            Column = (erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition),
+            Row = (erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition),
             NextRow = (Row + 1),
-            case (get({TiledLayer, '$class'})):isOnTileLayer(TiledLayer, Column, NextRow) of
+            case (erlang:get({TiledLayer, '$class'})):isOnTileLayer(TiledLayer, Column, NextRow) of
                 true ->
-                GeographicMapCellPositionNeighbor = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, NextRow),
-                (get({Graph, '$class'})):removeEdge(Graph, GeographicMapCellPosition, GeographicMapCellPositionNeighbor);
+                GeographicMapCellPositionNeighbor = (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, NextRow),
+                (erlang:get({Graph, '$class'})):removeEdge(Graph, GeographicMapCellPosition, GeographicMapCellPositionNeighbor);
                 false -> ok
             end
-        end, lists:seq(((get({StartPathFindingNodeList, '$class'})):size(StartPathFindingNodeList) - 1), 0, -1)).
+        end, lists:seq(((erlang:get({StartPathFindingNodeList, '$class'})):size(StartPathFindingNodeList) - 1), 0, -1)).
 
 % throws Exception
 fixEnd(This, Graph, EndPathFindingNodeList) ->
-        GeographicMapCellPositionFactory = (get({get({This, geographicMapInterface}), '$class'})):getGeographicMapCellPositionFactory(get({This, geographicMapInterface})),
-        TiledLayer = (get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})),
+        GeographicMapCellPositionFactory = (fun(Target_N67128) -> (erlang:get({Target_N67128, '$class'})):getGeographicMapCellPositionFactory(Target_N67128) end)(erlang:get({This, geographicMapInterface})),
+        TiledLayer = (fun(Target_N67174) -> (erlang:get({Target_N67174, '$class'})):getAllBinaryTiledLayer(Target_N67174) end)(erlang:get({This, geographicMapInterface})),
         lists:foreach(fun(Index) ->
-            EndPathFindingNode = (get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, Index),
-            GeographicMapCellPosition = get({EndPathFindingNode, geographicMapCellPosition}),
-            (get({Graph, '$class'})):addVertex(Graph, GeographicMapCellPosition),
-            Column = (get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition),
-            Row = (get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition),
+            EndPathFindingNode = (erlang:get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, Index),
+            GeographicMapCellPosition = erlang:get({EndPathFindingNode, geographicMapCellPosition}),
+            (erlang:get({Graph, '$class'})):addVertex(Graph, GeographicMapCellPosition),
+            Column = (erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition),
+            Row = (erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition),
             NextRow = (Row + 1),
-            case (get({TiledLayer, '$class'})):isOnTileLayer(TiledLayer, Column, NextRow) of
+            case (erlang:get({TiledLayer, '$class'})):isOnTileLayer(TiledLayer, Column, NextRow) of
                 true ->
-                GeographicMapCellPositionNeighbor = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, NextRow),
-                (get({Graph, '$class'})):addEdge(Graph, GeographicMapCellPosition, GeographicMapCellPositionNeighbor);
+                GeographicMapCellPositionNeighbor = (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, NextRow),
+                (erlang:get({Graph, '$class'})):addEdge(Graph, GeographicMapCellPosition, GeographicMapCellPositionNeighbor);
                 false -> ok
             end
-        end, lists:seq(((get({EndPathFindingNodeList, '$class'})):size(EndPathFindingNodeList) - 1), 0, -1)).
+        end, lists:seq(((erlang:get({EndPathFindingNodeList, '$class'})):size(EndPathFindingNodeList) - 1), 0, -1)).
 
 % throws Exception
 fixOverPassEdges(This, Graph) ->
-        GeographicMapCellPositionFactory = (get({get({This, geographicMapInterface}), '$class'})):getGeographicMapCellPositionFactory(get({This, geographicMapInterface})),
-        RaceTrackGeographicMap = get({This, geographicMapInterface}),
-        CellPositionArray = (fun(Target_N67908) -> (get({Target_N67908, '$class'})):getOverPassGeographicMapCellPositionArray(Target_N67908) end)((get({RaceTrackGeographicMap, '$class'})):getRaceTrackData(RaceTrackGeographicMap)),
+        GeographicMapCellPositionFactory = (fun(Target_N67812) -> (erlang:get({Target_N67812, '$class'})):getGeographicMapCellPositionFactory(Target_N67812) end)(erlang:get({This, geographicMapInterface})),
+        RaceTrackGeographicMap = erlang:get({This, geographicMapInterface}),
+        CellPositionArray = (fun(Target_N67908) -> (erlang:get({Target_N67908, '$class'})):getOverPassGeographicMapCellPositionArray(Target_N67908) end)((erlang:get({RaceTrackGeographicMap, '$class'})):getRaceTrackData(RaceTrackGeographicMap)),
         lists:foreach(fun(Index) ->
             OverPassGeographicMapCellPosition = array:get(Index, CellPositionArray),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Fixing Over Pass: ", (get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition)]), ", "]), (get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)]), This, "fixOverPassEdges"),
-            UnderPassGeographicMapCellPosition = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition), (get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),
-            RightUnderPassGeographicMapCellPosition = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition) + 1), (get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),
-            LeftUnderPassGeographicMapCellPosition = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition) - 1), (get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),
-            (get({Graph, '$class'})):removeEdge(Graph, UnderPassGeographicMapCellPosition, RightUnderPassGeographicMapCellPosition),
-            (get({Graph, '$class'})):removeEdge(Graph, UnderPassGeographicMapCellPosition, LeftUnderPassGeographicMapCellPosition),
-            (get({Graph, '$class'})):addVertex(Graph, OverPassGeographicMapCellPosition),
-            (get({Graph, '$class'})):addEdge(Graph, OverPassGeographicMapCellPosition, RightUnderPassGeographicMapCellPosition),
-            (get({Graph, '$class'})):addEdge(Graph, OverPassGeographicMapCellPosition, LeftUnderPassGeographicMapCellPosition)
+            (fun(Target_N68015) -> (erlang:get({Target_N68015, '$class'})):putF(Target_N68015, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Fixing Over Pass: ", (erlang:get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition)]), ", "]), (erlang:get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)]), This, "fixOverPassEdges") end)(erlang:get({This, logUtil})),
+            UnderPassGeographicMapCellPosition = (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (erlang:get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition), (erlang:get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),
+            RightUnderPassGeographicMapCellPosition = (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((erlang:get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition) + 1), (erlang:get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),
+            LeftUnderPassGeographicMapCellPosition = (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((erlang:get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition) - 1), (erlang:get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),
+            (erlang:get({Graph, '$class'})):removeEdge(Graph, UnderPassGeographicMapCellPosition, RightUnderPassGeographicMapCellPosition),
+            (erlang:get({Graph, '$class'})):removeEdge(Graph, UnderPassGeographicMapCellPosition, LeftUnderPassGeographicMapCellPosition),
+            (erlang:get({Graph, '$class'})):addVertex(Graph, OverPassGeographicMapCellPosition),
+            (erlang:get({Graph, '$class'})):addEdge(Graph, OverPassGeographicMapCellPosition, RightUnderPassGeographicMapCellPosition),
+            (erlang:get({Graph, '$class'})):addEdge(Graph, OverPassGeographicMapCellPosition, LeftUnderPassGeographicMapCellPosition)
         end, lists:seq((array:size(CellPositionArray) - 1), 0, -1)).
 
 % throws Exception
 fixPath(This, StartPathFindingNodeList, EndPathFindingNodeList, PathList) ->
         lists:foreach(fun(Index) ->
-            EndPathFindingNode = (get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, Index),
-            StartPathFindingNode = (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, Index),
-            case (fun(Target_N68844) -> (get({Target_N68844, '$class'})):isSameCellPosition(Target_N68844, get({StartPathFindingNode, geographicMapCellPosition}), get({EndPathFindingNode, geographicMapCellPosition})) end)('BasicGeographicMapUtil':getInstance()) of
+            EndPathFindingNode = (erlang:get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, Index),
+            StartPathFindingNode = (erlang:get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, Index),
+            case (fun(Target_N68844) -> (erlang:get({Target_N68844, '$class'})):isSameCellPosition(Target_N68844, erlang:get({StartPathFindingNode, geographicMapCellPosition}), erlang:get({EndPathFindingNode, geographicMapCellPosition})) end)('BasicGeographicMapUtil':getInstance()) of
                 true ->
-                case (get({PathList, '$class'})):remove(PathList, get({EndPathFindingNode, geographicMapCellPosition})) of
+                case (erlang:get({PathList, '$class'})):remove(PathList, erlang:get({EndPathFindingNode, geographicMapCellPosition})) of
                     true ->
-                    (get({PathList, '$class'})):remove(PathList, get({StartPathFindingNode, geographicMapCellPosition})),
-                    (get({PathList, '$class'})):addAt(PathList, 0, get({StartPathFindingNode, geographicMapCellPosition}));
+                    (erlang:get({PathList, '$class'})):remove(PathList, erlang:get({StartPathFindingNode, geographicMapCellPosition})),
+                    (erlang:get({PathList, '$class'})):addAt(PathList, 0, erlang:get({StartPathFindingNode, geographicMapCellPosition}));
                     false -> ok
                 end;
                 false -> ok
             end
-        end, lists:seq(((get({StartPathFindingNodeList, '$class'})):size(StartPathFindingNodeList) - 1), 0, -1)),
-        (get({This, '$class'})):removeOverPassEdges(This, PathList).
+        end, lists:seq(((erlang:get({StartPathFindingNodeList, '$class'})):size(StartPathFindingNodeList) - 1), 0, -1)),
+        (erlang:get({This, '$class'})):removeOverPassEdges(This, PathList).
 
 % throws Exception
 removeOverPassEdges(This, PathList) ->
-        GeographicMapCellPositionFactory = (get({get({This, geographicMapInterface}), '$class'})):getGeographicMapCellPositionFactory(get({This, geographicMapInterface})),
-        RaceTrackGeographicMap = get({This, geographicMapInterface}),
-        CellPositionArray = (fun(Target_N69357) -> (get({Target_N69357, '$class'})):getOverPassGeographicMapCellPositionArray(Target_N69357) end)((get({RaceTrackGeographicMap, '$class'})):getRaceTrackData(RaceTrackGeographicMap)),
+        GeographicMapCellPositionFactory = (fun(Target_N69261) -> (erlang:get({Target_N69261, '$class'})):getGeographicMapCellPositionFactory(Target_N69261) end)(erlang:get({This, geographicMapInterface})),
+        RaceTrackGeographicMap = erlang:get({This, geographicMapInterface}),
+        CellPositionArray = (fun(Target_N69357) -> (erlang:get({Target_N69357, '$class'})):getOverPassGeographicMapCellPositionArray(Target_N69357) end)((erlang:get({RaceTrackGeographicMap, '$class'})):getRaceTrackData(RaceTrackGeographicMap)),
         lists:foreach(fun(Index) ->
             OverPassGeographicMapCellPosition = array:get(Index, CellPositionArray),
-            UnderPassGeographicMapCellPosition = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition), (get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),
-            IndexOf = (get({PathList, '$class'})):indexOf(PathList, OverPassGeographicMapCellPosition),
+            UnderPassGeographicMapCellPosition = (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (erlang:get({OverPassGeographicMapCellPosition, '$class'})):getColumn(OverPassGeographicMapCellPosition), (erlang:get({OverPassGeographicMapCellPosition, '$class'})):getRow(OverPassGeographicMapCellPosition)),
+            IndexOf = (erlang:get({PathList, '$class'})):indexOf(PathList, OverPassGeographicMapCellPosition),
             case (IndexOf =/= (-1)) of
                 true ->
-                (get({PathList, '$class'})):set(PathList, IndexOf, UnderPassGeographicMapCellPosition);
+                (erlang:get({PathList, '$class'})):set(PathList, IndexOf, UnderPassGeographicMapCellPosition);
                 false -> ok
             end
         end, lists:seq((array:size(CellPositionArray) - 1), 0, -1)).
 
 isValid(This, GraphPath) ->
         try
-        case ((((fun(Target_N69815) -> (get({Target_N69815, '$class'})):size(Target_N69815) end)((get({GraphPath, '$class'})):getEdgeList(GraphPath)) > get({This, edgeMinimum})) andalso ((get({GraphPath, '$class'})):getWeight(GraphPath) < get({This, maxPathWeight}))) andalso ((get({GraphPath, '$class'})):getWeight(GraphPath) > get({This, minPathWeight}))) of
+        case ((((fun(Target_N69815) -> (erlang:get({Target_N69815, '$class'})):size(Target_N69815) end)((erlang:get({GraphPath, '$class'})):getEdgeList(GraphPath)) > erlang:get({This, edgeMinimum})) andalso ((erlang:get({GraphPath, '$class'})):getWeight(GraphPath) < erlang:get({This, maxPathWeight}))) andalso ((erlang:get({GraphPath, '$class'})):getWeight(GraphPath) > erlang:get({This, minPathWeight}))) of
             true ->
             throw({'$return', true});
             false ->

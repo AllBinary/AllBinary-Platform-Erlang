@@ -41,32 +41,32 @@ init_fields(This) ->
 new(StoreFrontStatisticsInterface, UserRole) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontStatisticsInterface, UserRole),
     This.
 
 '$init'(This, StoreFrontStatisticsInterface, UserRole) ->
     init_fields(This),
-        put({This, storeFrontStatisticsInterface}, StoreFrontStatisticsInterface),
-        put({This, userRole}, UserRole).
+        erlang:put({This, storeFrontStatisticsInterface}, StoreFrontStatisticsInterface),
+        erlang:put({This, userRole}, UserRole).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'StoreFrontStatisticsData':getInstance(), 'NAME'})),
-        StoreFrontAdvertisementsStatisticsInterface = (get({get({This, storeFrontStatisticsInterface}), '$class'})):getAdvertisements(get({This, storeFrontStatisticsInterface})),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'StoreFrontStatisticsData':getInstance(), 'NAME'})),
+        StoreFrontAdvertisementsStatisticsInterface = (fun(Target_N66457) -> (erlang:get({Target_N66457, '$class'})):getAdvertisements(Target_N66457) end)(erlang:get({This, storeFrontStatisticsInterface})),
         StoreFrontAdvertisementsStatisticsDomNodeInterface = 'StoreFrontAdvertisementsStatisticsView':new(StoreFrontAdvertisementsStatisticsInterface),
-        (get({Node, '$class'})):appendChild(Node, (get({StoreFrontAdvertisementsStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontAdvertisementsStatisticsDomNodeInterface, Document)),
-        StoreFrontInventoryStatisticsInterface = (get({get({This, storeFrontStatisticsInterface}), '$class'})):getInventory(get({This, storeFrontStatisticsInterface})),
+        (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({StoreFrontAdvertisementsStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontAdvertisementsStatisticsDomNodeInterface, Document)),
+        StoreFrontInventoryStatisticsInterface = (fun(Target_N66607) -> (erlang:get({Target_N66607, '$class'})):getInventory(Target_N66607) end)(erlang:get({This, storeFrontStatisticsInterface})),
         StoreFrontInventoryStatisticsDomNodeInterface = 'StoreFrontInventoryStatisticsView':new(StoreFrontInventoryStatisticsInterface),
-        (get({Node, '$class'})):appendChild(Node, (get({StoreFrontInventoryStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontInventoryStatisticsDomNodeInterface, Document)),
-        StoreFrontOrdersHistoryStatisticsInterface = (get({get({This, storeFrontStatisticsInterface}), '$class'})):getOrders(get({This, storeFrontStatisticsInterface})),
+        (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({StoreFrontInventoryStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontInventoryStatisticsDomNodeInterface, Document)),
+        StoreFrontOrdersHistoryStatisticsInterface = (fun(Target_N66753) -> (erlang:get({Target_N66753, '$class'})):getOrders(Target_N66753) end)(erlang:get({This, storeFrontStatisticsInterface})),
         StoreFrontOrdersHistoryStatisticsDomNodeInterface = 'StoreFrontOrdersHistoryStatisticsView':new(StoreFrontOrdersHistoryStatisticsInterface),
-        (get({Node, '$class'})):appendChild(Node, (get({StoreFrontOrdersHistoryStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontOrdersHistoryStatisticsDomNodeInterface, Document)),
-        case (get({This, userRole}) =:= get({'UserRoleFactory':getInstance(), 'ADMINISTRATOR'})) of
+        (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({StoreFrontOrdersHistoryStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontOrdersHistoryStatisticsDomNodeInterface, Document)),
+        case (erlang:get({This, userRole}) =:= erlang:get({'UserRoleFactory':getInstance(), 'ADMINISTRATOR'})) of
             true ->
-            StoreFrontUsersStatisticsInterface = (get({get({This, storeFrontStatisticsInterface}), '$class'})):getUsers(get({This, storeFrontStatisticsInterface})),
+            StoreFrontUsersStatisticsInterface = (fun(Target_N66947) -> (erlang:get({Target_N66947, '$class'})):getUsers(Target_N66947) end)(erlang:get({This, storeFrontStatisticsInterface})),
             StoreFrontUsersStatisticsDomNodeInterface = 'StoreFrontUsersStatisticsView':new(StoreFrontUsersStatisticsInterface),
-            (get({Node, '$class'})):appendChild(Node, (get({StoreFrontUsersStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontUsersStatisticsDomNodeInterface, Document));
+            (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({StoreFrontUsersStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontUsersStatisticsDomNodeInterface, Document));
             false -> ok
         end,
         Node.

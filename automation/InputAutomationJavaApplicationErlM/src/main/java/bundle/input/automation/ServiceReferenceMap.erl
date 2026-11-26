@@ -32,13 +32,13 @@ init_fields(This) ->
 new(ServiceReference) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ServiceReference),
     This.
 
 '$init'(This, ServiceReference) ->
     init_fields(This),
-        put({This, serviceReference}, ServiceReference).
+        erlang:put({This, serviceReference}, ServiceReference).
 
 size(This) ->
         (-1).
@@ -53,7 +53,7 @@ containsValue(This, Value) ->
         false.
 
 get(This, Key) ->
-        (get({get({This, serviceReference}), '$class'})):getProperty(get({This, serviceReference}), Key).
+        (fun(Target_N66015) -> (erlang:get({Target_N66015, '$class'})):getProperty(Target_N66015, Key) end)(erlang:get({This, serviceReference})).
 
 put(This, Key, Value) ->
         undefined.
@@ -68,7 +68,7 @@ clear(This) ->
         ok.
 
 keySet(This) ->
-        KeyStringArray = (get({get({This, serviceReference}), '$class'})):getPropertyKeys(get({This, serviceReference})),
+        KeyStringArray = (fun(Target_N66339) -> (erlang:get({Target_N66339, '$class'})):getPropertyKeys(Target_N66339) end)(erlang:get({This, serviceReference})),
         undefined.
 
 values(This) ->
@@ -79,5 +79,5 @@ entrySet(This) ->
 
 toString(Map) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

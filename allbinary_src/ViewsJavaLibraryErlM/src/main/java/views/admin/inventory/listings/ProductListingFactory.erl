@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,10 +43,10 @@ getInstance(SearchRequest) ->
         try
             throw({'$return', 'ProductListing':new(SearchRequest)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N65914) -> (get({Target_N65914, '$class'})):contains(Target_N65914, get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N65914) -> (erlang:get({Target_N65914, '$class'})):contains(Target_N65914, erlang:get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "ProductListingFactory", get({CommonStrings, 'GET_INSTANCE'}), E);
+                (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), "ProductListingFactory", erlang:get({CommonStrings, 'GET_INSTANCE'}), E);
                 false -> ok
             end,
             throw({'$return', undefined})

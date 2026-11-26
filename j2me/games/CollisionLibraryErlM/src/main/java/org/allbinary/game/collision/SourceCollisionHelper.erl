@@ -30,7 +30,7 @@ init_fields(This) ->
 new(LayerInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayerInterface),
     This.
 
@@ -40,7 +40,7 @@ new(LayerInterface) ->
 
 isCollidable(This, LayerInterface) ->
         try
-        case (get({This, sourceLayerInterface}) =/= LayerInterface) of
+        case (erlang:get({This, sourceLayerInterface}) =/= LayerInterface) of
             true ->
             throw({'$return', true});
             false -> ok

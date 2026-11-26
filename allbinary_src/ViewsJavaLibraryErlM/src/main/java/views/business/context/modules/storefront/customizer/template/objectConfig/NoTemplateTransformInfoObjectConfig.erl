@@ -37,14 +37,14 @@
     apply('TransformInfoObjectConfig', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -55,48 +55,48 @@ new(TransformInfoInterface) ->
 new(TransformInfoInterface, Document) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Document),
     This.
 
 '$init'(This, TransformInfoInterface, Document) ->
         'TransformInfoObjectConfig':'$init'(This, TransformInfoInterface, Document),
         init_fields(This),
-        (get({This, '$class'})):setDocument(This, (get({This, '$class'})):generate(This, (get({This, '$class'})):toXmlDoc(This))).
+        (erlang:get({This, '$class'})):setDocument(This, (erlang:get({This, '$class'})):generate(This, (erlang:get({This, '$class'})):toXmlDoc(This))).
 
 new(TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Name, Type),
     This.
 
 '$init'(This, TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
         'TransformInfoObjectConfig':'$init'(This, TransformInfoInterface, Name, Type),
         init_fields(This),
-        (get({This, '$class'})):setDocument(This, (get({This, '$class'})):generate(This, (get({This, '$class'})):toXmlDoc(This))).
+        (erlang:get({This, '$class'})):setDocument(This, (erlang:get({This, '$class'})):generate(This, (erlang:get({This, '$class'})):toXmlDoc(This))).
 
 % throws Exception
 generate(This, ObjectConfigDocument) ->
         DocString = 'XmlDocumentHelper':toString(ObjectConfigDocument),
-        case (fun(Target_N66667) -> (get({Target_N66667, '$class'})):contains(Target_N66667, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66667) -> (erlang:get({Target_N66667, '$class'})):contains(Target_N66667, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Initial ObjectConfig: ", DocString]), This, "generate()");
+            (fun(Target_N66726) -> (erlang:get({Target_N66726, '$class'})):putF(Target_N66726, allbinary_java:string_concat(["Initial ObjectConfig: ", DocString]), This, "generate()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        StoreName = (fun(Target_N66787) -> (get({Target_N66787, '$class'})):getStoreName(Target_N66787) end)((get({This, '$class'})):getTransformInfoInterface(This)),
-        ViewName = (fun(Target_N66833) -> (get({Target_N66833, '$class'})):getName(Target_N66833) end)((get({This, '$class'})):getTransformInfoInterface(This)),
-        HashMap = (fun(Target_N66879) -> (get({Target_N66879, '$class'})):createHashMap(Target_N66879) end)('StdUtil':getInstance()),
-        VARKEY = get({'TransformInfoObjectConfigData':getInstance(), 'VARKEY'}),
-        (get({HashMap, '$class'})):put(HashMap, allbinary_java:string_concat([VARKEY, get({'StoreFrontData':getInstance(), 'NAME'})]), StoreName),
-        (get({HashMap, '$class'})):put(HashMap, allbinary_java:string_concat([VARKEY, get({'TransformInfoData':getInstance(), 'OWNER'})]), ViewName),
-        PageName = (fun(Target_N67124) -> (get({Target_N67124, '$class'})):getPageNameHack(Target_N67124, (fun(Target_N67149) -> (get({Target_N67149, '$class'})):getName(Target_N67149) end)((get({This, '$class'})):getTransformInfoInterface(This)), (fun(Target_N67168) -> (get({Target_N67168, '$class'})):getStoreName(Target_N67168) end)((get({This, '$class'})):getTransformInfoInterface(This))) end)('TransformTemplateCustomizerUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, allbinary_java:string_concat([VARKEY, get({'TransformInfoData':getInstance(), 'PARTIAL'})]), PageName),
+        StoreName = (fun(Target_N66787) -> (erlang:get({Target_N66787, '$class'})):getStoreName(Target_N66787) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)),
+        ViewName = (fun(Target_N66833) -> (erlang:get({Target_N66833, '$class'})):getName(Target_N66833) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)),
+        HashMap = (fun(Target_N66879) -> (erlang:get({Target_N66879, '$class'})):createHashMap(Target_N66879) end)('StdUtil':getInstance()),
+        VARKEY = erlang:get({'TransformInfoObjectConfigData':getInstance(), 'VARKEY'}),
+        (erlang:get({HashMap, '$class'})):put(HashMap, allbinary_java:string_concat([VARKEY, erlang:get({'StoreFrontData':getInstance(), 'NAME'})]), StoreName),
+        (erlang:get({HashMap, '$class'})):put(HashMap, allbinary_java:string_concat([VARKEY, erlang:get({'TransformInfoData':getInstance(), 'OWNER'})]), ViewName),
+        PageName = (fun(Target_N67124) -> (erlang:get({Target_N67124, '$class'})):getPageNameHack(Target_N67124, (fun(Target_N67149) -> (erlang:get({Target_N67149, '$class'})):getName(Target_N67149) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)), (fun(Target_N67168) -> (erlang:get({Target_N67168, '$class'})):getStoreName(Target_N67168) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This))) end)('TransformTemplateCustomizerUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, allbinary_java:string_concat([VARKEY, erlang:get({'TransformInfoData':getInstance(), 'PARTIAL'})]), PageName),
         Replace = 'Replace':new(HashMap),
-        NewObjectConfigDocument = 'DomDocumentHelper':create((get({Replace, '$class'})):all(Replace, DocString)),
-        case (fun(Target_N67403) -> (get({Target_N67403, '$class'})):contains(Target_N67403, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        NewObjectConfigDocument = 'DomDocumentHelper':create((erlang:get({Replace, '$class'})):all(Replace, DocString)),
+        case (fun(Target_N67403) -> (erlang:get({Target_N67403, '$class'})):contains(Target_N67403, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Final ObjectConfig: ", 'XmlDocumentHelper':toString(NewObjectConfigDocument)]), This, "generate()");
+            (fun(Target_N67462) -> (erlang:get({Target_N67462, '$class'})):putF(Target_N67462, allbinary_java:string_concat(["Final ObjectConfig: ", 'XmlDocumentHelper':toString(NewObjectConfigDocument)]), This, "generate()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         NewObjectConfigDocument.

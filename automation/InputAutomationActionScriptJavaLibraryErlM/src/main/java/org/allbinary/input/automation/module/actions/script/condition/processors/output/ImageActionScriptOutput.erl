@@ -34,13 +34,13 @@
     apply('BasicProfileActionScriptOutput', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "Captures"),
+    erlang:put({?MODULE, 'NAME'}, "Captures"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, saved}, false),
-    put({This, display}, false),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, saved}, false),
+    erlang:put({This, display}, false),
     allbinary_java:init_field(This, imageTypes, undefined),
     allbinary_java:init_field(This, actionScriptOutputJPanel, undefined),
     ok.
@@ -49,75 +49,75 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
-        'BasicProfileActionScriptOutput':'$init'(This, get(allbinary_java:static_key('ImageActionScriptOutput', 'NAME')), Node),
+        'BasicProfileActionScriptOutput':'$init'(This, erlang:get(allbinary_java:static_key('ImageActionScriptOutput', 'NAME')), Node),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        ActionNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('ImageActionScriptOutputData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)),
+        (fun(Target_N66172) -> (erlang:get({Target_N66172, '$class'})):putF(Target_N66172, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        ActionNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'NAME')), (erlang:get({Node, '$class'})):getChildNodes(Node)),
         case (ActionNode =/= undefined) of
             true ->
-            NodeList = (get({ActionNode, '$class'})):getChildNodes(ActionNode),
+            NodeList = (erlang:get({ActionNode, '$class'})):getChildNodes(ActionNode),
             lists:foreach(fun(Index) ->
-                ChildNode = (get({NodeList, '$class'})):item(NodeList, Index),
-                case ((fun(Target_N66480) -> (get({Target_N66480, '$class'})):compareTo(Target_N66480, get(allbinary_java:static_key('ImageActionScriptOutputData', 'SAVE'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
+                ChildNode = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+                case ((fun(Target_N66480) -> (erlang:get({Target_N66480, '$class'})):compareTo(Target_N66480, erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'SAVE'))) end)((erlang:get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
                     true ->
-                    put({local, booleanString}, 'DomNodeHelper':getTextNodeValue(ChildNode)),
-                    (get({This, '$class'})):setSaved(This, (get({get({local, booleanString}), '$class'})):booleanValue(get({local, booleanString})));
+                    erlang:put({local, ?MODULE, 'N66137', booleanString}, 'DomNodeHelper':getTextNodeValue(ChildNode)),
+                    (erlang:get({This, '$class'})):setSaved(This, (fun(Target_N66902) -> (erlang:get({Target_N66902, '$class'})):booleanValue(Target_N66902) end)(erlang:get({local, ?MODULE, 'N66137', booleanString})));
                     false ->
-                    case ((fun(Target_N66535) -> (get({Target_N66535, '$class'})):compareTo(Target_N66535, get(allbinary_java:static_key('ImageActionScriptOutputData', 'DISPLAY'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
+                    case ((fun(Target_N66535) -> (erlang:get({Target_N66535, '$class'})):compareTo(Target_N66535, erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'DISPLAY'))) end)((erlang:get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
                     true ->
-                    put({local, booleanString}, 'DomNodeHelper':getTextNodeValue(ChildNode)),
-                    (get({This, '$class'})):setSaved(This, (get({get({local, booleanString}), '$class'})):booleanValue(get({local, booleanString})));
+                    erlang:put({local, ?MODULE, 'N66137', booleanString}, 'DomNodeHelper':getTextNodeValue(ChildNode)),
+                    (erlang:get({This, '$class'})):setSaved(This, (fun(Target_N66791) -> (erlang:get({Target_N66791, '$class'})):booleanValue(Target_N66791) end)(erlang:get({local, ?MODULE, 'N66137', booleanString})));
                     false ->
-                    case ((fun(Target_N66590) -> (get({Target_N66590, '$class'})):compareTo(Target_N66590, get(allbinary_java:static_key('ImageActionScriptOutputData', 'TYPES'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
+                    case ((fun(Target_N66590) -> (erlang:get({Target_N66590, '$class'})):compareTo(Target_N66590, erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'TYPES'))) end)((erlang:get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setImageTypes(This, 'ImageTypes':new(ChildNode));
+                    (erlang:get({This, '$class'})):setImageTypes(This, 'ImageTypes':new(ChildNode));
                     false ->
                     erlang:error({'Exception', "Action Script Output Unknown Node"})
                 end
                 end
                 end
-            end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1));
+            end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1));
             false ->
             erlang:error({'Exception', "Action Script Output Node Null"})
         end,
-        (get({This, '$class'})):setAllowsChildren(This, false),
-        put({This, actionScriptOutputJPanel}, 'ImageActionScriptOutputJPanel':new(This)).
+        (erlang:get({This, '$class'})):setAllowsChildren(This, false),
+        erlang:put({This, actionScriptOutputJPanel}, 'ImageActionScriptOutputJPanel':new(This)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'BasicProfileActionScriptOutput':'$init'(This, get(allbinary_java:static_key('ImageActionScriptOutput', 'NAME'))),
+        'BasicProfileActionScriptOutput':'$init'(This, erlang:get(allbinary_java:static_key('ImageActionScriptOutput', 'NAME'))),
         init_fields(This),
-        (get({This, '$class'})):setImageTypes(This, 'ImageTypes':new()),
-        (get({This, '$class'})):setAllowsChildren(This, false),
-        put({This, actionScriptOutputJPanel}, 'ImageActionScriptOutputJPanel':new(This)).
+        (erlang:get({This, '$class'})):setImageTypes(This, 'ImageTypes':new()),
+        (erlang:get({This, '$class'})):setAllowsChildren(This, false),
+        erlang:put({This, actionScriptOutputJPanel}, 'ImageActionScriptOutputJPanel':new(This)).
 
 getActionScriptOutputJPanel(This) ->
-        get({This, actionScriptOutputJPanel}).
+        erlang:get({This, actionScriptOutputJPanel}).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N67324) -> (get({Target_N67324, '$class'})):createHashMap(Target_N67324) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('ImageActionScriptOutputData', 'DISPLAY')), allbinary_java:to_string((get({This, '$class'})):isDisplay(This))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('ImageActionScriptOutputData', 'SAVE')), allbinary_java:to_string((get({This, '$class'})):isSaved(This))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
+        HashMap = (fun(Target_N67324) -> (erlang:get({Target_N67324, '$class'})):createHashMap(Target_N67324) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'DISPLAY')), allbinary_java:to_string((erlang:get({This, '$class'})):isDisplay(This))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'SAVE')), allbinary_java:to_string((erlang:get({This, '$class'})):isSaved(This))),
+        (fun(Target_N67505) -> (erlang:get({Target_N67505, '$class'})):putF(Target_N67505, allbinary_java:string_concat(["HashMap: ", (erlang:get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()") end)(erlang:get({This, logUtil})),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
         Node = 'BasicProfileActionScriptOutput':toXmlNode(This, Document),
-        NewNode = 'ModDomHelper':createNodeWithValueNodes(Document, get(allbinary_java:static_key('ImageActionScriptOutputData', 'NAME')), (get({This, '$class'})):toHashMap(This)),
-        (get({NewNode, '$class'})):appendChild(NewNode, (fun(Target_N67752) -> (get({Target_N67752, '$class'})):toXmlNode(Target_N67752, Document) end)((get({This, '$class'})):getImageTypes(This))),
-        (get({Node, '$class'})):appendChild(Node, NewNode),
+        NewNode = 'ModDomHelper':createNodeWithValueNodes(Document, erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'NAME')), (erlang:get({This, '$class'})):toHashMap(This)),
+        (erlang:get({NewNode, '$class'})):appendChild(NewNode, (fun(Target_N67752) -> (erlang:get({Target_N67752, '$class'})):toXmlNode(Target_N67752, Document) end)((erlang:get({This, '$class'})):getImageTypes(This))),
+        (erlang:get({Node, '$class'})):appendChild(Node, NewNode),
         Node.
 
 % throws Exception
@@ -125,40 +125,40 @@ process(This, Frame) ->
         'ImageActionScriptOutputProcessor':process(This, Frame).
 
 showDialog(This) ->
-        (fun(Target_N67986) -> (get({Target_N67986, '$class'})):setVisible(Target_N67986, true) end)((get({get({This, actionScriptOutputJPanel}), '$class'})):getCapturedImageActionJDialog(get({This, actionScriptOutputJPanel}))).
+        (fun(Target_N67986) -> (erlang:get({Target_N67986, '$class'})):setVisible(Target_N67986, true) end)((fun(Target_N67993) -> (erlang:get({Target_N67993, '$class'})):getCapturedImageActionJDialog(Target_N67993) end)(erlang:get({This, actionScriptOutputJPanel}))).
 
 isSaved(This) ->
-        get({This, saved}).
+        erlang:get({This, saved}).
 
 setSaved(This, Saved) when is_boolean(Saved) ->
-        put({This, saved}, Saved);
+        erlang:put({This, saved}, Saved);
 setSaved(This, Argument1) ->
     'BasicProfileActionScriptOutput':setSaved(This, Argument1).
 
 isDisplay(This) ->
-        get({This, display}).
+        erlang:get({This, display}).
 
 setDisplay(This, Display) when is_boolean(Display) ->
-        put({This, display}, Display);
+        erlang:put({This, display}, Display);
 setDisplay(This, Argument1) ->
     'BasicProfileActionScriptOutput':setDisplay(This, Argument1).
 
 future_toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Is Save: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isSaved(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Is Display: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isDisplay(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68474) -> (get({Target_N68474, '$class'})):toString(Target_N68474) end)((get({This, '$class'})):getImageTypes(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Is Save: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isSaved(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Is Display: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isDisplay(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68474) -> (erlang:get({Target_N68474, '$class'})):toString(Target_N68474) end)((erlang:get({This, '$class'})):getImageTypes(This))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 log(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({This, '$class'})):future_toString(This), This, "log").
+        (fun(Target_N68549) -> (erlang:get({Target_N68549, '$class'})):putF(Target_N68549, (erlang:get({This, '$class'})):future_toString(This), This, "log") end)(erlang:get({This, logUtil})).
 
 getImageTypes(This) ->
-        get({This, imageTypes}).
+        erlang:get({This, imageTypes}).
 
 setImageTypes(This, ImageTypes) ->
-        put({This, imageTypes}, ImageTypes).
+        erlang:put({This, imageTypes}, ImageTypes).
 

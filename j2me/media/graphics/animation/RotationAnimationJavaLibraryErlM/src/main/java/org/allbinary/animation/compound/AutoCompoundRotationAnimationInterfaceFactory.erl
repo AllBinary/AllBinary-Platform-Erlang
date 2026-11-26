@@ -32,7 +32,7 @@ init_fields(This) ->
 new(BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory),
     This.
 
@@ -46,7 +46,7 @@ createArray(This, Argument1) ->
     'CompoundAnimationInterfaceFactory':createArray(This, Argument1).
 
 createAnimation(This, AnimationInterfaceArray) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
-        'AutoCompoundRotationAnimation':new(AnimationInterfaceArray, (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})));
+        'AutoCompoundRotationAnimation':new(AnimationInterfaceArray, (fun(Target_N65945) -> (erlang:get({Target_N65945, '$class'})):getOrCreateInstance(Target_N65945) end)(erlang:get({This, animationBehaviorFactory})));
 createAnimation(This, Argument1) ->
     'CompoundAnimationInterfaceFactory':createAnimation(This, Argument1).
 

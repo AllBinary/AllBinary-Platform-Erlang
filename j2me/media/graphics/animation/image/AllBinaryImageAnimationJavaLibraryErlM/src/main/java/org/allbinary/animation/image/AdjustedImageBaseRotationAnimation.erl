@@ -34,24 +34,24 @@ init_fields(This) ->
 new(Image, AngleInfo, TotalAngle, Dx, Dy, AnimationBehavior) when is_integer(TotalAngle), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, AngleInfo, TotalAngle, Dx, Dy, AnimationBehavior),
     This.
 
 '$init'(This, Image, AngleInfo, TotalAngle, Dx, Dy, AnimationBehavior) when is_integer(TotalAngle), is_integer(Dx), is_integer(Dy) ->
         'ImageBaseRotationAnimation':'$init'(This, Image, AngleInfo, TotalAngle, AnimationBehavior),
         init_fields(This),
-        (get({This, '$class'})):init(This, Dx, Dy).
+        (erlang:get({This, '$class'})):init(This, Dx, Dy).
 
 % throws Exception
 init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        put({This, dx}, Dx),
-        put({This, dy}, Dy);
+        erlang:put({This, dx}, Dx),
+        erlang:put({This, dy}, Dy);
 init(This, Argument1, Argument2) ->
     'ImageBaseRotationAnimation':init(This, Argument1, Argument2).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'ImageBaseRotationAnimation':paintXY(This, Graphics, (X + get({This, dx})), (Y + get({This, dy})));
+        'ImageBaseRotationAnimation':paintXY(This, Graphics, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy})));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'ImageBaseRotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

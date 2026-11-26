@@ -35,14 +35,14 @@
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -54,25 +54,25 @@ new(TransformInfoInterface) ->
 toXmlNode(This, Document) ->
         try
         try
-            BasketInterface = (fun(Target_N66165) -> (get({Target_N66165, '$class'})):getBasket(Target_N66165) end)((fun(Target_N66172) -> (get({Target_N66172, '$class'})):getOrder(Target_N66172) end)((get({This, '$class'})):getWeblisketSession(This))),
-            BasketNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('BasketData', 'BASKET'))),
-            TotalNumberNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_ITEMS'))),
-            TotalNumberTextNode = (get({Document, '$class'})):createTextNode(Document, (fun(Target_N66364) -> (get({Target_N66364, '$class'})):toString(Target_N66364) end)((get({BasketInterface, '$class'})):getNumberOfItems(BasketInterface))),
-            (get({TotalNumberNode, '$class'})):appendChild(TotalNumberNode, TotalNumberTextNode),
-            TotalWeightNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('BasketData', 'TOTALWEIGHT'))),
-            TotalWeightTextNode = (get({Document, '$class'})):createTextNode(Document, (fun(Target_N66527) -> (get({Target_N66527, '$class'})):toString(Target_N66527) end)((get({BasketInterface, '$class'})):getTotalWeight(BasketInterface))),
-            (get({TotalWeightNode, '$class'})):appendChild(TotalWeightNode, TotalWeightTextNode),
-            SubTotalNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('BasketData', 'SUBTOTAL'))),
-            SubTotalTextNode = (get({Document, '$class'})):createTextNode(Document, (fun(Target_N66690) -> (get({Target_N66690, '$class'})):toString(Target_N66690) end)((get({BasketInterface, '$class'})):getSubTotal(BasketInterface))),
-            (get({SubTotalNode, '$class'})):appendChild(SubTotalNode, SubTotalTextNode),
-            (get({BasketNode, '$class'})):appendChild(BasketNode, TotalNumberNode),
-            (get({BasketNode, '$class'})):appendChild(BasketNode, TotalWeightNode),
-            (get({BasketNode, '$class'})):appendChild(BasketNode, SubTotalNode),
+            BasketInterface = (fun(Target_N66165) -> (erlang:get({Target_N66165, '$class'})):getBasket(Target_N66165) end)((fun(Target_N66172) -> (erlang:get({Target_N66172, '$class'})):getOrder(Target_N66172) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
+            BasketNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('BasketData', 'BASKET'))),
+            TotalNumberNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_ITEMS'))),
+            TotalNumberTextNode = (erlang:get({Document, '$class'})):createTextNode(Document, (fun(Target_N66364) -> (erlang:get({Target_N66364, '$class'})):toString(Target_N66364) end)((erlang:get({BasketInterface, '$class'})):getNumberOfItems(BasketInterface))),
+            (erlang:get({TotalNumberNode, '$class'})):appendChild(TotalNumberNode, TotalNumberTextNode),
+            TotalWeightNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('BasketData', 'TOTALWEIGHT'))),
+            TotalWeightTextNode = (erlang:get({Document, '$class'})):createTextNode(Document, (fun(Target_N66527) -> (erlang:get({Target_N66527, '$class'})):toString(Target_N66527) end)((erlang:get({BasketInterface, '$class'})):getTotalWeight(BasketInterface))),
+            (erlang:get({TotalWeightNode, '$class'})):appendChild(TotalWeightNode, TotalWeightTextNode),
+            SubTotalNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('BasketData', 'SUBTOTAL'))),
+            SubTotalTextNode = (erlang:get({Document, '$class'})):createTextNode(Document, (fun(Target_N66690) -> (erlang:get({Target_N66690, '$class'})):toString(Target_N66690) end)((erlang:get({BasketInterface, '$class'})):getSubTotal(BasketInterface))),
+            (erlang:get({SubTotalNode, '$class'})):appendChild(SubTotalNode, SubTotalTextNode),
+            (erlang:get({BasketNode, '$class'})):appendChild(BasketNode, TotalNumberNode),
+            (erlang:get({BasketNode, '$class'})):appendChild(BasketNode, TotalWeightNode),
+            (erlang:get({BasketNode, '$class'})):appendChild(BasketNode, SubTotalNode),
             throw({'$return', BasketNode})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66883) -> (get({Target_N66883, '$class'})):contains(Target_N66883, get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66883) -> (erlang:get({Target_N66883, '$class'})):contains(Target_N66883, erlang:get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
+                (fun(Target_N66942) -> (erlang:get({Target_N66942, '$class'})):put(Target_N66942, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -80,18 +80,18 @@ toXmlNode(This, Document) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, This).
+        (erlang:get({This, '$class'})):addDomNodeInterface(This, This).
 
 % throws Exception
 view(This) ->
         try
         try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
+            (erlang:get({This, '$class'})):addDomNodeInterfaces(This),
             throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67208) -> (get({Target_N67208, '$class'})):contains(Target_N67208, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67208) -> (erlang:get({Target_N67208, '$class'})):contains(Target_N67208, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N67267) -> (erlang:get({Target_N67267, '$class'})):put(Target_N67267, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

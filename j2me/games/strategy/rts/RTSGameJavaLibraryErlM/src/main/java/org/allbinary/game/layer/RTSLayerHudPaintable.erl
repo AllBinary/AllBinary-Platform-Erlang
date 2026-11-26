@@ -31,12 +31,12 @@
     apply('SelectionHudPaintable', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'RTSLayerHudPaintable':new()),
+    erlang:put({?MODULE, instance}, 'RTSLayerHudPaintable':new()),
     ok.
 
 init_fields(This) ->
-    put({This, weaponProperties}, (fun(Target_N65932) -> (get({Target_N65932, '$class'})):getArrayInstance(Target_N65932) end)('StringUtil':getInstance())),
-    put({This, rtsLayer}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
+    erlang:put({This, weaponProperties}, (fun(Target_N65932) -> (erlang:get({Target_N65932, '$class'})):getArrayInstance(Target_N65932) end)('StringUtil':getInstance())),
+    erlang:put({This, rtsLayer}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
     allbinary_java:init_field(This, costY, 0),
     allbinary_java:init_field(This, costY1, 0),
     allbinary_java:init_field(This, fontHeight, 0),
@@ -44,12 +44,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RTSLayerHudPaintable', instance)).
+        erlang:get(allbinary_java:static_key('RTSLayerHudPaintable', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -60,32 +60,32 @@ new() ->
 
 updateMeasurement(This, Graphics) ->
         'SelectionHudPaintable':updateMeasurement(This, Graphics),
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, fontHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, costY1}, ((get({This, y}) + ((((array:size(get({This, weaponProperties})) + 1)) * get({This, fontHeight})))))),
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, fontHeight}, (erlang:get({Font, '$class'})):getHeight(Font)),
+        erlang:put({This, costY1}, ((erlang:get({This, y}) + ((((array:size(erlang:get({This, weaponProperties})) + 1)) * erlang:get({This, fontHeight})))))),
         case (not 'AndroidUtil':isAndroid()) of
             true ->
-            put({This, costY}, get({This, costY1}));
+            erlang:put({This, costY}, erlang:get({This, costY1}));
             false ->
-            put({This, costY}, ((get({This, y}) + ((((array:size(get({This, weaponProperties})) + 2)) * get({This, fontHeight}))))))
+            erlang:put({This, costY}, ((erlang:get({This, y}) + ((((array:size(erlang:get({This, weaponProperties})) + 2)) * erlang:get({This, fontHeight}))))))
         end.
 
 updateSelectionInfo(This) ->
-        (get({This, '$class'})):setName(This, (fun(Target_N66570) -> (get({Target_N66570, '$class'})):getName(Target_N66570) end)((get({This, '$class'})):getRtsLayer(This))),
-        PartInterface = array:get(0, (fun(Target_N66620) -> (get({Target_N66620, '$class'})):getPartInterfaceArray(Target_N66620) end)((get({This, '$class'})):getRtsLayer(This))),
-        put({This, weaponProperties}, (fun(Target_N66683) -> (get({Target_N66683, '$class'})):toStringArray(Target_N66683) end)((get({PartInterface, '$class'})):getWeaponProperties(PartInterface))),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})).
+        (erlang:get({This, '$class'})):setName(This, (fun(Target_N66570) -> (erlang:get({Target_N66570, '$class'})):getName(Target_N66570) end)((erlang:get({This, '$class'})):getRtsLayer(This))),
+        PartInterface = array:get(0, (fun(Target_N66620) -> (erlang:get({Target_N66620, '$class'})):getPartInterfaceArray(Target_N66620) end)((erlang:get({This, '$class'})):getRtsLayer(This))),
+        erlang:put({This, weaponProperties}, (fun(Target_N66683) -> (erlang:get({Target_N66683, '$class'})):toStringArray(Target_N66683) end)((erlang:get({PartInterface, '$class'})):getWeaponProperties(PartInterface))),
+        erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})).
 
 paint(This, Graphics) ->
         'SelectionHudPaintable':paint(This, Graphics),
-        Size = array:size(get({This, weaponProperties})),
+        Size = array:size(erlang:get({This, weaponProperties})),
         lists:foreach(fun(Index) ->
-            (get({Graphics, '$class'})):drawString(Graphics, array:get(Index, get({This, weaponProperties})), get({This, textX}), (get({This, y}) + ((((Index + 1)) * get({This, fontHeight})))), 0)
+            (erlang:get({Graphics, '$class'})):drawString(Graphics, array:get(Index, erlang:get({This, weaponProperties})), erlang:get({This, textX}), (erlang:get({This, y}) + ((((Index + 1)) * erlang:get({This, fontHeight})))), 0)
         end, lists:seq(0, Size - 1)).
 
 setRtsLayer(This, RtsLayer) ->
-        put({This, rtsLayer}, RtsLayer).
+        erlang:put({This, rtsLayer}, RtsLayer).
 
 getRtsLayer(This) ->
-        get({This, rtsLayer}).
+        erlang:get({This, rtsLayer}).
 

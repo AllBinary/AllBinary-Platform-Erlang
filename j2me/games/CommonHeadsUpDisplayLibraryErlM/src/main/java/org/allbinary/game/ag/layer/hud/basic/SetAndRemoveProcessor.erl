@@ -30,16 +30,16 @@ init_fields(This) ->
 new(UpdateMeasurementProcessor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UpdateMeasurementProcessor),
     This.
 
 '$init'(This, UpdateMeasurementProcessor) ->
     'Processor':'$init'(This),
     init_fields(This),
-        put({This, updateMeasurementProcessor}, UpdateMeasurementProcessor).
+        erlang:put({This, updateMeasurementProcessor}, UpdateMeasurementProcessor).
 
 % throws Exception
 process(This) ->
-        (get({get({This, updateMeasurementProcessor}), '$class'})):setAndRemoveProcess(get({This, updateMeasurementProcessor})).
+        (fun(Target_N65756) -> (erlang:get({Target_N65756, '$class'})):setAndRemoveProcess(Target_N65756) end)(erlang:get({This, updateMeasurementProcessor})).
 

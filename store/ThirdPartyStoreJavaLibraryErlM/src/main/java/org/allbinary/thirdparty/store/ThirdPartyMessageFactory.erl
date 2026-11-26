@@ -18,19 +18,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ThirdPartyMessageFactory':new()),
+    erlang:put({?MODULE, instance}, 'ThirdPartyMessageFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'AUTHORIZED'}, "Authorized"),
-    put({This, 'NOT_AUTHORIZED'}, "Not Authorized"),
-    put({This, 'LINKAGE_ERROR'}, "Linkage Error"),
+    erlang:put({This, 'AUTHORIZED'}, "Authorized"),
+    erlang:put({This, 'NOT_AUTHORIZED'}, "Not Authorized"),
+    erlang:put({This, 'LINKAGE_ERROR'}, "Linkage Error"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ThirdPartyMessageFactory', instance)).
+        erlang:get(allbinary_java:static_key('ThirdPartyMessageFactory', instance)).
 

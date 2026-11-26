@@ -27,26 +27,26 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, customGravity, 0),
-    put({This, gravityUtil}, 'GravityUtil':getInstance()),
+    erlang:put({This, gravityUtil}, 'GravityUtil':getInstance()),
     ok.
 
 
 new(SpeedBasicDecimal, CustomGravity) when is_integer(CustomGravity) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SpeedBasicDecimal, CustomGravity),
     This.
 
 '$init'(This, SpeedBasicDecimal, CustomGravity) when is_integer(CustomGravity) ->
-        'BasicConstantVelocityMovement':'$init'(This, SpeedBasicDecimal, 'VelocityProperties':new(trunc((get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)), trunc((get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)))),
+        'BasicConstantVelocityMovement':'$init'(This, SpeedBasicDecimal, 'VelocityProperties':new(trunc((erlang:get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)), trunc((erlang:get({SpeedBasicDecimal, '$class'})):getUnscaled(SpeedBasicDecimal)))),
         init_fields(This),
-        put({This, customGravity}, CustomGravity).
+        erlang:put({This, customGravity}, CustomGravity).
 
 % throws Exception
 process(This, Layer) ->
         'BasicConstantVelocityMovement':process(This, Layer),
-        (get({get({This, gravityUtil}), '$class'})):process(get({This, gravityUtil}), (get({This, '$class'})):getVelocityProperties(This), get({This, customGravity})),
-        VelocityProperties = (get({This, '$class'})):getVelocityProperties(This),
-        (get({VelocityProperties, '$class'})):limitMaxYForwardVelocity(VelocityProperties).
+        (fun(Target_N66003) -> (erlang:get({Target_N66003, '$class'})):process(Target_N66003, (erlang:get({This, '$class'})):getVelocityProperties(This), erlang:get({This, customGravity})) end)(erlang:get({This, gravityUtil})),
+        VelocityProperties = (erlang:get({This, '$class'})):getVelocityProperties(This),
+        (erlang:get({VelocityProperties, '$class'})):limitMaxYForwardVelocity(VelocityProperties).
 

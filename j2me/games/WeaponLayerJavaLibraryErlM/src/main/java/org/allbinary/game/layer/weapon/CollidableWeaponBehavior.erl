@@ -32,7 +32,7 @@
     apply('CollidableDestroyableDamageableBehavior', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_COLLIDABLE_WEAPON_BEHAVIOR'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'NULL_COLLIDABLE_WEAPON_BEHAVIOR'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -42,36 +42,36 @@ init_fields(This) ->
 
 
 getNullInstance() ->
-        case (get(allbinary_java:static_key('CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR'), 'CollidableWeaponBehavior':new(false));
+            erlang:put(allbinary_java:static_key('CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR'), 'CollidableWeaponBehavior':new(false));
             false -> ok
         end,
-        get(allbinary_java:static_key('CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR')).
+        erlang:get(allbinary_java:static_key('CollidableWeaponBehavior', 'NULL_COLLIDABLE_WEAPON_BEHAVIOR')).
 
 new(Collidable) when is_boolean(Collidable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),
     This.
 
 '$init'(This, Collidable) when is_boolean(Collidable) ->
         'CollidableDestroyableDamageableBehavior':'$init'(This, Collidable),
         init_fields(This),
-        (get({This, '$class'})):setCollided(This, false),
-        (get({This, '$class'})):setCollidable(This, true),
-        put({This, collisionHelper}, 'CollidableHelperFactory':getInstance()).
+        (erlang:get({This, '$class'})):setCollided(This, false),
+        (erlang:get({This, '$class'})):setCollidable(This, true),
+        erlang:put({This, collisionHelper}, 'CollidableHelperFactory':getInstance()).
 
 init(This, SourceLayerInterface) ->
-        (get({This, '$class'})):setCollided(This, false),
-        (get({get({This, collisionHelper}), '$class'})):setOwnerLayerInterface(get({This, collisionHelper}), SourceLayerInterface).
+        (erlang:get({This, '$class'})):setCollided(This, false),
+        (fun(Target_N66353) -> (erlang:get({Target_N66353, '$class'})):setOwnerLayerInterface(Target_N66353, SourceLayerInterface) end)(erlang:get({This, collisionHelper})).
 
 isCollision(This, OwnerLayer, CollisionLayer) ->
         try
-        case (get({get({This, collisionHelper}), '$class'})):isCollidable(get({This, collisionHelper}), CollisionLayer) of
+        case (fun(Target_N66439) -> (erlang:get({Target_N66439, '$class'})):isCollidable(Target_N66439, CollisionLayer) end)(erlang:get({This, collisionHelper})) of
             true ->
-            case (array:get(0, (get({OwnerLayer, '$class'})):getGroupInterface(OwnerLayer)) =/= array:get(0, (get({CollisionLayer, '$class'})):getGroupInterface(CollisionLayer))) of
+            case (array:get(0, (erlang:get({OwnerLayer, '$class'})):getGroupInterface(OwnerLayer)) =/= array:get(0, (erlang:get({CollisionLayer, '$class'})):getGroupInterface(CollisionLayer))) of
                 true ->
                 throw({'$return', 'CollidableDestroyableDamageableBehavior':isCollision(This, OwnerLayer, CollisionLayer)});
                 false -> ok
@@ -84,16 +84,16 @@ isCollision(This, OwnerLayer, CollisionLayer) ->
 % throws Exception
 collide(This, OwnerLayer, CollisionLayer) ->
         'CollidableDestroyableDamageableBehavior':collide(This, OwnerLayer, CollisionLayer),
-        put({This, collided}, true).
+        erlang:put({This, collided}, true).
 
 isCollisionInterface(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
         try
-        case (get({get({This, collisionHelper}), '$class'})):isCollidable(get({This, collisionHelper}), CollidableInterfaceCompositeInterface) of
+        case (fun(Target_N66846) -> (erlang:get({Target_N66846, '$class'})):isCollidable(Target_N66846, CollidableInterfaceCompositeInterface) end)(erlang:get({This, collisionHelper})) of
             true ->
             LayerInterface = CollidableInterfaceCompositeInterface,
-            case (array:get(0, (get({OwnerLayer, '$class'})):getGroupInterface(OwnerLayer)) =/= array:get(0, (get({LayerInterface, '$class'})):getGroupInterface(LayerInterface))) of
+            case (array:get(0, (erlang:get({OwnerLayer, '$class'})):getGroupInterface(OwnerLayer)) =/= array:get(0, (erlang:get({LayerInterface, '$class'})):getGroupInterface(LayerInterface))) of
                 true ->
-                case (get({get({This, layerCollisionUtil}), '$class'})):isCollision(get({This, layerCollisionUtil}), OwnerLayer, LayerInterface) of
+                case (fun(Target_N67015) -> (erlang:get({Target_N67015, '$class'})):isCollision(Target_N67015, OwnerLayer, LayerInterface) end)(erlang:get({This, layerCollisionUtil})) of
                     true ->
                     throw({'$return', true});
                     false -> ok
@@ -109,17 +109,17 @@ isCollisionInterface(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
 collideInterface(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
         OwnerDamageableInterface = OwnerLayer,
         DamageableInterface = CollidableInterfaceCompositeInterface,
-        (get({get({This, damageUtil}), '$class'})):process(get({This, damageUtil}), OwnerDamageableInterface, DamageableInterface),
-        put({This, collided}, true).
+        (fun(Target_N67298) -> (erlang:get({Target_N67298, '$class'})):process(Target_N67298, OwnerDamageableInterface, DamageableInterface) end)(erlang:get({This, damageUtil})),
+        erlang:put({This, collided}, true).
 
 getCollisionTypeWith(This, LayerInterface) ->
-        get({'CollisionTypeFactory':getInstance(), 'COLLISION'}).
+        erlang:get({'CollisionTypeFactory':getInstance(), 'COLLISION'}).
 
 isCollided(This) ->
-        get({This, collided}).
+        erlang:get({This, collided}).
 
 setCollided(This, Collided) when is_boolean(Collided) ->
-        put({This, collided}, Collided);
+        erlang:put({This, collided}, Collided);
 setCollided(This, Argument1) ->
     'CollidableDestroyableDamageableBehavior':setCollided(This, Argument1).
 

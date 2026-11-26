@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'XslData':new()),
+    erlang:put({?MODULE, instance}, 'XslData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "XSL_NAME"),
-    put({This, 'ROOT_IMPORT_URI'}, "ROOT_IMPORT_URI"),
+    erlang:put({This, 'NAME'}, "XSL_NAME"),
+    erlang:put({This, 'ROOT_IMPORT_URI'}, "ROOT_IMPORT_URI"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('XslData', instance)).
+        erlang:get(allbinary_java:static_key('XslData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

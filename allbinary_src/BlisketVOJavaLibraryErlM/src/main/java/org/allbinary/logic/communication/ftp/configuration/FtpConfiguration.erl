@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,38 +42,38 @@ new() ->
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        put({This, ftpServer}, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'SERVER')))),
-        put({This, ftpPath}, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'PATH')))),
-        put({This, ftpUserName}, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'USERNAME')))),
-        put({This, ftpPassword}, (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('FtpConfigurationData', 'PASSWORD')))).
+        erlang:put({This, ftpServer}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('FtpConfigurationData', 'SERVER')))),
+        erlang:put({This, ftpPath}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('FtpConfigurationData', 'PATH')))),
+        erlang:put({This, ftpUserName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('FtpConfigurationData', 'USERNAME')))),
+        erlang:put({This, ftpPassword}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('FtpConfigurationData', 'PASSWORD')))).
 
 getServer(This) ->
-        get({This, ftpServer}).
+        erlang:get({This, ftpServer}).
 
 getPath(This) ->
-        get({This, ftpPath}).
+        erlang:get({This, ftpPath}).
 
 getUserName(This) ->
-        get({This, ftpUserName}).
+        erlang:get({This, ftpUserName}).
 
 getPassword(This) ->
-        get({This, ftpPassword}).
+        erlang:get({This, ftpPassword}).
 
 setServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, ftpServer}, Value).
+        erlang:put({This, ftpServer}, Value).
 
 setPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, ftpPath}, Value).
+        erlang:put({This, ftpPath}, Value).
 
 setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, ftpUserName}, Value).
+        erlang:put({This, ftpUserName}, Value).
 
 setPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, ftpPassword}, Value).
+        erlang:put({This, ftpPassword}, Value).
 

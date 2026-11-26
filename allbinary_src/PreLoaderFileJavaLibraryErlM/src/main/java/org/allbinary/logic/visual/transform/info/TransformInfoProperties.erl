@@ -30,49 +30,49 @@ init_fields(This) ->
 new(Name, Label, Description, ObjectFileName, ObjectConfigFileName, TemplateFileName) when (is_list(Name) orelse Name =:= undefined), (is_list(Label) orelse Label =:= undefined), (is_list(Description) orelse Description =:= undefined), (is_list(ObjectFileName) orelse ObjectFileName =:= undefined), (is_list(ObjectConfigFileName) orelse ObjectConfigFileName =:= undefined), (is_list(TemplateFileName) orelse TemplateFileName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Label, Description, ObjectFileName, ObjectConfigFileName, TemplateFileName),
     This.
 
 '$init'(This, Name, Label, Description, ObjectFileName, ObjectConfigFileName, TemplateFileName) when (is_list(Name) orelse Name =:= undefined), (is_list(Label) orelse Label =:= undefined), (is_list(Description) orelse Description =:= undefined), (is_list(ObjectFileName) orelse ObjectFileName =:= undefined), (is_list(ObjectConfigFileName) orelse ObjectConfigFileName =:= undefined), (is_list(TemplateFileName) orelse TemplateFileName =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name),
-        put({This, label}, Label),
-        put({This, description}, Description),
-        put({This, objectFileName}, ObjectFileName),
-        put({This, templateFileName}, TemplateFileName),
-        put({This, objectConfigFileName}, ObjectConfigFileName).
+        erlang:put({This, name}, Name),
+        erlang:put({This, label}, Label),
+        erlang:put({This, description}, Description),
+        erlang:put({This, objectFileName}, ObjectFileName),
+        erlang:put({This, templateFileName}, TemplateFileName),
+        erlang:put({This, objectConfigFileName}, ObjectConfigFileName).
 
 setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value).
+        erlang:put({This, name}, Value).
 
 setDescription(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, description}, Value).
+        erlang:put({This, description}, Value).
 
 setViewFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, objectFileName}, Value).
+        erlang:put({This, objectFileName}, Value).
 
 setTemplateFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, templateFileName}, Value).
+        erlang:put({This, templateFileName}, Value).
 
 setObjectConfigFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, objectConfigFileName}, Value).
+        erlang:put({This, objectConfigFileName}, Value).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getLabel(This) ->
-        get({This, label}).
+        erlang:get({This, label}).
 
 getDescription(This) ->
-        get({This, description}).
+        erlang:get({This, description}).
 
 getViewFile(This) ->
-        get({This, objectFileName}).
+        erlang:get({This, objectFileName}).
 
 getTemplateFile(This) ->
-        get({This, templateFileName}).
+        erlang:get({This, templateFileName}).
 
 getObjectConfigFile(This) ->
-        get({This, objectConfigFileName}).
+        erlang:get({This, objectConfigFileName}).
 

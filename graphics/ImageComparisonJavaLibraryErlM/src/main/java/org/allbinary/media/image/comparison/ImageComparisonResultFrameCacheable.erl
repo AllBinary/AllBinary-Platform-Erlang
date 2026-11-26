@@ -30,34 +30,34 @@ init_fields(This) ->
 new(ImageComparisonResult, Frame) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ImageComparisonResult, Frame),
     This.
 
 '$init'(This, ImageComparisonResult, Frame) ->
     init_fields(This),
-        (get({This, '$class'})):setImageComparisonResult(This, ImageComparisonResult),
-        put({This, frame}, Frame).
+        (erlang:get({This, '$class'})):setImageComparisonResult(This, ImageComparisonResult),
+        erlang:put({This, frame}, Frame).
 
 getKey(This) ->
-        get({This, frame}).
+        erlang:get({This, frame}).
 
 getFrame(This) ->
-        get({This, frame}).
+        erlang:get({This, frame}).
 
 setFrame(This, Frame) ->
-        put({This, frame}, Frame).
+        erlang:put({This, frame}, Frame).
 
 getImageComparisonResult(This) ->
-        get({This, imageComparisonResult}).
+        erlang:get({This, imageComparisonResult}).
 
 setImageComparisonResult(This, ImageComparisonResult) ->
-        put({This, imageComparisonResult}, ImageComparisonResult).
+        erlang:put({This, imageComparisonResult}, ImageComparisonResult).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({This, '$class'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Frame: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, (get({This, '$class'})):getFrame(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Frame: "),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, (erlang:get({This, '$class'})):getFrame(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

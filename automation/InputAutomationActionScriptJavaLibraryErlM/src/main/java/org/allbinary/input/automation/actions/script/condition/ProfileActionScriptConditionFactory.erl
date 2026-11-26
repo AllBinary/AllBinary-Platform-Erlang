@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,21 +36,21 @@ new() ->
 
 % throws Exception
 getInstance(Node) ->
-        put({local, profileActionScriptConditionInterface}, undefined),
-        case ('DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('ColorAtActionScriptConditionData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
+        erlang:put({local, ?MODULE, 'N65676', profileActionScriptConditionInterface}, undefined),
+        case ('DomSearchHelper':getNodeNoThrow(erlang:get(allbinary_java:static_key('ColorAtActionScriptConditionData', 'NAME')), (erlang:get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
             true ->
-            put({local, profileActionScriptConditionInterface}, 'ColorAtActionScriptCondition':new(Node));
+            erlang:put({local, ?MODULE, 'N65676', profileActionScriptConditionInterface}, 'ColorAtActionScriptCondition':new(Node));
             false ->
-            case ('DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('TimeIntervalActionScriptConditionData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
+            case ('DomSearchHelper':getNodeNoThrow(erlang:get(allbinary_java:static_key('TimeIntervalActionScriptConditionData', 'NAME')), (erlang:get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
             true ->
-            put({local, profileActionScriptConditionInterface}, 'TimeIntervalActionScriptCondition':new(Node));
+            erlang:put({local, ?MODULE, 'N65676', profileActionScriptConditionInterface}, 'TimeIntervalActionScriptCondition':new(Node));
             false ->
-            case ('DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('AlwaysActionScriptConditionData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
+            case ('DomSearchHelper':getNodeNoThrow(erlang:get(allbinary_java:static_key('AlwaysActionScriptConditionData', 'NAME')), (erlang:get({Node, '$class'})):getChildNodes(Node)) =/= undefined) of
             true ->
-            put({local, profileActionScriptConditionInterface}, 'AlwaysActionScriptCondition':new(Node));
+            erlang:put({local, ?MODULE, 'N65676', profileActionScriptConditionInterface}, 'AlwaysActionScriptCondition':new(Node));
             false -> ok
         end
         end
         end,
-        get({local, profileActionScriptConditionInterface}).
+        erlang:get({local, ?MODULE, 'N65676', profileActionScriptConditionInterface}).
 

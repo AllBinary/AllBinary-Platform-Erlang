@@ -24,7 +24,7 @@
 -allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, cssProperty, undefined),
     ok.
 
@@ -32,31 +32,31 @@ init_fields(This) ->
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This;
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        put({This, cssProperty}, 'CssProperty':new(Name));
+        erlang:put({This, cssProperty}, 'CssProperty':new(Name));
 '$init'(This, Node) ->
     init_fields(This),
-        put({This, cssProperty}, 'CssProperty':new(Node))
+        erlang:put({This, cssProperty}, 'CssProperty':new(Node))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 
 getProperty(This) ->
-        get({This, cssProperty}).
+        erlang:get({This, cssProperty}).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        (get({get({This, cssProperty}), '$class'})):toXmlNode(get({This, cssProperty}), Document).
+        (fun(Target_N66119) -> (erlang:get({Target_N66119, '$class'})):toXmlNode(Target_N66119, Document) end)(erlang:get({This, cssProperty})).
 

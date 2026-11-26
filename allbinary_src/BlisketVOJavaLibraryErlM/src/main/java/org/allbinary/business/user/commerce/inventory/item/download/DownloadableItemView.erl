@@ -32,8 +32,8 @@
 -allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, downloadableItem, undefined),
     ok.
 
@@ -41,53 +41,53 @@ init_fields(This) ->
 new(DownloadableItem) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DownloadableItem),
     This.
 
 '$init'(This, DownloadableItem) ->
     init_fields(This),
-        put({This, downloadableItem}, DownloadableItem).
+        erlang:put({This, downloadableItem}, DownloadableItem).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        case (fun(Target_N66185) -> (get({Target_N66185, '$class'})):contains(Target_N66185, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66185) -> (erlang:get({Target_N66185, '$class'})):contains(Target_N66185, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "toXmlNode");
+            (fun(Target_N66244) -> (erlang:get({Target_N66244, '$class'})):putF(Target_N66244, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "toXmlNode") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        HashMap = (get({get({This, downloadableItem}), '$class'})):toHashMap(get({This, downloadableItem})),
-        TotalTime = (fun(Target_N66357) -> (get({Target_N66357, '$class'})):longValue(Target_N66357) end)((get({get({This, downloadableItem}), '$class'})):getValidTime(get({This, downloadableItem}))),
+        HashMap = (fun(Target_N66307) -> (erlang:get({Target_N66307, '$class'})):toHashMap(Target_N66307) end)(erlang:get({This, downloadableItem})),
+        TotalTime = (fun(Target_N66357) -> (erlang:get({Target_N66357, '$class'})):longValue(Target_N66357) end)((fun(Target_N66364) -> (erlang:get({Target_N66364, '$class'})):getValidTime(Target_N66364) end)(erlang:get({This, downloadableItem}))),
         Calendar = 'JavaCalendar':getInstance(),
-        Year = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'YEAR'()),
-        Month = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'MONTH'()),
-        Day = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'DAY_OF_MONTH'()),
-        Hour = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'HOUR'()),
-        Minute = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'MINUTE'()),
-        Second = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'SECOND'()),
-        (get({Calendar, '$class'})):setTimeInMillis(Calendar, ((get({Calendar, '$class'})):getTimeInMillis(Calendar) + TotalTime)),
-        YearDelta = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'YEAR'()),
-        MonthDelta = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'MONTH'()),
-        DayDelta = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'DAY_OF_MONTH'()),
-        HourDelta = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'HOUR'()),
-        MinuteDelta = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'MINUTE'()),
-        SecondDelta = (get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'SECOND'()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_YEARS')), allbinary_java:to_string((YearDelta - Year))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_MONTHS')), allbinary_java:to_string((MonthDelta - Month))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_DAYS')), allbinary_java:to_string((DayDelta - Day))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_HOURS')), allbinary_java:to_string((HourDelta - Hour))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_MINUTES')), allbinary_java:to_string((MinuteDelta - Minute))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_SECONDS')), allbinary_java:to_string((SecondDelta - Second))),
-        KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('DownloadItemData', 'NAME'))),
+        Year = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'YEAR'()),
+        Month = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'MONTH'()),
+        Day = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'DAY_OF_MONTH'()),
+        Hour = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'HOUR'()),
+        Minute = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'MINUTE'()),
+        Second = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'SECOND'()),
+        (erlang:get({Calendar, '$class'})):setTimeInMillis(Calendar, ((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar) + TotalTime)),
+        YearDelta = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'YEAR'()),
+        MonthDelta = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'MONTH'()),
+        DayDelta = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'DAY_OF_MONTH'()),
+        HourDelta = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'HOUR'()),
+        MinuteDelta = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'MINUTE'()),
+        SecondDelta = (erlang:get({Calendar, '$class'})):get(Calendar, 'JavaCalendar':'SECOND'()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_YEARS')), allbinary_java:to_string((YearDelta - Year))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_MONTHS')), allbinary_java:to_string((MonthDelta - Month))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_DAYS')), allbinary_java:to_string((DayDelta - Day))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_HOURS')), allbinary_java:to_string((HourDelta - Hour))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_MINUTES')), allbinary_java:to_string((MinuteDelta - Minute))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'VALID_TIME_SECONDS')), allbinary_java:to_string((SecondDelta - Second))),
+        KeySet = (erlang:get({HashMap, '$class'})):keySet(HashMap),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('DownloadItemData', 'NAME'))),
         StringUtil = 'StringUtil':getInstance(),
-        NameArray = (get({KeySet, '$class'})):toArray(KeySet),
+        NameArray = (erlang:get({KeySet, '$class'})):toArray(KeySet),
         Size = array:size(NameArray),
         lists:foreach(fun(Index) ->
             Name = array:get(Index, NameArray),
-            put({local, value}, (get({HashMap, '$class'})):get(HashMap, Name)),
-            put({local, value}, (get({StringUtil, '$class'})):getNonNull(StringUtil, get({local, value}))),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})))
+            erlang:put({local, ?MODULE, 'N66174', value}, (erlang:get({HashMap, '$class'})):get(HashMap, Name)),
+            erlang:put({local, ?MODULE, 'N66174', value}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, erlang:get({local, ?MODULE, 'N66174', value}))),
+            (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, erlang:get({local, ?MODULE, 'N66174', value})))
         end, lists:seq(0, Size - 1)),
         Node.
 

@@ -21,21 +21,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'DestroyEventCircularStaticPool':new()),
+    erlang:put({?MODULE, instance}, 'DestroyEventCircularStaticPool':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EVENT_POOL'}, 'AllBinaryEventCircularPool':new(20)),
+    erlang:put({This, 'EVENT_POOL'}, 'AllBinaryEventCircularPool':new(20)),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DestroyEventCircularStaticPool', instance)).
+        erlang:get(allbinary_java:static_key('DestroyEventCircularStaticPool', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,11 +44,11 @@ new() ->
         ok.
 
 init(This, CombatGameCanvas) ->
-        (get({get({This, 'EVENT_POOL'}), '$class'})):initAllBinaryEventCircularPool(get({This, 'EVENT_POOL'}), 'DestroyEventFactory':new(CombatGameCanvas)).
+        (fun(Target_N65870) -> (erlang:get({Target_N65870, '$class'})):initAllBinaryEventCircularPool(Target_N65870, 'DestroyEventFactory':new(CombatGameCanvas)) end)(erlang:get({This, 'EVENT_POOL'})).
 
 % throws Exception
 getInstanceForLayer(This, LayerInterface) ->
-        DestroyedEvent = (get({get({This, 'EVENT_POOL'}), '$class'})):getNextInstance(get({This, 'EVENT_POOL'})),
-        (get({DestroyedEvent, '$class'})):setLayerInterfaceForCircularStaticPool(DestroyedEvent, LayerInterface),
+        DestroyedEvent = (fun(Target_N65975) -> (erlang:get({Target_N65975, '$class'})):getNextInstance(Target_N65975) end)(erlang:get({This, 'EVENT_POOL'})),
+        (erlang:get({DestroyedEvent, '$class'})):setLayerInterfaceForCircularStaticPool(DestroyedEvent, LayerInterface),
         DestroyedEvent.
 

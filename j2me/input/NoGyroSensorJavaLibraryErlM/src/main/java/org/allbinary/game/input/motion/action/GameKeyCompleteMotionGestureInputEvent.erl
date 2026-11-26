@@ -30,15 +30,15 @@
     apply('CompleteMotionGestureInputEvent', Function, Arguments).
 
 init_fields(This) ->
-    put({This, gameKey}, get(allbinary_java:static_key('GameKey', 'NULL_GAME_KEY'))),
-    put({This, gameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    erlang:put({This, gameKey}, erlang:get(allbinary_java:static_key('GameKey', 'NULL_GAME_KEY'))),
+    erlang:put({This, gameKeyEvent}, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
     ok.
 
 
 new(Name, MotionGestureInput, InputToGameKeyMapping) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, MotionGestureInput, InputToGameKeyMapping),
     This.
 
@@ -53,14 +53,14 @@ update(This) ->
         ok.
 
 setGameKeyEvent(This, GameKeyEvent) ->
-        put({This, gameKeyEvent}, GameKeyEvent).
+        erlang:put({This, gameKeyEvent}, GameKeyEvent).
 
 getGameKeyEvent(This) ->
-        get({This, gameKeyEvent}).
+        erlang:get({This, gameKeyEvent}).
 
 setGameKey(This, GameKey) ->
-        put({This, gameKey}, GameKey).
+        erlang:put({This, gameKey}, GameKey).
 
 getGameKey(This) ->
-        get({This, gameKey}).
+        erlang:get({This, gameKey}).
 

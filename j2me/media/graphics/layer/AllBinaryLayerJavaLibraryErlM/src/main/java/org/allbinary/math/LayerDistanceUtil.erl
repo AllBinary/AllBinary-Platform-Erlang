@@ -21,17 +21,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LayerDistanceUtil':new()),
+    erlang:put({?MODULE, instance}, 'LayerDistanceUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, mathUtil}, 'MathUtil':getInstance()),
+    erlang:put({This, mathUtil}, 'MathUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,21 +40,21 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LayerDistanceUtil', instance)).
+        erlang:get(allbinary_java:static_key('LayerDistanceUtil', instance)).
 
 getDistance(This, LayerInterface, LayerInterface2) ->
-        Dx = ((((get({LayerInterface, '$class'})):getXP(LayerInterface) + (get({LayerInterface, '$class'})):getHalfWidth(LayerInterface))) - (((get({LayerInterface2, '$class'})):getXP(LayerInterface2) + (get({LayerInterface2, '$class'})):getHalfWidth(LayerInterface2)))),
-        Dy = ((((get({LayerInterface, '$class'})):getYP(LayerInterface) + (get({LayerInterface, '$class'})):getHalfHeight(LayerInterface))) - (((get({LayerInterface2, '$class'})):getYP(LayerInterface2) + (get({LayerInterface2, '$class'})):getHalfHeight(LayerInterface2)))),
-        trunc((get({get({This, mathUtil}), '$class'})):sqrt(get({This, mathUtil}), (((Dx * Dx)) + ((Dy * Dy))))).
+        Dx = ((((erlang:get({LayerInterface, '$class'})):getXP(LayerInterface) + (erlang:get({LayerInterface, '$class'})):getHalfWidth(LayerInterface))) - (((erlang:get({LayerInterface2, '$class'})):getXP(LayerInterface2) + (erlang:get({LayerInterface2, '$class'})):getHalfWidth(LayerInterface2)))),
+        Dy = ((((erlang:get({LayerInterface, '$class'})):getYP(LayerInterface) + (erlang:get({LayerInterface, '$class'})):getHalfHeight(LayerInterface))) - (((erlang:get({LayerInterface2, '$class'})):getYP(LayerInterface2) + (erlang:get({LayerInterface2, '$class'})):getHalfHeight(LayerInterface2)))),
+        trunc((fun(Target_N66064) -> (erlang:get({Target_N66064, '$class'})):sqrt(Target_N66064, (((Dx * Dx)) + ((Dy * Dy)))) end)(erlang:get({This, mathUtil}))).
 
 getDistance3D(This, LayerInterface, LayerInterface2) ->
-        Dx = ((((get({LayerInterface, '$class'})):getXP(LayerInterface) + (get({LayerInterface, '$class'})):getHalfWidth(LayerInterface))) - (((get({LayerInterface2, '$class'})):getXP(LayerInterface2) + (get({LayerInterface2, '$class'})):getHalfWidth(LayerInterface2)))),
-        Dy = ((((get({LayerInterface, '$class'})):getYP(LayerInterface) + (get({LayerInterface, '$class'})):getHalfHeight(LayerInterface))) - (((get({LayerInterface2, '$class'})):getYP(LayerInterface2) + (get({LayerInterface2, '$class'})):getHalfHeight(LayerInterface2)))),
-        Dz = ((((get({LayerInterface, '$class'})):getZP(LayerInterface) + (get({LayerInterface, '$class'})):getHalfDepth(LayerInterface))) - (((get({LayerInterface2, '$class'})):getZP(LayerInterface2) + (get({LayerInterface2, '$class'})):getHalfDepth(LayerInterface2)))),
-        trunc((get({get({This, mathUtil}), '$class'})):sqrt(get({This, mathUtil}), ((((Dx * Dx)) + ((Dy * Dy))) + ((Dz * Dz))))).
+        Dx = ((((erlang:get({LayerInterface, '$class'})):getXP(LayerInterface) + (erlang:get({LayerInterface, '$class'})):getHalfWidth(LayerInterface))) - (((erlang:get({LayerInterface2, '$class'})):getXP(LayerInterface2) + (erlang:get({LayerInterface2, '$class'})):getHalfWidth(LayerInterface2)))),
+        Dy = ((((erlang:get({LayerInterface, '$class'})):getYP(LayerInterface) + (erlang:get({LayerInterface, '$class'})):getHalfHeight(LayerInterface))) - (((erlang:get({LayerInterface2, '$class'})):getYP(LayerInterface2) + (erlang:get({LayerInterface2, '$class'})):getHalfHeight(LayerInterface2)))),
+        Dz = ((((erlang:get({LayerInterface, '$class'})):getZP(LayerInterface) + (erlang:get({LayerInterface, '$class'})):getHalfDepth(LayerInterface))) - (((erlang:get({LayerInterface2, '$class'})):getZP(LayerInterface2) + (erlang:get({LayerInterface2, '$class'})):getHalfDepth(LayerInterface2)))),
+        trunc((fun(Target_N66581) -> (erlang:get({Target_N66581, '$class'})):sqrt(Target_N66581, ((((Dx * Dx)) + ((Dy * Dy))) + ((Dz * Dz)))) end)(erlang:get({This, mathUtil}))).
 
 getDistanceAt(This, LayerInterface, Point) ->
-        Dx = ((get({LayerInterface, '$class'})):getXP(LayerInterface) - (get({Point, '$class'})):getX(Point)),
-        Dy = ((get({LayerInterface, '$class'})):getYP(LayerInterface) - (get({Point, '$class'})):getY(Point)),
-        trunc((get({get({This, mathUtil}), '$class'})):sqrt(get({This, mathUtil}), (((Dx * Dx)) + ((Dy * Dy))))).
+        Dx = ((erlang:get({LayerInterface, '$class'})):getXP(LayerInterface) - (erlang:get({Point, '$class'})):getX(Point)),
+        Dy = ((erlang:get({LayerInterface, '$class'})):getYP(LayerInterface) - (erlang:get({Point, '$class'})):getY(Point)),
+        trunc((fun(Target_N66911) -> (erlang:get({Target_N66911, '$class'})):sqrt(Target_N66911, (((Dx * Dx)) + ((Dy * Dy)))) end)(erlang:get({This, mathUtil}))).
 

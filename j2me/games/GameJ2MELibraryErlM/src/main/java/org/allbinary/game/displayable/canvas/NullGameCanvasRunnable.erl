@@ -28,17 +28,17 @@
 -allbinary_implements(['GameCanvasRunnableInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_GAME_CANVAS_RUNNABLE'}, 'NullGameCanvasRunnable':new()),
+    erlang:put({?MODULE, 'NULL_GAME_CANVAS_RUNNABLE'}, 'NullGameCanvasRunnable':new()),
     ok.
 
 init_fields(This) ->
-    put({This, gameStateFactory}, 'GameStateFactory':getInstance()),
+    erlang:put({This, gameStateFactory}, 'GameStateFactory':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,7 +47,7 @@ new() ->
 
 
 getTitle(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 isInitialized(This) ->
         false.
@@ -80,11 +80,11 @@ initCommands(This, CmdListener) ->
 
 % throws Exception
 getCurrentStateHashtable(This) ->
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
+        erlang:get({'StdUtil':getInstance(), 'NULL_TABLE'}).
 
 % throws Exception
 getLoadStateHashtable(This) ->
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
+        erlang:get({'StdUtil':getInstance(), 'NULL_TABLE'}).
 
 % throws Exception
 setLoadStateHashtable(This, Hashtable) ->
@@ -98,7 +98,7 @@ setGameState(This, GameState) ->
         ok.
 
 getGameState(This) ->
-        get({get({This, gameStateFactory}), 'NO_GAME_STATE'}).
+        erlang:get({erlang:get({This, gameStateFactory}), 'NO_GAME_STATE'}).
 
 itemStateChanged(This, Item) ->
         ok.

@@ -24,18 +24,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageCompleteUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageCompleteUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'ISREADY'}, "isReady"),
-    put({This, 'COMPLETE'}, "Image loading complete for: "),
+    erlang:put({This, 'ISREADY'}, "isReady"),
+    erlang:put({This, 'COMPLETE'}, "Image loading complete for: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,7 +44,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageCompleteUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageCompleteUtil', instance)).
 
 % throws Exception
 waitForImage(This, Image, Name) when (is_list(Name) orelse Name =:= undefined) ->
@@ -54,25 +54,25 @@ waitForImage(This, Image, Name) when (is_list(Name) orelse Name =:= undefined) -
 isReady(This, Image, Name, TimeDelayHelper) when (is_list(Name) orelse Name =:= undefined) ->
         try
         PlaynImage = Image,
-        PlaynCoreImage = (get({PlaynImage, '$class'})):getImage(PlaynImage),
-        case ((not (get({PlaynCoreImage, '$class'})):isReady(PlaynCoreImage)) orelse (((get({PlaynCoreImage, '$class'})):width(PlaynCoreImage) + (get({PlaynCoreImage, '$class'})):height(PlaynCoreImage)) =< 0)) of
+        PlaynCoreImage = (erlang:get({PlaynImage, '$class'})):getImage(PlaynImage),
+        case ((not (erlang:get({PlaynCoreImage, '$class'})):isReady(PlaynCoreImage)) orelse (((erlang:get({PlaynCoreImage, '$class'})):width(PlaynCoreImage) + (erlang:get({PlaynCoreImage, '$class'})):height(PlaynCoreImage)) =< 0)) of
             true ->
-            (get({This, '$class'})):handleTimeout(This, Name),
+            (erlang:get({This, '$class'})):handleTimeout(This, Name),
             throw({'$return', false});
             false -> ok
         end,
-        case (not (get({Image, '$class'})):isReady(Image)) of
+        case (not (erlang:get({Image, '$class'})):isReady(Image)) of
             true ->
-            (get({Image, '$class'})):init(Image, (get({Image, '$class'})):getImage(Image)),
-            case (not (get({Image, '$class'})):isReady(Image)) of
+            (erlang:get({Image, '$class'})):init(Image, (erlang:get({Image, '$class'})):getImage(Image)),
+            case (not (erlang:get({Image, '$class'})):isReady(Image)) of
                 true ->
-                'PreLogUtil':put(allbinary_java:string_concat(["Waiting for Not Ready Image: ", (get({Image, '$class'})):getName(Image)]), This, get({This, 'ISREADY'}));
+                'PreLogUtil':put(allbinary_java:string_concat(["Waiting for Not Ready Image: ", (erlang:get({Image, '$class'})):getName(Image)]), This, erlang:get({This, 'ISREADY'}));
                 false -> ok
             end;
             false -> ok
         end,
         CommonStrings = 'CommonStrings':getInstance(),
-        'PreLogUtil':put(allbinary_java:string_concat([get({This, 'COMPLETE'}), (get({Image, '$class'})):getName(Image)]), This, get({CommonStrings, 'SUCCESS'})),
+        'PreLogUtil':put(allbinary_java:string_concat([erlang:get({This, 'COMPLETE'}), (erlang:get({Image, '$class'})):getName(Image)]), This, erlang:get({CommonStrings, 'SUCCESS'})),
         true
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

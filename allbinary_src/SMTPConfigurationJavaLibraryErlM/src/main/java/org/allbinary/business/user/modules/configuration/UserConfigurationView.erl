@@ -38,39 +38,39 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        put({This, userConfigurationInterface}, 'UserConfiguration':new()),
-        ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        EmailConfigurationNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('UserEmailConfigurationData', 'NAME')), ChildNodeList),
+        erlang:put({This, userConfigurationInterface}, 'UserConfiguration':new()),
+        ChildNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
+        EmailConfigurationNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('UserEmailConfigurationData', 'NAME')), ChildNodeList),
         UserEmailConfigurationView = 'UserEmailConfigurationView':new(EmailConfigurationNode),
-        UserEmailConfigurationInterface = (get({UserEmailConfigurationView, '$class'})):getEmailConfigurationInterface(UserEmailConfigurationView),
-        (get({get({This, userConfigurationInterface}), '$class'})):setUserEmailConfigurationInterface(get({This, userConfigurationInterface}), UserEmailConfigurationInterface),
-        TimeCreatedNode = 'DomSearchHelper':getNode(get({'EntryData':getInstance(), 'TIMECREATED'}), ChildNodeList),
+        UserEmailConfigurationInterface = (erlang:get({UserEmailConfigurationView, '$class'})):getEmailConfigurationInterface(UserEmailConfigurationView),
+        (fun(Target_N66287) -> (erlang:get({Target_N66287, '$class'})):setUserEmailConfigurationInterface(Target_N66287, UserEmailConfigurationInterface) end)(erlang:get({This, userConfigurationInterface})),
+        TimeCreatedNode = 'DomSearchHelper':getNode(erlang:get({'EntryData':getInstance(), 'TIMECREATED'}), ChildNodeList),
         TimeCreatedView = 'TimeCreatedView':new(TimeCreatedNode),
-        (get({get({This, userConfigurationInterface}), '$class'})):setTimeCreated(get({This, userConfigurationInterface}), (get({TimeCreatedView, '$class'})):getTimeCreated(TimeCreatedView)),
-        TimeLastModifiedNode = 'DomSearchHelper':getNode(get({'EntryData':getInstance(), 'LASTMODIFIED'}), ChildNodeList),
+        (fun(Target_N66453) -> (erlang:get({Target_N66453, '$class'})):setTimeCreated(Target_N66453, (erlang:get({TimeCreatedView, '$class'})):getTimeCreated(TimeCreatedView)) end)(erlang:get({This, userConfigurationInterface})),
+        TimeLastModifiedNode = 'DomSearchHelper':getNode(erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}), ChildNodeList),
         TimeLastModifiedView = 'TimeLastModifiedView':new(TimeLastModifiedNode),
-        (get({get({This, userConfigurationInterface}), '$class'})):setTimeLastModified(get({This, userConfigurationInterface}), (get({TimeLastModifiedView, '$class'})):getTimeLastModified(TimeLastModifiedView))
+        (fun(Target_N66623) -> (erlang:get({Target_N66623, '$class'})):setTimeLastModified(Target_N66623, (erlang:get({TimeLastModifiedView, '$class'})):getTimeLastModified(TimeLastModifiedView)) end)(erlang:get({This, userConfigurationInterface}))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 getUserConfigurationInterface(This) ->
-        get({This, userConfigurationInterface}).
+        erlang:get({This, userConfigurationInterface}).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('UserConfigurationData', 'NAME'))),
-        UserEmailConfigurationView = 'UserEmailConfigurationView':new((get({get({This, userConfigurationInterface}), '$class'})):getUserEmailConfigurationInterface(get({This, userConfigurationInterface}))),
-        (get({Node, '$class'})):appendChild(Node, (get({UserEmailConfigurationView, '$class'})):toXmlNode(UserEmailConfigurationView, Document)),
-        TimeCreatedView = 'TimeCreatedView':new((get({get({This, userConfigurationInterface}), '$class'})):getTimeCreated(get({This, userConfigurationInterface}))),
-        (get({Node, '$class'})):appendChild(Node, (get({TimeCreatedView, '$class'})):toXmlNode(TimeCreatedView, Document)),
-        TimeLastModifiedView = 'TimeLastModifiedView':new((get({get({This, userConfigurationInterface}), '$class'})):getTimeLastModified(get({This, userConfigurationInterface}))),
-        (get({Node, '$class'})):appendChild(Node, (get({TimeLastModifiedView, '$class'})):toXmlNode(TimeLastModifiedView, Document)),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('UserConfigurationData', 'NAME'))),
+        UserEmailConfigurationView = 'UserEmailConfigurationView':new((fun(Target_N66916) -> (erlang:get({Target_N66916, '$class'})):getUserEmailConfigurationInterface(Target_N66916) end)(erlang:get({This, userConfigurationInterface}))),
+        (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({UserEmailConfigurationView, '$class'})):toXmlNode(UserEmailConfigurationView, Document)),
+        TimeCreatedView = 'TimeCreatedView':new((fun(Target_N67027) -> (erlang:get({Target_N67027, '$class'})):getTimeCreated(Target_N67027) end)(erlang:get({This, userConfigurationInterface}))),
+        (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({TimeCreatedView, '$class'})):toXmlNode(TimeCreatedView, Document)),
+        TimeLastModifiedView = 'TimeLastModifiedView':new((fun(Target_N67142) -> (erlang:get({Target_N67142, '$class'})):getTimeLastModified(Target_N67142) end)(erlang:get({This, userConfigurationInterface}))),
+        (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({TimeLastModifiedView, '$class'})):toXmlNode(TimeLastModifiedView, Document)),
         Node.
 

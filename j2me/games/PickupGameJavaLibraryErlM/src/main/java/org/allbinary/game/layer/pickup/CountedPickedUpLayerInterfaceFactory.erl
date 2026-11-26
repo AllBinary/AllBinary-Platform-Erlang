@@ -30,7 +30,7 @@
     apply('PickedUpLayerInterfaceFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_COUNTED_PICKUP_LAYER_FACTORY'}, 'CountedPickedUpLayerInterfaceFactory':new(get({'PickedUpLayerTypeFactory':getInstance(), 'NONE'}), get(allbinary_java:static_key('IconLayer', 'NULL_ICON_LAYER')), (fun(Target_N65836) -> (get({Target_N65836, '$class'})):getInstance(Target_N65836, 0) end)('NullAnimationFactory':getFactoryInstance()))),
+    erlang:put({?MODULE, 'NULL_COUNTED_PICKUP_LAYER_FACTORY'}, 'CountedPickedUpLayerInterfaceFactory':new(erlang:get({'PickedUpLayerTypeFactory':getInstance(), 'NONE'}), erlang:get(allbinary_java:static_key('IconLayer', 'NULL_ICON_LAYER')), (fun(Target_N65836) -> (erlang:get({Target_N65836, '$class'})):getInstance(Target_N65836, 0) end)('NullAnimationFactory':getFactoryInstance()))),
     ok.
 
 init_fields(This) ->
@@ -41,20 +41,20 @@ init_fields(This) ->
 new(PickeUpLayerType, IconLayer, AnimationInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PickeUpLayerType, IconLayer, AnimationInterface),
     This.
 
 '$init'(This, PickeUpLayerType, IconLayer, AnimationInterface) ->
         'PickedUpLayerInterfaceFactory':'$init'(This, PickeUpLayerType, IconLayer, AnimationInterface),
         init_fields(This),
-        List = (fun(Target_N65965) -> (get({Target_N65965, '$class'})):getList(Target_N65965) end)('CountedPickedUpLayerInterfaceFactoryPool':getInstance()),
-        put({This, id}, (get({List, '$class'})):size(List)),
-        (get({List, '$class'})):add(List, This).
+        List = (fun(Target_N65965) -> (erlang:get({Target_N65965, '$class'})):getList(Target_N65965) end)('CountedPickedUpLayerInterfaceFactoryPool':getInstance()),
+        erlang:put({This, id}, (erlang:get({List, '$class'})):size(List)),
+        (erlang:get({List, '$class'})):add(List, This).
 
 % throws Exception
 getNextInstance(This, Hashtable, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})});
+        erlang:error({'Exception', erlang:get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})});
 getNextInstance(This, Argument1, Argument2, Argument3, Argument4) ->
     'PickedUpLayerInterfaceFactory':getNextInstance(This, Argument1, Argument2, Argument3, Argument4).
 
@@ -62,5 +62,5 @@ getTotal(This) ->
         (-1).
 
 getId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 

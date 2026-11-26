@@ -32,11 +32,11 @@
 -allbinary_implements(['InputRobotInterface']).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "Java Robot"),
+    erlang:put({?MODULE, 'NAME'}, "Java Robot"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, robot, undefined),
     ok.
 
@@ -44,87 +44,87 @@ init_fields(This) ->
 new(GraphicsDevice) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GraphicsDevice),
     This.
 
 '$init'(This, GraphicsDevice) ->
     init_fields(This),
-        put({This, robot}, 'Robot':new(GraphicsDevice)).
+        erlang:put({This, robot}, 'Robot':new(GraphicsDevice)).
 
 getName(This) ->
-        get(allbinary_java:static_key('InputRobot', 'NAME')).
+        erlang:get(allbinary_java:static_key('InputRobot', 'NAME')).
 
 getHelpSet(This) ->
         undefined.
 
 getMousePoint(This) ->
-        Point = (fun(Target_N66198) -> (get({Target_N66198, '$class'})):getLocation(Target_N66198) end)('MouseInfo':getPointerInfo()),
+        Point = (fun(Target_N66198) -> (erlang:get({Target_N66198, '$class'})):getLocation(Target_N66198) end)('MouseInfo':getPointerInfo()),
         Point.
 
 % throws Exception
 mouseMoveToTarget(This, Rectangle, X, Y) ->
         Point = 'PointHelper':getCenterPoint(Rectangle),
-        (get({get({This, robot}), '$class'})):mouseMove(get({This, robot}), (get({Point, x}) + X), (get({Point, y}) + Y)),
-        Message = (fun(Target_N66443) -> (get({Target_N66443, '$class'})):toString(Target_N66443) end)((fun(Target_N66450) -> (get({Target_N66450, '$class'})):append(Target_N66450, (fun(Target_N66570) -> (get({Target_N66570, '$class'})):toString(Target_N66570, Rectangle) end)('StringUtil':getInstance())) end)((fun(Target_N66457) -> (get({Target_N66457, '$class'})):append(Target_N66457, " in the middle of: ") end)((fun(Target_N66464) -> (get({Target_N66464, '$class'})):appendint(Target_N66464, trunc(get({Point, y}))) end)((fun(Target_N66471) -> (get({Target_N66471, '$class'})):append(Target_N66471, " y: ") end)((fun(Target_N66478) -> (get({Target_N66478, '$class'})):appendint(Target_N66478, trunc(get({Point, x}))) end)((fun(Target_N66485) -> (get({Target_N66485, '$class'})):append(Target_N66485, "Moved Mouse To: x: ") end)('StringMaker':new()))))))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Message, This, "moveMouseToTarget").
+        (fun(Target_N66344) -> (erlang:get({Target_N66344, '$class'})):mouseMove(Target_N66344, (erlang:get({Point, x}) + X), (erlang:get({Point, y}) + Y)) end)(erlang:get({This, robot})),
+        Message = (fun(Target_N66443) -> (erlang:get({Target_N66443, '$class'})):toString(Target_N66443) end)((fun(Target_N66450) -> (erlang:get({Target_N66450, '$class'})):append(Target_N66450, (fun(Target_N66570) -> (erlang:get({Target_N66570, '$class'})):toString(Target_N66570, Rectangle) end)('StringUtil':getInstance())) end)((fun(Target_N66457) -> (erlang:get({Target_N66457, '$class'})):append(Target_N66457, " in the middle of: ") end)((fun(Target_N66464) -> (erlang:get({Target_N66464, '$class'})):appendint(Target_N66464, trunc(erlang:get({Point, y}))) end)((fun(Target_N66471) -> (erlang:get({Target_N66471, '$class'})):append(Target_N66471, " y: ") end)((fun(Target_N66478) -> (erlang:get({Target_N66478, '$class'})):appendint(Target_N66478, trunc(erlang:get({Point, x}))) end)((fun(Target_N66485) -> (erlang:get({Target_N66485, '$class'})):append(Target_N66485, "Moved Mouse To: x: ") end)('StringMaker':new()))))))),
+        (fun(Target_N66627) -> (erlang:get({Target_N66627, '$class'})):putF(Target_N66627, Message, This, "moveMouseToTarget") end)(erlang:get({This, logUtil})).
 
 mouseMove(This, Point) ->
-        (get({This, '$class'})):mouseMove(This, get({Point, x}), get({Point, y})).
+        (erlang:get({This, '$class'})):mouseMove(This, erlang:get({Point, x}), erlang:get({Point, y})).
 
 mouseMove(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, robot}), '$class'})):mouseMove(get({This, robot}), X, Y),
-        Message = (fun(Target_N66931) -> (get({Target_N66931, '$class'})):toString(Target_N66931) end)((fun(Target_N66938) -> (get({Target_N66938, '$class'})):appendint(Target_N66938, Y) end)((fun(Target_N66945) -> (get({Target_N66945, '$class'})):append(Target_N66945, " y: ") end)((fun(Target_N66952) -> (get({Target_N66952, '$class'})):appendint(Target_N66952, X) end)((fun(Target_N66959) -> (get({Target_N66959, '$class'})):append(Target_N66959, "Moved Mouse To: x: ") end)('StringMaker':new()))))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Message, This, "moveMouse");
+        (fun(Target_N66874) -> (erlang:get({Target_N66874, '$class'})):mouseMove(Target_N66874, X, Y) end)(erlang:get({This, robot})),
+        Message = (fun(Target_N66931) -> (erlang:get({Target_N66931, '$class'})):toString(Target_N66931) end)((fun(Target_N66938) -> (erlang:get({Target_N66938, '$class'})):appendint(Target_N66938, Y) end)((fun(Target_N66945) -> (erlang:get({Target_N66945, '$class'})):append(Target_N66945, " y: ") end)((fun(Target_N66952) -> (erlang:get({Target_N66952, '$class'})):appendint(Target_N66952, X) end)((fun(Target_N66959) -> (erlang:get({Target_N66959, '$class'})):append(Target_N66959, "Moved Mouse To: x: ") end)('StringMaker':new()))))),
+        (fun(Target_N67038) -> (erlang:get({Target_N67038, '$class'})):putF(Target_N67038, Message, This, "moveMouse") end)(erlang:get({This, logUtil}));
 mouseMove(This, X, Y) ->
-        (get({get({This, robot}), '$class'})):mouseMove(get({This, robot}), X, Y).
+        (fun(Target_N67769) -> (erlang:get({Target_N67769, '$class'})):mouseMove(Target_N67769, X, Y) end)(erlang:get({This, robot})).
 
 % throws Exception
 mouseMoveToTarget(This, Rectangle) ->
-        (get({This, '$class'})):mouseMoveToTarget(This, Rectangle, 0, 0).
+        (erlang:get({This, '$class'})):mouseMoveToTarget(This, Rectangle, 0, 0).
 
 createScreenCapture(This, ScreenRect) ->
-        (get({get({This, robot}), '$class'})):createScreenCapture(get({This, robot}), ScreenRect).
+        (fun(Target_N67237) -> (erlang:get({Target_N67237, '$class'})):createScreenCapture(Target_N67237, ScreenRect) end)(erlang:get({This, robot})).
 
 delay(This, Ms) ->
-        (get({get({This, robot}), '$class'})):delay(get({This, robot}), Ms).
+        (fun(Target_N67321) -> (erlang:get({Target_N67321, '$class'})):delay(Target_N67321, Ms) end)(erlang:get({This, robot})).
 
 getAutoDelay(This) ->
-        (get({get({This, robot}), '$class'})):getAutoDelay(get({This, robot})).
+        (fun(Target_N67400) -> (erlang:get({Target_N67400, '$class'})):getAutoDelay(Target_N67400) end)(erlang:get({This, robot})).
 
 getPixelColor(This, X, Y) ->
-        (get({get({This, robot}), '$class'})):getPixelColor(get({This, robot}), X, Y).
+        (fun(Target_N67453) -> (erlang:get({Target_N67453, '$class'})):getPixelColor(Target_N67453, X, Y) end)(erlang:get({This, robot})).
 
 isAutoWaitForIdle(This) ->
-        (get({get({This, robot}), '$class'})):isAutoWaitForIdle(get({This, robot})).
+        (fun(Target_N67562) -> (erlang:get({Target_N67562, '$class'})):isAutoWaitForIdle(Target_N67562) end)(erlang:get({This, robot})).
 
 keyPress(This, Keycode) ->
-        (get({get({This, robot}), '$class'})):keyPress(get({This, robot}), Keycode).
+        (fun(Target_N67611) -> (erlang:get({Target_N67611, '$class'})):keyPress(Target_N67611, Keycode) end)(erlang:get({This, robot})).
 
 keyRelease(This, Keycode) ->
-        (get({get({This, robot}), '$class'})):keyRelease(get({This, robot}), Keycode).
+        (fun(Target_N67690) -> (erlang:get({Target_N67690, '$class'})):keyRelease(Target_N67690, Keycode) end)(erlang:get({This, robot})).
 
 
 mousePress(This, Buttons) ->
-        (get({get({This, robot}), '$class'})):mousePress(get({This, robot}), Buttons).
+        (fun(Target_N67873) -> (erlang:get({Target_N67873, '$class'})):mousePress(Target_N67873, Buttons) end)(erlang:get({This, robot})).
 
 mouseRelease(This, Buttons) ->
-        (get({get({This, robot}), '$class'})):mouseRelease(get({This, robot}), Buttons).
+        (fun(Target_N67952) -> (erlang:get({Target_N67952, '$class'})):mouseRelease(Target_N67952, Buttons) end)(erlang:get({This, robot})).
 
 mouseWheel(This, WheelAmt) ->
-        (get({get({This, robot}), '$class'})):mouseWheel(get({This, robot}), WheelAmt).
+        (fun(Target_N68031) -> (erlang:get({Target_N68031, '$class'})):mouseWheel(Target_N68031, WheelAmt) end)(erlang:get({This, robot})).
 
 setAutoDelay(This, Ms) ->
-        (get({get({This, robot}), '$class'})):setAutoDelay(get({This, robot}), Ms).
+        (fun(Target_N68110) -> (erlang:get({Target_N68110, '$class'})):setAutoDelay(Target_N68110, Ms) end)(erlang:get({This, robot})).
 
 setAutoWaitForIdle(This, IsOn) when is_boolean(IsOn) ->
-        (get({get({This, robot}), '$class'})):setAutoWaitForIdle(get({This, robot}), IsOn).
+        (fun(Target_N68189) -> (erlang:get({Target_N68189, '$class'})):setAutoWaitForIdle(Target_N68189, IsOn) end)(erlang:get({This, robot})).
 
 toString(This) ->
-        (get({get({This, robot}), '$class'})):toString(get({This, robot})).
+        (fun(Target_N68264) -> (erlang:get({Target_N68264, '$class'})):toString(Target_N68264) end)(erlang:get({This, robot})).
 
 waitForIdle(This) ->
-        (get({get({This, robot}), '$class'})):waitForIdle(get({This, robot})).
+        (fun(Target_N68317) -> (erlang:get({Target_N68317, '$class'})):waitForIdle(Target_N68317) end)(erlang:get({This, robot})).
 
 on(This) ->
         ok.

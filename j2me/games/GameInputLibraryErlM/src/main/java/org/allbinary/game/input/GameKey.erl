@@ -24,7 +24,7 @@
     apply('Input', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_GAME_KEY'}, 'GameKey':new((-1), get({'StringUtil':getInstance(), 'NULL_STRING'}))),
+    erlang:put({?MODULE, 'NULL_GAME_KEY'}, 'GameKey':new((-1), erlang:get({'StringUtil':getInstance(), 'NULL_STRING'}))),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new(Key, Name) when is_integer(Key), (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Key, Name),
     This.
 
@@ -43,5 +43,5 @@ new(Key, Name) when is_integer(Key), (is_list(Name) orelse Name =:= undefined) -
         init_fields(This).
 
 toString(This) ->
-        (fun(Target_N65841) -> (get({Target_N65841, '$class'})):toString(Target_N65841) end)((fun(Target_N65848) -> (get({Target_N65848, '$class'})):append(Target_N65848, 'Input':toString(This)) end)((fun(Target_N65855) -> (get({Target_N65855, '$class'})):append(Target_N65855, "GameKey ") end)('StringMaker':new()))).
+        (fun(Target_N65841) -> (erlang:get({Target_N65841, '$class'})):toString(Target_N65841) end)((fun(Target_N65848) -> (erlang:get({Target_N65848, '$class'})):append(Target_N65848, 'Input':toString(This)) end)((fun(Target_N65855) -> (erlang:get({Target_N65855, '$class'})):append(Target_N65855, "GameKey ") end)('StringMaker':new()))).
 

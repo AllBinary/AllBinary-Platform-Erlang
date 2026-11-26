@@ -51,51 +51,51 @@
 init_fields(This) ->
     allbinary_java:init_field(This, hasPainted, false),
     allbinary_java:init_field(This, backgroundBasicColor, undefined),
-    put({This, 'GAUGE_PAINTABLE'}, 'ProgressPaintable':new(This)),
-    put({This, maxValue}, 100.0),
+    erlang:put({This, 'GAUGE_PAINTABLE'}, 'ProgressPaintable':new(This)),
+    erlang:put({This, maxValue}, 100.0),
     allbinary_java:init_field(This, gauge, undefined),
-    put({This, 'TEXT'}, get({get({This, commonStrings}), 'LOADING'})),
-    put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-    put({This, allbinaryMidlet}, 'AllBinaryMidlet':getNullInstance()),
+    erlang:put({This, 'TEXT'}, erlang:get({erlang:get({This, commonStrings}), 'LOADING'})),
+    erlang:put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
+    erlang:put({This, allbinaryMidlet}, 'AllBinaryMidlet':getNullInstance()),
     allbinary_java:init_field(This, value, 0.0),
-    put({This, text}, get({This, 'TEXT'})),
-    put({This, background}, true),
-    put({This, paintable}, get({This, 'GAUGE_PAINTABLE'})),
-    put({This, inProgress}, false),
-    put({This, 'IN_GAME_PROCESSOR'}, 'Processor':new() % Java anonymous class body: implement it as a module
-%         put({This, pathFindingThreadPool}, 'PathFindingThreadPool':getInstance())
+    erlang:put({This, text}, erlang:get({This, 'TEXT'})),
+    erlang:put({This, background}, true),
+    erlang:put({This, paintable}, erlang:get({This, 'GAUGE_PAINTABLE'})),
+    erlang:put({This, inProgress}, false),
+    erlang:put({This, 'IN_GAME_PROCESSOR'}, 'Processor':new() % Java anonymous class body: implement it as a module
+%         erlang:put({This, pathFindingThreadPool}, 'PathFindingThreadPool':getInstance())
 %         ok % process
 ),
-    put({This, inGameProcessor}, 'Processor':getInstance()),
-    put({This, progressEndListener}, get(allbinary_java:static_key('ProgressEndListener', instance))),
-    put({This, backgroundLabel}, "Background AI Game Loading..."),
-    put({This, 'START_BACKGROUND'}, "startBackground"),
-    put({This, 'ADD_PORTION'}, "addPortion"),
-    put({This, 'ADD_EARLY_PORTION'}, "addEarlyPortion"),
+    erlang:put({This, inGameProcessor}, 'Processor':getInstance()),
+    erlang:put({This, progressEndListener}, erlang:get(allbinary_java:static_key('ProgressEndListener', instance))),
+    erlang:put({This, backgroundLabel}, "Background AI Game Loading..."),
+    erlang:put({This, 'START_BACKGROUND'}, "startBackground"),
+    erlang:put({This, 'ADD_PORTION'}, "addPortion"),
+    erlang:put({This, 'ADD_EARLY_PORTION'}, "addEarlyPortion"),
     ok.
 
 
 new(Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
-        'RunnableCanvas':'$init'(This, get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER')), get({'CanvasStrings':getInstance(), 'EMPTY_CHILD_NAME_LIST'}), false),
+        'RunnableCanvas':'$init'(This, erlang:get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER')), erlang:get({'CanvasStrings':getInstance(), 'EMPTY_CHILD_NAME_LIST'}), false),
         init_fields(This),
-        put({This, backgroundBasicColor}, BackgroundBasicColor),
-        put({This, gauge}, 'ABCustomGaugeItem':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), trunc(get({This, maxValue})), 0, BackgroundBasicColor, ForegroundBasicColor)).
+        erlang:put({This, backgroundBasicColor}, BackgroundBasicColor),
+        erlang:put({This, gauge}, 'ABCustomGaugeItem':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), trunc(erlang:get({This, maxValue})), 0, BackgroundBasicColor, ForegroundBasicColor)).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        (get({get({This, gauge}), '$class'})):setHeight(get({This, gauge}), ((get({Font, '$class'})):getHeight(Font) + 2)),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        (fun(Target_N67430) -> (erlang:get({Target_N67430, '$class'})):setHeight(Target_N67430, ((erlang:get({Font, '$class'})):getHeight(Font) + 2)) end)(erlang:get({This, gauge})),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 init(This, GameMidlet) ->
-        put({This, allbinaryMidlet}, GameMidlet).
+        erlang:put({This, allbinaryMidlet}, GameMidlet).
 
 % throws Exception
 update(This, Graphics) ->
@@ -105,54 +105,54 @@ initCommands(This, CmdListener) ->
         ok.
 
 getMaxValue(This) ->
-        get({This, maxValue}).
+        erlang:get({This, maxValue}).
 
 start(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'START_METHOD_NAME'})),
-        (get({This, '$class'})):setBackground(This, true),
-        (get({get({This, gauge}), '$class'})):setHeight(get({This, gauge}), 30),
-        (get({get({This, gauge}), '$class'})):setLabel(get({This, gauge}), get({get({This, commonStrings}), 'PLEASE_WAIT'})),
-        (get({This, '$class'})):setText(This, get({This, 'TEXT'})),
-        (get({This, '$class'})):setValue(This, 0),
-        put({This, inGameProcessor}, 'Processor':getInstance()),
-        put({This, paintable}, get({This, 'GAUGE_PAINTABLE'})),
-        put({This, inProgress}, true).
+        (fun(Target_N67810) -> (erlang:get({Target_N67810, '$class'})):putF(Target_N67810, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'START_METHOD_NAME'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):setBackground(This, true),
+        (fun(Target_N67899) -> (erlang:get({Target_N67899, '$class'})):setHeight(Target_N67899, 30) end)(erlang:get({This, gauge})),
+        (fun(Target_N67929) -> (erlang:get({Target_N67929, '$class'})):setLabel(Target_N67929, erlang:get({erlang:get({This, commonStrings}), 'PLEASE_WAIT'})) end)(erlang:get({This, gauge})),
+        (erlang:get({This, '$class'})):setText(This, erlang:get({This, 'TEXT'})),
+        (erlang:get({This, '$class'})):setValue(This, 0),
+        erlang:put({This, inGameProcessor}, 'Processor':getInstance()),
+        erlang:put({This, paintable}, erlang:get({This, 'GAUGE_PAINTABLE'})),
+        erlang:put({This, inProgress}, true).
 
 startBackground(This, Background) when is_boolean(Background) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({This, 'START_BACKGROUND'})),
-        (get({This, '$class'})):setBackground(This, Background),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-        (get({get({This, gauge}), '$class'})):setLabel(get({This, gauge}), get({This, backgroundLabel})),
-        (get({This, '$class'})):setText(This, get({This, 'TEXT'})),
-        (get({This, '$class'})):setValue(This, 0),
-        put({This, inGameProcessor}, 'Processor':getInstance()),
-        put({This, paintable}, get({This, 'GAUGE_PAINTABLE'}));
+        (fun(Target_N68221) -> (erlang:get({Target_N68221, '$class'})):putF(Target_N68221, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({This, 'START_BACKGROUND'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):setBackground(This, Background),
+        erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
+        (fun(Target_N68337) -> (erlang:get({Target_N68337, '$class'})):setLabel(Target_N68337, erlang:get({This, backgroundLabel})) end)(erlang:get({This, gauge})),
+        (erlang:get({This, '$class'})):setText(This, erlang:get({This, 'TEXT'})),
+        (erlang:get({This, '$class'})):setValue(This, 0),
+        erlang:put({This, inGameProcessor}, 'Processor':getInstance()),
+        erlang:put({This, paintable}, erlang:get({This, 'GAUGE_PAINTABLE'}));
 startBackground(This, Argument1) ->
     'RunnableCanvas':startBackground(This, Argument1).
 
 endActual(This) ->
-        (get({get({This, allbinaryMidlet}), '$class'})):commandAction(get({This, allbinaryMidlet}), get({'GameCommandsFactory':getInstance(), 'SHOW_GAME_CANVAS'}), get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
-        put({This, inProgress}, false),
-        (get({This, '$class'})):inGame(This).
+        (fun(Target_N68533) -> (erlang:get({Target_N68533, '$class'})):commandAction(Target_N68533, erlang:get({'GameCommandsFactory':getInstance(), 'SHOW_GAME_CANVAS'}), erlang:get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))) end)(erlang:get({This, allbinaryMidlet})),
+        erlang:put({This, inProgress}, false),
+        (erlang:get({This, '$class'})):inGame(This).
 
 inGame(This) ->
-        (get({get({This, progressEndListener}), '$class'})):onEndEvent(get({This, progressEndListener})),
-        put({This, inGameProcessor}, get({This, 'IN_GAME_PROCESSOR'})).
+        (fun(Target_N68667) -> (erlang:get({Target_N68667, '$class'})):onEndEvent(Target_N68667) end)(erlang:get({This, progressEndListener})),
+        erlang:put({This, inGameProcessor}, erlang:get({This, 'IN_GAME_PROCESSOR'})).
 
 'end'(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'END_METHOD_NAME'})),
-        (get({get({This, gauge}), '$class'})):setValue(get({This, gauge}), (get({This, '$class'})):getMaxValue(This)),
-        (get({This, '$class'})):endActual(This),
-        put({This, paintable}, 'NullPaintable':getInstance()).
+        (fun(Target_N68746) -> (erlang:get({Target_N68746, '$class'})):putF(Target_N68746, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'END_METHOD_NAME'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N68813) -> (erlang:get({Target_N68813, '$class'})):setValue(Target_N68813, (erlang:get({This, '$class'})):getMaxValue(This)) end)(erlang:get({This, gauge})),
+        (erlang:get({This, '$class'})):endActual(This),
+        erlang:put({This, paintable}, 'NullPaintable':getInstance()).
 
 endFromInitialLazyLoadingComplete(This) ->
-        (get({get({This, progressEndListener}), '$class'})):onEndEvent(get({This, progressEndListener})),
-        (get({get({This, gauge}), '$class'})):setValue(get({This, gauge}), (get({This, '$class'})):getMaxValue(This)),
-        put({This, inGameProcessor}, get({This, 'IN_GAME_PROCESSOR'})).
+        (fun(Target_N68926) -> (erlang:get({Target_N68926, '$class'})):onEndEvent(Target_N68926) end)(erlang:get({This, progressEndListener})),
+        (fun(Target_N68953) -> (erlang:get({Target_N68953, '$class'})):setValue(Target_N68953, (erlang:get({This, '$class'})):getMaxValue(This)) end)(erlang:get({This, gauge})),
+        erlang:put({This, inGameProcessor}, erlang:get({This, 'IN_GAME_PROCESSOR'})).
 
 isInGame(This) ->
         try
-        case (get({This, inGameProcessor}) =:= get({This, 'IN_GAME_PROCESSOR'})) of
+        case (erlang:get({This, inGameProcessor}) =:= erlang:get({This, 'IN_GAME_PROCESSOR'})) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -164,64 +164,64 @@ endIfPaintedSinceStart(This) ->
         ok.
 
 addEarlyPortion(This, Value, Text, Index) when is_integer(Value), (is_list(Text) orelse Text =:= undefined), is_integer(Index) ->
-        (get({This, '$class'})):setText(This, (fun(Target_N69235) -> (get({Target_N69235, '$class'})):toString(Target_N69235) end)((fun(Target_N69242) -> (get({Target_N69242, '$class'})):append(Target_N69242, (fun(Target_N69282) -> (get({Target_N69282, '$class'})):toString(Target_N69282) end)((fun(Target_N69289) -> (get({Target_N69289, '$class'})):getAt(Target_N69289, Index) end)('SmallIntegerSingletonFactory':getInstance()))) end)((fun(Target_N69249) -> (get({Target_N69249, '$class'})):append(Target_N69249, Text) end)('StringMaker':new())))),
-        (get({get({This, gauge}), '$class'})):setValue(get({This, gauge}), ((get({get({This, gauge}), '$class'})):getValue(get({This, gauge})) + ((get({This, '$class'})):getMaxValue(This) / float(Value))));
+        (erlang:get({This, '$class'})):setText(This, (fun(Target_N69235) -> (erlang:get({Target_N69235, '$class'})):toString(Target_N69235) end)((fun(Target_N69242) -> (erlang:get({Target_N69242, '$class'})):append(Target_N69242, (fun(Target_N69282) -> (erlang:get({Target_N69282, '$class'})):toString(Target_N69282) end)((fun(Target_N69289) -> (erlang:get({Target_N69289, '$class'})):getAt(Target_N69289, Index) end)('SmallIntegerSingletonFactory':getInstance()))) end)((fun(Target_N69249) -> (erlang:get({Target_N69249, '$class'})):append(Target_N69249, Text) end)('StringMaker':new())))),
+        (fun(Target_N69338) -> (erlang:get({Target_N69338, '$class'})):setValue(Target_N69338, ((fun(Target_N69362) -> (erlang:get({Target_N69362, '$class'})):getValue(Target_N69362) end)(erlang:get({This, gauge})) + ((erlang:get({This, '$class'})):getMaxValue(This) / float(Value)))) end)(erlang:get({This, gauge}));
 addEarlyPortion(This, Argument1, Argument2, Argument3) ->
     'RunnableCanvas':addEarlyPortion(This, Argument1, Argument2, Argument3).
 
 addPortion(This, Value, Text, Index) when is_integer(Value), (is_list(Text) orelse Text =:= undefined), is_integer(Index) ->
-        (get({This, '$class'})):setText(This, (fun(Target_N69495) -> (get({Target_N69495, '$class'})):toString(Target_N69495) end)((fun(Target_N69502) -> (get({Target_N69502, '$class'})):append(Target_N69502, (fun(Target_N69542) -> (get({Target_N69542, '$class'})):toString(Target_N69542) end)((fun(Target_N69549) -> (get({Target_N69549, '$class'})):getAt(Target_N69549, Index) end)('SmallIntegerSingletonFactory':getInstance()))) end)((fun(Target_N69509) -> (get({Target_N69509, '$class'})):append(Target_N69509, Text) end)('StringMaker':new())))),
-        'PreLogUtil':put(get({This, text}), This, get({This, 'ADD_PORTION'})),
-        (get({get({This, gauge}), '$class'})):setValue(get({This, gauge}), ((get({get({This, gauge}), '$class'})):getValue(get({This, gauge})) + ((get({This, '$class'})):getMaxValue(This) / float(Value))));
+        (erlang:get({This, '$class'})):setText(This, (fun(Target_N69495) -> (erlang:get({Target_N69495, '$class'})):toString(Target_N69495) end)((fun(Target_N69502) -> (erlang:get({Target_N69502, '$class'})):append(Target_N69502, (fun(Target_N69542) -> (erlang:get({Target_N69542, '$class'})):toString(Target_N69542) end)((fun(Target_N69549) -> (erlang:get({Target_N69549, '$class'})):getAt(Target_N69549, Index) end)('SmallIntegerSingletonFactory':getInstance()))) end)((fun(Target_N69509) -> (erlang:get({Target_N69509, '$class'})):append(Target_N69509, Text) end)('StringMaker':new())))),
+        'PreLogUtil':put(erlang:get({This, text}), This, erlang:get({This, 'ADD_PORTION'})),
+        (fun(Target_N69646) -> (erlang:get({Target_N69646, '$class'})):setValue(Target_N69646, ((fun(Target_N69670) -> (erlang:get({Target_N69670, '$class'})):getValue(Target_N69670) end)(erlang:get({This, gauge})) + ((erlang:get({This, '$class'})):getMaxValue(This) / float(Value)))) end)(erlang:get({This, gauge}));
 addPortion(This, Argument1, Argument2, Argument3) ->
     'RunnableCanvas':addPortion(This, Argument1, Argument2, Argument3).
 
 addNormalPortion(This, Value, Text) when is_integer(Value), (is_list(Text) orelse Text =:= undefined) ->
-        case (get({This, text}) =/= Text) of
+        case (erlang:get({This, text}) =/= Text) of
             true ->
-            'PreLogUtil':put(Text, This, get({This, 'ADD_PORTION'}));
+            'PreLogUtil':put(Text, This, erlang:get({This, 'ADD_PORTION'}));
             false -> ok
         end,
-        (get({This, '$class'})):setText(This, Text),
-        (get({get({This, gauge}), '$class'})):setValue(get({This, gauge}), ((get({get({This, gauge}), '$class'})):getValue(get({This, gauge})) + ((get({This, '$class'})):getMaxValue(This) / float(Value))));
+        (erlang:get({This, '$class'})):setText(This, Text),
+        (fun(Target_N69901) -> (erlang:get({Target_N69901, '$class'})):setValue(Target_N69901, ((fun(Target_N69925) -> (erlang:get({Target_N69925, '$class'})):getValue(Target_N69925) end)(erlang:get({This, gauge})) + ((erlang:get({This, '$class'})):getMaxValue(This) / float(Value)))) end)(erlang:get({This, gauge}));
 addNormalPortion(This, Argument1, Argument2) ->
     'RunnableCanvas':addNormalPortion(This, Argument1, Argument2).
 
 setValue(This, Value) when is_integer(Value) ->
-        put({This, value}, float(Value)),
-        (get({get({This, gauge}), '$class'})):setValue(get({This, gauge}), float(Value));
+        erlang:put({This, value}, float(Value)),
+        (fun(Target_N70069) -> (erlang:get({Target_N70069, '$class'})):setValue(Target_N70069, float(Value)) end)(erlang:get({This, gauge}));
 setValue(This, Argument1) ->
     'RunnableCanvas':setValue(This, Argument1).
 
 paint(This, Graphics) ->
-        (get({get({This, paintable}), '$class'})):paint(get({This, paintable}), Graphics).
+        (fun(Target_N70152) -> (erlang:get({Target_N70152, '$class'})):paint(Target_N70152, Graphics) end)(erlang:get({This, paintable})).
 
 paint2(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({Graphics, '$class'})):setColor(Graphics, (get({get({This, backgroundBasicColor}), '$class'})):intValue(get({This, backgroundBasicColor}))),
-        (get({Graphics, '$class'})):fillRect(Graphics, 0, 0, (get({get({This, displayInfo}), '$class'})):getLastWidth(get({This, displayInfo})), (get({get({This, displayInfo}), '$class'})):getLastHeight(get({This, displayInfo}))),
-        (get({get({This, gauge}), '$class'})):paintXY(get({This, gauge}), Graphics, 0, 0),
-        put({This, hasPainted}, true).
+        (fun(Target_N70242) -> (erlang:get({Target_N70242, '$class'})):process(Target_N70242, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N70293) -> (erlang:get({Target_N70293, '$class'})):intValue(Target_N70293) end)(erlang:get({This, backgroundBasicColor}))),
+        (erlang:get({Graphics, '$class'})):fillRect(Graphics, 0, 0, (fun(Target_N70343) -> (erlang:get({Target_N70343, '$class'})):getLastWidth(Target_N70343) end)(erlang:get({This, displayInfo})), (fun(Target_N70362) -> (erlang:get({Target_N70362, '$class'})):getLastHeight(Target_N70362) end)(erlang:get({This, displayInfo}))),
+        (fun(Target_N70387) -> (erlang:get({Target_N70387, '$class'})):paintXY(Target_N70387, Graphics, 0, 0) end)(erlang:get({This, gauge})),
+        erlang:put({This, hasPainted}, true).
 
 paintThreed(This, Graphics) ->
         ok.
 
 getValue(This) ->
-        get({This, value}).
+        erlang:get({This, value}).
 
 setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        put({This, text}, Text);
+        erlang:put({This, text}, Text);
 setText(This, Argument1) ->
     'RunnableCanvas':setText(This, Argument1).
 
 getText(This) ->
-        get({This, text}).
+        erlang:get({This, text}).
 
 setBackground(This, Background) when is_boolean(Background) ->
-        put({This, background}, Background);
+        erlang:put({This, background}, Background);
 setBackground(This, Argument1) ->
     'RunnableCanvas':setBackground(This, Argument1).
 
 isBackground(This) ->
-        get({This, background}).
+        erlang:get({This, background}).
 

@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,7 +44,7 @@ new() ->
         ok.
 
 setRole(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, role}, Value);
+        erlang:put({This, role}, Value);
 setRole(This, Argument1) ->
     'StoreValidationTransformTag':setRole(This, Argument1).
 
@@ -52,24 +52,24 @@ setRole(This, Argument1) ->
 doStartTag(This) ->
         try
         try
-            (get({This, '$class'})):setName(This, "Generic Users View"),
-            (get({This, '$class'})):setObjectFile(This, "views.generic.user.UsersValidationView"),
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            (erlang:get({This, '$class'})):setName(This, "Generic Users View"),
+            (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.user.UsersValidationView"),
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                (fun(Target_N65940) -> (get({Target_N65940, '$class'})):put(Target_N65940, get(allbinary_java:static_key('UserRoleData', 'NAME')), get({This, role})) end)((get({This, '$class'})):getPropertiesHashMap(This)),
-                case ((fun(Target_N65997) -> (get({Target_N65997, '$class'})):compareTo(Target_N65997, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                (fun(Target_N65940) -> (erlang:get({Target_N65940, '$class'})):put(Target_N65940, erlang:get(allbinary_java:static_key('UserRoleData', 'NAME')), erlang:get({This, role})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This)),
+                case ((fun(Target_N65997) -> (erlang:get({Target_N65997, '$class'})):compareTo(Target_N65997, erlang:get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     ok;
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (erlang:get({This, '$class'})):getCommand(This)])})
                 end,
                 throw({'$return', 'StoreValidationTransformTag':doStartTag(This)});
                 false -> ok
             end,
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

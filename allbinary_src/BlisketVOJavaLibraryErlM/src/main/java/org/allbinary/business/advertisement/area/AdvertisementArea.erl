@@ -36,47 +36,47 @@ init_fields(This) ->
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        put({This, name}, (get({HashMap, '$class'})):get(HashMap, get({'AdvertisementAreaData':getInstance(), 'NAME'}))),
-        put({This, storeName}, (get({HashMap, '$class'})):get(HashMap, get({'StoreFrontData':getInstance(), 'NAME'}))),
-        put({This, description}, (get({HashMap, '$class'})):get(HashMap, get({'AdvertisementAreaData':getInstance(), 'DESCRIPTION'}))),
-        ConstraintsDomString = (get({HashMap, '$class'})):get(HashMap, get({'AdvertisementAreaData':getInstance(), 'CONSTRAINTS'})),
+        erlang:put({This, name}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'AdvertisementAreaData':getInstance(), 'NAME'}))),
+        erlang:put({This, storeName}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'}))),
+        erlang:put({This, description}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'AdvertisementAreaData':getInstance(), 'DESCRIPTION'}))),
+        ConstraintsDomString = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'AdvertisementAreaData':getInstance(), 'CONSTRAINTS'})),
         Document = 'DomDocumentHelper':create(ConstraintsDomString),
-        put({This, advertisementAreaConstraintsInterface}, 'AdvertisementAreaConstraints':new(Document)),
-        put({This, campaign}, (get({HashMap, '$class'})):get(HashMap, get({'AdvertisementCampaignData':getInstance(), 'NAME'}))).
+        erlang:put({This, advertisementAreaConstraintsInterface}, 'AdvertisementAreaConstraints':new(Document)),
+        erlang:put({This, campaign}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'AdvertisementCampaignData':getInstance(), 'NAME'}))).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getStoreName(This) ->
-        get({This, storeName}).
+        erlang:get({This, storeName}).
 
 getDescription(This) ->
-        get({This, description}).
+        erlang:get({This, description}).
 
 getConstraints(This) ->
-        get({This, advertisementAreaConstraintsInterface}).
+        erlang:get({This, advertisementAreaConstraintsInterface}).
 
 getCampaign(This) ->
-        get({This, campaign}).
+        erlang:get({This, campaign}).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
+        erlang:put({This, name}, Name).
 
 setStoreName(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-        put({This, storeName}, StoreName).
+        erlang:put({This, storeName}, StoreName).
 
 setDescription(This, Description) when (is_list(Description) orelse Description =:= undefined) ->
-        put({This, description}, Description).
+        erlang:put({This, description}, Description).
 
 setConstraints(This, AdvertisementConstraintsInterface) ->
-        put({This, advertisementAreaConstraintsInterface}, get({This, advertisementAreaConstraintsInterface})).
+        erlang:put({This, advertisementAreaConstraintsInterface}, erlang:get({This, advertisementAreaConstraintsInterface})).
 
 setCampaign(This, Campaign) when (is_list(Campaign) orelse Campaign =:= undefined) ->
-        put({This, campaign}, Campaign).
+        erlang:put({This, campaign}, Campaign).
 

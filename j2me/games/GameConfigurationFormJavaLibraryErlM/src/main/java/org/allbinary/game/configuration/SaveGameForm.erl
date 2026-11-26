@@ -29,43 +29,43 @@
     apply('CommandForm', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'FORM'}, 'CommandForm':getNullCommandForm()),
+    erlang:put({?MODULE, 'FORM'}, 'CommandForm':getNullCommandForm()),
     ok.
 
 init_fields(This) ->
-    put({This, meUtil}, 'MIDPUtil':getInstance()),
+    erlang:put({This, meUtil}, 'MIDPUtil':getInstance()),
     ok.
 
 
 % throws Exception
 createForm(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
-        put(allbinary_java:static_key('SaveGameForm', 'FORM'), 'SaveGameForm':new(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor)),
-        get(allbinary_java:static_key('SaveGameForm', 'FORM'));
+        erlang:put(allbinary_java:static_key('SaveGameForm', 'FORM'), 'SaveGameForm':new(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor)),
+        erlang:get(allbinary_java:static_key('SaveGameForm', 'FORM'));
 createForm(Argument1, Argument2, Argument3, Argument4) ->
     'CommandForm':createForm(Argument1, Argument2, Argument3, Argument4).
 
 getInstance() ->
-        get(allbinary_java:static_key('SaveGameForm', 'FORM')).
+        erlang:get(allbinary_java:static_key('SaveGameForm', 'FORM')).
 
 new(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
         'CommandForm':'$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        TimeString = allbinary_java:to_string((fun(Target_N66289) -> (get({Target_N66289, '$class'})):currentTimeMillis(Target_N66289) end)('ABSystemWrapper':getInstance())),
-        (get({get({This, meUtil}), '$class'})):appendItem(get({This, meUtil}), This, 'TextField':new("Name: ", TimeString, 30, get(allbinary_java:static_key('TextField', 'ANY')))),
-        (get({This, '$class'})):initCommands(This, CommandListener).
+        (fun(Target_N66197) -> (erlang:get({Target_N66197, '$class'})):putF(Target_N66197, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        TimeString = allbinary_java:to_string((fun(Target_N66289) -> (erlang:get({Target_N66289, '$class'})):currentTimeMillis(Target_N66289) end)('ABSystemWrapper':getInstance())),
+        (fun(Target_N66334) -> (erlang:get({Target_N66334, '$class'})):appendItem(Target_N66334, This, 'TextField':new("Name: ", TimeString, 30, erlang:get(allbinary_java:static_key('TextField', 'ANY')))) end)(erlang:get({This, meUtil})),
+        (erlang:get({This, '$class'})):initCommands(This, CommandListener).
 
 initCommands(This, CmdListener) ->
         GameCommandsFactory = 'GameCommandsFactory':getInstance(),
-        (get({This, '$class'})):removeAllCommands(This),
-        (get({This, '$class'})):addCommand(This, get({GameCommandsFactory, 'SAVE'})),
-        (get({This, '$class'})):addCommand(This, get({GameCommandsFactory, 'CLOSE_AND_SHOW_GAME_CANVAS'})),
-        (get({This, '$class'})):setCommandListener(This, CmdListener).
+        (erlang:get({This, '$class'})):removeAllCommands(This),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({GameCommandsFactory, 'SAVE'})),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({GameCommandsFactory, 'CLOSE_AND_SHOW_GAME_CANVAS'})),
+        (erlang:get({This, '$class'})):setCommandListener(This, CmdListener).
 

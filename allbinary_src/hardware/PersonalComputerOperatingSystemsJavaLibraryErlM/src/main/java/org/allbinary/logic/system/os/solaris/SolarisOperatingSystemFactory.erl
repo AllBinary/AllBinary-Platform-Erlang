@@ -26,21 +26,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'SolarisOperatingSystemFactory':new()),
+    erlang:put({?MODULE, instance}, 'SolarisOperatingSystemFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SolarisOperatingSystemFactory', instance)).
+        erlang:get(allbinary_java:static_key('SolarisOperatingSystemFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,28 +52,28 @@ getOperatingSystemInstance(This) ->
         try
         try
             OperatingSystems = 'OperatingSystems':getInstance(),
-            OsName = (fun(Target_N66139) -> (get({Target_N66139, '$class'})):getName(Target_N66139) end)('SystemProperties':getInstance()),
-            put({local, operatingSystemInterface}, undefined),
-            case ((get({OsName, '$class'})):compareTo(OsName, get({OperatingSystems, 'SOLARIS'})) =:= 0) of
+            OsName = (fun(Target_N66139) -> (erlang:get({Target_N66139, '$class'})):getName(Target_N66139) end)('SystemProperties':getInstance()),
+            erlang:put({local, ?MODULE, 'N66055', operatingSystemInterface}, undefined),
+            case ((erlang:get({OsName, '$class'})):compareTo(OsName, erlang:get({OperatingSystems, 'SOLARIS'})) =:= 0) of
                 true ->
-                put({local, operatingSystemInterface}, 'SolarisOS':new());
+                erlang:put({local, ?MODULE, 'N66055', operatingSystemInterface}, 'SolarisOS':new());
                 false ->
-                case (get({OperatingSystems, '$class'})):isUnknownSpecificOSAllowed(OperatingSystems) of
+                case (erlang:get({OperatingSystems, '$class'})):isUnknownSpecificOSAllowed(OperatingSystems) of
                     true ->
-                    put({local, operatingSystemInterface}, 'SolarisOS':new());
+                    erlang:put({local, ?MODULE, 'N66055', operatingSystemInterface}, 'SolarisOS':new());
                     false ->
                     erlang:error({'Exception', allbinary_java:string_concat(["Specific Solaris OS Not Supported: ", OsName])})
                 end
             end,
-            throw({'$return', get({local, operatingSystemInterface})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N66055', operatingSystemInterface})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66423) -> (get({Target_N66423, '$class'})):contains(Target_N66423, get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66423) -> (erlang:get({Target_N66423, '$class'})):contains(Target_N66423, erlang:get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E);
+                (fun(Target_N66532) -> (erlang:get({Target_N66532, '$class'})):put(Target_N66532, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('NoOperatingSystem', 'NO_OPERATING_SYSTEM'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('NoOperatingSystem', 'NO_OPERATING_SYSTEM'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

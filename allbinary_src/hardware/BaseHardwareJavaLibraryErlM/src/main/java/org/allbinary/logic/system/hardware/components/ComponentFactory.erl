@@ -19,29 +19,29 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ComponentFactory':new()),
+    erlang:put({?MODULE, instance}, 'ComponentFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'VGA'}, 'Component':new("VGA")),
-    put({This, 'IDE'}, 'Component':new("IDE")),
-    put({This, 'SCSI'}, 'Component':new("SCSI")),
-    put({This, 'BRIDGE'}, 'Component':new("bridge")),
-    put({This, 'ETHERNET'}, 'Component':new("Ethernet")),
-    put({This, 'USB'}, 'Component':new("USB")),
-    put({This, 'MULTIMEDIA'}, 'Component':new("Multimedia")),
-    put({This, 'PCI'}, 'Component':new("PCI")),
-    put({This, 'RAID'}, 'Component':new("RAID")),
-    put({This, 'SMBUS'}, 'Component':new("SMBus")),
-    put({This, 'PIC'}, 'Component':new("PIC")),
-    put({This, 'Class'}, 'Component':new("Class")),
-    put({This, 'UNKNOWN'}, 'Component':new(get({'CommonStrings':getInstance(), 'UNKNOWN'}))),
+    erlang:put({This, 'VGA'}, 'Component':new("VGA")),
+    erlang:put({This, 'IDE'}, 'Component':new("IDE")),
+    erlang:put({This, 'SCSI'}, 'Component':new("SCSI")),
+    erlang:put({This, 'BRIDGE'}, 'Component':new("bridge")),
+    erlang:put({This, 'ETHERNET'}, 'Component':new("Ethernet")),
+    erlang:put({This, 'USB'}, 'Component':new("USB")),
+    erlang:put({This, 'MULTIMEDIA'}, 'Component':new("Multimedia")),
+    erlang:put({This, 'PCI'}, 'Component':new("PCI")),
+    erlang:put({This, 'RAID'}, 'Component':new("RAID")),
+    erlang:put({This, 'SMBUS'}, 'Component':new("SMBus")),
+    erlang:put({This, 'PIC'}, 'Component':new("PIC")),
+    erlang:put({This, 'Class'}, 'Component':new("Class")),
+    erlang:put({This, 'UNKNOWN'}, 'Component':new(erlang:get({'CommonStrings':getInstance(), 'UNKNOWN'}))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,5 +50,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ComponentFactory', instance)).
+        erlang:get(allbinary_java:static_key('ComponentFactory', instance)).
 

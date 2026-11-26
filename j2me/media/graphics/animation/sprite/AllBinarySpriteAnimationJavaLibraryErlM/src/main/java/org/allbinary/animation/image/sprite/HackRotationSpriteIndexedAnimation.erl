@@ -38,51 +38,51 @@ init_fields(This) ->
 new(Sprite, Image, AngleInfo, AnimationBehavior) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Sprite, Image, AngleInfo, AnimationBehavior),
     This.
 
 '$init'(This, Sprite, Image, AngleInfo, AnimationBehavior) ->
-        'RotationAnimation':'$init'(This, AngleInfo, 'CircularIndexUtil':createInstance((360 / (fun(Target_N65924) -> (get({Target_N65924, '$class'})):getAngleIncrement(Target_N65924) end)((get({AngleInfo, '$class'})):getAngleIncrementInfo(AngleInfo)))), AnimationBehavior),
+        'RotationAnimation':'$init'(This, AngleInfo, 'CircularIndexUtil':createInstance(allbinary_java:divide(360, (fun(Target_N65924) -> (erlang:get({Target_N65924, '$class'})):getAngleIncrement(Target_N65924) end)((erlang:get({AngleInfo, '$class'})):getAngleIncrementInfo(AngleInfo)))), AnimationBehavior),
         init_fields(This),
-        put({This, sprite}, Sprite),
-        put({This, image}, Image).
+        erlang:put({This, sprite}, Sprite),
+        erlang:put({This, image}, Image).
 
 % throws Exception
 getAnimationSize(This) ->
-        (get({This, '$class'})):getSize(This).
+        (erlang:get({This, '$class'})):getSize(This).
 
 paintFrame(This, G, Frame, X, Y) when is_integer(Frame), is_integer(X), is_integer(Y) ->
-        (get({This, '$class'})):setFrame(This, Frame),
-        (get({This, '$class'})):paintXY(This, G, X, Y);
+        (erlang:get({This, '$class'})):setFrame(This, Frame),
+        (erlang:get({This, '$class'})):paintXY(This, G, X, Y);
 paintFrame(This, Argument1, Argument2, Argument3, Argument4) ->
     'RotationAnimation':paintFrame(This, Argument1, Argument2, Argument3, Argument4).
 
 paintXY(This, G, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, sprite}), '$class'})):setPosition(get({This, sprite}), X, Y),
-        (get({This, '$class'})):paint(This, G);
+        (fun(Target_N66388) -> (erlang:get({Target_N66388, '$class'})):setPosition(Target_N66388, X, Y) end)(erlang:get({This, sprite})),
+        (erlang:get({This, '$class'})):paint(This, G);
 paintXY(This, Argument1, Argument2, Argument3) ->
     'RotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paint(This, G) ->
-        (get({get({This, sprite}), '$class'})):paint(get({This, sprite}), G).
+        (fun(Target_N66559) -> (erlang:get({Target_N66559, '$class'})):paint(Target_N66559, G) end)(erlang:get({This, sprite})).
 
 nextRotation(This) ->
-        (get({get({This, sprite}), '$class'})):nextFrame(get({This, sprite})).
+        (fun(Target_N66645) -> (erlang:get({Target_N66645, '$class'})):nextFrame(Target_N66645) end)(erlang:get({This, sprite})).
 
 previousRotation(This) ->
-        (get({get({This, sprite}), '$class'})):prevFrame(get({This, sprite})).
+        (fun(Target_N66704) -> (erlang:get({Target_N66704, '$class'})):prevFrame(Target_N66704) end)(erlang:get({This, sprite})).
 
 getSize(This) ->
-        (get({get({This, sprite}), '$class'})):getRawFrameCount(get({This, sprite})).
+        (fun(Target_N66763) -> (erlang:get({Target_N66763, '$class'})):getRawFrameCount(Target_N66763) end)(erlang:get({This, sprite})).
 
 setFrame(This, Frame) when is_integer(Frame) ->
-        (get({get({This, sprite}), '$class'})):setFrame(get({This, sprite}), Frame);
+        (fun(Target_N66827) -> (erlang:get({Target_N66827, '$class'})):setFrame(Target_N66827, Frame) end)(erlang:get({This, sprite}));
 setFrame(This, Argument1) ->
     'RotationAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        (get({get({This, sprite}), '$class'})):getFrame(get({This, sprite})).
+        (fun(Target_N66920) -> (erlang:get({Target_N66920, '$class'})):getFrame(Target_N66920) end)(erlang:get({This, sprite})).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
         ok;

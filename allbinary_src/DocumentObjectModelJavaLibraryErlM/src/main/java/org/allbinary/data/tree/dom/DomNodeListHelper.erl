@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,9 +37,9 @@ new() ->
 
 getVector(NodeList) ->
         Vector = 'BasicArrayListD':new(),
-        Size = (get({NodeList, '$class'})):getLength(NodeList),
+        Size = (erlang:get({NodeList, '$class'})):getLength(NodeList),
         lists:foreach(fun(Index) ->
-            (get({Vector, '$class'})):add(Vector, 'DomNodeHelper':getTextNodeValue((get({NodeList, '$class'})):item(NodeList, Index)))
+            (erlang:get({Vector, '$class'})):add(Vector, 'DomNodeHelper':getTextNodeValue((erlang:get({NodeList, '$class'})):item(NodeList, Index)))
         end, lists:seq(0, Size - 1)),
         Vector.
 

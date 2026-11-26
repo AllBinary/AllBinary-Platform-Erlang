@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,7 +38,7 @@ init() ->
         ResourceUtil = 'ResourceUtil':getInstance(),
         AndroidResources = 'AndroidResources':getInstance(),
         LicenseInitInfoUtil = 'LicenseInitInfoUtil':getInstance(),
-        (get({ResourceUtil, '$class'})):addResource(ResourceUtil, get({LicenseInitInfoUtil, 'INITFILENAME'}), allbinary_java:to_string(get({get({AndroidResources, raw}), licenseinitdata}))),
-        (get({ResourceUtil, '$class'})):addResource(ResourceUtil, get({'PartnerIdentifierFileUtil':getInstance(), 'FILE_NAME'}), allbinary_java:to_string(get({get({AndroidResources, raw}), partner}))),
-        (get({ResourceUtil, '$class'})):addResource(ResourceUtil, get({LicenseInitInfoUtil, 'ABOUT'}), allbinary_java:to_string(get({get({AndroidResources, raw}), about}))).
+        (erlang:get({ResourceUtil, '$class'})):addResource(ResourceUtil, erlang:get({LicenseInitInfoUtil, 'INITFILENAME'}), allbinary_java:to_string(erlang:get({erlang:get({AndroidResources, raw}), licenseinitdata}))),
+        (erlang:get({ResourceUtil, '$class'})):addResource(ResourceUtil, erlang:get({'PartnerIdentifierFileUtil':getInstance(), 'FILE_NAME'}), allbinary_java:to_string(erlang:get({erlang:get({AndroidResources, raw}), partner}))),
+        (erlang:get({ResourceUtil, '$class'})):addResource(ResourceUtil, erlang:get({LicenseInitInfoUtil, 'ABOUT'}), allbinary_java:to_string(erlang:get({erlang:get({AndroidResources, raw}), about}))).
 

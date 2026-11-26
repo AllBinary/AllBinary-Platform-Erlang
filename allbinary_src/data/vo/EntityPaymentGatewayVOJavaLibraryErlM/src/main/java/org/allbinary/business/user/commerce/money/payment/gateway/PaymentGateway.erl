@@ -70,509 +70,509 @@ init_fields(This) ->
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        (get({This, '$class'})):getFormData(This, HashMap).
+        (erlang:get({This, '$class'})):getFormData(This, HashMap).
 
 getFormData(This, HashMap) ->
         StringUtil = 'StringUtil':getInstance(),
-        Empty = get({StringUtil, 'EMPTY_STRING'}),
-        put({This, storeName}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67150) -> (get({Target_N67150, '$class'})):toString(Target_N67150) end)(get({'StoreFrontData':getInstance(), 'NAME'})))),
-        put({This, name}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67237) -> (get({Target_N67237, '$class'})):toString(Target_N67237) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))))),
-        put({This, enable}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67333) -> (get({Target_N67333, '$class'})):toString(Target_N67333) end)(get({'EntryData':getInstance(), 'ENABLE'}))))),
-        put({This, paymentMethod}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67439) -> (get({Target_N67439, '$class'})):toString(Target_N67439) end)(get(allbinary_java:static_key('PaymentData', 'METHOD')))))),
-        put({This, mode}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67533) -> (get({Target_N67533, '$class'})):toString(Target_N67533) end)(get(allbinary_java:static_key('PaymentGatewayData', 'MODE')))))),
-        put({This, testProtocol}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67627) -> (get({Target_N67627, '$class'})):toString(Target_N67627) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPROTOCOL')))))),
-        put({This, testServer}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67721) -> (get({Target_N67721, '$class'})):toString(Target_N67721) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTSERVER')))))),
-        put({This, testPort}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67815) -> (get({Target_N67815, '$class'})):toString(Target_N67815) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPORT')))))),
-        put({This, testPath}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67892) -> (get({Target_N67892, '$class'})):toString(Target_N67892) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPATH'))))),
-        case (get({This, testPath}) =:= undefined) of
+        Empty = erlang:get({StringUtil, 'EMPTY_STRING'}),
+        erlang:put({This, storeName}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N67150) -> (erlang:get({Target_N67150, '$class'})):toString(Target_N67150) end)(erlang:get({'StoreFrontData':getInstance(), 'NAME'})))),
+        erlang:put({This, name}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N67237) -> (erlang:get({Target_N67237, '$class'})):toString(Target_N67237) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))))),
+        erlang:put({This, enable}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N67333) -> (erlang:get({Target_N67333, '$class'})):toString(Target_N67333) end)(erlang:get({'EntryData':getInstance(), 'ENABLE'}))))),
+        erlang:put({This, paymentMethod}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N67439) -> (erlang:get({Target_N67439, '$class'})):toString(Target_N67439) end)(erlang:get(allbinary_java:static_key('PaymentData', 'METHOD')))))),
+        erlang:put({This, mode}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N67533) -> (erlang:get({Target_N67533, '$class'})):toString(Target_N67533) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'MODE')))))),
+        erlang:put({This, testProtocol}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N67627) -> (erlang:get({Target_N67627, '$class'})):toString(Target_N67627) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'TESTPROTOCOL')))))),
+        erlang:put({This, testServer}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N67721) -> (erlang:get({Target_N67721, '$class'})):toString(Target_N67721) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'TESTSERVER')))))),
+        erlang:put({This, testPort}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N67815) -> (erlang:get({Target_N67815, '$class'})):toString(Target_N67815) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'TESTPORT')))))),
+        erlang:put({This, testPath}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N67892) -> (erlang:get({Target_N67892, '$class'})):toString(Target_N67892) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'TESTPATH'))))),
+        case (erlang:get({This, testPath}) =:= undefined) of
             true ->
-            put({This, testPath}, Empty);
+            erlang:put({This, testPath}, Empty);
             false -> ok
         end,
-        put({This, serverProtocol}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68018) -> (get({Target_N68018, '$class'})):toString(Target_N68018) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPROTOCOL'))))),
-        case (get({This, serverProtocol}) =:= undefined) of
+        erlang:put({This, serverProtocol}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N68018) -> (erlang:get({Target_N68018, '$class'})):toString(Target_N68018) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPROTOCOL'))))),
+        case (erlang:get({This, serverProtocol}) =:= undefined) of
             true ->
-            put({This, serverProtocol}, Empty);
+            erlang:put({This, serverProtocol}, Empty);
             false -> ok
         end,
-        put({This, server}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68144) -> (get({Target_N68144, '$class'})):toString(Target_N68144) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVER'))))),
-        case (get({This, server}) =:= undefined) of
+        erlang:put({This, server}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N68144) -> (erlang:get({Target_N68144, '$class'})):toString(Target_N68144) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SERVER'))))),
+        case (erlang:get({This, server}) =:= undefined) of
             true ->
-            put({This, server}, Empty);
+            erlang:put({This, server}, Empty);
             false -> ok
         end,
-        put({This, serverPort}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68270) -> (get({Target_N68270, '$class'})):toString(Target_N68270) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPORT'))))),
-        case (get({This, serverPort}) =:= undefined) of
+        erlang:put({This, serverPort}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N68270) -> (erlang:get({Target_N68270, '$class'})):toString(Target_N68270) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPORT'))))),
+        case (erlang:get({This, serverPort}) =:= undefined) of
             true ->
-            put({This, serverPort}, Empty);
+            erlang:put({This, serverPort}, Empty);
             false -> ok
         end,
-        put({This, serverPath}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68396) -> (get({Target_N68396, '$class'})):toString(Target_N68396) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPATH'))))),
-        case (get({This, serverPath}) =:= undefined) of
+        erlang:put({This, serverPath}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N68396) -> (erlang:get({Target_N68396, '$class'})):toString(Target_N68396) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPATH'))))),
+        case (erlang:get({This, serverPath}) =:= undefined) of
             true ->
-            put({This, serverPath}, Empty);
+            erlang:put({This, serverPath}, Empty);
             false -> ok
         end,
-        put({This, userName}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68522) -> (get({Target_N68522, '$class'})):toString(Target_N68522) end)(get(allbinary_java:static_key('UserData', 'USERNAME'))))),
-        case (get({This, userName}) =:= undefined) of
+        erlang:put({This, userName}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N68522) -> (erlang:get({Target_N68522, '$class'})):toString(Target_N68522) end)(erlang:get(allbinary_java:static_key('UserData', 'USERNAME'))))),
+        case (erlang:get({This, userName}) =:= undefined) of
             true ->
-            put({This, userName}, Empty);
+            erlang:put({This, userName}, Empty);
             false -> ok
         end,
-        put({This, password}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68648) -> (get({Target_N68648, '$class'})):toString(Target_N68648) end)(get(allbinary_java:static_key('UserData', 'PASSWORD'))))),
-        case (get({This, password}) =:= undefined) of
+        erlang:put({This, password}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N68648) -> (erlang:get({Target_N68648, '$class'})):toString(Target_N68648) end)(erlang:get(allbinary_java:static_key('UserData', 'PASSWORD'))))),
+        case (erlang:get({This, password}) =:= undefined) of
             true ->
-            put({This, password}, Empty);
+            erlang:put({This, password}, Empty);
             false -> ok
         end,
-        put({This, timeout}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68774) -> (get({Target_N68774, '$class'})):toString(Target_N68774) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TIMEOUT'))))),
-        case (get({This, timeout}) =:= undefined) of
+        erlang:put({This, timeout}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N68774) -> (erlang:get({Target_N68774, '$class'})):toString(Target_N68774) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'TIMEOUT'))))),
+        case (erlang:get({This, timeout}) =:= undefined) of
             true ->
-            put({This, timeout}, Empty);
+            erlang:put({This, timeout}, Empty);
             false -> ok
         end,
-        put({This, proxyProtocol}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N68900) -> (get({Target_N68900, '$class'})):toString(Target_N68900) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPROTOCOL'))))),
-        case (get({This, proxyProtocol}) =:= undefined) of
+        erlang:put({This, proxyProtocol}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N68900) -> (erlang:get({Target_N68900, '$class'})):toString(Target_N68900) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPROTOCOL'))))),
+        case (erlang:get({This, proxyProtocol}) =:= undefined) of
             true ->
-            put({This, proxyProtocol}, Empty);
+            erlang:put({This, proxyProtocol}, Empty);
             false -> ok
         end,
-        put({This, proxyServer}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69026) -> (get({Target_N69026, '$class'})):toString(Target_N69026) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYSERVER'))))),
-        case (get({This, proxyServer}) =:= undefined) of
+        erlang:put({This, proxyServer}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N69026) -> (erlang:get({Target_N69026, '$class'})):toString(Target_N69026) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYSERVER'))))),
+        case (erlang:get({This, proxyServer}) =:= undefined) of
             true ->
-            put({This, proxyServer}, Empty);
+            erlang:put({This, proxyServer}, Empty);
             false -> ok
         end,
-        put({This, proxyPort}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69152) -> (get({Target_N69152, '$class'})):toString(Target_N69152) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPORT'))))),
-        case (get({This, proxyPort}) =:= undefined) of
+        erlang:put({This, proxyPort}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N69152) -> (erlang:get({Target_N69152, '$class'})):toString(Target_N69152) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPORT'))))),
+        case (erlang:get({This, proxyPort}) =:= undefined) of
             true ->
-            put({This, proxyPort}, Empty);
+            erlang:put({This, proxyPort}, Empty);
             false -> ok
         end,
-        put({This, proxyPath}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69278) -> (get({Target_N69278, '$class'})):toString(Target_N69278) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPATH'))))),
-        case (get({This, proxyPath}) =:= undefined) of
+        erlang:put({This, proxyPath}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N69278) -> (erlang:get({Target_N69278, '$class'})):toString(Target_N69278) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPATH'))))),
+        case (erlang:get({This, proxyPath}) =:= undefined) of
             true ->
-            put({This, proxyPath}, Empty);
+            erlang:put({This, proxyPath}, Empty);
             false -> ok
         end,
-        put({This, proxyUserName}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69404) -> (get({Target_N69404, '$class'})):toString(Target_N69404) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYUSERNAME'))))),
-        case (get({This, proxyUserName}) =:= undefined) of
+        erlang:put({This, proxyUserName}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N69404) -> (erlang:get({Target_N69404, '$class'})):toString(Target_N69404) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYUSERNAME'))))),
+        case (erlang:get({This, proxyUserName}) =:= undefined) of
             true ->
-            put({This, proxyUserName}, Empty);
+            erlang:put({This, proxyUserName}, Empty);
             false -> ok
         end,
-        put({This, proxyPassword}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69530) -> (get({Target_N69530, '$class'})):toString(Target_N69530) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPASSWORD'))))),
-        case (get({This, proxyPassword}) =:= undefined) of
+        erlang:put({This, proxyPassword}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N69530) -> (erlang:get({Target_N69530, '$class'})):toString(Target_N69530) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPASSWORD'))))),
+        case (erlang:get({This, proxyPassword}) =:= undefined) of
             true ->
-            put({This, proxyPassword}, Empty);
+            erlang:put({This, proxyPassword}, Empty);
             false -> ok
         end,
-        put({This, proxyTimeout}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69656) -> (get({Target_N69656, '$class'})):toString(Target_N69656) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYTIMEOUT'))))),
-        case (get({This, proxyTimeout}) =:= undefined) of
+        erlang:put({This, proxyTimeout}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N69656) -> (erlang:get({Target_N69656, '$class'})):toString(Target_N69656) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYTIMEOUT'))))),
+        case (erlang:get({This, proxyTimeout}) =:= undefined) of
             true ->
-            put({This, proxyTimeout}, Empty);
+            erlang:put({This, proxyTimeout}, Empty);
             false -> ok
         end,
-        put({This, special1}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69782) -> (get({Target_N69782, '$class'})):toString(Target_N69782) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1'))))),
-        case (get({This, special1}) =:= undefined) of
+        erlang:put({This, special1}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N69782) -> (erlang:get({Target_N69782, '$class'})):toString(Target_N69782) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1'))))),
+        case (erlang:get({This, special1}) =:= undefined) of
             true ->
-            put({This, special1}, Empty);
+            erlang:put({This, special1}, Empty);
             false -> ok
         end,
-        put({This, special2}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N69908) -> (get({Target_N69908, '$class'})):toString(Target_N69908) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2'))))),
-        case (get({This, special2}) =:= undefined) of
+        erlang:put({This, special2}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N69908) -> (erlang:get({Target_N69908, '$class'})):toString(Target_N69908) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2'))))),
+        case (erlang:get({This, special2}) =:= undefined) of
             true ->
-            put({This, special2}, Empty);
+            erlang:put({This, special2}, Empty);
             false -> ok
         end,
-        put({This, special3}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70034) -> (get({Target_N70034, '$class'})):toString(Target_N70034) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3'))))),
-        case (get({This, special3}) =:= undefined) of
+        erlang:put({This, special3}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N70034) -> (erlang:get({Target_N70034, '$class'})):toString(Target_N70034) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3'))))),
+        case (erlang:get({This, special3}) =:= undefined) of
             true ->
-            put({This, special3}, Empty);
+            erlang:put({This, special3}, Empty);
             false -> ok
         end,
-        put({This, special4}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70160) -> (get({Target_N70160, '$class'})):toString(Target_N70160) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4'))))),
-        case (get({This, special4}) =:= undefined) of
+        erlang:put({This, special4}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N70160) -> (erlang:get({Target_N70160, '$class'})):toString(Target_N70160) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4'))))),
+        case (erlang:get({This, special4}) =:= undefined) of
             true ->
-            put({This, special4}, Empty);
+            erlang:put({This, special4}, Empty);
             false -> ok
         end,
-        put({This, special5}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70286) -> (get({Target_N70286, '$class'})):toString(Target_N70286) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5'))))),
-        case (get({This, special5}) =:= undefined) of
+        erlang:put({This, special5}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N70286) -> (erlang:get({Target_N70286, '$class'})):toString(Target_N70286) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5'))))),
+        case (erlang:get({This, special5}) =:= undefined) of
             true ->
-            put({This, special5}, Empty);
+            erlang:put({This, special5}, Empty);
             false -> ok
         end,
-        put({This, special6}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70412) -> (get({Target_N70412, '$class'})):toString(Target_N70412) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6'))))),
-        case (get({This, special6}) =:= undefined) of
+        erlang:put({This, special6}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N70412) -> (erlang:get({Target_N70412, '$class'})):toString(Target_N70412) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6'))))),
+        case (erlang:get({This, special6}) =:= undefined) of
             true ->
-            put({This, special6}, Empty);
+            erlang:put({This, special6}, Empty);
             false -> ok
         end,
-        put({This, special7}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70538) -> (get({Target_N70538, '$class'})):toString(Target_N70538) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7'))))),
-        case (get({This, special7}) =:= undefined) of
+        erlang:put({This, special7}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N70538) -> (erlang:get({Target_N70538, '$class'})):toString(Target_N70538) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7'))))),
+        case (erlang:get({This, special7}) =:= undefined) of
             true ->
-            put({This, special7}, Empty);
+            erlang:put({This, special7}, Empty);
             false -> ok
         end,
-        put({This, special8}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70664) -> (get({Target_N70664, '$class'})):toString(Target_N70664) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8'))))),
-        case (get({This, special8}) =:= undefined) of
+        erlang:put({This, special8}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N70664) -> (erlang:get({Target_N70664, '$class'})):toString(Target_N70664) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8'))))),
+        case (erlang:get({This, special8}) =:= undefined) of
             true ->
-            put({This, special8}, Empty);
+            erlang:put({This, special8}, Empty);
             false -> ok
         end,
-        put({This, special9}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70790) -> (get({Target_N70790, '$class'})):toString(Target_N70790) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL9'))))),
-        case (get({This, special9}) =:= undefined) of
+        erlang:put({This, special9}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N70790) -> (erlang:get({Target_N70790, '$class'})):toString(Target_N70790) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL9'))))),
+        case (erlang:get({This, special9}) =:= undefined) of
             true ->
-            put({This, special9}, Empty);
+            erlang:put({This, special9}, Empty);
             false -> ok
         end,
-        put({This, lastModified}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70916) -> (get({Target_N70916, '$class'})):toString(Target_N70916) end)(get({'EntryData':getInstance(), 'LASTMODIFIED'})))),
-        case (get({This, lastModified}) =:= undefined) of
+        erlang:put({This, lastModified}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N70916) -> (erlang:get({Target_N70916, '$class'})):toString(Target_N70916) end)(erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'})))),
+        case (erlang:get({This, lastModified}) =:= undefined) of
             true ->
-            put({This, lastModified}, Empty);
+            erlang:put({This, lastModified}, Empty);
             false -> ok
         end,
-        put({This, timeEntered}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N71050) -> (get({Target_N71050, '$class'})):toString(Target_N71050) end)(get({'EntryData':getInstance(), 'TIMECREATED'})))),
-        case (get({This, timeEntered}) =:= undefined) of
+        erlang:put({This, timeEntered}, (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N71050) -> (erlang:get({Target_N71050, '$class'})):toString(Target_N71050) end)(erlang:get({'EntryData':getInstance(), 'TIMECREATED'})))),
+        case (erlang:get({This, timeEntered}) =:= undefined) of
             true ->
-            put({This, timeEntered}, Empty);
+            erlang:put({This, timeEntered}, Empty);
             false -> ok
         end.
 
 getStoreName(This) ->
-        get({This, storeName}).
+        erlang:get({This, storeName}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getEnable(This) ->
-        get({This, enable}).
+        erlang:get({This, enable}).
 
 getPaymentMethod(This) ->
-        get({This, paymentMethod}).
+        erlang:get({This, paymentMethod}).
 
 getMode(This) ->
-        get({This, mode}).
+        erlang:get({This, mode}).
 
 getTestProtocol(This) ->
-        get({This, testProtocol}).
+        erlang:get({This, testProtocol}).
 
 getTestServer(This) ->
-        get({This, testServer}).
+        erlang:get({This, testServer}).
 
 getTestPort(This) ->
-        get({This, testPort}).
+        erlang:get({This, testPort}).
 
 getTestPath(This) ->
-        get({This, testPath}).
+        erlang:get({This, testPath}).
 
 getServerProtocol(This) ->
-        get({This, serverProtocol}).
+        erlang:get({This, serverProtocol}).
 
 getServer(This) ->
-        get({This, server}).
+        erlang:get({This, server}).
 
 getServerPort(This) ->
-        get({This, serverPort}).
+        erlang:get({This, serverPort}).
 
 getServerPath(This) ->
-        get({This, serverPath}).
+        erlang:get({This, serverPath}).
 
 getUserName(This) ->
-        get({This, userName}).
+        erlang:get({This, userName}).
 
 getPassword(This) ->
-        get({This, password}).
+        erlang:get({This, password}).
 
 getProxyProtocol(This) ->
-        get({This, proxyProtocol}).
+        erlang:get({This, proxyProtocol}).
 
 getProxyServer(This) ->
-        get({This, proxyServer}).
+        erlang:get({This, proxyServer}).
 
 getProxyPath(This) ->
-        get({This, proxyPath}).
+        erlang:get({This, proxyPath}).
 
 getProxyPort(This) ->
-        get({This, proxyPort}).
+        erlang:get({This, proxyPort}).
 
 getProxyUserName(This) ->
-        get({This, proxyUserName}).
+        erlang:get({This, proxyUserName}).
 
 getProxyPassword(This) ->
-        get({This, proxyPassword}).
+        erlang:get({This, proxyPassword}).
 
 getTimeout(This) ->
-        get({This, timeout}).
+        erlang:get({This, timeout}).
 
 getProxyTimeout(This) ->
-        get({This, proxyTimeout}).
+        erlang:get({This, proxyTimeout}).
 
 getSpecial1(This) ->
-        get({This, special1}).
+        erlang:get({This, special1}).
 
 getSpecial2(This) ->
-        get({This, special2}).
+        erlang:get({This, special2}).
 
 getSpecial3(This) ->
-        get({This, special3}).
+        erlang:get({This, special3}).
 
 getSpecial4(This) ->
-        get({This, special4}).
+        erlang:get({This, special4}).
 
 getSpecial5(This) ->
-        get({This, special5}).
+        erlang:get({This, special5}).
 
 getSpecial6(This) ->
-        get({This, special6}).
+        erlang:get({This, special6}).
 
 getSpecial7(This) ->
-        get({This, special7}).
+        erlang:get({This, special7}).
 
 getSpecial8(This) ->
-        get({This, special8}).
+        erlang:get({This, special8}).
 
 getSpecial9(This) ->
-        get({This, special9}).
+        erlang:get({This, special9}).
 
 getLastModified(This) ->
-        get({This, lastModified}).
+        erlang:get({This, lastModified}).
 
 getTimeEntered(This) ->
-        get({This, timeEntered}).
+        erlang:get({This, timeEntered}).
 
 setEnable(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, enable}, Value).
+        erlang:put({This, enable}, Value).
 
 setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeName}, Value).
+        erlang:put({This, storeName}, Value).
 
 setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value).
+        erlang:put({This, name}, Value).
 
 setPaymentMethod(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, paymentMethod}, Value).
+        erlang:put({This, paymentMethod}, Value).
 
 setMode(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, mode}, Value).
+        erlang:put({This, mode}, Value).
 
 setTestProtocol(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testProtocol}, Value).
+        erlang:put({This, testProtocol}, Value).
 
 setTestServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testServer}, Value).
+        erlang:put({This, testServer}, Value).
 
 setTestPort(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testPort}, Value).
+        erlang:put({This, testPort}, Value).
 
 setTestPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testPath}, Value).
+        erlang:put({This, testPath}, Value).
 
 setServerProtocol(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, serverProtocol}, Value).
+        erlang:put({This, serverProtocol}, Value).
 
 setServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, server}, Value).
+        erlang:put({This, server}, Value).
 
 setServerPort(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, serverPort}, Value).
+        erlang:put({This, serverPort}, Value).
 
 setServerPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, serverPath}, Value).
+        erlang:put({This, serverPath}, Value).
 
 setTimeout(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, timeout}, Value).
+        erlang:put({This, timeout}, Value).
 
 setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userName}, Value).
+        erlang:put({This, userName}, Value).
 
 setPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, password}, Value).
+        erlang:put({This, password}, Value).
 
 setProxyProtocol(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyProtocol}, Value).
+        erlang:put({This, proxyProtocol}, Value).
 
 setProxyServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyServer}, Value).
+        erlang:put({This, proxyServer}, Value).
 
 setProxyPort(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyPort}, Value).
+        erlang:put({This, proxyPort}, Value).
 
 setProxyPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyPath}, Value).
+        erlang:put({This, proxyPath}, Value).
 
 setProxyUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyUserName}, Value).
+        erlang:put({This, proxyUserName}, Value).
 
 setProxyPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyPassword}, Value).
+        erlang:put({This, proxyPassword}, Value).
 
 setProxyTimeout(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyTimeout}, Value).
+        erlang:put({This, proxyTimeout}, Value).
 
 setSpecial1(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special1}, Value).
+        erlang:put({This, special1}, Value).
 
 setSpecial2(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special2}, Value).
+        erlang:put({This, special2}, Value).
 
 setSpecial3(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special3}, Value).
+        erlang:put({This, special3}, Value).
 
 setSpecial4(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special4}, Value).
+        erlang:put({This, special4}, Value).
 
 setSpecial5(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special5}, Value).
+        erlang:put({This, special5}, Value).
 
 setSpecial6(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special6}, Value).
+        erlang:put({This, special6}, Value).
 
 setSpecial7(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special7}, Value).
+        erlang:put({This, special7}, Value).
 
 setSpecial8(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special8}, Value).
+        erlang:put({This, special8}, Value).
 
 setSpecial9(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special9}, Value).
+        erlang:put({This, special9}, Value).
 
 setLastModified(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, lastModified}, Value).
+        erlang:put({This, lastModified}, Value).
 
 setTimeEntered(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, timeEntered}, Value).
+        erlang:put({This, timeEntered}, Value).
 
 % throws Exception
 toHashMap(This) ->
-        (get({This, '$class'})):toHashMap(This, true).
+        (erlang:get({This, '$class'})):toHashMap(This, true).
 
 % throws Exception
 toHashMap(This, IsEncrypted) when is_boolean(IsEncrypted) ->
-        PaymentGatewayHashMap = (fun(Target_N75285) -> (get({Target_N75285, '$class'})):createHashMap(Target_N75285) end)('StdUtil':getInstance()),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, get({'EntryData':getInstance(), 'ENABLE'}), get({This, enable})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75403) -> (get({Target_N75403, '$class'})):toString(Target_N75403) end)(get({'StoreFrontData':getInstance(), 'NAME'})), get({This, storeName})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75469) -> (get({Target_N75469, '$class'})):toString(Target_N75469) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), (get({This, '$class'})):getName(This)),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75531) -> (get({Target_N75531, '$class'})):toString(Target_N75531) end)(get(allbinary_java:static_key('PaymentData', 'METHOD'))), get({This, paymentMethod})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75589) -> (get({Target_N75589, '$class'})):toString(Target_N75589) end)(get(allbinary_java:static_key('PaymentGatewayData', 'MODE'))), get({This, mode})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75647) -> (get({Target_N75647, '$class'})):toString(Target_N75647) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPROTOCOL'))), get({This, testProtocol})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75705) -> (get({Target_N75705, '$class'})):toString(Target_N75705) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTSERVER'))), get({This, testServer})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75763) -> (get({Target_N75763, '$class'})):toString(Target_N75763) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPORT'))), get({This, testPort})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75821) -> (get({Target_N75821, '$class'})):toString(Target_N75821) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TESTPATH'))), get({This, testPath})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75879) -> (get({Target_N75879, '$class'})):toString(Target_N75879) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPROTOCOL'))), get({This, serverProtocol})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75937) -> (get({Target_N75937, '$class'})):toString(Target_N75937) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVER'))), get({This, server})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75995) -> (get({Target_N75995, '$class'})):toString(Target_N75995) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPORT'))), get({This, serverPort})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76053) -> (get({Target_N76053, '$class'})):toString(Target_N76053) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPATH'))), get({This, serverPath})),
+        PaymentGatewayHashMap = (fun(Target_N75285) -> (erlang:get({Target_N75285, '$class'})):createHashMap(Target_N75285) end)('StdUtil':getInstance()),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, erlang:get({'EntryData':getInstance(), 'ENABLE'}), erlang:get({This, enable})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75403) -> (erlang:get({Target_N75403, '$class'})):toString(Target_N75403) end)(erlang:get({'StoreFrontData':getInstance(), 'NAME'})), erlang:get({This, storeName})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75469) -> (erlang:get({Target_N75469, '$class'})):toString(Target_N75469) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), (erlang:get({This, '$class'})):getName(This)),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75531) -> (erlang:get({Target_N75531, '$class'})):toString(Target_N75531) end)(erlang:get(allbinary_java:static_key('PaymentData', 'METHOD'))), erlang:get({This, paymentMethod})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75589) -> (erlang:get({Target_N75589, '$class'})):toString(Target_N75589) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'MODE'))), erlang:get({This, mode})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75647) -> (erlang:get({Target_N75647, '$class'})):toString(Target_N75647) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'TESTPROTOCOL'))), erlang:get({This, testProtocol})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75705) -> (erlang:get({Target_N75705, '$class'})):toString(Target_N75705) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'TESTSERVER'))), erlang:get({This, testServer})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75763) -> (erlang:get({Target_N75763, '$class'})):toString(Target_N75763) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'TESTPORT'))), erlang:get({This, testPort})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75821) -> (erlang:get({Target_N75821, '$class'})):toString(Target_N75821) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'TESTPATH'))), erlang:get({This, testPath})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75879) -> (erlang:get({Target_N75879, '$class'})):toString(Target_N75879) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPROTOCOL'))), erlang:get({This, serverProtocol})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75937) -> (erlang:get({Target_N75937, '$class'})):toString(Target_N75937) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SERVER'))), erlang:get({This, server})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75995) -> (erlang:get({Target_N75995, '$class'})):toString(Target_N75995) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPORT'))), erlang:get({This, serverPort})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76053) -> (erlang:get({Target_N76053, '$class'})):toString(Target_N76053) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SERVERPATH'))), erlang:get({This, serverPath})),
         case IsEncrypted of
             true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76308) -> (get({Target_N76308, '$class'})):toString(Target_N76308) end)(get(allbinary_java:static_key('UserData', 'USERNAME'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, userName}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76385) -> (get({Target_N76385, '$class'})):toString(Target_N76385) end)(get(allbinary_java:static_key('UserData', 'PASSWORD'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, password})));
+            erlang:put({local, ?MODULE, 'N75266', superCrypt}, 'SuperCrypt':new(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76308) -> (erlang:get({Target_N76308, '$class'})):toString(Target_N76308) end)(erlang:get(allbinary_java:static_key('UserData', 'USERNAME'))), (fun(Target_N76332) -> (erlang:get({Target_N76332, '$class'})):encrypt(Target_N76332, erlang:get({This, userName})) end)(erlang:get({local, ?MODULE, 'N75266', superCrypt}))),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76385) -> (erlang:get({Target_N76385, '$class'})):toString(Target_N76385) end)(erlang:get(allbinary_java:static_key('UserData', 'PASSWORD'))), (fun(Target_N76409) -> (erlang:get({Target_N76409, '$class'})):encrypt(Target_N76409, erlang:get({This, password})) end)(erlang:get({local, ?MODULE, 'N75266', superCrypt})));
             false ->
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76127) -> (get({Target_N76127, '$class'})):toString(Target_N76127) end)(get(allbinary_java:static_key('UserData', 'USERNAME'))), get({This, userName})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76185) -> (get({Target_N76185, '$class'})):toString(Target_N76185) end)(get(allbinary_java:static_key('UserData', 'PASSWORD'))), get({This, password}))
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76127) -> (erlang:get({Target_N76127, '$class'})):toString(Target_N76127) end)(erlang:get(allbinary_java:static_key('UserData', 'USERNAME'))), erlang:get({This, userName})),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76185) -> (erlang:get({Target_N76185, '$class'})):toString(Target_N76185) end)(erlang:get(allbinary_java:static_key('UserData', 'PASSWORD'))), erlang:get({This, password}))
         end,
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76465) -> (get({Target_N76465, '$class'})):toString(Target_N76465) end)(get(allbinary_java:static_key('PaymentGatewayData', 'TIMEOUT'))), get({This, timeout})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76523) -> (get({Target_N76523, '$class'})):toString(Target_N76523) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPROTOCOL'))), get({This, proxyProtocol})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76581) -> (get({Target_N76581, '$class'})):toString(Target_N76581) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYSERVER'))), get({This, proxyServer})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76639) -> (get({Target_N76639, '$class'})):toString(Target_N76639) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPORT'))), get({This, proxyPort})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76697) -> (get({Target_N76697, '$class'})):toString(Target_N76697) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPATH'))), get({This, proxyPath})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76755) -> (get({Target_N76755, '$class'})):toString(Target_N76755) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYUSERNAME'))), get({This, proxyUserName})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76813) -> (get({Target_N76813, '$class'})):toString(Target_N76813) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPASSWORD'))), get({This, proxyPassword})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76871) -> (get({Target_N76871, '$class'})):toString(Target_N76871) end)(get(allbinary_java:static_key('PaymentGatewayData', 'PROXYTIMEOUT'))), get({This, proxyTimeout})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76465) -> (erlang:get({Target_N76465, '$class'})):toString(Target_N76465) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'TIMEOUT'))), erlang:get({This, timeout})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76523) -> (erlang:get({Target_N76523, '$class'})):toString(Target_N76523) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPROTOCOL'))), erlang:get({This, proxyProtocol})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76581) -> (erlang:get({Target_N76581, '$class'})):toString(Target_N76581) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYSERVER'))), erlang:get({This, proxyServer})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76639) -> (erlang:get({Target_N76639, '$class'})):toString(Target_N76639) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPORT'))), erlang:get({This, proxyPort})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76697) -> (erlang:get({Target_N76697, '$class'})):toString(Target_N76697) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPATH'))), erlang:get({This, proxyPath})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76755) -> (erlang:get({Target_N76755, '$class'})):toString(Target_N76755) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYUSERNAME'))), erlang:get({This, proxyUserName})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76813) -> (erlang:get({Target_N76813, '$class'})):toString(Target_N76813) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYPASSWORD'))), erlang:get({This, proxyPassword})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76871) -> (erlang:get({Target_N76871, '$class'})):toString(Target_N76871) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'PROXYTIMEOUT'))), erlang:get({This, proxyTimeout})),
         case IsEncrypted of
             true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77532) -> (get({Target_N77532, '$class'})):toString(Target_N77532) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special1}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77609) -> (get({Target_N77609, '$class'})):toString(Target_N77609) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special2}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77686) -> (get({Target_N77686, '$class'})):toString(Target_N77686) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special3}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77763) -> (get({Target_N77763, '$class'})):toString(Target_N77763) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special4}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77840) -> (get({Target_N77840, '$class'})):toString(Target_N77840) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special5}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77917) -> (get({Target_N77917, '$class'})):toString(Target_N77917) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special6}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77994) -> (get({Target_N77994, '$class'})):toString(Target_N77994) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special7}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N78071) -> (get({Target_N78071, '$class'})):toString(Target_N78071) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8'))), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special8})));
+            erlang:put({local, ?MODULE, 'N75266', superCrypt}, 'SuperCrypt':new(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77532) -> (erlang:get({Target_N77532, '$class'})):toString(Target_N77532) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1'))), (fun(Target_N77556) -> (erlang:get({Target_N77556, '$class'})):encrypt(Target_N77556, erlang:get({This, special1})) end)(erlang:get({local, ?MODULE, 'N75266', superCrypt}))),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77609) -> (erlang:get({Target_N77609, '$class'})):toString(Target_N77609) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2'))), (fun(Target_N77633) -> (erlang:get({Target_N77633, '$class'})):encrypt(Target_N77633, erlang:get({This, special2})) end)(erlang:get({local, ?MODULE, 'N75266', superCrypt}))),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77686) -> (erlang:get({Target_N77686, '$class'})):toString(Target_N77686) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3'))), (fun(Target_N77710) -> (erlang:get({Target_N77710, '$class'})):encrypt(Target_N77710, erlang:get({This, special3})) end)(erlang:get({local, ?MODULE, 'N75266', superCrypt}))),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77763) -> (erlang:get({Target_N77763, '$class'})):toString(Target_N77763) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4'))), (fun(Target_N77787) -> (erlang:get({Target_N77787, '$class'})):encrypt(Target_N77787, erlang:get({This, special4})) end)(erlang:get({local, ?MODULE, 'N75266', superCrypt}))),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77840) -> (erlang:get({Target_N77840, '$class'})):toString(Target_N77840) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5'))), (fun(Target_N77864) -> (erlang:get({Target_N77864, '$class'})):encrypt(Target_N77864, erlang:get({This, special5})) end)(erlang:get({local, ?MODULE, 'N75266', superCrypt}))),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77917) -> (erlang:get({Target_N77917, '$class'})):toString(Target_N77917) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6'))), (fun(Target_N77941) -> (erlang:get({Target_N77941, '$class'})):encrypt(Target_N77941, erlang:get({This, special6})) end)(erlang:get({local, ?MODULE, 'N75266', superCrypt}))),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77994) -> (erlang:get({Target_N77994, '$class'})):toString(Target_N77994) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7'))), (fun(Target_N78018) -> (erlang:get({Target_N78018, '$class'})):encrypt(Target_N78018, erlang:get({This, special7})) end)(erlang:get({local, ?MODULE, 'N75266', superCrypt}))),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N78071) -> (erlang:get({Target_N78071, '$class'})):toString(Target_N78071) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8'))), (fun(Target_N78095) -> (erlang:get({Target_N78095, '$class'})):encrypt(Target_N78095, erlang:get({This, special8})) end)(erlang:get({local, ?MODULE, 'N75266', superCrypt})));
             false ->
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76945) -> (get({Target_N76945, '$class'})):toString(Target_N76945) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1'))), get({This, special1})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77003) -> (get({Target_N77003, '$class'})):toString(Target_N77003) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2'))), get({This, special2})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77061) -> (get({Target_N77061, '$class'})):toString(Target_N77061) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3'))), get({This, special3})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77119) -> (get({Target_N77119, '$class'})):toString(Target_N77119) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4'))), get({This, special4})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77177) -> (get({Target_N77177, '$class'})):toString(Target_N77177) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5'))), get({This, special5})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77235) -> (get({Target_N77235, '$class'})):toString(Target_N77235) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6'))), get({This, special6})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77293) -> (get({Target_N77293, '$class'})):toString(Target_N77293) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7'))), get({This, special7})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77351) -> (get({Target_N77351, '$class'})):toString(Target_N77351) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8'))), get({This, special8})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77409) -> (get({Target_N77409, '$class'})):toString(Target_N77409) end)(get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL9'))), get({This, special9}))
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N76945) -> (erlang:get({Target_N76945, '$class'})):toString(Target_N76945) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL1'))), erlang:get({This, special1})),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77003) -> (erlang:get({Target_N77003, '$class'})):toString(Target_N77003) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL2'))), erlang:get({This, special2})),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77061) -> (erlang:get({Target_N77061, '$class'})):toString(Target_N77061) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL3'))), erlang:get({This, special3})),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77119) -> (erlang:get({Target_N77119, '$class'})):toString(Target_N77119) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL4'))), erlang:get({This, special4})),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77177) -> (erlang:get({Target_N77177, '$class'})):toString(Target_N77177) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL5'))), erlang:get({This, special5})),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77235) -> (erlang:get({Target_N77235, '$class'})):toString(Target_N77235) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL6'))), erlang:get({This, special6})),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77293) -> (erlang:get({Target_N77293, '$class'})):toString(Target_N77293) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL7'))), erlang:get({This, special7})),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77351) -> (erlang:get({Target_N77351, '$class'})):toString(Target_N77351) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL8'))), erlang:get({This, special8})),
+            (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N77409) -> (erlang:get({Target_N77409, '$class'})):toString(Target_N77409) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'SPECIAL9'))), erlang:get({This, special9}))
         end,
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N78151) -> (get({Target_N78151, '$class'})):toString(Target_N78151) end)(get({'EntryData':getInstance(), 'LASTMODIFIED'})), get({This, lastModified})),
+        (erlang:get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N78151) -> (erlang:get({Target_N78151, '$class'})):toString(Target_N78151) end)(erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'})), erlang:get({This, lastModified})),
         PaymentGatewayHashMap.
 
 toVector(This) ->
-        (get({This, '$class'})):toVector(This, true).
+        (erlang:get({This, '$class'})):toVector(This, true).
 
 toVector(This, IsEncrypted) when is_boolean(IsEncrypted) ->
         UpdateVector = 'BasicArrayListD':new(),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, enable})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, storeName})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, (get({This, '$class'})):getName(This)),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, paymentMethod})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, mode})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, testProtocol})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, testServer})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, testPort})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, testPath})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, serverProtocol})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, server})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, serverPort})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, serverPath})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, enable})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, storeName})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (erlang:get({This, '$class'})):getName(This)),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, paymentMethod})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, mode})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, testProtocol})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, testServer})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, testPort})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, testPath})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, serverProtocol})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, server})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, serverPort})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, serverPath})),
         case IsEncrypted of
             true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, userName}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, password})));
+            erlang:put({local, ?MODULE, 'N78314', superCrypt}, 'SuperCrypt':new(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N78976) -> (erlang:get({Target_N78976, '$class'})):encrypt(Target_N78976, erlang:get({This, userName})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt}))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N79029) -> (erlang:get({Target_N79029, '$class'})):encrypt(Target_N79029, erlang:get({This, password})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt})));
             false ->
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, userName})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, password}))
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, userName})),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, password}))
         end,
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, timeout})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyProtocol})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyServer})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyPort})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyPath})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyUserName})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyPassword})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyTimeout})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, timeout})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, proxyProtocol})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, proxyServer})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, proxyPort})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, proxyPath})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, proxyUserName})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, proxyPassword})),
+        (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, proxyTimeout})),
         case IsEncrypted of
             true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special1}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special2}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special3}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special4}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special5}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special6}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special7}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special8}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special9})));
+            erlang:put({local, ?MODULE, 'N78314', superCrypt}, 'SuperCrypt':new(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'CRYPTNUM')))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N79744) -> (erlang:get({Target_N79744, '$class'})):encrypt(Target_N79744, erlang:get({This, special1})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt}))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N79797) -> (erlang:get({Target_N79797, '$class'})):encrypt(Target_N79797, erlang:get({This, special2})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt}))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N79850) -> (erlang:get({Target_N79850, '$class'})):encrypt(Target_N79850, erlang:get({This, special3})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt}))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N79903) -> (erlang:get({Target_N79903, '$class'})):encrypt(Target_N79903, erlang:get({This, special4})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt}))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N79956) -> (erlang:get({Target_N79956, '$class'})):encrypt(Target_N79956, erlang:get({This, special5})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt}))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N80009) -> (erlang:get({Target_N80009, '$class'})):encrypt(Target_N80009, erlang:get({This, special6})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt}))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N80062) -> (erlang:get({Target_N80062, '$class'})):encrypt(Target_N80062, erlang:get({This, special7})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt}))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N80115) -> (erlang:get({Target_N80115, '$class'})):encrypt(Target_N80115, erlang:get({This, special8})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt}))),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, (fun(Target_N80168) -> (erlang:get({Target_N80168, '$class'})):encrypt(Target_N80168, erlang:get({This, special9})) end)(erlang:get({local, ?MODULE, 'N78314', superCrypt})));
             false ->
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special1})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special2})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special3})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special4})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special5})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special6})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special7})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special8})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special9}))
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, special1})),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, special2})),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, special3})),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, special4})),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, special5})),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, special6})),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, special7})),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, special8})),
+            (erlang:get({UpdateVector, '$class'})):add(UpdateVector, erlang:get({This, special9}))
         end,
         UpdateVector.
 
 % throws Exception
 getKey(This) ->
-        'PaymentGatewayPrimaryKey':new((get({This, '$class'})):getStoreName(This), (get({This, '$class'})):getName(This)).
+        'PaymentGatewayPrimaryKey':new((erlang:get({This, '$class'})):getStoreName(This), (erlang:get({This, '$class'})):getName(This)).
 

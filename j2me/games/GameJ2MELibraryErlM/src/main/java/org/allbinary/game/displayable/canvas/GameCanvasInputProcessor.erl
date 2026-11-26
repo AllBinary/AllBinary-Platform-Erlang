@@ -37,70 +37,70 @@
     apply('InputProcessor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, allBinaryGameCanvas, undefined),
-    put({This, downGameKeyEventHandler}, 'DownGameKeyEventHandler':getInstance()),
-    put({This, upGameKeyEventHandler}, 'UpGameKeyEventHandler':getInstance()),
-    put({This, downKeyEventHandler}, 'DownKeyEventHandler':getInstance()),
-    put({This, smallIntegerSingletonFactory}, 'SmallIntegerSingletonFactory':getInstance()),
-    put({This, inputToGameKeyMapping}, (fun(Target_N66382) -> (get({Target_N66382, '$class'})):getInputMapping(Target_N66382) end)((fun(Target_N66389) -> (get({Target_N66389, '$class'})):getPersistentInputMappingInstance(Target_N66389) end)('PlatformInputMappingFactory':getInstance()))),
-    put({This, 'NONE'}, get({'GameKeyFactory':getInstance(), 'NONE'})),
-    put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
+    erlang:put({This, downGameKeyEventHandler}, 'DownGameKeyEventHandler':getInstance()),
+    erlang:put({This, upGameKeyEventHandler}, 'UpGameKeyEventHandler':getInstance()),
+    erlang:put({This, downKeyEventHandler}, 'DownKeyEventHandler':getInstance()),
+    erlang:put({This, smallIntegerSingletonFactory}, 'SmallIntegerSingletonFactory':getInstance()),
+    erlang:put({This, inputToGameKeyMapping}, (fun(Target_N66382) -> (erlang:get({Target_N66382, '$class'})):getInputMapping(Target_N66382) end)((fun(Target_N66389) -> (erlang:get({Target_N66389, '$class'})):getPersistentInputMappingInstance(Target_N66389) end)('PlatformInputMappingFactory':getInstance()))),
+    erlang:put({This, 'NONE'}, erlang:get({'GameKeyFactory':getInstance(), 'NONE'})),
+    erlang:put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
     ok.
 
 
 new(AllBinaryGameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AllBinaryGameCanvas),
     This.
 
 '$init'(This, AllBinaryGameCanvas) ->
     'InputProcessor':'$init'(This),
     init_fields(This),
-        put({This, allBinaryGameCanvas}, AllBinaryGameCanvas),
-        (get({get({This, inputToGameKeyMapping}), '$class'})):init(get({This, inputToGameKeyMapping}), get({This, allBinaryGameCanvas})).
+        erlang:put({This, allBinaryGameCanvas}, AllBinaryGameCanvas),
+        (fun(Target_N66468) -> (erlang:get({Target_N66468, '$class'})):init(Target_N66468, erlang:get({This, allBinaryGameCanvas})) end)(erlang:get({This, inputToGameKeyMapping})).
 
 keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
         try
-            GameKey = (get({get({This, inputToGameKeyMapping}), '$class'})):getInstanceForCanvas(get({This, inputToGameKeyMapping}), get({This, allBinaryGameCanvas}), KeyCode),
-            case (GameKey =/= get({This, 'NONE'})) of
+            GameKey = (fun(Target_N66685) -> (erlang:get({Target_N66685, '$class'})):getInstanceForCanvas(Target_N66685, erlang:get({This, allBinaryGameCanvas}), KeyCode) end)(erlang:get({This, inputToGameKeyMapping})),
+            case (GameKey =/= erlang:get({This, 'NONE'})) of
                 true ->
-                GameKeyEvent = (get({get({This, gameKeyEventFactory}), '$class'})):getInstanceForInput(get({This, gameKeyEventFactory}), get({This, allBinaryGameCanvas}), GameKey),
-                (get({get({This, downGameKeyEventHandler}), '$class'})):fireEvent(get({This, downGameKeyEventHandler}), GameKeyEvent),
-                (fun(Target_N67018) -> (get({Target_N67018, '$class'})):fireEvent(Target_N67018, GameKeyEvent) end)((get({get({This, downGameKeyEventHandler}), '$class'})):getInstanceForDevice(get({This, downGameKeyEventHandler}), DeviceId));
+                GameKeyEvent = (fun(Target_N66920) -> (erlang:get({Target_N66920, '$class'})):getInstanceForInput(Target_N66920, erlang:get({This, allBinaryGameCanvas}), GameKey) end)(erlang:get({This, gameKeyEventFactory})),
+                (fun(Target_N66980) -> (erlang:get({Target_N66980, '$class'})):fireEvent(Target_N66980, GameKeyEvent) end)(erlang:get({This, downGameKeyEventHandler})),
+                (fun(Target_N67018) -> (erlang:get({Target_N67018, '$class'})):fireEvent(Target_N67018, GameKeyEvent) end)((fun(Target_N67025) -> (erlang:get({Target_N67025, '$class'})):getInstanceForDevice(Target_N67025, DeviceId) end)(erlang:get({This, downGameKeyEventHandler})));
                 false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66801) -> (get({Target_N66801, '$class'})):toString(Target_N66801) end)((fun(Target_N66808) -> (get({Target_N66808, '$class'})):appendint(Target_N66808, KeyCode) end)((fun(Target_N66815) -> (get({Target_N66815, '$class'})):append(Target_N66815, get({get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, get({get({This, gameInputStrings}), 'ADD_KEY_EVENT'}))
+                (fun(Target_N66781) -> (erlang:get({Target_N66781, '$class'})):putF(Target_N66781, (fun(Target_N66801) -> (erlang:get({Target_N66801, '$class'})):toString(Target_N66801) end)((fun(Target_N66808) -> (erlang:get({Target_N66808, '$class'})):appendint(Target_N66808, KeyCode) end)((fun(Target_N66815) -> (erlang:get({Target_N66815, '$class'})):append(Target_N66815, erlang:get({erlang:get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'})) end)(erlang:get({This, logUtil}))
             end,
-            KeyCodeAsInteger = (get({get({This, smallIntegerSingletonFactory}), '$class'})):getAtNoThrow(get({This, smallIntegerSingletonFactory}), KeyCode),
-            (get({get({This, downKeyEventHandler}), '$class'})):fireEventI(get({This, downKeyEventHandler}), KeyCodeAsInteger),
-            (fun(Target_N67172) -> (get({Target_N67172, '$class'})):fireEventI(Target_N67172, KeyCodeAsInteger) end)((get({get({This, downKeyEventHandler}), '$class'})):getInstanceForDevice(get({This, downKeyEventHandler}), DeviceId))
+            KeyCodeAsInteger = (fun(Target_N67089) -> (erlang:get({Target_N67089, '$class'})):getAtNoThrow(Target_N67089, KeyCode) end)(erlang:get({This, smallIntegerSingletonFactory})),
+            (fun(Target_N67138) -> (erlang:get({Target_N67138, '$class'})):fireEventI(Target_N67138, KeyCodeAsInteger) end)(erlang:get({This, downKeyEventHandler})),
+            (fun(Target_N67172) -> (erlang:get({Target_N67172, '$class'})):fireEventI(Target_N67172, KeyCodeAsInteger) end)((fun(Target_N67179) -> (erlang:get({Target_N67179, '$class'})):getInstanceForDevice(Target_N67179, DeviceId) end)(erlang:get({This, downKeyEventHandler})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E)
+            (fun(Target_N67237) -> (erlang:get({Target_N67237, '$class'})):put(Target_N67237, "Key Event Error", This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end;
 keyPressedByDevice(This, Argument1, Argument2) ->
     'InputProcessor':keyPressedByDevice(This, Argument1, Argument2).
 
 keyReleasedByDevice(This, Canvas, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        (get({This, '$class'})):removeGameKeyEvent(This, Canvas, KeyCode, DeviceId, false);
+        (erlang:get({This, '$class'})):removeGameKeyEvent(This, Canvas, KeyCode, DeviceId, false);
 keyReleasedByDevice(This, Argument1, Argument2, Argument3) ->
     'InputProcessor':keyReleasedByDevice(This, Argument1, Argument2, Argument3).
 
 removeGameKeyEvent(This, Canvas, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
         try
-            GameKey = (get({get({This, inputToGameKeyMapping}), '$class'})):getInstanceForCanvas(get({This, inputToGameKeyMapping}), Canvas, KeyCode),
-            case (GameKey =/= get({This, 'NONE'})) of
+            GameKey = (fun(Target_N67574) -> (erlang:get({Target_N67574, '$class'})):getInstanceForCanvas(Target_N67574, Canvas, KeyCode) end)(erlang:get({This, inputToGameKeyMapping})),
+            case (GameKey =/= erlang:get({This, 'NONE'})) of
                 true ->
                 GameKeyEventSourceInterface = Canvas,
-                GameKeyEvent = (get({get({This, gameKeyEventFactory}), '$class'})):getInstanceForInput(get({This, gameKeyEventFactory}), GameKeyEventSourceInterface, GameKey),
-                (get({get({This, upGameKeyEventHandler}), '$class'})):fireEvent(get({This, upGameKeyEventHandler}), GameKeyEvent),
-                (fun(Target_N67959) -> (get({Target_N67959, '$class'})):fireEvent(Target_N67959, GameKeyEvent) end)((get({get({This, upGameKeyEventHandler}), '$class'})):getInstanceForDevice(get({This, upGameKeyEventHandler}), DeviceId));
+                GameKeyEvent = (fun(Target_N67864) -> (erlang:get({Target_N67864, '$class'})):getInstanceForInput(Target_N67864, GameKeyEventSourceInterface, GameKey) end)(erlang:get({This, gameKeyEventFactory})),
+                (fun(Target_N67921) -> (erlang:get({Target_N67921, '$class'})):fireEvent(Target_N67921, GameKeyEvent) end)(erlang:get({This, upGameKeyEventHandler})),
+                (fun(Target_N67959) -> (erlang:get({Target_N67959, '$class'})):fireEvent(Target_N67959, GameKeyEvent) end)((fun(Target_N67966) -> (erlang:get({Target_N67966, '$class'})):getInstanceForDevice(Target_N67966, DeviceId) end)(erlang:get({This, upGameKeyEventHandler})));
                 false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67687) -> (get({Target_N67687, '$class'})):toString(Target_N67687) end)((fun(Target_N67694) -> (get({Target_N67694, '$class'})):appendint(Target_N67694, KeyCode) end)((fun(Target_N67701) -> (get({Target_N67701, '$class'})):append(Target_N67701, get({get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, get({get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}))
+                (fun(Target_N67667) -> (erlang:get({Target_N67667, '$class'})):putF(Target_N67667, (fun(Target_N67687) -> (erlang:get({Target_N67687, '$class'})):toString(Target_N67687) end)((fun(Target_N67694) -> (erlang:get({Target_N67694, '$class'})):appendint(Target_N67694, KeyCode) end)((fun(Target_N67701) -> (erlang:get({Target_N67701, '$class'})):append(Target_N67701, erlang:get({erlang:get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'})) end)(erlang:get({This, logUtil}))
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Key Event Error", This, get({get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}), E)
+            (fun(Target_N68027) -> (erlang:get({Target_N68027, '$class'})):put(Target_N68027, "Key Event Error", This, erlang:get({erlang:get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end;
 removeGameKeyEvent(This, Argument1, Argument2, Argument3, Argument4) ->
     'InputProcessor':removeGameKeyEvent(This, Argument1, Argument2, Argument3, Argument4).

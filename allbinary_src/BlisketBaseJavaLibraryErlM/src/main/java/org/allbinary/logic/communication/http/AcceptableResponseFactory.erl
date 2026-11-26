@@ -18,19 +18,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AcceptableResponseFactory':new()),
+    erlang:put({?MODULE, instance}, 'AcceptableResponseFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'HTML'}, 'AcceptableResponse':new("text/html", "html", 0)),
-    put({This, 'WML'}, 'AcceptableResponse':new("text/wml", "wml", 1)),
-    put({This, 'VXML'}, 'AcceptableResponse':new("text/vxml", "vxml", 2)),
+    erlang:put({This, 'HTML'}, 'AcceptableResponse':new("text/html", "html", 0)),
+    erlang:put({This, 'WML'}, 'AcceptableResponse':new("text/wml", "wml", 1)),
+    erlang:put({This, 'VXML'}, 'AcceptableResponse':new("text/vxml", "vxml", 2)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AcceptableResponseFactory', instance)).
+        erlang:get(allbinary_java:static_key('AcceptableResponseFactory', instance)).
 

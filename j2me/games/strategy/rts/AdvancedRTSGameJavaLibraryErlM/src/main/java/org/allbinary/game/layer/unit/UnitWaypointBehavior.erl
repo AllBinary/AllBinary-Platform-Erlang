@@ -48,65 +48,65 @@
     apply('WaypointBehaviorBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, unitWaypointStrings}, 'UnitWaypointStrings':getInstance()),
-    put({This, longWeaponRange}, 0),
-    put({This, sensorAction}, get({'SensorActionFactory':getInstance(), 'ATTACK'})),
+    erlang:put({This, commonSeps}, 'CommonSeps':getInstance()),
+    erlang:put({This, unitWaypointStrings}, 'UnitWaypointStrings':getInstance()),
+    erlang:put({This, longWeaponRange}, 0),
+    erlang:put({This, sensorAction}, erlang:get({'SensorActionFactory':getInstance(), 'ATTACK'})),
     allbinary_java:init_field(This, completeTimeDelayHelper, undefined),
     allbinary_java:init_field(This, currentGeographicMapCellHistoryP, undefined),
-    put({This, lastPathGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-    put({This, currentPathGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, lastPathGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, currentPathGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
     allbinary_java:init_field(This, 'FAKE_WAYPOINT_LAYER', undefined),
     allbinary_java:init_field(This, targetList, undefined),
     allbinary_java:init_field(This, possibleTargetList, undefined),
     allbinary_java:init_field(This, associatedAdvancedRTSGameLayer, undefined),
-    put({This, moving}, false),
-    put({This, movingFromStopped}, false),
-    put({This, waypointPathsListP}, (fun(Target_N66925) -> (get({Target_N66925, '$class'})):getImmutableInstance(Target_N66925) end)('BasicArrayListUtil':getInstance())),
-    put({This, currentTargetDistance}, 'Integer':'MAX_VALUE'()),
-    put({This, currentTargetLayerInterfaceP}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
+    erlang:put({This, moving}, false),
+    erlang:put({This, movingFromStopped}, false),
+    erlang:put({This, waypointPathsListP}, (fun(Target_N66925) -> (erlang:get({Target_N66925, '$class'})):getImmutableInstance(Target_N66925) end)('BasicArrayListUtil':getInstance())),
+    erlang:put({This, currentTargetDistance}, 'Integer':'MAX_VALUE'()),
+    erlang:put({This, currentTargetLayerInterfaceP}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
     allbinary_java:init_field(This, trackingWaypoint, false),
-    put({This, repeatedToLong}, 'TimeDelayHelper':new(22000)),
+    erlang:put({This, repeatedToLong}, 'TimeDelayHelper':new(22000)),
     ok.
 
 
 new(AssociatedAdvancedRTSGameLayer, FakeWaypoint) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AssociatedAdvancedRTSGameLayer, FakeWaypoint),
     This.
 
 '$init'(This, AssociatedAdvancedRTSGameLayer, FakeWaypoint) ->
     'WaypointBehaviorBase':'$init'(This),
     init_fields(This),
-        put({This, associatedAdvancedRTSGameLayer}, AssociatedAdvancedRTSGameLayer),
-        put({This, completeTimeDelayHelper}, 'TimeDelayHelper':new(30000)),
-        put({This, targetList}, 'BasicArrayListD':new()),
-        put({This, possibleTargetList}, 'BasicArrayListD':new()),
-        (get({This, '$class'})):setWaypointPathsList(This, (fun(Target_N67232) -> (get({Target_N67232, '$class'})):getImmutableInstance(Target_N67232) end)('BasicArrayListUtil':getInstance())),
-        put({This, currentGeographicMapCellHistoryP}, 'GeographicMapCellHistory':new()),
-        put({This, 'FAKE_WAYPOINT_LAYER'}, FakeWaypoint).
+        erlang:put({This, associatedAdvancedRTSGameLayer}, AssociatedAdvancedRTSGameLayer),
+        erlang:put({This, completeTimeDelayHelper}, 'TimeDelayHelper':new(30000)),
+        erlang:put({This, targetList}, 'BasicArrayListD':new()),
+        erlang:put({This, possibleTargetList}, 'BasicArrayListD':new()),
+        (erlang:get({This, '$class'})):setWaypointPathsList(This, (fun(Target_N67232) -> (erlang:get({Target_N67232, '$class'})):getImmutableInstance(Target_N67232) end)('BasicArrayListUtil':getInstance())),
+        erlang:put({This, currentGeographicMapCellHistoryP}, 'GeographicMapCellHistory':new()),
+        erlang:put({This, 'FAKE_WAYPOINT_LAYER'}, FakeWaypoint).
 
 initRange(This, WeaponRange) when is_integer(WeaponRange) ->
-        put({This, longWeaponRange}, (WeaponRange div 2));
+        erlang:put({This, longWeaponRange}, (WeaponRange div 2));
 initRange(This, Argument1) ->
     'WaypointBehaviorBase':initRange(This, Argument1).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 % throws Exception
 onWaypointEvent(This, Event) ->
-        AdvancedRTSGameLayer = (get({Event, '$class'})):getRtsLayer(Event),
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), '$class'})):onWaypointEvent(get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), get({This, associatedAdvancedRTSGameLayer}), AdvancedRTSGameLayer),
-        case (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):isSelected(get({This, associatedAdvancedRTSGameLayer})) of
+        AdvancedRTSGameLayer = (erlang:get({Event, '$class'})):getRtsLayer(Event),
+        (fun(Target_N67652) -> (erlang:get({Target_N67652, '$class'})):onWaypointEvent(Target_N67652, erlang:get({This, associatedAdvancedRTSGameLayer}), AdvancedRTSGameLayer) end)(erlang:get({erlang:get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP})),
+        case (fun(Target_N67705) -> (erlang:get({Target_N67705, '$class'})):isSelected(Target_N67705) end)(erlang:get({This, associatedAdvancedRTSGameLayer})) of
             true ->
-            (get({This, '$class'})):addWaypointFromUser(This, AdvancedRTSGameLayer);
+            (erlang:get({This, '$class'})):addWaypointFromUser(This, AdvancedRTSGameLayer);
             false ->
-            case (get({AdvancedRTSGameLayer, '$class'})):shouldAddWaypointFromBuilding(AdvancedRTSGameLayer) of
+            case (erlang:get({AdvancedRTSGameLayer, '$class'})):shouldAddWaypointFromBuilding(AdvancedRTSGameLayer) of
             true ->
-            (get({This, '$class'})):addWaypointFromBuilding(This, AdvancedRTSGameLayer);
+            (erlang:get({This, '$class'})):addWaypointFromBuilding(This, AdvancedRTSGameLayer);
             false -> ok
         end
         end.
@@ -117,18 +117,18 @@ addWaypointFromUser(This, AdvancedRTSGameLayer) ->
 
 % throws Exception
 addWaypointFromBuilding(This, AdvancedRTSGameLayer) ->
-        case ((AdvancedRTSGameLayer =:= (fun(Target_N67967) -> (get({Target_N67967, '$class'})):getWaypointLayer(Target_N67967) end)('PrimaryWaypointHelper':getInstance())) orelse ((get({AdvancedRTSGameLayer, '$class'})):getParentLayer(AdvancedRTSGameLayer) =:= (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getParentLayer(get({This, associatedAdvancedRTSGameLayer})))) of
+        case ((AdvancedRTSGameLayer =:= (fun(Target_N67967) -> (erlang:get({Target_N67967, '$class'})):getWaypointLayer(Target_N67967) end)('PrimaryWaypointHelper':getInstance())) orelse ((erlang:get({AdvancedRTSGameLayer, '$class'})):getParentLayer(AdvancedRTSGameLayer) =:= (fun(Target_N68012) -> (erlang:get({Target_N68012, '$class'})):getParentLayer(Target_N68012) end)(erlang:get({This, associatedAdvancedRTSGameLayer})))) of
             true ->
-            case (not (get({get({This, targetList}), '$class'})):contains(get({This, targetList}), AdvancedRTSGameLayer)) of
+            case (not (fun(Target_N68045) -> (erlang:get({Target_N68045, '$class'})):contains(Target_N68045, AdvancedRTSGameLayer) end)(erlang:get({This, targetList}))) of
                 true ->
-                (get({get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), '$class'})):addWaypointFromBuilding(get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), get({This, associatedAdvancedRTSGameLayer}), AdvancedRTSGameLayer),
-                case (get({AdvancedRTSGameLayer, '$class'})):isDestroyed(AdvancedRTSGameLayer) of
+                (fun(Target_N68084) -> (erlang:get({Target_N68084, '$class'})):addWaypointFromBuilding(Target_N68084, erlang:get({This, associatedAdvancedRTSGameLayer}), AdvancedRTSGameLayer) end)(erlang:get({erlang:get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP})),
+                case (erlang:get({AdvancedRTSGameLayer, '$class'})):isDestroyed(AdvancedRTSGameLayer) of
                     true ->
                     erlang:error({'Exception', allbinary_java:string_concat(["Trying to add a dead: ", AdvancedRTSGameLayer])});
                     false -> ok
                 end,
-                (get({get({This, targetList}), '$class'})):add(get({This, targetList}), AdvancedRTSGameLayer),
-                (get({get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), '$class'})):addWaypointFromBuildingList(get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), get({This, associatedAdvancedRTSGameLayer}), AdvancedRTSGameLayer, get({This, targetList}));
+                (fun(Target_N68200) -> (erlang:get({Target_N68200, '$class'})):add(Target_N68200, AdvancedRTSGameLayer) end)(erlang:get({This, targetList})),
+                (fun(Target_N68234) -> (erlang:get({Target_N68234, '$class'})):addWaypointFromBuildingList(Target_N68234, erlang:get({This, associatedAdvancedRTSGameLayer}), AdvancedRTSGameLayer, erlang:get({This, targetList})) end)(erlang:get({erlang:get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}));
                 false -> ok
             end;
             false -> ok
@@ -140,16 +140,16 @@ isWaypointListEmptyOrOnlyTargets(This) ->
 % throws Exception
 insertWaypoint(This, Index, RtsLayer) when is_integer(Index) ->
         try
-        case (get({This, '$class'})):canInsertWaypoint(This, Index, RtsLayer) of
+        case (erlang:get({This, '$class'})):canInsertWaypoint(This, Index, RtsLayer) of
             true ->
-            (get({get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), '$class'})):insertWaypoint(get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), get({This, associatedAdvancedRTSGameLayer}), Index, RtsLayer, (get({This, '$class'})):getName(This)),
-            case (get({RtsLayer, '$class'})):isDestroyed(RtsLayer) of
+            (fun(Target_N68450) -> (erlang:get({Target_N68450, '$class'})):insertWaypoint(Target_N68450, erlang:get({This, associatedAdvancedRTSGameLayer}), Index, RtsLayer, (erlang:get({This, '$class'})):getName(This)) end)(erlang:get({erlang:get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP})),
+            case (erlang:get({RtsLayer, '$class'})):isDestroyed(RtsLayer) of
                 true ->
                 erlang:error({'Exception', allbinary_java:string_concat(["Trying to add a dead: ", RtsLayer])});
                 false -> ok
             end,
-            (get({get({This, targetList}), '$class'})):addAt(get({This, targetList}), Index, RtsLayer),
-            (get({get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), '$class'})):insertWaypointList(get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), get({This, associatedAdvancedRTSGameLayer}), Index, RtsLayer, (get({This, '$class'})):getName(This), get({This, targetList})),
+            (fun(Target_N68585) -> (erlang:get({Target_N68585, '$class'})):addAt(Target_N68585, Index, RtsLayer) end)(erlang:get({This, targetList})),
+            (fun(Target_N68627) -> (erlang:get({Target_N68627, '$class'})):insertWaypointList(Target_N68627, erlang:get({This, associatedAdvancedRTSGameLayer}), Index, RtsLayer, (erlang:get({This, '$class'})):getName(This), erlang:get({This, targetList})) end)(erlang:get({erlang:get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP})),
             throw({'$return', true});
             false -> ok
         end,
@@ -159,45 +159,45 @@ insertWaypoint(This, Argument1, Argument2) ->
     'WaypointBehaviorBase':insertWaypoint(This, Argument1, Argument2).
 
 move(This) ->
-        case (get({This, '$class'})):isMoving(This) of
+        case (erlang:get({This, '$class'})):isMoving(This) of
             true ->
-            (get({This, '$class'})):setMovingFromStopped(This, false);
+            (erlang:get({This, '$class'})):setMovingFromStopped(This, false);
             false ->
-            (get({This, '$class'})):setMovingFromStopped(This, true)
+            (erlang:get({This, '$class'})):setMovingFromStopped(This, true)
         end,
-        (get({This, '$class'})):setMoving(This, false).
+        (erlang:get({This, '$class'})):setMoving(This, false).
 
 % throws Exception
 setRandomGeographicMapCellHistory(This, PathsList) ->
-        Size = (get({PathsList, '$class'})):size(PathsList),
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), '$class'})):setRandomGeographicMapCellHistoryList(get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), get({This, associatedAdvancedRTSGameLayer}), PathsList),
+        Size = (erlang:get({PathsList, '$class'})):size(PathsList),
+        (fun(Target_N68979) -> (erlang:get({Target_N68979, '$class'})):setRandomGeographicMapCellHistoryList(Target_N68979, erlang:get({This, associatedAdvancedRTSGameLayer}), PathsList) end)(erlang:get({erlang:get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP})),
         case (Size > 0) of
             true ->
-            GeographicMapCellPositionBasicArrayList = (fun(Target_N69075) -> (get({Target_N69075, '$class'})):getRandom(Target_N69075, PathsList) end)('BasicArrayListUtil':getInstance()),
-            (get({This, '$class'})):setGeographicMapCellHistoryPath(This, GeographicMapCellPositionBasicArrayList);
+            GeographicMapCellPositionBasicArrayList = (fun(Target_N69075) -> (erlang:get({Target_N69075, '$class'})):getRandom(Target_N69075, PathsList) end)('BasicArrayListUtil':getInstance()),
+            (erlang:get({This, '$class'})):setGeographicMapCellHistoryPath(This, GeographicMapCellPositionBasicArrayList);
             false -> ok
         end.
 
 % throws Exception
 setGeographicMapCellHistoryPath(This, GeographicMapCellPositionBasicArrayList) ->
-        put({This, lastPathGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-        case get({get({This, associatedAdvancedRTSGameLayer}), showMoreCaptionStates}) of
+        erlang:put({This, lastPathGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+        case erlang:get({erlang:get({This, associatedAdvancedRTSGameLayer}), showMoreCaptionStates}) of
             true ->
-            (fun(Target_N69293) -> (get({Target_N69293, '$class'})):update(Target_N69293, get({get({This, unitWaypointStrings}), 'PATHING'}), get({'BasicColorFactory':getInstance(), 'GREEN'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer})));
+            (fun(Target_N69293) -> (erlang:get({Target_N69293, '$class'})):update(Target_N69293, erlang:get({erlang:get({This, unitWaypointStrings}), 'PATHING'}), erlang:get({'BasicColorFactory':getInstance(), 'GREEN'})) end)((fun(Target_N69300) -> (erlang:get({Target_N69300, '$class'})):getCaptionAnimationHelper(Target_N69300) end)(erlang:get({This, associatedAdvancedRTSGameLayer})));
             false -> ok
         end,
-        (get({get({This, currentGeographicMapCellHistoryP}), '$class'})):init(get({This, currentGeographicMapCellHistoryP})),
-        (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):init(get({This, associatedAdvancedRTSGameLayer}), get({This, currentGeographicMapCellHistoryP}), GeographicMapCellPositionBasicArrayList),
-        (get({This, '$class'})):setTrackingWaypoint(This, true),
-        (fun(Target_N69463) -> (get({Target_N69463, '$class'})):setStartTimeTNT(Target_N69463) end)((get({This, '$class'})):getCompleteTimeDelayHelper(This)).
+        (fun(Target_N69373) -> (erlang:get({Target_N69373, '$class'})):init(Target_N69373) end)(erlang:get({This, currentGeographicMapCellHistoryP})),
+        (fun(Target_N69396) -> (erlang:get({Target_N69396, '$class'})):init(Target_N69396, erlang:get({This, currentGeographicMapCellHistoryP}), GeographicMapCellPositionBasicArrayList) end)(erlang:get({This, associatedAdvancedRTSGameLayer})),
+        (erlang:get({This, '$class'})):setTrackingWaypoint(This, true),
+        (fun(Target_N69463) -> (erlang:get({Target_N69463, '$class'})):setStartTimeTNT(Target_N69463) end)((erlang:get({This, '$class'})):getCompleteTimeDelayHelper(This)).
 
 canInsertWaypoint(This, Index, RtsLayer) when is_integer(Index) ->
         try
-        case ((get({get({This, targetList}), '$class'})):size(get({This, targetList})) > 4) of
+        case ((fun(Target_N69553) -> (erlang:get({Target_N69553, '$class'})):size(Target_N69553) end)(erlang:get({This, targetList})) > 4) of
             true ->
             ok;
             false ->
-            case (get({get({This, targetList}), '$class'})):contains(get({This, targetList}), RtsLayer) of
+            case (fun(Target_N69580) -> (erlang:get({Target_N69580, '$class'})):contains(Target_N69580, RtsLayer) end)(erlang:get({This, targetList})) of
             true ->
             ok;
             false ->
@@ -215,16 +215,16 @@ addBuildingChase(This, AllbinaryLayer, CellPosition) ->
 
 % throws Exception
 moveAwayFromBuilding(This, BuildingLayer) ->
-        GeographicMapCellPosition = (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCurrentGeographicMapCellPosition(get({This, associatedAdvancedRTSGameLayer})),
-        List = (get({get({BuildingLayer, geographicMapCellPositionAreaBase}), '$class'})):getOccupyingGeographicMapCellPositionList(get({BuildingLayer, geographicMapCellPositionAreaBase})),
-        case (get({List, '$class'})):contains(List, GeographicMapCellPosition) of
+        GeographicMapCellPosition = (fun(Target_N69815) -> (erlang:get({Target_N69815, '$class'})):getCurrentGeographicMapCellPosition(Target_N69815) end)(erlang:get({This, associatedAdvancedRTSGameLayer})),
+        List = (fun(Target_N69868) -> (erlang:get({Target_N69868, '$class'})):getOccupyingGeographicMapCellPositionList(Target_N69868) end)(erlang:get({BuildingLayer, geographicMapCellPositionAreaBase})),
+        case (erlang:get({List, '$class'})):contains(List, GeographicMapCellPosition) of
             true ->
-            case (get({This, '$class'})):insertWaypoint(This, 0, get({This, 'FAKE_WAYPOINT_LAYER'})) of
+            case (erlang:get({This, '$class'})):insertWaypoint(This, 0, erlang:get({This, 'FAKE_WAYPOINT_LAYER'})) of
                 true ->
-                (get({get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), '$class'})):moveAwayFromBuilding(get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), get({This, associatedAdvancedRTSGameLayer})),
-                (get({This, '$class'})):setCurrentTargetLayerInterface(This, get({This, 'FAKE_WAYPOINT_LAYER'})),
-                PathsList = (get({BuildingLayer, '$class'})):getMoveOutOfBuildAreaPath(BuildingLayer, GeographicMapCellPosition),
-                (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):setClosestGeographicMapCellHistory(get({This, associatedAdvancedRTSGameLayer}), PathsList);
+                (fun(Target_N69983) -> (erlang:get({Target_N69983, '$class'})):moveAwayFromBuilding(Target_N69983, erlang:get({This, associatedAdvancedRTSGameLayer})) end)(erlang:get({erlang:get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP})),
+                (erlang:get({This, '$class'})):setCurrentTargetLayerInterface(This, erlang:get({This, 'FAKE_WAYPOINT_LAYER'})),
+                PathsList = (erlang:get({BuildingLayer, '$class'})):getMoveOutOfBuildAreaPath(BuildingLayer, GeographicMapCellPosition),
+                (fun(Target_N70130) -> (erlang:get({Target_N70130, '$class'})):setClosestGeographicMapCellHistory(Target_N70130, PathsList) end)(erlang:get({This, associatedAdvancedRTSGameLayer}));
                 false -> ok
             end;
             false -> ok
@@ -232,17 +232,17 @@ moveAwayFromBuilding(This, BuildingLayer) ->
 
 needToMove(This) ->
         try
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), '$class'})):needToMove(get({get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP}), get({This, associatedAdvancedRTSGameLayer}), This),
-        case (((get({This, '$class'})):isTrackingWaypoint(This) orelse (get({This, sensorAction}) =:= get({'SensorActionFactory':getInstance(), 'EVADE'}))) orelse (((get({This, currentTargetLayerInterfaceP}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) andalso ((get({This, '$class'})):getCurrentTargetDistance(This) >= (get({This, longWeaponRange}) + (get({get({This, currentTargetLayerInterfaceP}), '$class'})):getHalfHeight(get({This, currentTargetLayerInterfaceP}))))))) of
+        (fun(Target_N70290) -> (erlang:get({Target_N70290, '$class'})):needToMove(Target_N70290, erlang:get({This, associatedAdvancedRTSGameLayer}), This) end)(erlang:get({erlang:get({This, associatedAdvancedRTSGameLayer}), waypointLogHelperP})),
+        case (((erlang:get({This, '$class'})):isTrackingWaypoint(This) orelse (erlang:get({This, sensorAction}) =:= erlang:get({'SensorActionFactory':getInstance(), 'EVADE'}))) orelse (((erlang:get({This, currentTargetLayerInterfaceP}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) andalso ((erlang:get({This, '$class'})):getCurrentTargetDistance(This) >= (erlang:get({This, longWeaponRange}) + (fun(Target_N70467) -> (erlang:get({Target_N70467, '$class'})):getHalfHeight(Target_N70467) end)(erlang:get({This, currentTargetLayerInterfaceP}))))))) of
             true ->
-            (get({get({This, repeatedToLong}), '$class'})):setStartTimeTNT(get({This, repeatedToLong})),
+            (fun(Target_N70499) -> (erlang:get({Target_N70499, '$class'})):setStartTimeTNT(Target_N70499) end)(erlang:get({This, repeatedToLong})),
             throw({'$return', true});
             false -> ok
         end,
-        case (get({get({This, repeatedToLong}), '$class'})):isTimeTNT(get({This, repeatedToLong})) of
+        case (fun(Target_N70533) -> (erlang:get({Target_N70533, '$class'})):isTimeTNT(Target_N70533) end)(erlang:get({This, repeatedToLong})) of
             true ->
-            Message = allbinary_java:string_concat(["Repeating too long: ", (get({This, '$class'})):getMovementLogicAsString(This)]),
-            'ForcedLogUtil':log(Message, get({This, associatedAdvancedRTSGameLayer}));
+            Message = allbinary_java:string_concat(["Repeating too long: ", (erlang:get({This, '$class'})):getMovementLogicAsString(This)]),
+            'ForcedLogUtil':log(Message, erlang:get({This, associatedAdvancedRTSGameLayer}));
             false -> ok
         end,
         false
@@ -250,90 +250,90 @@ needToMove(This) ->
 
 getMovementLogicAsString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "isTrackingWaypoint: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isTrackingWaypoint(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " sensorAction: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sensorAction}), name})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " getCurrentTargetLayerInterface: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70924) -> (get({Target_N70924, '$class'})):toString(Target_N70924, get({This, currentTargetLayerInterfaceP})) end)('StringUtil':getInstance())),
-        case (get({This, currentTargetLayerInterfaceP}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "isTrackingWaypoint: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isTrackingWaypoint(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " sensorAction: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sensorAction}), name})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " getCurrentTargetLayerInterface: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70924) -> (erlang:get({Target_N70924, '$class'})):toString(Target_N70924, erlang:get({This, currentTargetLayerInterfaceP})) end)('StringUtil':getInstance())),
+        case (erlang:get({This, currentTargetLayerInterfaceP}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, " Target Range: "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getCurrentTargetDistance(This)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " >= "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((get({This, longWeaponRange}) + (get({get({This, currentTargetLayerInterfaceP}), '$class'})):getHalfHeight(get({This, currentTargetLayerInterfaceP})))));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Target Range: "),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getCurrentTargetDistance(This)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " >= "),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((erlang:get({This, longWeaponRange}) + (fun(Target_N71128) -> (erlang:get({Target_N71128, '$class'})):getHalfHeight(Target_N71128) end)(erlang:get({This, currentTargetLayerInterfaceP})))));
             false -> ok
         end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 isMovingFromStopped(This) ->
-        get({This, movingFromStopped}).
+        erlang:get({This, movingFromStopped}).
 
 setMovingFromStopped(This, MovingFromStopped) when is_boolean(MovingFromStopped) ->
-        put({This, movingFromStopped}, MovingFromStopped);
+        erlang:put({This, movingFromStopped}, MovingFromStopped);
 setMovingFromStopped(This, Argument1) ->
     'WaypointBehaviorBase':setMovingFromStopped(This, Argument1).
 
 setWaypointPathsList(This, WaypointPathsList) ->
-        put({This, waypointPathsListP}, WaypointPathsList).
+        erlang:put({This, waypointPathsListP}, WaypointPathsList).
 
 getWaypointPathsList(This) ->
-        get({This, waypointPathsListP}).
+        erlang:get({This, waypointPathsListP}).
 
 isMoving(This) ->
-        get({This, moving}).
+        erlang:get({This, moving}).
 
 setMoving(This, Moving) when is_boolean(Moving) ->
-        put({This, moving}, Moving);
+        erlang:put({This, moving}, Moving);
 setMoving(This, Argument1) ->
     'WaypointBehaviorBase':setMoving(This, Argument1).
 
 isTrackingWaypoint(This) ->
-        get({This, trackingWaypoint}).
+        erlang:get({This, trackingWaypoint}).
 
 getPossibleTargetList(This) ->
-        get({This, possibleTargetList}).
+        erlang:get({This, possibleTargetList}).
 
 setLastPathGeographicMapCellPosition(This, LastPathGeographicMapCellPosition) ->
-        put({This, lastPathGeographicMapCellPosition}, LastPathGeographicMapCellPosition).
+        erlang:put({This, lastPathGeographicMapCellPosition}, LastPathGeographicMapCellPosition).
 
 getLastPathGeographicMapCellPosition(This) ->
-        get({This, lastPathGeographicMapCellPosition}).
+        erlang:get({This, lastPathGeographicMapCellPosition}).
 
 setCurrentPathGeographicMapCellPosition(This, CurrentPathGeographicMapCellPosition) ->
-        put({This, currentPathGeographicMapCellPosition}, CurrentPathGeographicMapCellPosition).
+        erlang:put({This, currentPathGeographicMapCellPosition}, CurrentPathGeographicMapCellPosition).
 
 getCurrentPathGeographicMapCellPosition(This) ->
-        get({This, currentPathGeographicMapCellPosition}).
+        erlang:get({This, currentPathGeographicMapCellPosition}).
 
 setSensorAction(This, SensorAction) ->
-        put({This, sensorAction}, SensorAction).
+        erlang:put({This, sensorAction}, SensorAction).
 
 getSensorAction(This) ->
-        get({This, sensorAction}).
+        erlang:get({This, sensorAction}).
 
 setCurrentTargetLayerInterface(This, CurrentTargetLayerInterface) ->
-        put({This, currentTargetLayerInterfaceP}, CurrentTargetLayerInterface).
+        erlang:put({This, currentTargetLayerInterfaceP}, CurrentTargetLayerInterface).
 
 getCurrentTargetLayerInterface(This) ->
-        get({This, currentTargetLayerInterfaceP}).
+        erlang:get({This, currentTargetLayerInterfaceP}).
 
 setCurrentTargetDistance(This, CurrentTargetDistance) when is_integer(CurrentTargetDistance) ->
-        put({This, currentTargetDistance}, CurrentTargetDistance);
+        erlang:put({This, currentTargetDistance}, CurrentTargetDistance);
 setCurrentTargetDistance(This, Argument1) ->
     'WaypointBehaviorBase':setCurrentTargetDistance(This, Argument1).
 
 getCurrentTargetDistance(This) ->
-        get({This, currentTargetDistance}).
+        erlang:get({This, currentTargetDistance}).
 
 getCompleteTimeDelayHelper(This) ->
-        get({This, completeTimeDelayHelper}).
+        erlang:get({This, completeTimeDelayHelper}).
 
 getCurrentGeographicMapCellHistory(This) ->
-        get({This, currentGeographicMapCellHistoryP}).
+        erlang:get({This, currentGeographicMapCellHistoryP}).
 
 setTrackingWaypoint(This, TrackingWaypoint) when is_boolean(TrackingWaypoint) ->
-        put({This, trackingWaypoint}, TrackingWaypoint);
+        erlang:put({This, trackingWaypoint}, TrackingWaypoint);
 setTrackingWaypoint(This, Argument1) ->
     'WaypointBehaviorBase':setTrackingWaypoint(This, Argument1).
 

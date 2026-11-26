@@ -27,7 +27,7 @@
     apply('BasicGameResources', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -35,17 +35,17 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('Unit1DecalGameResources', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('Unit1DecalGameResources', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('Unit1DecalGameResources', instance), 'Unit1DecalGameResources':new());
+            erlang:put(allbinary_java:static_key('Unit1DecalGameResources', instance), 'Unit1DecalGameResources':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('Unit1DecalGameResources', instance)).
+        erlang:get(allbinary_java:static_key('Unit1DecalGameResources', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -72,7 +72,7 @@ getString(This) ->
         try
         case 'AndroidUtil':isAndroid() of
             true ->
-            throw({'$return', (fun(Target_N66527) -> (get({Target_N66527, '$class'})):getStringForFeature(Target_N66527, get({'GraphicsFeatureFactory':getInstance(), 'SPRITE_QUARTER_ROTATION_GRAPHICS'})) end)('GameGraphicsResourceUtil':getInstance())});
+            throw({'$return', (fun(Target_N66527) -> (erlang:get({Target_N66527, '$class'})):getStringForFeature(Target_N66527, erlang:get({'GraphicsFeatureFactory':getInstance(), 'SPRITE_QUARTER_ROTATION_GRAPHICS'})) end)('GameGraphicsResourceUtil':getInstance())});
             false ->
             throw({'$return', 'BasicGameResources':getString(This)})
         end

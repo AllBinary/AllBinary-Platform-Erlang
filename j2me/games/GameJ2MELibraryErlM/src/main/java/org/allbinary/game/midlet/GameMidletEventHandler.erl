@@ -25,7 +25,7 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, gameKeyEventHandler}, 'GameMidletEventHandler':new()),
+    erlang:put({?MODULE, gameKeyEventHandler}, 'GameMidletEventHandler':new()),
     ok.
 
 init_fields(This) ->
@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,10 +45,10 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('GameMidletEventHandler', gameKeyEventHandler)).
+        erlang:get(allbinary_java:static_key('GameMidletEventHandler', gameKeyEventHandler)).
 
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         GameMidletEventListener = EventListenerInterface,
-        (get({GameMidletEventListener, '$class'})):onGameEnd(GameMidletEventListener, EventObject).
+        (erlang:get({GameMidletEventListener, '$class'})):onGameEnd(GameMidletEventListener, EventObject).
 

@@ -12,7 +12,7 @@
     apply('AndroidAPI9KeyFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance12}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance12}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -20,37 +20,37 @@ init_fields(This) ->
 
 
 getAPI12Instance() ->
-        case (get(allbinary_java:static_key('AndroidAPI12KeyFactory', instance12)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('AndroidAPI12KeyFactory', instance12)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('AndroidAPI12KeyFactory', instance12), 'AndroidAPI12KeyFactory':new());
+            erlang:put(allbinary_java:static_key('AndroidAPI12KeyFactory', instance12), 'AndroidAPI12KeyFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('AndroidAPI12KeyFactory', instance12)).
+        erlang:get(allbinary_java:static_key('AndroidAPI12KeyFactory', instance12)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'AndroidAPI9KeyFactory':'$init'(This),
     init_fields(This),
-        put({This, 'KEYCODE_BUTTON_1'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_1')), "BUTTON 1")),
-        put({This, 'KEYCODE_BUTTON_10'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_10')), "BUTTON 10")),
-        put({This, 'KEYCODE_BUTTON_11'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_11')), "BUTTON 11")),
-        put({This, 'KEYCODE_BUTTON_12'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_12')), "BUTTON 12")),
-        put({This, 'KEYCODE_BUTTON_13'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_13')), "BUTTON 13")),
-        put({This, 'KEYCODE_BUTTON_14'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_14')), "BUTTON 14")),
-        put({This, 'KEYCODE_BUTTON_15'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_15')), "BUTTON 15")),
-        put({This, 'KEYCODE_BUTTON_16'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_16')), "BUTTON 16")),
-        put({This, 'KEYCODE_BUTTON_2'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_2')), "BUTTON 2")),
-        put({This, 'KEYCODE_BUTTON_3'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_3')), "BUTTON 3")),
-        put({This, 'KEYCODE_BUTTON_4'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_4')), "BUTTON 4")),
-        put({This, 'KEYCODE_BUTTON_5'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_5')), "BUTTON 5")),
-        put({This, 'KEYCODE_BUTTON_6'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_6')), "BUTTON 6")),
-        put({This, 'KEYCODE_BUTTON_7'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_7')), "BUTTON 7")),
-        put({This, 'KEYCODE_BUTTON_8'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_8')), "BUTTON 8")),
-        put({This, 'KEYCODE_BUTTON_9'}, 'AndroidGameKey':new(get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_9')), "BUTTON 9")).
+        erlang:put({This, 'KEYCODE_BUTTON_1'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_1')), "BUTTON 1")),
+        erlang:put({This, 'KEYCODE_BUTTON_10'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_10')), "BUTTON 10")),
+        erlang:put({This, 'KEYCODE_BUTTON_11'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_11')), "BUTTON 11")),
+        erlang:put({This, 'KEYCODE_BUTTON_12'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_12')), "BUTTON 12")),
+        erlang:put({This, 'KEYCODE_BUTTON_13'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_13')), "BUTTON 13")),
+        erlang:put({This, 'KEYCODE_BUTTON_14'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_14')), "BUTTON 14")),
+        erlang:put({This, 'KEYCODE_BUTTON_15'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_15')), "BUTTON 15")),
+        erlang:put({This, 'KEYCODE_BUTTON_16'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_16')), "BUTTON 16")),
+        erlang:put({This, 'KEYCODE_BUTTON_2'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_2')), "BUTTON 2")),
+        erlang:put({This, 'KEYCODE_BUTTON_3'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_3')), "BUTTON 3")),
+        erlang:put({This, 'KEYCODE_BUTTON_4'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_4')), "BUTTON 4")),
+        erlang:put({This, 'KEYCODE_BUTTON_5'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_5')), "BUTTON 5")),
+        erlang:put({This, 'KEYCODE_BUTTON_6'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_6')), "BUTTON 6")),
+        erlang:put({This, 'KEYCODE_BUTTON_7'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_7')), "BUTTON 7")),
+        erlang:put({This, 'KEYCODE_BUTTON_8'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_8')), "BUTTON 8")),
+        erlang:put({This, 'KEYCODE_BUTTON_9'}, 'AndroidGameKey':new(erlang:get(allbinary_java:static_key('KeyEvent', 'KEYCODE_BUTTON_9')), "BUTTON 9")).
 

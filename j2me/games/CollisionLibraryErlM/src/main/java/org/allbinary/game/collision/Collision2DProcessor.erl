@@ -16,7 +16,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -27,7 +27,7 @@ new() ->
 
 isCollision(This, MyLayer, MyLayer2) ->
         try
-        case (((((get({MyLayer2, '$class'})):getXP(MyLayer2) >= (get({MyLayer, '$class'})):getX2(MyLayer)) orelse ((get({MyLayer2, '$class'})):getYP(MyLayer2) >= (get({MyLayer, '$class'})):getY2(MyLayer))) orelse ((get({MyLayer2, '$class'})):getX2(MyLayer2) =< (get({MyLayer, '$class'})):getXP(MyLayer))) orelse ((get({MyLayer2, '$class'})):getY2(MyLayer2) =< (get({MyLayer, '$class'})):getYP(MyLayer))) of
+        case (((((erlang:get({MyLayer2, '$class'})):getXP(MyLayer2) >= (erlang:get({MyLayer, '$class'})):getX2(MyLayer)) orelse ((erlang:get({MyLayer2, '$class'})):getYP(MyLayer2) >= (erlang:get({MyLayer, '$class'})):getY2(MyLayer))) orelse ((erlang:get({MyLayer2, '$class'})):getX2(MyLayer2) =< (erlang:get({MyLayer, '$class'})):getXP(MyLayer))) orelse ((erlang:get({MyLayer2, '$class'})):getY2(MyLayer2) =< (erlang:get({MyLayer, '$class'})):getYP(MyLayer))) of
             true ->
             throw({'$return', false});
             false ->

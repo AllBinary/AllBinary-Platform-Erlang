@@ -23,17 +23,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LayerCoveringCellPositionsUtil':new()),
+    erlang:put({?MODULE, instance}, 'LayerCoveringCellPositionsUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, cellPositionsUtil}, 'CellPositionsUtil':getInstance()),
+    erlang:put({This, cellPositionsUtil}, 'CellPositionsUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,27 +42,27 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LayerCoveringCellPositionsUtil', instance)).
+        erlang:get(allbinary_java:static_key('LayerCoveringCellPositionsUtil', instance)).
 
 % throws Exception
 getAllXY(This, GeographicMapInterface, LayerInterface, X, Y, ReusableList) when is_integer(X), is_integer(Y) ->
-        TopLeftGeographicMapCellPosition = (get({GeographicMapInterface, '$class'})):getCellPositionAtXY(GeographicMapInterface, X, Y),
-        (get({This, '$class'})):getAll(This, GeographicMapInterface, TopLeftGeographicMapCellPosition, LayerInterface, ReusableList).
+        TopLeftGeographicMapCellPosition = (erlang:get({GeographicMapInterface, '$class'})):getCellPositionAtXY(GeographicMapInterface, X, Y),
+        (erlang:get({This, '$class'})):getAll(This, GeographicMapInterface, TopLeftGeographicMapCellPosition, LayerInterface, ReusableList).
 
 % throws Exception
 getAll(This, GeographicMapInterface, TopLeftGeographicMapCellPosition, LayerInterface, ReusableList) ->
-        (get({ReusableList, '$class'})):clear(ReusableList),
-        put({local, columns}, ((get({LayerInterface, '$class'})):getWidth(LayerInterface) / (fun(Target_N66267) -> (get({Target_N66267, '$class'})):getCellWidth(Target_N66267) end)((get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)))),
-        put({local, rows}, ((get({LayerInterface, '$class'})):getHeight(LayerInterface) / (fun(Target_N66335) -> (get({Target_N66335, '$class'})):getCellHeight(Target_N66335) end)((get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)))),
-        case (get({local, columns}) =:= 0) of
+        (erlang:get({ReusableList, '$class'})):clear(ReusableList),
+        erlang:put({local, ?MODULE, 'N66208', columns}, allbinary_java:divide((erlang:get({LayerInterface, '$class'})):getWidth(LayerInterface), (fun(Target_N66267) -> (erlang:get({Target_N66267, '$class'})):getCellWidth(Target_N66267) end)((erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)))),
+        erlang:put({local, ?MODULE, 'N66208', rows}, allbinary_java:divide((erlang:get({LayerInterface, '$class'})):getHeight(LayerInterface), (fun(Target_N66335) -> (erlang:get({Target_N66335, '$class'})):getCellHeight(Target_N66335) end)((erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)))),
+        case (erlang:get({local, ?MODULE, 'N66208', columns}) =:= 0) of
             true ->
-            put({local, columns}, 1);
+            erlang:put({local, ?MODULE, 'N66208', columns}, 1);
             false -> ok
         end,
-        case (get({local, rows}) =:= 0) of
+        case (erlang:get({local, ?MODULE, 'N66208', rows}) =:= 0) of
             true ->
-            put({local, rows}, 1);
+            erlang:put({local, ?MODULE, 'N66208', rows}, 1);
             false -> ok
         end,
-        (get({get({This, cellPositionsUtil}), '$class'})):getAll(get({This, cellPositionsUtil}), GeographicMapInterface, TopLeftGeographicMapCellPosition, get({local, columns}), get({local, rows}), ReusableList).
+        (fun(Target_N66463) -> (erlang:get({Target_N66463, '$class'})):getAll(Target_N66463, GeographicMapInterface, TopLeftGeographicMapCellPosition, erlang:get({local, ?MODULE, 'N66208', columns}), erlang:get({local, ?MODULE, 'N66208', rows}), ReusableList) end)(erlang:get({This, cellPositionsUtil})).
 

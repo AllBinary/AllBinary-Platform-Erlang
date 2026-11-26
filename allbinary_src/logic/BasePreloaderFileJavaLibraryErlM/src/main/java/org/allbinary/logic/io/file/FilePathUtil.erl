@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -35,17 +35,17 @@ new() ->
         ok.
 
 adjust(Path) when (is_list(Path) orelse Path =:= undefined) ->
-        put({local, path}, Path),
+        erlang:put({local, ?MODULE, 'N65679', path}, Path),
         try
         AbPathData = 'AbPathData':getInstance(),
         StringValidationUtil = 'StringValidationUtil':getInstance(),
         FilePathData = 'FilePathData':getInstance(),
-        case (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({local, path})) of
+        case (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, erlang:get({local, ?MODULE, 'N65679', path})) of
             true ->
-            throw({'$return', get({FilePathData, 'PATH_START'})});
+            throw({'$return', erlang:get({FilePathData, 'PATH_START'})});
             false -> ok
         end,
-        put({local, path}, (get({get({local, path}), '$class'})):replace(get({local, path}), get({AbPathData, 'SEPARATORCHAR'}), get({FilePathData, 'SEPARATORCHAR'}))),
-        get({local, path})
+        erlang:put({local, ?MODULE, 'N65679', path}, (fun(Target_N65914) -> (erlang:get({Target_N65914, '$class'})):replace(Target_N65914, erlang:get({AbPathData, 'SEPARATORCHAR'}), erlang:get({FilePathData, 'SEPARATORCHAR'})) end)(erlang:get({local, ?MODULE, 'N65679', path}))),
+        erlang:get({local, ?MODULE, 'N65679', path})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

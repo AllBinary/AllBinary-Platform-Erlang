@@ -26,7 +26,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'Directory':new()),
+    erlang:put({?MODULE, instance}, 'Directory':new()),
     ok.
 
 init_fields(This) ->
@@ -34,12 +34,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('Directory', instance)).
+        erlang:get(allbinary_java:static_key('Directory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,11 +50,11 @@ new() ->
 create(This, Directory) when (is_list(Directory) orelse Directory =:= undefined) ->
         try
         try
-            DirectoryFile = (fun(Target_N66186) -> (get({Target_N66186, '$class'})):getInstance(Target_N66186, Directory) end)('FileFactory':getInstance()),
-            case (not (get({DirectoryFile, '$class'})):isDirectory(DirectoryFile)) of
+            DirectoryFile = (fun(Target_N66186) -> (erlang:get({Target_N66186, '$class'})):getInstance(Target_N66186, Directory) end)('FileFactory':getInstance()),
+            case (not (erlang:get({DirectoryFile, '$class'})):isDirectory(DirectoryFile)) of
                 true ->
                 'PreLogUtil':put(allbinary_java:string_concat(["Creating Directories: ", Directory]), This, "create"),
-                case (not (get({DirectoryFile, '$class'})):mkdirs(DirectoryFile)) of
+                case (not (erlang:get({DirectoryFile, '$class'})):mkdirs(DirectoryFile)) of
                     true ->
                     throw({'$return', false});
                     false -> ok
@@ -68,18 +68,18 @@ create(This, Directory) when (is_list(Directory) orelse Directory =:= undefined)
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 create(This, DirectoryAbPath) ->
-        (get({This, '$class'})):create(This, (get({DirectoryAbPath, '$class'})):toFileSystemString(DirectoryAbPath)).
+        (erlang:get({This, '$class'})):create(This, (erlang:get({DirectoryAbPath, '$class'})):toFileSystemString(DirectoryAbPath)).
 
 % throws Exception
 remove(This, ExistingDirectory) when (is_list(ExistingDirectory) orelse ExistingDirectory =:= undefined) ->
-        ExistingDirectoryFile = (fun(Target_N66552) -> (get({Target_N66552, '$class'})):getInstance(Target_N66552, ExistingDirectory) end)('FileFactory':getInstance()),
-        case (get({ExistingDirectoryFile, '$class'})):isDirectory(ExistingDirectoryFile) of
+        ExistingDirectoryFile = (fun(Target_N66552) -> (erlang:get({Target_N66552, '$class'})):getInstance(Target_N66552, ExistingDirectory) end)('FileFactory':getInstance()),
+        case (erlang:get({ExistingDirectoryFile, '$class'})):isDirectory(ExistingDirectoryFile) of
             true ->
-            case (array:size((get({ExistingDirectoryFile, '$class'})):list(ExistingDirectoryFile)) > 0) of
+            case (array:size((erlang:get({ExistingDirectoryFile, '$class'})):list(ExistingDirectoryFile)) > 0) of
                 true ->
                 erlang:error({'Exception', allbinary_java:string_concat([allbinary_java:string_concat(["Did not remove category: ", ExistingDirectory]), " because files exist"])});
                 false ->
-                case (get({ExistingDirectoryFile, '$class'})):delete(ExistingDirectoryFile) of
+                case (erlang:get({ExistingDirectoryFile, '$class'})):delete(ExistingDirectoryFile) of
                 true ->
                 'PreLogUtil':put(allbinary_java:string_concat(["Successfully Removed: ", ExistingDirectory]), "Directory", "remove");
                 false -> ok
@@ -90,17 +90,17 @@ remove(This, ExistingDirectory) when (is_list(ExistingDirectory) orelse Existing
         end;
 % throws Exception
 remove(This, ExistingDirectoryAbPath) ->
-        (get({This, '$class'})):remove(This, (get({ExistingDirectoryAbPath, '$class'})):toFileSystemString(ExistingDirectoryAbPath)).
+        (erlang:get({This, '$class'})):remove(This, (erlang:get({ExistingDirectoryAbPath, '$class'})):toFileSystemString(ExistingDirectoryAbPath)).
 
 
 
 search(This, File, IsRecursiveSearch) when is_boolean(IsRecursiveSearch) ->
         try
         FileList = 'BasicArrayListD':new(),
-        put({local, recursiveFileList}, undefined),
-        case (get({File, '$class'})):isDirectory(File) of
+        erlang:put({local, ?MODULE, 'N67817', recursiveFileList}, undefined),
+        case (erlang:get({File, '$class'})):isDirectory(File) of
             true ->
-            FileArray = (get({File, '$class'})):listFiles(File),
+            FileArray = (erlang:get({File, '$class'})):listFiles(File),
             case (FileArray =:= undefined) of
                 true ->
                 throw({'$return', FileList});
@@ -113,11 +113,11 @@ search(This, File, IsRecursiveSearch) when is_boolean(IsRecursiveSearch) ->
                 false -> ok
             end,
             lists:foreach(fun(Index) ->
-                (get({FileList, '$class'})):add(FileList, array:get(Index, Files)),
+                (erlang:get({FileList, '$class'})):add(FileList, array:get(Index, Files)),
                 case IsRecursiveSearch of
                     true ->
-                    put({local, recursiveFileList}, (get({This, '$class'})):search(This, array:get(Index, Files), IsRecursiveSearch)),
-                    (get({FileList, '$class'})):addAllList(FileList, get({local, recursiveFileList}));
+                    erlang:put({local, ?MODULE, 'N67817', recursiveFileList}, (erlang:get({This, '$class'})):search(This, array:get(Index, Files), IsRecursiveSearch)),
+                    (erlang:get({FileList, '$class'})):addAllList(FileList, erlang:get({local, ?MODULE, 'N67817', recursiveFileList}));
                     false -> ok
                 end
             end, lists:seq(0, array:size(Files) - 1));
@@ -126,19 +126,19 @@ search(This, File, IsRecursiveSearch) when is_boolean(IsRecursiveSearch) ->
         FileList
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 search(This, SearchValue, File) when (is_list(SearchValue) orelse SearchValue =:= undefined) ->
-        (get({This, '$class'})):search(This, SearchValue, File, false);
+        (erlang:get({This, '$class'})):search(This, SearchValue, File, false);
 search(This, Level, File) when is_integer(Level) ->
-        (get({This, '$class'})):search(This, Level, File, false);
+        (erlang:get({This, '$class'})):search(This, Level, File, false);
 search(This, FileFilter, File) ->
-        (get({This, '$class'})):search(This, FileFilter, File, false).
+        (erlang:get({This, '$class'})):search(This, FileFilter, File, false).
 
 search(This, SearchValue, File, IsRecursiveSearch) when (is_list(SearchValue) orelse SearchValue =:= undefined), is_boolean(IsRecursiveSearch) ->
         try
         FileList = 'BasicArrayListD':new(),
-        put({local, recursiveFileList}, undefined),
-        case (get({File, '$class'})):isDirectory(File) of
+        erlang:put({local, ?MODULE, 'N68562', recursiveFileList}, undefined),
+        case (erlang:get({File, '$class'})):isDirectory(File) of
             true ->
-            FileArray = (get({File, '$class'})):listFiles(File),
+            FileArray = (erlang:get({File, '$class'})):listFiles(File),
             case (FileArray =:= undefined) of
                 true ->
                 throw({'$return', FileList});
@@ -151,15 +151,15 @@ search(This, SearchValue, File, IsRecursiveSearch) when (is_list(SearchValue) or
                 false -> ok
             end,
             lists:foreach(fun(Index) ->
-                case ((fun(Target_N68881) -> (get({Target_N68881, '$class'})):indexOf(Target_N68881, SearchValue) end)((fun(Target_N68888) -> (get({Target_N68888, '$class'})):getPath(Target_N68888) end)(array:get(Index, Files))) >= 0) of
+                case ((fun(Target_N68881) -> (erlang:get({Target_N68881, '$class'})):indexOf(Target_N68881, SearchValue) end)((fun(Target_N68888) -> (erlang:get({Target_N68888, '$class'})):getPath(Target_N68888) end)(array:get(Index, Files))) >= 0) of
                     true ->
-                    (get({FileList, '$class'})):add(FileList, array:get(Index, Files));
+                    (erlang:get({FileList, '$class'})):add(FileList, array:get(Index, Files));
                     false -> ok
                 end,
                 case IsRecursiveSearch of
                     true ->
-                    put({local, recursiveFileList}, (get({This, '$class'})):search(This, SearchValue, array:get(Index, Files), IsRecursiveSearch)),
-                    (get({FileList, '$class'})):addAllList(FileList, get({local, recursiveFileList}));
+                    erlang:put({local, ?MODULE, 'N68562', recursiveFileList}, (erlang:get({This, '$class'})):search(This, SearchValue, array:get(Index, Files), IsRecursiveSearch)),
+                    (erlang:get({FileList, '$class'})):addAllList(FileList, erlang:get({local, ?MODULE, 'N68562', recursiveFileList}));
                     false -> ok
                 end
             end, lists:seq(0, array:size(Files) - 1));
@@ -170,10 +170,10 @@ search(This, SearchValue, File, IsRecursiveSearch) when (is_list(SearchValue) or
 search(This, Level, File, IsRecursiveSearch) when is_integer(Level), is_boolean(IsRecursiveSearch) ->
         try
         FileList = 'BasicArrayListD':new(),
-        put({local, recursiveFileList}, undefined),
-        case (get({File, '$class'})):isDirectory(File) of
+        erlang:put({local, ?MODULE, 'N69402', recursiveFileList}, undefined),
+        case (erlang:get({File, '$class'})):isDirectory(File) of
             true ->
-            FileArray = (get({File, '$class'})):listFiles(File),
+            FileArray = (erlang:get({File, '$class'})):listFiles(File),
             case (FileArray =:= undefined) of
                 true ->
                 throw({'$return', FileList});
@@ -186,14 +186,14 @@ search(This, Level, File, IsRecursiveSearch) when is_integer(Level), is_boolean(
                 false -> ok
             end,
             lists:foreach(fun(Index) ->
-                (get({FileList, '$class'})):add(FileList, array:get(Index, Files)),
+                (erlang:get({FileList, '$class'})):add(FileList, array:get(Index, Files)),
                 case (Level =< 0) of
                     true ->
                     throw({'$return', FileList});
                     false -> ok
                 end,
-                put({local, recursiveFileList}, (get({This, '$class'})):search(This, (Level - 1), array:get(Index, Files), IsRecursiveSearch)),
-                (get({FileList, '$class'})):addAllList(FileList, get({local, recursiveFileList}))
+                erlang:put({local, ?MODULE, 'N69402', recursiveFileList}, (erlang:get({This, '$class'})):search(This, (Level - 1), array:get(Index, Files), IsRecursiveSearch)),
+                (erlang:get({FileList, '$class'})):addAllList(FileList, erlang:get({local, ?MODULE, 'N69402', recursiveFileList}))
             end, lists:seq(0, array:size(Files) - 1));
             false -> ok
         end,
@@ -202,10 +202,10 @@ search(This, Level, File, IsRecursiveSearch) when is_integer(Level), is_boolean(
 search(This, FileFilter, File, IsRecursiveSearch) when is_boolean(IsRecursiveSearch) ->
         try
         FileList = 'BasicArrayListD':new(),
-        put({local, recursiveFileList}, undefined),
-        case (get({File, '$class'})):isDirectory(File) of
+        erlang:put({local, ?MODULE, 'N67019', recursiveFileList}, undefined),
+        case (erlang:get({File, '$class'})):isDirectory(File) of
             true ->
-            FileArray = (get({File, '$class'})):listFilesFileFilter(File, FileFilter),
+            FileArray = (erlang:get({File, '$class'})):listFilesFileFilter(File, FileFilter),
             case (FileArray =:= undefined) of
                 true ->
                 throw({'$return', FileList});
@@ -219,11 +219,11 @@ search(This, FileFilter, File, IsRecursiveSearch) when is_boolean(IsRecursiveSea
             end,
             Size = array:size(Files),
             lists:foreach(fun(Index) ->
-                (get({FileList, '$class'})):add(FileList, array:get(Index, Files)),
+                (erlang:get({FileList, '$class'})):add(FileList, array:get(Index, Files)),
                 case IsRecursiveSearch of
                     true ->
-                    put({local, recursiveFileList}, (get({This, '$class'})):search(This, FileFilter, array:get(Index, Files), IsRecursiveSearch)),
-                    (get({FileList, '$class'})):addAllList(FileList, get({local, recursiveFileList}));
+                    erlang:put({local, ?MODULE, 'N67019', recursiveFileList}, (erlang:get({This, '$class'})):search(This, FileFilter, array:get(Index, Files), IsRecursiveSearch)),
+                    (erlang:get({FileList, '$class'})):addAllList(FileList, erlang:get({local, ?MODULE, 'N67019', recursiveFileList}));
                     false -> ok
                 end
             end, lists:seq(0, Size - 1));
@@ -233,7 +233,7 @@ search(This, FileFilter, File, IsRecursiveSearch) when is_boolean(IsRecursiveSea
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 search(This, File) ->
-        (get({This, '$class'})):search(This, File, false).
+        (erlang:get({This, '$class'})):search(This, File, false).
 
 
 

@@ -20,15 +20,15 @@
     apply('Graphics', Function, Arguments).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, gl}, get(allbinary_java:static_key('NullGL10', 'NULL_GL10'))),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, gl}, erlang:get(allbinary_java:static_key('NullGL10', 'NULL_GL10'))),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -58,7 +58,7 @@ setCameraMode(This) ->
         ok.
 
 getGl10(This) ->
-        get({This, gl}).
+        erlang:get({This, gl}).
 
 setFontDebug(This, Font, FontDebug) ->
         erlang:error({'RuntimeException'}).

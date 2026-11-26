@@ -35,21 +35,21 @@
 -allbinary_implements(['PathGeneratorInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        'PreLogUtil':put("Using Static Path Finding", This, get({'CommonStrings':getInstance(), 'CONSTRUCTOR'})).
+        'PreLogUtil':put("Using Static Path Finding", This, erlang:get({'CommonStrings':getInstance(), 'CONSTRUCTOR'})).
 
 % throws Exception
 init(This, GeographicMapInterface, TotalPaths) when is_integer(TotalPaths) ->
@@ -58,13 +58,13 @@ init(This, GeographicMapInterface, TotalPaths) when is_integer(TotalPaths) ->
 % throws Exception
 getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(This, GeographicMapCellPositionFactory, PathList) ->
         List = 'BasicArrayListD':new(),
-        Size = (get({PathList, '$class'})):size(PathList),
-        put({local, basicGeographicMapCellPosition}, undefined),
-        put({local, geographicMapCellPosition}, undefined),
+        Size = (erlang:get({PathList, '$class'})):size(PathList),
+        erlang:put({local, ?MODULE, 'N66348', basicGeographicMapCellPosition}, undefined),
+        erlang:put({local, ?MODULE, 'N66348', geographicMapCellPosition}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, basicGeographicMapCellPosition}, (get({PathList, '$class'})):get(PathList, Index)),
-            put({local, geographicMapCellPosition}, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (get({get({local, basicGeographicMapCellPosition}), '$class'})):getColumn(get({local, basicGeographicMapCellPosition})), (get({get({local, basicGeographicMapCellPosition}), '$class'})):getRow(get({local, basicGeographicMapCellPosition})))),
-            (get({List, '$class'})):add(List, get({local, geographicMapCellPosition}))
+            erlang:put({local, ?MODULE, 'N66348', basicGeographicMapCellPosition}, (erlang:get({PathList, '$class'})):get(PathList, Index)),
+            erlang:put({local, ?MODULE, 'N66348', geographicMapCellPosition}, (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (fun(Target_N66598) -> (erlang:get({Target_N66598, '$class'})):getColumn(Target_N66598) end)(erlang:get({local, ?MODULE, 'N66348', basicGeographicMapCellPosition})), (fun(Target_N66614) -> (erlang:get({Target_N66614, '$class'})):getRow(Target_N66614) end)(erlang:get({local, ?MODULE, 'N66348', basicGeographicMapCellPosition})))),
+            (erlang:get({List, '$class'})):add(List, erlang:get({local, ?MODULE, 'N66348', geographicMapCellPosition}))
         end, lists:seq(0, Size - 1)),
         List.
 
@@ -74,29 +74,29 @@ createList(This, GeographicMapInterface, GeographicMapCellHistory, PathFindingIn
         CommonStrings = 'CommonStrings':getInstance(),
         try
             PathCacheFactory = 'PathCacheFactory':getInstance(),
-            MapIdInteger = (fun(Target_N66965) -> (get({Target_N66965, '$class'})):getDataId(Target_N66965) end)((get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)),
-            put({local, list}, (get({PathCacheFactory, '$class'})):getOrCreate(PathCacheFactory, MapIdInteger)),
-            case (get({local, list}) =:= (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))) of
+            MapIdInteger = (fun(Target_N66965) -> (erlang:get({Target_N66965, '$class'})):getDataId(Target_N66965) end)((erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)),
+            erlang:put({local, ?MODULE, 'N66831', list}, (erlang:get({PathCacheFactory, '$class'})):getOrCreate(PathCacheFactory, MapIdInteger)),
+            case (erlang:get({local, ?MODULE, 'N66831', list}) =:= (fun(Target_N67074) -> (erlang:get({Target_N67074, '$class'})):getImmutableInstance(Target_N67074) end)(erlang:get({This, basicArrayListUtil}))) of
                 true ->
-                put({local, list}, 'BasicArrayListD':new()),
+                erlang:put({local, ?MODULE, 'N66831', list}, 'BasicArrayListD':new()),
                 SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
-                GeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-                Id = (get({'PathData':getInstance(), 'OFFSET'}) + (get({MapIdInteger, '$class'})):intValue(MapIdInteger)),
-                BasicList = (get({PathCacheFactory, '$class'})):getOrCreate(PathCacheFactory, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, Id)),
-                Size = (get({BasicList, '$class'})):size(BasicList),
-                put({local, pathList}, undefined),
+                GeographicMapCellPositionFactory = (erlang:get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
+                Id = (erlang:get({'PathData':getInstance(), 'OFFSET'}) + (erlang:get({MapIdInteger, '$class'})):intValue(MapIdInteger)),
+                BasicList = (erlang:get({PathCacheFactory, '$class'})):getOrCreate(PathCacheFactory, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, Id)),
+                Size = (erlang:get({BasicList, '$class'})):size(BasicList),
+                erlang:put({local, ?MODULE, 'N66831', pathList}, undefined),
                 lists:foreach(fun(Index) ->
-                    put({local, pathList}, (get({This, '$class'})):getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(This, GeographicMapCellPositionFactory, (get({BasicList, '$class'})):get(BasicList, Index))),
-                    (get({get({local, list}), '$class'})):add(get({local, list}), get({local, pathList}))
+                    erlang:put({local, ?MODULE, 'N66831', pathList}, (erlang:get({This, '$class'})):getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(This, GeographicMapCellPositionFactory, (erlang:get({BasicList, '$class'})):get(BasicList, Index))),
+                    (fun(Target_N67545) -> (erlang:get({Target_N67545, '$class'})):add(Target_N67545, erlang:get({local, ?MODULE, 'N66831', pathList})) end)(erlang:get({local, ?MODULE, 'N66831', list}))
                 end, lists:seq(0, Size - 1)),
-                (get({PathCacheFactory, '$class'})):add(PathCacheFactory, MapIdInteger, get({local, list})),
-                (get({PathCacheFactory, '$class'})):remove(PathCacheFactory, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, Id));
+                (erlang:get({PathCacheFactory, '$class'})):add(PathCacheFactory, MapIdInteger, erlang:get({local, ?MODULE, 'N66831', list})),
+                (erlang:get({PathCacheFactory, '$class'})):remove(PathCacheFactory, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, Id));
                 false -> ok
             end,
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67754) -> (get({Target_N67754, '$class'})):toString(Target_N67754) end)((fun(Target_N67761) -> (get({Target_N67761, '$class'})):append(Target_N67761, (fun(Target_N67797) -> (get({Target_N67797, '$class'})):toString(Target_N67797, get({local, list})) end)('StringUtil':getInstance())) end)((fun(Target_N67768) -> (get({Target_N67768, '$class'})):append(Target_N67768, "Using Cached Path(s): ") end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'})),
-            throw({'$return', get({local, list})})
+            (fun(Target_N67734) -> (erlang:get({Target_N67734, '$class'})):putF(Target_N67734, (fun(Target_N67754) -> (erlang:get({Target_N67754, '$class'})):toString(Target_N67754) end)((fun(Target_N67761) -> (erlang:get({Target_N67761, '$class'})):append(Target_N67761, (fun(Target_N67797) -> (erlang:get({Target_N67797, '$class'})):toString(Target_N67797, erlang:get({local, ?MODULE, 'N66831', list})) end)('StringUtil':getInstance())) end)((fun(Target_N67768) -> (erlang:get({Target_N67768, '$class'})):append(Target_N67768, "Using Cached Path(s): ") end)('StringMaker':new()))), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil})),
+            throw({'$return', erlang:get({local, ?MODULE, 'N66831', list})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E),
+            (fun(Target_N67884) -> (erlang:get({Target_N67884, '$class'})):put(Target_N67884, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil})),
             throw({'$return', 'BasicArrayListD':new()})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

@@ -26,19 +26,19 @@
     apply('AbSqlBasic', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, tableName, undefined),
-    put({This, 'METHOD_CREATED_TABLE'}, "createTable()"),
-    put({This, 'METHOD_DROP_TABLE'}, "dropTable()"),
-    put({This, 'TABLE_CREATION_SUCCESS'}, "Table Creation Successful: "),
-    put({This, 'DROPPED_SUCCESS'}, " Dropped Successfully"),
+    erlang:put({This, 'METHOD_CREATED_TABLE'}, "createTable()"),
+    erlang:put({This, 'METHOD_DROP_TABLE'}, "dropTable()"),
+    erlang:put({This, 'TABLE_CREATION_SUCCESS'}, "Table Creation Successful: "),
+    erlang:put({This, 'DROPPED_SUCCESS'}, " Dropped Successfully"),
     ok.
 
 
 new(DatabaseConnectionInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DatabaseConnectionInfoInterface),
     This.
 
@@ -47,30 +47,30 @@ new(DatabaseConnectionInfoInterface) ->
         init_fields(This).
 
 setTableName(This, TableName) when (is_list(TableName) orelse TableName =:= undefined) ->
-        put({This, tableName}, TableName);
+        erlang:put({This, tableName}, TableName);
 setTableName(This, Argument1) ->
     'AbSqlBasic':setTableName(This, Argument1).
 
 getTableName(This) ->
-        get({This, tableName}).
+        erlang:get({This, tableName}).
 
 createTable(This, Data) when (is_list(Data) orelse Data =:= undefined) ->
         try
         try
-            (get({This, '$class'})):executeSQLStatement(This, Data),
-            case (fun(Target_N66212) -> (get({Target_N66212, '$class'})):contains(Target_N66212, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (erlang:get({This, '$class'})):executeSQLStatement(This, Data),
+            case (fun(Target_N66212) -> (erlang:get({Target_N66212, '$class'})):contains(Target_N66212, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([get({This, 'TABLE_CREATION_SUCCESS'}), get({This, tableName})]), " with statement: "]), Data]), This, get({This, 'METHOD_CREATED_TABLE'}));
+                (fun(Target_N66271) -> (erlang:get({Target_N66271, '$class'})):putF(Target_N66271, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([erlang:get({This, 'TABLE_CREATION_SUCCESS'}), erlang:get({This, tableName})]), " with statement: "]), Data]), This, erlang:get({This, 'METHOD_CREATED_TABLE'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', allbinary_java:string_concat([get({This, tableName}), get({get({This, sqlStrings}), 'CREATE_RETURN'})])})
+            throw({'$return', allbinary_java:string_concat([erlang:get({This, tableName}), erlang:get({erlang:get({This, sqlStrings}), 'CREATE_RETURN'})])})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66414) -> (get({Target_N66414, '$class'})):contains(Target_N66414, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66414) -> (erlang:get({Target_N66414, '$class'})):contains(Target_N66414, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Table Creation Failed: ", get({This, tableName})]), " with statement: "]), Data]), This, get({This, 'METHOD_CREATED_TABLE'}), E);
+                (fun(Target_N66473) -> (erlang:get({Target_N66473, '$class'})):put(Target_N66473, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Table Creation Failed: ", erlang:get({This, tableName})]), " with statement: "]), Data]), This, erlang:get({This, 'METHOD_CREATED_TABLE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Failed to Create ", get({This, tableName})]), " table."])})
+            throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Failed to Create ", erlang:get({This, tableName})]), " table."])})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 createTable(This, Argument1) ->
@@ -78,22 +78,22 @@ createTable(This, Argument1) ->
 
 dropTable(This) ->
         try
-        SqlStatement = allbinary_java:string_concat([get({get({This, sqlStrings}), 'DROP_TABLE'}), get({This, tableName})]),
+        SqlStatement = allbinary_java:string_concat([erlang:get({erlang:get({This, sqlStrings}), 'DROP_TABLE'}), erlang:get({This, tableName})]),
         try
-            (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            case (fun(Target_N66771) -> (get({Target_N66771, '$class'})):contains(Target_N66771, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (erlang:get({This, '$class'})):executeSQLStatement(This, SqlStatement),
+            case (fun(Target_N66771) -> (erlang:get({Target_N66771, '$class'})):contains(Target_N66771, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'SUCCESS_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_DROP_TABLE'}));
+                (fun(Target_N66830) -> (erlang:get({Target_N66830, '$class'})):putF(Target_N66830, allbinary_java:string_concat([erlang:get({This, 'SUCCESS_SQL_STATEMENT'}), SqlStatement]), This, erlang:get({This, 'METHOD_DROP_TABLE'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', allbinary_java:string_concat([get({This, tableName}), get({This, 'DROPPED_SUCCESS'})])})
+            throw({'$return', allbinary_java:string_concat([erlang:get({This, tableName}), erlang:get({This, 'DROPPED_SUCCESS'})])})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66937) -> (get({Target_N66937, '$class'})):contains(Target_N66937, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66937) -> (erlang:get({Target_N66937, '$class'})):contains(Target_N66937, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_DROP_TABLE'}), E);
+                (fun(Target_N66996) -> (erlang:get({Target_N66996, '$class'})):put(Target_N66996, allbinary_java:string_concat([erlang:get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, erlang:get({This, 'METHOD_DROP_TABLE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Failed to Drop ", get({This, tableName})]), " table."])})
+            throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Failed to Drop ", erlang:get({This, tableName})]), " table."])})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

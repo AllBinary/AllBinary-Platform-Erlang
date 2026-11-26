@@ -18,11 +18,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "DISPLAYBROWSERCONSTRAINTS_NAME"),
-    put({?MODULE, 'FRAMEABLE'}, "DISPLAYBROWSERCONSTRAINTS_FRAMEABLE"),
-    put({?MODULE, 'MOUNTABLE'}, "DISPLAYBROWSERCONSTRAINTS_MOUNTABLE"),
-    put({?MODULE, 'QUICKFRAMEABLE'}, "DISPLAYBROWSERCONSTRAINTS_QUICKFRAMEABLE"),
-    put({?MODULE, 'MOUNTABLELINK'}, "DISPLAYBROWSERCONSTRAINTS_MOUNTABLELINK"),
+    erlang:put({?MODULE, 'NAME'}, "DISPLAYBROWSERCONSTRAINTS_NAME"),
+    erlang:put({?MODULE, 'FRAMEABLE'}, "DISPLAYBROWSERCONSTRAINTS_FRAMEABLE"),
+    erlang:put({?MODULE, 'MOUNTABLE'}, "DISPLAYBROWSERCONSTRAINTS_MOUNTABLE"),
+    erlang:put({?MODULE, 'QUICKFRAMEABLE'}, "DISPLAYBROWSERCONSTRAINTS_QUICKFRAMEABLE"),
+    erlang:put({?MODULE, 'MOUNTABLELINK'}, "DISPLAYBROWSERCONSTRAINTS_MOUNTABLELINK"),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

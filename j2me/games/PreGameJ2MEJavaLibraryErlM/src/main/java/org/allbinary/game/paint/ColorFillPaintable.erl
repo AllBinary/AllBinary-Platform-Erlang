@@ -25,14 +25,14 @@
     apply('ColorFillBasePaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
     ok.
 
 
 new(BasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),
     This.
 
@@ -41,6 +41,6 @@ new(BasicColor) ->
         init_fields(This).
 
 paint(This, Graphics) ->
-        (get({Graphics, '$class'})):setColor(Graphics, get({This, colorP})),
-        (get({Graphics, '$class'})):fillRect(Graphics, 0, 0, (get({get({This, displayInfoSingleton}), '$class'})):getLastWidth(get({This, displayInfoSingleton})), (get({get({This, displayInfoSingleton}), '$class'})):getLastHeight(get({This, displayInfoSingleton}))).
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, colorP})),
+        (erlang:get({Graphics, '$class'})):fillRect(Graphics, 0, 0, (fun(Target_N65857) -> (erlang:get({Target_N65857, '$class'})):getLastWidth(Target_N65857) end)(erlang:get({This, displayInfoSingleton})), (fun(Target_N65876) -> (erlang:get({Target_N65876, '$class'})):getLastHeight(Target_N65876) end)(erlang:get({This, displayInfoSingleton}))).
 

@@ -22,42 +22,42 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CommonSeps':new()),
+    erlang:put({?MODULE, instance}, 'CommonSeps':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NEW_LINE'}, "\n"),
-    put({This, 'SEMICOLON'}, ";"),
-    put({This, 'EQUALS'}, "="),
-    put({This, 'SPACE'}, " "),
-    put({This, 'COMMA'}, ","),
-    put({This, 'COLON'}, ":"),
-    put({This, 'PERIOD'}, "."),
-    put({This, 'UNDERSCORE'}, "_"),
-    put({This, 'COLON_SEP'}, (fun(Target_N66194) -> (get({Target_N66194, '$class'})):toString(Target_N66194) end)((fun(Target_N66201) -> (get({Target_N66201, '$class'})):append(Target_N66201, get({This, 'SPACE'})) end)((fun(Target_N66208) -> (get({Target_N66208, '$class'})):append(Target_N66208, get({This, 'COLON'})) end)('StringMaker':new())))),
-    put({This, 'COMMA_SEP'}, (fun(Target_N66303) -> (get({Target_N66303, '$class'})):toString(Target_N66303) end)((fun(Target_N66310) -> (get({Target_N66310, '$class'})):append(Target_N66310, get({This, 'SPACE'})) end)((fun(Target_N66317) -> (get({Target_N66317, '$class'})):append(Target_N66317, get({This, 'COMMA'})) end)('StringMaker':new())))),
-    put({This, 'PARENTHESIS_OPEN'}, "("),
-    put({This, 'PARENTHESIS_CLOSE'}, ")"),
-    put({This, 'BRACE_OPEN'}, "{"),
-    put({This, 'BRACE_CLOSE'}, "}"),
-    put({This, 'BRACKET_OPEN'}, "["),
-    put({This, 'BRACKET_CLOSE'}, "]"),
-    put({This, 'DASH'}, "-"),
-    put({This, 'PERCENT'}, "%"),
-    put({This, 'AMPERSAND'}, "&"),
-    put({This, 'FORWARD_SLASH'}, "/"),
-    put({This, 'BACK_SLASH'}, "\\"),
-    put({This, 'QUESTION'}, "?"),
-    put({This, 'QUOTE'}, "\""),
-    put({This, 'QUOTE_END'}, "\","),
-    put({This, 'COMMENT'}, "//"),
-    put({This, 'INDENT'}, "    "),
+    erlang:put({This, 'NEW_LINE'}, "\n"),
+    erlang:put({This, 'SEMICOLON'}, ";"),
+    erlang:put({This, 'EQUALS'}, "="),
+    erlang:put({This, 'SPACE'}, " "),
+    erlang:put({This, 'COMMA'}, ","),
+    erlang:put({This, 'COLON'}, ":"),
+    erlang:put({This, 'PERIOD'}, "."),
+    erlang:put({This, 'UNDERSCORE'}, "_"),
+    erlang:put({This, 'COLON_SEP'}, (fun(Target_N66194) -> (erlang:get({Target_N66194, '$class'})):toString(Target_N66194) end)((fun(Target_N66201) -> (erlang:get({Target_N66201, '$class'})):append(Target_N66201, erlang:get({This, 'SPACE'})) end)((fun(Target_N66208) -> (erlang:get({Target_N66208, '$class'})):append(Target_N66208, erlang:get({This, 'COLON'})) end)('StringMaker':new())))),
+    erlang:put({This, 'COMMA_SEP'}, (fun(Target_N66303) -> (erlang:get({Target_N66303, '$class'})):toString(Target_N66303) end)((fun(Target_N66310) -> (erlang:get({Target_N66310, '$class'})):append(Target_N66310, erlang:get({This, 'SPACE'})) end)((fun(Target_N66317) -> (erlang:get({Target_N66317, '$class'})):append(Target_N66317, erlang:get({This, 'COMMA'})) end)('StringMaker':new())))),
+    erlang:put({This, 'PARENTHESIS_OPEN'}, "("),
+    erlang:put({This, 'PARENTHESIS_CLOSE'}, ")"),
+    erlang:put({This, 'BRACE_OPEN'}, "{"),
+    erlang:put({This, 'BRACE_CLOSE'}, "}"),
+    erlang:put({This, 'BRACKET_OPEN'}, "["),
+    erlang:put({This, 'BRACKET_CLOSE'}, "]"),
+    erlang:put({This, 'DASH'}, "-"),
+    erlang:put({This, 'PERCENT'}, "%"),
+    erlang:put({This, 'AMPERSAND'}, "&"),
+    erlang:put({This, 'FORWARD_SLASH'}, "/"),
+    erlang:put({This, 'BACK_SLASH'}, "\\"),
+    erlang:put({This, 'QUESTION'}, "?"),
+    erlang:put({This, 'QUOTE'}, "\""),
+    erlang:put({This, 'QUOTE_END'}, "\","),
+    erlang:put({This, 'COMMENT'}, "//"),
+    erlang:put({This, 'INDENT'}, "    "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -66,5 +66,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CommonSeps', instance)).
+        erlang:get(allbinary_java:static_key('CommonSeps', instance)).
 

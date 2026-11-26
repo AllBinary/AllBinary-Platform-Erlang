@@ -29,12 +29,12 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, uploadMedia}, undefined),
+    erlang:put({?MODULE, uploadMedia}, undefined),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, readerFileTypesHashMap, undefined),
     allbinary_java:init_field(This, writerFileTypesHashMap, undefined),
     ok.
@@ -43,76 +43,76 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, readerFileTypesHashMap}, (fun(Target_N66173) -> (get({Target_N66173, '$class'})):createHashMap(Target_N66173) end)('StdUtil':getInstance())),
-        put({This, writerFileTypesHashMap}, (fun(Target_N66217) -> (get({Target_N66217, '$class'})):createHashMap(Target_N66217) end)('StdUtil':getInstance())),
+        erlang:put({This, readerFileTypesHashMap}, (fun(Target_N66173) -> (erlang:get({Target_N66173, '$class'})):createHashMap(Target_N66173) end)('StdUtil':getInstance())),
+        erlang:put({This, writerFileTypesHashMap}, (fun(Target_N66217) -> (erlang:get({Target_N66217, '$class'})):createHashMap(Target_N66217) end)('StdUtil':getInstance())),
         HashMap = 'MediaData':toHashMap(),
-        Set = (get({HashMap, '$class'})):keySet(HashMap),
-        MediaDataNameArray = (get({Set, '$class'})):toArray(Set),
+        Set = (erlang:get({HashMap, '$class'})):keySet(HashMap),
+        MediaDataNameArray = (erlang:get({Set, '$class'})):toArray(Set),
         Size = array:size(MediaDataNameArray),
         lists:foreach(fun(Index) ->
             MediaDataName = array:get(Index, MediaDataNameArray),
-            MediaData = (get({HashMap, '$class'})):get(HashMap, MediaDataName),
-            (get({get({This, readerFileTypesHashMap}), '$class'})):put(get({This, readerFileTypesHashMap}), (get({MediaData, '$class'})):getName(MediaData), (get({MediaData, '$class'})):getType(MediaData))
+            MediaData = (erlang:get({HashMap, '$class'})):get(HashMap, MediaDataName),
+            (fun(Target_N66580) -> (erlang:get({Target_N66580, '$class'})):put(Target_N66580, (erlang:get({MediaData, '$class'})):getName(MediaData), (erlang:get({MediaData, '$class'})):getType(MediaData)) end)(erlang:get({This, readerFileTypesHashMap}))
         end, lists:seq(0, Size - 1)),
         MediaIOUtil = 'MediaIOUtil':getInstance(),
-        RESIZABLE_MEDIA = get({'MediaTypeData':getInstance(), 'RESIZABLE_MEDIA'}),
-        ReaderFileTypes = (get({MediaIOUtil, '$class'})):getReaderFormatNames(MediaIOUtil),
+        RESIZABLE_MEDIA = erlang:get({'MediaTypeData':getInstance(), 'RESIZABLE_MEDIA'}),
+        ReaderFileTypes = (erlang:get({MediaIOUtil, '$class'})):getReaderFormatNames(MediaIOUtil),
         lists:foreach(fun(Index) ->
-            (get({get({This, readerFileTypesHashMap}), '$class'})):put(get({This, readerFileTypesHashMap}), array:get(Index, ReaderFileTypes), RESIZABLE_MEDIA)
+            (fun(Target_N66861) -> (erlang:get({Target_N66861, '$class'})):put(Target_N66861, array:get(Index, ReaderFileTypes), RESIZABLE_MEDIA) end)(erlang:get({This, readerFileTypesHashMap}))
         end, lists:seq(0, array:size(ReaderFileTypes) - 1)),
-        WriterFileTypes = (get({MediaIOUtil, '$class'})):getWriterFormatNames(MediaIOUtil),
+        WriterFileTypes = (erlang:get({MediaIOUtil, '$class'})):getWriterFormatNames(MediaIOUtil),
         lists:foreach(fun(Index) ->
-            (get({get({This, writerFileTypesHashMap}), '$class'})):put(get({This, writerFileTypesHashMap}), array:get(Index, WriterFileTypes), RESIZABLE_MEDIA)
+            (fun(Target_N67049) -> (erlang:get({Target_N67049, '$class'})):put(Target_N67049, array:get(Index, WriterFileTypes), RESIZABLE_MEDIA) end)(erlang:get({This, writerFileTypesHashMap}))
         end, lists:seq(0, array:size(WriterFileTypes) - 1)),
-        case (fun(Target_N67181) -> (get({Target_N67181, '$class'})):contains(Target_N67181, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N67181) -> (erlang:get({Target_N67181, '$class'})):contains(Target_N67181, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Supported Media Readers: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, readerFileTypesHashMap}), '$class'})):toString(get({This, readerFileTypesHashMap}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " Writers: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, writerFileTypesHashMap}), '$class'})):toString(get({This, writerFileTypesHashMap}))),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Supported Media Readers: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67323) -> (erlang:get({Target_N67323, '$class'})):toString(Target_N67323) end)(erlang:get({This, readerFileTypesHashMap}))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Writers: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67392) -> (erlang:get({Target_N67392, '$class'})):toString(Target_N67392) end)(erlang:get({This, writerFileTypesHashMap}))),
+            (fun(Target_N67417) -> (erlang:get({Target_N67417, '$class'})):putF(Target_N67417, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 getInstance() ->
-        case (get(allbinary_java:static_key('UploadMediaSingleton', uploadMedia)) =:= undefined) of
+        case (erlang:get(allbinary_java:static_key('UploadMediaSingleton', uploadMedia)) =:= undefined) of
             true ->
-            put(allbinary_java:static_key('UploadMediaSingleton', uploadMedia), 'UploadMediaSingleton':new());
+            erlang:put(allbinary_java:static_key('UploadMediaSingleton', uploadMedia), 'UploadMediaSingleton':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('UploadMediaSingleton', uploadMedia)).
+        erlang:get(allbinary_java:static_key('UploadMediaSingleton', uploadMedia)).
 
 isReaderSupported(This, MediaFileType) when (is_list(MediaFileType) orelse MediaFileType =:= undefined) ->
-        (get({get({This, readerFileTypesHashMap}), '$class'})):containsKey(get({This, readerFileTypesHashMap}), MediaFileType).
+        (fun(Target_N67636) -> (erlang:get({Target_N67636, '$class'})):containsKey(Target_N67636, MediaFileType) end)(erlang:get({This, readerFileTypesHashMap})).
 
 isWriterSupported(This, MediaFileType) when (is_list(MediaFileType) orelse MediaFileType =:= undefined) ->
-        (get({get({This, readerFileTypesHashMap}), '$class'})):containsKey(get({This, readerFileTypesHashMap}), MediaFileType).
+        (fun(Target_N67716) -> (erlang:get({Target_N67716, '$class'})):containsKey(Target_N67716, MediaFileType) end)(erlang:get({This, readerFileTypesHashMap})).
 
 isSupported(This, MediaFileType) when (is_list(MediaFileType) orelse MediaFileType =:= undefined) ->
-        ((get({This, '$class'})):isReaderSupported(This, MediaFileType) andalso (get({This, '$class'})):isWriterSupported(This, MediaFileType)).
+        ((erlang:get({This, '$class'})):isReaderSupported(This, MediaFileType) andalso (erlang:get({This, '$class'})):isWriterSupported(This, MediaFileType)).
 
 isMedia(This, MediaFileType, AMediaType) when (is_list(MediaFileType) orelse MediaFileType =:= undefined), (is_list(AMediaType) orelse AMediaType =:= undefined) ->
-        ((get({This, '$class'})):isReaderMedia(This, MediaFileType, AMediaType) andalso (get({This, '$class'})):isWriterMedia(This, MediaFileType, AMediaType)).
+        ((erlang:get({This, '$class'})):isReaderMedia(This, MediaFileType, AMediaType) andalso (erlang:get({This, '$class'})):isWriterMedia(This, MediaFileType, AMediaType)).
 
 isReaderMedia(This, MediaFileType, AMediaType) when (is_list(MediaFileType) orelse MediaFileType =:= undefined), (is_list(AMediaType) orelse AMediaType =:= undefined) ->
-        (get({This, '$class'})):isMedia(This, MediaFileType, AMediaType, get({This, readerFileTypesHashMap})).
+        (erlang:get({This, '$class'})):isMedia(This, MediaFileType, AMediaType, erlang:get({This, readerFileTypesHashMap})).
 
 isWriterMedia(This, MediaFileType, AMediaType) when (is_list(MediaFileType) orelse MediaFileType =:= undefined), (is_list(AMediaType) orelse AMediaType =:= undefined) ->
-        (get({This, '$class'})):isMedia(This, MediaFileType, AMediaType, get({This, writerFileTypesHashMap})).
+        (erlang:get({This, '$class'})):isMedia(This, MediaFileType, AMediaType, erlang:get({This, writerFileTypesHashMap})).
 
 isMedia(This, MediaFileType, AMediaType, HashMap) when (is_list(MediaFileType) orelse MediaFileType =:= undefined), (is_list(AMediaType) orelse AMediaType =:= undefined) ->
         try
-        case (get({HashMap, '$class'})):containsKey(HashMap, MediaFileType) of
+        case (erlang:get({HashMap, '$class'})):containsKey(HashMap, MediaFileType) of
             true ->
-            MediaType = (get({HashMap, '$class'})):get(HashMap, MediaFileType),
-            case ((get({MediaType, '$class'})):compareTo(MediaType, AMediaType) =:= 0) of
+            MediaType = (erlang:get({HashMap, '$class'})):get(HashMap, MediaFileType),
+            case ((erlang:get({MediaType, '$class'})):compareTo(MediaType, AMediaType) =:= 0) of
                 true ->
                 throw({'$return', true});
                 false ->

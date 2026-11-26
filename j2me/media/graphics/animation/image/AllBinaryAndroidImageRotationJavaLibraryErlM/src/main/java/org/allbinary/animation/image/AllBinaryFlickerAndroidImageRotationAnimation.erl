@@ -29,9 +29,9 @@
     apply('ImageBaseRotationAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, imageModifierUtil}, 'ImageModifierUtil':getInstanceOrCreate()),
-    put({This, androidImageUtil}, 'AndroidImageUtil':getInstance()),
-    put({This, matrix}, 'Matrix':new()),
+    erlang:put({This, imageModifierUtil}, 'ImageModifierUtil':getInstanceOrCreate()),
+    erlang:put({This, androidImageUtil}, 'AndroidImageUtil':getInstance()),
+    erlang:put({This, matrix}, 'Matrix':new()),
     allbinary_java:init_field(This, halfWidth, 0),
     allbinary_java:init_field(This, halfHeight, 0),
     allbinary_java:init_field(This, increment, 0),
@@ -42,50 +42,50 @@ init_fields(This) ->
 new(OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior),
     This.
 
 '$init'(This, OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
         'ImageBaseRotationAnimation':'$init'(This, Image, AngleInfo, TotalAngle, AnimationBehavior),
         init_fields(This),
-        put({This, originalImage}, OriginalImage),
-        put({This, halfWidth}, (((get({Image, '$class'})):getWidth(Image) bsr 1))),
-        put({This, halfHeight}, (((get({Image, '$class'})):getHeight(Image) bsr 1))),
-        put({This, increment}, trunc(((fun(Target_N66259) -> (get({Target_N66259, '$class'})):getAngleIncrement(Target_N66259) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo})))))).
+        erlang:put({This, originalImage}, OriginalImage),
+        erlang:put({This, halfWidth}, (((erlang:get({Image, '$class'})):getWidth(Image) bsr 1))),
+        erlang:put({This, halfHeight}, (((erlang:get({Image, '$class'})):getHeight(Image) bsr 1))),
+        erlang:put({This, increment}, trunc(((fun(Target_N66259) -> (erlang:get({Target_N66259, '$class'})):getAngleIncrement(Target_N66259) end)((fun(Target_N66266) -> (erlang:get({Target_N66266, '$class'})):getAngleIncrementInfo(Target_N66266) end)(erlang:get({This, angleInfo})))))).
 
 setBasicColorP(This, BasicColor) ->
-        put({local, changed}, false),
-        case (((get({This, '$class'})):getBasicColorP(This) =:= undefined) orelse ((fun(Target_N66507) -> (get({Target_N66507, '$class'})):intValue(Target_N66507) end)((get({This, '$class'})):getBasicColorP(This)) =/= (get({BasicColor, '$class'})):intValue(BasicColor))) of
+        erlang:put({local, ?MODULE, 'N66442', changed}, false),
+        case (((erlang:get({This, '$class'})):getBasicColorP(This) =:= undefined) orelse ((fun(Target_N66507) -> (erlang:get({Target_N66507, '$class'})):intValue(Target_N66507) end)((erlang:get({This, '$class'})):getBasicColorP(This)) =/= (erlang:get({BasicColor, '$class'})):intValue(BasicColor))) of
             true ->
-            (get({get({This, imageModifierUtil}), '$class'})):setColor(get({This, imageModifierUtil}), get({This, originalImage}), (get({This, '$class'})):getImage(This), 0, BasicColor),
-            put({local, changed}, true);
+            (fun(Target_N66552) -> (erlang:get({Target_N66552, '$class'})):setColor(Target_N66552, erlang:get({This, originalImage}), (erlang:get({This, '$class'})):getImage(This), 0, BasicColor) end)(erlang:get({This, imageModifierUtil})),
+            erlang:put({local, ?MODULE, 'N66442', changed}, true);
             false -> ok
         end,
         'ImageBaseRotationAnimation':setBasicColorP(This, BasicColor),
-        case get({local, changed}) of
+        case erlang:get({local, ?MODULE, 'N66442', changed}) of
             true ->
-            (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), 0.0, float(get({This, halfWidth})), float(get({This, halfHeight}))),
-            (get({This, '$class'})):updateImage(This);
+            (fun(Target_N66678) -> (erlang:get({Target_N66678, '$class'})):setRotate(Target_N66678, 0.0, float(erlang:get({This, halfWidth})), float(erlang:get({This, halfHeight}))) end)(erlang:get({This, matrix})),
+            (erlang:get({This, '$class'})):updateImage(This);
             false -> ok
         end.
 
 changeBasicColor(This, BasicColor) ->
-        (get({This, '$class'})):setBasicColorP(This, BasicColor).
+        (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor).
 
 setAlpha(This, Alpha) when is_integer(Alpha) ->
-        put({local, changed}, false),
-        case (get({This, alphaP}) =/= Alpha) of
+        erlang:put({local, ?MODULE, 'N66905', changed}, false),
+        case (erlang:get({This, alphaP}) =/= Alpha) of
             true ->
-            put({local, changed}, true);
+            erlang:put({local, ?MODULE, 'N66905', changed}, true);
             false -> ok
         end,
         'ImageBaseRotationAnimation':setAlpha(This, Alpha),
-        (get({get({This, imageModifierUtil}), '$class'})):setAlpha(get({This, imageModifierUtil}), get({This, originalImage}), (get({This, '$class'})):getImage(This), 0, get({This, alphaP})),
-        case get({local, changed}) of
+        (fun(Target_N67025) -> (erlang:get({Target_N67025, '$class'})):setAlpha(Target_N67025, erlang:get({This, originalImage}), (erlang:get({This, '$class'})):getImage(This), 0, erlang:get({This, alphaP})) end)(erlang:get({This, imageModifierUtil})),
+        case erlang:get({local, ?MODULE, 'N66905', changed}) of
             true ->
-            (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), 0.0, float(get({This, halfWidth})), float(get({This, halfHeight}))),
-            (get({This, '$class'})):updateImage(This);
+            (fun(Target_N67104) -> (erlang:get({Target_N67104, '$class'})):setRotate(Target_N67104, 0.0, float(erlang:get({This, halfWidth})), float(erlang:get({This, halfHeight}))) end)(erlang:get({This, matrix})),
+            (erlang:get({This, '$class'})):updateImage(This);
             false -> ok
         end;
 setAlpha(This, Argument1) ->
@@ -93,24 +93,24 @@ setAlpha(This, Argument1) ->
 
 nextRotation(This) ->
         'ImageBaseRotationAnimation':nextRotation(This),
-        (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), float(get({This, increment})), float(get({This, halfWidth})), float(get({This, halfHeight}))),
-        (get({This, '$class'})):updateImage(This).
+        (fun(Target_N67264) -> (erlang:get({Target_N67264, '$class'})):setRotate(Target_N67264, float(erlang:get({This, increment})), float(erlang:get({This, halfWidth})), float(erlang:get({This, halfHeight}))) end)(erlang:get({This, matrix})),
+        (erlang:get({This, '$class'})):updateImage(This).
 
 previousRotation(This) ->
         'ImageBaseRotationAnimation':previousRotation(This),
-        (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), float((-get({This, increment}))), float(get({This, halfWidth})), float(get({This, halfHeight}))),
-        (get({This, '$class'})):updateImage(This).
+        (fun(Target_N67421) -> (erlang:get({Target_N67421, '$class'})):setRotate(Target_N67421, float((-erlang:get({This, increment}))), float(erlang:get({This, halfWidth})), float(erlang:get({This, halfHeight}))) end)(erlang:get({This, matrix})),
+        (erlang:get({This, '$class'})):updateImage(This).
 
 updateImage(This) ->
-        (get({get({This, androidImageUtil}), '$class'})):rotate(get({This, androidImageUtil}), (get({This, '$class'})):getImage(This), get({This, originalImage}), get({This, matrix}), get({get({This, imageModifierUtil}), paint})).
+        (fun(Target_N67568) -> (erlang:get({Target_N67568, '$class'})):rotate(Target_N67568, (erlang:get({This, '$class'})):getImage(This), erlang:get({This, originalImage}), erlang:get({This, matrix}), erlang:get({erlang:get({This, imageModifierUtil}), paint})) end)(erlang:get({This, androidImageUtil})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        CurrentFrame = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
-        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index),
-        NewFrame = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
-        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), NewFrame),
-        (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), (float(((NewFrame - CurrentFrame))) * float(get({This, increment}))), float(get({This, halfWidth})), float(get({This, halfHeight}))),
-        (get({This, '$class'})):updateImage(This);
+        CurrentFrame = (fun(Target_N67677) -> (erlang:get({Target_N67677, '$class'})):getIndex(Target_N67677) end)(erlang:get({This, circularIndexUtil})),
+        (fun(Target_N67715) -> (erlang:get({Target_N67715, '$class'})):setIndex(Target_N67715, Index) end)(erlang:get({This, circularIndexUtil})),
+        NewFrame = (fun(Target_N67768) -> (erlang:get({Target_N67768, '$class'})):getIndex(Target_N67768) end)(erlang:get({This, circularIndexUtil})),
+        (fun(Target_N67802) -> (erlang:get({Target_N67802, '$class'})):adjustAngle(Target_N67802, NewFrame) end)(erlang:get({This, angleInfo})),
+        (fun(Target_N67840) -> (erlang:get({Target_N67840, '$class'})):setRotate(Target_N67840, (float(((NewFrame - CurrentFrame))) * float(erlang:get({This, increment}))), float(erlang:get({This, halfWidth})), float(erlang:get({This, halfHeight}))) end)(erlang:get({This, matrix})),
+        (erlang:get({This, '$class'})):updateImage(This);
 setFrame(This, Argument1) ->
     'ImageBaseRotationAnimation':setFrame(This, Argument1).
 

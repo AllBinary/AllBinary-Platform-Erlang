@@ -18,36 +18,36 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GameFeatureFactory':new()),
+    erlang:put({?MODULE, instance}, 'GameFeatureFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'SOUND'}, 'GameFeature':new("Sound")),
-    put({This, 'MUSIC'}, 'GameFeature':new("Music")),
-    put({This, 'SCREEN_SHAKE'}, 'Feature':new("Screen Shake")),
-    put({This, 'POST_IMAGE_LOADING_MODIFICATION'}, 'Feature':new("Post Image Loading Modification (Scaling, Rotation, or Other)")),
-    put({This, 'HEALTH_BARS'}, 'GameFeature':new("Health Bars")),
-    put({This, 'DAMAGE_FLOATERS'}, 'GameFeature':new("Damage Floaters")),
-    put({This, 'GAME_INPUT_LAYER_PROCESSOR'}, 'GameFeature':new("Game Input Layer Processor")),
-    put({This, 'ARTIFICIAL_INTELLEGENCE_PROCESSOR'}, 'GameFeature':new("Artificial Intelligence Layer Processor")),
-    put({This, 'COLLIDABLE_INTERFACE_LAYER_PROCESSOR'}, 'GameFeature':new("Collidable Interface Layer Processor")),
-    put({This, 'TICKABLE_LAYER_PROCESSOR'}, 'GameFeature':new("Tickable Layer Processor")),
-    put({This, 'CHEATING'}, 'GameFeature':new("Cheating")),
-    put({This, 'DROPPED_ITEMS'}, 'GameFeature':new("Drops")),
-    put({This, 'DROPPED_ITEMS_FROM_DEATH'}, 'GameFeature':new("Drops from Dead")),
-    put({This, 'TEST_DESTROYED_LAYER_PROCESSOR'}, 'GameFeature':new("Destroyed Layer Processor")),
-    put({This, 'COLLISIONS_WITH_SOURCE'}, 'GameFeature':new("Allow Collisions With Source")),
-    put({This, 'COLLISIONS_FORCED_TWO_DIMENSIONAL'}, 'GameFeature':new("Collisions Forced Two Dimensional")),
+    erlang:put({This, 'SOUND'}, 'GameFeature':new("Sound")),
+    erlang:put({This, 'MUSIC'}, 'GameFeature':new("Music")),
+    erlang:put({This, 'SCREEN_SHAKE'}, 'Feature':new("Screen Shake")),
+    erlang:put({This, 'POST_IMAGE_LOADING_MODIFICATION'}, 'Feature':new("Post Image Loading Modification (Scaling, Rotation, or Other)")),
+    erlang:put({This, 'HEALTH_BARS'}, 'GameFeature':new("Health Bars")),
+    erlang:put({This, 'DAMAGE_FLOATERS'}, 'GameFeature':new("Damage Floaters")),
+    erlang:put({This, 'GAME_INPUT_LAYER_PROCESSOR'}, 'GameFeature':new("Game Input Layer Processor")),
+    erlang:put({This, 'ARTIFICIAL_INTELLEGENCE_PROCESSOR'}, 'GameFeature':new("Artificial Intelligence Layer Processor")),
+    erlang:put({This, 'COLLIDABLE_INTERFACE_LAYER_PROCESSOR'}, 'GameFeature':new("Collidable Interface Layer Processor")),
+    erlang:put({This, 'TICKABLE_LAYER_PROCESSOR'}, 'GameFeature':new("Tickable Layer Processor")),
+    erlang:put({This, 'CHEATING'}, 'GameFeature':new("Cheating")),
+    erlang:put({This, 'DROPPED_ITEMS'}, 'GameFeature':new("Drops")),
+    erlang:put({This, 'DROPPED_ITEMS_FROM_DEATH'}, 'GameFeature':new("Drops from Dead")),
+    erlang:put({This, 'TEST_DESTROYED_LAYER_PROCESSOR'}, 'GameFeature':new("Destroyed Layer Processor")),
+    erlang:put({This, 'COLLISIONS_WITH_SOURCE'}, 'GameFeature':new("Allow Collisions With Source")),
+    erlang:put({This, 'COLLISIONS_FORCED_TWO_DIMENSIONAL'}, 'GameFeature':new("Collisions Forced Two Dimensional")),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GameFeatureFactory', instance)).
+        erlang:get(allbinary_java:static_key('GameFeatureFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

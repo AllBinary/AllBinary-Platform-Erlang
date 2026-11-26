@@ -31,16 +31,16 @@ init_fields(This) ->
 new(PlayerGameInputCompositeInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PlayerGameInputCompositeInterface),
     This.
 
 '$init'(This, PlayerGameInputCompositeInterface) ->
     'Processor':'$init'(This),
     init_fields(This),
-        put({This, playerGameInputCompositeInterface}, PlayerGameInputCompositeInterface).
+        erlang:put({This, playerGameInputCompositeInterface}, PlayerGameInputCompositeInterface).
 
 % throws Exception
 process(This) ->
-        (fun(Target_N65768) -> (get({Target_N65768, '$class'})):update(Target_N65768) end)((get({get({This, playerGameInputCompositeInterface}), '$class'})):getPlayerGameInput(get({This, playerGameInputCompositeInterface}))).
+        (fun(Target_N65768) -> (erlang:get({Target_N65768, '$class'})):update(Target_N65768) end)((fun(Target_N65775) -> (erlang:get({Target_N65775, '$class'})):getPlayerGameInput(Target_N65775) end)(erlang:get({This, playerGameInputCompositeInterface}))).
 

@@ -34,22 +34,22 @@ init_fields(This) ->
 new(Canvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Canvas),
     This.
 
 '$init'(This, Canvas) ->
     'ARunnable':'$init'(This),
     init_fields(This),
-        put({This, canvas}, Canvas).
+        erlang:put({This, canvas}, Canvas).
 
 run(This) ->
         try
-            (get({get({This, canvas}), '$class'})):repaint(get({This, canvas})),
-            (fun(Target_N65895) -> (get({Target_N65895, '$class'})):process(Target_N65895) end)('DisplayInfoSingleton':getInstance())
+            (fun(Target_N65868) -> (erlang:get({Target_N65868, '$class'})):repaint(Target_N65868) end)(erlang:get({This, canvas})),
+            (fun(Target_N65895) -> (erlang:get({Target_N65895, '$class'})):process(Target_N65895) end)('DisplayInfoSingleton':getInstance())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             LogUtil = 'LogUtil':getInstance(),
-            (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
+            (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}), E)
         end.
 

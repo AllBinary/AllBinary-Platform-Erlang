@@ -23,17 +23,17 @@
     apply('AndroidGameStatistics', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'GameStatisticsFactory':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'GameStatisticsFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, stringBuffer}, 'StringMaker':new()),
+    erlang:put({This, stringBuffer}, 'StringMaker':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,19 +43,19 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GameStatisticsFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('GameStatisticsFactory', 'SINGLETON')).
 
 add(This, String) when (is_list(String) orelse String =:= undefined) ->
-        case ((get({get({This, stringBuffer}), '$class'})):length(get({This, stringBuffer})) > 12000) of
+        case ((fun(Target_N65792) -> (erlang:get({Target_N65792, '$class'})):length(Target_N65792) end)(erlang:get({This, stringBuffer})) > 12000) of
             true ->
-            (get({get({This, stringBuffer}), '$class'})):delete(get({This, stringBuffer}), 0, (get({get({This, stringBuffer}), '$class'})):length(get({This, stringBuffer}))),
-            (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "Old Stats Cleared");
+            (fun(Target_N65824) -> (erlang:get({Target_N65824, '$class'})):delete(Target_N65824, 0, (fun(Target_N65848) -> (erlang:get({Target_N65848, '$class'})):length(Target_N65848) end)(erlang:get({This, stringBuffer}))) end)(erlang:get({This, stringBuffer})),
+            (fun(Target_N65873) -> (erlang:get({Target_N65873, '$class'})):append(Target_N65873, "Old Stats Cleared") end)(erlang:get({This, stringBuffer}));
             false -> ok
         end,
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), String);
+        (fun(Target_N65906) -> (erlang:get({Target_N65906, '$class'})):append(Target_N65906, String) end)(erlang:get({This, stringBuffer}));
 add(This, Argument1) ->
     'AndroidGameStatistics':add(This, Argument1).
 
 toString(This) ->
-        (fun(Target_N66001) -> (get({Target_N66001, '$class'})):toString(Target_N66001) end)((fun(Target_N66008) -> (get({Target_N66008, '$class'})):append(Target_N66008, (get({get({This, stringBuffer}), '$class'})):toString(get({This, stringBuffer}))) end)((fun(Target_N66015) -> (get({Target_N66015, '$class'})):append(Target_N66015, 'AndroidGameStatistics':toString(This)) end)('StringMaker':new()))).
+        (fun(Target_N66001) -> (erlang:get({Target_N66001, '$class'})):toString(Target_N66001) end)((fun(Target_N66008) -> (erlang:get({Target_N66008, '$class'})):append(Target_N66008, (fun(Target_N66051) -> (erlang:get({Target_N66051, '$class'})):toString(Target_N66051) end)(erlang:get({This, stringBuffer}))) end)((fun(Target_N66015) -> (erlang:get({Target_N66015, '$class'})):append(Target_N66015, 'AndroidGameStatistics':toString(This)) end)('StringMaker':new()))).
 

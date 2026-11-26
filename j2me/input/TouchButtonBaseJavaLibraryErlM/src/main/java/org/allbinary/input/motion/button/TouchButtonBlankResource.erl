@@ -22,7 +22,7 @@
     apply('TouchButtonResource', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'TouchButtonBlankResource':new()),
+    erlang:put({?MODULE, instance}, 'TouchButtonBlankResource':new()),
     ok.
 
 init_fields(This) ->
@@ -30,12 +30,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TouchButtonBlankResource', instance)).
+        erlang:get(allbinary_java:static_key('TouchButtonBlankResource', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

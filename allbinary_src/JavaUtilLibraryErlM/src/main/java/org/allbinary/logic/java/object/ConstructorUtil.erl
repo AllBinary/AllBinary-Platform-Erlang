@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,12 +38,12 @@ new() ->
 viewAll(MyClass, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
         Constructor = 'Class':getConstructors(MyClass),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Constructors: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Constructors: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'ConstructorUtil':view(array:get(Index, Constructor), LineBreak))
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'ConstructorUtil':view(array:get(Index, Constructor), LineBreak))
         end, lists:seq(0, array:size(Constructor) - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 view(Constructor, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undefined) ->
         try
@@ -51,16 +51,16 @@ view(Constructor, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undef
             true ->
             CommonSeps = 'CommonSeps':getInstance(),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({Constructor, '$class'})):getName(Constructor)),
-            Classes = (get({Constructor, '$class'})):getParameterTypes(Constructor),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({Constructor, '$class'})):getName(Constructor)),
+            Classes = (erlang:get({Constructor, '$class'})):getParameterTypes(Constructor),
             lists:foreach(fun(Index) ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66399) -> (get({Target_N66399, '$class'})):getName(Target_N66399) end)(array:get(Index, Classes))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'COLON'})),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, Index)
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'SPACE'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66399) -> (erlang:get({Target_N66399, '$class'})):getName(Target_N66399) end)(array:get(Index, Classes))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'COLON'})),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Index)
             end, lists:seq(0, array:size(Classes) - 1)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, LineBreak),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
             false ->
             throw({'$return', "Constructor Null"})
         end

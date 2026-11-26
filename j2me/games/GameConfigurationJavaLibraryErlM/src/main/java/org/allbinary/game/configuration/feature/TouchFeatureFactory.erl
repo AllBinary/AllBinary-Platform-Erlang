@@ -18,24 +18,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TouchFeatureFactory':new()),
+    erlang:put({?MODULE, instance}, 'TouchFeatureFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'TOUCH_ENABLED'}, 'TouchFeature':new("Touch Enabled")),
-    put({This, 'SHOW_SCREEN_BUTTONS'}, 'TouchFeature':new("Show")),
-    put({This, 'AUTO_HIDE_SHOW_SCREEN_BUTTONS'}, 'TouchFeature':new("Auto Hide (One Level)")),
-    put({This, 'HIDE_SCREEN_BUTTONS'}, 'TouchFeature':new("Hide")),
+    erlang:put({This, 'TOUCH_ENABLED'}, 'TouchFeature':new("Touch Enabled")),
+    erlang:put({This, 'SHOW_SCREEN_BUTTONS'}, 'TouchFeature':new("Show")),
+    erlang:put({This, 'AUTO_HIDE_SHOW_SCREEN_BUTTONS'}, 'TouchFeature':new("Auto Hide (One Level)")),
+    erlang:put({This, 'HIDE_SCREEN_BUTTONS'}, 'TouchFeature':new("Hide")),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TouchFeatureFactory', instance)).
+        erlang:get(allbinary_java:static_key('TouchFeatureFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

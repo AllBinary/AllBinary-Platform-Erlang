@@ -22,27 +22,27 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AboutPaintableFactory':new()),
+    erlang:put({?MODULE, instance}, 'AboutPaintableFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, paintableArray}, array:from_list(['NullPaintable':getInstance()])),
+    erlang:put({This, paintableArray}, array:from_list(['NullPaintable':getInstance()])),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AboutPaintableFactory', instance)).
+        erlang:get(allbinary_java:static_key('AboutPaintableFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        INFO = array:from_list(["Built with the", "AllBinary Platform", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), "Comments or Questions:", "support@allbinary.com"]),
+        INFO = array:from_list(["Built with the", "AllBinary Platform", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), "Comments or Questions:", "support@allbinary.com"]),
         DEVELOPERS = array:from_list(["Developed By:", "Travis Berthelot"]),
-        put({This, paintableArray}, (fun(Target_N65995) -> (get({Target_N65995, '$class'})):getPaintableArrayInstance(Target_N65995) end)('AboutPaintable':getInstance(INFO, DEVELOPERS))).
+        erlang:put({This, paintableArray}, (fun(Target_N65995) -> (erlang:get({Target_N65995, '$class'})):getPaintableArrayInstance(Target_N65995) end)('AboutPaintable':getInstance(INFO, DEVELOPERS))).
 

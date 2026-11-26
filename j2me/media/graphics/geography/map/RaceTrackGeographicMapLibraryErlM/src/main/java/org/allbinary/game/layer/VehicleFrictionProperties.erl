@@ -34,27 +34,27 @@ init_fields(This) ->
 new(TireFriction, BrakeFriction, AirFriction, CrashFriction) when is_integer(TireFriction), is_integer(BrakeFriction), is_integer(AirFriction), is_integer(CrashFriction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TireFriction, BrakeFriction, AirFriction, CrashFriction),
     This.
 
 '$init'(This, TireFriction, BrakeFriction, AirFriction, CrashFriction) when is_integer(TireFriction), is_integer(BrakeFriction), is_integer(AirFriction), is_integer(CrashFriction) ->
     'FrictionProperties':'$init'(This),
     init_fields(This),
-        put({This, 'TIRE_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - TireFriction)),
-        put({This, 'BRAKE_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - BrakeFriction)),
-        put({This, 'AIR_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - AirFriction)),
-        put({This, 'CRASH_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - CrashFriction)).
+        erlang:put({This, 'TIRE_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - TireFriction)),
+        erlang:put({This, 'BRAKE_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - BrakeFriction)),
+        erlang:put({This, 'AIR_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - AirFriction)),
+        erlang:put({This, 'CRASH_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - CrashFriction)).
 
 getTireFrictionNominator(This) ->
-        get({This, 'TIRE_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'TIRE_FRICTION_NOMINATOR'}).
 
 getBrakeFrictionNominator(This) ->
-        get({This, 'BRAKE_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'BRAKE_FRICTION_NOMINATOR'}).
 
 getAirFrictionNominator(This) ->
-        get({This, 'AIR_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'AIR_FRICTION_NOMINATOR'}).
 
 getCrashFrictionNominator(This) ->
-        get({This, 'CRASH_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'CRASH_FRICTION_NOMINATOR'}).
 

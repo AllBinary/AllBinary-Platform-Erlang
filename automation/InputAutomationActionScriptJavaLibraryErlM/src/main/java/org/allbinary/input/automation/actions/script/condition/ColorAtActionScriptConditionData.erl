@@ -18,15 +18,15 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "COLOR_AT_ACTION_CONDITION_NAME"),
-    put({?MODULE, 'LOCATION_X'}, "COLOR_AT_ACTION_CONDITION_LOCATION_X"),
-    put({?MODULE, 'LOCATION_Y'}, "COLOR_AT_ACTION_CONDITION_LOCATION_Y"),
-    put({?MODULE, 'MIN_RED'}, "COLOR_AT_ACTION_CONDITION_MIN_RED"),
-    put({?MODULE, 'MAX_RED'}, "COLOR_AT_ACTION_CONDITION_MAX_RED"),
-    put({?MODULE, 'MIN_GREEN'}, "COLOR_AT_ACTION_CONDITION_MIN_GREEN"),
-    put({?MODULE, 'MAX_GREEN'}, "COLOR_AT_ACTION_CONDITION_MAX_GREEN"),
-    put({?MODULE, 'MIN_BLUE'}, "COLOR_AT_ACTION_CONDITION_MIN_BLUE"),
-    put({?MODULE, 'MAX_BLUE'}, "COLOR_AT_ACTION_CONDITION_MAX_BLUE"),
+    erlang:put({?MODULE, 'NAME'}, "COLOR_AT_ACTION_CONDITION_NAME"),
+    erlang:put({?MODULE, 'LOCATION_X'}, "COLOR_AT_ACTION_CONDITION_LOCATION_X"),
+    erlang:put({?MODULE, 'LOCATION_Y'}, "COLOR_AT_ACTION_CONDITION_LOCATION_Y"),
+    erlang:put({?MODULE, 'MIN_RED'}, "COLOR_AT_ACTION_CONDITION_MIN_RED"),
+    erlang:put({?MODULE, 'MAX_RED'}, "COLOR_AT_ACTION_CONDITION_MAX_RED"),
+    erlang:put({?MODULE, 'MIN_GREEN'}, "COLOR_AT_ACTION_CONDITION_MIN_GREEN"),
+    erlang:put({?MODULE, 'MAX_GREEN'}, "COLOR_AT_ACTION_CONDITION_MAX_GREEN"),
+    erlang:put({?MODULE, 'MIN_BLUE'}, "COLOR_AT_ACTION_CONDITION_MIN_BLUE"),
+    erlang:put({?MODULE, 'MAX_BLUE'}, "COLOR_AT_ACTION_CONDITION_MAX_BLUE"),
     ok.
 
 init_fields(This) ->
@@ -36,7 +36,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

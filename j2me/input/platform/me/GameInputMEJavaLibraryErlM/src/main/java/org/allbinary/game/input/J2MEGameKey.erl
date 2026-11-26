@@ -30,32 +30,32 @@ init_fields(This) ->
 new(Key, KeyName) when is_integer(Key), (is_list(KeyName) orelse KeyName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Key, KeyName),
     This.
 
 '$init'(This, Key, KeyName) when is_integer(Key), (is_list(KeyName) orelse KeyName =:= undefined) ->
         'Input':'$init'(This, Key, KeyName),
         init_fields(This),
-        Id = (get({This, '$class'})):getId(This),
+        Id = (erlang:get({This, '$class'})):getId(This),
         case (Id >= 0) of
             true ->
             InputFactory = 'InputFactory':getInstance(),
-            (get({InputFactory, '$class'})):add(InputFactory, Id, This);
+            (erlang:get({InputFactory, '$class'})):add(InputFactory, Id, This);
             false -> ok
         end.
 
 toString(This) ->
-        (fun(Target_N65890) -> (get({Target_N65890, '$class'})):toString(Target_N65890) end)((fun(Target_N65897) -> (get({Target_N65897, '$class'})):append(Target_N65897, 'Input':toString(This)) end)((fun(Target_N65904) -> (get({Target_N65904, '$class'})):append(Target_N65904, "J2MEGameKey: ") end)('StringMaker':new()))).
+        (fun(Target_N65890) -> (erlang:get({Target_N65890, '$class'})):toString(Target_N65890) end)((fun(Target_N65897) -> (erlang:get({Target_N65897, '$class'})):append(Target_N65897, 'Input':toString(This)) end)((fun(Target_N65904) -> (erlang:get({Target_N65904, '$class'})):append(Target_N65904, "J2MEGameKey: ") end)('StringMaker':new()))).
 
 getString(KeyCode) when is_integer(KeyCode) ->
         try
-        Input = (fun(Target_N65989) -> (get({Target_N65989, '$class'})):getInstanceById(Target_N65989, KeyCode) end)('InputFactory':getInstance()),
+        Input = (fun(Target_N65989) -> (erlang:get({Target_N65989, '$class'})):getInstanceById(Target_N65989, KeyCode) end)('InputFactory':getInstance()),
         case (Input =/= undefined) of
             true ->
-            throw({'$return', (get({Input, '$class'})):getName(Input)});
+            throw({'$return', (erlang:get({Input, '$class'})):getName(Input)});
             false ->
-            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+            throw({'$return', erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getString(Argument1) ->

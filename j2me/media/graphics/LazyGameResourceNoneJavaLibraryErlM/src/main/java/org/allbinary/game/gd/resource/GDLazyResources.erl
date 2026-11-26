@@ -18,19 +18,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GDLazyResources':new()),
+    erlang:put({?MODULE, instance}, 'GDLazyResources':new()),
     ok.
 
 init_fields(This) ->
-    put({This, imageResourceWidthArray}, array:from_list([])),
-    put({This, imageResourceHeightArray}, array:from_list([])),
-    put({This, requiredResourcesBeforeLoadingArray}, array:from_list([])),
+    erlang:put({This, imageResourceWidthArray}, array:from_list([])),
+    erlang:put({This, imageResourceHeightArray}, array:from_list([])),
+    erlang:put({This, requiredResourcesBeforeLoadingArray}, array:from_list([])),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GDLazyResources', instance)).
+        erlang:get(allbinary_java:static_key('GDLazyResources', instance)).
 

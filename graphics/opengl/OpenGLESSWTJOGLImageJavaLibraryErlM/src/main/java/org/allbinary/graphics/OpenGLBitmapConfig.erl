@@ -25,11 +25,11 @@ init_fields(This) ->
 new(BitmapConfig) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BitmapConfig),
     This.
 
 '$init'(This, BitmapConfig) ->
     init_fields(This),
-        put({This, bitmapConfig}, BitmapConfig).
+        erlang:put({This, bitmapConfig}, BitmapConfig).
 

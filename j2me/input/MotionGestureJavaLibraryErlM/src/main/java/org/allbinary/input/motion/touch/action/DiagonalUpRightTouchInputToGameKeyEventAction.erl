@@ -26,7 +26,7 @@
     apply('GameKeyCompleteMotionGestureInputEvent', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -34,21 +34,21 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('DiagonalUpRightTouchInputToGameKeyEventAction', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('DiagonalUpRightTouchInputToGameKeyEventAction', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('DiagonalUpRightTouchInputToGameKeyEventAction', instance), 'DiagonalUpRightTouchInputToGameKeyEventAction':new());
+            erlang:put(allbinary_java:static_key('DiagonalUpRightTouchInputToGameKeyEventAction', instance), 'DiagonalUpRightTouchInputToGameKeyEventAction':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('DiagonalUpRightTouchInputToGameKeyEventAction', instance)).
+        erlang:get(allbinary_java:static_key('DiagonalUpRightTouchInputToGameKeyEventAction', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'GameKeyCompleteMotionGestureInputEvent':'$init'(This, "Diagonal Up Right Action", get({'TouchMotionGestureFactory':getInstance(), 'DIAGONAL_UP_RIGHT'}), (fun(Target_N65993) -> (get({Target_N65993, '$class'})):getInputMapping(Target_N65993) end)((fun(Target_N66000) -> (get({Target_N66000, '$class'})):getPersistentInputMappingInstance(Target_N66000) end)('PlatformInputMappingFactory':getInstance()))),
+        'GameKeyCompleteMotionGestureInputEvent':'$init'(This, "Diagonal Up Right Action", erlang:get({'TouchMotionGestureFactory':getInstance(), 'DIAGONAL_UP_RIGHT'}), (fun(Target_N65993) -> (erlang:get({Target_N65993, '$class'})):getInputMapping(Target_N65993) end)((fun(Target_N66000) -> (erlang:get({Target_N66000, '$class'})):getPersistentInputMappingInstance(Target_N66000) end)('PlatformInputMappingFactory':getInstance()))),
         init_fields(This).
 

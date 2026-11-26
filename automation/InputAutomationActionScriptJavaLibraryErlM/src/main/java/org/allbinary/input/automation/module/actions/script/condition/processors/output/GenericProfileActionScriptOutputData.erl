@@ -18,8 +18,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_NAME"),
-    put({?MODULE, 'TYPE'}, "GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_TYPE"),
+    erlang:put({?MODULE, 'NAME'}, "GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_NAME"),
+    erlang:put({?MODULE, 'TYPE'}, "GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_TYPE"),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PlatformAssetManager':new()),
+    erlang:put({?MODULE, instance}, 'PlatformAssetManager':new()),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,11 +38,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PlatformAssetManager', instance)).
+        erlang:get(allbinary_java:static_key('PlatformAssetManager', instance)).
 
 % throws Exception
 getResourceAsStream(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
         ResourceUtil = 'ResourceUtil':getInstance(),
-        InputStream = (get({ResourceUtil, '$class'})):getResourceAsStream(ResourceUtil, Resource),
+        InputStream = (erlang:get({ResourceUtil, '$class'})):getResourceAsStream(ResourceUtil, Resource),
         InputStream.
 

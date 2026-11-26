@@ -18,19 +18,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LicenseInitInfoUtil':new()),
+    erlang:put({?MODULE, instance}, 'LicenseInitInfoUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'INITFILENAME'}, "licenseinitdata.dat"),
-    put({This, 'ABOUT'}, "about"),
-    put({This, 'PRIVACY_POLICY'}, "privacy_policy"),
-    put({This, 'OFFICIAL_ALLBINARY_SERVICES_SERVER'}, "https://services.allbinary.com/LicServ/serverssl.php"),
+    erlang:put({This, 'INITFILENAME'}, "licenseinitdata.dat"),
+    erlang:put({This, 'ABOUT'}, "about"),
+    erlang:put({This, 'PRIVACY_POLICY'}, "privacy_policy"),
+    erlang:put({This, 'OFFICIAL_ALLBINARY_SERVICES_SERVER'}, "https://services.allbinary.com/LicServ/serverssl.php"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LicenseInitInfoUtil', instance)).
+        erlang:get(allbinary_java:static_key('LicenseInitInfoUtil', instance)).
 
 setFilePath(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         ok.
@@ -38,7 +38,7 @@ setFilePath(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefine
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,12 +52,12 @@ write(This, InitData) ->
 
 % throws Exception
 read(This) ->
-        (get({This, '$class'})):readAgain(This, 0).
+        (erlang:get({This, '$class'})):readAgain(This, 0).
 
 % throws Exception
 readAgain(This, InitializeCounter) when is_integer(InitializeCounter) ->
         LicenseInitInfo = 'LicenseInitInfo':new(),
-        (get({LicenseInitInfo, '$class'})):clearServers(LicenseInitInfo),
-        (get({LicenseInitInfo, '$class'})):addServer(LicenseInitInfo, get({This, 'OFFICIAL_ALLBINARY_SERVICES_SERVER'})),
+        (erlang:get({LicenseInitInfo, '$class'})):clearServers(LicenseInitInfo),
+        (erlang:get({LicenseInitInfo, '$class'})):addServer(LicenseInitInfo, erlang:get({This, 'OFFICIAL_ALLBINARY_SERVICES_SERVER'})),
         LicenseInitInfo.
 

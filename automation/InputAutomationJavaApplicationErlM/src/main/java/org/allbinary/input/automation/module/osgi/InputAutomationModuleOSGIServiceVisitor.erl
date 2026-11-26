@@ -28,15 +28,15 @@
 -allbinary_implements(['OSGIServiceVisitorInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,24 +45,24 @@ new() ->
         ok.
 
 visit(This, AnyType) ->
-        (get({This, '$class'})):visit(This, AnyType)
+        (erlang:get({This, '$class'})):visit(This, AnyType)
 % unreachable Java overload visit(OSGIServiceInterface osgiServiceInterface) has the same guards as an earlier clause
 .
 
 visit__LAny_2(This, AnyType) ->
-        (get({This, '$class'})):visit(This, AnyType).
+        (erlang:get({This, '$class'})):visit(This, AnyType).
 
 visit__LOSGIServiceInterface_2(This, OsgiServiceInterface) ->
         try
         try
             InputAutomationModuleService = OsgiServiceInterface,
-            InputAutomationModuleInterfaceArray = (get({InputAutomationModuleService, '$class'})):getInputAutomationModuleInterfaceArray(InputAutomationModuleService),
+            InputAutomationModuleInterfaceArray = (erlang:get({InputAutomationModuleService, '$class'})):getInputAutomationModuleInterfaceArray(InputAutomationModuleService),
             lists:foreach(fun(Index) ->
-                (fun(Target_N66193) -> (get({Target_N66193, '$class'})):onAdd(Target_N66193, 'InputAutomationConfigurationUtil':getChangeEvent(array:get(Index, InputAutomationModuleInterfaceArray))) end)('InputAutomationJFrame':getInstance())
+                (fun(Target_N66193) -> (erlang:get({Target_N66193, '$class'})):onAdd(Target_N66193, 'InputAutomationConfigurationUtil':getChangeEvent(array:get(Index, InputAutomationModuleInterfaceArray))) end)('InputAutomationJFrame':getInstance())
             end, lists:seq(0, array:size(InputAutomationModuleInterfaceArray) - 1)),
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "visit", E),
+            (fun(Target_N66369) -> (erlang:get({Target_N66369, '$class'})):put(Target_N66369, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "visit", E) end)(erlang:get({This, logUtil})),
             throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

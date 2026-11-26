@@ -20,21 +20,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BasicColorCacheFactory':new()),
+    erlang:put({?MODULE, instance}, 'BasicColorCacheFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, hashtable}, (fun(Target_N65756) -> (get({Target_N65756, '$class'})):createHashtable(Target_N65756) end)('StdUtil':getInstance())),
+    erlang:put({This, hashtable}, (fun(Target_N65756) -> (erlang:get({Target_N65756, '$class'})):createHashtable(Target_N65756) end)('StdUtil':getInstance())),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BasicColorCacheFactory', instance)).
+        erlang:get(allbinary_java:static_key('BasicColorCacheFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,15 +43,15 @@ new() ->
         ok.
 
 add(This, BasicDefaultColor) ->
-        (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), (get({BasicDefaultColor, '$class'})):intValue(BasicDefaultColor), BasicDefaultColor).
+        (fun(Target_N65843) -> (erlang:get({Target_N65843, '$class'})):put(Target_N65843, (erlang:get({BasicDefaultColor, '$class'})):intValue(BasicDefaultColor), BasicDefaultColor) end)(erlang:get({This, hashtable})).
 
 getAndOrCreate(This, Integer) ->
-        put({local, basicColor}, (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), Integer)),
-        case (get({local, basicColor}) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N65953', basicColor}, (fun(Target_N65975) -> (erlang:get({Target_N65975, '$class'})):get(Target_N65975, Integer) end)(erlang:get({This, hashtable}))),
+        case (erlang:get({local, ?MODULE, 'N65953', basicColor}) =:= undefined) of
             true ->
-            put({local, basicColor}, (fun(Target_N66069) -> (get({Target_N66069, '$class'})):createInstance(Target_N66069, (get({Integer, '$class'})):intValue(Integer)) end)('BasicColorFactory':getInstance())),
-            (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), Integer, get({local, basicColor}));
+            erlang:put({local, ?MODULE, 'N65953', basicColor}, (fun(Target_N66069) -> (erlang:get({Target_N66069, '$class'})):createInstance(Target_N66069, (erlang:get({Integer, '$class'})):intValue(Integer)) end)('BasicColorFactory':getInstance())),
+            (fun(Target_N66117) -> (erlang:get({Target_N66117, '$class'})):put(Target_N66117, Integer, erlang:get({local, ?MODULE, 'N65953', basicColor})) end)(erlang:get({This, hashtable}));
             false -> ok
         end,
-        get({local, basicColor}).
+        erlang:get({local, ?MODULE, 'N65953', basicColor}).
 

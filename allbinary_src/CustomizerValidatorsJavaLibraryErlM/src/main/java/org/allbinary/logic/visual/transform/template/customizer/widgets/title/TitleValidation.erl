@@ -33,14 +33,14 @@
     apply('TitleView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,7 +51,7 @@ new() ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
@@ -65,27 +65,27 @@ new(Node) ->
 isValid(This) ->
         try
         try
-            case (fun(Target_N66142) -> (get({Target_N66142, '$class'})):contains(Target_N66142, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66142) -> (erlang:get({Target_N66142, '$class'})):contains(Target_N66142, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "TitleValidation", This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N66201) -> (erlang:get({Target_N66201, '$class'})):putF(Target_N66201, "TitleValidation", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            put({local, valid}, true),
-            case (not (fun(Target_N66303) -> (get({Target_N66303, '$class'})):isValidRequired(Target_N66303, (get({This, '$class'})):getTitle(This), 1, get({'TitleData':getInstance(), 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
+            erlang:put({local, ?MODULE, 'N66123', valid}, true),
+            case (not (fun(Target_N66303) -> (erlang:get({Target_N66303, '$class'})):isValidRequired(Target_N66303, (erlang:get({This, '$class'})):getTitle(This), 1, erlang:get({'TitleData':getInstance(), 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N66123', valid}, false);
                 false -> ok
             end,
-            case (fun(Target_N66414) -> (get({Target_N66414, '$class'})):contains(Target_N66414, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66414) -> (erlang:get({Target_N66414, '$class'})):contains(Target_N66414, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["TitleValidation: ", get({local, valid})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N66473) -> (erlang:get({Target_N66473, '$class'})):putF(Target_N66473, allbinary_java:string_concat(["TitleValidation: ", erlang:get({local, ?MODULE, 'N66123', valid})]), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', get({local, valid})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N66123', valid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66565) -> (get({Target_N66565, '$class'})):contains(Target_N66565, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66565) -> (erlang:get({Target_N66565, '$class'})):contains(Target_N66565, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N66624) -> (erlang:get({Target_N66624, '$class'})):put(Target_N66624, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -96,12 +96,12 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Title is not valid."),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Title is not valid."),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66865) -> (get({Target_N66865, '$class'})):contains(Target_N66865, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66865) -> (erlang:get({Target_N66865, '$class'})):contains(Target_N66865, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N66924) -> (erlang:get({Target_N66924, '$class'})):put(Target_N66924, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})

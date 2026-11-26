@@ -28,17 +28,17 @@ init_fields(This) ->
 new(InputRobotInterfaceArray) when (is_tuple(InputRobotInterfaceArray) orelse InputRobotInterfaceArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, InputRobotInterfaceArray),
     This.
 
 '$init'(This, InputRobotInterfaceArray) when (is_tuple(InputRobotInterfaceArray) orelse InputRobotInterfaceArray =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):setInputRobotInterfaceArray(This, InputRobotInterfaceArray).
+        (erlang:get({This, '$class'})):setInputRobotInterfaceArray(This, InputRobotInterfaceArray).
 
 getInputRobotInterfaceArray(This) ->
-        get({This, inputRobotInterfaceArray}).
+        erlang:get({This, inputRobotInterfaceArray}).
 
 setInputRobotInterfaceArray(This, InputRobotInterfaceArray) when (is_tuple(InputRobotInterfaceArray) orelse InputRobotInterfaceArray =:= undefined) ->
-        put({This, inputRobotInterfaceArray}, InputRobotInterfaceArray).
+        erlang:put({This, inputRobotInterfaceArray}, InputRobotInterfaceArray).
 

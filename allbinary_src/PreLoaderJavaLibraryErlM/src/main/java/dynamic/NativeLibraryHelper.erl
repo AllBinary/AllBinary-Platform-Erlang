@@ -25,14 +25,14 @@ init_fields(This) ->
 new(Library) when (is_list(Library) orelse Library =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Library),
     This.
 
 '$init'(This, Library) when (is_list(Library) orelse Library =:= undefined) ->
     init_fields(This),
-        put({This, library}, Library).
+        erlang:put({This, library}, Library).
 
 load(This) ->
-        'System':loadLibrary(get({This, library})).
+        'System':loadLibrary(erlang:get({This, library})).
 

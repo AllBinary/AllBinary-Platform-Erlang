@@ -29,13 +29,13 @@
     apply('BaseTouchInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,24 +47,24 @@ new() ->
 getList(This) ->
         try
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+            (fun(Target_N65873) -> (erlang:get({Target_N65873, '$class'})):putF(Target_N65873, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
             List = 'BasicArrayListD':new(),
             TouchButtonLocationHelper = 'TouchButtonLocationHelper':new(),
             CellPositionFactory = 'CellPositionFactory':getInstance(),
             BasicTouchButtonCellPositionFactory = 'BasicTouchButtonCellPositionFactory':new(),
-            case ((get({BasicTouchButtonCellPositionFactory, 'SECOND_FROM_TOP_LEFT'}) =/= get({CellPositionFactory, 'NONE'})) andalso (get({BasicTouchButtonCellPositionFactory, 'SECOND_FROM_TOP_RIGHT'}) =/= get({CellPositionFactory, 'NONE'}))) of
+            case ((erlang:get({BasicTouchButtonCellPositionFactory, 'SECOND_FROM_TOP_LEFT'}) =/= erlang:get({CellPositionFactory, 'NONE'})) andalso (erlang:get({BasicTouchButtonCellPositionFactory, 'SECOND_FROM_TOP_RIGHT'}) =/= erlang:get({CellPositionFactory, 'NONE'}))) of
                 true ->
                 CommonButtons = 'CommonButtons':getInstance(),
-                UP = 'TouchButton':createButton(get({'BasicTouchInputFactory':getInstance(), 'SPECIAL_BUTTON_TWO'}), 'TouchButtonUpgradeResource':getInstance(), get({CommonButtons, 'NORMAL_BUTTON'}), get({BasicTouchButtonCellPositionFactory, 'SECOND_FROM_TOP_LEFT'}), (get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper), (get({TouchButtonLocationHelper, '$class'})):getRowsRemainderHalf(TouchButtonLocationHelper)),
-                DOWN = 'TouchButton':createButton(get({'BasicTouchInputFactory':getInstance(), 'SPECIAL_BUTTON_ONE'}), 'TouchButtonDowngradeResource':getInstance(), get({CommonButtons, 'NORMAL_BUTTON'}), get({BasicTouchButtonCellPositionFactory, 'SECOND_FROM_TOP_RIGHT'}), (get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper), (get({TouchButtonLocationHelper, '$class'})):getRowsRemainderHalf(TouchButtonLocationHelper)),
-                (get({List, '$class'})):add(List, UP),
-                (get({List, '$class'})):add(List, DOWN);
+                UP = 'TouchButton':createButton(erlang:get({'BasicTouchInputFactory':getInstance(), 'SPECIAL_BUTTON_TWO'}), 'TouchButtonUpgradeResource':getInstance(), erlang:get({CommonButtons, 'NORMAL_BUTTON'}), erlang:get({BasicTouchButtonCellPositionFactory, 'SECOND_FROM_TOP_LEFT'}), (erlang:get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper), (erlang:get({TouchButtonLocationHelper, '$class'})):getRowsRemainderHalf(TouchButtonLocationHelper)),
+                DOWN = 'TouchButton':createButton(erlang:get({'BasicTouchInputFactory':getInstance(), 'SPECIAL_BUTTON_ONE'}), 'TouchButtonDowngradeResource':getInstance(), erlang:get({CommonButtons, 'NORMAL_BUTTON'}), erlang:get({BasicTouchButtonCellPositionFactory, 'SECOND_FROM_TOP_RIGHT'}), (erlang:get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper), (erlang:get({TouchButtonLocationHelper, '$class'})):getRowsRemainderHalf(TouchButtonLocationHelper)),
+                (erlang:get({List, '$class'})):add(List, UP),
+                (erlang:get({List, '$class'})):add(List, DOWN);
                 false -> ok
             end,
             throw({'$return', List})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E),
-            throw({'$return', (fun(Target_N66730) -> (get({Target_N66730, '$class'})):getImmutableInstance(Target_N66730) end)('BasicArrayListUtil':getInstance())})
+            (fun(Target_N66655) -> (erlang:get({Target_N66655, '$class'})):put(Target_N66655, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil})),
+            throw({'$return', (fun(Target_N66730) -> (erlang:get({Target_N66730, '$class'})):getImmutableInstance(Target_N66730) end)('BasicArrayListUtil':getInstance())})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

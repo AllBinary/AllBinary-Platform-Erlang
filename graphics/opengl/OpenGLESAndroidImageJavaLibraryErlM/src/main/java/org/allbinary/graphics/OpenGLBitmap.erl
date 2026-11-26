@@ -19,31 +19,31 @@ init_fields(This) ->
 new(Bitmap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Bitmap),
     This.
 
 '$init'(This, Bitmap) ->
     'PlatformBitmapBase':'$init'(This),
     init_fields(This),
-        put({This, bitmap}, Bitmap).
+        erlang:put({This, bitmap}, Bitmap).
 
 getPixels(This, Pixels, Offset, Stride, X, Y, Width, Height) when (is_tuple(Pixels) orelse Pixels =:= undefined), is_integer(Offset), is_integer(Stride), is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height) ->
-        (get({get({This, bitmap}), '$class'})):getPixels(get({This, bitmap}), Pixels, Offset, Stride, X, Y, Width, Height);
+        (fun(Target_N65773) -> (erlang:get({Target_N65773, '$class'})):getPixels(Target_N65773, Pixels, Offset, Stride, X, Y, Width, Height) end)(erlang:get({This, bitmap}));
 getPixels(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7) ->
     'PlatformBitmapBase':getPixels(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 setPixels(This, Pixels, Offset, Stride, X, Y, Width, Height) when (is_tuple(Pixels) orelse Pixels =:= undefined), is_integer(Offset), is_integer(Stride), is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height) ->
-        (get({get({This, bitmap}), '$class'})):setPixels(get({This, bitmap}), Pixels, Offset, Stride, X, Y, Width, Height);
+        (fun(Target_N65979) -> (erlang:get({Target_N65979, '$class'})):setPixels(Target_N65979, Pixels, Offset, Stride, X, Y, Width, Height) end)(erlang:get({This, bitmap}));
 setPixels(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7) ->
     'PlatformBitmapBase':setPixels(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 getWidth(This) ->
-        (get({get({This, bitmap}), '$class'})):getWidth(get({This, bitmap})).
+        (fun(Target_N66185) -> (erlang:get({Target_N66185, '$class'})):getWidth(Target_N66185) end)(erlang:get({This, bitmap})).
 
 getHeight(This) ->
-        (get({get({This, bitmap}), '$class'})):getHeight(get({This, bitmap})).
+        (fun(Target_N66245) -> (erlang:get({Target_N66245, '$class'})):getHeight(Target_N66245) end)(erlang:get({This, bitmap})).
 
 recycle(This) ->
-        (get({get({This, bitmap}), '$class'})):recycle(get({This, bitmap})).
+        (fun(Target_N66305) -> (erlang:get({Target_N66305, '$class'})):recycle(Target_N66305) end)(erlang:get({This, bitmap})).
 

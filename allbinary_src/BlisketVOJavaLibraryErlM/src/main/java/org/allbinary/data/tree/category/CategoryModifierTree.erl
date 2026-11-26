@@ -33,75 +33,75 @@
     apply('CategoryPrivateTree', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, directory}, 'Directory':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, directory}, 'Directory':getInstance()),
     ok.
 
 
 new(CategoryFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryFactoryInterface),
     This.
 
 '$init'(This, CategoryFactoryInterface) ->
         'CategoryPrivateTree':'$init'(This, CategoryFactoryInterface),
         init_fields(This),
-        case (fun(Target_N66102) -> (get({Target_N66102, '$class'})):contains(Target_N66102, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66102) -> (erlang:get({Target_N66102, '$class'})):contains(Target_N66102, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)");
+            (fun(Target_N66161) -> (erlang:get({Target_N66161, '$class'})):putF(Target_N66161, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)") end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 insert(This, ParentCategoryInterface, NewChildCategoryInterface) ->
         try
-            case (fun(Target_N66266) -> (get({Target_N66266, '$class'})):contains(Target_N66266, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66266) -> (erlang:get({Target_N66266, '$class'})):contains(Target_N66266, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Inserting", This, "insert()");
+                (fun(Target_N66325) -> (erlang:get({Target_N66325, '$class'})):putF(Target_N66325, "Inserting", This, "insert()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            case (fun(Target_N66365) -> (get({Target_N66365, '$class'})):booleanValue(Target_N66365) end)((get({ParentCategoryInterface, '$class'})):isValid(ParentCategoryInterface)) of
+            case (fun(Target_N66365) -> (erlang:get({Target_N66365, '$class'})):booleanValue(Target_N66365) end)((erlang:get({ParentCategoryInterface, '$class'})):isValid(ParentCategoryInterface)) of
                 true ->
-                (get({ParentCategoryInterface, '$class'})):addChild(ParentCategoryInterface, NewChildCategoryInterface),
-                DirectoryToBeCreatedAbPath = 'AbPath':new(allbinary_java:string_concat([(fun(Target_N66480) -> (get({Target_N66480, '$class'})):toString(Target_N66480) end)((get({NewChildCategoryInterface, '$class'})):getRootFilePath(NewChildCategoryInterface)), (fun(Target_N66504) -> (get({Target_N66504, '$class'})):toString(Target_N66504) end)((get({NewChildCategoryInterface, '$class'})):getPath(NewChildCategoryInterface))]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-                (get({get({This, directory}), '$class'})):create(get({This, directory}), DirectoryToBeCreatedAbPath),
-                case (fun(Target_N66608) -> (get({Target_N66608, '$class'})):contains(Target_N66608, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                (erlang:get({ParentCategoryInterface, '$class'})):addChild(ParentCategoryInterface, NewChildCategoryInterface),
+                DirectoryToBeCreatedAbPath = 'AbPath':new(allbinary_java:string_concat([(fun(Target_N66480) -> (erlang:get({Target_N66480, '$class'})):toString(Target_N66480) end)((erlang:get({NewChildCategoryInterface, '$class'})):getRootFilePath(NewChildCategoryInterface)), (fun(Target_N66504) -> (erlang:get({Target_N66504, '$class'})):toString(Target_N66504) end)((erlang:get({NewChildCategoryInterface, '$class'})):getPath(NewChildCategoryInterface))]), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+                (fun(Target_N66574) -> (erlang:get({Target_N66574, '$class'})):create(Target_N66574, DirectoryToBeCreatedAbPath) end)(erlang:get({This, directory})),
+                case (fun(Target_N66608) -> (erlang:get({Target_N66608, '$class'})):contains(Target_N66608, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Saving", This, "insert()");
+                    (fun(Target_N66667) -> (erlang:get({Target_N66667, '$class'})):putF(Target_N66667, "Saving", This, "insert()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                (get({This, '$class'})):save(This, ParentCategoryInterface),
-                (get({This, '$class'})):save(This, NewChildCategoryInterface);
+                (erlang:get({This, '$class'})):save(This, ParentCategoryInterface),
+                (erlang:get({This, '$class'})):save(This, NewChildCategoryInterface);
                 false ->
                 erlang:error({'Exception', "Will Not Add Null Category"})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66774) -> (get({Target_N66774, '$class'})):contains(Target_N66774, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66774) -> (erlang:get({Target_N66774, '$class'})):contains(Target_N66774, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "insert", E);
+                (fun(Target_N66833) -> (erlang:get({Target_N66833, '$class'})):put(Target_N66833, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, "insert", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end.
 
 delete(This, ParentCategoryInterface, ExistingChildCategoryInterface) ->
         try
-            case (fun(Target_N66996) -> (get({Target_N66996, '$class'})):booleanValue(Target_N66996) end)((get({ParentCategoryInterface, '$class'})):isValid(ParentCategoryInterface)) of
+            case (fun(Target_N66996) -> (erlang:get({Target_N66996, '$class'})):booleanValue(Target_N66996) end)((erlang:get({ParentCategoryInterface, '$class'})):isValid(ParentCategoryInterface)) of
                 true ->
-                (get({ParentCategoryInterface, '$class'})):addChild(ParentCategoryInterface, ExistingChildCategoryInterface),
-                DirectoryToBeDeletedAbPath = 'AbPath':new(allbinary_java:string_concat([(fun(Target_N67107) -> (get({Target_N67107, '$class'})):toString(Target_N67107) end)((get({ExistingChildCategoryInterface, '$class'})):getRootFilePath(ExistingChildCategoryInterface)), (fun(Target_N67131) -> (get({Target_N67131, '$class'})):toString(Target_N67131) end)((get({ExistingChildCategoryInterface, '$class'})):getPath(ExistingChildCategoryInterface))]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-                (get({This, '$class'})):delete(This, ExistingChildCategoryInterface),
-                (get({ParentCategoryInterface, '$class'})):removeChild(ParentCategoryInterface, ExistingChildCategoryInterface),
-                (get({This, '$class'})):save(This, ParentCategoryInterface),
-                (get({get({This, directory}), '$class'})):remove(get({This, directory}), DirectoryToBeDeletedAbPath);
+                (erlang:get({ParentCategoryInterface, '$class'})):addChild(ParentCategoryInterface, ExistingChildCategoryInterface),
+                DirectoryToBeDeletedAbPath = 'AbPath':new(allbinary_java:string_concat([(fun(Target_N67107) -> (erlang:get({Target_N67107, '$class'})):toString(Target_N67107) end)((erlang:get({ExistingChildCategoryInterface, '$class'})):getRootFilePath(ExistingChildCategoryInterface)), (fun(Target_N67131) -> (erlang:get({Target_N67131, '$class'})):toString(Target_N67131) end)((erlang:get({ExistingChildCategoryInterface, '$class'})):getPath(ExistingChildCategoryInterface))]), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+                (erlang:get({This, '$class'})):delete(This, ExistingChildCategoryInterface),
+                (erlang:get({ParentCategoryInterface, '$class'})):removeChild(ParentCategoryInterface, ExistingChildCategoryInterface),
+                (erlang:get({This, '$class'})):save(This, ParentCategoryInterface),
+                (fun(Target_N67284) -> (erlang:get({Target_N67284, '$class'})):remove(Target_N67284, DirectoryToBeDeletedAbPath) end)(erlang:get({This, directory}));
                 false ->
                 erlang:error({'Exception', "Will Not Add Null Category"})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67333) -> (get({Target_N67333, '$class'})):contains(Target_N67333, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67333) -> (erlang:get({Target_N67333, '$class'})):contains(Target_N67333, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
+                (fun(Target_N67392) -> (erlang:get({Target_N67392, '$class'})):put(Target_N67392, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, erlang:get({erlang:get({This, commonStrings}), delete}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end.

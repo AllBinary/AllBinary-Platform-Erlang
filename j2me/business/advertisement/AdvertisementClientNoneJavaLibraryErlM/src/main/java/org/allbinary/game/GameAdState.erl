@@ -36,14 +36,14 @@ init_fields(This) ->
 new(AdConfiguration) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AdConfiguration),
     This.
 
 '$init'(This, AdConfiguration) ->
         'GameAdStateBase':'$init'(This, AdConfiguration),
         init_fields(This),
-        (fun(Target_N65812) -> (get({Target_N65812, '$class'})):addListenerInterface(Target_N65812, This) end)('VirtualKeyboardEventHandler':getInstance()).
+        (fun(Target_N65812) -> (erlang:get({Target_N65812, '$class'})):addListenerInterface(Target_N65812, This) end)('VirtualKeyboardEventHandler':getInstance()).
 
 % throws Exception
 onVirtualKeyboardEvent(This, VirtualKeyboardEvent) ->

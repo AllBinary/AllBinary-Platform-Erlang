@@ -27,26 +27,26 @@ init_fields(This) ->
 new(Vendor, Type) when (is_list(Vendor) orelse Vendor =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Vendor, Type),
     This.
 
 '$init'(This, Vendor, Type) when (is_list(Vendor) orelse Vendor =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
     init_fields(This),
-        put({This, vendor}, Vendor),
-        put({This, type}, Type).
+        erlang:put({This, vendor}, Vendor),
+        erlang:put({This, type}, Type).
 
 getVendor(This) ->
-        get({This, vendor}).
+        erlang:get({This, vendor}).
 
 getType(This) ->
-        get({This, type}).
+        erlang:get({This, type}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "CacheType: Vendor: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getVendor(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getType(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "CacheType: Vendor: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getVendor(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getType(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

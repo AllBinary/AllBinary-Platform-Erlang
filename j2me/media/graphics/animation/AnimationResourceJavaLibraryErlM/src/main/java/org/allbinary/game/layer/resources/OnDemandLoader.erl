@@ -37,33 +37,33 @@ init_fields(This) ->
 new(OnDemandResourcesFactory, GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, ResourceAnimationInterfaceFactoryInterfaceFactory) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OnDemandResourcesFactory, GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, ResourceAnimationInterfaceFactoryInterfaceFactory),
     This.
 
 '$init'(This, OnDemandResourcesFactory, GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, ResourceAnimationInterfaceFactoryInterfaceFactory) ->
     init_fields(This),
-        put({This, onDemandResourcesFactory}, OnDemandResourcesFactory),
-        put({This, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory}, GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory),
-        put({This, resourceAnimationInterfaceFactoryInterfaceFactory}, ResourceAnimationInterfaceFactoryInterfaceFactory).
+        erlang:put({This, onDemandResourcesFactory}, OnDemandResourcesFactory),
+        erlang:put({This, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory}, GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory),
+        erlang:put({This, resourceAnimationInterfaceFactoryInterfaceFactory}, ResourceAnimationInterfaceFactoryInterfaceFactory).
 
 % throws Exception
 init(This, ImageCache, Level, LoadingString) when is_integer(Level), (is_list(LoadingString) orelse LoadingString =:= undefined) ->
         try
         ResourceLoadingLevelFactory = 'ResourceLoadingLevelFactory':getInstance(),
-        case (fun(Target_N66220) -> (get({Target_N66220, '$class'})):isFeature(Target_N66220, get({'MainFeatureFactory':getInstance(), 'LOAD_ALL'})) end)('Features':getInstance()) of
+        case (fun(Target_N66220) -> (erlang:get({Target_N66220, '$class'})):isFeature(Target_N66220, erlang:get({'MainFeatureFactory':getInstance(), 'LOAD_ALL'})) end)('Features':getInstance()) of
             true ->
-            case (get({get({This, resourceAnimationInterfaceFactoryInterfaceFactory}), '$class'})):isInitialized(get({This, resourceAnimationInterfaceFactoryInterfaceFactory})) of
+            case (fun(Target_N66441) -> (erlang:get({Target_N66441, '$class'})):isInitialized(Target_N66441) end)(erlang:get({This, resourceAnimationInterfaceFactoryInterfaceFactory})) of
                 true ->
                 throw({'$return', ok});
                 false -> ok
             end,
-            (get({This, '$class'})):initAll(This, ImageCache, LoadingString);
+            (erlang:get({This, '$class'})):initAll(This, ImageCache, LoadingString);
             false ->
-            case (Level =/= (get({get({ResourceLoadingLevelFactory, 'LOAD_ALL'}), '$class'})):getLevel(get({ResourceLoadingLevelFactory, 'LOAD_ALL'}))) of
+            case (Level =/= (fun(Target_N66286) -> (erlang:get({Target_N66286, '$class'})):getLevel(Target_N66286) end)(erlang:get({ResourceLoadingLevelFactory, 'LOAD_ALL'}))) of
             true ->
-            LayerPlacementInterfaceBasicArrayListFactoryInterface = (get({get({This, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory}), '$class'})):getInstance(get({This, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory}), Level),
-            (get({This, '$class'})):initLevel(This, LayerPlacementInterfaceBasicArrayListFactoryInterface, ImageCache, Level, LoadingString);
+            LayerPlacementInterfaceBasicArrayListFactoryInterface = (fun(Target_N66334) -> (erlang:get({Target_N66334, '$class'})):getInstance(Target_N66334, Level) end)(erlang:get({This, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory})),
+            (erlang:get({This, '$class'})):initLevel(This, LayerPlacementInterfaceBasicArrayListFactoryInterface, ImageCache, Level, LoadingString);
             false -> ok
         end
         end
@@ -71,15 +71,15 @@ init(This, ImageCache, Level, LoadingString) when is_integer(Level), (is_list(Lo
 
 % throws Exception
 initAll(This, ImageCache, LoadingString) when (is_list(LoadingString) orelse LoadingString =:= undefined) ->
-        put({local, index}, 0),
+        erlang:put({local, ?MODULE, 'N66607', index}, 0),
         Portion = 120,
-        put({local, onDemandResources}, undefined),
-        put({local, onDemandIndex}, (get({get({This, onDemandResourcesFactory}), '$class'})):size(get({This, onDemandResourcesFactory}))),
-        (fun Loop() -> case (begin put({local, onDemandIndex}, get({local, onDemandIndex}) - 1), get({local, onDemandIndex}) end >= 0) of true ->
-            put({local, onDemandResources}, (get({get({This, onDemandResourcesFactory}), '$class'})):remove(get({This, onDemandResourcesFactory}), get({local, onDemandIndex}))),
-            case (get({local, onDemandResources}) =/= get(allbinary_java:static_key('OnDemandResources', 'NULL_ON_DEMAND_RESOURCES'))) of
+        erlang:put({local, ?MODULE, 'N66607', onDemandResources}, undefined),
+        erlang:put({local, ?MODULE, 'N66607', onDemandIndex}, (fun(Target_N66911) -> (erlang:get({Target_N66911, '$class'})):size(Target_N66911) end)(erlang:get({This, onDemandResourcesFactory}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66607', onDemandIndex}, erlang:get({local, ?MODULE, 'N66607', onDemandIndex}) - 1), erlang:get({local, ?MODULE, 'N66607', onDemandIndex}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N66607', onDemandResources}, (fun(Target_N66726) -> (erlang:get({Target_N66726, '$class'})):remove(Target_N66726, erlang:get({local, ?MODULE, 'N66607', onDemandIndex})) end)(erlang:get({This, onDemandResourcesFactory}))),
+            case (erlang:get({local, ?MODULE, 'N66607', onDemandResources}) =/= erlang:get(allbinary_java:static_key('OnDemandResources', 'NULL_ON_DEMAND_RESOURCES'))) of
                 true ->
-                put({local, index}, (get({get({local, onDemandResources}), '$class'})):initAt(get({local, onDemandResources}), ImageCache, get({This, resourceAnimationInterfaceFactoryInterfaceFactory}), Portion, LoadingString, get({local, index})));
+                erlang:put({local, ?MODULE, 'N66607', index}, (fun(Target_N66810) -> (erlang:get({Target_N66810, '$class'})):initAt(Target_N66810, ImageCache, erlang:get({This, resourceAnimationInterfaceFactoryInterfaceFactory}), Portion, LoadingString, erlang:get({local, ?MODULE, 'N66607', index})) end)(erlang:get({local, ?MODULE, 'N66607', onDemandResources})));
                 false -> ok
             end,
             Loop();
@@ -89,16 +89,16 @@ initAll(This, ImageCache, LoadingString) when (is_list(LoadingString) orelse Loa
 initLevel(This, LayerPlacementInterfaceBasicArrayListFactoryInterface, ImageCache, Level, LoadingString) when is_integer(Level), (is_list(LoadingString) orelse LoadingString =:= undefined) ->
         CommonStrings = 'CommonStrings':getInstance(),
         Portion = 120,
-        put({local, index}, 0),
-        OnDemandArray = (get({LayerPlacementInterfaceBasicArrayListFactoryInterface, '$class'})):getOnDemandResources(LayerPlacementInterfaceBasicArrayListFactoryInterface),
-        'PreLogUtil':put((fun(Target_N67216) -> (get({Target_N67216, '$class'})):toString(Target_N67216) end)((fun(Target_N67223) -> (get({Target_N67223, '$class'})):appendint(Target_N67223, array:size(OnDemandArray)) end)((fun(Target_N67230) -> (get({Target_N67230, '$class'})):append(Target_N67230, get({CommonStrings, 'START'})) end)('StringMaker':new()))), This, "initLevel"),
-        put({local, onDemandResources}, undefined),
-        put({local, onDemandIndex}, array:size(OnDemandArray)),
-        (fun Loop() -> case (begin put({local, onDemandIndex}, get({local, onDemandIndex}) - 1), get({local, onDemandIndex}) end >= 0) of true ->
-            put({local, onDemandResources}, (get({get({This, onDemandResourcesFactory}), '$class'})):remove(get({This, onDemandResourcesFactory}), array:get(get({local, onDemandIndex}), OnDemandArray))),
-            case (get({local, onDemandResources}) =/= get(allbinary_java:static_key('OnDemandResources', 'NULL_ON_DEMAND_RESOURCES'))) of
+        erlang:put({local, ?MODULE, 'N67022', index}, 0),
+        OnDemandArray = (erlang:get({LayerPlacementInterfaceBasicArrayListFactoryInterface, '$class'})):getOnDemandResources(LayerPlacementInterfaceBasicArrayListFactoryInterface),
+        'PreLogUtil':put((fun(Target_N67216) -> (erlang:get({Target_N67216, '$class'})):toString(Target_N67216) end)((fun(Target_N67223) -> (erlang:get({Target_N67223, '$class'})):appendint(Target_N67223, array:size(OnDemandArray)) end)((fun(Target_N67230) -> (erlang:get({Target_N67230, '$class'})):append(Target_N67230, erlang:get({CommonStrings, 'START'})) end)('StringMaker':new()))), This, "initLevel"),
+        erlang:put({local, ?MODULE, 'N67022', onDemandResources}, undefined),
+        erlang:put({local, ?MODULE, 'N67022', onDemandIndex}, array:size(OnDemandArray)),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N67022', onDemandIndex}, erlang:get({local, ?MODULE, 'N67022', onDemandIndex}) - 1), erlang:get({local, ?MODULE, 'N67022', onDemandIndex}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N67022', onDemandResources}, (fun(Target_N67350) -> (erlang:get({Target_N67350, '$class'})):remove(Target_N67350, array:get(erlang:get({local, ?MODULE, 'N67022', onDemandIndex}), OnDemandArray)) end)(erlang:get({This, onDemandResourcesFactory}))),
+            case (erlang:get({local, ?MODULE, 'N67022', onDemandResources}) =/= erlang:get(allbinary_java:static_key('OnDemandResources', 'NULL_ON_DEMAND_RESOURCES'))) of
                 true ->
-                put({local, index}, (get({get({local, onDemandResources}), '$class'})):initAt(get({local, onDemandResources}), ImageCache, get({This, resourceAnimationInterfaceFactoryInterfaceFactory}), Portion, LoadingString, get({local, index})));
+                erlang:put({local, ?MODULE, 'N67022', index}, (fun(Target_N67446) -> (erlang:get({Target_N67446, '$class'})):initAt(Target_N67446, ImageCache, erlang:get({This, resourceAnimationInterfaceFactoryInterfaceFactory}), Portion, LoadingString, erlang:get({local, ?MODULE, 'N67022', index})) end)(erlang:get({local, ?MODULE, 'N67022', onDemandResources})));
                 false -> ok
             end,
             Loop();

@@ -30,40 +30,40 @@ init_fields(This) ->
 new(LibraryName) when (is_list(LibraryName) orelse LibraryName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LibraryName),
     This.
 
 '$init'(This, LibraryName) when (is_list(LibraryName) orelse LibraryName =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):setLibraryName(This, LibraryName).
+        (erlang:get({This, '$class'})):setLibraryName(This, LibraryName).
 
 % throws Exception
 load(This) ->
-        Params = array:new(1, {default, undefined}),
-        array:set(0, (get({This, '$class'})):getLibraryName(This), Params),
-        Classes = array:new(1, {default, undefined}),
-        array:set(0, get({(get({This, '$class'})):getLibraryName(This), '$class'}), Classes),
-        put({This, loader}, 'NativeLibraryClassLoader':new((get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'})))),
-        MyClass = (get({get({This, loader}), '$class'})):loadClass(get({This, loader}), "dynamic.NativeLibraryHelper"),
-        Constructor = 'Class':getConstructor(MyClass, Classes),
-        put({This, anyType}, (get({Constructor, '$class'})):newInstance(Constructor, Params)),
+        erlang:put({local, ?MODULE, 'N65821', params}, array:new(1, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65821', params}, array:set(0, (erlang:get({This, '$class'})):getLibraryName(This), erlang:get({local, ?MODULE, 'N65821', params}))),
+        erlang:put({local, ?MODULE, 'N65821', classes}, array:new(1, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65821', classes}, array:set(0, erlang:get({(erlang:get({This, '$class'})):getLibraryName(This), '$class'}), erlang:get({local, ?MODULE, 'N65821', classes}))),
+        erlang:put({This, loader}, 'NativeLibraryClassLoader':new((fun(Target_N66050) -> (erlang:get({Target_N66050, '$class'})):getClassLoader(Target_N66050) end)(erlang:get({This, '$class'})))),
+        MyClass = (fun(Target_N66084) -> (erlang:get({Target_N66084, '$class'})):loadClass(Target_N66084, "dynamic.NativeLibraryHelper") end)(erlang:get({This, loader})),
+        Constructor = 'Class':getConstructor(MyClass, erlang:get({local, ?MODULE, 'N65821', classes})),
+        erlang:put({This, anyType}, (erlang:get({Constructor, '$class'})):newInstance(Constructor, erlang:get({local, ?MODULE, 'N65821', params}))),
         CommonStrings = 'CommonStrings':getInstance(),
-        Method = (get({get({get({This, anyType}), '$class'}), '$class'})):getMethod(get({get({This, anyType}), '$class'}), get({CommonStrings, 'LOAD'}), undefined),
-        (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined).
+        Method = (fun(Target_N66288) -> (erlang:get({Target_N66288, '$class'})):getMethod(Target_N66288, erlang:get({CommonStrings, 'LOAD'}), undefined) end)(erlang:get({erlang:get({This, anyType}), '$class'})),
+        (erlang:get({Method, '$class'})):invoke(Method, erlang:get({This, anyType}), undefined).
 
 unload(This) ->
-        put({This, anyType}, undefined),
-        put({This, loader}, undefined),
+        erlang:put({This, anyType}, undefined),
+        erlang:put({This, loader}, undefined),
         erlang:garbage_collect(),
         erlang:garbage_collect().
 
 toString(This) ->
-        allbinary_java:string_concat(["Library: ", (get({This, '$class'})):getLibraryName(This)]).
+        allbinary_java:string_concat(["Library: ", (erlang:get({This, '$class'})):getLibraryName(This)]).
 
 getLibraryName(This) ->
-        get({This, libraryName}).
+        erlang:get({This, libraryName}).
 
 setLibraryName(This, LibraryName) when (is_list(LibraryName) orelse LibraryName =:= undefined) ->
-        put({This, libraryName}, LibraryName).
+        erlang:put({This, libraryName}, LibraryName).
 

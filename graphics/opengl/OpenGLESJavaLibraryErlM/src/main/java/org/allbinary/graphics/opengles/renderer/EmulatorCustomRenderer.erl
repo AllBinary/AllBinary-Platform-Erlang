@@ -24,15 +24,15 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, renderStrings}, 'RendererStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, renderStrings}, 'RendererStrings':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,19 +41,19 @@ new() ->
 
 
 onSurfaceCreated(This, Gl, EglConfig) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'})),
+        (fun(Target_N65938) -> (erlang:get({Target_N65938, '$class'})):putF(Target_N65938, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, renderStrings}), 'ON_SURFACE_CREATED'})) end)(erlang:get({This, logUtil})),
         InitEmulatorFactory = 'InitEmulatorFactory':getInstance(),
-        case (not (get({InitEmulatorFactory, '$class'})):isInitEmulator(InitEmulatorFactory)) of
+        case (not (erlang:get({InitEmulatorFactory, '$class'})):isInitEmulator(InitEmulatorFactory)) of
             true ->
             try
                 WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization",
-                (fun Loop() -> case (not (get({InitEmulatorFactory, '$class'})):isInitEmulator(InitEmulatorFactory)) of true ->
-                    'PreLogUtil':put(WAIT_FOR_EMULATOR, This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'})),
+                (fun Loop() -> case (not (erlang:get({InitEmulatorFactory, '$class'})):isInitEmulator(InitEmulatorFactory)) of true ->
+                    'PreLogUtil':put(WAIT_FOR_EMULATOR, This, erlang:get({erlang:get({This, renderStrings}), 'ON_SURFACE_CREATED'})),
                     timer:sleep(180),
                     Loop();
                 false -> ok end end)()
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'}), E)
+                (fun(Target_N66258) -> (erlang:get({Target_N66258, '$class'})):put(Target_N66258, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, renderStrings}), 'ON_SURFACE_CREATED'}), E) end)(erlang:get({This, logUtil}))
             end;
             false -> ok
         end.

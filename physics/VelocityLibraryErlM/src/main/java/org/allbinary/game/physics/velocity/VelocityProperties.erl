@@ -24,7 +24,7 @@
     apply('BasicVelocityProperties', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_VELOCITY_PROPERTIES'}, 'VelocityProperties':new(0, 0)),
+    erlang:put({?MODULE, 'NULL_VELOCITY_PROPERTIES'}, 'VelocityProperties':new(0, 0)),
     ok.
 
 init_fields(This) ->
@@ -36,99 +36,99 @@ init_fields(This) ->
 new(MaxForwardVelocity, MaxReverseVelocity) when is_integer(MaxForwardVelocity), is_integer(MaxReverseVelocity) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MaxForwardVelocity, MaxReverseVelocity),
     This.
 
 '$init'(This, MaxForwardVelocity, MaxReverseVelocity) when is_integer(MaxForwardVelocity), is_integer(MaxReverseVelocity) ->
     'BasicVelocityProperties':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setMaxForwardVelocity(This, MaxForwardVelocity),
-        (get({This, '$class'})):setMaxReverseVelocity(This, MaxReverseVelocity).
+        (erlang:get({This, '$class'})):setMaxForwardVelocity(This, MaxForwardVelocity),
+        (erlang:get({This, '$class'})):setMaxReverseVelocity(This, MaxReverseVelocity).
 
 getMaxForwardVelocity(This) ->
-        get({This, maxForwardVelocity}).
+        erlang:get({This, maxForwardVelocity}).
 
 setMaxForwardVelocity(This, MaxForwardVelocity) when is_integer(MaxForwardVelocity) ->
-        put({This, maxForwardVelocity}, MaxForwardVelocity);
+        erlang:put({This, maxForwardVelocity}, MaxForwardVelocity);
 setMaxForwardVelocity(This, Argument1) ->
     'BasicVelocityProperties':setMaxForwardVelocity(This, Argument1).
 
 getMaxReverseVelocity(This) ->
-        get({This, maxReverseVelocity}).
+        erlang:get({This, maxReverseVelocity}).
 
 setMaxReverseVelocity(This, MaxReverseVelocity) when is_integer(MaxReverseVelocity) ->
-        put({This, maxReverseVelocity}, MaxReverseVelocity);
+        erlang:put({This, maxReverseVelocity}, MaxReverseVelocity);
 setMaxReverseVelocity(This, Argument1) ->
     'BasicVelocityProperties':setMaxReverseVelocity(This, Argument1).
 
 limitMaxXYForwardVelocity(This) ->
-        (get({This, '$class'})):limitMaxXYVelocity(This, (get({This, '$class'})):getMaxForwardVelocity(This)).
+        (erlang:get({This, '$class'})):limitMaxXYVelocity(This, (erlang:get({This, '$class'})):getMaxForwardVelocity(This)).
 
 limitMaxXYReverseVelocity(This) ->
-        (get({This, '$class'})):limitMaxXYVelocity(This, (get({This, '$class'})):getMaxReverseVelocity(This)).
+        (erlang:get({This, '$class'})):limitMaxXYVelocity(This, (erlang:get({This, '$class'})):getMaxReverseVelocity(This)).
 
 limitMaxYForwardVelocity(This) ->
-        (get({This, '$class'})):limitMaxYVelocity(This, (get({This, '$class'})):getMaxForwardVelocity(This)).
+        (erlang:get({This, '$class'})):limitMaxYVelocity(This, (erlang:get({This, '$class'})):getMaxForwardVelocity(This)).
 
 limitMaxYReverseVelocity(This) ->
-        (get({This, '$class'})):limitMaxYVelocity(This, (get({This, '$class'})):getMaxReverseVelocity(This)).
+        (erlang:get({This, '$class'})):limitMaxYVelocity(This, (erlang:get({This, '$class'})):getMaxReverseVelocity(This)).
 
 limitMaxXForwardVelocity(This) ->
-        (get({This, '$class'})):limitMaxXVelocity(This, (get({This, '$class'})):getMaxForwardVelocity(This)).
+        (erlang:get({This, '$class'})):limitMaxXVelocity(This, (erlang:get({This, '$class'})):getMaxForwardVelocity(This)).
 
 limitMaxXReverseVelocity(This) ->
-        (get({This, '$class'})):limitMaxXVelocity(This, (get({This, '$class'})):getMaxReverseVelocity(This)).
+        (erlang:get({This, '$class'})):limitMaxXVelocity(This, (erlang:get({This, '$class'})):getMaxReverseVelocity(This)).
 
 isOverXYMaxForwardVelocity(This) ->
-        (get({This, '$class'})):isOverXYMaxVelocity(This, (get({This, '$class'})):getMaxForwardVelocity(This)).
+        (erlang:get({This, '$class'})):isOverXYMaxVelocity(This, (erlang:get({This, '$class'})):getMaxForwardVelocity(This)).
 
 isOverXYMaxReverseVelocity(This) ->
-        (get({This, '$class'})):isOverXYMaxVelocity(This, (get({This, '$class'})):getMaxReverseVelocity(This)).
+        (erlang:get({This, '$class'})):isOverXYMaxVelocity(This, (erlang:get({This, '$class'})):getMaxReverseVelocity(This)).
 
 limitXYToForwardAndReverseMaxVelocity(This) ->
-        (get({This, '$class'})):limitMaxXYForwardVelocity(This),
-        (get({This, '$class'})):limitMaxXYReverseVelocity(This).
+        (erlang:get({This, '$class'})):limitMaxXYForwardVelocity(This),
+        (erlang:get({This, '$class'})):limitMaxXYReverseVelocity(This).
 
 limitMaxXYVelocity(This, MaxVelocity) when is_integer(MaxVelocity) ->
-        (get({This, '$class'})):limitMaxXVelocity(This, MaxVelocity),
-        (get({This, '$class'})):limitMaxYVelocity(This, MaxVelocity);
+        (erlang:get({This, '$class'})):limitMaxXVelocity(This, MaxVelocity),
+        (erlang:get({This, '$class'})):limitMaxYVelocity(This, MaxVelocity);
 limitMaxXYVelocity(This, Argument1) ->
     'BasicVelocityProperties':limitMaxXYVelocity(This, Argument1).
 
 limitMaxPositiveYVelocity(This, MaxVelocity) when is_integer(MaxVelocity) ->
-        case ((get({get({This, velocityYBasicDecimal}), '$class'})):getUnscaled(get({This, velocityYBasicDecimal})) > MaxVelocity) of
+        case ((fun(Target_N66744) -> (erlang:get({Target_N66744, '$class'})):getUnscaled(Target_N66744) end)(erlang:get({This, velocityYBasicDecimal})) > MaxVelocity) of
             true ->
-            (get({get({This, velocityYBasicDecimal}), '$class'})):setint(get({This, velocityYBasicDecimal}), MaxVelocity);
+            (fun(Target_N66780) -> (erlang:get({Target_N66780, '$class'})):setint(Target_N66780, MaxVelocity) end)(erlang:get({This, velocityYBasicDecimal}));
             false -> ok
         end;
 limitMaxPositiveYVelocity(This, Argument1) ->
     'BasicVelocityProperties':limitMaxPositiveYVelocity(This, Argument1).
 
 limitMaxNegativeYVelocity(This, MaxVelocity) when is_integer(MaxVelocity) ->
-        case ((get({get({This, velocityYBasicDecimal}), '$class'})):getUnscaled(get({This, velocityYBasicDecimal})) < (-MaxVelocity)) of
+        case ((fun(Target_N66862) -> (erlang:get({Target_N66862, '$class'})):getUnscaled(Target_N66862) end)(erlang:get({This, velocityYBasicDecimal})) < (-MaxVelocity)) of
             true ->
-            (get({get({This, velocityYBasicDecimal}), '$class'})):setint(get({This, velocityYBasicDecimal}), (-MaxVelocity));
+            (fun(Target_N66903) -> (erlang:get({Target_N66903, '$class'})):setint(Target_N66903, (-MaxVelocity)) end)(erlang:get({This, velocityYBasicDecimal}));
             false -> ok
         end;
 limitMaxNegativeYVelocity(This, Argument1) ->
     'BasicVelocityProperties':limitMaxNegativeYVelocity(This, Argument1).
 
 limitMaxYVelocity(This, MaxVelocity) when is_integer(MaxVelocity) ->
-        (get({This, '$class'})):limitMaxPositiveYVelocity(This, MaxVelocity),
-        (get({This, '$class'})):limitMaxNegativeYVelocity(This, MaxVelocity);
+        (erlang:get({This, '$class'})):limitMaxPositiveYVelocity(This, MaxVelocity),
+        (erlang:get({This, '$class'})):limitMaxNegativeYVelocity(This, MaxVelocity);
 limitMaxYVelocity(This, Argument1) ->
     'BasicVelocityProperties':limitMaxYVelocity(This, Argument1).
 
 limitMaxXVelocity(This, MaxVelocity) when is_integer(MaxVelocity) ->
-        case ((get({get({This, velocityXBasicDecimal}), '$class'})):getUnscaled(get({This, velocityXBasicDecimal})) > MaxVelocity) of
+        case ((fun(Target_N67083) -> (erlang:get({Target_N67083, '$class'})):getUnscaled(Target_N67083) end)(erlang:get({This, velocityXBasicDecimal})) > MaxVelocity) of
             true ->
-            (get({get({This, velocityXBasicDecimal}), '$class'})):setint(get({This, velocityXBasicDecimal}), MaxVelocity);
+            (fun(Target_N67119) -> (erlang:get({Target_N67119, '$class'})):setint(Target_N67119, MaxVelocity) end)(erlang:get({This, velocityXBasicDecimal}));
             false -> ok
         end,
-        case ((get({get({This, velocityXBasicDecimal}), '$class'})):getUnscaled(get({This, velocityXBasicDecimal})) < (-MaxVelocity)) of
+        case ((fun(Target_N67160) -> (erlang:get({Target_N67160, '$class'})):getUnscaled(Target_N67160) end)(erlang:get({This, velocityXBasicDecimal})) < (-MaxVelocity)) of
             true ->
-            (get({get({This, velocityXBasicDecimal}), '$class'})):setint(get({This, velocityXBasicDecimal}), (-MaxVelocity));
+            (fun(Target_N67201) -> (erlang:get({Target_N67201, '$class'})):setint(Target_N67201, (-MaxVelocity)) end)(erlang:get({This, velocityXBasicDecimal}));
             false -> ok
         end;
 limitMaxXVelocity(This, Argument1) ->
@@ -136,22 +136,22 @@ limitMaxXVelocity(This, Argument1) ->
 
 isOverXYMaxVelocity(This, MaxVelocity) when is_integer(MaxVelocity) ->
         try
-        case ((get({get({This, velocityXBasicDecimal}), '$class'})):getUnscaled(get({This, velocityXBasicDecimal})) > MaxVelocity) of
+        case ((fun(Target_N67288) -> (erlang:get({Target_N67288, '$class'})):getUnscaled(Target_N67288) end)(erlang:get({This, velocityXBasicDecimal})) > MaxVelocity) of
             true ->
             throw({'$return', true});
             false -> ok
         end,
-        case ((get({get({This, velocityXBasicDecimal}), '$class'})):getUnscaled(get({This, velocityXBasicDecimal})) < (-MaxVelocity)) of
+        case ((fun(Target_N67339) -> (erlang:get({Target_N67339, '$class'})):getUnscaled(Target_N67339) end)(erlang:get({This, velocityXBasicDecimal})) < (-MaxVelocity)) of
             true ->
             throw({'$return', true});
             false -> ok
         end,
-        case ((get({get({This, velocityYBasicDecimal}), '$class'})):getUnscaled(get({This, velocityYBasicDecimal})) > MaxVelocity) of
+        case ((fun(Target_N67395) -> (erlang:get({Target_N67395, '$class'})):getUnscaled(Target_N67395) end)(erlang:get({This, velocityYBasicDecimal})) > MaxVelocity) of
             true ->
             throw({'$return', true});
             false -> ok
         end,
-        case ((get({get({This, velocityYBasicDecimal}), '$class'})):getUnscaled(get({This, velocityYBasicDecimal})) < (-MaxVelocity)) of
+        case ((fun(Target_N67446) -> (erlang:get({Target_N67446, '$class'})):getUnscaled(Target_N67446) end)(erlang:get({This, velocityYBasicDecimal})) < (-MaxVelocity)) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -163,13 +163,13 @@ isOverXYMaxVelocity(This, Argument1) ->
 
 setVelocityi(This, Magnitude, Angle, OtherAngle) when is_integer(Magnitude), is_integer(Angle), is_integer(OtherAngle) ->
         'BasicVelocityProperties':setVelocityi(This, Magnitude, Angle, OtherAngle),
-        (get({This, '$class'})):limitXYToForwardAndReverseMaxVelocity(This);
+        (erlang:get({This, '$class'})):limitXYToForwardAndReverseMaxVelocity(This);
 setVelocityi(This, Argument1, Argument2, Argument3) ->
     'BasicVelocityProperties':setVelocityi(This, Argument1, Argument2, Argument3).
 
 addVelocityi(This, Magnitude, Angle, OtherAngle) when is_integer(Magnitude), is_integer(Angle), is_integer(OtherAngle) ->
         'BasicVelocityProperties':addVelocityi(This, Magnitude, Angle, OtherAngle),
-        (get({This, '$class'})):limitXYToForwardAndReverseMaxVelocity(This);
+        (erlang:get({This, '$class'})):limitXYToForwardAndReverseMaxVelocity(This);
 addVelocityi(This, Argument1, Argument2, Argument3) ->
     'BasicVelocityProperties':addVelocityi(This, Argument1, Argument2, Argument3).
 

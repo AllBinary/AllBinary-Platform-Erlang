@@ -20,17 +20,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TrackingEventCircularStaticPool':new()),
+    erlang:put({?MODULE, instance}, 'TrackingEventCircularStaticPool':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EVENT_POOL'}, 'AllBinaryEventCircularPool':new(20)),
+    erlang:put({This, 'EVENT_POOL'}, 'AllBinaryEventCircularPool':new(20)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,14 +39,14 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TrackingEventCircularStaticPool', instance)).
+        erlang:get(allbinary_java:static_key('TrackingEventCircularStaticPool', instance)).
 
 init(This) ->
-        (get({get({This, 'EVENT_POOL'}), '$class'})):initAllBinaryEventCircularPool(get({This, 'EVENT_POOL'}), 'TrackingEventFactory':new()).
+        (fun(Target_N65803) -> (erlang:get({Target_N65803, '$class'})):initAllBinaryEventCircularPool(Target_N65803, 'TrackingEventFactory':new()) end)(erlang:get({This, 'EVENT_POOL'})).
 
 % throws Exception
 getNextInstance(This, LayerInterface) ->
-        TrackingEvent = (get({get({This, 'EVENT_POOL'}), '$class'})):getNextInstance(get({This, 'EVENT_POOL'})),
-        (get({TrackingEvent, '$class'})):setLayerInterfaceForCircularStaticPool(TrackingEvent, LayerInterface),
+        TrackingEvent = (fun(Target_N65877) -> (erlang:get({Target_N65877, '$class'})):getNextInstance(Target_N65877) end)(erlang:get({This, 'EVENT_POOL'})),
+        (erlang:get({TrackingEvent, '$class'})):setLayerInterfaceForCircularStaticPool(TrackingEvent, LayerInterface),
         TrackingEvent.
 

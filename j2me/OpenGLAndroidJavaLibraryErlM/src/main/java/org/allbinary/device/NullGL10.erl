@@ -25,7 +25,7 @@
 -allbinary_implements(['GL10']).
 
 static_init() ->
-    put({?MODULE, 'NULL_GL10'}, 'NullGL10':new()),
+    erlang:put({?MODULE, 'NULL_GL10'}, 'NullGL10':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -190,7 +190,7 @@ glGetIntegerv(This, Pname, Params) when is_integer(Pname) ->
         ok.
 
 glGetString(This, Name) when is_integer(Name) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 glHint(This, Target, Mode) when is_integer(Target), is_integer(Mode) ->
         ok.

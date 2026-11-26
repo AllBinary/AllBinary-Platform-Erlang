@@ -23,8 +23,8 @@
 -allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.XmlOptionItemsHelper"),
-    put({?MODULE, 'FACTORYNAME'}, "XmlOptionHelperFactory"),
+    erlang:put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.XmlOptionItemsHelper"),
+    erlang:put({?MODULE, 'FACTORYNAME'}, "XmlOptionHelperFactory"),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,5 +44,5 @@ new() ->
 
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
-        'HelperFactory':getInstance(get(allbinary_java:static_key('XmlOptionItemsHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('XmlOptionItemsHelperFactory', 'CLASSNAME')), HashMap, PageContext).
+        'HelperFactory':getInstance(erlang:get(allbinary_java:static_key('XmlOptionItemsHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('XmlOptionItemsHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 

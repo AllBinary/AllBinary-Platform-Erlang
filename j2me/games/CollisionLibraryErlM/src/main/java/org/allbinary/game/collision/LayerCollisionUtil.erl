@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LayerCollisionUtil':new()),
+    erlang:put({?MODULE, instance}, 'LayerCollisionUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -31,12 +31,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LayerCollisionUtil', instance)).
+        erlang:get(allbinary_java:static_key('LayerCollisionUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,13 +44,13 @@ new() ->
     init_fields(This),
         Features = 'Features':getInstance(),
         GameFeatureFactory = 'GameFeatureFactory':getInstance(),
-        case ((fun(Target_N65947) -> (get({Target_N65947, '$class'})):isAnyThreed(Target_N65947) end)('OpenGLFeatureUtil':getInstance()) andalso (not (get({Features, '$class'})):isFeature(Features, get({GameFeatureFactory, 'COLLISIONS_FORCED_TWO_DIMENSIONAL'})))) of
+        case ((fun(Target_N65947) -> (erlang:get({Target_N65947, '$class'})):isAnyThreed(Target_N65947) end)('OpenGLFeatureUtil':getInstance()) andalso (not (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({GameFeatureFactory, 'COLLISIONS_FORCED_TWO_DIMENSIONAL'})))) of
             true ->
-            put({This, collisionProcessor}, 'CollisionThreedProcessor':new());
+            erlang:put({This, collisionProcessor}, 'CollisionThreedProcessor':new());
             false ->
-            put({This, collisionProcessor}, 'Collision2DProcessor':new())
+            erlang:put({This, collisionProcessor}, 'Collision2DProcessor':new())
         end.
 
 isCollision(This, MyLayer, MyLayer2) ->
-        (get({get({This, collisionProcessor}), '$class'})):isCollision(get({This, collisionProcessor}), MyLayer, MyLayer2).
+        (fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):isCollision(Target_N66116, MyLayer, MyLayer2) end)(erlang:get({This, collisionProcessor})).
 

@@ -56,130 +56,130 @@
     apply('BasicAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, mathUtil}, 'MathUtil':getInstance()),
-    put({This, directionFactory}, 'DirectionFactory':getInstance()),
-    put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(500)),
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, mathUtil}, 'MathUtil':getInstance()),
+    erlang:put({This, directionFactory}, 'DirectionFactory':getInstance()),
+    erlang:put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
+    erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(500)),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     allbinary_java:init_field(This, directionalInterface, undefined),
     allbinary_java:init_field(This, velocityInterface, undefined),
-    put({This, directionToKeyMap}, array:from_list([get(allbinary_java:static_key('Canvas', 'LEFT')), get(allbinary_java:static_key('Canvas', 'DOWN')), get(allbinary_java:static_key('Canvas', 'UP')), get(allbinary_java:static_key('Canvas', 'RIGHT'))])),
+    erlang:put({This, directionToKeyMap}, array:from_list([erlang:get(allbinary_java:static_key('Canvas', 'LEFT')), erlang:get(allbinary_java:static_key('Canvas', 'DOWN')), erlang:get(allbinary_java:static_key('Canvas', 'UP')), erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))])),
     allbinary_java:init_field(This, initialDropped, false),
     allbinary_java:init_field(This, diveP, false),
-    put({This, directionOfTarget}, 'Direction':getInstance(0)),
-    put({This, 'MIN_DISTANCE'}, 40),
-    put({This, lastTrackingLayerInterface}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    erlang:put({This, directionOfTarget}, 'Direction':getInstance(0)),
+    erlang:put({This, 'MIN_DISTANCE'}, 40),
+    erlang:put({This, lastTrackingLayerInterface}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     allbinary_java:init_field(This, artificialIntelligenceInterface, undefined),
     allbinary_java:init_field(This, aiVistor, undefined),
-    put({This, lastDirection}, get({'DirectionFactory':getInstance(), 'NO_DIRECTION'})),
+    erlang:put({This, lastDirection}, erlang:get({'DirectionFactory':getInstance(), 'NO_DIRECTION'})),
     ok.
 
 
 new(OwnerLayerInterface, ArtificialIntelligenceInterface, GameInput, Visitor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, ArtificialIntelligenceInterface, GameInput, Visitor),
     This.
 
 '$init'(This, OwnerLayerInterface, ArtificialIntelligenceInterface, GameInput, Visitor) ->
         'BasicAI':'$init'(This, OwnerLayerInterface, GameInput),
         init_fields(This),
-        put({This, aiVistor}, Visitor),
-        put({This, artificialIntelligenceInterface}, ArtificialIntelligenceInterface),
-        DirectionalCompositeInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        put({This, directionalInterface}, (get({DirectionalCompositeInterface, '$class'})):getDirectionalInterface(DirectionalCompositeInterface)),
-        VelocityInterfaceCompositeInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        put({This, velocityInterface}, (get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface)),
-        (fun(Target_N67561) -> (get({Target_N67561, '$class'})):addListenerInterface(Target_N67561, This) end)('DestroyedEventHandler':getInstance()),
-        (get({This, '$class'})):init(This).
+        erlang:put({This, aiVistor}, Visitor),
+        erlang:put({This, artificialIntelligenceInterface}, ArtificialIntelligenceInterface),
+        DirectionalCompositeInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        erlang:put({This, directionalInterface}, (erlang:get({DirectionalCompositeInterface, '$class'})):getDirectionalInterface(DirectionalCompositeInterface)),
+        VelocityInterfaceCompositeInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        erlang:put({This, velocityInterface}, (erlang:get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface)),
+        (fun(Target_N67561) -> (erlang:get({Target_N67561, '$class'})):addListenerInterface(Target_N67561, This) end)('DestroyedEventHandler':getInstance()),
+        (erlang:get({This, '$class'})):init(This).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        case (get({This, '$class'})):isBeyondTarget(This) of
+        case (erlang:get({This, '$class'})):isBeyondTarget(This) of
             true ->
-            (get({This, '$class'})):init(This),
-            (get({get({This, velocityInterface}), '$class'})):zero(get({This, velocityInterface}));
+            (erlang:get({This, '$class'})):init(This),
+            (fun(Target_N67737) -> (erlang:get({Target_N67737, '$class'})):zero(Target_N67737) end)(erlang:get({This, velocityInterface}));
             false -> ok
         end,
-        case (not get({This, diveP})) of
+        case (not erlang:get({This, diveP})) of
             true ->
-            (get({This, '$class'})):target(This, AllBinaryLayerManager);
+            (erlang:get({This, '$class'})):target(This, AllBinaryLayerManager);
             false ->
-            (get({This, '$class'})):dive(This),
-            (get({This, '$class'})):attack(This)
+            (erlang:get({This, '$class'})):dive(This),
+            (erlang:get({This, '$class'})):attack(This)
         end,
-        (get({get({This, list}), '$class'})):clear(get({This, list})).
+        (fun(Target_N67857) -> (erlang:get({Target_N67857, '$class'})):clear(Target_N67857) end)(erlang:get({This, list})).
 
 init(This) ->
-        put({This, diveP}, false),
-        put({This, directionOfTarget}, get({'DirectionFactory':getInstance(), 'NOT_BORDERED_WITH'})),
-        (fun(Target_N68019) -> (get({Target_N68019, '$class'})):addListenerInterface(Target_N68019, This) end)('TrackingEventHandler':getInstance()).
+        erlang:put({This, diveP}, false),
+        erlang:put({This, directionOfTarget}, erlang:get({'DirectionFactory':getInstance(), 'NOT_BORDERED_WITH'})),
+        (fun(Target_N68019) -> (erlang:get({Target_N68019, '$class'})):addListenerInterface(Target_N68019, This) end)('TrackingEventHandler':getInstance()).
 
 % throws Exception
 target(This, AllBinaryLayerManager) ->
         try
-        case ((get({get({This, list}), '$class'})):size(get({This, list})) =:= 0) of
+        case ((fun(Target_N68082) -> (erlang:get({Target_N68082, '$class'})):size(Target_N68082) end)(erlang:get({This, list})) =:= 0) of
             true ->
             throw({'$return', ok});
             false -> ok
         end,
-        LastTrackingEvent = (get({get({This, list}), '$class'})):removeAt(get({This, list}), 0),
-        put({This, lastTrackingLayerInterface}, (get({LastTrackingEvent, '$class'})):getLayerInterface(LastTrackingEvent)),
-        LayerInterface = get({This, lastTrackingLayerInterface}),
-        OwnerLayerInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        GroupArray = (get({LayerInterface, '$class'})):getGroupInterface(LayerInterface),
-        OwnerGroupArray = (get({OwnerLayerInterface, '$class'})):getGroupInterface(OwnerLayerInterface),
+        LastTrackingEvent = (fun(Target_N68131) -> (erlang:get({Target_N68131, '$class'})):removeAt(Target_N68131, 0) end)(erlang:get({This, list})),
+        erlang:put({This, lastTrackingLayerInterface}, (erlang:get({LastTrackingEvent, '$class'})):getLayerInterface(LastTrackingEvent)),
+        LayerInterface = erlang:get({This, lastTrackingLayerInterface}),
+        OwnerLayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        GroupArray = (erlang:get({LayerInterface, '$class'})):getGroupInterface(LayerInterface),
+        OwnerGroupArray = (erlang:get({OwnerLayerInterface, '$class'})):getGroupInterface(OwnerLayerInterface),
         case (GroupArray =:= OwnerGroupArray) of
             true ->
             throw({'$return', ok});
             false -> ok
         end,
-        X = (get({get({This, lastTrackingLayerInterface}), '$class'})):getXP(get({This, lastTrackingLayerInterface})),
-        Y = (get({get({This, lastTrackingLayerInterface}), '$class'})):getYP(get({This, lastTrackingLayerInterface})),
-        YDistance = (((get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) - Y) - (get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface)),
-        XDistance = (((get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) - X) - (get({OwnerLayerInterface, '$class'})):getWidth(OwnerLayerInterface)),
+        X = (fun(Target_N68456) -> (erlang:get({Target_N68456, '$class'})):getXP(Target_N68456) end)(erlang:get({This, lastTrackingLayerInterface})),
+        Y = (fun(Target_N68498) -> (erlang:get({Target_N68498, '$class'})):getYP(Target_N68498) end)(erlang:get({This, lastTrackingLayerInterface})),
+        YDistance = (((erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) - Y) - (erlang:get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface)),
+        XDistance = (((erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) - X) - (erlang:get({OwnerLayerInterface, '$class'})):getWidth(OwnerLayerInterface)),
         DirectionFactory = 'DirectionFactory':getInstance(),
-        case ((get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), YDistance) > (get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), XDistance)) of
+        case ((fun(Target_N68740) -> (erlang:get({Target_N68740, '$class'})):abs(Target_N68740, YDistance) end)(erlang:get({This, mathUtil})) > (fun(Target_N68770) -> (erlang:get({Target_N68770, '$class'})):abs(Target_N68770, XDistance) end)(erlang:get({This, mathUtil}))) of
             true ->
-            case (YDistance > get({This, 'MIN_DISTANCE'})) of
+            case (YDistance > erlang:get({This, 'MIN_DISTANCE'})) of
                 true ->
-                put({This, directionOfTarget}, get({DirectionFactory, 'UP'}));
+                erlang:put({This, directionOfTarget}, erlang:get({DirectionFactory, 'UP'}));
                 false ->
-                case (YDistance < (-get({This, 'MIN_DISTANCE'}))) of
+                case (YDistance < (-erlang:get({This, 'MIN_DISTANCE'}))) of
                 true ->
-                put({This, directionOfTarget}, get({DirectionFactory, 'DOWN'}));
+                erlang:put({This, directionOfTarget}, erlang:get({DirectionFactory, 'DOWN'}));
                 false -> ok
             end
             end;
             false ->
-            case (XDistance > get({This, 'MIN_DISTANCE'})) of
+            case (XDistance > erlang:get({This, 'MIN_DISTANCE'})) of
                 true ->
-                put({This, directionOfTarget}, get({DirectionFactory, 'LEFT'}));
+                erlang:put({This, directionOfTarget}, erlang:get({DirectionFactory, 'LEFT'}));
                 false ->
-                case (XDistance < (-get({This, 'MIN_DISTANCE'}))) of
+                case (XDistance < (-erlang:get({This, 'MIN_DISTANCE'}))) of
                 true ->
-                put({This, directionOfTarget}, get({DirectionFactory, 'RIGHT'}));
+                erlang:put({This, directionOfTarget}, erlang:get({DirectionFactory, 'RIGHT'}));
                 false -> ok
             end
             end
         end,
-        case ((not get({This, initialDropped})) andalso (get({This, directionOfTarget}) =/= get({DirectionFactory, 'NOT_BORDERED_WITH'}))) of
+        case ((not erlang:get({This, initialDropped})) andalso (erlang:get({This, directionOfTarget}) =/= erlang:get({DirectionFactory, 'NOT_BORDERED_WITH'}))) of
             true ->
-            (get({This, '$class'})):drop(This);
+            (erlang:get({This, '$class'})):drop(This);
             false -> ok
         end,
-        case get({This, initialDropped}) of
+        case erlang:get({This, initialDropped}) of
             true ->
-            case ((get({This, directionOfTarget}) =:= get({DirectionFactory, 'UP'})) orelse (get({This, directionOfTarget}) =:= get({DirectionFactory, 'DOWN'}))) of
+            case ((erlang:get({This, directionOfTarget}) =:= erlang:get({DirectionFactory, 'UP'})) orelse (erlang:get({This, directionOfTarget}) =:= erlang:get({DirectionFactory, 'DOWN'}))) of
                 true ->
-                (get({This, '$class'})):verticalTargeting(This, X);
+                (erlang:get({This, '$class'})):verticalTargeting(This, X);
                 false ->
-                case ((get({This, directionOfTarget}) =:= get({DirectionFactory, 'LEFT'})) orelse (get({This, directionOfTarget}) =:= get({DirectionFactory, 'RIGHT'}))) of
+                case ((erlang:get({This, directionOfTarget}) =:= erlang:get({DirectionFactory, 'LEFT'})) orelse (erlang:get({This, directionOfTarget}) =:= erlang:get({DirectionFactory, 'RIGHT'}))) of
                 true ->
-                (get({This, '$class'})):horizontalTargeting(This, Y);
+                (erlang:get({This, '$class'})):horizontalTargeting(This, Y);
                 false ->
-                (get({get({This, artificialIntelligenceInterface}), '$class'})):processAI(get({This, artificialIntelligenceInterface}), AllBinaryLayerManager)
+                (fun(Target_N69360) -> (erlang:get({Target_N69360, '$class'})):processAI(Target_N69360, AllBinaryLayerManager) end)(erlang:get({This, artificialIntelligenceInterface}))
             end
             end;
             false -> ok
@@ -188,20 +188,20 @@ target(This, AllBinaryLayerManager) ->
 
 % throws Exception
 verticalTargeting(This, X) when is_integer(X) ->
-        OwnerLayerInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        case ((get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) < X) of
+        OwnerLayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        case ((erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) < X) of
             true ->
-            (get({This, '$class'})):moveRight(This);
+            (erlang:get({This, '$class'})):moveRight(This);
             false -> ok
         end,
-        case ((get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) > X) of
+        case ((erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) > X) of
             true ->
-            (get({This, '$class'})):moveLeft(This);
+            (erlang:get({This, '$class'})):moveLeft(This);
             false -> ok
         end,
-        case (((get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) > (X - 3)) andalso ((get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) < (X + 3))) of
+        case (((erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) > (X - 3)) andalso ((erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) < (X + 3))) of
             true ->
-            (get({This, '$class'})):setDive(This);
+            (erlang:get({This, '$class'})):setDive(This);
             false -> ok
         end;
 verticalTargeting(This, Argument1) ->
@@ -209,104 +209,104 @@ verticalTargeting(This, Argument1) ->
 
 % throws Exception
 horizontalTargeting(This, Y) when is_integer(Y) ->
-        OwnerLayerInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        case ((get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) < Y) of
+        OwnerLayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        case ((erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) < Y) of
             true ->
-            (get({This, '$class'})):moveDown(This);
+            (erlang:get({This, '$class'})):moveDown(This);
             false -> ok
         end,
-        case ((get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) > Y) of
+        case ((erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) > Y) of
             true ->
-            (get({This, '$class'})):moveUp(This);
+            (erlang:get({This, '$class'})):moveUp(This);
             false -> ok
         end,
-        case (((get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) > (Y - 3)) andalso ((get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) < (Y + 3))) of
+        case (((erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) > (Y - 3)) andalso ((erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface) < (Y + 3))) of
             true ->
-            (get({This, '$class'})):setDive(This);
+            (erlang:get({This, '$class'})):setDive(This);
             false -> ok
         end;
 horizontalTargeting(This, Argument1) ->
     'BasicAI':horizontalTargeting(This, Argument1).
 
 setDive(This) ->
-        put({This, diveP}, true),
-        (get({get({This, velocityInterface}), '$class'})):zero(get({This, velocityInterface})),
-        (fun(Target_N70192) -> (get({Target_N70192, '$class'})):removeListener(Target_N70192, This) end)('TrackingEventHandler':getInstance()).
+        erlang:put({This, diveP}, true),
+        (fun(Target_N70165) -> (erlang:get({Target_N70165, '$class'})):zero(Target_N70165) end)(erlang:get({This, velocityInterface})),
+        (fun(Target_N70192) -> (erlang:get({Target_N70192, '$class'})):removeListener(Target_N70192, This) end)('TrackingEventHandler':getInstance()).
 
 % throws Exception
 moveRight(This) ->
-        (get({This, '$class'})):setLastDirection(This, get({get({This, directionFactory}), 'RIGHT'})),
-        (get({get({This, directionalInterface}), '$class'})):setFrameByDirection(get({This, directionalInterface}), get({This, lastDirection})),
-        (get({get({This, aiVistor}), '$class'})):visit(get({This, aiVistor}), This).
+        (erlang:get({This, '$class'})):setLastDirection(This, erlang:get({erlang:get({This, directionFactory}), 'RIGHT'})),
+        (fun(Target_N70288) -> (erlang:get({Target_N70288, '$class'})):setFrameByDirection(Target_N70288, erlang:get({This, lastDirection})) end)(erlang:get({This, directionalInterface})),
+        (fun(Target_N70325) -> (erlang:get({Target_N70325, '$class'})):visit(Target_N70325, This) end)(erlang:get({This, aiVistor})).
 
 % throws Exception
 moveLeft(This) ->
-        (get({This, '$class'})):setLastDirection(This, get({get({This, directionFactory}), 'LEFT'})),
-        (get({get({This, directionalInterface}), '$class'})):setFrameByDirection(get({This, directionalInterface}), get({This, lastDirection})),
-        (get({get({This, aiVistor}), '$class'})):visit(get({This, aiVistor}), This).
+        (erlang:get({This, '$class'})):setLastDirection(This, erlang:get({erlang:get({This, directionFactory}), 'LEFT'})),
+        (fun(Target_N70427) -> (erlang:get({Target_N70427, '$class'})):setFrameByDirection(Target_N70427, erlang:get({This, lastDirection})) end)(erlang:get({This, directionalInterface})),
+        (fun(Target_N70464) -> (erlang:get({Target_N70464, '$class'})):visit(Target_N70464, This) end)(erlang:get({This, aiVistor})).
 
 % throws Exception
 moveDown(This) ->
-        (get({This, '$class'})):setLastDirection(This, get({get({This, directionFactory}), 'DOWN'})),
-        (get({get({This, directionalInterface}), '$class'})):setFrameByDirection(get({This, directionalInterface}), get({This, lastDirection})),
-        (get({get({This, aiVistor}), '$class'})):visit(get({This, aiVistor}), This).
+        (erlang:get({This, '$class'})):setLastDirection(This, erlang:get({erlang:get({This, directionFactory}), 'DOWN'})),
+        (fun(Target_N70566) -> (erlang:get({Target_N70566, '$class'})):setFrameByDirection(Target_N70566, erlang:get({This, lastDirection})) end)(erlang:get({This, directionalInterface})),
+        (fun(Target_N70603) -> (erlang:get({Target_N70603, '$class'})):visit(Target_N70603, This) end)(erlang:get({This, aiVistor})).
 
 % throws Exception
 moveUp(This) ->
-        (get({This, '$class'})):setLastDirection(This, get({get({This, directionFactory}), 'UP'})),
-        (get({get({This, directionalInterface}), '$class'})):setFrameByDirection(get({This, directionalInterface}), get({This, lastDirection})),
-        (get({get({This, aiVistor}), '$class'})):visit(get({This, aiVistor}), This).
+        (erlang:get({This, '$class'})):setLastDirection(This, erlang:get({erlang:get({This, directionFactory}), 'UP'})),
+        (fun(Target_N70705) -> (erlang:get({Target_N70705, '$class'})):setFrameByDirection(Target_N70705, erlang:get({This, lastDirection})) end)(erlang:get({This, directionalInterface})),
+        (fun(Target_N70742) -> (erlang:get({Target_N70742, '$class'})):visit(Target_N70742, This) end)(erlang:get({This, aiVistor})).
 
 % throws Exception
 dive(This) ->
-        (get({get({This, directionalInterface}), '$class'})):setFrameByDirection(get({This, directionalInterface}), get({This, directionOfTarget})),
-        (get({get({This, aiVistor}), '$class'})):visit(get({This, aiVistor}), This).
+        (fun(Target_N70807) -> (erlang:get({Target_N70807, '$class'})):setFrameByDirection(Target_N70807, erlang:get({This, directionOfTarget})) end)(erlang:get({This, directionalInterface})),
+        (fun(Target_N70844) -> (erlang:get({Target_N70844, '$class'})):visit(Target_N70844, This) end)(erlang:get({This, aiVistor})).
 
 % throws Exception
 attack(This) ->
-        'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))).
+        'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))).
 
 % throws Exception
 drop(This) ->
-        case (get({get({This, timeDelayHelper}), '$class'})):isTime(get({This, timeDelayHelper}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
+        case (fun(Target_N70979) -> (erlang:get({Target_N70979, '$class'})):isTime(Target_N70979, erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime})) end)(erlang:get({This, timeDelayHelper})) of
             true ->
-            put({This, initialDropped}, true),
-            (get({get({This, aiVistor}), '$class'})):visit(get({This, aiVistor}), This);
+            erlang:put({This, initialDropped}, true),
+            (fun(Target_N71052) -> (erlang:get({Target_N71052, '$class'})):visit(Target_N71052, This) end)(erlang:get({This, aiVistor}));
             false -> ok
         end.
 
 isBeyondTarget(This) ->
         try
-        case (get({This, directionOfTarget}) =:= get({get({This, directionFactory}), 'DOWN'})) of
+        case (erlang:get({This, directionOfTarget}) =:= erlang:get({erlang:get({This, directionFactory}), 'DOWN'})) of
             true ->
-            case ((fun(Target_N71603) -> (get({Target_N71603, '$class'})):getYP(Target_N71603) end)((get({This, '$class'})):getOwnerLayerInterface(This)) > ((get({get({This, lastTrackingLayerInterface}), '$class'})):getYP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
+            case ((fun(Target_N71603) -> (erlang:get({Target_N71603, '$class'})):getYP(Target_N71603) end)((erlang:get({This, '$class'})):getOwnerLayerInterface(This)) > ((fun(Target_N71626) -> (erlang:get({Target_N71626, '$class'})):getYP(Target_N71626) end)(erlang:get({This, lastTrackingLayerInterface})) + erlang:get({This, 'MIN_DISTANCE'}))) of
                 true ->
                 throw({'$return', true});
                 false ->
                 throw({'$return', false})
             end;
             false ->
-            case (get({This, directionOfTarget}) =:= get({get({This, directionFactory}), 'UP'})) of
+            case (erlang:get({This, directionOfTarget}) =:= erlang:get({erlang:get({This, directionFactory}), 'UP'})) of
             true ->
-            case ((fun(Target_N71502) -> (get({Target_N71502, '$class'})):getYP(Target_N71502) end)((get({This, '$class'})):getOwnerLayerInterface(This)) < ((get({get({This, lastTrackingLayerInterface}), '$class'})):getYP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
+            case ((fun(Target_N71502) -> (erlang:get({Target_N71502, '$class'})):getYP(Target_N71502) end)((erlang:get({This, '$class'})):getOwnerLayerInterface(This)) < ((fun(Target_N71525) -> (erlang:get({Target_N71525, '$class'})):getYP(Target_N71525) end)(erlang:get({This, lastTrackingLayerInterface})) + erlang:get({This, 'MIN_DISTANCE'}))) of
                 true ->
                 throw({'$return', true});
                 false ->
                 throw({'$return', false})
             end;
             false ->
-            case (get({This, directionOfTarget}) =:= get({get({This, directionFactory}), 'RIGHT'})) of
+            case (erlang:get({This, directionOfTarget}) =:= erlang:get({erlang:get({This, directionFactory}), 'RIGHT'})) of
             true ->
-            case ((fun(Target_N71401) -> (get({Target_N71401, '$class'})):getXP(Target_N71401) end)((get({This, '$class'})):getOwnerLayerInterface(This)) > ((get({get({This, lastTrackingLayerInterface}), '$class'})):getXP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
+            case ((fun(Target_N71401) -> (erlang:get({Target_N71401, '$class'})):getXP(Target_N71401) end)((erlang:get({This, '$class'})):getOwnerLayerInterface(This)) > ((fun(Target_N71424) -> (erlang:get({Target_N71424, '$class'})):getXP(Target_N71424) end)(erlang:get({This, lastTrackingLayerInterface})) + erlang:get({This, 'MIN_DISTANCE'}))) of
                 true ->
                 throw({'$return', true});
                 false ->
                 throw({'$return', false})
             end;
             false ->
-            case (get({This, directionOfTarget}) =:= get({get({This, directionFactory}), 'LEFT'})) of
+            case (erlang:get({This, directionOfTarget}) =:= erlang:get({erlang:get({This, directionFactory}), 'LEFT'})) of
             true ->
-            case ((fun(Target_N71300) -> (get({Target_N71300, '$class'})):getXP(Target_N71300) end)((get({This, '$class'})):getOwnerLayerInterface(This)) < ((get({get({This, lastTrackingLayerInterface}), '$class'})):getXP(get({This, lastTrackingLayerInterface})) + get({This, 'MIN_DISTANCE'}))) of
+            case ((fun(Target_N71300) -> (erlang:get({Target_N71300, '$class'})):getXP(Target_N71300) end)((erlang:get({This, '$class'})):getOwnerLayerInterface(This)) < ((fun(Target_N71323) -> (erlang:get({Target_N71323, '$class'})):getXP(Target_N71323) end)(erlang:get({This, lastTrackingLayerInterface})) + erlang:get({This, 'MIN_DISTANCE'}))) of
                 true ->
                 throw({'$return', true});
                 false ->
@@ -321,45 +321,45 @@ isBeyondTarget(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onMovement(This, TrackingEvent) ->
-        (get({get({This, list}), '$class'})):add(get({This, list}), TrackingEvent).
+        (fun(Target_N71827) -> (erlang:get({Target_N71827, '$class'})):add(Target_N71827, TrackingEvent) end)(erlang:get({This, list})).
 
 onDestroyed(This, DestroyedEvent) ->
-        case ((get({This, '$class'})):getOwnerLayerInterface(This) =:= (get({DestroyedEvent, '$class'})):getLayerInterface(DestroyedEvent)) of
+        case ((erlang:get({This, '$class'})):getOwnerLayerInterface(This) =:= (erlang:get({DestroyedEvent, '$class'})):getLayerInterface(DestroyedEvent)) of
             true ->
-            (fun(Target_N71957) -> (get({Target_N71957, '$class'})):removeListener(Target_N71957, This) end)('TrackingEventHandler':getInstance()),
-            (fun(Target_N71991) -> (get({Target_N71991, '$class'})):removeListener(Target_N71991, This) end)('DestroyedEventHandler':getInstance());
+            (fun(Target_N71957) -> (erlang:get({Target_N71957, '$class'})):removeListener(Target_N71957, This) end)('TrackingEventHandler':getInstance()),
+            (fun(Target_N71991) -> (erlang:get({Target_N71991, '$class'})):removeListener(Target_N71991, This) end)('DestroyedEventHandler':getInstance());
             false -> ok
         end.
 
 setLastDirection(This, LastDirection) ->
-        put({This, lastDirection}, LastDirection),
-        Value = (fun(Target_N72120) -> (get({Target_N72120, '$class'})):getValue(Target_N72120) end)((get({This, '$class'})):getLastDirection(This)),
+        erlang:put({This, lastDirection}, LastDirection),
+        Value = (fun(Target_N72120) -> (erlang:get({Target_N72120, '$class'})):getValue(Target_N72120) end)((erlang:get({This, '$class'})):getLastDirection(This)),
         case (Value < 4) of
             true ->
-            'BasicAI':setLastKey(This, array:get(Value, get({This, directionToKeyMap})));
+            'BasicAI':setLastKey(This, array:get(Value, erlang:get({This, directionToKeyMap})));
             false -> ok
         end.
 
 setLastKey(This, LastKey) when is_integer(LastKey) ->
         'BasicAI':setLastKey(This, LastKey),
-        case ((get({This, '$class'})):getLastKey(This) =:= get(allbinary_java:static_key('Canvas', 'LEFT'))) of
+        case ((erlang:get({This, '$class'})):getLastKey(This) =:= erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))) of
             true ->
-            put({This, lastDirection}, get({'DirectionFactory':getInstance(), 'LEFT'}));
+            erlang:put({This, lastDirection}, erlang:get({'DirectionFactory':getInstance(), 'LEFT'}));
             false ->
-            case ((get({This, '$class'})):getLastKey(This) =:= get(allbinary_java:static_key('Canvas', 'DOWN'))) of
+            case ((erlang:get({This, '$class'})):getLastKey(This) =:= erlang:get(allbinary_java:static_key('Canvas', 'DOWN'))) of
             true ->
-            put({This, lastDirection}, get({'DirectionFactory':getInstance(), 'DOWN'}));
+            erlang:put({This, lastDirection}, erlang:get({'DirectionFactory':getInstance(), 'DOWN'}));
             false ->
-            case ((get({This, '$class'})):getLastKey(This) =:= get(allbinary_java:static_key('Canvas', 'UP'))) of
+            case ((erlang:get({This, '$class'})):getLastKey(This) =:= erlang:get(allbinary_java:static_key('Canvas', 'UP'))) of
             true ->
-            put({This, lastDirection}, get({'DirectionFactory':getInstance(), 'UP'}));
+            erlang:put({This, lastDirection}, erlang:get({'DirectionFactory':getInstance(), 'UP'}));
             false ->
-            case ((get({This, '$class'})):getLastKey(This) =:= get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
+            case ((erlang:get({This, '$class'})):getLastKey(This) =:= erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
             true ->
-            put({This, lastDirection}, get({'DirectionFactory':getInstance(), 'RIGHT'}));
+            erlang:put({This, lastDirection}, erlang:get({'DirectionFactory':getInstance(), 'RIGHT'}));
             false -> ok
         end
         end
@@ -369,12 +369,12 @@ setLastKey(This, Argument1) ->
     'BasicAI':setLastKey(This, Argument1).
 
 getLastDirection(This) ->
-        get({This, lastDirection}).
+        erlang:get({This, lastDirection}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'BasicAI':toString(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " LastDirection: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72860) -> (get({Target_N72860, '$class'})):toString(Target_N72860, (get({This, '$class'})):getLastDirection(This)) end)('StringUtil':getInstance())),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'BasicAI':toString(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " LastDirection: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72860) -> (erlang:get({Target_N72860, '$class'})):toString(Target_N72860, (erlang:get({This, '$class'})):getLastDirection(This)) end)('StringUtil':getInstance())),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -25,17 +25,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FileListFetcher':new()),
+    erlang:put({?MODULE, instance}, 'FileListFetcher':new()),
     ok.
 
 init_fields(This) ->
-    put({This, subDirectory}, 'SubDirectory':getInstance()),
+    erlang:put({This, subDirectory}, 'SubDirectory':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,12 +44,12 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FileListFetcher', instance)).
+        erlang:get(allbinary_java:static_key('FileListFetcher', instance)).
 
 getFiles(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
         try
-            Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), 'AbFile':createAbFile(Path)),
+            Files = (fun(Target_N66034) -> (erlang:get({Target_N66034, '$class'})):search(Target_N66034, 'AbFile':createAbFile(Path)) end)(erlang:get({This, subDirectory})),
             throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
@@ -64,10 +64,10 @@ getFiles(This, Path, IncludeExtensions) when (is_list(Path) orelse Path =:= unde
             IncludeExtensionBasicArrayList = 'BasicArrayListD':new(),
             Size = array:size(IncludeExtensions),
             lists:foreach(fun(Index) ->
-                (get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, array:get(Index, IncludeExtensions))
+                (erlang:get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, array:get(Index, IncludeExtensions))
             end, lists:seq(0, Size - 1)),
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryOrIncludeFileExtensionBooleanFileVisitor':new(IncludeExtensionBasicArrayList)),
-            Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
+            Files = (fun(Target_N66607) -> (erlang:get({Target_N66607, '$class'})):search(Target_N66607, VisitorFileFilter, 'AbFile':createAbFile(Path)) end)(erlang:get({This, subDirectory})),
             throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
@@ -79,9 +79,9 @@ getFiles(This, Path, IncludeExtension) when (is_list(Path) orelse Path =:= undef
         try
         try
             IncludeExtensionBasicArrayList = 'BasicArrayListD':new(),
-            (get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, IncludeExtension),
+            (erlang:get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, IncludeExtension),
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryOrIncludeFileExtensionBooleanFileVisitor':new(IncludeExtensionBasicArrayList)),
-            Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
+            Files = (fun(Target_N67092) -> (erlang:get({Target_N67092, '$class'})):search(Target_N67092, VisitorFileFilter, 'AbFile':createAbFile(Path)) end)(erlang:get({This, subDirectory})),
             throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
@@ -95,9 +95,9 @@ getFiles(This, Path, PathIncludes, IncludeExtension) when (is_list(Path) orelse 
         try
         try
             IncludeExtensionBasicArrayList = 'BasicArrayListD':new(),
-            (get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, IncludeExtension),
+            (erlang:get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, IncludeExtension),
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryOrIncludeFileExtensionBooleanFileVisitor':new(IncludeExtensionBasicArrayList, PathIncludes)),
-            Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
+            Files = (fun(Target_N67580) -> (erlang:get({Target_N67580, '$class'})):search(Target_N67580, VisitorFileFilter, 'AbFile':createAbFile(Path)) end)(erlang:get({This, subDirectory})),
             throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
@@ -112,10 +112,10 @@ getTrackedFiles(This, Path, IncludeExtensions) when (is_list(Path) orelse Path =
             IncludeExtensionBasicArrayList = 'BasicArrayListD':new(),
             Size = array:size(IncludeExtensions),
             lists:foreach(fun(Index) ->
-                (get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, array:get(Index, IncludeExtensions))
+                (erlang:get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, array:get(Index, IncludeExtensions))
             end, lists:seq(0, Size - 1)),
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor':new(IncludeExtensionBasicArrayList)),
-            Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
+            Files = (fun(Target_N68216) -> (erlang:get({Target_N68216, '$class'})):search(Target_N68216, VisitorFileFilter, 'AbFile':createAbFile(Path)) end)(erlang:get({This, subDirectory})),
             throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
@@ -127,9 +127,9 @@ getTrackedFiles(This, Path, IncludeExtension) when (is_list(Path) orelse Path =:
         try
         try
             IncludeExtensionBasicArrayList = 'BasicArrayListD':new(),
-            (get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, IncludeExtension),
+            (erlang:get({IncludeExtensionBasicArrayList, '$class'})):add(IncludeExtensionBasicArrayList, IncludeExtension),
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor':new(IncludeExtensionBasicArrayList)),
-            Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
+            Files = (fun(Target_N68701) -> (erlang:get({Target_N68701, '$class'})):search(Target_N68701, VisitorFileFilter, 'AbFile':createAbFile(Path)) end)(erlang:get({This, subDirectory})),
             throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),
@@ -143,7 +143,7 @@ getDirectories(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
         try
             VisitorFileFilter = 'VisitorFileFilter':new('DirectoryBooleanFileVisitor':new()),
-            Files = (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), VisitorFileFilter, 'AbFile':createAbFile(Path)),
+            Files = (fun(Target_N69093) -> (erlang:get({Target_N69093, '$class'})):search(Target_N69093, VisitorFileFilter, 'AbFile':createAbFile(Path)) end)(erlang:get({This, subDirectory})),
             throw({'$return', Files})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             io:format("~p~n", [E]),

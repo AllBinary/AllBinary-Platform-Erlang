@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLFeatureUtil':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLFeatureUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -28,12 +28,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLFeatureUtil', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLFeatureUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,8 +42,8 @@ new() ->
         OpenGLConfiguration = 'OpenGLConfiguration':getInstance(),
         Features = 'Features':getInstance(),
         OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
-        put({This, anyThreed}, ((get({OpenGLConfiguration, '$class'})):isOpenGL(OpenGLConfiguration) andalso (((get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL_2D_AND_3D'})) orelse (get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL_3D'})))))).
+        erlang:put({This, anyThreed}, ((erlang:get({OpenGLConfiguration, '$class'})):isOpenGL(OpenGLConfiguration) andalso (((erlang:get({Features, '$class'})):isFeature(Features, erlang:get({OpenGLFeatureFactory, 'OPENGL_2D_AND_3D'})) orelse (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({OpenGLFeatureFactory, 'OPENGL_3D'})))))).
 
 isAnyThreed(This) ->
-        get({This, anyThreed}).
+        erlang:get({This, anyThreed}).
 

@@ -38,24 +38,24 @@ createFactory() ->
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'BaseResourceAnimationInterfaceFactoryInterfaceFactory':'$init'(This, Name, (fun(Target_N65878) -> (get({Target_N65878, '$class'})):createHashtable(Target_N65878) end)('StdUtil':getInstance()), (fun(Target_N65902) -> (get({Target_N65902, '$class'})):createHashtable(Target_N65902) end)('StdUtil':getInstance()), (fun(Target_N65926) -> (get({Target_N65926, '$class'})):createHashtable(Target_N65926) end)('StdUtil':getInstance())),
+        'BaseResourceAnimationInterfaceFactoryInterfaceFactory':'$init'(This, Name, (fun(Target_N65878) -> (erlang:get({Target_N65878, '$class'})):createHashtable(Target_N65878) end)('StdUtil':getInstance()), (fun(Target_N65902) -> (erlang:get({Target_N65902, '$class'})):createHashtable(Target_N65902) end)('StdUtil':getInstance()), (fun(Target_N65926) -> (erlang:get({Target_N65926, '$class'})):createHashtable(Target_N65926) end)('StdUtil':getInstance())),
         init_fields(This).
 
 % throws Exception
 init(This, Level) when is_integer(Level) ->
-        (get({This, '$class'})):initImageCache(This, 'ImageCacheFactory':getInstance(), Level);
+        (erlang:get({This, '$class'})):initImageCache(This, 'ImageCacheFactory':getInstance(), Level);
 init(This, Argument1) ->
     'BaseResourceAnimationInterfaceFactoryInterfaceFactory':init(This, Argument1).
 
 % throws Exception
 initImageCache(This, ImageCache, Level) when is_integer(Level) ->
         try
-        case (get({This, '$class'})):isInitialized(This) of
+        case (erlang:get({This, '$class'})):isInitialized(This) of
             true ->
             throw({'$return', ok});
             false -> ok
@@ -68,7 +68,7 @@ initImageCache(This, Argument1, Argument2) ->
 isLoadingLevel(This, Level) when is_integer(Level) ->
         try
         ResourceLoadingLevelFactory = 'ResourceLoadingLevelFactory':getInstance(),
-        case (Level =:= (get({get({ResourceLoadingLevelFactory, 'LOAD_TOUCH'}), '$class'})):getLevel(get({ResourceLoadingLevelFactory, 'LOAD_TOUCH'}))) of
+        case (Level =:= (fun(Target_N66288) -> (erlang:get({Target_N66288, '$class'})):getLevel(Target_N66288) end)(erlang:get({ResourceLoadingLevelFactory, 'LOAD_TOUCH'}))) of
             true ->
             throw({'$return', true});
             false ->
@@ -80,7 +80,7 @@ isLoadingLevel(This, Argument1) ->
 
 isFeature(This) ->
         try
-        case (not (fun(Target_N66422) -> (get({Target_N66422, '$class'})):isDefault(Target_N66422, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)('Features':getInstance())) of
+        case (not (fun(Target_N66422) -> (erlang:get({Target_N66422, '$class'})):isDefault(Target_N66422, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)('Features':getInstance())) of
             true ->
             throw({'$return', true});
             false ->

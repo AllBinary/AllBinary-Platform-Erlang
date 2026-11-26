@@ -31,18 +31,18 @@ init_fields(This) ->
 new(Command, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Command, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, Command, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
-        'ABTextItem':'$init'(This, (get({Command, '$class'})):getLabel(Command), Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),
+        'ABTextItem':'$init'(This, (erlang:get({Command, '$class'})):getLabel(Command), Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),
         init_fields(This),
-        put({This, command}, Command).
+        erlang:put({This, command}, Command).
 
 isFocusable(This) ->
         true.
 
 getCommand(This) ->
-        get({This, command}).
+        erlang:get({This, command}).
 

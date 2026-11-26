@@ -27,8 +27,8 @@
     apply('ViewPosition', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, tiledLayer}, 'NullLayer':getInstance()),
-    put({?MODULE, layer}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    erlang:put({?MODULE, tiledLayer}, 'NullLayer':getInstance()),
+    erlang:put({?MODULE, layer}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     ok.
 
 init_fields(This) ->
@@ -38,7 +38,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,14 +47,14 @@ new() ->
         init_fields(This).
 
 getX(This) ->
-        ('ViewPosition':getX(This) - (fun(Target_N65900) -> (get({Target_N65900, '$class'})):getXP(Target_N65900) end)(get(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer)))).
+        ('ViewPosition':getX(This) - (fun(Target_N65900) -> (erlang:get({Target_N65900, '$class'})):getXP(Target_N65900) end)(erlang:get(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer)))).
 
 getY(This) ->
-        ('ViewPosition':getY(This) - (fun(Target_N65981) -> (get({Target_N65981, '$class'})):getYP(Target_N65981) end)(get(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer)))).
+        ('ViewPosition':getY(This) - (fun(Target_N65981) -> (erlang:get({Target_N65981, '$class'})):getYP(Target_N65981) end)(erlang:get(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer)))).
 
 getZ(This) ->
-        ('ViewPosition':getZ(This) - (fun(Target_N66062) -> (get({Target_N66062, '$class'})):getZP(Target_N66062) end)(get(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer)))).
+        ('ViewPosition':getZ(This) - (fun(Target_N66062) -> (erlang:get({Target_N66062, '$class'})):getZP(Target_N66062) end)(erlang:get(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer)))).
 
 setTiledLayer(TiledLayer) ->
-        put(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer), TiledLayer).
+        erlang:put(allbinary_java:static_key('StaticTileLayerIntoPositionViewPosition', tiledLayer), TiledLayer).
 

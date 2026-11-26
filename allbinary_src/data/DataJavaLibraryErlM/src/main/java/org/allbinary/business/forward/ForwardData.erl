@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ForwardData':new()),
+    erlang:put({?MODULE, instance}, 'ForwardData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'PAGE'}, "FORWARD_PAGE"),
-    put({This, 'NAME'}, "FORWARD_NAME"),
-    put({This, 'VALUE'}, "FORWARD_VALUE"),
+    erlang:put({This, 'PAGE'}, "FORWARD_PAGE"),
+    erlang:put({This, 'NAME'}, "FORWARD_NAME"),
+    erlang:put({This, 'VALUE'}, "FORWARD_VALUE"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,5 +40,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('ForwardData', instance)).
+        erlang:get(allbinary_java:static_key('ForwardData', instance)).
 

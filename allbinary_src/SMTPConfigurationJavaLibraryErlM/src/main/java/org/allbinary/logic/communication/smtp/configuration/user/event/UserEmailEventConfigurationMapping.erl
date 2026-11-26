@@ -32,28 +32,28 @@ init_fields(This) ->
 new(UserEmailEventConfigurationInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UserEmailEventConfigurationInterface),
     This.
 
 '$init'(This, UserEmailEventConfigurationInterface) ->
     init_fields(This),
-        put({This, userEmailEventConfigurationInterface}, UserEmailEventConfigurationInterface).
+        erlang:put({This, userEmailEventConfigurationInterface}, UserEmailEventConfigurationInterface).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N65858) -> (get({Target_N65858, '$class'})):createHashMap(Target_N65858) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), (get({get({This, userEmailEventConfigurationInterface}), '$class'})):getName(get({This, userEmailEventConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), (get({get({This, userEmailEventConfigurationInterface}), '$class'})):getEventListenerClassPath(get({This, userEmailEventConfigurationInterface}))),
+        HashMap = (fun(Target_N65858) -> (erlang:get({Target_N65858, '$class'})):createHashMap(Target_N65858) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')), (fun(Target_N65934) -> (erlang:get({Target_N65934, '$class'})):getName(Target_N65934) end)(erlang:get({This, userEmailEventConfigurationInterface}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), (fun(Target_N65992) -> (erlang:get({Target_N65992, '$class'})):getEventListenerClassPath(Target_N65992) end)(erlang:get({This, userEmailEventConfigurationInterface}))),
         HashMap.
 
 % throws Exception
 getKey(This) ->
-        get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')).
+        erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'NAME')).
 
 % throws Exception
 toVector(This) ->
         Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, (get({get({This, userEmailEventConfigurationInterface}), '$class'})):getName(get({This, userEmailEventConfigurationInterface}))),
-        (get({Vector, '$class'})):add(Vector, (get({get({This, userEmailEventConfigurationInterface}), '$class'})):getEventListenerClassPath(get({This, userEmailEventConfigurationInterface}))),
+        (erlang:get({Vector, '$class'})):add(Vector, (fun(Target_N66176) -> (erlang:get({Target_N66176, '$class'})):getName(Target_N66176) end)(erlang:get({This, userEmailEventConfigurationInterface}))),
+        (erlang:get({Vector, '$class'})):add(Vector, (fun(Target_N66218) -> (erlang:get({Target_N66218, '$class'})):getEventListenerClassPath(Target_N66218) end)(erlang:get({This, userEmailEventConfigurationInterface}))),
         Vector.
 

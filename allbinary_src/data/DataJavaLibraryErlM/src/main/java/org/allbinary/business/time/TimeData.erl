@@ -18,23 +18,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TimeData':new()),
+    erlang:put({?MODULE, instance}, 'TimeData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "TIME_NAME"),
-    put({This, 'START'}, "TIME_START"),
-    put({This, 'END'}, "TIME_END"),
+    erlang:put({This, 'NAME'}, "TIME_NAME"),
+    erlang:put({This, 'START'}, "TIME_START"),
+    erlang:put({This, 'END'}, "TIME_END"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TimeData', instance)).
+        erlang:get(allbinary_java:static_key('TimeData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

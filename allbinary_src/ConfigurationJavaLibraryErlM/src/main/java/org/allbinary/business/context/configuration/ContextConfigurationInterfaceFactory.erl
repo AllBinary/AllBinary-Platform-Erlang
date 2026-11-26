@@ -24,7 +24,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ContextConfigurationInterfaceFactory':new()),
+    erlang:put({?MODULE, instance}, 'ContextConfigurationInterfaceFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -32,12 +32,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ContextConfigurationInterfaceFactory', instance)).
+        erlang:get(allbinary_java:static_key('ContextConfigurationInterfaceFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,13 +49,13 @@ new() ->
 getInstance(This, ContextName) when (is_list(ContextName) orelse ContextName =:= undefined) ->
         AbPath = 'ContextConfigurationPathUtil':getAbPath(ContextName),
         ContextConfigurationData = 'ContextConfigurationData':getInstance(),
-        DocumentString = (fun(Target_N66305) -> (get({Target_N66305, '$class'})):get(Target_N66305, AbPath) end)('CryptFileReader':new(get({ContextConfigurationData, 'UNCRYPTED_EXTENSION'}), get({ContextConfigurationData, 'ENCRYPTED_EXTENSION'}))),
+        DocumentString = (fun(Target_N66305) -> (erlang:get({Target_N66305, '$class'})):get(Target_N66305, AbPath) end)('CryptFileReader':new(erlang:get({ContextConfigurationData, 'UNCRYPTED_EXTENSION'}), erlang:get({ContextConfigurationData, 'ENCRYPTED_EXTENSION'}))),
         Document = 'DomDocumentHelper':create(DocumentString),
-        (get({This, '$class'})):getInstance(This, Document);
+        (erlang:get({This, '$class'})):getInstance(This, Document);
 % throws Exception
 getInstance(This, Document) ->
         ContextConfigurationData = 'ContextConfigurationData':getInstance(),
-        ContextConfigurationNode = 'DomSearchHelper':getNode(get({ContextConfigurationData, 'NAME'}), (get({Document, '$class'})):getChildNodes(Document)),
-        (fun(Target_N66063) -> (get({Target_N66063, '$class'})):getContextConfigurationInterface(Target_N66063) end)('ContextConfigurationView':new(ContextConfigurationNode)).
+        ContextConfigurationNode = 'DomSearchHelper':getNode(erlang:get({ContextConfigurationData, 'NAME'}), (erlang:get({Document, '$class'})):getChildNodes(Document)),
+        (fun(Target_N66063) -> (erlang:get({Target_N66063, '$class'})):getContextConfigurationInterface(Target_N66063) end)('ContextConfigurationView':new(ContextConfigurationNode)).
 
 

@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'FileFactory':new()),
+    erlang:put({?MODULE, instance}, 'FileFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,7 +36,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('FileFactory', instance)).
+        erlang:get(allbinary_java:static_key('FileFactory', instance)).
 
 % throws Exception
 getInstance(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
@@ -50,7 +50,7 @@ getInstance(This, File, ChildFilePath) when (is_list(ChildFilePath) orelse Child
 isFile(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
         File = 'AbFile':createAbFile(Path),
-        case (get({File, '$class'})):exists(File) of
+        case (erlang:get({File, '$class'})):exists(File) of
             true ->
             throw({'$return', true});
             false ->

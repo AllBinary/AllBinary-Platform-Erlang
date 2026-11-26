@@ -28,7 +28,7 @@
 -allbinary_implements(['AbFileInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_FILE'}, 'AbFile':createAbFileFromRawPath(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+    erlang:put({?MODULE, 'NULL_FILE'}, 'AbFile':createAbFileFromRawPath(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
     ok.
 
 init_fields(This) ->
@@ -38,18 +38,18 @@ init_fields(This) ->
 
 % throws Exception
 createAbFileWithChild(File, ChildPathName) when (is_list(ChildPathName) orelse ChildPathName =:= undefined) ->
-        'AbFile':new('JavaFile':new((get({File, '$class'})):getFile(File), ChildPathName)).
+        'AbFile':new('JavaFile':new((erlang:get({File, '$class'})):getFile(File), ChildPathName)).
 
 % throws Exception
 createAbFile(FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        'AbFile':new('JavaFile':new((fun(Target_N66042) -> (get({Target_N66042, '$class'})):toFileSystemString(Target_N66042) end)('AbPath':new(FilePath, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))))).
+        'AbFile':new('JavaFile':new((fun(Target_N66042) -> (erlang:get({Target_N66042, '$class'})):toFileSystemString(Target_N66042) end)('AbPath':new(FilePath, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))))).
 
 % throws Exception
 createAbFilePathAndName(FilePath, FileName) when (is_list(FilePath) orelse FilePath =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
-        'AbFile':new('JavaFile':new((fun(Target_N66196) -> (get({Target_N66196, '$class'})):toFileSystemString(Target_N66196) end)('AbPath':new(FilePath, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))), FileName)).
+        'AbFile':new('JavaFile':new((fun(Target_N66196) -> (erlang:get({Target_N66196, '$class'})):toFileSystemString(Target_N66196) end)('AbPath':new(FilePath, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))), FileName)).
 
 createAbFileFromAbPath(AbPath) ->
-        'AbFile':new('JavaFile':new((get({AbPath, '$class'})):toFileSystemString(AbPath))).
+        'AbFile':new('JavaFile':new((erlang:get({AbPath, '$class'})):toFileSystemString(AbPath))).
 
 createAbFileFromRawPath(FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         'AbFile':new('JavaFile':new(FilePath)).
@@ -57,123 +57,123 @@ createAbFileFromRawPath(FilePath) when (is_list(FilePath) orelse FilePath =:= un
 new(File) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, File),
     This.
 
 '$init'(This, File) ->
     init_fields(This),
-        put({This, file}, File).
+        erlang:put({This, file}, File).
 
 getFile(This) ->
-        get({This, file}).
+        erlang:get({This, file}).
 
 getName(This) ->
-        (get({get({This, file}), '$class'})):getName(get({This, file})).
+        (fun(Target_N66709) -> (erlang:get({Target_N66709, '$class'})):getName(Target_N66709) end)(erlang:get({This, file})).
 
 getParent(This) ->
-        (get({get({This, file}), '$class'})):getParent(get({This, file})).
+        (fun(Target_N66762) -> (erlang:get({Target_N66762, '$class'})):getParent(Target_N66762) end)(erlang:get({This, file})).
 
 getParentFile(This) ->
-        (get({get({This, file}), '$class'})):getParentFile(get({This, file})).
+        (fun(Target_N66826) -> (erlang:get({Target_N66826, '$class'})):getParentFile(Target_N66826) end)(erlang:get({This, file})).
 
 getPath(This) ->
-        (get({get({This, file}), '$class'})):getPath(get({This, file})).
+        (fun(Target_N66879) -> (erlang:get({Target_N66879, '$class'})):getPath(Target_N66879) end)(erlang:get({This, file})).
 
 isAbsolute(This) ->
-        (get({get({This, file}), '$class'})):isAbsolute(get({This, file})).
+        (fun(Target_N66943) -> (erlang:get({Target_N66943, '$class'})):isAbsolute(Target_N66943) end)(erlang:get({This, file})).
 
 getAbsolutePath(This) ->
-        (get({get({This, file}), '$class'})):getAbsolutePath(get({This, file})).
+        (fun(Target_N67003) -> (erlang:get({Target_N67003, '$class'})):getAbsolutePath(Target_N67003) end)(erlang:get({This, file})).
 
 getAbsoluteFile(This) ->
-        (get({get({This, file}), '$class'})):getAbsoluteFile(get({This, file})).
+        (fun(Target_N67067) -> (erlang:get({Target_N67067, '$class'})):getAbsoluteFile(Target_N67067) end)(erlang:get({This, file})).
 
 % throws IOException
 getCanonicalPath(This) ->
-        (get({get({This, file}), '$class'})):getCanonicalPath(get({This, file})).
+        (fun(Target_N67120) -> (erlang:get({Target_N67120, '$class'})):getCanonicalPath(Target_N67120) end)(erlang:get({This, file})).
 
 % throws IOException
 getCanonicalFile(This) ->
-        (get({get({This, file}), '$class'})):getCanonicalFile(get({This, file})).
+        (fun(Target_N67195) -> (erlang:get({Target_N67195, '$class'})):getCanonicalFile(Target_N67195) end)(erlang:get({This, file})).
 
 toURI(This) ->
-        (get({get({This, file}), '$class'})):toURI(get({This, file})).
+        (fun(Target_N67259) -> (erlang:get({Target_N67259, '$class'})):toURI(Target_N67259) end)(erlang:get({This, file})).
 
 canRead(This) ->
-        (get({get({This, file}), '$class'})):canRead(get({This, file})).
+        (fun(Target_N67327) -> (erlang:get({Target_N67327, '$class'})):canRead(Target_N67327) end)(erlang:get({This, file})).
 
 canWrite(This) ->
-        (get({get({This, file}), '$class'})):canWrite(get({This, file})).
+        (fun(Target_N67387) -> (erlang:get({Target_N67387, '$class'})):canWrite(Target_N67387) end)(erlang:get({This, file})).
 
 exists(This) ->
-        (get({get({This, file}), '$class'})):exists(get({This, file})).
+        (fun(Target_N67447) -> (erlang:get({Target_N67447, '$class'})):exists(Target_N67447) end)(erlang:get({This, file})).
 
 isDirectory(This) ->
-        (get({get({This, file}), '$class'})):isDirectory(get({This, file})).
+        (fun(Target_N67507) -> (erlang:get({Target_N67507, '$class'})):isDirectory(Target_N67507) end)(erlang:get({This, file})).
 
 isFile(This) ->
-        (get({get({This, file}), '$class'})):isFile(get({This, file})).
+        (fun(Target_N67567) -> (erlang:get({Target_N67567, '$class'})):isFile(Target_N67567) end)(erlang:get({This, file})).
 
 isHidden(This) ->
-        (get({get({This, file}), '$class'})):isHidden(get({This, file})).
+        (fun(Target_N67627) -> (erlang:get({Target_N67627, '$class'})):isHidden(Target_N67627) end)(erlang:get({This, file})).
 
 lastModified(This) ->
-        (get({get({This, file}), '$class'})):lastModified(get({This, file})).
+        (fun(Target_N67687) -> (erlang:get({Target_N67687, '$class'})):lastModified(Target_N67687) end)(erlang:get({This, file})).
 
 length(This) ->
-        (get({get({This, file}), '$class'})):length(get({This, file})).
+        (fun(Target_N67747) -> (erlang:get({Target_N67747, '$class'})):length(Target_N67747) end)(erlang:get({This, file})).
 
 % throws IOException
 createNewFile(This) ->
-        (get({get({This, file}), '$class'})):createNewFile(get({This, file})).
+        (fun(Target_N67807) -> (erlang:get({Target_N67807, '$class'})):createNewFile(Target_N67807) end)(erlang:get({This, file})).
 
 % throws IOException
 delete(This) ->
-        (get({get({This, file}), '$class'})):delete(get({This, file})).
+        (fun(Target_N67878) -> (erlang:get({Target_N67878, '$class'})):delete(Target_N67878) end)(erlang:get({This, file})).
 
 deleteOnExit(This) ->
-        (get({get({This, file}), '$class'})):deleteOnExit(get({This, file})).
+        (fun(Target_N67953) -> (erlang:get({Target_N67953, '$class'})):deleteOnExit(Target_N67953) end)(erlang:get({This, file})).
 
 list(This) ->
-        (get({get({This, file}), '$class'})):list(get({This, file})).
+        (fun(Target_N68012) -> (erlang:get({Target_N68012, '$class'})):list(Target_N68012) end)(erlang:get({This, file})).
 
 listWithFilter(This, Filter) ->
-        (get({get({This, file}), '$class'})):list(get({This, file}), Filter).
+        (fun(Target_N68081) -> (erlang:get({Target_N68081, '$class'})):list(Target_N68081, Filter) end)(erlang:get({This, file})).
 
 listFiles(This) ->
-        (get({get({This, file}), '$class'})):listFiles(get({This, file})).
+        (fun(Target_N68191) -> (erlang:get({Target_N68191, '$class'})):listFiles(Target_N68191) end)(erlang:get({This, file})).
 
 listFilesFileNameFilter(This, Filter) ->
-        (get({get({This, file}), '$class'})):listFiles(get({This, file}), Filter).
+        (fun(Target_N68266) -> (erlang:get({Target_N68266, '$class'})):listFiles(Target_N68266, Filter) end)(erlang:get({This, file})).
 
 listFilesFileFilter(This, Filter) ->
-        (get({get({This, file}), '$class'})):listFiles(get({This, file}), Filter).
+        (fun(Target_N68379) -> (erlang:get({Target_N68379, '$class'})):listFiles(Target_N68379, Filter) end)(erlang:get({This, file})).
 
 mkdir(This) ->
-        (get({get({This, file}), '$class'})):mkdir(get({This, file})).
+        (fun(Target_N68489) -> (erlang:get({Target_N68489, '$class'})):mkdir(Target_N68489) end)(erlang:get({This, file})).
 
 mkdirs(This) ->
-        (get({get({This, file}), '$class'})):mkdirs(get({This, file})).
+        (fun(Target_N68549) -> (erlang:get({Target_N68549, '$class'})):mkdirs(Target_N68549) end)(erlang:get({This, file})).
 
 renameTo(This, Dest) ->
-        (get({get({This, file}), '$class'})):renameTo(get({This, file}), (get({Dest, '$class'})):getFile(Dest)).
+        (fun(Target_N68609) -> (erlang:get({Target_N68609, '$class'})):renameTo(Target_N68609, (erlang:get({Dest, '$class'})):getFile(Dest)) end)(erlang:get({This, file})).
 
 setLastModified(This, Time) when is_integer(Time) ->
-        (get({get({This, file}), '$class'})):setLastModified(get({This, file}), Time).
+        (fun(Target_N68704) -> (erlang:get({Target_N68704, '$class'})):setLastModified(Target_N68704, Time) end)(erlang:get({This, file})).
 
 setReadOnly(This) ->
-        (get({get({This, file}), '$class'})):setReadOnly(get({This, file})).
+        (fun(Target_N68798) -> (erlang:get({Target_N68798, '$class'})):setReadOnly(Target_N68798) end)(erlang:get({This, file})).
 
 compareTo(This, Pathname) ->
-        (get({get({This, file}), '$class'})):compareTo(get({This, file}), Pathname).
+        (fun(Target_N68858) -> (erlang:get({Target_N68858, '$class'})):compareTo(Target_N68858, Pathname) end)(erlang:get({This, file})).
 
 equals(This, Obj) ->
-        (fun(Target_N68945) -> (get({Target_N68945, '$class'})):equalsNotstring(Target_N68945, get({This, file}), Obj) end)('TsUtil':getInstance()).
+        (fun(Target_N68945) -> (erlang:get({Target_N68945, '$class'})):equalsNotstring(Target_N68945, erlang:get({This, file}), Obj) end)('TsUtil':getInstance()).
 
 hashCode(This) ->
-        (get({get({This, file}), '$class'})):hashCode(get({This, file})).
+        (fun(Target_N69059) -> (erlang:get({Target_N69059, '$class'})):hashCode(Target_N69059) end)(erlang:get({This, file})).
 
 toString(This) ->
-        (get({get({This, file}), '$class'})):toString(get({This, file})).
+        (fun(Target_N69119) -> (erlang:get({Target_N69119, '$class'})):toString(Target_N69119) end)(erlang:get({This, file})).
 

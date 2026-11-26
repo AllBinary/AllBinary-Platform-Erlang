@@ -7,17 +7,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, androidKeyFactory}, 'ActivityFractureControllerUtilFactory':getInstance()),
+    erlang:put({This, androidKeyFactory}, 'ActivityFractureControllerUtilFactory':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -26,37 +26,37 @@ new() ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('PlatformKeyFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('PlatformKeyFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('PlatformKeyFactory', instance), 'PlatformKeyFactory':new());
+            erlang:put(allbinary_java:static_key('PlatformKeyFactory', instance), 'PlatformKeyFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('PlatformKeyFactory', instance)).
+        erlang:get(allbinary_java:static_key('PlatformKeyFactory', instance)).
 
 getString(This, KeyCode) when is_integer(KeyCode) ->
         'AndroidGameKey':getString(KeyCode).
 
 isSubmission(This, Input) ->
-        (get({get({This, androidKeyFactory}), '$class'})):isSubmission(get({This, androidKeyFactory}), Input).
+        (fun(Target_N65963) -> (erlang:get({Target_N65963, '$class'})):isSubmission(Target_N65963, Input) end)(erlang:get({This, androidKeyFactory})).
 
 isDelete(This, Input) ->
-        (get({get({This, androidKeyFactory}), '$class'})):isDelete(get({This, androidKeyFactory}), Input).
+        (fun(Target_N66043) -> (erlang:get({Target_N66043, '$class'})):isDelete(Target_N66043, Input) end)(erlang:get({This, androidKeyFactory})).
 
 isBackSpace(This, Input) ->
-        (get({get({This, androidKeyFactory}), '$class'})):isBackSpace(get({This, androidKeyFactory}), Input).
+        (fun(Target_N66123) -> (erlang:get({Target_N66123, '$class'})):isBackSpace(Target_N66123, Input) end)(erlang:get({This, androidKeyFactory})).
 
 isLeft(This, Input) ->
-        (get({get({This, androidKeyFactory}), '$class'})):isLeft(get({This, androidKeyFactory}), Input).
+        (fun(Target_N66203) -> (erlang:get({Target_N66203, '$class'})):isLeft(Target_N66203, Input) end)(erlang:get({This, androidKeyFactory})).
 
 isRight(This, Input) ->
-        (get({get({This, androidKeyFactory}), '$class'})):isRight(get({This, androidKeyFactory}), Input).
+        (fun(Target_N66283) -> (erlang:get({Target_N66283, '$class'})):isRight(Target_N66283, Input) end)(erlang:get({This, androidKeyFactory})).
 
 isUp(This, Input) ->
-        (get({get({This, androidKeyFactory}), '$class'})):isUp(get({This, androidKeyFactory}), Input).
+        (fun(Target_N66363) -> (erlang:get({Target_N66363, '$class'})):isUp(Target_N66363, Input) end)(erlang:get({This, androidKeyFactory})).
 
 isDown(This, Input) ->
-        (get({get({This, androidKeyFactory}), '$class'})):isDown(get({This, androidKeyFactory}), Input).
+        (fun(Target_N66443) -> (erlang:get({Target_N66443, '$class'})):isDown(Target_N66443, Input) end)(erlang:get({This, androidKeyFactory})).
 
 isEnter(This, Input) ->
-        (get({get({This, androidKeyFactory}), '$class'})):isEnter(get({This, androidKeyFactory}), Input).
+        (fun(Target_N66523) -> (erlang:get({Target_N66523, '$class'})):isEnter(Target_N66523, Input) end)(erlang:get({This, androidKeyFactory})).
 

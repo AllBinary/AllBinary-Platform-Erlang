@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TransformInfoTemplateData':new()),
+    erlang:put({?MODULE, instance}, 'TransformInfoTemplateData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'UNCRYPTED_EXTENSION'}, "xsl"),
-    put({This, 'ENCRYPTED_EXTENSION'}, "abv"),
+    erlang:put({This, 'UNCRYPTED_EXTENSION'}, "xsl"),
+    erlang:put({This, 'ENCRYPTED_EXTENSION'}, "abv"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TransformInfoTemplateData', instance)).
+        erlang:get(allbinary_java:static_key('TransformInfoTemplateData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

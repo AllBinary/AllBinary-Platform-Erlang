@@ -32,22 +32,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PCComponentFactory':new()),
+    erlang:put({?MODULE, instance}, 'PCComponentFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, componentFactory}, 'ComponentFactory':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, componentFactory}, 'ComponentFactory':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PCComponentFactory', instance)).
+        erlang:get(allbinary_java:static_key('PCComponentFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -60,35 +60,35 @@ getInstance(This, Component, ComponentData) when (is_list(Component) orelse Comp
         try
             case (Component =/= undefined) of
                 true ->
-                case ((get({Component, '$class'})):compareTo(Component, (get({get({get({This, componentFactory}), 'ETHERNET'}), '$class'})):toString(get({get({This, componentFactory}), 'ETHERNET'}))) =:= 0) of
+                case ((erlang:get({Component, '$class'})):compareTo(Component, (fun(Target_N66482) -> (erlang:get({Target_N66482, '$class'})):toString(Target_N66482) end)(erlang:get({erlang:get({This, componentFactory}), 'ETHERNET'}))) =:= 0) of
                     true ->
                     throw({'$return', 'Ethernet':new(ComponentData)});
                     false ->
-                    case ((get({Component, '$class'})):compareTo(Component, (get({get({get({This, componentFactory}), 'BRIDGE'}), '$class'})):toString(get({get({This, componentFactory}), 'BRIDGE'}))) =:= 0) of
+                    case ((erlang:get({Component, '$class'})):compareTo(Component, (fun(Target_N66540) -> (erlang:get({Target_N66540, '$class'})):toString(Target_N66540) end)(erlang:get({erlang:get({This, componentFactory}), 'BRIDGE'}))) =:= 0) of
                     true ->
                     throw({'$return', 'Bridge':new(ComponentData)});
                     false ->
-                    case ((get({Component, '$class'})):compareTo(Component, (get({get({get({This, componentFactory}), 'IDE'}), '$class'})):toString(get({get({This, componentFactory}), 'IDE'}))) =:= 0) of
+                    case ((erlang:get({Component, '$class'})):compareTo(Component, (fun(Target_N66598) -> (erlang:get({Target_N66598, '$class'})):toString(Target_N66598) end)(erlang:get({erlang:get({This, componentFactory}), 'IDE'}))) =:= 0) of
                     true ->
                     throw({'$return', 'HardDriveController':new(ComponentData)});
                     false ->
-                    case ((get({Component, '$class'})):compareTo(Component, (get({get({get({This, componentFactory}), 'MULTIMEDIA'}), '$class'})):toString(get({get({This, componentFactory}), 'MULTIMEDIA'}))) =:= 0) of
+                    case ((erlang:get({Component, '$class'})):compareTo(Component, (fun(Target_N66656) -> (erlang:get({Target_N66656, '$class'})):toString(Target_N66656) end)(erlang:get({erlang:get({This, componentFactory}), 'MULTIMEDIA'}))) =:= 0) of
                     true ->
                     throw({'$return', 'Media':new(ComponentData)});
                     false ->
-                    case ((get({Component, '$class'})):compareTo(Component, (get({get({get({This, componentFactory}), 'SCSI'}), '$class'})):toString(get({get({This, componentFactory}), 'SCSI'}))) =:= 0) of
+                    case ((erlang:get({Component, '$class'})):compareTo(Component, (fun(Target_N66714) -> (erlang:get({Target_N66714, '$class'})):toString(Target_N66714) end)(erlang:get({erlang:get({This, componentFactory}), 'SCSI'}))) =:= 0) of
                     true ->
                     throw({'$return', 'HardDriveController':new(ComponentData)});
                     false ->
-                    case ((get({Component, '$class'})):compareTo(Component, (get({get({get({This, componentFactory}), 'USB'}), '$class'})):toString(get({get({This, componentFactory}), 'USB'}))) =:= 0) of
+                    case ((erlang:get({Component, '$class'})):compareTo(Component, (fun(Target_N66772) -> (erlang:get({Target_N66772, '$class'})):toString(Target_N66772) end)(erlang:get({erlang:get({This, componentFactory}), 'USB'}))) =:= 0) of
                     true ->
                     throw({'$return', 'Usb':new(ComponentData)});
                     false ->
-                    case ((get({Component, '$class'})):compareTo(Component, (get({get({get({This, componentFactory}), 'VGA'}), '$class'})):toString(get({get({This, componentFactory}), 'VGA'}))) =:= 0) of
+                    case ((erlang:get({Component, '$class'})):compareTo(Component, (fun(Target_N66830) -> (erlang:get({Target_N66830, '$class'})):toString(Target_N66830) end)(erlang:get({erlang:get({This, componentFactory}), 'VGA'}))) =:= 0) of
                     true ->
                     throw({'$return', 'Video':new(ComponentData)});
                     false ->
-                    case ((get({Component, '$class'})):compareTo(Component, (get({get({get({This, componentFactory}), 'PCI'}), '$class'})):toString(get({get({This, componentFactory}), 'PCI'}))) =:= 0) of
+                    case ((erlang:get({Component, '$class'})):compareTo(Component, (fun(Target_N66888) -> (erlang:get({Target_N66888, '$class'})):toString(Target_N66888) end)(erlang:get({erlang:get({This, componentFactory}), 'PCI'}))) =:= 0) of
                     true ->
                     throw({'$return', 'PCI':new(ComponentData)});
                     false -> ok
@@ -105,48 +105,48 @@ getInstance(This, Component, ComponentData) when (is_list(Component) orelse Comp
             throw({'$return', 'Unknown':new(ComponentData)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (fun(Target_N67405) -> (get({Target_N67405, '$class'})):contains(Target_N67405, get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67405) -> (erlang:get({Target_N67405, '$class'})):contains(Target_N67405, erlang:get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E);
+                (fun(Target_N67464) -> (erlang:get({Target_N67464, '$class'})):put(Target_N67464, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', 'Unknown':new(get({CommonStrings, 'EXCEPTION'}))})
+            throw({'$return', 'Unknown':new(erlang:get({CommonStrings, 'EXCEPTION'}))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getComponentType(This, Component) when (is_list(Component) orelse Component =:= undefined) ->
         try
-        case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'ETHERNET'}), '$class'})):toString(get({get({This, componentFactory}), 'ETHERNET'}))) >= 0) of
+        case (allbinary_java:index_of(Component, (fun(Target_N67685) -> (erlang:get({Target_N67685, '$class'})):toString(Target_N67685) end)(erlang:get({erlang:get({This, componentFactory}), 'ETHERNET'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'ETHERNET'}), '$class'})):toString(get({get({This, componentFactory}), 'ETHERNET'}))});
+            throw({'$return', (fun(Target_N68406) -> (erlang:get({Target_N68406, '$class'})):toString(Target_N68406) end)(erlang:get({erlang:get({This, componentFactory}), 'ETHERNET'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'BRIDGE'}), '$class'})):toString(get({get({This, componentFactory}), 'BRIDGE'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67743) -> (erlang:get({Target_N67743, '$class'})):toString(Target_N67743) end)(erlang:get({erlang:get({This, componentFactory}), 'BRIDGE'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'BRIDGE'}), '$class'})):toString(get({get({This, componentFactory}), 'BRIDGE'}))});
+            throw({'$return', (fun(Target_N68367) -> (erlang:get({Target_N68367, '$class'})):toString(Target_N68367) end)(erlang:get({erlang:get({This, componentFactory}), 'BRIDGE'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'IDE'}), '$class'})):toString(get({get({This, componentFactory}), 'IDE'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67801) -> (erlang:get({Target_N67801, '$class'})):toString(Target_N67801) end)(erlang:get({erlang:get({This, componentFactory}), 'IDE'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'IDE'}), '$class'})):toString(get({get({This, componentFactory}), 'IDE'}))});
+            throw({'$return', (fun(Target_N68328) -> (erlang:get({Target_N68328, '$class'})):toString(Target_N68328) end)(erlang:get({erlang:get({This, componentFactory}), 'IDE'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'MULTIMEDIA'}), '$class'})):toString(get({get({This, componentFactory}), 'MULTIMEDIA'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67859) -> (erlang:get({Target_N67859, '$class'})):toString(Target_N67859) end)(erlang:get({erlang:get({This, componentFactory}), 'MULTIMEDIA'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'MULTIMEDIA'}), '$class'})):toString(get({get({This, componentFactory}), 'MULTIMEDIA'}))});
+            throw({'$return', (fun(Target_N68289) -> (erlang:get({Target_N68289, '$class'})):toString(Target_N68289) end)(erlang:get({erlang:get({This, componentFactory}), 'MULTIMEDIA'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'SCSI'}), '$class'})):toString(get({get({This, componentFactory}), 'SCSI'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67917) -> (erlang:get({Target_N67917, '$class'})):toString(Target_N67917) end)(erlang:get({erlang:get({This, componentFactory}), 'SCSI'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'SCSI'}), '$class'})):toString(get({get({This, componentFactory}), 'SCSI'}))});
+            throw({'$return', (fun(Target_N68250) -> (erlang:get({Target_N68250, '$class'})):toString(Target_N68250) end)(erlang:get({erlang:get({This, componentFactory}), 'SCSI'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'USB'}), '$class'})):toString(get({get({This, componentFactory}), 'USB'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67975) -> (erlang:get({Target_N67975, '$class'})):toString(Target_N67975) end)(erlang:get({erlang:get({This, componentFactory}), 'USB'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'USB'}), '$class'})):toString(get({get({This, componentFactory}), 'USB'}))});
+            throw({'$return', (fun(Target_N68211) -> (erlang:get({Target_N68211, '$class'})):toString(Target_N68211) end)(erlang:get({erlang:get({This, componentFactory}), 'USB'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'VGA'}), '$class'})):toString(get({get({This, componentFactory}), 'VGA'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N68033) -> (erlang:get({Target_N68033, '$class'})):toString(Target_N68033) end)(erlang:get({erlang:get({This, componentFactory}), 'VGA'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'VGA'}), '$class'})):toString(get({get({This, componentFactory}), 'VGA'}))});
+            throw({'$return', (fun(Target_N68172) -> (erlang:get({Target_N68172, '$class'})):toString(Target_N68172) end)(erlang:get({erlang:get({This, componentFactory}), 'VGA'}))});
             false ->
-            case ((get({Component, '$class'})):compareTo(Component, (get({get({get({This, componentFactory}), 'PCI'}), '$class'})):toString(get({get({This, componentFactory}), 'PCI'}))) =:= 0) of
+            case ((erlang:get({Component, '$class'})):compareTo(Component, (fun(Target_N68091) -> (erlang:get({Target_N68091, '$class'})):toString(Target_N68091) end)(erlang:get({erlang:get({This, componentFactory}), 'PCI'}))) =:= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'PCI'}), '$class'})):toString(get({get({This, componentFactory}), 'PCI'}))});
+            throw({'$return', (fun(Target_N68133) -> (erlang:get({Target_N68133, '$class'})):toString(Target_N68133) end)(erlang:get({erlang:get({This, componentFactory}), 'PCI'}))});
             false -> ok
         end
         end
@@ -156,6 +156,6 @@ getComponentType(This, Component) when (is_list(Component) orelse Component =:= 
         end
         end
         end,
-        (get({get({get({This, componentFactory}), 'UNKNOWN'}), '$class'})):toString(get({get({This, componentFactory}), 'UNKNOWN'}))
+        (fun(Target_N68440) -> (erlang:get({Target_N68440, '$class'})):toString(Target_N68440) end)(erlang:get({erlang:get({This, componentFactory}), 'UNKNOWN'}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

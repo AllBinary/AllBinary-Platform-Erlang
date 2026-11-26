@@ -34,41 +34,41 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
-    put({This, inputMapping}, 'InputToGameKeyMapping':new()),
-    put({This, inputMappingEventListenerInterface}, get(allbinary_java:static_key('NullInputMappingEventListener', 'NULL_INPUT_MAPPING_EVENT_LISTENER'))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
+    erlang:put({This, inputMapping}, 'InputToGameKeyMapping':new()),
+    erlang:put({This, inputMappingEventListenerInterface}, erlang:get(allbinary_java:static_key('NullInputMappingEventListener', 'NULL_INPUT_MAPPING_EVENT_LISTENER'))),
     allbinary_java:init_field(This, inputPersistance, undefined),
-    put({This, inputMappingEvent}, 'InputMappingEvent':new(This)),
+    erlang:put({This, inputMappingEvent}, 'InputMappingEvent':new(This)),
     ok.
 
 
 getNullInstance() ->
-        case (get(allbinary_java:static_key('PersistentInputMapping', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('PersistentInputMapping', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('PersistentInputMapping', instance), 'PersistentInputMapping':new(get({'GamePersistanceStrings':getInstance(), 'SAVED_INPUT_CONFIGURATION_RECORD_ID'})));
+            erlang:put(allbinary_java:static_key('PersistentInputMapping', instance), 'PersistentInputMapping':new(erlang:get({'GamePersistanceStrings':getInstance(), 'SAVED_INPUT_CONFIGURATION_RECORD_ID'})));
             false -> ok
         end,
-        get(allbinary_java:static_key('PersistentInputMapping', instance)).
+        erlang:get(allbinary_java:static_key('PersistentInputMapping', instance)).
 
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        put({This, inputPersistance}, 'InputPersistance':new(Name)).
+        erlang:put({This, inputPersistance}, 'InputPersistance':new(Name)).
 
 getTotalMapped(This) ->
-        (fun(Target_N66708) -> (get({Target_N66708, '$class'})):size(Target_N66708) end)((fun(Target_N66715) -> (get({Target_N66715, '$class'})):getHashtable(Target_N66715) end)((get({This, '$class'})):getInputMapping(This))).
+        (fun(Target_N66708) -> (erlang:get({Target_N66708, '$class'})):size(Target_N66708) end)((fun(Target_N66715) -> (erlang:get({Target_N66715, '$class'})):getHashtable(Target_N66715) end)((erlang:get({This, '$class'})):getInputMapping(This))).
 
 isDefaultNew(This) ->
         false.
@@ -78,75 +78,75 @@ getDefault(This) ->
 
 % throws Exception
 setDefault(This, AbeClientInformation) ->
-        (fun(Target_N66849) -> (get({Target_N66849, '$class'})):removeAll(Target_N66849) end)((get({This, '$class'})):getInputMapping(This)),
-        (fun(Target_N66872) -> (get({Target_N66872, '$class'})):addMapping(Target_N66872, (get({This, '$class'})):getDefault(This)) end)((get({This, '$class'})):getInputMapping(This)),
-        (get({This, '$class'})):save(This, AbeClientInformation).
+        (fun(Target_N66849) -> (erlang:get({Target_N66849, '$class'})):removeAll(Target_N66849) end)((erlang:get({This, '$class'})):getInputMapping(This)),
+        (fun(Target_N66872) -> (erlang:get({Target_N66872, '$class'})):addMapping(Target_N66872, (erlang:get({This, '$class'})):getDefault(This)) end)((erlang:get({This, '$class'})):getInputMapping(This)),
+        (erlang:get({This, '$class'})):save(This, AbeClientInformation).
 
 % throws Exception
 update(This, AbeClientInformation) ->
-        (get({get({This, inputPersistance}), '$class'})):deleteAll(get({This, inputPersistance}), AbeClientInformation),
-        (get({This, '$class'})):save(This, AbeClientInformation).
+        (fun(Target_N67006) -> (erlang:get({Target_N67006, '$class'})):deleteAll(Target_N67006, AbeClientInformation) end)(erlang:get({This, inputPersistance})),
+        (erlang:get({This, '$class'})):save(This, AbeClientInformation).
 
 % throws Exception
 save(This, AbeClientInformation) ->
-        (get({get({This, inputPersistance}), '$class'})):save(get({This, inputPersistance}), AbeClientInformation, (fun(Target_N67205) -> (get({Target_N67205, '$class'})):getHashtable(Target_N67205) end)((get({This, '$class'})):getInputMapping(This))),
-        (get({get({This, inputMappingEvent}), '$class'})):setInputToGameKeyMapping(get({This, inputMappingEvent}), (get({This, '$class'})):getInputMapping(This)),
-        case ((get({This, '$class'})):getInputMappingEventListenerInterface(This) =/= undefined) of
+        (fun(Target_N67177) -> (erlang:get({Target_N67177, '$class'})):save(Target_N67177, AbeClientInformation, (fun(Target_N67205) -> (erlang:get({Target_N67205, '$class'})):getHashtable(Target_N67205) end)((erlang:get({This, '$class'})):getInputMapping(This))) end)(erlang:get({This, inputPersistance})),
+        (fun(Target_N67230) -> (erlang:get({Target_N67230, '$class'})):setInputToGameKeyMapping(Target_N67230, (erlang:get({This, '$class'})):getInputMapping(This)) end)(erlang:get({This, inputMappingEvent})),
+        case ((erlang:get({This, '$class'})):getInputMappingEventListenerInterface(This) =/= undefined) of
             true ->
-            (fun(Target_N67298) -> (get({Target_N67298, '$class'})):onInputMappingEvent(Target_N67298, get({This, inputMappingEvent})) end)((get({This, '$class'})):getInputMappingEventListenerInterface(This));
+            (fun(Target_N67298) -> (erlang:get({Target_N67298, '$class'})):onInputMappingEvent(Target_N67298, erlang:get({This, inputMappingEvent})) end)((erlang:get({This, '$class'})):getInputMappingEventListenerInterface(This));
             false -> ok
         end.
 
 % throws Exception
 init(This, AbeClientInformation) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'INIT'})),
+        (fun(Target_N67405) -> (erlang:get({Target_N67405, '$class'})):putF(Target_N67405, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
         try
-            (get({get({This, inputPersistance}), '$class'})):loadAll(get({This, inputPersistance}), AbeClientInformation)
+            (fun(Target_N67480) -> (erlang:get({Target_N67480, '$class'})):loadAll(Target_N67480, AbeClientInformation) end)(erlang:get({This, inputPersistance}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E),
-            (get({get({This, inputPersistance}), '$class'})):deleteRecoreStore(get({This, inputPersistance}), AbeClientInformation),
-            (get({This, '$class'})):setDefault(This, AbeClientInformation),
-            (get({get({This, inputPersistance}), '$class'})):loadAll(get({This, inputPersistance}), AbeClientInformation)
+            'PreLogUtil':putOE(erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}), E),
+            (fun(Target_N67606) -> (erlang:get({Target_N67606, '$class'})):deleteRecoreStore(Target_N67606, AbeClientInformation) end)(erlang:get({This, inputPersistance})),
+            (erlang:get({This, '$class'})):setDefault(This, AbeClientInformation),
+            (fun(Target_N67670) -> (erlang:get({Target_N67670, '$class'})):loadAll(Target_N67670, AbeClientInformation) end)(erlang:get({This, inputPersistance}))
         end,
-        List = (get({get({This, inputPersistance}), '$class'})):getList(get({This, inputPersistance})),
-        put({local, totalMappedTo}, 0),
-        Size = (get({List, '$class'})):size(List),
-        put({local, hashtable}, undefined),
-        put({local, enumeration}, undefined),
-        put({local, mappedToInput}, undefined),
-        put({local, gameActionInput}, undefined),
+        List = (fun(Target_N67745) -> (erlang:get({Target_N67745, '$class'})):getList(Target_N67745) end)(erlang:get({This, inputPersistance})),
+        erlang:put({local, ?MODULE, 'N67394', totalMappedTo}, 0),
+        Size = (erlang:get({List, '$class'})):size(List),
+        erlang:put({local, ?MODULE, 'N67394', hashtable}, undefined),
+        erlang:put({local, ?MODULE, 'N67394', enumeration}, undefined),
+        erlang:put({local, ?MODULE, 'N67394', mappedToInput}, undefined),
+        erlang:put({local, ?MODULE, 'N67394', gameActionInput}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, hashtable}, array:get(Index, get({List, objectArray}))),
-            put({local, enumeration}, (get({get({local, hashtable}), '$class'})):keys(get({local, hashtable}))),
-            (fun Loop() -> case (get({get({This, enumerationUtil}), '$class'})):hasMoreElements(get({This, enumerationUtil}), get({local, enumeration})) of true ->
-                put({local, mappedToInput}, (get({get({This, enumerationUtil}), '$class'})):nextElement(get({This, enumerationUtil}), get({local, enumeration}))),
-                put({local, gameActionInput}, (get({get({local, hashtable}), '$class'})):get(get({local, hashtable}), get({local, mappedToInput}))),
-                put({local, totalMappedTo}, get({local, totalMappedTo}) + 1),
-                (fun(Target_N68248) -> (get({Target_N68248, '$class'})):add(Target_N68248, get({local, gameActionInput}), get({local, mappedToInput})) end)((get({This, '$class'})):getInputMapping(This)),
+            erlang:put({local, ?MODULE, 'N67394', hashtable}, array:get(Index, erlang:get({List, objectArray}))),
+            erlang:put({local, ?MODULE, 'N67394', enumeration}, (fun(Target_N68083) -> (erlang:get({Target_N68083, '$class'})):keys(Target_N68083) end)(erlang:get({local, ?MODULE, 'N67394', hashtable}))),
+            (fun Loop() -> case (fun(Target_N68289) -> (erlang:get({Target_N68289, '$class'})):hasMoreElements(Target_N68289, erlang:get({local, ?MODULE, 'N67394', enumeration})) end)(erlang:get({This, enumerationUtil})) of true ->
+                erlang:put({local, ?MODULE, 'N67394', mappedToInput}, (fun(Target_N68127) -> (erlang:get({Target_N68127, '$class'})):nextElement(Target_N68127, erlang:get({local, ?MODULE, 'N67394', enumeration})) end)(erlang:get({This, enumerationUtil}))),
+                erlang:put({local, ?MODULE, 'N67394', gameActionInput}, (fun(Target_N68186) -> (erlang:get({Target_N68186, '$class'})):get(Target_N68186, erlang:get({local, ?MODULE, 'N67394', mappedToInput})) end)(erlang:get({local, ?MODULE, 'N67394', hashtable}))),
+                erlang:put({local, ?MODULE, 'N67394', totalMappedTo}, erlang:get({local, ?MODULE, 'N67394', totalMappedTo}) + 1),
+                (fun(Target_N68248) -> (erlang:get({Target_N68248, '$class'})):add(Target_N68248, erlang:get({local, ?MODULE, 'N67394', gameActionInput}), erlang:get({local, ?MODULE, 'N67394', mappedToInput})) end)((erlang:get({This, '$class'})):getInputMapping(This)),
                 Loop();
             false -> ok end end)()
         end, lists:seq(0, Size - 1)),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "End - Total Loaded Keys Mapped: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getTotalMapped(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " to: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({local, totalMappedTo})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, commonStrings}), 'INIT'})).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "End - Total Loaded Keys Mapped: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getTotalMapped(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " to: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({local, ?MODULE, 'N67394', totalMappedTo})),
+        (fun(Target_N68554) -> (erlang:get({Target_N68554, '$class'})):putF(Target_N68554, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})).
 
 setInputMappingEventListenerInterface(This, InputMappingEventListenerInterface) ->
-        put({This, inputMappingEventListenerInterface}, InputMappingEventListenerInterface).
+        erlang:put({This, inputMappingEventListenerInterface}, InputMappingEventListenerInterface).
 
 getInputMappingEventListenerInterface(This) ->
-        get({This, inputMappingEventListenerInterface}).
+        erlang:get({This, inputMappingEventListenerInterface}).
 
 getInputMapping(This) ->
-        get({This, inputMapping}).
+        erlang:get({This, inputMapping}).
 
 % throws Exception
 isDelete(This, Input) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 % throws Exception
 isSystemInput(This, Input) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 

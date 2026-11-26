@@ -45,54 +45,55 @@ init_fields(This) ->
 new(DataId, Width, Height, CellWidth, CellHeight) when is_integer(Width), is_integer(Height), is_integer(CellWidth), is_integer(CellHeight) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DataId, Width, Height, CellWidth, CellHeight),
     This.
 
 '$init'(This, DataId, Width, Height, CellWidth, CellHeight) when is_integer(Width), is_integer(Height), is_integer(CellWidth), is_integer(CellHeight) ->
         'Layer':'$init'(This, 0, 0),
         init_fields(This),
-        put({This, dataId}, DataId),
-        (get({This, '$class'})):setLayerWidth(This, Width),
-        (get({This, '$class'})):setLayerHeight(This, Height),
+        erlang:put({This, dataId}, DataId),
+        (erlang:get({This, '$class'})):setLayerWidth(This, Width),
+        (erlang:get({This, '$class'})):setLayerHeight(This, Height),
         'Layer':setPosition(This, 0, 0, 0),
-        put({This, cellWidth}, CellWidth),
-        put({This, cellHeight}, CellHeight),
-        put({This, halfWidth}, (((get({This, '$class'})):getWidth(This) bsr 1))),
-        put({This, halfHeight}, (((get({This, '$class'})):getHeight(This) bsr 1))),
-        put({This, halfCellWidth}, ((CellWidth bsr 1))),
-        put({This, halfCellHeight}, ((CellHeight bsr 1))).
+        erlang:put({This, cellWidth}, CellWidth),
+        erlang:put({This, cellHeight}, CellHeight),
+        erlang:put({This, halfWidth}, (((erlang:get({This, '$class'})):getWidth(This) bsr 1))),
+        erlang:put({This, halfHeight}, (((erlang:get({This, '$class'})):getHeight(This) bsr 1))),
+        erlang:put({This, halfCellWidth}, ((CellWidth bsr 1))),
+        erlang:put({This, halfCellHeight}, ((CellHeight bsr 1))).
 
 setCells(This, MapTwoDArray) when (is_tuple(MapTwoDArray) orelse MapTwoDArray =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Start: r: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, array:size(MapTwoDArray)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " c: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, array:size(array:get(0, MapTwoDArray))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " rows: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getRows(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " columns: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getColumns(This)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "setCells"),
-        Rows = (get({This, '$class'})):getRows(This),
-        Columns = (get({This, '$class'})):getColumns(This),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Start: r: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, array:size(MapTwoDArray)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " c: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, array:size(array:get(0, MapTwoDArray))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " rows: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getRows(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " columns: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getColumns(This)),
+        (fun(Target_N66834) -> (erlang:get({Target_N66834, '$class'})):putF(Target_N66834, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "setCells") end)(erlang:get({This, logUtil})),
+        Rows = (erlang:get({This, '$class'})):getRows(This),
+        Columns = (erlang:get({This, '$class'})):getColumns(This),
         lists:foreach(fun(Col) ->
             lists:foreach(fun(Row) ->
-                (get({This, '$class'})):setCell(This, Col, Row, array:get(Col, array:get(Row, MapTwoDArray)))
+                (erlang:get({This, '$class'})):setCell(This, Col, Row, array:get(Col, array:get(Row, MapTwoDArray)))
             end, lists:seq(0, Rows - 1))
         end, lists:seq(0, Columns - 1));
 setCells(This, Argument1) ->
     'Layer':setCells(This, Argument1).
 
 updateCells(This, MapTwoDArray, FromTileId, ToTileId) when (is_tuple(MapTwoDArray) orelse MapTwoDArray =:= undefined), is_integer(FromTileId), is_integer(ToTileId) ->
-        Rows = (get({This, '$class'})):getRows(This),
-        Columns = (get({This, '$class'})):getColumns(This),
+        erlang:put({local, ?MODULE, 'N67226', mapTwoDArray}, MapTwoDArray),
+        Rows = (erlang:get({This, '$class'})):getRows(This),
+        Columns = (erlang:get({This, '$class'})):getColumns(This),
         lists:foreach(fun(Col) ->
             lists:foreach(fun(Row) ->
-                case (FromTileId =:= array:get(Col, array:get(Row, MapTwoDArray))) of
+                case (FromTileId =:= array:get(Col, array:get(Row, erlang:get({local, ?MODULE, 'N67226', mapTwoDArray})))) of
                     true ->
-                    array:set(Row, array:set(Col, ToTileId, array:get(Row, MapTwoDArray)), MapTwoDArray),
-                    (get({This, '$class'})):setCell(This, Col, Row, array:get(Col, array:get(Row, MapTwoDArray)));
+                    erlang:put({local, ?MODULE, 'N67226', mapTwoDArray}, array:set(Row, array:set(Col, ToTileId, array:get(Row, erlang:get({local, ?MODULE, 'N67226', mapTwoDArray}))), erlang:get({local, ?MODULE, 'N67226', mapTwoDArray}))),
+                    (erlang:get({This, '$class'})):setCell(This, Col, Row, array:get(Col, array:get(Row, erlang:get({local, ?MODULE, 'N67226', mapTwoDArray}))));
                     false -> ok
                 end
             end, lists:seq(0, Rows - 1))
@@ -101,7 +102,7 @@ updateCells(This, Argument1, Argument2, Argument3) ->
     'Layer':updateCells(This, Argument1, Argument2, Argument3).
 
 getName(This) ->
-        atom_to_list(get({This, '$class'})).
+        atom_to_list(erlang:get({This, '$class'})).
 
 paint(This, Graphics) ->
         ok.
@@ -110,19 +111,19 @@ paintThreed(This, Graphics) ->
         ok.
 
 getX2(This) ->
-        (get({This, x}) + (get({This, '$class'})):getWidth(This)).
+        (erlang:get({This, x}) + (erlang:get({This, '$class'})):getWidth(This)).
 
 getY2(This) ->
-        (get({This, y}) + (get({This, '$class'})):getHeight(This)).
+        (erlang:get({This, y}) + (erlang:get({This, '$class'})):getHeight(This)).
 
 getZ2(This) ->
-        trunc(((get({This, z}) + (get({This, '$class'})):getDepth(This)))).
+        trunc(((erlang:get({This, z}) + (erlang:get({This, '$class'})):getDepth(This)))).
 
 getCellWidth(This) ->
-        get({This, cellWidth}).
+        erlang:get({This, cellWidth}).
 
 getCellHeight(This) ->
-        get({This, cellHeight}).
+        erlang:get({This, cellHeight}).
 
 getCell(This, Col, Row) when is_integer(Col), is_integer(Row) ->
         (-1);
@@ -141,23 +142,23 @@ setCell(This, Argument1, Argument2, Argument3) ->
     'Layer':setCell(This, Argument1, Argument2, Argument3).
 
 getHalfWidth(This) ->
-        get({This, halfWidth}).
+        erlang:get({This, halfWidth}).
 
 getHalfHeight(This) ->
-        get({This, halfHeight}).
+        erlang:get({This, halfHeight}).
 
 getDataId(This) ->
-        get({This, dataId}).
+        erlang:get({This, dataId}).
 
 getHalfCellWidth(This) ->
-        get({This, halfCellWidth}).
+        erlang:get({This, halfCellWidth}).
 
 getHalfCellHeight(This) ->
-        get({This, halfCellHeight}).
+        erlang:get({This, halfCellHeight}).
 
 isOnTileLayer(This, Column, Row) when is_integer(Column), is_integer(Row) ->
         try
-        case (((((get({This, '$class'})):getColumns(This) > Column) andalso ((get({This, '$class'})):getRows(This) > Row)) andalso (Row >= 0)) andalso (Column >= 0)) of
+        case (((((erlang:get({This, '$class'})):getColumns(This) > Column) andalso ((erlang:get({This, '$class'})):getRows(This) > Row)) andalso (Row >= 0)) andalso (Column >= 0)) of
             true ->
             throw({'$return', true});
             false ->

@@ -20,32 +20,32 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, gameKey}, get(allbinary_java:static_key('GameKey', 'NULL_GAME_KEY'))),
+    erlang:put({This, name}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, gameKey}, erlang:get(allbinary_java:static_key('GameKey', 'NULL_GAME_KEY'))),
     ok.
 
 
 new(Name, GameKey) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, GameKey),
     This.
 
 '$init'(This, Name, GameKey) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):setName(This, Name),
-        (get({This, '$class'})):setGameKey(This, GameKey).
+        (erlang:get({This, '$class'})):setName(This, Name),
+        (erlang:get({This, '$class'})):setGameKey(This, GameKey).
 
 setGameKey(This, GameKey) ->
-        put({This, gameKey}, GameKey).
+        erlang:put({This, gameKey}, GameKey).
 
 getGameKey(This) ->
-        get({This, gameKey}).
+        erlang:get({This, gameKey}).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
+        erlang:put({This, name}, Name).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

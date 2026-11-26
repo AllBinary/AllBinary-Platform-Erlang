@@ -23,14 +23,14 @@
     apply('HighScoresHelperBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, circularIndexUtil}, 'CircularIndexUtil':createInstanceAt(0, 0)),
-    put({This, selectedHighScores}, 'NullHighScoresSingletonFactory':getInstance()),
+    erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstanceAt(0, 0)),
+    erlang:put({This, selectedHighScores}, 'NullHighScoresSingletonFactory':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,34 +40,34 @@ new() ->
 
 
 setSelectedHighScores(This, SelectedHighScores) ->
-        put({This, selectedHighScores}, SelectedHighScores).
+        erlang:put({This, selectedHighScores}, SelectedHighScores).
 
 getSelectedHighScores(This) ->
-        get({This, selectedHighScores}).
+        erlang:get({This, selectedHighScores}).
 
 setHighScoresArray(This, HighScoresArrayP) when (is_tuple(HighScoresArrayP) orelse HighScoresArrayP =:= undefined) ->
         'HighScoresHelperBase':setHighScoresArray(This, HighScoresArrayP),
-        (get({get({This, circularIndexUtil}), '$class'})):setSize(get({This, circularIndexUtil}), array:size(get({This, highScoresArrayP}))),
-        (get({This, '$class'})):selectHighScores(This);
+        (fun(Target_N65910) -> (erlang:get({Target_N65910, '$class'})):setSize(Target_N65910, array:size(erlang:get({This, highScoresArrayP}))) end)(erlang:get({This, circularIndexUtil})),
+        (erlang:get({This, '$class'})):selectHighScores(This);
 setHighScoresArray(This, Argument1) ->
     'HighScoresHelperBase':setHighScoresArray(This, Argument1).
 
 selectHighScores(This) ->
         try
-        case (array:size(get({This, highScoresArrayP})) =:= 0) of
+        case (array:size(erlang:get({This, highScoresArrayP})) =:= 0) of
             true ->
-            (get({This, '$class'})):setSelectedHighScores(This, 'NullHighScoresSingletonFactory':getInstance()),
+            (erlang:get({This, '$class'})):setSelectedHighScores(This, 'NullHighScoresSingletonFactory':getInstance()),
             throw({'$return', ok});
             false -> ok
         end,
-        (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil})),
-        put({local, highScores}, array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, highScoresArrayP}))),
-        put({local, index}, 0),
-        (fun Loop() -> case (((get({get({local, highScores}), '$class'})):getTotal(get({local, highScores})) < 1) andalso (get({local, index}) < array:size(get({This, highScoresArrayP})))) of true ->
-            put({local, highScores}, array:get((get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil})), get({This, highScoresArrayP}))),
-            put({local, index}, get({local, index}) + 1),
+        (fun(Target_N66114) -> (erlang:get({Target_N66114, '$class'})):next(Target_N66114) end)(erlang:get({This, circularIndexUtil})),
+        erlang:put({local, ?MODULE, 'N66027', highScores}, array:get((fun(Target_N66148) -> (erlang:get({Target_N66148, '$class'})):getIndex(Target_N66148) end)(erlang:get({This, circularIndexUtil})), erlang:get({This, highScoresArrayP}))),
+        erlang:put({local, ?MODULE, 'N66027', index}, 0),
+        (fun Loop() -> case (((fun(Target_N66308) -> (erlang:get({Target_N66308, '$class'})):getTotal(Target_N66308) end)(erlang:get({local, ?MODULE, 'N66027', highScores})) < 1) andalso (erlang:get({local, ?MODULE, 'N66027', index}) < array:size(erlang:get({This, highScoresArrayP})))) of true ->
+            erlang:put({local, ?MODULE, 'N66027', highScores}, array:get((fun(Target_N66248) -> (erlang:get({Target_N66248, '$class'})):next(Target_N66248) end)(erlang:get({This, circularIndexUtil})), erlang:get({This, highScoresArrayP}))),
+            erlang:put({local, ?MODULE, 'N66027', index}, erlang:get({local, ?MODULE, 'N66027', index}) + 1),
             Loop();
         false -> ok end end)(),
-        (get({This, '$class'})):setSelectedHighScores(This, get({local, highScores}))
+        (erlang:get({This, '$class'})):setSelectedHighScores(This, erlang:get({local, ?MODULE, 'N66027', highScores}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

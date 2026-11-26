@@ -36,7 +36,7 @@
     apply('CustomTagSupport', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, command, undefined),
     allbinary_java:init_field(This, storeName, undefined),
     allbinary_java:init_field(This, propertiesHashMap, undefined),
@@ -46,7 +46,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -56,12 +56,12 @@ new() ->
         ok.
 
 setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command);
+        erlang:put({This, command}, Command);
 setCommand(This, Argument1) ->
     'CustomTagSupport':setCommand(This, Argument1).
 
 setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeName}, Value);
+        erlang:put({This, storeName}, Value);
 setStoreName(This, Argument1) ->
     'CustomTagSupport':setStoreName(This, Argument1).
 
@@ -69,10 +69,10 @@ setStoreName(This, Argument1) ->
 isBasketEmpty(This) ->
         try
         try
-            AnyType = (fun(Target_N66355) -> (get({Target_N66355, '$class'})):getInstance(Target_N66355, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketHelperFactory':new()),
-            Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "isBasketEmpty", undefined),
-            EmptyBoolean = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            throw({'$return', (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
+            AnyType = (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):getInstance(Target_N66355, erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})) end)('BasketHelperFactory':new()),
+            Method = (fun(Target_N66427) -> (erlang:get({Target_N66427, '$class'})):getMethod(Target_N66427, "isBasketEmpty", undefined) end)(erlang:get({AnyType, '$class'})),
+            EmptyBoolean = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            throw({'$return', (erlang:get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
@@ -82,10 +82,10 @@ isBasketEmpty(This) ->
 addItemToBasket(This) ->
         try
         try
-            AnyType = (fun(Target_N66826) -> (get({Target_N66826, '$class'})):getInstance(Target_N66826, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
-            Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "addItemToBasket", undefined),
-            EmptyBoolean = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            throw({'$return', (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
+            AnyType = (fun(Target_N66826) -> (erlang:get({Target_N66826, '$class'})):getInstance(Target_N66826, erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
+            Method = (fun(Target_N66898) -> (erlang:get({Target_N66898, '$class'})):getMethod(Target_N66898, "addItemToBasket", undefined) end)(erlang:get({AnyType, '$class'})),
+            EmptyBoolean = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            throw({'$return', (erlang:get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
@@ -95,10 +95,10 @@ addItemToBasket(This) ->
 removeItemFromBasket(This) ->
         try
         try
-            AnyType = (fun(Target_N67328) -> (get({Target_N67328, '$class'})):getInstance(Target_N67328, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
-            Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "removeItemFromBasket", undefined),
-            EmptyBoolean = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            throw({'$return', (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
+            AnyType = (fun(Target_N67328) -> (erlang:get({Target_N67328, '$class'})):getInstance(Target_N67328, erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
+            Method = (fun(Target_N67400) -> (erlang:get({Target_N67400, '$class'})):getMethod(Target_N67400, "removeItemFromBasket", undefined) end)(erlang:get({AnyType, '$class'})),
+            EmptyBoolean = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            throw({'$return', (erlang:get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
@@ -108,10 +108,10 @@ removeItemFromBasket(This) ->
 adjustBasket(This) ->
         try
         try
-            AnyType = (fun(Target_N67830) -> (get({Target_N67830, '$class'})):getInstance(Target_N67830, get({This, propertiesHashMap}), get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
-            Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "adjustBasket", undefined),
-            EmptyBoolean = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            throw({'$return', (get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
+            AnyType = (fun(Target_N67830) -> (erlang:get({Target_N67830, '$class'})):getInstance(Target_N67830, erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})) end)('BasketRequestHelperFactory':new()),
+            Method = (fun(Target_N67902) -> (erlang:get({Target_N67902, '$class'})):getMethod(Target_N67902, "adjustBasket", undefined) end)(erlang:get({AnyType, '$class'})),
+            EmptyBoolean = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            throw({'$return', (erlang:get({EmptyBoolean, '$class'})):booleanValue(EmptyBoolean)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
@@ -121,33 +121,33 @@ adjustBasket(This) ->
 doStartTag(This) ->
         try
         try
-            case (get({This, command}) =/= undefined) of
+            case (erlang:get({This, command}) =/= undefined) of
                 true ->
-                put({This, propertiesHashMap}, (fun(Target_N68366) -> (get({Target_N68366, '$class'})):createHashMap(Target_N68366) end)('StdUtil':getInstance())),
-                (get({get({This, propertiesHashMap}), '$class'})):put(get({This, propertiesHashMap}), get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})),
-                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('BasketData', 'INSERT'))) =:= 0) of
+                erlang:put({This, propertiesHashMap}, (fun(Target_N68366) -> (erlang:get({Target_N68366, '$class'})):createHashMap(Target_N68366) end)('StdUtil':getInstance())),
+                (fun(Target_N68395) -> (erlang:get({Target_N68395, '$class'})):put(Target_N68395, erlang:get({'StoreFrontData':getInstance(), 'NAME'}), erlang:get({This, storeName})) end)(erlang:get({This, propertiesHashMap})),
+                case ((fun(Target_N68460) -> (erlang:get({Target_N68460, '$class'})):compareTo(Target_N68460, erlang:get(allbinary_java:static_key('BasketData', 'INSERT'))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    case (not (get({This, '$class'})):addItemToBasket(This)) of
+                    case (not (erlang:get({This, '$class'})):addItemToBasket(This)) of
                         true ->
-                        (fun(Target_N68781) -> (get({Target_N68781, '$class'})):println(Target_N68781, "Item is not currently being sold.<p/>") end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                        (fun(Target_N68781) -> (erlang:get({Target_N68781, '$class'})):println(Target_N68781, "Item is not currently being sold.<p/>") end)((fun(Target_N68788) -> (erlang:get({Target_N68788, '$class'})):getOut(Target_N68788) end)(erlang:get({This, pageContext})));
                         false -> ok
                     end;
                     false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('BasketData', 'DELETE'))) =:= 0) of
+                    case ((fun(Target_N68510) -> (erlang:get({Target_N68510, '$class'})):compareTo(Target_N68510, erlang:get(allbinary_java:static_key('BasketData', 'DELETE'))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    (get({This, '$class'})):removeItemFromBasket(This);
+                    (erlang:get({This, '$class'})):removeItemFromBasket(This);
                     false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('BasketData', 'ADJUST'))) =:= 0) of
+                    case ((fun(Target_N68560) -> (erlang:get({Target_N68560, '$class'})):compareTo(Target_N68560, erlang:get(allbinary_java:static_key('BasketData', 'ADJUST'))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    (get({This, '$class'})):adjustBasket(This);
+                    (erlang:get({This, '$class'})):adjustBasket(This);
                     false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('BasketData', 'ISEMPTY'))) =:= 0) of
+                    case ((fun(Target_N68610) -> (erlang:get({Target_N68610, '$class'})):compareTo(Target_N68610, erlang:get(allbinary_java:static_key('BasketData', 'ISEMPTY'))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    case (get({This, '$class'})):isBasketEmpty(This) of
+                    case (erlang:get({This, '$class'})):isBasketEmpty(This) of
                         true ->
-                        throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
+                        throw({'$return', erlang:get({This, 'EVAL_BODY_INCLUDE'})});
                         false ->
-                        throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+                        throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
                     end;
                     false -> ok
                 end
@@ -156,10 +156,10 @@ doStartTag(This) ->
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

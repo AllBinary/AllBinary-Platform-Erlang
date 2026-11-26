@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BasicColorSetUtil':new()),
+    erlang:put({?MODULE, instance}, 'BasicColorSetUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -27,12 +27,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BasicColorSetUtil', instance)).
+        erlang:get(allbinary_java:static_key('BasicColorSetUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,8 +41,8 @@ new() ->
         ok.
 
 setBasicColorP(This, Graphics, BasicColor) ->
-        (get({Graphics, '$class'})):setColor(Graphics, (get({BasicColor, '$class'})):intValue(BasicColor)).
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (erlang:get({BasicColor, '$class'})):intValue(BasicColor)).
 
 setBasicColorP3(This, Graphics, BasicColor, Value) when is_integer(Value) ->
-        (get({Graphics, '$class'})):setColor(Graphics, Value).
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, Value).
 

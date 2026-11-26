@@ -13,21 +13,21 @@
     apply('PlatformTextureBaseFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLTextureFactory':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLTextureFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, gluUtils}, 'OpenGLGLUUtils':getInstance()),
+    erlang:put({This, gluUtils}, 'OpenGLGLUUtils':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLTextureFactory', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLTextureFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

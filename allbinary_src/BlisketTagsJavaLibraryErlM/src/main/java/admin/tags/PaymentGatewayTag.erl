@@ -31,34 +31,34 @@
     apply('TableTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'TableTag':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'PaymentGatewayHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'PaymentGatewayHelperFactory':new()).
+        (erlang:get({This, '$class'})):setTagHelperFactory(This, 'PaymentGatewayHelperFactory':new()),
+        (erlang:get({This, '$class'})):setTagRequestHelperFactory(This, 'PaymentGatewayHelperFactory':new()).
 
 % throws LicensingException, Exception
 process(This) ->
         try
         try
-            AnyType = (fun(Target_N66043) -> (get({Target_N66043, '$class'})):getInstance(Target_N66043, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('PaymentGatewayHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
-            Method = 'Class':getMethod(HelperClass, get({get({This, commonStrings}), 'PROCESS'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            AnyType = (fun(Target_N66043) -> (erlang:get({Target_N66043, '$class'})):getInstance(Target_N66043, (erlang:get({This, '$class'})):getPropertiesHashMap(This), erlang:get({This, pageContext})) end)('PaymentGatewayHelperFactory':new()),
+            HelperClass = erlang:get({AnyType, '$class'}),
+            Method = 'Class':getMethod(HelperClass, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "LicensingException", This, get({get({This, commonStrings}), 'PROCESS'}), E),
+            (fun(Target_N66308) -> (erlang:get({Target_N66308, '$class'})):put(Target_N66308, "LicensingException", This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil})),
             erlang:error(E)
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -67,29 +67,29 @@ process(This) ->
 doStartTag(This) ->
         try
         try
-            case (get({This, '$class'})):isEnabled(This) of
+            case (erlang:get({This, '$class'})):isEnabled(This) of
                 true ->
-                case ((((fun(Target_N66667) -> (get({Target_N66667, '$class'})):compareTo(Target_N66667, get(allbinary_java:static_key('GLOBALS2', 'AUTHORIZEORDEREVALBODYONERROR'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N66714) -> (get({Target_N66714, '$class'})):compareTo(Target_N66714, get(allbinary_java:static_key('GLOBALS2', 'AUTHORIZEORDERANDEVALBODY'))) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N66762) -> (get({Target_N66762, '$class'})):compareTo(Target_N66762, get(allbinary_java:static_key('GLOBALS2', 'AUTHORIZEFORMEVALBODYONERROR'))) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
+                case ((((fun(Target_N66667) -> (erlang:get({Target_N66667, '$class'})):compareTo(Target_N66667, erlang:get(allbinary_java:static_key('GLOBALS2', 'AUTHORIZEORDEREVALBODYONERROR'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N66714) -> (erlang:get({Target_N66714, '$class'})):compareTo(Target_N66714, erlang:get(allbinary_java:static_key('GLOBALS2', 'AUTHORIZEORDERANDEVALBODY'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N66762) -> (erlang:get({Target_N66762, '$class'})):compareTo(Target_N66762, erlang:get(allbinary_java:static_key('GLOBALS2', 'AUTHORIZEFORMEVALBODYONERROR'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0)) of
                     true ->
-                    Output = (get({This, '$class'})):process(This),
+                    Output = (erlang:get({This, '$class'})):process(This),
                     begin
-                        (fun(Target_N66887) -> (get({Target_N66887, '$class'})):print(Target_N66887, allbinary_java:string_concat([Output, "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})))
+                        (fun(Target_N66887) -> (erlang:get({Target_N66887, '$class'})):print(Target_N66887, allbinary_java:string_concat([Output, "<br />"])) end)((fun(Target_N66894) -> (erlang:get({Target_N66894, '$class'})):getOut(Target_N66894) end)(erlang:get({This, pageContext})))
                     end,
-                    case ((fun(Target_N66944) -> (get({Target_N66944, '$class'})):compareTo(Target_N66944, get(allbinary_java:static_key('GLOBALS2', 'AUTHORIZEORDEREVALBODYONERROR'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66944) -> (erlang:get({Target_N66944, '$class'})):compareTo(Target_N66944, erlang:get(allbinary_java:static_key('GLOBALS2', 'AUTHORIZEORDEREVALBODYONERROR'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
-                        throw({'$return', get({This, 'SKIP_BODY'})});
+                        throw({'$return', erlang:get({This, 'SKIP_BODY'})});
                         false ->
-                        throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})})
+                        throw({'$return', erlang:get({This, 'EVAL_BODY_INCLUDE'})})
                     end;
                     false ->
                     throw({'$return', 'TableTag':doStartTag(This)})
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -32,7 +32,7 @@
     apply('BasicLayerProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'DESTROYED_LAYER_PROCESSOR'}, get(allbinary_java:static_key('BasicLayerProcessor', 'NULL_LAYER_PROCESSOR'))),
+    erlang:put({?MODULE, 'DESTROYED_LAYER_PROCESSOR'}, erlang:get(allbinary_java:static_key('BasicLayerProcessor', 'NULL_LAYER_PROCESSOR'))),
     ok.
 
 init_fields(This) ->
@@ -42,7 +42,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,30 +52,30 @@ new() ->
         ok.
 
 init() ->
-        put(allbinary_java:static_key('DestroyedLayerProcessor', 'DESTROYED_LAYER_PROCESSOR'), 'DestroyedLayerProcessor':new()).
+        erlang:put(allbinary_java:static_key('DestroyedLayerProcessor', 'DESTROYED_LAYER_PROCESSOR'), 'DestroyedLayerProcessor':new()).
 
 getInstance() ->
-        get(allbinary_java:static_key('DestroyedLayerProcessor', 'DESTROYED_LAYER_PROCESSOR')).
+        erlang:get(allbinary_java:static_key('DestroyedLayerProcessor', 'DESTROYED_LAYER_PROCESSOR')).
 
 % throws Exception
 process(This, AllBinaryLayerManager) ->
-        List = (get({This, '$class'})):getList(This),
-        Size = (get({List, '$class'})):size(List),
+        List = (erlang:get({This, '$class'})):getList(This),
+        Size = (erlang:get({List, '$class'})):size(List),
         DestroyedEventHandler = 'DestroyedEventHandler':getInstance(),
         DestroyEventCircularStaticPool = 'DestroyEventCircularStaticPool':getInstance(),
-        put({local, destroyedEvent}, undefined),
-        put({local, layerInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N66092', destroyedEvent}, undefined),
+        erlang:put({local, ?MODULE, 'N66092', layerInterface}, undefined),
         lists:foreach(fun(Index) ->
-            LayerInterfaceCanBeNull = array:get(Index, get({List, objectArray})),
+            LayerInterfaceCanBeNull = array:get(Index, erlang:get({List, objectArray})),
             case (LayerInterfaceCanBeNull =/= undefined) of
                 true ->
-                put({local, layerInterface}, LayerInterfaceCanBeNull),
-                (get({AllBinaryLayerManager, '$class'})):remove(AllBinaryLayerManager, get({local, layerInterface})),
-                put({local, destroyedEvent}, (get({DestroyEventCircularStaticPool, '$class'})):getInstanceForLayer(DestroyEventCircularStaticPool, get({local, layerInterface}))),
-                (get({DestroyedEventHandler, '$class'})):fireEvent(DestroyedEventHandler, get({local, destroyedEvent}));
+                erlang:put({local, ?MODULE, 'N66092', layerInterface}, LayerInterfaceCanBeNull),
+                (erlang:get({AllBinaryLayerManager, '$class'})):remove(AllBinaryLayerManager, erlang:get({local, ?MODULE, 'N66092', layerInterface})),
+                erlang:put({local, ?MODULE, 'N66092', destroyedEvent}, (erlang:get({DestroyEventCircularStaticPool, '$class'})):getInstanceForLayer(DestroyEventCircularStaticPool, erlang:get({local, ?MODULE, 'N66092', layerInterface}))),
+                (erlang:get({DestroyedEventHandler, '$class'})):fireEvent(DestroyedEventHandler, erlang:get({local, ?MODULE, 'N66092', destroyedEvent}));
                 false ->
                 CommonStrings = 'CommonStrings':getInstance()
             end
         end, lists:seq(0, Size - 1)),
-        (get({List, '$class'})):clear(List).
+        (erlang:get({List, '$class'})):clear(List).
 

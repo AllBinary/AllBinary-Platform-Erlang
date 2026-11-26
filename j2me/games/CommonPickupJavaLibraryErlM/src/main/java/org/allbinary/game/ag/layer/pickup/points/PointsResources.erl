@@ -18,21 +18,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'PointsResources':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'PointsResources':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'RESOURCE'}, "points_drop_20_by_20.png"),
-    put({This, 'RESOURCE_2'}, "points_2_drop_20_by_20.png"),
-    put({This, 'RESOURCE_3'}, "points_3_drop_20_by_20.png"),
-    put({This, 'RESOURCE_4'}, "points_4_drop_20_by_20.png"),
+    erlang:put({This, 'RESOURCE'}, "points_drop_20_by_20.png"),
+    erlang:put({This, 'RESOURCE_2'}, "points_2_drop_20_by_20.png"),
+    erlang:put({This, 'RESOURCE_3'}, "points_3_drop_20_by_20.png"),
+    erlang:put({This, 'RESOURCE_4'}, "points_4_drop_20_by_20.png"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,5 +41,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('PointsResources', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('PointsResources', 'SINGLETON')).
 

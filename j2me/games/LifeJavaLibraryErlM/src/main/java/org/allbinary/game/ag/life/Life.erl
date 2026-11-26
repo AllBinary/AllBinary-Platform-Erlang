@@ -20,7 +20,7 @@
 -allbinary_implements(['LifeInterface']).
 
 static_init() ->
-    put({?MODULE, 'NO_LIFE'}, 'Life':createLife()),
+    erlang:put({?MODULE, 'NO_LIFE'}, 'Life':createLife()),
     ok.
 
 init_fields(This) ->
@@ -42,45 +42,45 @@ createLife() ->
 new(Lives, Maxlives) when is_integer(Lives), is_integer(Maxlives) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Lives, Maxlives),
     This.
 
 '$init'(This, Lives, Maxlives) when is_integer(Lives), is_integer(Maxlives) ->
     init_fields(This),
-        put({This, maxlives}, Maxlives),
-        case (Lives > get({This, maxlives})) of
+        erlang:put({This, maxlives}, Maxlives),
+        case (Lives > erlang:get({This, maxlives})) of
             true ->
             erlang:error({'Exception', "To Many Lives"});
             false -> ok
         end,
-        put({This, lives}, Lives),
-        put({This, startLives}, Lives).
+        erlang:put({This, lives}, Lives),
+        erlang:put({This, startLives}, Lives).
 
 get(This) ->
-        get({This, lives}).
+        erlang:get({This, lives}).
 
 set(This, Lives) when is_integer(Lives) ->
-        put({This, lives}, Lives).
+        erlang:put({This, lives}, Lives).
 
 reset(This) ->
-        put({This, lives}, get({This, startLives})).
+        erlang:put({This, lives}, erlang:get({This, startLives})).
 
 add(This, Lives) when is_integer(Lives) ->
-        case (not (get({This, '$class'})):reachedLimit(This)) of
+        case (not (erlang:get({This, '$class'})):reachedLimit(This)) of
             true ->
-            case ((get({This, lives}) + Lives) =< (get({This, '$class'})):getMaxlives(This)) of
+            case ((erlang:get({This, lives}) + Lives) =< (erlang:get({This, '$class'})):getMaxlives(This)) of
                 true ->
-                put({This, lives}, ((get({This, lives}) + Lives)));
+                erlang:put({This, lives}, ((erlang:get({This, lives}) + Lives)));
                 false ->
-                put({This, lives}, (get({This, '$class'})):getMaxlives(This))
+                erlang:put({This, lives}, (erlang:get({This, '$class'})):getMaxlives(This))
             end;
             false -> ok
         end.
 
 isAlive(This) ->
         try
-        case (get({This, lives}) =< 0) of
+        case (erlang:get({This, lives}) =< 0) of
             true ->
             throw({'$return', false});
             false ->
@@ -89,11 +89,11 @@ isAlive(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getMaxlives(This) ->
-        get({This, maxlives}).
+        erlang:get({This, maxlives}).
 
 reachedLimit(This) ->
         try
-        case ((get({This, lives}) > get({This, maxlives})) orelse (get({This, lives}) < 0)) of
+        case ((erlang:get({This, lives}) > erlang:get({This, maxlives})) orelse (erlang:get({This, lives}) < 0)) of
             true ->
             throw({'$return', true});
             false ->
@@ -102,20 +102,20 @@ reachedLimit(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 deaths(This, Lives) when is_integer(Lives) ->
-        case (not (get({This, '$class'})):reachedLimit(This)) of
+        case (not (erlang:get({This, '$class'})):reachedLimit(This)) of
             true ->
-            case ((get({This, lives}) - Lives) >= 0) of
+            case ((erlang:get({This, lives}) - Lives) >= 0) of
                 true ->
-                put({This, lives}, ((get({This, lives}) - Lives)));
+                erlang:put({This, lives}, ((erlang:get({This, lives}) - Lives)));
                 false ->
-                put({This, lives}, 0)
+                erlang:put({This, lives}, 0)
             end;
             false -> ok
         end.
 
 getStartLives(This) ->
-        get({This, startLives}).
+        erlang:get({This, startLives}).
 
 setStartLives(This, StartLives) when is_integer(StartLives) ->
-        put({This, startLives}, StartLives).
+        erlang:put({This, startLives}, StartLives).
 

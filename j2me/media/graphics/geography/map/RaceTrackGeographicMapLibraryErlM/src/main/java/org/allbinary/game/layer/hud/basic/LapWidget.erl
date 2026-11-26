@@ -28,34 +28,34 @@
     apply('BasicHud', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'LAP_STR'}, "Lap "),
-    put({This, 'OF_STR'}, " of "),
-    put({This, string}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, 'LAP_STR'}, "Lap "),
+    erlang:put({This, 'OF_STR'}, " of "),
+    erlang:put({This, string}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(Location, Direction, BasicColor) when is_integer(Location), is_integer(Direction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Location, Direction, BasicColor),
     This.
 
 '$init'(This, Location, Direction, BasicColor) when is_integer(Location), is_integer(Direction) ->
         'BasicHud':'$init'(This, Location, Direction, 2, BasicColor),
         init_fields(This),
-        put({This, updateMaxHeight}, 15),
-        put({This, updateMaxWidth}, 40).
+        erlang:put({This, updateMaxHeight}, 15),
+        erlang:put({This, updateMaxWidth}, 40).
 
 update(This, LapInfo) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'LAP_STR'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((get({LapInfo, '$class'})):getCurrentLap(LapInfo))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'OF_STR'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((get({LapInfo, '$class'})):getTotalLaps(LapInfo))),
-        put({This, string}, (get({StringBuffer, '$class'})):toString(StringBuffer)).
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'LAP_STR'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((erlang:get({LapInfo, '$class'})):getCurrentLap(LapInfo))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'OF_STR'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((erlang:get({LapInfo, '$class'})):getTotalLaps(LapInfo))),
+        erlang:put({This, string}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)).
 
 paint(This, Graphics) ->
-        'BasicHud':paintString(This, Graphics, get({This, string})).
+        'BasicHud':paintString(This, Graphics, erlang:get({This, string})).
 

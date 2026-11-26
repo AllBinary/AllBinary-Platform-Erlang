@@ -31,18 +31,18 @@ init_fields(This) ->
 new(Form) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Form),
     This.
 
 '$init'(This, Form) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, form}, Form).
+        erlang:put({This, form}, Form).
 
 paint(This, Graphics) ->
-        (get({get({This, form}), '$class'})):paint(get({This, form}), Graphics).
+        (fun(Target_N65764) -> (erlang:get({Target_N65764, '$class'})):paint(Target_N65764, Graphics) end)(erlang:get({This, form})).
 
 getForm(This) ->
-        get({This, form}).
+        erlang:get({This, form}).
 

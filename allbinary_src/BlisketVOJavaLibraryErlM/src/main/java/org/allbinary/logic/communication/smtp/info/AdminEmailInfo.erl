@@ -30,32 +30,32 @@
     apply('BasicEmailInfo', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(Subject, TextBody) when (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Subject, TextBody),
     This.
 
 '$init'(This, Subject, TextBody) when (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined) ->
         'BasicEmailInfo':'$init'(This, Subject, TextBody),
         init_fields(This),
-        case (fun(Target_N66009) -> (get({Target_N66009, '$class'})):contains(Target_N66009, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66009) -> (erlang:get({Target_N66009, '$class'})):contains(Target_N66009, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
+            (fun(Target_N66118) -> (erlang:get({Target_N66118, '$class'})):putF(Target_N66118, erlang:get({CommonStrings, 'START'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):init(This).
+        (erlang:get({This, '$class'})):init(This).
 
 % throws Exception
 init(This) ->
         AdminConfigurationInterface = 'AdminConfiguration':new(),
-        ContextConfigurationInterface = (get({AdminConfigurationInterface, '$class'})):getContextConfigurationInterface(AdminConfigurationInterface),
-        EmailServerConfigurationInterface = (get({ContextConfigurationInterface, '$class'})):getEmailServerConfigurationInterface(ContextConfigurationInterface),
-        (get({This, '$class'})):setEmailServerConfigurationInterface(This, EmailServerConfigurationInterface).
+        ContextConfigurationInterface = (erlang:get({AdminConfigurationInterface, '$class'})):getContextConfigurationInterface(AdminConfigurationInterface),
+        EmailServerConfigurationInterface = (erlang:get({ContextConfigurationInterface, '$class'})):getEmailServerConfigurationInterface(ContextConfigurationInterface),
+        (erlang:get({This, '$class'})):setEmailServerConfigurationInterface(This, EmailServerConfigurationInterface).
 

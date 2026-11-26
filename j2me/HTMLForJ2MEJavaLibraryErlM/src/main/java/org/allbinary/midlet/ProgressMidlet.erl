@@ -34,31 +34,31 @@ init_fields(This) ->
 new(ClientInformationFactory) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ClientInformationFactory),
     This.
 
 '$init'(This, ClientInformationFactory) ->
     'AllBinaryMidlet':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):preInit(This),
-        put({This, abeClientInformation}, (get({ClientInformationFactory, '$class'})):getInstance(ClientInformationFactory)).
+        (erlang:get({This, '$class'})):preInit(This),
+        erlang:put({This, abeClientInformation}, (erlang:get({ClientInformationFactory, '$class'})):getInstance(ClientInformationFactory)).
 
 preInit(This) ->
         ok.
 
 exitProgress(This, IsProgress) when is_boolean(IsProgress) ->
-        Processor = (fun(Target_N65925) -> (get({Target_N65925, '$class'})):getExitInstance(Target_N65925, This) end)('MidletExitProcessorFactory':getInstance()),
+        Processor = (fun(Target_N65925) -> (erlang:get({Target_N65925, '$class'})):getExitInstance(Target_N65925, This) end)('MidletExitProcessorFactory':getInstance()),
         try
             PrimaryThreadPool = 'PrimaryThreadPool':getInstance(),
             Runnable = 'ExitRunnable':new(This, Processor, IsProgress),
-            (get({PrimaryThreadPool, '$class'})):runTask(PrimaryThreadPool, Runnable)
+            (erlang:get({PrimaryThreadPool, '$class'})):runTask(PrimaryThreadPool, Runnable)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "exit", E),
+            (fun(Target_N66129) -> (erlang:get({Target_N66129, '$class'})):put(Target_N66129, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "exit", E) end)(erlang:get({This, logUtil})),
             try
-                (get({Processor, '$class'})):process(Processor)
+                (erlang:get({Processor, '$class'})):process(Processor)
             catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "exit", E)
+                (fun(Target_N66229) -> (erlang:get({Target_N66229, '$class'})):put(Target_N66229, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "exit", E) end)(erlang:get({This, logUtil}))
             end
         end;
 exitProgress(This, Argument1) ->

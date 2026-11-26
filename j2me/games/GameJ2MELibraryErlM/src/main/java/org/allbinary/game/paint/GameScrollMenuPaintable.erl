@@ -39,18 +39,18 @@ init_fields(This) ->
 new(MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface, BasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface, BasicColor),
     This.
 
 '$init'(This, MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface, BasicColor) ->
         'BasicGameDemoPaintable':'$init'(This, MainDemoStatePaintable, OwnershipPaintable, HelpPaintableInterface),
         init_fields(This),
-        (get({This, '$class'})):setColor(This, BasicColor),
-        (fun(Target_N65959) -> (get({Target_N65959, '$class'})):addListenerInterface(Target_N65959, This) end)('ColorChangeEventHandler':getInstance()).
+        (erlang:get({This, '$class'})):setColor(This, BasicColor),
+        (fun(Target_N65959) -> (erlang:get({Target_N65959, '$class'})):addListenerInterface(Target_N65959, This) end)('ColorChangeEventHandler':getInstance()).
 
 setState(This, State) when is_integer(State) ->
-        (get({This, '$class'})):setCurrentStatePaintable(This, (get({This, '$class'})):getMainDemoStatePaintable(This));
+        (erlang:get({This, '$class'})):setCurrentStatePaintable(This, (erlang:get({This, '$class'})):getMainDemoStatePaintable(This));
 setState(This, Argument1) ->
     'BasicGameDemoPaintable':setState(This, Argument1).
 
@@ -58,20 +58,20 @@ onEvent(This, EventObject) ->
         ok.
 
 setColor(This, BasicColor) ->
-        MainGameDemoStatePaintable = (get({This, '$class'})):getMainDemoStatePaintable(This),
-        FormPaintable = (get({MainGameDemoStatePaintable, '$class'})):getMenuPaintableInterface(MainGameDemoStatePaintable),
-        ScrollSelectionForm = (get({FormPaintable, '$class'})):getForm(FormPaintable),
-        (fun(Target_N66450) -> (get({Target_N66450, '$class'})):setBasicColorP(Target_N66450, BasicColor) end)((get({MainGameDemoStatePaintable, '$class'})):getOwnershipPaintableInterface(MainGameDemoStatePaintable)),
-        (get({ScrollSelectionForm, '$class'})):setButtonBasicColor(ScrollSelectionForm, BasicColor),
-        put({local, item}, undefined),
-        put({local, stringComponent}, undefined),
+        MainGameDemoStatePaintable = (erlang:get({This, '$class'})):getMainDemoStatePaintable(This),
+        FormPaintable = (erlang:get({MainGameDemoStatePaintable, '$class'})):getMenuPaintableInterface(MainGameDemoStatePaintable),
+        ScrollSelectionForm = (erlang:get({FormPaintable, '$class'})):getForm(FormPaintable),
+        (fun(Target_N66450) -> (erlang:get({Target_N66450, '$class'})):setBasicColorP(Target_N66450, BasicColor) end)((erlang:get({MainGameDemoStatePaintable, '$class'})):getOwnershipPaintableInterface(MainGameDemoStatePaintable)),
+        (erlang:get({ScrollSelectionForm, '$class'})):setButtonBasicColor(ScrollSelectionForm, BasicColor),
+        erlang:put({local, ?MODULE, 'N66258', item}, undefined),
+        erlang:put({local, ?MODULE, 'N66258', stringComponent}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, item}, (get({ScrollSelectionForm, '$class'})):get(ScrollSelectionForm, Index)),
-            put({local, stringComponent}, (get({get({local, item}), '$class'})):getLabelStringComponent(get({local, item}))),
-            case (get({local, stringComponent}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N66258', item}, (erlang:get({ScrollSelectionForm, '$class'})):get(ScrollSelectionForm, Index)),
+            erlang:put({local, ?MODULE, 'N66258', stringComponent}, (fun(Target_N66650) -> (erlang:get({Target_N66650, '$class'})):getLabelStringComponent(Target_N66650) end)(erlang:get({local, ?MODULE, 'N66258', item}))),
+            case (erlang:get({local, ?MODULE, 'N66258', stringComponent}) =/= undefined) of
                 true ->
-                (get({get({local, stringComponent}), '$class'})):setForegroundBasicColor(get({local, stringComponent}), BasicColor);
+                (fun(Target_N66695) -> (erlang:get({Target_N66695, '$class'})):setForegroundBasicColor(Target_N66695, BasicColor) end)(erlang:get({local, ?MODULE, 'N66258', stringComponent}));
                 false -> ok
             end
-        end, lists:seq(((get({ScrollSelectionForm, '$class'})):size(ScrollSelectionForm) - 1), 0, -1)).
+        end, lists:seq(((erlang:get({ScrollSelectionForm, '$class'})):size(ScrollSelectionForm) - 1), 0, -1)).
 

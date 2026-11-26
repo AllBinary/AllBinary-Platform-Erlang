@@ -24,7 +24,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -34,17 +34,17 @@ new() ->
 
 getInfo() ->
         StringBuffer = 'StringMaker':new(),
-        MaxUtilizedMemoryAvailable = (fun(Target_N65674) -> (get({Target_N65674, '$class'})):maxMemory(Target_N65674) end)('Runtime':getRuntime()),
-        MemoryUsed = (fun(Target_N65729) -> (get({Target_N65729, '$class'})):totalMemory(Target_N65729) end)('Runtime':getRuntime()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "APK Memory: Available: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, MaxUtilizedMemoryAvailable),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "/"),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((fun(Target_N65874) -> (get({Target_N65874, '$class'})):maxMemory(Target_N65874) end)('Runtime':getRuntime()))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Used: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, MemoryUsed),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Free: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, (MaxUtilizedMemoryAvailable - MemoryUsed)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "/"),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc(((fun(Target_N66081) -> (get({Target_N66081, '$class'})):maxMemory(Target_N66081) end)('Runtime':getRuntime()) - MemoryUsed))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        MaxUtilizedMemoryAvailable = (fun(Target_N65674) -> (erlang:get({Target_N65674, '$class'})):maxMemory(Target_N65674) end)('Runtime':getRuntime()),
+        MemoryUsed = (fun(Target_N65729) -> (erlang:get({Target_N65729, '$class'})):totalMemory(Target_N65729) end)('Runtime':getRuntime()),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "APK Memory: Available: "),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, MaxUtilizedMemoryAvailable),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "/"),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((fun(Target_N65874) -> (erlang:get({Target_N65874, '$class'})):maxMemory(Target_N65874) end)('Runtime':getRuntime()))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Used: "),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, MemoryUsed),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Free: "),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, (MaxUtilizedMemoryAvailable - MemoryUsed)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "/"),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc(((fun(Target_N66081) -> (erlang:get({Target_N66081, '$class'})):maxMemory(Target_N66081) end)('Runtime':getRuntime()) - MemoryUsed))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

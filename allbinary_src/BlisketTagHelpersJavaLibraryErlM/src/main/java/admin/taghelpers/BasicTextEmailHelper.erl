@@ -32,7 +32,7 @@
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
+    erlang:put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
     allbinary_java:init_field(This, hashMap, undefined),
     allbinary_java:init_field(This, pageContext, undefined),
     ok.
@@ -41,22 +41,22 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     'TagHelper':'$init'(This),
     init_fields(This),
-        put({This, pageContext}, PageContext),
-        put({This, hashMap}, HashMap).
+        erlang:put({This, pageContext}, PageContext),
+        erlang:put({This, hashMap}, HashMap).
 
 % throws Exception
 send(This) ->
-        AdminEmailSubject = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), "Subject"),
-        AdminEmailTextBody = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), "Body"),
+        AdminEmailSubject = (fun(Target_N66222) -> (erlang:get({Target_N66222, '$class'})):get(Target_N66222, "Subject") end)(erlang:get({This, hashMap})),
+        AdminEmailTextBody = (fun(Target_N66287) -> (erlang:get({Target_N66287, '$class'})):get(Target_N66287, "Body") end)(erlang:get({This, hashMap})),
         AdminBasicEmailInfo = 'AdminEmailInfo':new(AdminEmailSubject, AdminEmailTextBody),
         AdminEmailInfo = 'EmailInfo':new(AdminBasicEmailInfo),
-        AdminUserEmailEventHandler = (fun(Target_N66469) -> (get({Target_N66469, '$class'})):getInstance(Target_N66469, get({This, abeClientInformation}), get(allbinary_java:static_key('UserEmailEventNameData', 'INSTALLER'))) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
-        (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get(allbinary_java:static_key('UserEmailEventNameData', 'INSTALLER')), AdminEmailInfo).
+        AdminUserEmailEventHandler = (fun(Target_N66469) -> (erlang:get({Target_N66469, '$class'})):getInstance(Target_N66469, erlang:get({This, abeClientInformation}), erlang:get(allbinary_java:static_key('UserEmailEventNameData', 'INSTALLER'))) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
+        (erlang:get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, erlang:get(allbinary_java:static_key('UserEmailEventNameData', 'INSTALLER')), AdminEmailInfo).
 

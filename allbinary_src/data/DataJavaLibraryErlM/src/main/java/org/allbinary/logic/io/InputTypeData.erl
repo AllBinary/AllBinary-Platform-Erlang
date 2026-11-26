@@ -18,21 +18,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'InputTypeData':new()),
+    erlang:put({?MODULE, instance}, 'InputTypeData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "INPUT_TYPE_NAME"),
+    erlang:put({This, 'NAME'}, "INPUT_TYPE_NAME"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('InputTypeData', instance)).
+        erlang:get(allbinary_java:static_key('InputTypeData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

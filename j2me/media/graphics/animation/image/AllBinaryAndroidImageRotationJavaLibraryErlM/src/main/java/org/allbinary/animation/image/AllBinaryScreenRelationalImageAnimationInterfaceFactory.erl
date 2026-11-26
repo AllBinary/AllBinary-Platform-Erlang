@@ -31,32 +31,32 @@
     apply('BaseImageAnimationFactory', Function, Arguments).
 
 init_fields(This) ->
-    put({This, lastImage}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    erlang:put({This, lastImage}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
     ok.
 
 
 new(Image, AnimationBehaviorFactory) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, AnimationBehaviorFactory),
     This.
 
 '$init'(This, Image, AnimationBehaviorFactory) ->
         'BaseImageAnimationFactory':'$init'(This, Image, 'PrimitiveIntUtil':getArrayInstance(), 0, 0, 0, 0, AnimationBehaviorFactory),
         init_fields(This),
-        case (get({This, lastImage}) =/= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
+        case (erlang:get({This, lastImage}) =/= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
-            AndroidImageInterface = get({This, lastImage}),
-            (fun(Target_N66053) -> (get({Target_N66053, '$class'})):recycle(Target_N66053) end)((get({AndroidImageInterface, '$class'})):getBitmap(AndroidImageInterface));
+            AndroidImageInterface = erlang:get({This, lastImage}),
+            (fun(Target_N66053) -> (erlang:get({Target_N66053, '$class'})):recycle(Target_N66053) end)((erlang:get({AndroidImageInterface, '$class'})):getBitmap(AndroidImageInterface));
             false -> ok
         end,
-        Scale = (fun(Target_N66096) -> (get({Target_N66096, '$class'})):getScaleImage(Target_N66096, Image) end)('ScreenRelationalUtil':getInstance()),
-        put({This, lastImage}, (fun(Target_N66161) -> (get({Target_N66161, '$class'})):createImage(Target_N66161, 'GameFeatureImageCacheFactory':getInstance(), (get({This, '$class'})):getImage(This), Scale, Scale, false) end)('ImageScaleUtil':getInstance())).
+        Scale = (fun(Target_N66096) -> (erlang:get({Target_N66096, '$class'})):getScaleImage(Target_N66096, Image) end)('ScreenRelationalUtil':getInstance()),
+        erlang:put({This, lastImage}, (fun(Target_N66161) -> (erlang:get({Target_N66161, '$class'})):createImage(Target_N66161, 'GameFeatureImageCacheFactory':getInstance(), (erlang:get({This, '$class'})):getImage(This), Scale, Scale, false) end)('ImageScaleUtil':getInstance())).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        'ImageAnimation':new(get({This, lastImage}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})));
+        'ImageAnimation':new(erlang:get({This, lastImage}), (fun(Target_N66352) -> (erlang:get({Target_N66352, '$class'})):getOrCreateInstance(Target_N66352) end)(erlang:get({This, animationBehaviorFactory})));
 getInstance(This, Argument1) ->
     'BaseImageAnimationFactory':getInstance(This, Argument1).
 

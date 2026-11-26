@@ -25,7 +25,7 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NONE'}, 'GameKeyEvent':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'}), (-1), (-1), (-1), (-1), false)),
+    erlang:put({?MODULE, 'NONE'}, 'GameKeyEvent':new(erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}), (-1), (-1), (-1), (-1), false)),
     ok.
 
 init_fields(This) ->
@@ -45,55 +45,55 @@ createEvent(Argument1, Argument2, Argument3) ->
 new(AnyType, SourceId, OriginalKey, GameActionKey, Key, Repeated) when is_integer(SourceId), is_integer(OriginalKey), is_integer(GameActionKey), is_integer(Key), is_boolean(Repeated) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, SourceId, OriginalKey, GameActionKey, Key, Repeated),
     This.
 
 '$init'(This, AnyType, SourceId, OriginalKey, GameActionKey, Key, Repeated) when is_integer(SourceId), is_integer(OriginalKey), is_integer(GameActionKey), is_integer(Key), is_boolean(Repeated) ->
         'AllBinaryEventObject':'$init'(This, AnyType),
         init_fields(This),
-        put({This, sourceId}, SourceId),
-        (get({This, '$class'})):setOriginalKey(This, OriginalKey),
-        put({This, key}, Key),
-        (get({This, '$class'})):setGameActionKey(This, GameActionKey),
-        (get({This, '$class'})):setRepeatEvents(This, Repeated).
+        erlang:put({This, sourceId}, SourceId),
+        (erlang:get({This, '$class'})):setOriginalKey(This, OriginalKey),
+        erlang:put({This, key}, Key),
+        (erlang:get({This, '$class'})):setGameActionKey(This, GameActionKey),
+        (erlang:get({This, '$class'})):setRepeatEvents(This, Repeated).
 
 init(This, AnyType) ->
-        (get({This, '$class'})):setSource(This, AnyType).
+        (erlang:get({This, '$class'})):setSource(This, AnyType).
 
 setRepeatEvents(This, Repeated) when is_boolean(Repeated) ->
-        put({This, repeated}, Repeated);
+        erlang:put({This, repeated}, Repeated);
 setRepeatEvents(This, Argument1) ->
     'AllBinaryEventObject':setRepeatEvents(This, Argument1).
 
 hasRepeatEvents(This) ->
-        get({This, repeated}).
+        erlang:get({This, repeated}).
 
 getKey(This) ->
-        get({This, key}).
+        erlang:get({This, key}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\nKey: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getKey(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\nKey: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getKey(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getOriginalKey(This) ->
-        get({This, originalKey}).
+        erlang:get({This, originalKey}).
 
 setOriginalKey(This, OriginalKey) when is_integer(OriginalKey) ->
-        put({This, originalKey}, OriginalKey);
+        erlang:put({This, originalKey}, OriginalKey);
 setOriginalKey(This, Argument1) ->
     'AllBinaryEventObject':setOriginalKey(This, Argument1).
 
 getGameActionKey(This) ->
-        get({This, gameActionKey}).
+        erlang:get({This, gameActionKey}).
 
 setGameActionKey(This, GameActionKey) when is_integer(GameActionKey) ->
-        put({This, gameActionKey}, GameActionKey);
+        erlang:put({This, gameActionKey}, GameActionKey);
 setGameActionKey(This, Argument1) ->
     'AllBinaryEventObject':setGameActionKey(This, Argument1).
 
 getSourceId(This) ->
-        get({This, sourceId}).
+        erlang:get({This, sourceId}).
 

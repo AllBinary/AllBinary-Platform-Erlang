@@ -32,22 +32,22 @@ init_fields(This) ->
 new(Vector) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Vector),
     This.
 
 '$init'(This, Vector) ->
     init_fields(This),
-        put({This, advertisementsVector}, get({This, advertisementsVector})).
+        erlang:put({This, advertisementsVector}, erlang:get({This, advertisementsVector})).
 
 add(This, AdvertisementInterface) ->
-        (get({get({This, advertisementsVector}), '$class'})):add(get({This, advertisementsVector}), AdvertisementInterface).
+        (fun(Target_N65858) -> (erlang:get({Target_N65858, '$class'})):add(Target_N65858, AdvertisementInterface) end)(erlang:get({This, advertisementsVector})).
 
 get(This, Index) when is_integer(Index) ->
-        (get({get({This, advertisementsVector}), '$class'})):get(get({This, advertisementsVector}), Index).
+        (fun(Target_N65940) -> (erlang:get({Target_N65940, '$class'})):get(Target_N65940, Index) end)(erlang:get({This, advertisementsVector})).
 
 size(This) ->
-        (get({get({This, advertisementsVector}), '$class'})):size(get({This, advertisementsVector})).
+        (fun(Target_N66029) -> (erlang:get({Target_N66029, '$class'})):size(Target_N66029) end)(erlang:get({This, advertisementsVector})).
 
 isEnabled(This) ->
         true.

@@ -35,14 +35,14 @@ init_fields(This) ->
 new(HighScoresCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HighScoresCanvas),
     This.
 
 '$init'(This, HighScoresCanvas) ->
         'PlayerGameInput':'$init'(This, 'BasicArrayListD':new(), 'BasicArrayListD':new(), (-1)),
         init_fields(This),
-        put({This, highScoresCanvas}, HighScoresCanvas).
+        erlang:put({This, highScoresCanvas}, HighScoresCanvas).
 
 open(This) ->
         ok.
@@ -52,19 +52,19 @@ close(This) ->
 
 onPressGameKeyEvent(This, GameKeyEvent) ->
         'PlayerGameInput':onPressGameKeyEvent(This, GameKeyEvent),
-        (get({This, '$class'})):update(This).
+        (erlang:get({This, '$class'})):update(This).
 
 onDownGameKeyEvent(This, GameKeyEvent) ->
         'PlayerGameInput':onDownGameKeyEvent(This, GameKeyEvent),
-        (get({This, '$class'})):update(This).
+        (erlang:get({This, '$class'})):update(This).
 
 onUpGameKeyEvent(This, GameKeyEvent) ->
         'PlayerGameInput':onUpGameKeyEvent(This, GameKeyEvent),
-        (get({This, '$class'})):update(This).
+        (erlang:get({This, '$class'})):update(This).
 
 paint(This, Graphics) ->
         ok.
 
 getHighScoresCanvas(This) ->
-        get({This, highScoresCanvas}).
+        erlang:get({This, highScoresCanvas}).
 

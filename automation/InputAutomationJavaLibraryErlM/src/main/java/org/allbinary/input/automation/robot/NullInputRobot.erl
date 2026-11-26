@@ -32,19 +32,19 @@
     apply('AbstractInputRobot', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'LIBRARY_NAME'}, "null"),
-    put({?MODULE, 'NAME'}, "NULL"),
+    erlang:put({?MODULE, 'LIBRARY_NAME'}, "null"),
+    erlang:put({?MODULE, 'NAME'}, "NULL"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -53,7 +53,7 @@ new() ->
         init_fields(This).
 
 getName(This) ->
-        get(allbinary_java:static_key('NullInputRobot', 'NAME')).
+        erlang:get(allbinary_java:static_key('NullInputRobot', 'NAME')).
 
 getHelpSet(This) ->
         undefined.
@@ -62,19 +62,19 @@ getMousePoint(This) ->
         'PointFactory':getInstance(0, 0).
 
 keyPress(This, Keycode) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["KeyCode: ", Keycode]), This, "keyPress").
+        (fun(Target_N66133) -> (erlang:get({Target_N66133, '$class'})):putF(Target_N66133, allbinary_java:string_concat(["KeyCode: ", Keycode]), This, "keyPress") end)(erlang:get({This, logUtil})).
 
 keyRelease(This, Keycode) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["KeyCode: ", Keycode]), This, "keyRelease").
+        (fun(Target_N66228) -> (erlang:get({Target_N66228, '$class'})):putF(Target_N66228, allbinary_java:string_concat(["KeyCode: ", Keycode]), This, "keyRelease") end)(erlang:get({This, logUtil})).
 
 mouseMove(This, X, Y) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["X: ", X]), " Y: "]), Y]), This, "mouseMove").
+        (fun(Target_N66323) -> (erlang:get({Target_N66323, '$class'})):putF(Target_N66323, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["X: ", X]), " Y: "]), Y]), This, "mouseMove") end)(erlang:get({This, logUtil})).
 
 mousePress(This, Buttons) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Buttons: ", Buttons]), This, "mousePress").
+        (fun(Target_N66457) -> (erlang:get({Target_N66457, '$class'})):putF(Target_N66457, allbinary_java:string_concat(["Buttons: ", Buttons]), This, "mousePress") end)(erlang:get({This, logUtil})).
 
 mouseRelease(This, Buttons) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Buttons: ", Buttons]), This, "mouseRelease").
+        (fun(Target_N66552) -> (erlang:get({Target_N66552, '$class'})):putF(Target_N66552, allbinary_java:string_concat(["Buttons: ", Buttons]), This, "mouseRelease") end)(erlang:get({This, logUtil})).
 
 createScreenCapture(This, ScreenRect) ->
         undefined.

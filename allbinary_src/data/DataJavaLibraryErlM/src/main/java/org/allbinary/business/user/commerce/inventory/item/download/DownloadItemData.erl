@@ -18,25 +18,25 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "DOWNLOADITEM_NAME"),
-    put({?MODULE, 'ID'}, "DOWNLOADITEM_ID"),
-    put({?MODULE, 'SYSTEM'}, "DOWNLOADITEM_SYSTEM"),
-    put({?MODULE, 'PLATFORM'}, "DOWNLOADITEM_PLATFORM"),
-    put({?MODULE, 'SPECIAL_NAME'}, "DOWNLOADITEM_SPECIAL_NAME"),
-    put({?MODULE, 'VERSION'}, "DOWNLOADITEM_VERSION"),
-    put({?MODULE, 'CHANGES'}, "DOWNLOADITEM_CHANGES"),
-    put({?MODULE, 'LICENSE_FILE'}, "DOWNLOADITEM_LICENSE_FILE"),
-    put({?MODULE, 'FILE'}, "DOWNLOADITEM_FILE"),
-    put({?MODULE, 'EXTRA_FILES'}, "DOWNLOADITEM_EXTRA_FILES"),
-    put({?MODULE, 'SIZE'}, "DOWNLOADITEM_SIZE"),
-    put({?MODULE, 'VALID_TIME'}, "DOWNLOADITEM_VALID_TIME"),
-    put({?MODULE, 'VALID_TIME_YEARS'}, "DOWNLOADITEM_VALID_TIME_YEAR"),
-    put({?MODULE, 'VALID_TIME_MONTHS'}, "DOWNLOADITEM_VALID_TIME_MONTH"),
-    put({?MODULE, 'VALID_TIME_DAYS'}, "DOWNLOADITEM_VALID_TIME_DAY"),
-    put({?MODULE, 'VALID_TIME_HOURS'}, "DOWNLOADITEM_VALID_TIME_HOUR"),
-    put({?MODULE, 'VALID_TIME_MINUTES'}, "DOWNLOADITEM_VALID_TIME_MINUTES"),
-    put({?MODULE, 'VALID_TIME_SECONDS'}, "DOWNLOADITEM_VALID_TIME_SECONDS"),
-    put({?MODULE, 'RETRIES'}, "DOWNLOADITEM_RETRIES"),
+    erlang:put({?MODULE, 'NAME'}, "DOWNLOADITEM_NAME"),
+    erlang:put({?MODULE, 'ID'}, "DOWNLOADITEM_ID"),
+    erlang:put({?MODULE, 'SYSTEM'}, "DOWNLOADITEM_SYSTEM"),
+    erlang:put({?MODULE, 'PLATFORM'}, "DOWNLOADITEM_PLATFORM"),
+    erlang:put({?MODULE, 'SPECIAL_NAME'}, "DOWNLOADITEM_SPECIAL_NAME"),
+    erlang:put({?MODULE, 'VERSION'}, "DOWNLOADITEM_VERSION"),
+    erlang:put({?MODULE, 'CHANGES'}, "DOWNLOADITEM_CHANGES"),
+    erlang:put({?MODULE, 'LICENSE_FILE'}, "DOWNLOADITEM_LICENSE_FILE"),
+    erlang:put({?MODULE, 'FILE'}, "DOWNLOADITEM_FILE"),
+    erlang:put({?MODULE, 'EXTRA_FILES'}, "DOWNLOADITEM_EXTRA_FILES"),
+    erlang:put({?MODULE, 'SIZE'}, "DOWNLOADITEM_SIZE"),
+    erlang:put({?MODULE, 'VALID_TIME'}, "DOWNLOADITEM_VALID_TIME"),
+    erlang:put({?MODULE, 'VALID_TIME_YEARS'}, "DOWNLOADITEM_VALID_TIME_YEAR"),
+    erlang:put({?MODULE, 'VALID_TIME_MONTHS'}, "DOWNLOADITEM_VALID_TIME_MONTH"),
+    erlang:put({?MODULE, 'VALID_TIME_DAYS'}, "DOWNLOADITEM_VALID_TIME_DAY"),
+    erlang:put({?MODULE, 'VALID_TIME_HOURS'}, "DOWNLOADITEM_VALID_TIME_HOUR"),
+    erlang:put({?MODULE, 'VALID_TIME_MINUTES'}, "DOWNLOADITEM_VALID_TIME_MINUTES"),
+    erlang:put({?MODULE, 'VALID_TIME_SECONDS'}, "DOWNLOADITEM_VALID_TIME_SECONDS"),
+    erlang:put({?MODULE, 'RETRIES'}, "DOWNLOADITEM_RETRIES"),
     ok.
 
 init_fields(This) ->
@@ -45,7 +45,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

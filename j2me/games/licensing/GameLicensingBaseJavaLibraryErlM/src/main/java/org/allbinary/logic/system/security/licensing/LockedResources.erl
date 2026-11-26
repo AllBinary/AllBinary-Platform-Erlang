@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LockedResources':new()),
+    erlang:put({?MODULE, instance}, 'LockedResources':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'LOCKED_DEMO_GAME_FEATURE_RESOURCE'}, "/locked_demo_game_feature_64_by_64.png"),
+    erlang:put({This, 'LOCKED_DEMO_GAME_FEATURE_RESOURCE'}, "/locked_demo_game_feature_64_by_64.png"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,5 +37,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LockedResources', instance)).
+        erlang:get(allbinary_java:static_key('LockedResources', instance)).
 

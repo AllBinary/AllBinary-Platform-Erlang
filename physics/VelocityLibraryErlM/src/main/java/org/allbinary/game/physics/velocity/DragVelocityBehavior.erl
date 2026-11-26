@@ -23,7 +23,7 @@
     apply('VelocityBehaviorBase', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'DragVelocityBehavior':new()),
+    erlang:put({?MODULE, instance}, 'DragVelocityBehavior':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,40 +42,40 @@ new() ->
 
 
 reduce(This, VelocityProperties, Nominator, Denominator) when is_integer(Nominator), is_integer(Denominator) ->
-        case ((fun(Target_N65702) -> (get({Target_N65702, '$class'})):getUnscaled(Target_N65702) end)((get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties)) =/= 0) of
+        case ((fun(Target_N65702) -> (erlang:get({Target_N65702, '$class'})):getUnscaled(Target_N65702) end)((erlang:get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties)) =/= 0) of
             true ->
-            put({local, basicDecimal}, (get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties)),
-            (get({get({local, basicDecimal}), '$class'})):multiplyint(get({local, basicDecimal}), Nominator),
-            (get({get({local, basicDecimal}), '$class'})):divideint(get({local, basicDecimal}), Denominator);
+            erlang:put({local, ?MODULE, 'N65687', basicDecimal}, (erlang:get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties)),
+            (fun(Target_N65789) -> (erlang:get({Target_N65789, '$class'})):multiplyint(Target_N65789, Nominator) end)(erlang:get({local, ?MODULE, 'N65687', basicDecimal})),
+            (fun(Target_N65820) -> (erlang:get({Target_N65820, '$class'})):divideint(Target_N65820, Denominator) end)(erlang:get({local, ?MODULE, 'N65687', basicDecimal}));
             false -> ok
         end,
-        case ((fun(Target_N65862) -> (get({Target_N65862, '$class'})):getUnscaled(Target_N65862) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)) =/= 0) of
+        case ((fun(Target_N65862) -> (erlang:get({Target_N65862, '$class'})):getUnscaled(Target_N65862) end)((erlang:get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)) =/= 0) of
             true ->
-            put({local, basicDecimal}, (get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)),
-            (get({get({local, basicDecimal}), '$class'})):multiplyint(get({local, basicDecimal}), Nominator),
-            (get({get({local, basicDecimal}), '$class'})):divideint(get({local, basicDecimal}), Denominator);
+            erlang:put({local, ?MODULE, 'N65687', basicDecimal}, (erlang:get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)),
+            (fun(Target_N65949) -> (erlang:get({Target_N65949, '$class'})):multiplyint(Target_N65949, Nominator) end)(erlang:get({local, ?MODULE, 'N65687', basicDecimal})),
+            (fun(Target_N65980) -> (erlang:get({Target_N65980, '$class'})):divideint(Target_N65980, Denominator) end)(erlang:get({local, ?MODULE, 'N65687', basicDecimal}));
             false -> ok
         end;
 reduce(This, Argument1, Argument2, Argument3) ->
     'VelocityBehaviorBase':reduce(This, Argument1, Argument2, Argument3).
 
 reduceX(This, VelocityProperties, Nominator, Denominator) when is_integer(Nominator), is_integer(Denominator) ->
-        BasicDecimal = (get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties),
-        case ((get({BasicDecimal, '$class'})):getUnscaled(BasicDecimal) =/= 0) of
+        BasicDecimal = (erlang:get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties),
+        case ((erlang:get({BasicDecimal, '$class'})):getUnscaled(BasicDecimal) =/= 0) of
             true ->
-            (get({BasicDecimal, '$class'})):multiplyint(BasicDecimal, Nominator),
-            (get({BasicDecimal, '$class'})):divideint(BasicDecimal, Denominator);
+            (erlang:get({BasicDecimal, '$class'})):multiplyint(BasicDecimal, Nominator),
+            (erlang:get({BasicDecimal, '$class'})):divideint(BasicDecimal, Denominator);
             false -> ok
         end;
 reduceX(This, Argument1, Argument2, Argument3) ->
     'VelocityBehaviorBase':reduceX(This, Argument1, Argument2, Argument3).
 
 reduceY(This, VelocityProperties, Nominator, Denominator) when is_integer(Nominator), is_integer(Denominator) ->
-        case ((fun(Target_N66372) -> (get({Target_N66372, '$class'})):getUnscaled(Target_N66372) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)) =/= 0) of
+        case ((fun(Target_N66372) -> (erlang:get({Target_N66372, '$class'})):getUnscaled(Target_N66372) end)((erlang:get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)) =/= 0) of
             true ->
-            BasicDecimal = (get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties),
-            (get({BasicDecimal, '$class'})):multiplyint(BasicDecimal, Nominator),
-            (get({BasicDecimal, '$class'})):divideint(BasicDecimal, Denominator);
+            BasicDecimal = (erlang:get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties),
+            (erlang:get({BasicDecimal, '$class'})):multiplyint(BasicDecimal, Nominator),
+            (erlang:get({BasicDecimal, '$class'})):divideint(BasicDecimal, Denominator);
             false -> ok
         end;
 reduceY(This, Argument1, Argument2, Argument3) ->

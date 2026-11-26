@@ -45,124 +45,124 @@
     apply('MultiPlayerGameLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, animationInterface}, (fun(Target_N66234) -> (get({Target_N66234, '$class'})):getInstance(Target_N66234, 0) end)('NullAnimationFactory':getFactoryInstance())),
+    erlang:put({This, animationInterface}, (fun(Target_N66234) -> (erlang:get({Target_N66234, '$class'})):getInstance(Target_N66234, 0) end)('NullAnimationFactory':getFactoryInstance())),
     allbinary_java:init_field(This, initAnimationInterface, undefined),
     allbinary_java:init_field(This, destroyedAnimationInterface, undefined),
-    put({This, sourceLayerInterface}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    erlang:put({This, sourceLayerInterface}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     allbinary_java:init_field(This, totalDamage, 0),
     allbinary_java:init_field(This, initDamage, 0),
-    put({This, destroyed}, true),
-    put({This, scoreableInterface}, 'NoScoreable':getInstance()),
+    erlang:put({This, destroyed}, true),
+    erlang:put({This, scoreableInterface}, 'NoScoreable':getInstance()),
     allbinary_java:init_field(This, movement, undefined),
-    put({This, weaponProperties}, get(allbinary_java:static_key('WeaponProperties', 'NULL_WEAPON_PROPERTIES'))),
+    erlang:put({This, weaponProperties}, erlang:get(allbinary_java:static_key('WeaponProperties', 'NULL_WEAPON_PROPERTIES'))),
     allbinary_java:init_field(This, multiPlayerType, 0),
-    put({This, collidableWeaponBehavior}, 'CollidableWeaponBehavior':getNullInstance()),
+    erlang:put({This, collidableWeaponBehavior}, 'CollidableWeaponBehavior':getNullInstance()),
     ok.
 
 
 new(Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined), is_integer(MultiPlayerType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition),
     This.
 
 '$init'(This, Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined), is_integer(MultiPlayerType) ->
-        'MultiPlayerGameLayer':'$init'(This, RemoteInfo, get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'}), Name, Rectangle, ViewPosition),
+        'MultiPlayerGameLayer':'$init'(This, RemoteInfo, erlang:get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'}), Name, Rectangle, ViewPosition),
         init_fields(This),
-        put({This, initAnimationInterface}, AnimationInterface),
-        (get({This, '$class'})):setAnimationInterface(This, AnimationInterface),
-        put({This, destroyedAnimationInterface}, DestroyedAnimationInterface),
-        put({This, movement}, Movement),
-        put({This, multiPlayerType}, MultiPlayerType).
+        erlang:put({This, initAnimationInterface}, AnimationInterface),
+        (erlang:get({This, '$class'})):setAnimationInterface(This, AnimationInterface),
+        erlang:put({This, destroyedAnimationInterface}, DestroyedAnimationInterface),
+        erlang:put({This, movement}, Movement),
+        erlang:put({This, multiPlayerType}, MultiPlayerType).
 
 setCollidableInferface(This, CollidableInferface) ->
         'MultiPlayerGameLayer':setCollidableInferface(This, CollidableInferface),
-        put({This, collidableWeaponBehavior}, (get({This, '$class'})):getCollidableInferface(This)).
+        erlang:put({This, collidableWeaponBehavior}, (erlang:get({This, '$class'})):getCollidableInferface(This)).
 
 % throws Exception
 initXYZ(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        put({This, x}, X),
-        put({This, y}, Y),
-        put({This, z}, Z);
+        erlang:put({This, x}, X),
+        erlang:put({This, y}, Y),
+        erlang:put({This, z}, Z);
 initXYZ(This, Argument1, Argument2, Argument3) ->
     'MultiPlayerGameLayer':initXYZ(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 init(This, SourceLayerInterface, Angle, OtherAngle, WeaponProperties, Scoreable) when is_integer(Angle), is_integer(OtherAngle) ->
-        (get({This, '$class'})):setWeaponPropertiesP(This, WeaponProperties),
-        (get({This, '$class'})):setReadyForExplosion(This, false),
-        (get({This, '$class'})):setAnimationInterface(This, (get({This, '$class'})):getInitAnimationInterfaceP(This)),
-        (get({This, '$class'})):setOwnerLayerInterface(This, SourceLayerInterface),
-        (get({get({This, collidableWeaponBehavior}), '$class'})):init(get({This, collidableWeaponBehavior}), SourceLayerInterface),
-        (get({This, '$class'})):setGroupInterfaces(This),
+        (erlang:get({This, '$class'})):setWeaponPropertiesP(This, WeaponProperties),
+        (erlang:get({This, '$class'})):setReadyForExplosion(This, false),
+        (erlang:get({This, '$class'})):setAnimationInterface(This, (erlang:get({This, '$class'})):getInitAnimationInterfaceP(This)),
+        (erlang:get({This, '$class'})):setOwnerLayerInterface(This, SourceLayerInterface),
+        (fun(Target_N67509) -> (erlang:get({Target_N67509, '$class'})):init(Target_N67509, SourceLayerInterface) end)(erlang:get({This, collidableWeaponBehavior})),
+        (erlang:get({This, '$class'})):setGroupInterfaces(This),
         case (Scoreable =/= undefined) of
             true ->
-            put({This, scoreableInterface}, Scoreable);
+            erlang:put({This, scoreableInterface}, Scoreable);
             false -> ok
         end,
-        put({This, totalDamage}, 0),
-        put({This, initDamage}, (get({WeaponProperties, '$class'})):getDamage(WeaponProperties)),
-        (get({This, '$class'})):setDestroyed(This, false),
-        (get({get({This, movement}), '$class'})):init(get({This, movement}), (get({WeaponProperties, '$class'})):getSpeed(WeaponProperties), Angle, OtherAngle);
+        erlang:put({This, totalDamage}, 0),
+        erlang:put({This, initDamage}, (erlang:get({WeaponProperties, '$class'})):getDamage(WeaponProperties)),
+        (erlang:get({This, '$class'})):setDestroyed(This, false),
+        (fun(Target_N67703) -> (erlang:get({Target_N67703, '$class'})):init(Target_N67703, (erlang:get({WeaponProperties, '$class'})):getSpeed(WeaponProperties), Angle, OtherAngle) end)(erlang:get({This, movement}));
 init(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'MultiPlayerGameLayer':init(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 setGroupInterfaces(This) ->
         BasicGroupFactory = 'BasicGroupFactory':getInstance(),
-        case (array:get(0, (get({get({This, sourceLayerInterface}), '$class'})):getGroupInterface(get({This, sourceLayerInterface}))) =:= get({BasicGroupFactory, 'ENEMY'})) of
+        case (array:get(0, (fun(Target_N67938) -> (erlang:get({Target_N67938, '$class'})):getGroupInterface(Target_N67938) end)(erlang:get({This, sourceLayerInterface}))) =:= erlang:get({BasicGroupFactory, 'ENEMY'})) of
             true ->
-            (get({This, '$class'})):setGroupInterface(This, get({BasicGroupFactory, 'ENEMY_ARRAY'}));
+            (erlang:get({This, '$class'})):setGroupInterface(This, erlang:get({BasicGroupFactory, 'ENEMY_ARRAY'}));
             false ->
-            (get({This, '$class'})):setGroupInterface(This, (get({get({This, sourceLayerInterface}), '$class'})):getGroupInterface(get({This, sourceLayerInterface})))
+            (erlang:get({This, '$class'})):setGroupInterface(This, (fun(Target_N67995) -> (erlang:get({Target_N67995, '$class'})):getGroupInterface(Target_N67995) end)(erlang:get({This, sourceLayerInterface})))
         end.
 
 % throws Exception
 processTick(This, AllBinaryLayerManager) ->
-        case ((get({This, '$class'})):isExhausted(This) andalso (not (get({This, '$class'})):isDestroyed(This))) of
+        case ((erlang:get({This, '$class'})):isExhausted(This) andalso (not (erlang:get({This, '$class'})):isDestroyed(This))) of
             true ->
-            case (get({This, '$class'})):isReadyForExplosion(This) of
+            case (erlang:get({This, '$class'})):isReadyForExplosion(This) of
                 true ->
-                IndexedAnimationInterface = (get({This, '$class'})):getAnimationInterface(This),
-                CurrentFrame = (get({IndexedAnimationInterface, '$class'})):getFrame(IndexedAnimationInterface),
-                case (CurrentFrame < ((get({IndexedAnimationInterface, '$class'})):getAnimationSize(IndexedAnimationInterface) - 1)) of
+                IndexedAnimationInterface = (erlang:get({This, '$class'})):getAnimationInterface(This),
+                CurrentFrame = (erlang:get({IndexedAnimationInterface, '$class'})):getFrame(IndexedAnimationInterface),
+                case (CurrentFrame < ((erlang:get({IndexedAnimationInterface, '$class'})):getAnimationSize(IndexedAnimationInterface) - 1)) of
                     true ->
-                    (get({IndexedAnimationInterface, '$class'})):nextFrame(IndexedAnimationInterface);
+                    (erlang:get({IndexedAnimationInterface, '$class'})):nextFrame(IndexedAnimationInterface);
                     false ->
-                    (get({This, '$class'})):setDestroyed(This, true)
+                    (erlang:get({This, '$class'})):setDestroyed(This, true)
                 end;
                 false ->
-                CollidableWeaponBehavior = (get({This, '$class'})):getCollidableInferface(This),
-                case (get({CollidableWeaponBehavior, '$class'})):isCollided(CollidableWeaponBehavior) of
+                CollidableWeaponBehavior = (erlang:get({This, '$class'})):getCollidableInferface(This),
+                case (erlang:get({CollidableWeaponBehavior, '$class'})):isCollided(CollidableWeaponBehavior) of
                     true ->
-                    (get({This, '$class'})):setAnimationInterface(This, get({This, destroyedAnimationInterface})),
-                    (fun(Target_N68299) -> (get({Target_N68299, '$class'})):stop(Target_N68299) end)((get({This, '$class'})):getMovement(This)),
-                    (get({This, '$class'})):setReadyForExplosion(This, true);
+                    (erlang:get({This, '$class'})):setAnimationInterface(This, erlang:get({This, destroyedAnimationInterface})),
+                    (fun(Target_N68299) -> (erlang:get({Target_N68299, '$class'})):stop(Target_N68299) end)((erlang:get({This, '$class'})):getMovement(This)),
+                    (erlang:get({This, '$class'})):setReadyForExplosion(This, true);
                     false ->
-                    (get({This, '$class'})):setDestroyed(This, true)
+                    (erlang:get({This, '$class'})):setDestroyed(This, true)
                 end
             end;
             false -> ok
         end,
-        (get({get({This, movement}), '$class'})):process(get({This, movement}), This),
-        put({This, totalDamage}, (get({This, totalDamage}) + (get({get({This, weaponProperties}), '$class'})):getDissipation(get({This, weaponProperties})))).
+        (fun(Target_N68567) -> (erlang:get({Target_N68567, '$class'})):process(Target_N68567, This) end)(erlang:get({This, movement})),
+        erlang:put({This, totalDamage}, (erlang:get({This, totalDamage}) + (fun(Target_N68611) -> (erlang:get({Target_N68611, '$class'})):getDissipation(Target_N68611) end)(erlang:get({This, weaponProperties})))).
 
 isDestroyed(This) ->
-        get({This, destroyed}).
+        erlang:get({This, destroyed}).
 
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
-        put({This, totalDamage}, (get({This, totalDamage}) + (Damage * Damage)));
+        erlang:put({This, totalDamage}, (erlang:get({This, totalDamage}) + (Damage * Damage)));
 damage(This, Argument1, Argument2) ->
     'MultiPlayerGameLayer':damage(This, Argument1, Argument2).
 
 givePoints(This, Total) when is_integer(Total) ->
-        (get({get({This, scoreableInterface}), '$class'})):addPoints(get({This, scoreableInterface}), ((fun(Target_N68892) -> (get({Target_N68892, '$class'})):getCompetitionValue(Target_N68892) end)('GameConfigurationUtil':getInstance()) * Total));
+        (fun(Target_N68868) -> (erlang:get({Target_N68868, '$class'})):addPoints(Target_N68868, ((fun(Target_N68892) -> (erlang:get({Target_N68892, '$class'})):getCompetitionValue(Target_N68892) end)('GameConfigurationUtil':getInstance()) * Total)) end)(erlang:get({This, scoreableInterface}));
 givePoints(This, Argument1) ->
     'MultiPlayerGameLayer':givePoints(This, Argument1).
 
 isExhausted(This) ->
         try
-        case ((get({This, totalDamage}) > (get({This, '$class'})):getInitDamage(This)) orelse (get({This, totalDamage}) < 0)) of
+        case ((erlang:get({This, totalDamage}) > (erlang:get({This, '$class'})):getInitDamage(This)) orelse (erlang:get({This, totalDamage}) < 0)) of
             true ->
             throw({'$return', true});
             false ->
@@ -172,10 +172,10 @@ isExhausted(This) ->
 
 getDamage(This, DamageType) when is_integer(DamageType) ->
         try
-        case (not (get({This, '$class'})):isExhausted(This)) of
+        case (not (erlang:get({This, '$class'})):isExhausted(This)) of
             true ->
-            Total = ((get({This, '$class'})):getInitDamage(This) - get({This, totalDamage})),
-            (get({This, '$class'})):givePoints(This, Total),
+            Total = ((erlang:get({This, '$class'})):getInitDamage(This) - erlang:get({This, totalDamage})),
+            (erlang:get({This, '$class'})):givePoints(This, Total),
             throw({'$return', Total});
             false -> ok
         end,
@@ -185,53 +185,53 @@ getDamage(This, Argument1) ->
     'MultiPlayerGameLayer':getDamage(This, Argument1).
 
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
-        put({This, destroyed}, Destroyed),
-        case (get({This, '$class'})):isDestroyed(This) of
+        erlang:put({This, destroyed}, Destroyed),
+        case (erlang:get({This, '$class'})):isDestroyed(This) of
             true ->
-            put({This, scoreableInterface}, 'NoScoreable':getInstance()),
-            (fun(Target_N69355) -> (get({Target_N69355, '$class'})):add(Target_N69355, This) end)('DestroyedLayerProcessor':getInstance());
+            erlang:put({This, scoreableInterface}, 'NoScoreable':getInstance()),
+            (fun(Target_N69355) -> (erlang:get({Target_N69355, '$class'})):add(Target_N69355, This) end)('DestroyedLayerProcessor':getInstance());
             false -> ok
         end;
 setDestroyed(This, Argument1) ->
     'MultiPlayerGameLayer':setDestroyed(This, Argument1).
 
 getInitDamage(This) ->
-        get({This, initDamage}).
+        erlang:get({This, initDamage}).
 
 setAnimationInterface(This, AnimationInterface) ->
-        put({This, animationInterface}, AnimationInterface).
+        erlang:put({This, animationInterface}, AnimationInterface).
 
 getAnimationInterface(This) ->
-        get({This, animationInterface}).
+        erlang:get({This, animationInterface}).
 
 getInitAnimationInterfaceP(This) ->
-        get({This, initAnimationInterface}).
+        erlang:get({This, initAnimationInterface}).
 
 setInitAnimationInterfaceP(This, InitAnimationInterface) ->
-        put({This, initAnimationInterface}, InitAnimationInterface).
+        erlang:put({This, initAnimationInterface}, InitAnimationInterface).
 
 getDestroyedAnimationInterface(This) ->
-        get({This, destroyedAnimationInterface}).
+        erlang:get({This, destroyedAnimationInterface}).
 
 getOwnerLayerInterface(This) ->
-        get({This, sourceLayerInterface}).
+        erlang:get({This, sourceLayerInterface}).
 
 setOwnerLayerInterface(This, SourceLayerInterface) ->
-        put({This, sourceLayerInterface}, SourceLayerInterface).
+        erlang:put({This, sourceLayerInterface}, SourceLayerInterface).
 
 paint(This, Graphics) ->
-        ViewPosition = (get({This, '$class'})):getViewPosition(This),
-        (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, ((get({ViewPosition, '$class'})):getX(ViewPosition) - (get({This, '$class'})):getHalfWidth(This)), ((get({ViewPosition, '$class'})):getY(ViewPosition) - (get({This, '$class'})):getHalfHeight(This))).
+        ViewPosition = (erlang:get({This, '$class'})):getViewPosition(This),
+        (fun(Target_N69934) -> (erlang:get({Target_N69934, '$class'})):paintXY(Target_N69934, Graphics, ((erlang:get({ViewPosition, '$class'})):getX(ViewPosition) - (erlang:get({This, '$class'})):getHalfWidth(This)), ((erlang:get({ViewPosition, '$class'})):getY(ViewPosition) - (erlang:get({This, '$class'})):getHalfHeight(This))) end)(erlang:get({This, animationInterface})).
 
 paintThreed(This, Graphics) ->
-        ViewPosition = (get({This, '$class'})):getViewPosition(This),
-        (get({get({This, animationInterface}), '$class'})):paintThreedXYZ(get({This, animationInterface}), Graphics, ((get({ViewPosition, '$class'})):getX(ViewPosition) - (get({This, '$class'})):getHalfWidth(This)), ((get({ViewPosition, '$class'})):getY(ViewPosition) - (get({This, '$class'})):getHalfHeight(This)), ((get({ViewPosition, '$class'})):getZ(ViewPosition) - (get({This, '$class'})):getHalfDepth(This))).
+        ViewPosition = (erlang:get({This, '$class'})):getViewPosition(This),
+        (fun(Target_N70137) -> (erlang:get({Target_N70137, '$class'})):paintThreedXYZ(Target_N70137, Graphics, ((erlang:get({ViewPosition, '$class'})):getX(ViewPosition) - (erlang:get({This, '$class'})):getHalfWidth(This)), ((erlang:get({ViewPosition, '$class'})):getY(ViewPosition) - (erlang:get({This, '$class'})):getHalfHeight(This)), ((erlang:get({ViewPosition, '$class'})):getZ(ViewPosition) - (erlang:get({This, '$class'})):getHalfDepth(This))) end)(erlang:get({This, animationInterface})).
 
 getMovement(This) ->
-        get({This, movement}).
+        erlang:get({This, movement}).
 
 setMovement(This, Movement) ->
-        put({This, movement}, Movement).
+        erlang:put({This, movement}, Movement).
 
 getType(This) ->
         'WeaponLayer':getStaticType().
@@ -240,18 +240,18 @@ getStaticType() ->
         0.
 
 getMultiPlayerType(This) ->
-        get({This, multiPlayerType}).
+        erlang:get({This, multiPlayerType}).
 
 setWeaponPropertiesP(This, WeaponProperties) ->
-        put({This, weaponProperties}, WeaponProperties).
+        erlang:put({This, weaponProperties}, WeaponProperties).
 
 getWeaponPropertiesP(This) ->
-        get({This, weaponProperties}).
+        erlang:get({This, weaponProperties}).
 
 implmentsTickableInterface(This) ->
         true.
 
 % throws Exception
 set(This, Gl) ->
-        (get({get({This, initAnimationInterface}), '$class'})):set(get({This, initAnimationInterface}), Gl).
+        (fun(Target_N70759) -> (erlang:get({Target_N70759, '$class'})):set(Target_N70759, Gl) end)(erlang:get({This, initAnimationInterface})).
 

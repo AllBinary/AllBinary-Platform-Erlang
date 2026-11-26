@@ -52,12 +52,12 @@
     apply('HttpStoreComponentView', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'TYPE_ID'}, 10),
+    erlang:put({?MODULE, 'TYPE_ID'}, 10),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, basicItemData}, 'BasicItemData':getInstance()),
     allbinary_java:init_field(This, request, undefined),
     allbinary_java:init_field(This, imageFileName, undefined),
     allbinary_java:init_field(This, mediaData, undefined),
@@ -70,84 +70,84 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, request}, (fun(Target_N66959) -> (get({Target_N66959, '$class'})):getRequest(Target_N66959) end)((get({This, '$class'})):getPageContext(This))),
-        (get({This, '$class'})):getFormData(This).
+        erlang:put({This, request}, (fun(Target_N66959) -> (erlang:get({Target_N66959, '$class'})):getRequest(Target_N66959) end)((erlang:get({This, '$class'})):getPageContext(This))),
+        (erlang:get({This, '$class'})):getFormData(This).
 
 new(TransformInfoInterface, Empty) when (is_list(Empty) orelse Empty =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Empty),
     This.
 
 '$init'(This, TransformInfoInterface, Empty) when (is_list(Empty) orelse Empty =:= undefined) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, request}, (fun(Target_N67094) -> (get({Target_N67094, '$class'})):getRequest(Target_N67094) end)((get({This, '$class'})):getPageContext(This))).
+        erlang:put({This, request}, (fun(Target_N67094) -> (erlang:get({Target_N67094, '$class'})):getRequest(Target_N67094) end)((erlang:get({This, '$class'})):getPageContext(This))).
 
 getTypeId(This) ->
-        get(allbinary_java:static_key('InventoryItemView', 'TYPE_ID')).
+        erlang:get(allbinary_java:static_key('InventoryItemView', 'TYPE_ID')).
 
 % throws Exception
 getFormData(This) ->
-        (get({This, '$class'})):setRequestHashMap(This, (fun(Target_N67293) -> (get({Target_N67293, '$class'})):toHashMap(Target_N67293) end)('MultipartRequestParams':new(get({This, request})))),
-        ImageFileItemObject = (fun(Target_N67341) -> (get({Target_N67341, '$class'})):get(Target_N67341, get({get({This, basicItemData}), 'IMAGE'})) end)((get({This, '$class'})):getRequestHashMap(This)),
-        case (fun(Target_N67398) -> (get({Target_N67398, '$class'})):isValid(Target_N67398, ImageFileItemObject) end)('HttpFileUploadUtil':getInstance()) of
+        (erlang:get({This, '$class'})):setRequestHashMap(This, (fun(Target_N67293) -> (erlang:get({Target_N67293, '$class'})):toHashMap(Target_N67293) end)('MultipartRequestParams':new(erlang:get({This, request})))),
+        ImageFileItemObject = (fun(Target_N67341) -> (erlang:get({Target_N67341, '$class'})):get(Target_N67341, erlang:get({erlang:get({This, basicItemData}), 'IMAGE'})) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+        case (fun(Target_N67398) -> (erlang:get({Target_N67398, '$class'})):isValid(Target_N67398, ImageFileItemObject) end)('HttpFileUploadUtil':getInstance()) of
             true ->
             FileItem = ImageFileItemObject,
-            case ((FileItem =/= undefined) andalso ((get({FileItem, '$class'})):getSize(FileItem) > 1)) of
+            case ((FileItem =/= undefined) andalso ((erlang:get({FileItem, '$class'})):getSize(FileItem) > 1)) of
                 true ->
-                put({This, imageFileName}, (fun(Target_N67557) -> (get({Target_N67557, '$class'})):generateFileName(Target_N67557, (get({FileItem, '$class'})):getName(FileItem)) end)('HttpRequestUtil':getInstance())),
+                erlang:put({This, imageFileName}, (fun(Target_N67557) -> (erlang:get({Target_N67557, '$class'})):generateFileName(Target_N67557, (erlang:get({FileItem, '$class'})):getName(FileItem)) end)('HttpRequestUtil':getInstance())),
                 PathData = 'AbPathData':getInstance(),
                 PathUtil = 'PathUtil':getInstance(),
-                put({This, mediaData}, 'MediaData':get((get({PathData, '$class'})):getExtension(PathData, get({This, imageFileName})))),
-                put({This, imageFileName}, (get({PathUtil, '$class'})):getWithoutExtension(PathUtil, get({This, imageFileName}))),
-                case (fun(Target_N67824) -> (get({Target_N67824, '$class'})):contains(Target_N67824, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                erlang:put({This, mediaData}, 'MediaData':get((erlang:get({PathData, '$class'})):getExtension(PathData, erlang:get({This, imageFileName})))),
+                erlang:put({This, imageFileName}, (erlang:get({PathUtil, '$class'})):getWithoutExtension(PathUtil, erlang:get({This, imageFileName}))),
+                case (fun(Target_N67824) -> (erlang:get({Target_N67824, '$class'})):contains(Target_N67824, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
                     StringBuffer = 'StringMaker':new(),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Uploaded File Data: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({This, imageFileName})),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " Extension: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, mediaData}), '$class'})):getName(get({This, mediaData}))),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "getFormData()");
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Uploaded File Data: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, imageFileName})),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Extension: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68027) -> (erlang:get({Target_N68027, '$class'})):getName(Target_N68027) end)(erlang:get({This, mediaData}))),
+                    (fun(Target_N68052) -> (erlang:get({Target_N68052, '$class'})):putF(Target_N68052, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "getFormData()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end;
                 false -> ok
             end;
             false -> ok
         end,
-        put({This, itemInterface}, 'BasicItem':new((get({This, '$class'})):getRequestHashMap(This))).
+        erlang:put({This, itemInterface}, 'BasicItem':new((erlang:get({This, '$class'})):getRequestHashMap(This))).
 
 addDomNodeInterfaces(This) ->
         Vector = 'BasicArrayListD':new(),
-        put({local, downloadableItem}, undefined),
-        Size = (get({get({This, downloadableItemVector}), '$class'})):size(get({This, downloadableItemVector})),
+        erlang:put({local, ?MODULE, 'N68193', downloadableItem}, undefined),
+        Size = (fun(Target_N68285) -> (erlang:get({Target_N68285, '$class'})):size(Target_N68285) end)(erlang:get({This, downloadableItemVector})),
         lists:foreach(fun(Index) ->
-            put({local, downloadableItem}, (get({get({This, downloadableItemVector}), '$class'})):get(get({This, downloadableItemVector}), Index)),
-            (get({Vector, '$class'})):add(Vector, 'DownloadableItemView':new(get({local, downloadableItem})))
+            erlang:put({local, ?MODULE, 'N68193', downloadableItem}, (fun(Target_N68342) -> (erlang:get({Target_N68342, '$class'})):get(Target_N68342, Index) end)(erlang:get({This, downloadableItemVector}))),
+            (erlang:get({Vector, '$class'})):add(Vector, 'DownloadableItemView':new(erlang:get({local, ?MODULE, 'N68193', downloadableItem})))
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):addDomNodeInterface(This, 'BasicItemView':new(get({This, itemInterface}), Vector)).
+        (erlang:get({This, '$class'})):addDomNodeInterface(This, 'BasicItemView':new(erlang:get({This, itemInterface}), Vector)).
 
 getItemInterface(This) ->
-        get({This, itemInterface}).
+        erlang:get({This, itemInterface}).
 
 % throws Exception
 view(This) ->
         try
         try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
+            (erlang:get({This, '$class'})):addDomNodeInterfaces(This),
             throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68670) -> (get({Target_N68670, '$class'})):contains(Target_N68670, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68670) -> (erlang:get({Target_N68670, '$class'})):contains(Target_N68670, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N68729) -> (erlang:get({Target_N68729, '$class'})):put(Target_N68729, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -156,24 +156,24 @@ view(This) ->
 
 % throws Exception
 processImageFiles(This) ->
-        Set = (fun(Target_N68875) -> (get({Target_N68875, '$class'})):keySet(Target_N68875) end)((get({This, '$class'})):getRequestHashMap(This)),
-        FieldNameArray = (get({Set, '$class'})):toArray(Set),
+        Set = (fun(Target_N68875) -> (erlang:get({Target_N68875, '$class'})):keySet(Target_N68875) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+        FieldNameArray = (erlang:get({Set, '$class'})):toArray(Set),
         Size = array:size(FieldNameArray),
         lists:foreach(fun(Index) ->
             FieldName = array:get(Index, FieldNameArray),
-            case ((get({FieldName, '$class'})):compareTo(FieldName, get({get({This, basicItemData}), 'IMAGE'})) =:= 0) of
+            case ((erlang:get({FieldName, '$class'})):compareTo(FieldName, erlang:get({erlang:get({This, basicItemData}), 'IMAGE'})) =:= 0) of
                 true ->
-                StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N69162) -> (get({Target_N69162, '$class'})):getStoreName(Target_N69162) end)((get({This, '$class'})):getWeblisketSession(This))),
-                InventoryUploadMediaUtil = 'InventoryUploadMediaUtil':new(StoreFrontInterface, get({This, itemInterface})),
-                FileItem = (fun(Target_N69274) -> (get({Target_N69274, '$class'})):get(Target_N69274, get({get({This, basicItemData}), 'IMAGE'})) end)((get({This, '$class'})):getRequestHashMap(This)),
-                put({This, itemInterface}, (get({InventoryUploadMediaUtil, '$class'})):saveFiles(InventoryUploadMediaUtil, (get({FileItem, '$class'})):get(FileItem), get({This, imageFileName}), get({This, mediaData})));
+                StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N69162) -> (erlang:get({Target_N69162, '$class'})):getStoreName(Target_N69162) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
+                InventoryUploadMediaUtil = 'InventoryUploadMediaUtil':new(StoreFrontInterface, erlang:get({This, itemInterface})),
+                FileItem = (fun(Target_N69274) -> (erlang:get({Target_N69274, '$class'})):get(Target_N69274, erlang:get({erlang:get({This, basicItemData}), 'IMAGE'})) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+                erlang:put({This, itemInterface}, (erlang:get({InventoryUploadMediaUtil, '$class'})):saveFiles(InventoryUploadMediaUtil, (erlang:get({FileItem, '$class'})):get(FileItem), erlang:get({This, imageFileName}), erlang:get({This, mediaData})));
                 false -> ok
             end
         end, lists:seq(0, Size - 1)).
 
 setRequestHashMap(This, RequestHashMap) ->
-        put({This, requestHashMap}, RequestHashMap).
+        erlang:put({This, requestHashMap}, RequestHashMap).
 
 getRequestHashMap(This) ->
-        get({This, requestHashMap}).
+        erlang:get({This, requestHashMap}).
 

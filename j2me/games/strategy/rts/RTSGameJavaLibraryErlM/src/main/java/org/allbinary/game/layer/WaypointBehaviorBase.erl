@@ -30,25 +30,25 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, ownedWaypointList, undefined),
-    put({This, waypointOverridesAttacking}, true),
-    put({This, waypoint}, get(allbinary_java:static_key('WaypointBase', 'NULL_WAYPOINT_BASE'))),
-    put({This, steeringVisitorList}, 'BasicArrayListD':new()),
+    erlang:put({This, waypointOverridesAttacking}, true),
+    erlang:put({This, waypoint}, erlang:get(allbinary_java:static_key('WaypointBase', 'NULL_WAYPOINT_BASE'))),
+    erlang:put({This, steeringVisitorList}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, ownedWaypointList}, 'BasicArrayListS':new(1)).
+        erlang:put({This, ownedWaypointList}, 'BasicArrayListS':new(1)).
 
 getName(This) ->
-        atom_to_list(get({This, '$class'})).
+        atom_to_list(erlang:get({This, '$class'})).
 
 isRunning(This) ->
         false.
@@ -58,16 +58,16 @@ processTick(This, AllBinaryLayerManager) ->
         ok.
 
 getOwnedWaypointList(This) ->
-        get({This, ownedWaypointList}).
+        erlang:get({This, ownedWaypointList}).
 
 getWaypoint(This) ->
-        get({This, waypoint}).
+        erlang:get({This, waypoint}).
 
 setWaypoint(This, Waypoint) ->
-        put({This, waypoint}, Waypoint).
+        erlang:put({This, waypoint}, Waypoint).
 
 getSteeringVisitorList(This) ->
-        get({This, steeringVisitorList}).
+        erlang:get({This, steeringVisitorList}).
 
 getMovementLogicAsString(This) ->
         erlang:error({'RuntimeException'}).
@@ -94,7 +94,7 @@ getCurrentGeographicMapCellHistory(This) ->
         erlang:error({'RuntimeException'}).
 
 isWaypointOverridesAttacking(This) ->
-        get({This, waypointOverridesAttacking}).
+        erlang:get({This, waypointOverridesAttacking}).
 
 getNextUnvisitedPathGeographicMapCellPosition(This) ->
         erlang:error({'RuntimeException'}).

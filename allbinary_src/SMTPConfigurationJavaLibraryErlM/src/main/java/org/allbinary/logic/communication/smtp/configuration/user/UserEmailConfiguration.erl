@@ -27,8 +27,8 @@
 -allbinary_implements(['UserEmailConfigurationInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, userEmailEventsConfigurationInterface, undefined),
     ok.
 
@@ -36,38 +36,38 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        case (fun(Target_N66020) -> (get({Target_N66020, '$class'})):contains(Target_N66020, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66020) -> (erlang:get({Target_N66020, '$class'})):contains(Target_N66020, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66079) -> (erlang:get({Target_N66079, '$class'})):putF(Target_N66079, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):setUserEmailEventsConfigurationInterface(This, 'UserEmailEventsConfiguration':new()).
+        (erlang:get({This, '$class'})):setUserEmailEventsConfigurationInterface(This, 'UserEmailEventsConfiguration':new()).
 
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        case (fun(Target_N66201) -> (get({Target_N66201, '$class'})):contains(Target_N66201, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66201) -> (erlang:get({Target_N66201, '$class'})):contains(Target_N66201, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66260) -> (erlang:get({Target_N66260, '$class'})):putF(Target_N66260, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):setUserEmailEventsConfigurationInterface(This, 'UserEmailEventsConfiguration':new(HashMap)).
+        (erlang:get({This, '$class'})):setUserEmailEventsConfigurationInterface(This, 'UserEmailEventsConfiguration':new(HashMap)).
 
 getUserEmailEventsConfigurationInterface(This) ->
-        get({This, userEmailEventsConfigurationInterface}).
+        erlang:get({This, userEmailEventsConfigurationInterface}).
 
 setUserEmailEventsConfigurationInterface(This, UserEmailEventsConfigurationInterface) ->
-        put({This, userEmailEventsConfigurationInterface}, UserEmailEventsConfigurationInterface).
+        erlang:put({This, userEmailEventsConfigurationInterface}, UserEmailEventsConfigurationInterface).
 

@@ -33,28 +33,28 @@ init_fields(This) ->
 new(PaintableArray) when (is_tuple(PaintableArray) orelse PaintableArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PaintableArray),
     This.
 
 '$init'(This, PaintableArray) when (is_tuple(PaintableArray) orelse PaintableArray =:= undefined) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, paintableArray}, PaintableArray).
+        erlang:put({This, paintableArray}, PaintableArray).
 
 paint(This, Graphics) ->
-        put({local, index}, array:size(get({This, paintableArray}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N65844) -> (get({Target_N65844, '$class'})):paint(Target_N65844, Graphics) end)(array:get(get({local, index}), get({This, paintableArray}))),
+        erlang:put({local, ?MODULE, 'N65825', index}, array:size(erlang:get({This, paintableArray}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N65825', index}, erlang:get({local, ?MODULE, 'N65825', index}) - 1), erlang:get({local, ?MODULE, 'N65825', index}) end >= 0) of true ->
+            (fun(Target_N65844) -> (erlang:get({Target_N65844, '$class'})):paint(Target_N65844, Graphics) end)(array:get(erlang:get({local, ?MODULE, 'N65825', index}), erlang:get({This, paintableArray}))),
             Loop();
         false -> ok end end)().
 
 paintThreed(This, Graphics) ->
-        put({local, paintableInterface}, undefined),
-        put({local, index}, array:size(get({This, paintableArray}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, paintableInterface}, array:get(get({local, index}), get({This, paintableArray}))),
-            (get({get({local, paintableInterface}), '$class'})):paintThreed(get({local, paintableInterface}), Graphics),
+        erlang:put({local, ?MODULE, 'N66008', paintableInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N66008', index}, array:size(erlang:get({This, paintableArray}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66008', index}, erlang:get({local, ?MODULE, 'N66008', index}) - 1), erlang:get({local, ?MODULE, 'N66008', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N66008', paintableInterface}, array:get(erlang:get({local, ?MODULE, 'N66008', index}), erlang:get({This, paintableArray}))),
+            (fun(Target_N66106) -> (erlang:get({Target_N66106, '$class'})):paintThreed(Target_N66106, Graphics) end)(erlang:get({local, ?MODULE, 'N66008', paintableInterface})),
             Loop();
         false -> ok end end)().
 

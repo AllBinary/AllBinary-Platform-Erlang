@@ -24,7 +24,7 @@
     apply('BasicPlayer', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NO_PLAYER'}, 'NoPlayer':new()),
+    erlang:put({?MODULE, 'NO_PLAYER'}, 'NoPlayer':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,7 +47,7 @@ close(This) ->
         ok.
 
 getContentType(This) ->
-        get({'StringUtil':getInstance(), 'NULL_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'NULL_STRING'}).
 
 getControl(This, ControlType) when (is_list(ControlType) orelse ControlType =:= undefined) ->
         'NullControl':new();

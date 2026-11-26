@@ -7,7 +7,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ScreenRelationalUtil':new()),
+    erlang:put({?MODULE, instance}, 'ScreenRelationalUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -16,7 +16,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -25,31 +25,31 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ScreenRelationalUtil', instance)).
+        erlang:get(allbinary_java:static_key('ScreenRelationalUtil', instance)).
 
 getScaleImage(This, Image) ->
-        (get({This, '$class'})):getScaleWH(This, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image)).
+        (erlang:get({This, '$class'})):getScaleWH(This, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image)).
 
 getScaleWH(This, AWidth, AHeight) when is_integer(AWidth), is_integer(AHeight) ->
-        (get({This, '$class'})):getScaleWHA(This, AWidth, AHeight, 20).
+        (erlang:get({This, '$class'})):getScaleWHA(This, AWidth, AHeight, 20).
 
 getScaleWHA(This, AWidth, AHeight, Add) when is_integer(AWidth), is_integer(AHeight), is_integer(Add) ->
         DisplayInfoSingleton = 'DisplayInfoSingleton':getInstance(),
-        Last = (get({DisplayInfoSingleton, '$class'})):getLast(DisplayInfoSingleton),
-        Width = float(array:get(get({DisplayInfoSingleton, 'WIDTH'}), Last)),
-        Height = float(array:get(get({DisplayInfoSingleton, 'HEIGHT'}), Last)),
-        put({local, largestSize}, Width),
-        case (get({local, largestSize}) < Height) of
+        Last = (erlang:get({DisplayInfoSingleton, '$class'})):getLast(DisplayInfoSingleton),
+        Width = float(array:get(erlang:get({DisplayInfoSingleton, 'WIDTH'}), Last)),
+        Height = float(array:get(erlang:get({DisplayInfoSingleton, 'HEIGHT'}), Last)),
+        erlang:put({local, ?MODULE, 'N65918', largestSize}, Width),
+        case (erlang:get({local, ?MODULE, 'N65918', largestSize}) < Height) of
             true ->
-            put({local, largestSize}, Height);
+            erlang:put({local, ?MODULE, 'N65918', largestSize}, Height);
             false -> ok
         end,
-        Scale = ((get({local, largestSize})) / float(AWidth)),
+        Scale = ((erlang:get({local, ?MODULE, 'N65918', largestSize})) / float(AWidth)),
         Scale.
 
 getScaledHeight(This, AWidth, AHeight) when is_integer(AWidth), is_integer(AHeight) ->
-        trunc((((get({This, '$class'})):getScaleWH(This, AWidth, AHeight) * float(AHeight)))).
+        trunc((((erlang:get({This, '$class'})):getScaleWH(This, AWidth, AHeight) * float(AHeight)))).
 
 getScaledHeightAdd(This, AWidth, AHeight, Add) when is_integer(AWidth), is_integer(AHeight), is_integer(Add) ->
-        trunc((((get({This, '$class'})):getScaleWHA(This, AWidth, AHeight, Add) * float(AHeight)))).
+        trunc((((erlang:get({This, '$class'})):getScaleWHA(This, AWidth, AHeight, Add) * float(AHeight)))).
 

@@ -40,7 +40,7 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -50,19 +50,19 @@ new(TransformInfoInterface) ->
 
 isValid(This) ->
         try
-        BillingAddressesEntity = 'ShippingAddressesEntity':new((fun(Target_N66026) -> (get({Target_N66026, '$class'})):getUserName(Target_N66026) end)((get({This, '$class'})):getWeblisketSession(This))),
-        StreetAddressList = (get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity),
+        BillingAddressesEntity = 'ShippingAddressesEntity':new((fun(Target_N66026) -> (erlang:get({Target_N66026, '$class'})):getUserName(Target_N66026) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
+        StreetAddressList = (erlang:get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity),
         case (StreetAddressList =:= undefined) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        Size = (get({StreetAddressList, '$class'})):size(StreetAddressList),
+        Size = (erlang:get({StreetAddressList, '$class'})):size(StreetAddressList),
         lists:foreach(fun(Index) ->
-            AStreetAddress = (get({StreetAddressList, '$class'})):get(StreetAddressList, Index),
-            case ((fun(Target_N66280) -> (get({Target_N66280, '$class'})):compareTo(Target_N66280, get(allbinary_java:static_key('ShippingAddressData', 'TAX'))) end)((get({AStreetAddress, '$class'})):getName(AStreetAddress)) =:= 0) of
+            AStreetAddress = (erlang:get({StreetAddressList, '$class'})):get(StreetAddressList, Index),
+            case ((fun(Target_N66280) -> (erlang:get({Target_N66280, '$class'})):compareTo(Target_N66280, erlang:get(allbinary_java:static_key('ShippingAddressData', 'TAX'))) end)((erlang:get({AStreetAddress, '$class'})):getName(AStreetAddress)) =:= 0) of
                 true ->
-                put({This, streetAddress}, AStreetAddress),
+                erlang:put({This, streetAddress}, AStreetAddress),
                 throw({'$return', true});
                 false -> ok
             end
@@ -71,7 +71,7 @@ isValid(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 validationInfo(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 toValidationInfoDoc(This) ->
         undefined.

@@ -35,32 +35,32 @@ init_fields(This) ->
 new(ItemInterface, Vector) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ItemInterface, Vector),
     This.
 
 '$init'(This, ItemInterface, Vector) ->
     init_fields(This),
-        put({This, itemInterface}, ItemInterface),
-        put({This, vector}, Vector).
+        erlang:put({This, itemInterface}, ItemInterface),
+        erlang:put({This, vector}, Vector).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        HashMap = (get({get({This, itemInterface}), '$class'})):toHashMap(get({This, itemInterface})),
-        KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('ItemData', 'ITEM'))),
-        BasicItemView = 'BasicItemView':new(get({This, itemInterface}), get({This, vector})),
-        (get({Node, '$class'})):appendChild(Node, (get({BasicItemView, '$class'})):toXmlNode(BasicItemView, Document)),
+        HashMap = (fun(Target_N66040) -> (erlang:get({Target_N66040, '$class'})):toHashMap(Target_N66040) end)(erlang:get({This, itemInterface})),
+        KeySet = (erlang:get({HashMap, '$class'})):keySet(HashMap),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('ItemData', 'ITEM'))),
+        BasicItemView = 'BasicItemView':new(erlang:get({This, itemInterface}), erlang:get({This, vector})),
+        (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({BasicItemView, '$class'})):toXmlNode(BasicItemView, Document)),
         StringUtil = 'StringUtil':getInstance(),
-        NameArray = (get({KeySet, '$class'})):toArray(KeySet),
+        NameArray = (erlang:get({KeySet, '$class'})):toArray(KeySet),
         Size = array:size(NameArray),
         lists:foreach(fun(Index) ->
             Name = array:get(Index, NameArray),
-            put({local, value}, (get({HashMap, '$class'})):get(HashMap, Name)),
-            put({local, value}, (get({StringUtil, '$class'})):getNonNull(StringUtil, get({local, value}))),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})))
+            erlang:put({local, ?MODULE, 'N66021', value}, (erlang:get({HashMap, '$class'})):get(HashMap, Name)),
+            erlang:put({local, ?MODULE, 'N66021', value}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, erlang:get({local, ?MODULE, 'N66021', value}))),
+            (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, erlang:get({local, ?MODULE, 'N66021', value})))
         end, lists:seq(0, Size - 1)),
-        ShippingAddressNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('StreetAddressData', 'NAME'))),
-        (get({ShippingAddressNode, '$class'})):appendChild(ShippingAddressNode, (fun(Target_N66836) -> (get({Target_N66836, '$class'})):toXmlNode(Target_N66836, Document) end)((get({get({This, itemInterface}), '$class'})):getShippingAddress(get({This, itemInterface})))),
+        ShippingAddressNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('StreetAddressData', 'NAME'))),
+        (erlang:get({ShippingAddressNode, '$class'})):appendChild(ShippingAddressNode, (fun(Target_N66836) -> (erlang:get({Target_N66836, '$class'})):toXmlNode(Target_N66836, Document) end)((fun(Target_N66843) -> (erlang:get({Target_N66843, '$class'})):getShippingAddress(Target_N66843) end)(erlang:get({This, itemInterface})))),
         Node.
 

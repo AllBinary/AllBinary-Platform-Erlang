@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LinePathAnimation':new()),
+    erlang:put({?MODULE, instance}, 'LinePathAnimation':new()),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,8 +39,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LinePathAnimation', instance)).
+        erlang:get(allbinary_java:static_key('LinePathAnimation', instance)).
 
 paint(This, Graphics, Point, NextPoint, TiledLayer) ->
-        (get({Graphics, '$class'})):drawLine(Graphics, (get({NextPoint, '$class'})):getX(NextPoint), (get({NextPoint, '$class'})):getY(NextPoint), (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)).
+        (erlang:get({Graphics, '$class'})):drawLine(Graphics, (erlang:get({NextPoint, '$class'})):getX(NextPoint), (erlang:get({NextPoint, '$class'})):getY(NextPoint), (erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point)).
 

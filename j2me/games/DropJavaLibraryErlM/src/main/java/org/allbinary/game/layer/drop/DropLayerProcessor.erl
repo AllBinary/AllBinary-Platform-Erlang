@@ -26,7 +26,7 @@
     apply('BasicLayerProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'LAYER_PROCESSOR'}, 'DropLayerProcessor':new()),
+    erlang:put({?MODULE, 'LAYER_PROCESSOR'}, 'DropLayerProcessor':new()),
     ok.
 
 init_fields(This) ->
@@ -36,7 +36,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,19 +46,19 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('DropLayerProcessor', 'LAYER_PROCESSOR')).
+        erlang:get(allbinary_java:static_key('DropLayerProcessor', 'LAYER_PROCESSOR')).
 
 % throws Exception
 process(This, AllBinaryLayerManager) ->
-        List = (get({This, '$class'})):getList(This),
-        Size = (get({List, '$class'})):size(List),
-        put({local, layerInterface}, undefined),
-        put({local, dropLayerInterface}, undefined),
+        List = (erlang:get({This, '$class'})):getList(This),
+        Size = (erlang:get({List, '$class'})):size(List),
+        erlang:put({local, ?MODULE, 'N65821', layerInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N65821', dropLayerInterface}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, layerInterface}, array:get(Index, get({List, objectArray}))),
-            put({local, dropLayerInterface}, get({local, layerInterface})),
-            put({local, layerInterface}, (get({get({local, dropLayerInterface}), '$class'})):getDroppedLayer(get({local, dropLayerInterface}))),
-            (get({AllBinaryLayerManager, '$class'})):append(AllBinaryLayerManager, get({local, layerInterface}))
+            erlang:put({local, ?MODULE, 'N65821', layerInterface}, array:get(Index, erlang:get({List, objectArray}))),
+            erlang:put({local, ?MODULE, 'N65821', dropLayerInterface}, erlang:get({local, ?MODULE, 'N65821', layerInterface})),
+            erlang:put({local, ?MODULE, 'N65821', layerInterface}, (fun(Target_N66098) -> (erlang:get({Target_N66098, '$class'})):getDroppedLayer(Target_N66098) end)(erlang:get({local, ?MODULE, 'N65821', dropLayerInterface}))),
+            (erlang:get({AllBinaryLayerManager, '$class'})):append(AllBinaryLayerManager, erlang:get({local, ?MODULE, 'N65821', layerInterface}))
         end, lists:seq(0, Size - 1)),
-        (get({List, '$class'})):clear(List).
+        (erlang:get({List, '$class'})):clear(List).
 

@@ -34,17 +34,17 @@
     apply('BasicEventHandler', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, running, false),
-    put({This, capturedImageWorkerResultsEventVector}, 'BasicArrayListD':new()),
+    erlang:put({This, capturedImageWorkerResultsEventVector}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,34 +54,34 @@ new() ->
         ok.
 
 isRunning(This) ->
-        get({This, running}).
+        erlang:get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running);
+        erlang:put({This, running}, Running);
 setRunning(This, Argument1) ->
     'BasicEventHandler':setRunning(This, Argument1).
 
 onCaptureEvent(This, CapturedImageEvent) ->
-        (get({get({This, capturedImageWorkerResultsEventVector}), '$class'})):add(get({This, capturedImageWorkerResultsEventVector}), CapturedImageEvent),
-        (get({This, '$class'})):run(This).
+        (fun(Target_N66226) -> (erlang:get({Target_N66226, '$class'})):add(Target_N66226, CapturedImageEvent) end)(erlang:get({This, capturedImageWorkerResultsEventVector})),
+        (erlang:get({This, '$class'})):run(This).
 
 onEvent(This, AllBinaryEventObject) ->
-        (get({This, '$class'})):onCaptureEvent(This, AllBinaryEventObject).
+        (erlang:get({This, '$class'})):onCaptureEvent(This, AllBinaryEventObject).
 
 run(This) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, true),
+            (fun(Target_N66411) -> (erlang:get({Target_N66411, '$class'})):putF(Target_N66411, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):setRunning(This, true),
             TimeHelper = 'TimeDelayHelper':new(1000),
-            (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-            CapturedImageWorkerResultsEvent = ((get({get({This, capturedImageWorkerResultsEventVector}), '$class'})):get(get({This, capturedImageWorkerResultsEventVector}), 0)),
-            ScreenBufferedImage = (get({CapturedImageWorkerResultsEvent, '$class'})):getBufferedImage(CapturedImageWorkerResultsEvent),
-            (fun(Target_N66678) -> (get({Target_N66678, '$class'})):save(Target_N66678, ScreenBufferedImage, (get({CapturedImageWorkerResultsEvent, '$class'})):getFrame(CapturedImageWorkerResultsEvent)) end)('CapturedImageInputOutput':new()),
-            (get({get({This, capturedImageWorkerResultsEventVector}), '$class'})):remove(get({This, capturedImageWorkerResultsEventVector}), CapturedImageWorkerResultsEvent),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'ELAPSED'}) + (get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, false),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'RUN'}))
+            (erlang:get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
+            CapturedImageWorkerResultsEvent = ((fun(Target_N66580) -> (erlang:get({Target_N66580, '$class'})):get(Target_N66580, 0) end)(erlang:get({This, capturedImageWorkerResultsEventVector}))),
+            ScreenBufferedImage = (erlang:get({CapturedImageWorkerResultsEvent, '$class'})):getBufferedImage(CapturedImageWorkerResultsEvent),
+            (fun(Target_N66678) -> (erlang:get({Target_N66678, '$class'})):save(Target_N66678, ScreenBufferedImage, (erlang:get({CapturedImageWorkerResultsEvent, '$class'})):getFrame(CapturedImageWorkerResultsEvent)) end)('CapturedImageInputOutput':new()),
+            (fun(Target_N66729) -> (erlang:get({Target_N66729, '$class'})):remove(Target_N66729, CapturedImageWorkerResultsEvent) end)(erlang:get({This, capturedImageWorkerResultsEventVector})),
+            (fun(Target_N66763) -> (erlang:get({Target_N66763, '$class'})):putF(Target_N66763, (erlang:get({'CommonLabels':getInstance(), 'ELAPSED'}) + (erlang:get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):setRunning(This, false),
+            (fun(Target_N66878) -> (erlang:get({Target_N66878, '$class'})):putF(Target_N66878, erlang:get({erlang:get({This, commonStrings}), 'END'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
+            (fun(Target_N66957) -> (erlang:get({Target_N66957, '$class'})):put(Target_N66957, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 

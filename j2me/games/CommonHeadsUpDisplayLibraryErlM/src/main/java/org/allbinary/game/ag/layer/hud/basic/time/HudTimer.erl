@@ -22,71 +22,71 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, startTime}, (-1)),
+    erlang:put({This, startTime}, (-1)),
     allbinary_java:init_field(This, hundredthTime, 0),
     allbinary_java:init_field(This, maxTime, 0),
     allbinary_java:init_field(This, modifier, 0),
-    put({This, hundrethsString}, get({'PrimitiveLongSingleton':getInstance(), 'ZERO'})),
-    put({This, totalDigits}, 1),
+    erlang:put({This, hundrethsString}, erlang:get({'PrimitiveLongSingleton':getInstance(), 'ZERO'})),
+    erlang:put({This, totalDigits}, 1),
     allbinary_java:init_field(This, primitiveLongUtil, undefined),
-    put({This, 'MAX'}, array:from_list([$L, $O, $L])),
-    put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
+    erlang:put({This, 'MAX'}, array:from_list([$L, $O, $L])),
+    erlang:put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
     ok.
 
 
 new(MaxTime) when is_integer(MaxTime) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MaxTime),
     This.
 
 '$init'(This, MaxTime) when is_integer(MaxTime) ->
     init_fields(This),
-        put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(MaxTime)),
-        put({This, maxTime}, MaxTime).
+        erlang:put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(MaxTime)),
+        erlang:put({This, maxTime}, MaxTime).
 
 start(This) ->
-        put({This, hundredthTime}, 0),
-        put({This, startTime}, get({get({This, gameTickTimeDelayHelper}), startTime})).
+        erlang:put({This, hundredthTime}, 0),
+        erlang:put({This, startTime}, erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime})).
 
 get(This) ->
-        get({This, hundredthTime}).
+        erlang:get({This, hundredthTime}).
 
 update(This) ->
-        LastLowerTime = get({This, hundredthTime}),
-        put({local, currentTime}, ((((get({This, modifier}) + get({get({This, gameTickTimeDelayHelper}), startTime}))) - get({This, startTime})))),
-        case (get({local, currentTime}) < 0) of
+        LastLowerTime = erlang:get({This, hundredthTime}),
+        erlang:put({local, ?MODULE, 'N66303', currentTime}, ((((erlang:get({This, modifier}) + erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime}))) - erlang:get({This, startTime})))),
+        case (erlang:get({local, ?MODULE, 'N66303', currentTime}) < 0) of
             true ->
-            put({local, currentTime}, 0);
+            erlang:put({local, ?MODULE, 'N66303', currentTime}, 0);
             false -> ok
         end,
-        put({This, hundredthTime}, (get({local, currentTime}) div 100)),
-        case (get({This, hundredthTime}) >= get({This, maxTime})) of
+        erlang:put({This, hundredthTime}, (erlang:get({local, ?MODULE, 'N66303', currentTime}) div 100)),
+        case (erlang:get({This, hundredthTime}) >= erlang:get({This, maxTime})) of
             true ->
-            case (get({This, startTime}) > 0) of
+            case (erlang:get({This, startTime}) > 0) of
                 true ->
-                put({This, hundrethsString}, get({This, 'MAX'}));
+                erlang:put({This, hundrethsString}, erlang:get({This, 'MAX'}));
                 false -> ok
             end;
             false ->
-            case (LastLowerTime =/= get({This, hundredthTime})) of
+            case (LastLowerTime =/= erlang:get({This, hundredthTime})) of
             true ->
-            put({This, hundrethsString}, (get({get({This, primitiveLongUtil}), '$class'})):getCharArray(get({This, primitiveLongUtil}), get({This, hundredthTime}))),
-            put({This, totalDigits}, (get({get({This, primitiveLongUtil}), '$class'})):getCurrentTotalDigits(get({This, primitiveLongUtil})));
+            erlang:put({This, hundrethsString}, (fun(Target_N66593) -> (erlang:get({Target_N66593, '$class'})):getCharArray(Target_N66593, erlang:get({This, hundredthTime})) end)(erlang:get({This, primitiveLongUtil}))),
+            erlang:put({This, totalDigits}, (fun(Target_N66658) -> (erlang:get({Target_N66658, '$class'})):getCurrentTotalDigits(Target_N66658) end)(erlang:get({This, primitiveLongUtil})));
             false -> ok
         end
         end.
 
 reduce(This, Value) when is_integer(Value) ->
-        put({This, modifier}, (get({This, modifier}) - Value)).
+        erlang:put({This, modifier}, (erlang:get({This, modifier}) - Value)).
 
 add(This, Value) when is_integer(Value) ->
-        put({This, modifier}, (get({This, modifier}) + Value)).
+        erlang:put({This, modifier}, (erlang:get({This, modifier}) + Value)).
 
 getTimeChars(This) ->
-        get({This, hundrethsString}).
+        erlang:get({This, hundrethsString}).
 
 getCurrentTotalDigits(This) ->
-        get({This, totalDigits}).
+        erlang:get({This, totalDigits}).
 

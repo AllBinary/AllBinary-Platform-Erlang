@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,11 +36,11 @@ new() ->
 wrapFiles(Files) when (is_tuple(Files) orelse Files =:= undefined) ->
         try
         try
-            AbFileArray = array:new(array:size(Files), {default, undefined}),
+            erlang:put({local, ?MODULE, 'N65643', abFileArray}, array:new(array:size(Files), {default, undefined})),
             lists:foreach(fun(Index) ->
-                array:set(Index, 'AbFile':new(array:get(Index, Files)), AbFileArray)
+                erlang:put({local, ?MODULE, 'N65643', abFileArray}, array:set(Index, 'AbFile':new(array:get(Index, Files)), erlang:get({local, ?MODULE, 'N65643', abFileArray})))
             end, lists:seq((array:size(Files) - 1), 0, -1)),
-            throw({'$return', AbFileArray})
+            throw({'$return', erlang:get({local, ?MODULE, 'N65643', abFileArray})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putSE("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", E),
             throw({'$return', array:new(0, {default, undefined})})
@@ -53,7 +53,7 @@ wrapFile(File) ->
             throw({'$return', 'AbFile':new(File)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", E),
-            throw({'$return', get(allbinary_java:static_key('AbFile', 'NULL_FILE'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('AbFile', 'NULL_FILE'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

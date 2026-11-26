@@ -32,16 +32,16 @@ init_fields(This) ->
 new(LoopTotal, FrameDelayTime) when is_integer(LoopTotal), is_integer(FrameDelayTime) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LoopTotal, FrameDelayTime),
     This.
 
 '$init'(This, LoopTotal, FrameDelayTime) when is_integer(LoopTotal), is_integer(FrameDelayTime) ->
     'AnimationBehavior':'$init'(This),
     init_fields(This),
-        put({This, loopTotal}, LoopTotal),
-        put({This, frameDelayTime}, FrameDelayTime).
+        erlang:put({This, loopTotal}, LoopTotal),
+        erlang:put({This, frameDelayTime}, FrameDelayTime).
 
 reset(This) ->
-        put({This, loopIndex}, 0).
+        erlang:put({This, loopIndex}, 0).
 

@@ -31,7 +31,7 @@ init_fields(This) ->
 new(StoreFrontInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface),
     This.
 
@@ -40,7 +40,7 @@ new(StoreFrontInterface) ->
         ok.
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N65821) -> (get({Target_N65821, '$class'})):createHashMap(Target_N65821) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N65821) -> (erlang:get({Target_N65821, '$class'})):createHashMap(Target_N65821) end)('StdUtil':getInstance()),
         HashMap.
 
 toVector(This) ->

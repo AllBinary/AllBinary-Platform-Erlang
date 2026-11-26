@@ -31,7 +31,7 @@
     apply('Waypoint', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'ID'}, (fun(Target_N65925) -> (get({Target_N65925, '$class'})):getAt(Target_N65925, 25) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'ID'}, (fun(Target_N65925) -> (erlang:get({Target_N65925, '$class'})):getAt(Target_N65925, 25) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
@@ -41,7 +41,7 @@ init_fields(This) ->
 new(OwnerLayer) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayer),
     This.
 
@@ -52,49 +52,49 @@ new(OwnerLayer) ->
 % throws Exception
 visit(This, UnitLayer) ->
         try
-        case (array:get(0, (get({UnitLayer, '$class'})):getGroupInterface(UnitLayer)) =/= array:get(0, (get({get({This, ownerLayer}), '$class'})):getGroupInterface(get({This, ownerLayer})))) of
+        case (array:get(0, (erlang:get({UnitLayer, '$class'})):getGroupInterface(UnitLayer)) =/= array:get(0, (fun(Target_N66109) -> (erlang:get({Target_N66109, '$class'})):getGroupInterface(Target_N66109) end)(erlang:get({This, ownerLayer})))) of
             true ->
             throw({'$return', ok});
             false -> ok
         end,
-        Size = (fun(Target_N66163) -> (get({Target_N66163, '$class'})):size(Target_N66163) end)((get({This, '$class'})):getConnectedWaypointList(This)),
+        Size = (fun(Target_N66163) -> (erlang:get({Target_N66163, '$class'})):size(Target_N66163) end)((erlang:get({This, '$class'})):getConnectedWaypointList(This)),
         case (Size > 0) of
             true ->
-            OccupyList = (fun(Target_N66237) -> (get({Target_N66237, '$class'})):getOccupyingGeographicMapCellPositionList(Target_N66237) end)((get({get({This, ownerLayer}), '$class'})):getGeographicMapCellPositionArea(get({This, ownerLayer}))),
-            put({local, outOfResources}, true),
-            put({local, geologicalGeographicMapCellPosition}, undefined),
-            put({local, geologicalResource}, undefined),
-            put({local, index}, (get({OccupyList, '$class'})):size(OccupyList)),
-            (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-                put({local, geologicalGeographicMapCellPosition}, (get({OccupyList, '$class'})):get(OccupyList, get({local, index}))),
-                put({local, geologicalResource}, (get({get({local, geologicalGeographicMapCellPosition}), '$class'})):getGeologicalResource(get({local, geologicalGeographicMapCellPosition}))),
-                case ((get({get({local, geologicalResource}), '$class'})):getTotal(get({local, geologicalResource})) >= 1) of
+            OccupyList = (fun(Target_N66237) -> (erlang:get({Target_N66237, '$class'})):getOccupyingGeographicMapCellPositionList(Target_N66237) end)((fun(Target_N66244) -> (erlang:get({Target_N66244, '$class'})):getGeographicMapCellPositionArea(Target_N66244) end)(erlang:get({This, ownerLayer}))),
+            erlang:put({local, ?MODULE, 'N66063', outOfResources}, true),
+            erlang:put({local, ?MODULE, 'N66063', geologicalGeographicMapCellPosition}, undefined),
+            erlang:put({local, ?MODULE, 'N66063', geologicalResource}, undefined),
+            erlang:put({local, ?MODULE, 'N66063', index}, (erlang:get({OccupyList, '$class'})):size(OccupyList)),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66063', index}, erlang:get({local, ?MODULE, 'N66063', index}) - 1), erlang:get({local, ?MODULE, 'N66063', index}) end >= 0) of true ->
+                erlang:put({local, ?MODULE, 'N66063', geologicalGeographicMapCellPosition}, (erlang:get({OccupyList, '$class'})):get(OccupyList, erlang:get({local, ?MODULE, 'N66063', index}))),
+                erlang:put({local, ?MODULE, 'N66063', geologicalResource}, (fun(Target_N66444) -> (erlang:get({Target_N66444, '$class'})):getGeologicalResource(Target_N66444) end)(erlang:get({local, ?MODULE, 'N66063', geologicalGeographicMapCellPosition}))),
+                case ((fun(Target_N66469) -> (erlang:get({Target_N66469, '$class'})):getTotal(Target_N66469) end)(erlang:get({local, ?MODULE, 'N66063', geologicalResource})) >= 1) of
                     true ->
-                    put({local, outOfResources}, false),
-                    MaxResourceLoad = trunc((get({UnitLayer, '$class'})):getMaxResourceLoad(UnitLayer)),
-                    (get({get({local, geologicalResource}), '$class'})):remove(get({local, geologicalResource}), MaxResourceLoad),
-                    (get({UnitLayer, '$class'})):setLoad(UnitLayer, MaxResourceLoad);
+                    erlang:put({local, ?MODULE, 'N66063', outOfResources}, false),
+                    MaxResourceLoad = trunc((erlang:get({UnitLayer, '$class'})):getMaxResourceLoad(UnitLayer)),
+                    (fun(Target_N66577) -> (erlang:get({Target_N66577, '$class'})):remove(Target_N66577, MaxResourceLoad) end)(erlang:get({local, ?MODULE, 'N66063', geologicalResource})),
+                    (erlang:get({UnitLayer, '$class'})):setLoad(UnitLayer, MaxResourceLoad);
                     false -> ok
                 end,
                 Loop();
             false -> ok end end)(),
-            WaypointInfoHudPaintable = (get({get({This, ownerLayer}), '$class'})):getHudPaintable(get({This, ownerLayer})),
-            case (get({This, ownerLayer}) =:= (get({WaypointInfoHudPaintable, '$class'})):getRtsLayer(WaypointInfoHudPaintable)) of
+            WaypointInfoHudPaintable = (fun(Target_N66723) -> (erlang:get({Target_N66723, '$class'})):getHudPaintable(Target_N66723) end)(erlang:get({This, ownerLayer})),
+            case (erlang:get({This, ownerLayer}) =:= (erlang:get({WaypointInfoHudPaintable, '$class'})):getRtsLayer(WaypointInfoHudPaintable)) of
                 true ->
-                (get({WaypointInfoHudPaintable, '$class'})):updateSelectionInfo(WaypointInfoHudPaintable);
+                (erlang:get({WaypointInfoHudPaintable, '$class'})):updateSelectionInfo(WaypointInfoHudPaintable);
                 false -> ok
             end,
-            case (not get({local, outOfResources})) of
+            case (not erlang:get({local, ?MODULE, 'N66063', outOfResources})) of
                 true ->
-                UnitWaypointBehavior = (get({UnitLayer, '$class'})):getWaypointBehavior(UnitLayer),
-                put({local, rtsLayer}, undefined),
-                try (fun Loop() -> case ((fun(Target_N67127) -> (get({Target_N67127, '$class'})):size(Target_N67127) end)((get({This, '$class'})):getConnectedWaypointList(This)) > 0) of true ->
-                    put({local, rtsLayer}, (fun(Target_N66978) -> (get({Target_N66978, '$class'})):get(Target_N66978, 0) end)((get({This, '$class'})):getConnectedWaypointList(This))),
-                    case (get({get({local, rtsLayer}), '$class'})):isDestroyed(get({local, rtsLayer})) of
+                UnitWaypointBehavior = (erlang:get({UnitLayer, '$class'})):getWaypointBehavior(UnitLayer),
+                erlang:put({local, ?MODULE, 'N66063', rtsLayer}, undefined),
+                try (fun Loop() -> case ((fun(Target_N67127) -> (erlang:get({Target_N67127, '$class'})):size(Target_N67127) end)((erlang:get({This, '$class'})):getConnectedWaypointList(This)) > 0) of true ->
+                    erlang:put({local, ?MODULE, 'N66063', rtsLayer}, (fun(Target_N66978) -> (erlang:get({Target_N66978, '$class'})):get(Target_N66978, 0) end)((erlang:get({This, '$class'})):getConnectedWaypointList(This))),
+                    case (fun(Target_N67018) -> (erlang:get({Target_N67018, '$class'})):isDestroyed(Target_N67018) end)(erlang:get({local, ?MODULE, 'N66063', rtsLayer})) of
                         true ->
-                        (fun(Target_N67087) -> (get({Target_N67087, '$class'})):remove(Target_N67087, get({local, rtsLayer})) end)((get({This, '$class'})):getConnectedWaypointList(This));
+                        (fun(Target_N67087) -> (erlang:get({Target_N67087, '$class'})):remove(Target_N67087, erlang:get({local, ?MODULE, 'N66063', rtsLayer})) end)((erlang:get({This, '$class'})):getConnectedWaypointList(This));
                         false ->
-                        (get({UnitWaypointBehavior, '$class'})):insertWaypoint(UnitWaypointBehavior, 0, get({local, rtsLayer})),
+                        (erlang:get({UnitWaypointBehavior, '$class'})):insertWaypoint(UnitWaypointBehavior, 0, erlang:get({local, ?MODULE, 'N66063', rtsLayer})),
                         throw('$break')
                     end,
                     Loop();

@@ -27,14 +27,14 @@ init_fields(This) ->
 new(CategoryId) when (is_list(CategoryId) orelse CategoryId =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryId),
     This.
 
 '$init'(This, CategoryId) when (is_list(CategoryId) orelse CategoryId =:= undefined) ->
     init_fields(This),
-        put({This, categoryId}, CategoryId).
+        erlang:put({This, categoryId}, CategoryId).
 
 toString(This) ->
-        get({This, categoryId}).
+        erlang:get({This, categoryId}).
 

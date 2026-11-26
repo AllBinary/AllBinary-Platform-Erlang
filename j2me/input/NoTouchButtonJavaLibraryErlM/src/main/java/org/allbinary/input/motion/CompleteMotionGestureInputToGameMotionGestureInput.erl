@@ -20,17 +20,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CompleteMotionGestureInputToGameMotionGestureInput':new()),
+    erlang:put({?MODULE, instance}, 'CompleteMotionGestureInputToGameMotionGestureInput':new()),
     ok.
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,8 +39,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CompleteMotionGestureInputToGameMotionGestureInput', instance)).
+        erlang:get(allbinary_java:static_key('CompleteMotionGestureInputToGameMotionGestureInput', instance)).
 
 init(This) ->
-        'PreLogUtil':put("No Touch Button = No Compound Motion Gestures", This, get({get({This, commonStrings}), 'INIT'})).
+        'PreLogUtil':put("No Touch Button = No Compound Motion Gestures", This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})).
 

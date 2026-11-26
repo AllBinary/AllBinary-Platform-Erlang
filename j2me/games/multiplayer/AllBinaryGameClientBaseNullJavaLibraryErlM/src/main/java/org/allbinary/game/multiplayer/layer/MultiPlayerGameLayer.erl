@@ -34,7 +34,7 @@ init_fields(This) ->
 new(RemoteInfo, GroupInterface, Name, LayerInfo, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo, GroupInterface, Name, LayerInfo, ViewPosition),
     This.
 
@@ -43,7 +43,7 @@ new(RemoteInfo, GroupInterface, Name, LayerInfo, ViewPosition) when (is_tuple(Gr
         init_fields(This).
 
 getMultiplayerBehavior(This) ->
-        get(allbinary_java:static_key('MultiplayerBehavior', 'NULL_MULTIPLAYER_BEHAVIOR')).
+        erlang:get(allbinary_java:static_key('MultiplayerBehavior', 'NULL_MULTIPLAYER_BEHAVIOR')).
 
 setPingInfo(This, Show) when is_boolean(Show) ->
         ok;

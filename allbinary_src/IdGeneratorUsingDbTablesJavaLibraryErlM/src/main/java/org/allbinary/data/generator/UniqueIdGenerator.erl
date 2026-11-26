@@ -30,11 +30,11 @@
 -allbinary_implements(['IdGeneratorInterface']).
 
 static_init() ->
-    put({?MODULE, 'EXT'}, ".unq"),
+    erlang:put({?MODULE, 'EXT'}, ".unq"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, idGeneratorEntity, undefined),
     allbinary_java:init_field(This, name, undefined),
     ok.
@@ -43,46 +43,46 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, idGeneratorEntity}, 'IdGeneratorEntityFactory':getInstance()).
+        erlang:put({This, idGeneratorEntity}, 'IdGeneratorEntityFactory':getInstance()).
 
 initialize(This, Value) when is_integer(Value) ->
         try
             Vector = 'BasicArrayListD':new(),
-            (get({Vector, '$class'})):add(Vector, get({This, name})),
-            (get({Vector, '$class'})):add(Vector, (fun(Target_N66244) -> (get({Target_N66244, '$class'})):toString(Target_N66244) end)(allbinary_java:to_string(Value))),
-            (get({get({This, idGeneratorEntity}), '$class'})):insert(get({This, idGeneratorEntity}), Vector)
+            (erlang:get({Vector, '$class'})):add(Vector, erlang:get({This, name})),
+            (erlang:get({Vector, '$class'})):add(Vector, (fun(Target_N66244) -> (erlang:get({Target_N66244, '$class'})):toString(Target_N66244) end)(allbinary_java:to_string(Value))),
+            (fun(Target_N66285) -> (erlang:get({Target_N66285, '$class'})):insert(Target_N66285, Vector) end)(erlang:get({This, idGeneratorEntity}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66331) -> (get({Target_N66331, '$class'})):contains(Target_N66331, get({'LogConfigTypeFactory':getInstance(), 'IDLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66331) -> (erlang:get({Target_N66331, '$class'})):contains(Target_N66331, erlang:get({'LogConfigTypeFactory':getInstance(), 'IDLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "initialize", E);
+                (fun(Target_N66440) -> (erlang:get({Target_N66440, '$class'})):put(Target_N66440, erlang:get({CommonStrings, 'EXCEPTION'}), This, "initialize", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end.
 
 % throws Exception
 setFile(This, FilePathName, Name) when (is_list(FilePathName) orelse FilePathName =:= undefined), (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
+        erlang:put({This, name}, Name).
 
 % throws IOException
 getNext(This) ->
         try
         try
-            IdLong = (get({get({This, idGeneratorEntity}), '$class'})):get(get({This, idGeneratorEntity}), get({This, name})),
-            NewValue = allbinary_java:to_string(((get({IdLong, '$class'})):longValue(IdLong) + 1)),
-            (get({get({This, idGeneratorEntity}), '$class'})):update(get({This, idGeneratorEntity}), get({This, name}), NewValue),
-            throw({'$return', (get({IdLong, '$class'})):toString(IdLong)})
+            IdLong = (fun(Target_N66684) -> (erlang:get({Target_N66684, '$class'})):get(Target_N66684, erlang:get({This, name})) end)(erlang:get({This, idGeneratorEntity})),
+            NewValue = allbinary_java:to_string(((erlang:get({IdLong, '$class'})):longValue(IdLong) + 1)),
+            (fun(Target_N66807) -> (erlang:get({Target_N66807, '$class'})):update(Target_N66807, erlang:get({This, name}), NewValue) end)(erlang:get({This, idGeneratorEntity})),
+            throw({'$return', (erlang:get({IdLong, '$class'})):toString(IdLong)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66884) -> (get({Target_N66884, '$class'})):contains(Target_N66884, get({'LogConfigTypeFactory':getInstance(), 'IDLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66884) -> (erlang:get({Target_N66884, '$class'})):contains(Target_N66884, erlang:get({'LogConfigTypeFactory':getInstance(), 'IDLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getNext", E);
+                (fun(Target_N66993) -> (erlang:get({Target_N66993, '$class'})):put(Target_N66993, erlang:get({CommonStrings, 'EXCEPTION'}), This, "getNext", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error"})

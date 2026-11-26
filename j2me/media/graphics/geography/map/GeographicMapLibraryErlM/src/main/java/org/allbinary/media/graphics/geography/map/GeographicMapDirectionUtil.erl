@@ -22,23 +22,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GeographicMapDirectionUtil':new()),
+    erlang:put({?MODULE, instance}, 'GeographicMapDirectionUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'MESSAGE'}, "Cell Position should have been cached!!!"),
-    put({This, 'ERROR'}, "Error: "),
-    put({This, 'EQUAL'}, " == "),
+    erlang:put({This, 'MESSAGE'}, "Cell Position should have been cached!!!"),
+    erlang:put({This, 'ERROR'}, "Error: "),
+    erlang:put({This, 'EQUAL'}, " == "),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GeographicMapDirectionUtil', instance)).
+        erlang:get(allbinary_java:static_key('GeographicMapDirectionUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,34 +49,34 @@ new() ->
 % throws Exception
 getDirectionFromCellPositionToAdjacentCellPosition(This, FromGeographicMapCellPosition, ToGeographicMapCellPosition) ->
         try
-        FromColumn = (get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
-        FromRow = (get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
-        GoColumn = (get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
-        GoRow = (get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
+        FromColumn = (erlang:get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
+        FromRow = (erlang:get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
+        GoColumn = (erlang:get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
+        GoRow = (erlang:get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
         DirectionFactory = 'DirectionFactory':getInstance(),
         case ((FromColumn - 1) =:= GoColumn) of
             true ->
-            throw({'$return', get({DirectionFactory, 'LEFT'})});
+            throw({'$return', erlang:get({DirectionFactory, 'LEFT'})});
             false ->
             case ((FromColumn + 1) =:= GoColumn) of
             true ->
-            throw({'$return', get({DirectionFactory, 'RIGHT'})});
+            throw({'$return', erlang:get({DirectionFactory, 'RIGHT'})});
             false ->
             case ((FromRow - 1) =:= GoRow) of
             true ->
-            throw({'$return', get({DirectionFactory, 'UP'})});
+            throw({'$return', erlang:get({DirectionFactory, 'UP'})});
             false ->
             case ((FromRow + 1) =:= GoRow) of
             true ->
-            throw({'$return', get({DirectionFactory, 'DOWN'})});
+            throw({'$return', erlang:get({DirectionFactory, 'DOWN'})});
             false ->
             case (FromGeographicMapCellPosition =:= ToGeographicMapCellPosition) of
             true ->
-            throw({'$return', get({DirectionFactory, 'NO_DIRECTION'})});
+            throw({'$return', erlang:get({DirectionFactory, 'NO_DIRECTION'})});
             false ->
             case ((FromRow =:= GoRow) andalso (FromColumn =:= GoColumn)) of
             true ->
-            erlang:error({'Exception', get({This, 'MESSAGE'})});
+            erlang:error({'Exception', erlang:get({This, 'MESSAGE'})});
             false -> ok
         end
         end
@@ -84,26 +84,26 @@ getDirectionFromCellPositionToAdjacentCellPosition(This, FromGeographicMapCellPo
         end
         end
         end,
-        get({DirectionFactory, 'NOT_BORDERED_WITH'})
+        erlang:get({DirectionFactory, 'NOT_BORDERED_WITH'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getEightDirectionFromCellPositionToAdjacentCellPosition(This, FromGeographicMapCellPosition, ToGeographicMapCellPosition) ->
         try
-        FromColumn = (get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
-        FromRow = (get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
-        GoColumn = (get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
-        GoRow = (get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
+        FromColumn = (erlang:get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
+        FromRow = (erlang:get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
+        GoColumn = (erlang:get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
+        GoRow = (erlang:get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
         DirectionFactory = 'DirectionFactory':getInstance(),
         case (FromRow =:= GoRow) of
             true ->
             case ((FromColumn - 1) =:= GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'LEFT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'LEFT'})});
                 false ->
                 case ((FromColumn + 1) =:= GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'RIGHT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'RIGHT'})});
                 false -> ok
             end
             end;
@@ -112,16 +112,16 @@ getEightDirectionFromCellPositionToAdjacentCellPosition(This, FromGeographicMapC
             true ->
             case (FromColumn =:= GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'UP'})});
+                throw({'$return', erlang:get({DirectionFactory, 'UP'})});
                 false -> ok
             end,
             case ((FromColumn - 1) =:= GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'UP_LEFT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'UP_LEFT'})});
                 false ->
                 case ((FromColumn + 1) =:= GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'UP_RIGHT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'UP_RIGHT'})});
                 false -> ok
             end
             end;
@@ -130,91 +130,91 @@ getEightDirectionFromCellPositionToAdjacentCellPosition(This, FromGeographicMapC
             true ->
             case (FromColumn =:= GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'DOWN'})});
+                throw({'$return', erlang:get({DirectionFactory, 'DOWN'})});
                 false -> ok
             end,
             case ((FromColumn - 1) =:= GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'DOWN_LEFT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'DOWN_LEFT'})});
                 false ->
                 case ((FromColumn + 1) =:= GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'DOWN_RIGHT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'DOWN_RIGHT'})});
                 false -> ok
             end
             end;
             false ->
             case (FromGeographicMapCellPosition =:= ToGeographicMapCellPosition) of
             true ->
-            throw({'$return', get({DirectionFactory, 'NO_DIRECTION'})});
+            throw({'$return', erlang:get({DirectionFactory, 'NO_DIRECTION'})});
             false ->
             case ((FromRow =:= GoRow) andalso (FromColumn =:= GoColumn)) of
             true ->
-            erlang:error({'Exception', get({This, 'MESSAGE'})});
+            erlang:error({'Exception', erlang:get({This, 'MESSAGE'})});
             false -> ok
         end
         end
         end
         end
         end,
-        get({DirectionFactory, 'NOT_BORDERED_WITH'})
+        erlang:get({DirectionFactory, 'NOT_BORDERED_WITH'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getDirectionFromCellPositionToCellPosition(This, FromGeographicMapCellPosition, ToGeographicMapCellPosition) ->
         try
-        FromColumn = (get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
-        FromRow = (get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
-        GoColumn = (get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
-        GoRow = (get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
+        FromColumn = (erlang:get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
+        FromRow = (erlang:get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
+        GoColumn = (erlang:get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
+        GoRow = (erlang:get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
         DirectionFactory = 'DirectionFactory':getInstance(),
         case (FromColumn > GoColumn) of
             true ->
-            throw({'$return', get({DirectionFactory, 'LEFT'})});
+            throw({'$return', erlang:get({DirectionFactory, 'LEFT'})});
             false ->
             case (FromColumn < GoColumn) of
             true ->
-            throw({'$return', get({DirectionFactory, 'RIGHT'})});
+            throw({'$return', erlang:get({DirectionFactory, 'RIGHT'})});
             false ->
             case (FromRow > GoRow) of
             true ->
-            throw({'$return', get({DirectionFactory, 'UP'})});
+            throw({'$return', erlang:get({DirectionFactory, 'UP'})});
             false ->
             case (FromRow < GoRow) of
             true ->
-            throw({'$return', get({DirectionFactory, 'DOWN'})});
+            throw({'$return', erlang:get({DirectionFactory, 'DOWN'})});
             false -> ok
         end
         end
         end
         end,
         StringMaker = 'StringMaker':new(),
-        String = (fun(Target_N68055) -> (get({Target_N68055, '$class'})):toString(Target_N68055) end)((fun(Target_N68062) -> (get({Target_N68062, '$class'})):append(Target_N68062, 'CellPosition':toStringCellPosition(ToGeographicMapCellPosition)) end)((fun(Target_N68069) -> (get({Target_N68069, '$class'})):append(Target_N68069, " == ") end)((get({StringMaker, '$class'})):append(StringMaker, 'CellPosition':toStringCellPosition(FromGeographicMapCellPosition))))),
-        (get({StringMaker, '$class'})):delete(StringMaker, 0, (get({StringMaker, '$class'})):length(StringMaker)),
-        erlang:error({'Exception', (fun(Target_N68237) -> (get({Target_N68237, '$class'})):toString(Target_N68237) end)((fun(Target_N68244) -> (get({Target_N68244, '$class'})):append(Target_N68244, String) end)((get({StringMaker, '$class'})):append(StringMaker, "Error: ")))})
+        String = (fun(Target_N68055) -> (erlang:get({Target_N68055, '$class'})):toString(Target_N68055) end)((fun(Target_N68062) -> (erlang:get({Target_N68062, '$class'})):append(Target_N68062, 'CellPosition':toStringCellPosition(ToGeographicMapCellPosition)) end)((fun(Target_N68069) -> (erlang:get({Target_N68069, '$class'})):append(Target_N68069, " == ") end)((erlang:get({StringMaker, '$class'})):append(StringMaker, 'CellPosition':toStringCellPosition(FromGeographicMapCellPosition))))),
+        (erlang:get({StringMaker, '$class'})):delete(StringMaker, 0, (erlang:get({StringMaker, '$class'})):length(StringMaker)),
+        erlang:error({'Exception', (fun(Target_N68237) -> (erlang:get({Target_N68237, '$class'})):toString(Target_N68237) end)((fun(Target_N68244) -> (erlang:get({Target_N68244, '$class'})):append(Target_N68244, String) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, "Error: ")))})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getEightDirectionFromCellPositionToCellPosition(This, FromGeographicMapCellPosition, ToGeographicMapCellPosition) ->
         try
-        FromColumn = (get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
-        FromRow = (get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
-        GoColumn = (get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
-        GoRow = (get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
+        FromColumn = (erlang:get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
+        FromRow = (erlang:get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
+        GoColumn = (erlang:get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
+        GoRow = (erlang:get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
         DirectionFactory = 'DirectionFactory':getInstance(),
         case (FromGeographicMapCellPosition =:= ToGeographicMapCellPosition) of
             true ->
-            throw({'$return', get({DirectionFactory, 'NO_DIRECTION'})});
+            throw({'$return', erlang:get({DirectionFactory, 'NO_DIRECTION'})});
             false ->
             case (FromRow =:= GoRow) of
             true ->
             case (FromColumn > GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'LEFT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'LEFT'})});
                 false ->
                 case (FromColumn < GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'RIGHT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'RIGHT'})});
                 false -> ok
             end
             end;
@@ -223,15 +223,15 @@ getEightDirectionFromCellPositionToCellPosition(This, FromGeographicMapCellPosit
             true ->
             case (FromColumn > GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'UP_LEFT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'UP_LEFT'})});
                 false ->
                 case (FromColumn < GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'UP_RIGHT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'UP_RIGHT'})});
                 false ->
                 case (FromColumn =:= GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'UP'})});
+                throw({'$return', erlang:get({DirectionFactory, 'UP'})});
                 false -> ok
             end
             end
@@ -241,15 +241,15 @@ getEightDirectionFromCellPositionToCellPosition(This, FromGeographicMapCellPosit
             true ->
             case (FromColumn > GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'DOWN_LEFT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'DOWN_LEFT'})});
                 false ->
                 case (FromColumn < GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'DOWN_RIGHT'})});
+                throw({'$return', erlang:get({DirectionFactory, 'DOWN_RIGHT'})});
                 false ->
                 case (FromColumn =:= GoColumn) of
                 true ->
-                throw({'$return', get({DirectionFactory, 'DOWN'})});
+                throw({'$return', erlang:get({DirectionFactory, 'DOWN'})});
                 false -> ok
             end
             end
@@ -260,10 +260,10 @@ getEightDirectionFromCellPositionToCellPosition(This, FromGeographicMapCellPosit
         end
         end,
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'ERROR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'CellPosition':toStringCellPosition(FromGeographicMapCellPosition)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'EQUAL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'CellPosition':toStringCellPosition(ToGeographicMapCellPosition)),
-        erlang:error({'Exception', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'ERROR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'CellPosition':toStringCellPosition(FromGeographicMapCellPosition)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'EQUAL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'CellPosition':toStringCellPosition(ToGeographicMapCellPosition)),
+        erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

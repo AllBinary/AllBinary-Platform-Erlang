@@ -21,13 +21,13 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, rtsLayerList}, 'BasicArrayListD':new()),
+    erlang:put({This, rtsLayerList}, 'BasicArrayListD':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,7 +37,7 @@ new() ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "All: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({This, rtsLayerList}), '$class'})):size(get({This, rtsLayerList}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "All: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N65810) -> (erlang:get({Target_N65810, '$class'})):size(Target_N65810) end)(erlang:get({This, rtsLayerList}))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -35,25 +35,25 @@ init_fields(This) ->
 new(Document) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Document),
     This.
 
 '$init'(This, Document) ->
     init_fields(This),
-        Node = 'DomSearchHelper':getNode(get({'AdvertisementAreaData':getInstance(), 'NAME'}), (get({Document, '$class'})):getChildNodes(Document)),
-        put({This, displayInBrowserContraintsInterface}, 'DisplayInBrowserContraints':new(Node)),
-        put({This, twoDimensionConstraintsInterface}, 'TwoDimensionalConstraint':new(Node)).
+        Node = 'DomSearchHelper':getNode(erlang:get({'AdvertisementAreaData':getInstance(), 'NAME'}), (erlang:get({Document, '$class'})):getChildNodes(Document)),
+        erlang:put({This, displayInBrowserContraintsInterface}, 'DisplayInBrowserContraints':new(Node)),
+        erlang:put({This, twoDimensionConstraintsInterface}, 'TwoDimensionalConstraint':new(Node)).
 
 setDisplayInBrowserContraints(This, DisplayInBrowserContraintsInterface) ->
-        put({This, displayInBrowserContraintsInterface}, DisplayInBrowserContraintsInterface).
+        erlang:put({This, displayInBrowserContraintsInterface}, DisplayInBrowserContraintsInterface).
 
 getTwoDimensionContraints(This, TwoDimensionConstraintsInterface) ->
-        put({This, twoDimensionConstraintsInterface}, TwoDimensionConstraintsInterface).
+        erlang:put({This, twoDimensionConstraintsInterface}, TwoDimensionConstraintsInterface).
 
 getDisplayInBrowserContraints(This) ->
-        get({This, displayInBrowserContraintsInterface}).
+        erlang:get({This, displayInBrowserContraintsInterface}).
 
 getTwoDimensionContraints(This) ->
-        get({This, twoDimensionConstraintsInterface}).
+        erlang:get({This, twoDimensionConstraintsInterface}).
 

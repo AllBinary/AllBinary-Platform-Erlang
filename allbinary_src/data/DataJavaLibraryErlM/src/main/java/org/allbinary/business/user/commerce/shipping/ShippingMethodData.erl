@@ -18,11 +18,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'DESCRIPTION'}, "SHIPPINGMETHOD_DESCRIPTION"),
-    put({?MODULE, 'DEFAULT'}, "SHIPPINGMETHOD_DEFAULT"),
-    put({?MODULE, 'NAME'}, "SHIPPINGMETHOD_NAME"),
-    put({?MODULE, 'GROUP'}, "SHIPPINGMETHOD_GROUP"),
-    put({?MODULE, 'COST'}, "SHIPPINGMETHOD_COST"),
+    erlang:put({?MODULE, 'DESCRIPTION'}, "SHIPPINGMETHOD_DESCRIPTION"),
+    erlang:put({?MODULE, 'DEFAULT'}, "SHIPPINGMETHOD_DEFAULT"),
+    erlang:put({?MODULE, 'NAME'}, "SHIPPINGMETHOD_NAME"),
+    erlang:put({?MODULE, 'GROUP'}, "SHIPPINGMETHOD_GROUP"),
+    erlang:put({?MODULE, 'COST'}, "SHIPPINGMETHOD_COST"),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

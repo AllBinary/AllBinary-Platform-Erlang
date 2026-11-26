@@ -49,11 +49,11 @@
     apply('ModifyTable', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, categoryRequest}, (fun(Target_N67107) -> (get({Target_N67107, '$class'})):toString(Target_N67107) end)((fun(Target_N67114) -> (get({Target_N67114, '$class'})):append(Target_N67114, ">") end)((fun(Target_N67121) -> (get({Target_N67121, '$class'})):append(Target_N67121, get({'CategoryData':getInstance(), 'REQUEST'})) end)((fun(Target_N67128) -> (get({Target_N67128, '$class'})):append(Target_N67128, "<") end)('StringMaker':new()))))),
+    erlang:put({?MODULE, categoryRequest}, (fun(Target_N67107) -> (erlang:get({Target_N67107, '$class'})):toString(Target_N67107) end)((fun(Target_N67114) -> (erlang:get({Target_N67114, '$class'})):append(Target_N67114, ">") end)((fun(Target_N67121) -> (erlang:get({Target_N67121, '$class'})):append(Target_N67121, erlang:get({'CategoryData':getInstance(), 'REQUEST'})) end)((fun(Target_N67128) -> (erlang:get({Target_N67128, '$class'})):append(Target_N67128, "<") end)('StringMaker':new()))))),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, pageContext, undefined),
     allbinary_java:init_field(This, hashMap, undefined),
     allbinary_java:init_field(This, request, undefined),
@@ -67,7 +67,7 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
@@ -75,106 +75,106 @@ new(HashMap, PageContext) ->
     'ModifyTable':'$init'(This),
     init_fields(This),
         try
-            put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-            put({This, pageContext}, PageContext),
-            put({This, hashMap}, HashMap),
-            (get({This, '$class'})):getXmlData(This)
+            erlang:put({This, request}, (erlang:get({PageContext, '$class'})):getRequest(PageContext)),
+            erlang:put({This, pageContext}, PageContext),
+            erlang:put({This, hashMap}, HashMap),
+            (erlang:get({This, '$class'})):getXmlData(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66892) -> (get({Target_N66892, '$class'})):contains(Target_N66892, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66892) -> (erlang:get({Target_N66892, '$class'})):contains(Target_N66892, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "CategoryRequestHelper()", E);
+                (fun(Target_N66951) -> (erlang:get({Target_N66951, '$class'})):put(Target_N66951, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "CategoryRequestHelper()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end.
 
 getXmlData(This) ->
         try
-            Map = (get({get({This, request}), '$class'})):getParameterMap(get({This, request})),
+            Map = (fun(Target_N67234) -> (erlang:get({Target_N67234, '$class'})):getParameterMap(Target_N67234) end)(erlang:get({This, request})),
             CategoryData = 'CategoryData':getInstance(),
-            Keys = (get({Map, '$class'})):keySet(Map),
-            KeyArray = (get({Keys, '$class'})):toArray(Keys),
+            Keys = (erlang:get({Map, '$class'})):keySet(Map),
+            KeyArray = (erlang:get({Keys, '$class'})):toArray(Keys),
             Size = array:size(KeyArray),
             case (Size > 0) of
                 true ->
-                put({local, xmlRequest}, array:get(0, KeyArray)),
+                erlang:put({local, ?MODULE, 'N67207', xmlRequest}, array:get(0, KeyArray)),
                 Index = 1,
-                try (fun Loop() -> case ((Index < Size) andalso (not lists:prefix(get(allbinary_java:static_key('CategoryRequestHelper', categoryRequest)), get({local, xmlRequest})))) of true ->
-                    put({local, xmlRequest}, array:get(Index, KeyArray)),
-                    case lists:prefix(get(allbinary_java:static_key('CategoryRequestHelper', categoryRequest)), get({local, xmlRequest})) of
+                try (fun Loop() -> case ((Index < Size) andalso (not lists:prefix(erlang:get(allbinary_java:static_key('CategoryRequestHelper', categoryRequest)), erlang:get({local, ?MODULE, 'N67207', xmlRequest})))) of true ->
+                    erlang:put({local, ?MODULE, 'N67207', xmlRequest}, array:get(Index, KeyArray)),
+                    case lists:prefix(erlang:get(allbinary_java:static_key('CategoryRequestHelper', categoryRequest)), erlang:get({local, ?MODULE, 'N67207', xmlRequest})) of
                         true ->
                         throw('$break');
                         false -> ok
                     end,
                     Loop();
                 false -> ok end end)() catch throw:'$break' -> ok end,
-                case (fun(Target_N67748) -> (get({Target_N67748, '$class'})):contains(Target_N67748, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67748) -> (erlang:get({Target_N67748, '$class'})):contains(Target_N67748, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({local, xmlRequest}), This, "getXmlData()");
+                    (fun(Target_N67807) -> (erlang:get({Target_N67807, '$class'})):putF(Target_N67807, erlang:get({local, ?MODULE, 'N67207', xmlRequest}), This, "getXmlData()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                Document = 'DomDocumentHelper':create(get({local, xmlRequest})),
-                RequestNode = 'DomSearchHelper':getNode(get({CategoryData, 'REQUEST'}), (get({Document, '$class'})):getChildNodes(Document)),
-                case (fun(Target_N67983) -> (get({Target_N67983, '$class'})):contains(Target_N67983, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                Document = 'DomDocumentHelper':create(erlang:get({local, ?MODULE, 'N67207', xmlRequest})),
+                RequestNode = 'DomSearchHelper':getNode(erlang:get({CategoryData, 'REQUEST'}), (erlang:get({Document, '$class'})):getChildNodes(Document)),
+                case (fun(Target_N67983) -> (erlang:get({Target_N67983, '$class'})):contains(Target_N67983, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), 'XmlDocumentHelper':toString(Document), This, "getXmlData()");
+                    (fun(Target_N68042) -> (erlang:get({Target_N68042, '$class'})):putF(Target_N68042, 'XmlDocumentHelper':toString(Document), This, "getXmlData()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                (get({This, '$class'})):setCategoryLoader(This, RequestNode),
-                ParentCategoryNode = 'DomSearchHelper':getNode(get({CategoryData, 'PARENT'}), (get({RequestNode, '$class'})):getChildNodes(RequestNode)),
-                CategoryNode = 'DomSearchHelper':getNode(get({CategoryData, 'NAME'}), (get({ParentCategoryNode, '$class'})):getChildNodes(ParentCategoryNode)),
-                put({This, categoryInterface}, (fun(Target_N68305) -> (get({Target_N68305, '$class'})):getRootInstanceFromNode(Target_N68305, CategoryNode) end)('StoreCategoryFactory':new(get({This, transformInfoInterface})))),
-                put({This, categoryInterface}, (get({get({This, categoryLoaderInterface}), '$class'})):get(get({This, categoryLoaderInterface}), get({This, categoryInterface}))),
-                case (fun(Target_N68425) -> (get({Target_N68425, '$class'})):contains(Target_N68425, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                (erlang:get({This, '$class'})):setCategoryLoader(This, RequestNode),
+                ParentCategoryNode = 'DomSearchHelper':getNode(erlang:get({CategoryData, 'PARENT'}), (erlang:get({RequestNode, '$class'})):getChildNodes(RequestNode)),
+                CategoryNode = 'DomSearchHelper':getNode(erlang:get({CategoryData, 'NAME'}), (erlang:get({ParentCategoryNode, '$class'})):getChildNodes(ParentCategoryNode)),
+                erlang:put({This, categoryInterface}, (fun(Target_N68305) -> (erlang:get({Target_N68305, '$class'})):getRootInstanceFromNode(Target_N68305, CategoryNode) end)('StoreCategoryFactory':new(erlang:get({This, transformInfoInterface})))),
+                erlang:put({This, categoryInterface}, (fun(Target_N68383) -> (erlang:get({Target_N68383, '$class'})):get(Target_N68383, erlang:get({This, categoryInterface})) end)(erlang:get({This, categoryLoaderInterface}))),
+                case (fun(Target_N68425) -> (erlang:get({Target_N68425, '$class'})):contains(Target_N68425, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, categoryInterface}), '$class'})):log(get({This, categoryInterface})),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Loaded Parent Category", This, "getXmlData()");
+                    (fun(Target_N68484) -> (erlang:get({Target_N68484, '$class'})):log(Target_N68484) end)(erlang:get({This, categoryInterface})),
+                    (fun(Target_N68507) -> (erlang:get({Target_N68507, '$class'})):putF(Target_N68507, "Loaded Parent Category", This, "getXmlData()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                ChildCategoryNode = 'DomSearchHelper':getNodeNoThrow(get({CategoryData, 'NAME'}), (get({RequestNode, '$class'})):getChildNodes(RequestNode)),
+                ChildCategoryNode = 'DomSearchHelper':getNodeNoThrow(erlang:get({CategoryData, 'NAME'}), (erlang:get({RequestNode, '$class'})):getChildNodes(RequestNode)),
                 case (ChildCategoryNode =/= undefined) of
                     true ->
-                    case (fun(Target_N68687) -> (get({Target_N68687, '$class'})):contains(Target_N68687, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    case (fun(Target_N68687) -> (erlang:get({Target_N68687, '$class'})):contains(Target_N68687, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Loading Child Category", This, "getXmlData()");
+                        (fun(Target_N68746) -> (erlang:get({Target_N68746, '$class'})):putF(Target_N68746, "Loading Child Category", This, "getXmlData()") end)(erlang:get({This, logUtil}));
                         false -> ok
                     end,
-                    put({This, childCategoryInterface}, (fun(Target_N68804) -> (get({Target_N68804, '$class'})):getInstance(Target_N68804, ChildCategoryNode) end)('StoreCategoryFactory':new(get({This, transformInfoInterface})))),
-                    case (fun(Target_N68863) -> (get({Target_N68863, '$class'})):contains(Target_N68863, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    erlang:put({This, childCategoryInterface}, (fun(Target_N68804) -> (erlang:get({Target_N68804, '$class'})):getInstance(Target_N68804, ChildCategoryNode) end)('StoreCategoryFactory':new(erlang:get({This, transformInfoInterface})))),
+                    case (fun(Target_N68863) -> (erlang:get({Target_N68863, '$class'})):contains(Target_N68863, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPER'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, childCategoryInterface}), '$class'})):log(get({This, childCategoryInterface})),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Loaded Child Category", This, "getXmlData()");
+                        (fun(Target_N68922) -> (erlang:get({Target_N68922, '$class'})):log(Target_N68922) end)(erlang:get({This, childCategoryInterface})),
+                        (fun(Target_N68945) -> (erlang:get({Target_N68945, '$class'})):putF(Target_N68945, "Loaded Child Category", This, "getXmlData()") end)(erlang:get({This, logUtil}));
                         false -> ok
                     end;
                     false ->
-                    put({This, childCategoryInterface}, get({This, categoryInterface}))
+                    erlang:put({This, childCategoryInterface}, erlang:get({This, categoryInterface}))
                 end;
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N69007) -> (get({Target_N69007, '$class'})):contains(Target_N69007, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69007) -> (erlang:get({Target_N69007, '$class'})):contains(Target_N69007, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getXmlData()", E);
+                (fun(Target_N69066) -> (erlang:get({Target_N69066, '$class'})):put(Target_N69066, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getXmlData()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end.
 
 % throws Exception
 setCategoryLoader(This, RequestNode) ->
-        StoreNameNode = 'DomSearchHelper':getNode(get({'StoreFrontData':getInstance(), 'NAME'}), (get({RequestNode, '$class'})):getChildNodes(RequestNode)),
+        StoreNameNode = 'DomSearchHelper':getNode(erlang:get({'StoreFrontData':getInstance(), 'NAME'}), (erlang:get({RequestNode, '$class'})):getChildNodes(RequestNode)),
         case (StoreNameNode =/= undefined) of
             true ->
             StoreName = 'DomNodeHelper':getTextNodeValue(StoreNameNode),
             case (StoreName =/= undefined) of
                 true ->
                 StoreFrontInterface = 'StoreFrontFactory':getInstance(StoreName),
-                put({This, transformInfoInterface}, 'TransformInfoBasic':new(StoreFrontInterface, get({This, hashMap}), get({This, pageContext}))),
-                case (get({This, transformInfoInterface}) =:= undefined) of
+                erlang:put({This, transformInfoInterface}, 'TransformInfoBasic':new(StoreFrontInterface, erlang:get({This, hashMap}), erlang:get({This, pageContext}))),
+                case (erlang:get({This, transformInfoInterface}) =:= undefined) of
                     true ->
                     erlang:error({'Exception', "TransformInfo null"});
                     false -> ok
                 end,
-                StoreCategoryFactory = 'StoreCategoryFactory':new(get({This, transformInfoInterface})),
-                put({This, categoryLoaderInterface}, 'CategoryLoaderFactory':getInstance(StoreCategoryFactory));
+                StoreCategoryFactory = 'StoreCategoryFactory':new(erlang:get({This, transformInfoInterface})),
+                erlang:put({This, categoryLoaderInterface}, 'CategoryLoaderFactory':getInstance(StoreCategoryFactory));
                 false ->
                 erlang:error({'Exception', allbinary_java:string_concat(["Store Name Error: ", StoreName])})
             end;
@@ -185,23 +185,23 @@ insert(This) ->
         try
         try
             Success = "Successfully Added the following to the Category table",
-            case (fun(Target_N69793) -> (get({Target_N69793, '$class'})):contains(Target_N69793, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69793) -> (erlang:get({Target_N69793, '$class'})):contains(Target_N69793, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "inserting", This, "insert()");
+                (fun(Target_N69852) -> (erlang:get({Target_N69852, '$class'})):putF(Target_N69852, "inserting", This, "insert()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            (get({get({This, categoryLoaderInterface}), '$class'})):insert(get({This, categoryLoaderInterface}), get({This, categoryInterface}), get({This, childCategoryInterface})),
-            case (fun(Target_N69940) -> (get({Target_N69940, '$class'})):contains(Target_N69940, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (fun(Target_N69892) -> (erlang:get({Target_N69892, '$class'})):insert(Target_N69892, erlang:get({This, categoryInterface}), erlang:get({This, childCategoryInterface})) end)(erlang:get({This, categoryLoaderInterface})),
+            case (fun(Target_N69940) -> (erlang:get({Target_N69940, '$class'})):contains(Target_N69940, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert()");
+                (fun(Target_N69999) -> (erlang:get({Target_N69999, '$class'})):putF(Target_N69999, Success, This, "insert()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to add item to Category",
-            case (fun(Target_N70098) -> (get({Target_N70098, '$class'})):contains(Target_N70098, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70098) -> (erlang:get({Target_N70098, '$class'})):contains(Target_N70098, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "insert()", E);
+                (fun(Target_N70157) -> (erlang:get({Target_N70157, '$class'})):put(Target_N70157, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "insert()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -211,36 +211,36 @@ insert(This) ->
 delete(This) ->
         try
         try
-            Success = allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Successfully Removed ", get({'CategoryData':getInstance(), 'NAME'})]), "="]), (get({get({This, childCategoryInterface}), '$class'})):getPath(get({This, childCategoryInterface}))]),
-            case (fun(Target_N70389) -> (get({Target_N70389, '$class'})):contains(Target_N70389, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Success = allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Successfully Removed ", erlang:get({'CategoryData':getInstance(), 'NAME'})]), "="]), (fun(Target_N70350) -> (erlang:get({Target_N70350, '$class'})):getPath(Target_N70350) end)(erlang:get({This, childCategoryInterface}))]),
+            case (fun(Target_N70389) -> (erlang:get({Target_N70389, '$class'})):contains(Target_N70389, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Deleting", This, "delete()");
+                (fun(Target_N70448) -> (erlang:get({Target_N70448, '$class'})):putF(Target_N70448, "Deleting", This, "delete()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            (get({get({This, categoryLoaderInterface}), '$class'})):delete(get({This, categoryLoaderInterface}), get({This, categoryInterface}), get({This, childCategoryInterface})),
-            case (fun(Target_N70536) -> (get({Target_N70536, '$class'})):contains(Target_N70536, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (fun(Target_N70488) -> (erlang:get({Target_N70488, '$class'})):delete(Target_N70488, erlang:get({This, categoryInterface}), erlang:get({This, childCategoryInterface})) end)(erlang:get({This, categoryLoaderInterface})),
+            case (fun(Target_N70536) -> (erlang:get({Target_N70536, '$class'})):contains(Target_N70536, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
+                (fun(Target_N70595) -> (erlang:get({Target_N70595, '$class'})):putF(Target_N70595, Success, This, "delete()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             try
-                put({local, error}, allbinary_java:string_concat(["Failed to remove category: ", (get({get({This, childCategoryInterface}), '$class'})):getPath(get({This, childCategoryInterface}))])),
-                case (fun(Target_N70726) -> (get({Target_N70726, '$class'})):contains(Target_N70726, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                erlang:put({local, ?MODULE, 'N70277', error}, allbinary_java:string_concat(["Failed to remove category: ", (fun(Target_N70687) -> (erlang:get({Target_N70687, '$class'})):getPath(Target_N70687) end)(erlang:get({This, childCategoryInterface}))])),
+                case (fun(Target_N70726) -> (erlang:get({Target_N70726, '$class'})):contains(Target_N70726, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
+                    (fun(Target_N70785) -> (erlang:get({Target_N70785, '$class'})):put(Target_N70785, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                throw({'$return', get({local, error})})
+                throw({'$return', erlang:get({local, ?MODULE, 'N70277', error})})
             catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-                put({local, error}, "Failed to remove category and show the path of the failed category"),
-                case (fun(Target_N70903) -> (get({Target_N70903, '$class'})):contains(Target_N70903, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                erlang:put({local, ?MODULE, 'N70277', error}, "Failed to remove category and show the path of the failed category"),
+                case (fun(Target_N70903) -> (erlang:get({Target_N70903, '$class'})):contains(Target_N70903, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E2);
+                    (fun(Target_N70962) -> (erlang:get({Target_N70962, '$class'})):put(Target_N70962, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E2) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                throw({'$return', get({local, error})})
+                throw({'$return', erlang:get({local, ?MODULE, 'N70277', error})})
             end
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -248,19 +248,19 @@ delete(This) ->
 viewCategory(This) ->
         try
         try
-            Document = (fun(Target_N71127) -> (get({Target_N71127, '$class'})):toXmlDoc(Target_N71127) end)('CategoryComponent':new(get({This, childCategoryInterface}))),
+            Document = (fun(Target_N71127) -> (erlang:get({Target_N71127, '$class'})):toXmlDoc(Target_N71127) end)('CategoryComponent':new(erlang:get({This, childCategoryInterface}))),
             XmlString = 'XmlDocumentHelper':toString(Document),
-            case (fun(Target_N71234) -> (get({Target_N71234, '$class'})):contains(Target_N71234, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N71234) -> (erlang:get({Target_N71234, '$class'})):contains(Target_N71234, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), XmlString, This, "viewCategory()");
+                (fun(Target_N71293) -> (erlang:get({Target_N71293, '$class'})):putF(Target_N71293, XmlString, This, "viewCategory()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', XmlString})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to get Category",
-            case (fun(Target_N71392) -> (get({Target_N71392, '$class'})):contains(Target_N71392, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N71392) -> (erlang:get({Target_N71392, '$class'})):contains(Target_N71392, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "viewCategory()", E);
+                (fun(Target_N71451) -> (erlang:get({Target_N71451, '$class'})):put(Target_N71451, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "viewCategory()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -270,18 +270,18 @@ viewCategory(This) ->
 viewCategories(This) ->
         try
         try
-            Success = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-            case (fun(Target_N71637) -> (get({Target_N71637, '$class'})):contains(Target_N71637, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Success = erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
+            case (fun(Target_N71637) -> (erlang:get({Target_N71637, '$class'})):contains(Target_N71637, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "viewCategories()");
+                (fun(Target_N71696) -> (erlang:get({Target_N71696, '$class'})):putF(Target_N71696, Success, This, "viewCategories()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to view Categories table",
-            case (fun(Target_N71799) -> (get({Target_N71799, '$class'})):contains(Target_N71799, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N71799) -> (erlang:get({Target_N71799, '$class'})):contains(Target_N71799, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "viewCategories()", E);
+                (fun(Target_N71858) -> (erlang:get({Target_N71858, '$class'})):put(Target_N71858, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "viewCategories()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -292,17 +292,17 @@ update(This) ->
         try
         try
             Success = "New Item Successfully added",
-            case (fun(Target_N72028) -> (get({Target_N72028, '$class'})):contains(Target_N72028, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N72028) -> (erlang:get({Target_N72028, '$class'})):contains(Target_N72028, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "update()");
+                (fun(Target_N72087) -> (erlang:get({Target_N72087, '$class'})):putF(Target_N72087, Success, This, "update()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to add Item",
-            case (fun(Target_N72186) -> (get({Target_N72186, '$class'})):contains(Target_N72186, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N72186) -> (erlang:get({Target_N72186, '$class'})):contains(Target_N72186, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
+                (fun(Target_N72245) -> (erlang:get({Target_N72245, '$class'})):put(Target_N72245, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})

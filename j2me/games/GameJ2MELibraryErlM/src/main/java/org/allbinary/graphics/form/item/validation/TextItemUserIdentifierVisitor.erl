@@ -28,14 +28,14 @@
     apply('Visitor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,25 +51,25 @@ visit(This, AnyType) ->
             true ->
             CharValue = lists:nth((0) + 1, Value),
             StringValidationUtil = 'StringValidationUtil':getInstance(),
-            case (get({StringValidationUtil, '$class'})):isNumber(StringValidationUtil, Value) of
+            case (erlang:get({StringValidationUtil, '$class'})):isNumber(StringValidationUtil, Value) of
                 true ->
-                throw({'$return', get({'BooleanFactory':getInstance(), 'TRUE'})});
+                throw({'$return', erlang:get({'BooleanFactory':getInstance(), 'TRUE'})});
                 false ->
-                case (get({This, '$class'})):isLetter(This, CharValue) of
+                case (erlang:get({This, '$class'})):isLetter(This, CharValue) of
                 true ->
-                throw({'$return', get({'BooleanFactory':getInstance(), 'TRUE'})});
+                throw({'$return', erlang:get({'BooleanFactory':getInstance(), 'TRUE'})});
                 false ->
                 try
-                    (fun(Target_N66156) -> (get({Target_N66156, '$class'})):fireError(Target_N66156, "Only Letters & Numbers Allowed") end)('TextNotificationUtil':getInstance())
+                    (fun(Target_N66156) -> (erlang:get({Target_N66156, '$class'})):fireError(Target_N66156, "Only Letters & Numbers Allowed") end)('TextNotificationUtil':getInstance())
                 catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                     CommonStrings = 'CommonStrings':getInstance(),
-                    (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'VISIT'}), E)
+                    (fun(Target_N66258) -> (erlang:get({Target_N66258, '$class'})):put(Target_N66258, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'VISIT'}), E) end)(erlang:get({This, logUtil}))
                 end,
-                throw({'$return', get({'BooleanFactory':getInstance(), 'FALSE'})})
+                throw({'$return', erlang:get({'BooleanFactory':getInstance(), 'FALSE'})})
             end
             end;
             false ->
-            throw({'$return', get({'BooleanFactory':getInstance(), 'FALSE'})})
+            throw({'$return', erlang:get({'BooleanFactory':getInstance(), 'FALSE'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

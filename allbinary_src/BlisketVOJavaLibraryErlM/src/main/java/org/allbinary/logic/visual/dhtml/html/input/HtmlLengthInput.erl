@@ -22,8 +22,8 @@
     apply('HtmlValueInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'MAXLENGTH'}, "MAXLENGTH"),
-    put({This, 'SIZE'}, "SIZE"),
+    erlang:put({This, 'MAXLENGTH'}, "MAXLENGTH"),
+    erlang:put({This, 'SIZE'}, "SIZE"),
     allbinary_java:init_field(This, length, undefined),
     allbinary_java:init_field(This, size, undefined),
     ok.
@@ -32,7 +32,7 @@ init_fields(This) ->
 new(Before, Type, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Type) orelse Type =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Before, Type, Name, Value, After),
     This.
 
@@ -41,10 +41,10 @@ new(Before, Type, Name, Value, After) when (is_list(Before) orelse Before =:= un
         init_fields(This).
 
 setMaxLength(This, Length) ->
-        put({This, length}, allbinary_java:to_string(Length)),
-        (get({This, '$class'})):addAttribute(This, get({This, 'MAXLENGTH'}), get({This, length})).
+        erlang:put({This, length}, allbinary_java:to_string(Length)),
+        (erlang:get({This, '$class'})):addAttribute(This, erlang:get({This, 'MAXLENGTH'}), erlang:get({This, length})).
 
 setSize(This, Size) ->
-        put({This, size}, allbinary_java:to_string(Size)),
-        (get({This, '$class'})):addAttribute(This, get({This, 'MAXLENGTH'}), get({This, size})).
+        erlang:put({This, size}, allbinary_java:to_string(Size)),
+        (erlang:get({This, '$class'})):addAttribute(This, erlang:get({This, 'MAXLENGTH'}), erlang:get({This, size})).
 

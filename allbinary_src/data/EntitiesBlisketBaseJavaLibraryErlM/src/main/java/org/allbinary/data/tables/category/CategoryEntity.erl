@@ -37,51 +37,51 @@
     apply('AbSqlBean', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tableName}, "categories"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, tableName}, "categories"),
     ok.
 
 
 new(CategoryFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryFactoryInterface),
     This.
 
 '$init'(This, CategoryFactoryInterface) ->
         'AbSqlBean':'$init'(This, 'InventoryDbInitInfo':new()),
         init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+        (erlang:get({This, '$class'})):setTableName(This, erlang:get({This, tableName})).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
         'AbSqlBean':'$init'(This, 'InventoryDbInitInfo':new()),
         init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+        (erlang:get({This, '$class'})):setTableName(This, erlang:get({This, tableName})).
 
 insert(This, Category) ->
         try
-            CategoryVector = (get({Category, '$class'})):toVector(Category),
+            CategoryVector = (erlang:get({Category, '$class'})):toVector(Category),
             Values = 'BasicArrayListD':new(),
-            (get({Values, '$class'})):add(Values, (get({CategoryVector, '$class'})):get(CategoryVector, 0)),
-            (get({Values, '$class'})):add(Values, (get({CategoryVector, '$class'})):get(CategoryVector, 1)),
+            (erlang:get({Values, '$class'})):add(Values, (erlang:get({CategoryVector, '$class'})):get(CategoryVector, 0)),
+            (erlang:get({Values, '$class'})):add(Values, (erlang:get({CategoryVector, '$class'})):get(CategoryVector, 1)),
             'AbSqlBean':insert(This, Values),
-            case (fun(Target_N66497) -> (get({Target_N66497, '$class'})):contains(Target_N66497, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66497) -> (erlang:get({Target_N66497, '$class'})):contains(Target_N66497, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')));
+                (fun(Target_N66556) -> (erlang:get({Target_N66556, '$class'})):putF(Target_N66556, erlang:get({erlang:get({This, commonStrings}), 'SUCCESS'}), This, erlang:get(allbinary_java:static_key('AbSqlBean', 'INSERT'))) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66627) -> (get({Target_N66627, '$class'})):contains(Target_N66627, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66627) -> (erlang:get({Target_N66627, '$class'})):contains(Target_N66627, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E);
+                (fun(Target_N66686) -> (erlang:get({Target_N66686, '$class'})):put(Target_N66686, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, erlang:get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end
@@ -90,20 +90,20 @@ insert(This, Category) ->
 
 insert__LCategory_2(This, Category) ->
         try
-            CategoryVector = (get({Category, '$class'})):toVector(Category),
+            CategoryVector = (erlang:get({Category, '$class'})):toVector(Category),
             Values = 'BasicArrayListD':new(),
-            (get({Values, '$class'})):add(Values, (get({CategoryVector, '$class'})):get(CategoryVector, 0)),
-            (get({Values, '$class'})):add(Values, (get({CategoryVector, '$class'})):get(CategoryVector, 1)),
+            (erlang:get({Values, '$class'})):add(Values, (erlang:get({CategoryVector, '$class'})):get(CategoryVector, 0)),
+            (erlang:get({Values, '$class'})):add(Values, (erlang:get({CategoryVector, '$class'})):get(CategoryVector, 1)),
             'AbSqlBean':insert(This, Values),
-            case (fun(Target_N66497) -> (get({Target_N66497, '$class'})):contains(Target_N66497, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66497) -> (erlang:get({Target_N66497, '$class'})):contains(Target_N66497, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')));
+                (fun(Target_N66556) -> (erlang:get({Target_N66556, '$class'})):putF(Target_N66556, erlang:get({erlang:get({This, commonStrings}), 'SUCCESS'}), This, erlang:get(allbinary_java:static_key('AbSqlBean', 'INSERT'))) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66627) -> (get({Target_N66627, '$class'})):contains(Target_N66627, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66627) -> (erlang:get({Target_N66627, '$class'})):contains(Target_N66627, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E);
+                (fun(Target_N66686) -> (erlang:get({Target_N66686, '$class'})):put(Target_N66686, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, erlang:get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end.
@@ -113,16 +113,16 @@ insert__LBasicArrayList_2(This, Values) ->
 
 delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         try
-            'AbSqlBean':deleteWhere(This, get({'CategoryData':getInstance(), 'NAME'}), Value),
-            case (fun(Target_N66882) -> (get({Target_N66882, '$class'})):contains(Target_N66882, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            'AbSqlBean':deleteWhere(This, erlang:get({'CategoryData':getInstance(), 'NAME'}), Value),
+            case (fun(Target_N66882) -> (erlang:get({Target_N66882, '$class'})):contains(Target_N66882, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}));
+                (fun(Target_N66941) -> (erlang:get({Target_N66941, '$class'})):putF(Target_N66941, erlang:get({erlang:get({This, commonStrings}), 'SUCCESS'}), This, erlang:get({erlang:get({This, commonStrings}), delete})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67023) -> (get({Target_N67023, '$class'})):contains(Target_N67023, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67023) -> (erlang:get({Target_N67023, '$class'})):contains(Target_N67023, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
+                (fun(Target_N67082) -> (erlang:get({Target_N67082, '$class'})):put(Target_N67082, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, erlang:get({erlang:get({This, commonStrings}), delete}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end;
@@ -131,23 +131,23 @@ delete(This, Argument1) ->
 
 createTableStatement(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, tableName})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'START'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CategoryData':getInstance(), 'NAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CategoryData':getInstance(), 'LEVEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'PRIMARY_KEY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CategoryData':getInstance(), 'NAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'END'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'CREATE_TABLE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, tableName})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'START'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CategoryData':getInstance(), 'NAME'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CategoryData':getInstance(), 'LEVEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'PRIMARY_KEY'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CategoryData':getInstance(), 'NAME'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'END'})),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 createTable(This) ->
-        'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
+        'AbSqlBean':createTable(This, (erlang:get({This, '$class'})):createTableStatement(This)).
 
 update(This, UpdatedValues) ->
-        'AbSqlBean':updateWhere(This, get({'CategoryData':getInstance(), 'NAME'}), (get({UpdatedValues, '$class'})):get(UpdatedValues, get({'CategoryData':getInstance(), 'NAME'})), UpdatedValues).
+        'AbSqlBean':updateWhere(This, erlang:get({'CategoryData':getInstance(), 'NAME'}), (erlang:get({UpdatedValues, '$class'})):get(UpdatedValues, erlang:get({'CategoryData':getInstance(), 'NAME'})), UpdatedValues).
 
 dropTable(This) ->
         'AbSqlBean':dropTable(This).

@@ -26,9 +26,9 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, string}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, string}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     allbinary_java:init_field(This, seconds, undefined),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'BLACK'})),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'BLACK'})),
     allbinary_java:init_field(This, removeable, undefined),
     ok.
 
@@ -36,35 +36,35 @@ init_fields(This) ->
 new(AnyType, String, Seconds, BasicColor, Permanent) when (is_list(String) orelse String =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, String, Seconds, BasicColor, Permanent),
     This.
 
 '$init'(This, AnyType, String, Seconds, BasicColor, Permanent) when (is_list(String) orelse String =:= undefined) ->
         'AllBinaryEventObject':'$init'(This, AnyType),
         init_fields(This),
-        (get({This, '$class'})):setString(This, String),
-        put({This, seconds}, Seconds),
-        (get({This, '$class'})):setBasicColorP(This, BasicColor),
-        put({This, removeable}, Permanent).
+        (erlang:get({This, '$class'})):setString(This, String),
+        erlang:put({This, seconds}, Seconds),
+        (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor),
+        erlang:put({This, removeable}, Permanent).
 
 getString(This) ->
-        get({This, string}).
+        erlang:get({This, string}).
 
 getSeconds(This) ->
-        get({This, seconds}).
+        erlang:get({This, seconds}).
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 
 getPermanent(This) ->
-        get({This, removeable}).
+        erlang:get({This, removeable}).
 
 setString(This, String) when (is_list(String) orelse String =:= undefined) ->
-        put({This, string}, String);
+        erlang:put({This, string}, String);
 setString(This, Argument1) ->
     'AllBinaryEventObject':setString(This, Argument1).
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor).
+        erlang:put({This, basicColor}, BasicColor).
 

@@ -47,8 +47,8 @@
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, customizersVector, undefined),
     ok.
 
@@ -56,41 +56,41 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, customizersVector}, (fun(Target_N66596) -> (get({Target_N66596, '$class'})):getNames(Target_N66596, (fun(Target_N66621) -> (get({Target_N66621, '$class'})):getStoreName(Target_N66621) end)((get({This, '$class'})):getWeblisketSession(This))) end)('TransformInfoEntityBuilder':getInstance())).
+        erlang:put({This, customizersVector}, (fun(Target_N66596) -> (erlang:get({Target_N66596, '$class'})):getNames(Target_N66596, (fun(Target_N66621) -> (erlang:get({Target_N66621, '$class'})):getStoreName(Target_N66621) end)((erlang:get({This, '$class'})):getWeblisketSession(This))) end)('TransformInfoEntityBuilder':getInstance())).
 
 toXmlNode(This, Document) ->
         try
         try
-            Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('TransformTemplateCustomizersData', 'NAME'))),
+            Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('TransformTemplateCustomizersData', 'NAME'))),
             UnsortedCustomizerViewVector = 'BasicArrayListD':new(),
-            Size = (get({get({This, customizersVector}), '$class'})):size(get({This, customizersVector})),
+            Size = (fun(Target_N66842) -> (erlang:get({Target_N66842, '$class'})):size(Target_N66842) end)(erlang:get({This, customizersVector})),
             lists:foreach(fun(Index) ->
-                put({local, viewName}, (get({get({This, customizersVector}), '$class'})):get(get({This, customizersVector}), Index)),
-                case ((((allbinary_java:index_of(get({local, viewName}), get(allbinary_java:static_key('CustomizerTransformInfoData', 'NAME'))) > 0) andalso (allbinary_java:index_of(get({local, viewName}), get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) > 0)) andalso (allbinary_java:index_of(get({local, viewName}), get({'BodyData':getInstance(), 'VIEWNAMEKEY'})) > 0)) andalso (allbinary_java:index_of(get({local, viewName}), get({'TitleData':getInstance(), 'VIEWNAMEKEY'})) > 0)) of
+                erlang:put({local, ?MODULE, 'N66693', viewName}, (fun(Target_N66902) -> (erlang:get({Target_N66902, '$class'})):get(Target_N66902, Index) end)(erlang:get({This, customizersVector}))),
+                case ((((allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66693', viewName}), erlang:get(allbinary_java:static_key('CustomizerTransformInfoData', 'NAME'))) > 0) andalso (allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66693', viewName}), erlang:get(allbinary_java:static_key('GLOBALS2', 'EDIT'))) > 0)) andalso (allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66693', viewName}), erlang:get({'BodyData':getInstance(), 'VIEWNAMEKEY'})) > 0)) andalso (allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66693', viewName}), erlang:get({'TitleData':getInstance(), 'VIEWNAMEKEY'})) > 0)) of
                     true ->
-                    (get({UnsortedCustomizerViewVector, '$class'})):add(UnsortedCustomizerViewVector, get({local, viewName}));
+                    (erlang:get({UnsortedCustomizerViewVector, '$class'})):add(UnsortedCustomizerViewVector, erlang:get({local, ?MODULE, 'N66693', viewName}));
                     false -> ok
                 end
             end, lists:seq(0, Size - 1)),
-            ObjectArray = (get({UnsortedCustomizerViewVector, '$class'})):toArray(UnsortedCustomizerViewVector),
+            ObjectArray = (erlang:get({UnsortedCustomizerViewVector, '$class'})):toArray(UnsortedCustomizerViewVector),
             'Arrays':sort(ObjectArray, 'StringComparator':new()),
             lists:foreach(fun(Index) ->
-                put({local, viewName}, array:get(Index, ObjectArray)),
-                ViewNameNode = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('TransformTemplateCustomizerData', 'NAME')), get({local, viewName}), (fun(Target_N67536) -> (get({Target_N67536, '$class'})):getPageNameHack(Target_N67536, get({local, viewName}), (fun(Target_N67569) -> (get({Target_N67569, '$class'})):getStoreName(Target_N67569) end)((get({This, '$class'})):getWeblisketSession(This))) end)('TransformTemplateCustomizerUtil':getInstance())),
-                (get({Node, '$class'})):appendChild(Node, ViewNameNode)
+                erlang:put({local, ?MODULE, 'N66693', viewName}, array:get(Index, ObjectArray)),
+                ViewNameNode = 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('TransformTemplateCustomizerData', 'NAME')), erlang:get({local, ?MODULE, 'N66693', viewName}), (fun(Target_N67536) -> (erlang:get({Target_N67536, '$class'})):getPageNameHack(Target_N67536, erlang:get({local, ?MODULE, 'N66693', viewName}), (fun(Target_N67569) -> (erlang:get({Target_N67569, '$class'})):getStoreName(Target_N67569) end)((erlang:get({This, '$class'})):getWeblisketSession(This))) end)('TransformTemplateCustomizerUtil':getInstance())),
+                (erlang:get({Node, '$class'})):appendChild(Node, ViewNameNode)
             end, lists:seq(0, array:size(ObjectArray) - 1)),
             throw({'$return', Node})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67744) -> (get({Target_N67744, '$class'})):contains(Target_N67744, get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67744) -> (erlang:get({Target_N67744, '$class'})):contains(Target_N67744, erlang:get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
+                (fun(Target_N67803) -> (erlang:get({Target_N67803, '$class'})):put(Target_N67803, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})
@@ -98,18 +98,18 @@ toXmlNode(This, Document) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, This).
+        (erlang:get({This, '$class'})):addDomNodeInterface(This, This).
 
 % throws Exception
 view(This) ->
         try
         try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
+            (erlang:get({This, '$class'})):addDomNodeInterfaces(This),
             throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68060) -> (get({Target_N68060, '$class'})):contains(Target_N68060, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68060) -> (erlang:get({Target_N68060, '$class'})):contains(Target_N68060, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N68119) -> (erlang:get({Target_N68119, '$class'})):put(Target_N68119, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

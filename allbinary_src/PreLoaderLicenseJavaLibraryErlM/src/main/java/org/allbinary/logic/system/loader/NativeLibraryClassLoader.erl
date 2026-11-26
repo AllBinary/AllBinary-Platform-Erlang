@@ -22,14 +22,14 @@
     apply('ClassLoader', Function, Arguments).
 
 init_fields(This) ->
-    put({This, message}, "This Class Loader Does Not Load Classes - Only For Loading and Unloading of Native Libraries"),
+    erlang:put({This, message}, "This Class Loader Does Not Load Classes - Only For Loading and Unloading of Native Libraries"),
     ok.
 
 
 new(Parent) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Parent),
     This.
 

@@ -6,17 +6,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ThreadObjectUtil':new()),
+    erlang:put({?MODULE, instance}, 'ThreadObjectUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NULL_PRIORITY_RUNNABLE'}, 'NullPriorityRunnable':new()),
+    erlang:put({This, 'NULL_PRIORITY_RUNNABLE'}, 'NullPriorityRunnable':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -25,7 +25,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ThreadObjectUtil', instance)).
+        erlang:get(allbinary_java:static_key('ThreadObjectUtil', instance)).
 
 notifyObject(This, AnyType) ->
         ok.
@@ -39,5 +39,5 @@ waitObjectFor(This, AnyType, Delay) when is_integer(Delay) ->
         ok.
 
 processThread(This, Runnable) ->
-        (get({Runnable, '$class'})):run(Runnable).
+        (erlang:get({Runnable, '$class'})):run(Runnable).
 

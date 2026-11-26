@@ -34,28 +34,28 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        Server = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('EmailServerConfigurationData', 'SERVER')), ChildNodeList),
-        AccountName = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('EmailServerConfigurationData', 'ACCOUNT')), ChildNodeList),
-        Password = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('EmailServerConfigurationData', 'PASSWORD')), ChildNodeList),
-        put({This, emailServerConfigurationInterface}, 'EmailServerConfiguration':new(AccountName, Password, Server))
+        ChildNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
+        Server = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('EmailServerConfigurationData', 'SERVER')), ChildNodeList),
+        AccountName = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('EmailServerConfigurationData', 'ACCOUNT')), ChildNodeList),
+        Password = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('EmailServerConfigurationData', 'PASSWORD')), ChildNodeList),
+        erlang:put({This, emailServerConfigurationInterface}, 'EmailServerConfiguration':new(AccountName, Password, Server))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 getEmailConfigurationInterface(This) ->
-        get({This, emailServerConfigurationInterface}).
+        erlang:get({This, emailServerConfigurationInterface}).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        EmailConfigurationMapping = 'EmailServerConfigurationMapping':new(get({This, emailServerConfigurationInterface})),
-        HashMap = (get({EmailConfigurationMapping, '$class'})):toHashMap(EmailConfigurationMapping),
-        Node = 'ModDomHelper':createNodeWithValueNodes(Document, get(allbinary_java:static_key('EmailServerConfigurationData', 'NAME')), HashMap),
+        EmailConfigurationMapping = 'EmailServerConfigurationMapping':new(erlang:get({This, emailServerConfigurationInterface})),
+        HashMap = (erlang:get({EmailConfigurationMapping, '$class'})):toHashMap(EmailConfigurationMapping),
+        Node = 'ModDomHelper':createNodeWithValueNodes(Document, erlang:get(allbinary_java:static_key('EmailServerConfigurationData', 'NAME')), HashMap),
         Node.
 

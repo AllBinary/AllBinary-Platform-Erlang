@@ -24,7 +24,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -34,9 +34,9 @@ new() ->
 
 getInfo() ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Memory: Free: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((fun(Target_N65706) -> (get({Target_N65706, '$class'})):freeMemory(Target_N65706) end)('Runtime':getRuntime()))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Total: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((fun(Target_N65784) -> (get({Target_N65784, '$class'})):totalMemory(Target_N65784) end)('Runtime':getRuntime()))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Memory: Free: "),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((fun(Target_N65706) -> (erlang:get({Target_N65706, '$class'})):freeMemory(Target_N65706) end)('Runtime':getRuntime()))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Total: "),
+        (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((fun(Target_N65784) -> (erlang:get({Target_N65784, '$class'})):totalMemory(Target_N65784) end)('Runtime':getRuntime()))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -30,21 +30,21 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'PressGameKeyEventHandler':new()),
+    erlang:put({?MODULE, instance}, 'PressGameKeyEventHandler':new()),
     ok.
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PressGameKeyEventHandler', instance)).
+        erlang:get(allbinary_java:static_key('PressGameKeyEventHandler', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,29 +54,29 @@ new() ->
         ok.
 
 addListener(This, PlayerGameInput) ->
-        case (not (get({get({This, list}), '$class'})):contains(get({This, list}), PlayerGameInput)) of
+        case (not (fun(Target_N66042) -> (erlang:get({Target_N66042, '$class'})):contains(Target_N66042, PlayerGameInput) end)(erlang:get({This, list}))) of
             true ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), PlayerGameInput);
+            (fun(Target_N66081) -> (erlang:get({Target_N66081, '$class'})):add(Target_N66081, PlayerGameInput) end)(erlang:get({This, list}));
             false -> ok
         end.
 
 removeAllListeners(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})),
+        (fun(Target_N66163) -> (erlang:get({Target_N66163, '$class'})):clear(Target_N66163) end)(erlang:get({This, list})),
         'BasicEventHandler':removeAllListeners(This).
 
 removeListener(This, EventListenerInterface) ->
-        (get({get({This, list}), '$class'})):remove(get({This, list}), EventListenerInterface),
+        (fun(Target_N66237) -> (erlang:get({Target_N66237, '$class'})):remove(Target_N66237, EventListenerInterface) end)(erlang:get({This, list})),
         'BasicEventHandler':removeListener(This, EventListenerInterface).
 
 % throws Exception
 fireEvent(This, EventObject) ->
-        put({local, index}, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
+        erlang:put({local, ?MODULE, 'N66342', index}, (fun(Target_N66631) -> (erlang:get({Target_N66631, '$class'})):size(Target_N66631) end)(erlang:get({This, list}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66342', index}, erlang:get({local, ?MODULE, 'N66342', index}) - 1), erlang:get({local, ?MODULE, 'N66342', index}) end >= 0) of true ->
             try
-                PlayerGameInput = array:get(get({local, index}), get({get({This, list}), objectArray})),
-                (get({PlayerGameInput, '$class'})):onPressGameKeyEvent(PlayerGameInput, EventObject)
+                PlayerGameInput = array:get(erlang:get({local, ?MODULE, 'N66342', index}), erlang:get({erlang:get({This, list}), objectArray})),
+                (erlang:get({PlayerGameInput, '$class'})):onPressGameKeyEvent(PlayerGameInput, EventObject)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E)
+                (fun(Target_N66498) -> (erlang:get({Target_N66498, '$class'})):put(Target_N66498, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
             end,
             Loop();
         false -> ok end end)(),
@@ -85,5 +85,5 @@ fireEvent(This, EventObject) ->
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         PressGameKeyEventListenerInterface = (EventListenerInterface),
-        (get({PressGameKeyEventListenerInterface, '$class'})):onPressGameKeyEvent(PressGameKeyEventListenerInterface, EventObject).
+        (erlang:get({PressGameKeyEventListenerInterface, '$class'})):onPressGameKeyEvent(PressGameKeyEventListenerInterface, EventObject).
 

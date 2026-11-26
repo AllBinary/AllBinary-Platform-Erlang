@@ -26,17 +26,17 @@
 -allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, commonPhoneStrings}, 'CommonPhoneStrings':getInstance()),
-    put({This, 'HEXRADIX'}, 16),
-    put({This, 'MAX'}, 255),
-    put({This, delta}, 20),
+    erlang:put({This, commonPhoneStrings}, 'CommonPhoneStrings':getInstance()),
+    erlang:put({This, 'HEXRADIX'}, 16),
+    erlang:put({This, 'MAX'}, 255),
+    erlang:put({This, delta}, 20),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,84 +47,84 @@ new() ->
 % throws Exception
 getColorNode(This, Document, RedIndex, GreenIndex, BlueIndex) when is_integer(RedIndex), is_integer(GreenIndex), is_integer(BlueIndex) ->
         HexColorStringBuffer = 'StringMaker':new(),
-        case (RedIndex < get({This, 'HEXRADIX'})) of
+        case (RedIndex < erlang:get({This, 'HEXRADIX'})) of
             true ->
-            (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, get({get({This, commonPhoneStrings}), 'ZERO'}));
+            (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, erlang:get({erlang:get({This, commonPhoneStrings}), 'ZERO'}));
             false -> ok
         end,
-        (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(RedIndex, get({This, 'HEXRADIX'}))),
-        case (GreenIndex < get({This, 'HEXRADIX'})) of
+        (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(RedIndex, erlang:get({This, 'HEXRADIX'}))),
+        case (GreenIndex < erlang:get({This, 'HEXRADIX'})) of
             true ->
-            (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, get({get({This, commonPhoneStrings}), 'ZERO'}));
+            (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, erlang:get({erlang:get({This, commonPhoneStrings}), 'ZERO'}));
             false -> ok
         end,
-        (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(GreenIndex, get({This, 'HEXRADIX'}))),
-        case (BlueIndex < get({This, 'HEXRADIX'})) of
+        (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(GreenIndex, erlang:get({This, 'HEXRADIX'}))),
+        case (BlueIndex < erlang:get({This, 'HEXRADIX'})) of
             true ->
-            (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, get({get({This, commonPhoneStrings}), 'ZERO'}));
+            (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, erlang:get({erlang:get({This, commonPhoneStrings}), 'ZERO'}));
             false -> ok
         end,
-        (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(BlueIndex, get({This, 'HEXRADIX'}))),
-        ColorNode = 'ModDomHelper':createNameValueNodes(Document, get({'ColorData':getInstance(), 'NAME'}), (get({HexColorStringBuffer, '$class'})):toString(HexColorStringBuffer)),
+        (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(BlueIndex, erlang:get({This, 'HEXRADIX'}))),
+        ColorNode = 'ModDomHelper':createNameValueNodes(Document, erlang:get({'ColorData':getInstance(), 'NAME'}), (erlang:get({HexColorStringBuffer, '$class'})):toString(HexColorStringBuffer)),
         ColorNode.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'ColorsData':getInstance(), 'NAME'}), "RGB Colors In Hex"),
-        BlackNode = 'ModDomHelper':createNameValueNodes(Document, get({'ColorData':getInstance(), 'NAME'}), "000000"),
-        (get({Node, '$class'})):appendChild(Node, BlackNode),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get({'ColorsData':getInstance(), 'NAME'}), "RGB Colors In Hex"),
+        BlackNode = 'ModDomHelper':createNameValueNodes(Document, erlang:get({'ColorData':getInstance(), 'NAME'}), "000000"),
+        (erlang:get({Node, '$class'})):appendChild(Node, BlackNode),
         lists:foreach(fun(Index) ->
             HexColorStringBuffer = 'StringMaker':new(),
-            case (Index < get({This, 'HEXRADIX'})) of
+            case (Index < erlang:get({This, 'HEXRADIX'})) of
                 true ->
-                (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, get({get({This, commonPhoneStrings}), 'ZERO'}));
+                (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, erlang:get({erlang:get({This, commonPhoneStrings}), 'ZERO'}));
                 false -> ok
             end,
-            (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(Index, get({This, 'HEXRADIX'}))),
-            case (Index < get({This, 'HEXRADIX'})) of
+            (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(Index, erlang:get({This, 'HEXRADIX'}))),
+            case (Index < erlang:get({This, 'HEXRADIX'})) of
                 true ->
-                (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, get({get({This, commonPhoneStrings}), 'ZERO'}));
+                (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, erlang:get({erlang:get({This, commonPhoneStrings}), 'ZERO'}));
                 false -> ok
             end,
-            (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(Index, get({This, 'HEXRADIX'}))),
-            case (Index < get({This, 'HEXRADIX'})) of
+            (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(Index, erlang:get({This, 'HEXRADIX'}))),
+            case (Index < erlang:get({This, 'HEXRADIX'})) of
                 true ->
-                (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, get({get({This, commonPhoneStrings}), 'ZERO'}));
+                (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, erlang:get({erlang:get({This, commonPhoneStrings}), 'ZERO'}));
                 false -> ok
             end,
-            (get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(Index, get({This, 'HEXRADIX'}))),
-            ColorNode = 'ModDomHelper':createNameValueNodes(Document, get({'ColorData':getInstance(), 'NAME'}), (get({HexColorStringBuffer, '$class'})):toString(HexColorStringBuffer)),
-            (get({Node, '$class'})):appendChild(Node, ColorNode)
-        end, lists:seq(0, get({This, 'MAX'}) - 1, get({This, delta}))),
-        WhiteNode = 'ModDomHelper':createNameValueNodes(Document, get({'ColorData':getInstance(), 'NAME'}), "FFFFFF"),
-        (get({Node, '$class'})):appendChild(Node, WhiteNode),
+            (erlang:get({HexColorStringBuffer, '$class'})):append(HexColorStringBuffer, 'Integer':toString(Index, erlang:get({This, 'HEXRADIX'}))),
+            ColorNode = 'ModDomHelper':createNameValueNodes(Document, erlang:get({'ColorData':getInstance(), 'NAME'}), (erlang:get({HexColorStringBuffer, '$class'})):toString(HexColorStringBuffer)),
+            (erlang:get({Node, '$class'})):appendChild(Node, ColorNode)
+        end, lists:seq(0, erlang:get({This, 'MAX'}) - 1, erlang:get({This, delta}))),
+        WhiteNode = 'ModDomHelper':createNameValueNodes(Document, erlang:get({'ColorData':getInstance(), 'NAME'}), "FFFFFF"),
+        (erlang:get({Node, '$class'})):appendChild(Node, WhiteNode),
         lists:foreach(fun(BlueIndex) ->
             lists:foreach(fun(GreenIndex) ->
                 lists:foreach(fun(RedIndex) ->
-                    (get({Node, '$class'})):appendChild(Node, (get({This, '$class'})):getColorNode(This, Document, RedIndex, GreenIndex, BlueIndex))
-                end, lists:seq(0, (get({This, 'MAX'}) div 2) - 1, get({This, delta})))
-            end, lists:seq(0, (get({This, 'MAX'}) div 2) - 1, get({This, delta})))
-        end, lists:seq((get({This, 'MAX'}) div 2), get({This, 'MAX'}) - 1, get({This, delta}))),
+                    (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({This, '$class'})):getColorNode(This, Document, RedIndex, GreenIndex, BlueIndex))
+                end, lists:seq(0, (erlang:get({This, 'MAX'}) div 2) - 1, erlang:get({This, delta})))
+            end, lists:seq(0, (erlang:get({This, 'MAX'}) div 2) - 1, erlang:get({This, delta})))
+        end, lists:seq((erlang:get({This, 'MAX'}) div 2), erlang:get({This, 'MAX'}) - 1, erlang:get({This, delta}))),
         lists:foreach(fun(RedIndex) ->
             lists:foreach(fun(GreenIndex) ->
                 lists:foreach(fun(BlueIndex) ->
-                    (get({Node, '$class'})):appendChild(Node, (get({This, '$class'})):getColorNode(This, Document, RedIndex, GreenIndex, BlueIndex))
-                end, lists:seq(0, (get({This, 'MAX'}) div 2) - 1, get({This, delta})))
-            end, lists:seq(0, (get({This, 'MAX'}) div 2) - 1, get({This, delta})))
-        end, lists:seq((get({This, 'MAX'}) div 2), get({This, 'MAX'}) - 1, get({This, delta}))),
+                    (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({This, '$class'})):getColorNode(This, Document, RedIndex, GreenIndex, BlueIndex))
+                end, lists:seq(0, (erlang:get({This, 'MAX'}) div 2) - 1, erlang:get({This, delta})))
+            end, lists:seq(0, (erlang:get({This, 'MAX'}) div 2) - 1, erlang:get({This, delta})))
+        end, lists:seq((erlang:get({This, 'MAX'}) div 2), erlang:get({This, 'MAX'}) - 1, erlang:get({This, delta}))),
         lists:foreach(fun(GreenIndex) ->
             lists:foreach(fun(RedIndex) ->
                 lists:foreach(fun(BlueIndex) ->
-                    (get({Node, '$class'})):appendChild(Node, (get({This, '$class'})):getColorNode(This, Document, RedIndex, GreenIndex, BlueIndex))
-                end, lists:seq(0, (get({This, 'MAX'}) div 2) - 1, get({This, delta})))
-            end, lists:seq(0, (get({This, 'MAX'}) div 2) - 1, get({This, delta})))
-        end, lists:seq((get({This, 'MAX'}) div 2), get({This, 'MAX'}) - 1, get({This, delta}))),
+                    (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({This, '$class'})):getColorNode(This, Document, RedIndex, GreenIndex, BlueIndex))
+                end, lists:seq(0, (erlang:get({This, 'MAX'}) div 2) - 1, erlang:get({This, delta})))
+            end, lists:seq(0, (erlang:get({This, 'MAX'}) div 2) - 1, erlang:get({This, delta})))
+        end, lists:seq((erlang:get({This, 'MAX'}) div 2), erlang:get({This, 'MAX'}) - 1, erlang:get({This, delta}))),
         lists:foreach(fun(GreenIndex) ->
             lists:foreach(fun(RedIndex) ->
                 lists:foreach(fun(BlueIndex) ->
-                    (get({Node, '$class'})):appendChild(Node, (get({This, '$class'})):getColorNode(This, Document, RedIndex, GreenIndex, BlueIndex))
-                end, lists:seq(0, get({This, 'MAX'}) - 1, (2 * get({This, delta}))))
-            end, lists:seq(0, get({This, 'MAX'}) - 1, (2 * get({This, delta}))))
-        end, lists:seq(0, get({This, 'MAX'}) - 1, (2 * get({This, delta})))),
+                    (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({This, '$class'})):getColorNode(This, Document, RedIndex, GreenIndex, BlueIndex))
+                end, lists:seq(0, erlang:get({This, 'MAX'}) - 1, (2 * erlang:get({This, delta}))))
+            end, lists:seq(0, erlang:get({This, 'MAX'}) - 1, (2 * erlang:get({This, delta}))))
+        end, lists:seq(0, erlang:get({This, 'MAX'}) - 1, (2 * erlang:get({This, delta})))),
         Node.
 

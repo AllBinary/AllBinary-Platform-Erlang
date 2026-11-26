@@ -18,11 +18,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "URLGLOBALS_NAME"),
-    put({?MODULE, 'WEBAPPPATH'}, "URLGLOBALS_WEBAPPPATH"),
-    put({?MODULE, 'TESTINGMODE'}, "URLGLOBALS_TESTINGMODE"),
-    put({?MODULE, 'TESTINGHTMLPATH'}, "URLGLOBALS_TESTINGHTMLPATH"),
-    put({?MODULE, 'MAINPATH'}, "URLGLOBALS_MAINPATH"),
+    erlang:put({?MODULE, 'NAME'}, "URLGLOBALS_NAME"),
+    erlang:put({?MODULE, 'WEBAPPPATH'}, "URLGLOBALS_WEBAPPPATH"),
+    erlang:put({?MODULE, 'TESTINGMODE'}, "URLGLOBALS_TESTINGMODE"),
+    erlang:put({?MODULE, 'TESTINGHTMLPATH'}, "URLGLOBALS_TESTINGHTMLPATH"),
+    erlang:put({?MODULE, 'MAINPATH'}, "URLGLOBALS_MAINPATH"),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

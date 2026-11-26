@@ -34,46 +34,46 @@ init_fields(This) ->
 new(RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory, CustomMapGeneratorBaseFactory) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory, CustomMapGeneratorBaseFactory),
     This.
 
 '$init'(This, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory, CustomMapGeneratorBaseFactory) ->
-        'BaseRaceTrackGeographicMap':'$init'(This, RaceTrackInfo, RaceTrackData, (get({TiledLayerFactoryInterface, '$class'})):getInstance(TiledLayerFactoryInterface, RaceTrackInfo, RaceTrackData), (fun(Target_N65898) -> (get({Target_N65898, '$class'})):getInstance(Target_N65898, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellTypeFactory) end)('BasicGeographicMapFactory':new()), GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory),
+        'BaseRaceTrackGeographicMap':'$init'(This, RaceTrackInfo, RaceTrackData, (erlang:get({TiledLayerFactoryInterface, '$class'})):getInstance(TiledLayerFactoryInterface, RaceTrackInfo, RaceTrackData), (fun(Target_N65898) -> (erlang:get({Target_N65898, '$class'})):getInstance(Target_N65898, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellTypeFactory) end)('BasicGeographicMapFactory':new()), GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory),
         init_fields(This),
-        put({This, customMapGenerator}, (get({CustomMapGeneratorBaseFactory, '$class'})):create(CustomMapGeneratorBaseFactory, This)).
+        erlang:put({This, customMapGenerator}, (erlang:get({CustomMapGeneratorBaseFactory, '$class'})):create(CustomMapGeneratorBaseFactory, This)).
 
 getCustomMapGenerator(This) ->
-        get({This, customMapGenerator}).
+        erlang:get({This, customMapGenerator}).
 
 % throws Exception
 isValid(This, GeographicMapCellPosition) ->
         try
-        CustomMapArray = (get({get({This, customMapGenerator}), '$class'})):getCustomMapArray(get({This, customMapGenerator})),
-        case ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) >= array:size(array:get(0, CustomMapArray))) of
+        CustomMapArray = (fun(Target_N66296) -> (erlang:get({Target_N66296, '$class'})):getCustomMapArray(Target_N66296) end)(erlang:get({This, customMapGenerator})),
+        case ((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) >= array:size(array:get(0, CustomMapArray))) of
             true ->
-            put({local, stringBuffer}, 'StringMaker':new()),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Column: "),
-            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), trunc((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition))),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " not in: "),
-            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), array:size(array:get(0, CustomMapArray))),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'})),
-            case ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) =:= array:size(array:get(0, CustomMapArray))) of
+            erlang:put({local, ?MODULE, 'N66270', stringBuffer}, 'StringMaker':new()),
+            (fun(Target_N66800) -> (erlang:get({Target_N66800, '$class'})):append(Target_N66800, "Column: ") end)(erlang:get({local, ?MODULE, 'N66270', stringBuffer})),
+            (fun(Target_N66827) -> (erlang:get({Target_N66827, '$class'})):appendint(Target_N66827, trunc((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition))) end)(erlang:get({local, ?MODULE, 'N66270', stringBuffer})),
+            (fun(Target_N66866) -> (erlang:get({Target_N66866, '$class'})):append(Target_N66866, " not in: ") end)(erlang:get({local, ?MODULE, 'N66270', stringBuffer})),
+            (fun(Target_N66893) -> (erlang:get({Target_N66893, '$class'})):appendint(Target_N66893, array:size(array:get(0, CustomMapArray))) end)(erlang:get({local, ?MODULE, 'N66270', stringBuffer})),
+            (fun(Target_N66940) -> (erlang:get({Target_N66940, '$class'})):putF(Target_N66940, (fun(Target_N66960) -> (erlang:get({Target_N66960, '$class'})):toString(Target_N66960) end)(erlang:get({local, ?MODULE, 'N66270', stringBuffer})), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil})),
+            case ((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) =:= array:size(array:get(0, CustomMapArray))) of
                 true ->
                 throw({'$return', true});
                 false ->
                 throw({'$return', false})
             end;
             false ->
-            case ((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition) > array:size(CustomMapArray)) of
+            case ((erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition) > array:size(CustomMapArray)) of
             true ->
-            put({local, stringBuffer}, 'StringMaker':new()),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Row: "),
-            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), trunc((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition))),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " not in: "),
-            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), array:size(CustomMapArray)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'})),
-            case ((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition) =:= array:size(CustomMapArray)) of
+            erlang:put({local, ?MODULE, 'N66270', stringBuffer}, 'StringMaker':new()),
+            (fun(Target_N66479) -> (erlang:get({Target_N66479, '$class'})):append(Target_N66479, "Row: ") end)(erlang:get({local, ?MODULE, 'N66270', stringBuffer})),
+            (fun(Target_N66506) -> (erlang:get({Target_N66506, '$class'})):appendint(Target_N66506, trunc((erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition))) end)(erlang:get({local, ?MODULE, 'N66270', stringBuffer})),
+            (fun(Target_N66545) -> (erlang:get({Target_N66545, '$class'})):append(Target_N66545, " not in: ") end)(erlang:get({local, ?MODULE, 'N66270', stringBuffer})),
+            (fun(Target_N66572) -> (erlang:get({Target_N66572, '$class'})):appendint(Target_N66572, array:size(CustomMapArray)) end)(erlang:get({local, ?MODULE, 'N66270', stringBuffer})),
+            (fun(Target_N66611) -> (erlang:get({Target_N66611, '$class'})):putF(Target_N66611, (fun(Target_N66631) -> (erlang:get({Target_N66631, '$class'})):toString(Target_N66631) end)(erlang:get({local, ?MODULE, 'N66270', stringBuffer})), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil})),
+            case ((erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition) =:= array:size(CustomMapArray)) of
                 true ->
                 throw({'$return', true});
                 false ->

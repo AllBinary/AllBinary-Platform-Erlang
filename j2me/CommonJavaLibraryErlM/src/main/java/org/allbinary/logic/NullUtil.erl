@@ -19,27 +19,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'NullUtil':new()),
+    erlang:put({?MODULE, instance}, 'NullUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NULL_OBJECT'}, 'Any':new()),
-    put({This, 'NULL_CLASS'}, get({get({This, 'NULL_OBJECT'}), '$class'})),
-    put({This, 'NULL_OBJECT_ARRAY'}, array:new(0, {default, undefined})),
-    put({This, 'NULL_CHAR_ARRAY'}, array:new(0, {default, 0})),
-    put({This, 'NULL_BYTE_ARRAY'}, array:new(0, {default, 0})),
-    put({This, 'NULL_SHORT_ARRAY_ARRAY'}, array:new(0, {default, array:new(0, {default, 0})})),
-    put({This, 'NULL_INT_ARRAY'}, array:new(0, {default, 0})),
-    put({This, 'NULL_INT_ARRAY_ARRAY'}, array:new(0, {default, array:new(0, {default, 0})})),
-    put({This, 'NULL_INT_ARRAY_ARRAY_ARRAY'}, ok % Otherwise - newArray - 3
-),
-    put({This, 'NULL_FLOAT_ARRAY'}, array:new(0, {default, 0.0})),
+    erlang:put({This, 'NULL_OBJECT'}, 'Any':new()),
+    erlang:put({This, 'NULL_CLASS'}, erlang:get({erlang:get({This, 'NULL_OBJECT'}), '$class'})),
+    erlang:put({This, 'NULL_OBJECT_ARRAY'}, array:new(0, {default, undefined})),
+    erlang:put({This, 'NULL_CHAR_ARRAY'}, array:new(0, {default, 0})),
+    erlang:put({This, 'NULL_BYTE_ARRAY'}, array:new(0, {default, 0})),
+    erlang:put({This, 'NULL_SHORT_ARRAY_ARRAY'}, array:new(0, {default, array:new(0, {default, 0})})),
+    erlang:put({This, 'NULL_INT_ARRAY'}, array:new(0, {default, 0})),
+    erlang:put({This, 'NULL_INT_ARRAY_ARRAY'}, array:new(0, {default, array:new(0, {default, 0})})),
+    erlang:put({This, 'NULL_INT_ARRAY_ARRAY_ARRAY'}, array:new(0, {default, array:new(0, {default, array:new(0, {default, 0})})})),
+    erlang:put({This, 'NULL_FLOAT_ARRAY'}, array:new(0, {default, 0.0})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,5 +47,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NullUtil', instance)).
+        erlang:get(allbinary_java:static_key('NullUtil', instance)).
 

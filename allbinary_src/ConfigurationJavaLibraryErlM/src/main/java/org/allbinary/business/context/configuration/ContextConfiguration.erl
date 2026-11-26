@@ -25,8 +25,8 @@
 -allbinary_implements(['ContextConfigurationInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, emailServerConfigurationInterface, undefined),
     ok.
 
@@ -34,30 +34,30 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "ContextConfiguration"),
-        (get({This, '$class'})):setEmailServerConfigurationInterface(This, 'EmailServerConfiguration':new()).
+        (fun(Target_N65910) -> (erlang:get({Target_N65910, '$class'})):putF(Target_N65910, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "ContextConfiguration") end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):setEmailServerConfigurationInterface(This, 'EmailServerConfiguration':new()).
 
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "ContextConfiguration(HashMap)"),
-        (get({This, '$class'})):setEmailServerConfigurationInterface(This, 'EmailServerConfiguration':new(HashMap)).
+        (fun(Target_N66026) -> (erlang:get({Target_N66026, '$class'})):putF(Target_N66026, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "ContextConfiguration(HashMap)") end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):setEmailServerConfigurationInterface(This, 'EmailServerConfiguration':new(HashMap)).
 
 getEmailServerConfigurationInterface(This) ->
-        get({This, emailServerConfigurationInterface}).
+        erlang:get({This, emailServerConfigurationInterface}).
 
 setEmailServerConfigurationInterface(This, EmailServerConfigurationInterface) ->
-        put({This, emailServerConfigurationInterface}, EmailServerConfigurationInterface).
+        erlang:put({This, emailServerConfigurationInterface}, EmailServerConfigurationInterface).
 

@@ -33,7 +33,7 @@
     apply('StoreValidationTransformTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, status, undefined),
     ok.
 
@@ -41,7 +41,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,7 +51,7 @@ new() ->
         ok.
 
 setStatus(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, status}, Value);
+        erlang:put({This, status}, Value);
 setStatus(This, Argument1) ->
     'StoreValidationTransformTag':setStatus(This, Argument1).
 
@@ -59,10 +59,10 @@ setStatus(This, Argument1) ->
 setOrderStatus(This) ->
         try
         try
-            AnyType = (fun(Target_N66159) -> (get({Target_N66159, '$class'})):getInstance(Target_N66159, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('OrderHistoryHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
+            AnyType = (fun(Target_N66159) -> (erlang:get({Target_N66159, '$class'})):getInstance(Target_N66159, (erlang:get({This, '$class'})):getPropertiesHashMap(This), erlang:get({This, pageContext})) end)('OrderHistoryHelperFactory':new()),
+            HelperClass = erlang:get({AnyType, '$class'}),
             Method = 'Class':getMethod(HelperClass, "setOrderStatus", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -73,20 +73,20 @@ setOrderStatus(This) ->
 doStartTag(This) ->
         try
         try
-            (get({This, '$class'})):setName(This, "Basic Order History View"),
-            (get({This, '$class'})):setObjectFile(This, "views.generic.order.history.ValidationView"),
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            (erlang:get({This, '$class'})):setName(This, "Basic Order History View"),
+            (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.order.history.ValidationView"),
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((fun(Target_N66764) -> (get({Target_N66764, '$class'})):compareTo(Target_N66764, get(allbinary_java:static_key('OrderHistoryData', 'SETSTATUS'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                case ((fun(Target_N66764) -> (erlang:get({Target_N66764, '$class'})):compareTo(Target_N66764, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SETSTATUS'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    (fun(Target_N66915) -> (get({Target_N66915, '$class'})):put(Target_N66915, get(allbinary_java:static_key('OrderHistoryData', 'STATUS')), get({This, status})) end)((get({This, '$class'})):getPropertiesHashMap(This)),
-                    (fun(Target_N66968) -> (get({Target_N66968, '$class'})):print(Target_N66968, (get({This, '$class'})):setOrderStatus(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                    (fun(Target_N66915) -> (erlang:get({Target_N66915, '$class'})):put(Target_N66915, erlang:get(allbinary_java:static_key('OrderHistoryData', 'STATUS')), erlang:get({This, status})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This)),
+                    (fun(Target_N66968) -> (erlang:get({Target_N66968, '$class'})):print(Target_N66968, (erlang:get({This, '$class'})):setOrderStatus(This)) end)((fun(Target_N66975) -> (erlang:get({Target_N66975, '$class'})):getOut(Target_N66975) end)(erlang:get({This, pageContext})));
                     false ->
-                    case ((fun(Target_N66814) -> (get({Target_N66814, '$class'})):compareTo(Target_N66814, get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66814) -> (erlang:get({Target_N66814, '$class'})):compareTo(Target_N66814, erlang:get(allbinary_java:static_key('GLOBALS2', 'VIEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     ok;
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (erlang:get({This, '$class'})):getCommand(This)])})
                 end
                 end,
                 throw({'$return', 'StoreValidationTransformTag':doStartTag(This)});
@@ -94,8 +94,8 @@ doStartTag(This) ->
             end,
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

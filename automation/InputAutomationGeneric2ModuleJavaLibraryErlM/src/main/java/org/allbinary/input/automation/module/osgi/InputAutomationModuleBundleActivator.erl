@@ -32,8 +32,8 @@
 -allbinary_implements(['BundleActivator']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, inputAutomationModuleInterface, undefined),
     allbinary_java:init_field(This, serviceFactory, undefined),
     ok.
@@ -42,13 +42,13 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({This, '$class'})):init(This).
+        (erlang:get({This, '$class'})):init(This).
 
 % throws Exception
 init(This) ->
@@ -57,10 +57,10 @@ init(This) ->
 % throws Exception
 getInputAutomationConfigurationModuleChangeListener(This, Context) ->
         try
-        ServiceReference = (get({Context, '$class'})):getServiceReference(Context, (get({'InputAutomationConfigurationModuleChangeListener', '$class'})):getName('InputAutomationConfigurationModuleChangeListener')),
+        ServiceReference = (erlang:get({Context, '$class'})):getServiceReference(Context, (erlang:get({'InputAutomationConfigurationModuleChangeListener', '$class'})):getName('InputAutomationConfigurationModuleChangeListener')),
         case (ServiceReference =/= undefined) of
             true ->
-            InputAutomationConfigurationModuleChangeListener = (get({Context, '$class'})):getService(Context, ServiceReference),
+            InputAutomationConfigurationModuleChangeListener = (erlang:get({Context, '$class'})):getService(Context, ServiceReference),
             case (InputAutomationConfigurationModuleChangeListener =:= undefined) of
                 true ->
                 erlang:error({'Exception', "No Service For ServiceReference"});
@@ -68,67 +68,67 @@ getInputAutomationConfigurationModuleChangeListener(This, Context) ->
             end,
             throw({'$return', InputAutomationConfigurationModuleChangeListener});
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["No ServiceReference: ", (get({'InputAutomationConfigurationModuleChangeListener', '$class'})):getName('InputAutomationConfigurationModuleChangeListener')]), This, "addModules"),
+            (fun(Target_N66325) -> (erlang:get({Target_N66325, '$class'})):putF(Target_N66325, allbinary_java:string_concat(["No ServiceReference: ", (erlang:get({'InputAutomationConfigurationModuleChangeListener', '$class'})):getName('InputAutomationConfigurationModuleChangeListener')]), This, "addModules") end)(erlang:get({This, logUtil})),
             throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addModules(This, Context) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "addModules"),
-            InputAutomationConfigurationModuleChangeListener = (get({This, '$class'})):getInputAutomationConfigurationModuleChangeListener(This, Context),
+            (fun(Target_N66594) -> (erlang:get({Target_N66594, '$class'})):putF(Target_N66594, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "addModules") end)(erlang:get({This, logUtil})),
+            InputAutomationConfigurationModuleChangeListener = (erlang:get({This, '$class'})):getInputAutomationConfigurationModuleChangeListener(This, Context),
             case (InputAutomationConfigurationModuleChangeListener =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
-                    InputAutomationConfigurationModuleChangeEvent = 'InputAutomationConfigurationUtil':getChangeEvent(array:get(Index, (get({This, '$class'})):getInputAutomationModuleInterface(This))),
-                    (get({InputAutomationConfigurationModuleChangeListener, '$class'})):onAdd(InputAutomationConfigurationModuleChangeListener, InputAutomationConfigurationModuleChangeEvent)
-                end, lists:seq(0, array:size((get({This, '$class'})):getInputAutomationModuleInterface(This)) - 1));
+                    InputAutomationConfigurationModuleChangeEvent = 'InputAutomationConfigurationUtil':getChangeEvent(array:get(Index, (erlang:get({This, '$class'})):getInputAutomationModuleInterface(This))),
+                    (erlang:get({InputAutomationConfigurationModuleChangeListener, '$class'})):onAdd(InputAutomationConfigurationModuleChangeListener, InputAutomationConfigurationModuleChangeEvent)
+                end, lists:seq(0, array:size((erlang:get({This, '$class'})):getInputAutomationModuleInterface(This)) - 1));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "addModules")
+            (fun(Target_N66919) -> (erlang:get({Target_N66919, '$class'})):putF(Target_N66919, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "addModules") end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 registerAsService(This, BundleContext) ->
-        'OSGIActivatorUtil':registerAsService(BundleContext, (get({This, '$class'})):getServiceFactory(This), (get({'InputAutomationModuleServiceInterface', '$class'})):getName('InputAutomationModuleServiceInterface')).
+        'OSGIActivatorUtil':registerAsService(BundleContext, (erlang:get({This, '$class'})):getServiceFactory(This), (erlang:get({'InputAutomationModuleServiceInterface', '$class'})):getName('InputAutomationModuleServiceInterface')).
 
 removeModules(This, Context) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "removeModules"),
-            InputAutomationConfigurationModuleChangeListener = (get({This, '$class'})):getInputAutomationConfigurationModuleChangeListener(This, Context),
+            (fun(Target_N67161) -> (erlang:get({Target_N67161, '$class'})):putF(Target_N67161, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "removeModules") end)(erlang:get({This, logUtil})),
+            InputAutomationConfigurationModuleChangeListener = (erlang:get({This, '$class'})):getInputAutomationConfigurationModuleChangeListener(This, Context),
             case (InputAutomationConfigurationModuleChangeListener =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
-                    InputAutomationConfigurationModuleChangeEvent = 'InputAutomationConfigurationUtil':getChangeEvent(array:get(Index, (get({This, '$class'})):getInputAutomationModuleInterface(This))),
-                    (get({InputAutomationConfigurationModuleChangeListener, '$class'})):onRemove(InputAutomationConfigurationModuleChangeListener, InputAutomationConfigurationModuleChangeEvent)
-                end, lists:seq(0, array:size((get({This, '$class'})):getInputAutomationModuleInterface(This)) - 1));
+                    InputAutomationConfigurationModuleChangeEvent = 'InputAutomationConfigurationUtil':getChangeEvent(array:get(Index, (erlang:get({This, '$class'})):getInputAutomationModuleInterface(This))),
+                    (erlang:get({InputAutomationConfigurationModuleChangeListener, '$class'})):onRemove(InputAutomationConfigurationModuleChangeListener, InputAutomationConfigurationModuleChangeEvent)
+                end, lists:seq(0, array:size((erlang:get({This, '$class'})):getInputAutomationModuleInterface(This)) - 1));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "removeModules")
+            (fun(Target_N67486) -> (erlang:get({Target_N67486, '$class'})):putF(Target_N67486, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "removeModules") end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 start(This, Context) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'START'})),
-        (get({This, '$class'})):addModules(This, Context),
-        (get({This, '$class'})):registerAsService(This, Context).
+        (fun(Target_N67605) -> (erlang:get({Target_N67605, '$class'})):putF(Target_N67605, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'START'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):addModules(This, Context),
+        (erlang:get({This, '$class'})):registerAsService(This, Context).
 
 % throws Exception
 stop(This, Context) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "stop"),
-        (get({This, '$class'})):removeModules(This, Context).
+        (fun(Target_N67780) -> (erlang:get({Target_N67780, '$class'})):putF(Target_N67780, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "stop") end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):removeModules(This, Context).
 
 getInputAutomationModuleInterface(This) ->
-        get({This, inputAutomationModuleInterface}).
+        erlang:get({This, inputAutomationModuleInterface}).
 
 setInputAutomationModuleInterface(This, InputAutomationModuleInterface) when (is_tuple(InputAutomationModuleInterface) orelse InputAutomationModuleInterface =:= undefined) ->
-        put({This, inputAutomationModuleInterface}, InputAutomationModuleInterface).
+        erlang:put({This, inputAutomationModuleInterface}, InputAutomationModuleInterface).
 
 getServiceFactory(This) ->
-        get({This, serviceFactory}).
+        erlang:get({This, serviceFactory}).
 
 setServiceFactory(This, ServiceObject) ->
-        put({This, serviceFactory}, ServiceObject).
+        erlang:put({This, serviceFactory}, ServiceObject).
 

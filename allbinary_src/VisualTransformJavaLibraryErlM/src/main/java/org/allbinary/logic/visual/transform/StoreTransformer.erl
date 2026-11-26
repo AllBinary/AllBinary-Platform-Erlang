@@ -33,12 +33,12 @@ init_fields(This) ->
 new(AbeClientInformation, TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface),
     This.
 
 '$init'(This, AbeClientInformation, TransformInfoInterface) ->
         'BasicTransformer':'$init'(This, AbeClientInformation, TransformInfoInterface),
         init_fields(This),
-        (get({This, '$class'})):setURIResolver(This, 'StoreUriResolver':new((get({This, '$class'})):getTransformInfoInterface(This), (get({This, '$class'})):getURIResolver(This))).
+        (erlang:get({This, '$class'})):setURIResolver(This, 'StoreUriResolver':new((erlang:get({This, '$class'})):getTransformInfoInterface(This), (erlang:get({This, '$class'})):getURIResolver(This))).
 

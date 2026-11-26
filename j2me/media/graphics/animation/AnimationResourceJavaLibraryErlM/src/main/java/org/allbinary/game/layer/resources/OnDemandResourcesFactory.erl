@@ -23,7 +23,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -35,5 +35,5 @@ size(This) ->
         0.
 
 remove(This, LayerId) when is_integer(LayerId) ->
-        get(allbinary_java:static_key('OnDemandResources', 'NULL_ON_DEMAND_RESOURCES')).
+        erlang:get(allbinary_java:static_key('OnDemandResources', 'NULL_ON_DEMAND_RESOURCES')).
 

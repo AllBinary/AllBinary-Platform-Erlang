@@ -21,7 +21,7 @@
 -allbinary_implements(['SelectRTSLayerVisitorFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'SelectAdvancedRTSLayerVisitorFactory':new()),
+    erlang:put({?MODULE, instance}, 'SelectAdvancedRTSLayerVisitorFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -29,12 +29,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SelectAdvancedRTSLayerVisitorFactory', instance)).
+        erlang:get(allbinary_java:static_key('SelectAdvancedRTSLayerVisitorFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

@@ -26,54 +26,54 @@
     apply('Thread', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, threadObjectUtil}, 'ThreadObjectUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, threadObjectUtil}, 'ThreadObjectUtil':getInstance()),
     allbinary_java:init_field(This, threadPool, undefined),
-    put({This, 'INTERRUPT_EXCEPTION'}, "Exit InterruptedException"),
+    erlang:put({This, 'INTERRUPT_EXCEPTION'}, "Exit InterruptedException"),
     ok.
 
 
 new(ThreadPool) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ThreadPool),
     This.
 
 '$init'(This, ThreadPool) ->
-        'Thread':'$init'(This, (get({ThreadPool, '$class'})):createName(ThreadPool)),
+        'Thread':'$init'(This, (erlang:get({ThreadPool, '$class'})):createName(ThreadPool)),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, threadPool}, ThreadPool).
+        (fun(Target_N65936) -> (erlang:get({Target_N65936, '$class'})):putF(Target_N65936, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, threadPool}, ThreadPool).
 
 run(This) ->
-        (get({get({This, threadPool}), '$class'})):threadStarted(get({This, threadPool})),
+        (fun(Target_N66118) -> (erlang:get({Target_N66118, '$class'})):threadStarted(Target_N66118) end)(erlang:get({This, threadPool})),
         try (fun Loop() -> case true of true ->
-            put({local, task2}, get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})),
+            erlang:put({local, ?MODULE, 'N66107', task2}, erlang:get({erlang:get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})),
             try
-                put({local, task2}, (get({get({This, threadPool}), '$class'})):getTask(get({This, threadPool}))),
-                put({get({This, threadPool}), runningTask}, true),
-                (get({get({This, threadPool}), '$class'})):startTask(get({This, threadPool}), get({local, task2}))
+                erlang:put({local, ?MODULE, 'N66107', task2}, (fun(Target_N66215) -> (erlang:get({Target_N66215, '$class'})):getTask(Target_N66215) end)(erlang:get({This, threadPool}))),
+                erlang:put({erlang:get({This, threadPool}), runningTask}, true),
+                (fun(Target_N66275) -> (erlang:get({Target_N66275, '$class'})):startTask(Target_N66275, erlang:get({local, ?MODULE, 'N66107', task2})) end)(erlang:get({This, threadPool}))
             catch _:Ex when Ex =/= '$break', Ex =/= '$continue', (not is_tuple(Ex) orelse element(1, Ex) =/= '$return') ->
-                put({local, logUtil}, 'LogUtil':getInstance()),
-                (get({get({local, logUtil}), '$class'})):putF(get({local, logUtil}), get({This, 'INTERRUPT_EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'})),
+                erlang:put({local, ?MODULE, 'N66107', logUtil}, 'LogUtil':getInstance()),
+                (fun(Target_N66371) -> (erlang:get({Target_N66371, '$class'})):putF(Target_N66371, erlang:get({This, 'INTERRUPT_EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({local, ?MODULE, 'N66107', logUtil})),
                 throw('$break')
             end,
-            case (get({local, task2}) =:= get({get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})) of
+            case (erlang:get({local, ?MODULE, 'N66107', task2}) =:= erlang:get({erlang:get({This, threadObjectUtil}), 'NULL_PRIORITY_RUNNABLE'})) of
                 true ->
                 throw('$break');
                 false -> ok
             end,
             try
-                (get({get({local, task2}), '$class'})):run(get({local, task2})),
-                (get({get({This, threadPool}), '$class'})):completedTask(get({This, threadPool}), get({local, task2})),
-                put({get({This, threadPool}), runningTask}, false)
+                (fun(Target_N66506) -> (erlang:get({Target_N66506, '$class'})):run(Target_N66506) end)(erlang:get({local, ?MODULE, 'N66107', task2})),
+                (fun(Target_N66526) -> (erlang:get({Target_N66526, '$class'})):completedTask(Target_N66526, erlang:get({local, ?MODULE, 'N66107', task2})) end)(erlang:get({This, threadPool})),
+                erlang:put({erlang:get({This, threadPool}), runningTask}, false)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                put({local, logUtil}, 'LogUtil':getInstance()),
-                (get({get({local, logUtil}), '$class'})):put(get({local, logUtil}), (fun(Target_N66675) -> (get({Target_N66675, '$class'})):toString(Target_N66675) end)((fun(Target_N66682) -> (get({Target_N66682, '$class'})):append(Target_N66682, (fun(Target_N66733) -> (get({Target_N66733, '$class'})):toString(Target_N66733, get({local, task2})) end)('StringUtil':getInstance())) end)((fun(Target_N66689) -> (get({Target_N66689, '$class'})):append(Target_N66689, get({get({This, commonStrings}), 'EXCEPTION_LABEL'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'RUN'}), E)
+                erlang:put({local, ?MODULE, 'N66107', logUtil}, 'LogUtil':getInstance()),
+                (fun(Target_N66658) -> (erlang:get({Target_N66658, '$class'})):put(Target_N66658, (fun(Target_N66675) -> (erlang:get({Target_N66675, '$class'})):toString(Target_N66675) end)((fun(Target_N66682) -> (erlang:get({Target_N66682, '$class'})):append(Target_N66682, (fun(Target_N66733) -> (erlang:get({Target_N66733, '$class'})):toString(Target_N66733, erlang:get({local, ?MODULE, 'N66107', task2})) end)('StringUtil':getInstance())) end)((fun(Target_N66689) -> (erlang:get({Target_N66689, '$class'})):append(Target_N66689, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'}), E) end)(erlang:get({local, ?MODULE, 'N66107', logUtil}))
             end,
             Loop();
         false -> ok end end)() catch throw:'$break' -> ok end,
-        (get({get({This, threadPool}), '$class'})):threadStopped(get({This, threadPool})).
+        (fun(Target_N66841) -> (erlang:get({Target_N66841, '$class'})):threadStopped(Target_N66841) end)(erlang:get({This, threadPool})).
 

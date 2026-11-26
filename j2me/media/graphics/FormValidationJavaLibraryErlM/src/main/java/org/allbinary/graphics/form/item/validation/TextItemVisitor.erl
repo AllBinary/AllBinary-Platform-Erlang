@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,9 +44,9 @@ visit(This, AnyType) ->
         Value = AnyType,
         case (string:length(Value) < 2) of
             true ->
-            throw({'$return', get({'BooleanFactory':getInstance(), 'TRUE'})});
+            throw({'$return', erlang:get({'BooleanFactory':getInstance(), 'TRUE'})});
             false ->
-            throw({'$return', get({'BooleanFactory':getInstance(), 'FALSE'})})
+            throw({'$return', erlang:get({'BooleanFactory':getInstance(), 'FALSE'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

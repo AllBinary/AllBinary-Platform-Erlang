@@ -44,7 +44,7 @@
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, weblisketSession, undefined),
     allbinary_java:init_field(This, storeFrontInterface, undefined),
     allbinary_java:init_field(This, propertiesHashMap, undefined),
@@ -56,78 +56,78 @@ init_fields(This) ->
 new(PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
     This.
 
 '$init'(This, PropertiesHashMap, PageContext) ->
     'TagHelper':'$init'(This),
     init_fields(This),
-        put({This, propertiesHashMap}, PropertiesHashMap),
-        put({This, pageContext}, PageContext),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        StoreName = (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'StoreFrontData':getInstance(), 'NAME'})),
-        case (not (fun(Target_N66850) -> (get({Target_N66850, '$class'})):isEmpty(Target_N66850, StoreName) end)('StringValidationUtil':getInstance())) of
+        erlang:put({This, propertiesHashMap}, PropertiesHashMap),
+        erlang:put({This, pageContext}, PageContext),
+        erlang:put({This, request}, (erlang:get({PageContext, '$class'})):getRequest(PageContext)),
+        StoreName = (erlang:get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'})),
+        case (not (fun(Target_N66850) -> (erlang:get({Target_N66850, '$class'})):isEmpty(Target_N66850, StoreName) end)('StringValidationUtil':getInstance())) of
             true ->
-            put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName));
+            erlang:put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName));
             false -> ok
         end,
-        put({This, weblisketSession}, 'WeblisketSession':new(get({This, propertiesHashMap}), get({This, pageContext}))).
+        erlang:put({This, weblisketSession}, 'WeblisketSession':new(erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext}))).
 
 setPaymentGateway(This) ->
         try
         try
-            put({local, paymentGatewayBoolean}, false),
-            put({local, orderInterface}, (get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession}))),
-            RequestPaymentGateway = (get({get({This, request}), '$class'})):getParameter(get({This, request}), (fun(Target_N67188) -> (get({Target_N67188, '$class'})):toString(Target_N67188) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))),
-            case (not (fun(Target_N67250) -> (get({Target_N67250, '$class'})):isEmpty(Target_N67250, RequestPaymentGateway) end)('StringValidationUtil':getInstance())) of
+            erlang:put({local, ?MODULE, 'N67049', paymentGatewayBoolean}, false),
+            erlang:put({local, ?MODULE, 'N67049', orderInterface}, (fun(Target_N67119) -> (erlang:get({Target_N67119, '$class'})):getOrder(Target_N67119) end)(erlang:get({This, weblisketSession}))),
+            RequestPaymentGateway = (fun(Target_N67168) -> (erlang:get({Target_N67168, '$class'})):getParameter(Target_N67168, (fun(Target_N67188) -> (erlang:get({Target_N67188, '$class'})):toString(Target_N67188) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))) end)(erlang:get({This, request})),
+            case (not (fun(Target_N67250) -> (erlang:get({Target_N67250, '$class'})):isEmpty(Target_N67250, RequestPaymentGateway) end)('StringValidationUtil':getInstance())) of
                 true ->
-                (get({get({This, weblisketSession}), '$class'})):setPaymentMethod(get({This, weblisketSession}), RequestPaymentGateway),
-                (get({get({local, orderInterface}), '$class'})):setPaymentMethod(get({local, orderInterface}), RequestPaymentGateway),
-                put({local, paymentGatewayBoolean}, true);
+                (fun(Target_N67294) -> (erlang:get({Target_N67294, '$class'})):setPaymentMethod(Target_N67294, RequestPaymentGateway) end)(erlang:get({This, weblisketSession})),
+                (fun(Target_N67328) -> (erlang:get({Target_N67328, '$class'})):setPaymentMethod(Target_N67328, RequestPaymentGateway) end)(erlang:get({local, ?MODULE, 'N67049', orderInterface})),
+                erlang:put({local, ?MODULE, 'N67049', paymentGatewayBoolean}, true);
                 false -> ok
             end,
             PaymentGatewayEntityInterface = 'PaymentGatewayEntityFactory':getInstance(),
-            PaymentTypeVector = (get({PaymentGatewayEntityInterface, '$class'})):findPaymentTypeVectorByStore(PaymentGatewayEntityInterface, (get({get({This, weblisketSession}), '$class'})):getStoreName(get({This, weblisketSession}))),
-            case ((get({PaymentTypeVector, '$class'})):size(PaymentTypeVector) =:= 1) of
+            PaymentTypeVector = (erlang:get({PaymentGatewayEntityInterface, '$class'})):findPaymentTypeVectorByStore(PaymentGatewayEntityInterface, (fun(Target_N67479) -> (erlang:get({Target_N67479, '$class'})):getStoreName(Target_N67479) end)(erlang:get({This, weblisketSession}))),
+            case ((erlang:get({PaymentTypeVector, '$class'})):size(PaymentTypeVector) =:= 1) of
                 true ->
-                PaymentType = (get({PaymentTypeVector, '$class'})):get(PaymentTypeVector, 0),
-                PaymentGatewayInterface = (get({PaymentGatewayEntityInterface, '$class'})):getPaymentGatewayInterface(PaymentGatewayEntityInterface, (get({get({This, weblisketSession}), '$class'})):getStoreName(get({This, weblisketSession})), PaymentType),
-                PaymentGateway = (get({PaymentGatewayInterface, '$class'})):getName(PaymentGatewayInterface),
-                (get({get({This, weblisketSession}), '$class'})):setPaymentMethod(get({This, weblisketSession}), PaymentGateway),
-                (get({get({local, orderInterface}), '$class'})):setPaymentMethod(get({local, orderInterface}), PaymentGateway),
-                put({local, paymentGatewayBoolean}, true);
+                PaymentType = (erlang:get({PaymentTypeVector, '$class'})):get(PaymentTypeVector, 0),
+                PaymentGatewayInterface = (erlang:get({PaymentGatewayEntityInterface, '$class'})):getPaymentGatewayInterface(PaymentGatewayEntityInterface, (fun(Target_N67642) -> (erlang:get({Target_N67642, '$class'})):getStoreName(Target_N67642) end)(erlang:get({This, weblisketSession})), PaymentType),
+                PaymentGateway = (erlang:get({PaymentGatewayInterface, '$class'})):getName(PaymentGatewayInterface),
+                (fun(Target_N67742) -> (erlang:get({Target_N67742, '$class'})):setPaymentMethod(Target_N67742, PaymentGateway) end)(erlang:get({This, weblisketSession})),
+                (fun(Target_N67776) -> (erlang:get({Target_N67776, '$class'})):setPaymentMethod(Target_N67776, PaymentGateway) end)(erlang:get({local, ?MODULE, 'N67049', orderInterface})),
+                erlang:put({local, ?MODULE, 'N67049', paymentGatewayBoolean}, true);
                 false -> ok
             end,
-            case (fun(Target_N67843) -> (get({Target_N67843, '$class'})):contains(Target_N67843, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67843) -> (erlang:get({Target_N67843, '$class'})):contains(Target_N67843, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Successfully set PaymentGateway Order: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({get({local, orderInterface}), '$class'})):getId(get({local, orderInterface}))),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({get({local, orderInterface}), '$class'})):getPaymentMethod(get({local, orderInterface}))),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, "setPaymentGateway()");
+                erlang:put({local, ?MODULE, 'N67049', stringBuffer}, 'StringMaker':new()),
+                (fun(Target_N67941) -> (erlang:get({Target_N67941, '$class'})):append(Target_N67941, "Successfully set PaymentGateway Order: ") end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer})),
+                (fun(Target_N67968) -> (erlang:get({Target_N67968, '$class'})):append(Target_N67968, (fun(Target_N67985) -> (erlang:get({Target_N67985, '$class'})):getId(Target_N67985) end)(erlang:get({local, ?MODULE, 'N67049', orderInterface}))) end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer})),
+                (fun(Target_N68007) -> (erlang:get({Target_N68007, '$class'})):append(Target_N68007, " to: ") end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer})),
+                (fun(Target_N68034) -> (erlang:get({Target_N68034, '$class'})):append(Target_N68034, (fun(Target_N68051) -> (erlang:get({Target_N68051, '$class'})):getPaymentMethod(Target_N68051) end)(erlang:get({local, ?MODULE, 'N67049', orderInterface}))) end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer})),
+                (fun(Target_N68073) -> (erlang:get({Target_N68073, '$class'})):putF(Target_N68073, (fun(Target_N68093) -> (erlang:get({Target_N68093, '$class'})):toString(Target_N68093) end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer})), This, "setPaymentGateway()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', get({local, paymentGatewayBoolean})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N67049', paymentGatewayBoolean})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68149) -> (get({Target_N68149, '$class'})):contains(Target_N68149, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68149) -> (erlang:get({Target_N68149, '$class'})):contains(Target_N68149, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Failed to set PaymentGateway for Order: "),
+                erlang:put({local, ?MODULE, 'N67049', stringBuffer}, 'StringMaker':new()),
+                (fun(Target_N68247) -> (erlang:get({Target_N68247, '$class'})):append(Target_N68247, "Failed to set PaymentGateway for Order: ") end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer})),
                 try
-                    put({local, orderInterface}, (get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession}))),
-                    case (get({local, orderInterface}) =/= undefined) of
+                    erlang:put({local, ?MODULE, 'N67049', orderInterface}, (fun(Target_N68290) -> (erlang:get({Target_N68290, '$class'})):getOrder(Target_N68290) end)(erlang:get({This, weblisketSession}))),
+                    case (erlang:get({local, ?MODULE, 'N67049', orderInterface}) =/= undefined) of
                         true ->
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({get({local, orderInterface}), '$class'})):getId(get({local, orderInterface}))),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({get({local, orderInterface}), '$class'})):getPaymentMethod(get({local, orderInterface})));
+                        (fun(Target_N68352) -> (erlang:get({Target_N68352, '$class'})):append(Target_N68352, (fun(Target_N68369) -> (erlang:get({Target_N68369, '$class'})):getId(Target_N68369) end)(erlang:get({local, ?MODULE, 'N67049', orderInterface}))) end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer})),
+                        (fun(Target_N68391) -> (erlang:get({Target_N68391, '$class'})):append(Target_N68391, " to: ") end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer})),
+                        (fun(Target_N68418) -> (erlang:get({Target_N68418, '$class'})):append(Target_N68418, (fun(Target_N68435) -> (erlang:get({Target_N68435, '$class'})):getPaymentMethod(Target_N68435) end)(erlang:get({local, ?MODULE, 'N67049', orderInterface}))) end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer}));
                         false -> ok
                     end
                 catch _:Ex when Ex =/= '$break', Ex =/= '$continue', (not is_tuple(Ex) orelse element(1, Ex) =/= '$return') ->
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " Exception Getting")
+                    (fun(Target_N68472) -> (erlang:get({Target_N68472, '$class'})):append(Target_N68472, " Exception Getting") end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer}))
                 end,
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, "setPaymentGateway()", E);
+                (fun(Target_N68521) -> (erlang:get({Target_N68521, '$class'})):put(Target_N68521, (fun(Target_N68541) -> (erlang:get({Target_N68541, '$class'})):toString(Target_N68541) end)(erlang:get({local, ?MODULE, 'N67049', stringBuffer})), This, "setPaymentGateway()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -137,27 +137,27 @@ setPaymentGateway(This) ->
 process(This) ->
         try
         try
-            Order = (get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession})),
-            (get({Order, '$class'})):setStoreName(Order, (get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface}))),
-            Result = (fun(Target_N68757) -> (get({Target_N68757, '$class'})):process(Target_N68757, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession})), Order) end)('OrderProcessorUtil':getInstance()),
-            case (fun(Target_N68842) -> (get({Target_N68842, '$class'})):contains(Target_N68842, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Order = (fun(Target_N68669) -> (erlang:get({Target_N68669, '$class'})):getOrder(Target_N68669) end)(erlang:get({This, weblisketSession})),
+            (erlang:get({Order, '$class'})):setStoreName(Order, (fun(Target_N68724) -> (erlang:get({Target_N68724, '$class'})):getName(Target_N68724) end)(erlang:get({This, storeFrontInterface}))),
+            Result = (fun(Target_N68757) -> (erlang:get({Target_N68757, '$class'})):process(Target_N68757, (fun(Target_N68782) -> (erlang:get({Target_N68782, '$class'})):getUserName(Target_N68782) end)(erlang:get({This, weblisketSession})), Order) end)('OrderProcessorUtil':getInstance()),
+            case (fun(Target_N68842) -> (erlang:get({Target_N68842, '$class'})):contains(Target_N68842, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Successfully Processed Order: ", Result]), This, "processOrder()");
+                (fun(Target_N68901) -> (erlang:get({Target_N68901, '$class'})):putF(Target_N68901, allbinary_java:string_concat(["Successfully Processed Order: ", Result]), This, "processOrder()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Failed to Process Order: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Failed to Process Order: "),
             try
-                (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69080) -> (get({Target_N69080, '$class'})):getId(Target_N69080) end)((get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession}))))
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69080) -> (erlang:get({Target_N69080, '$class'})):getId(Target_N69080) end)((fun(Target_N69087) -> (erlang:get({Target_N69087, '$class'})):getOrder(Target_N69087) end)(erlang:get({This, weblisketSession}))))
             catch _:Ex when Ex =/= '$break', Ex =/= '$continue', (not is_tuple(Ex) orelse element(1, Ex) =/= '$return') ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Exception Getting Id")
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Exception Getting Id")
             end,
-            Error = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            case (fun(Target_N69224) -> (get({Target_N69224, '$class'})):contains(Target_N69224, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Error = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
+            case (fun(Target_N69224) -> (erlang:get({Target_N69224, '$class'})):contains(Target_N69224, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'PROCESS'}), E);
+                (fun(Target_N69283) -> (erlang:get({Target_N69283, '$class'})):put(Target_N69283, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})

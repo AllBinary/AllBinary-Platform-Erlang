@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'UnitTechnologySingletonFactory':new()),
+    erlang:put({?MODULE, instance}, 'UnitTechnologySingletonFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -31,12 +31,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('UnitTechnologySingletonFactory', instance)).
+        erlang:get(allbinary_java:static_key('UnitTechnologySingletonFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,39 +45,39 @@ new() ->
         ok.
 
 init(This) ->
-        (get({This, '$class'})):setDamage(This, 0),
-        (get({This, '$class'})):setHealth(This, 0),
-        (get({This, '$class'})):setReload(This, 0),
-        (get({This, '$class'})):setRepair(This, 0),
-        (get({This, '$class'})):setSpeed(This, 0).
+        (erlang:get({This, '$class'})):setDamage(This, 0),
+        (erlang:get({This, '$class'})):setHealth(This, 0),
+        (erlang:get({This, '$class'})):setReload(This, 0),
+        (erlang:get({This, '$class'})):setRepair(This, 0),
+        (erlang:get({This, '$class'})):setSpeed(This, 0).
 
 getDamage(This) ->
-        get({This, damage}).
+        erlang:get({This, damage}).
 
 setDamage(This, Damage) when is_integer(Damage) ->
-        put({This, damage}, Damage).
+        erlang:put({This, damage}, Damage).
 
 getHealth(This) ->
-        get({This, health}).
+        erlang:get({This, health}).
 
 setHealth(This, Health) when is_integer(Health) ->
-        put({This, health}, Health).
+        erlang:put({This, health}, Health).
 
 getReload(This) ->
-        get({This, reload}).
+        erlang:get({This, reload}).
 
 setReload(This, Reload) when is_integer(Reload) ->
-        put({This, reload}, Reload).
+        erlang:put({This, reload}, Reload).
 
 getRepair(This) ->
-        get({This, repair}).
+        erlang:get({This, repair}).
 
 setRepair(This, Repair) when is_integer(Repair) ->
-        put({This, repair}, Repair).
+        erlang:put({This, repair}, Repair).
 
 getSpeed(This) ->
-        get({This, speed}).
+        erlang:get({This, speed}).
 
 setSpeed(This, Speed) when is_integer(Speed) ->
-        put({This, speed}, Speed).
+        erlang:put({This, speed}, Speed).
 

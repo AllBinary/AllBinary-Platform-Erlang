@@ -37,11 +37,11 @@
     apply('BasicProfileActionScriptInput', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "Mouse"),
+    erlang:put({?MODULE, 'NAME'}, "Mouse"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, point, undefined),
     allbinary_java:init_field(This, buttons, 0),
     allbinary_java:init_field(This, mouseActionScriptInputJPanel, undefined),
@@ -51,93 +51,93 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
-        'BasicProfileActionScriptInput':'$init'(This, get(allbinary_java:static_key('MouseActionScriptInput', 'NAME')), Node),
+        'BasicProfileActionScriptInput':'$init'(This, erlang:get(allbinary_java:static_key('MouseActionScriptInput', 'NAME')), Node),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, point}, 'Point':new()),
-        ActionNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('MouseActionScriptInputData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)),
+        (fun(Target_N66209) -> (erlang:get({Target_N66209, '$class'})):putF(Target_N66209, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, point}, 'Point':new()),
+        ActionNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'NAME')), (erlang:get({Node, '$class'})):getChildNodes(Node)),
         case (ActionNode =/= undefined) of
             true ->
-            NodeList = (get({ActionNode, '$class'})):getChildNodes(ActionNode),
+            NodeList = (erlang:get({ActionNode, '$class'})):getChildNodes(ActionNode),
             lists:foreach(fun(Index) ->
-                ChildNode = (get({NodeList, '$class'})):item(NodeList, Index),
-                case ((fun(Target_N66549) -> (get({Target_N66549, '$class'})):compareTo(Target_N66549, get(allbinary_java:static_key('MouseActionScriptInputData', 'BUTTONS'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
+                ChildNode = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+                case ((fun(Target_N66549) -> (erlang:get({Target_N66549, '$class'})):compareTo(Target_N66549, erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'BUTTONS'))) end)((erlang:get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
                     true ->
                     Buttons = 'DomNodeHelper':getTextNodeValue(ChildNode),
-                    (get({This, '$class'})):setButtonClicks(This, (fun(Target_N67236) -> (get({Target_N67236, '$class'})):intValue(Target_N67236) end)(allbinary_java:to_string(Buttons)));
+                    (erlang:get({This, '$class'})):setButtonClicks(This, (fun(Target_N67236) -> (erlang:get({Target_N67236, '$class'})):intValue(Target_N67236) end)(allbinary_java:to_string(Buttons)));
                     false ->
-                    case ((fun(Target_N66604) -> (get({Target_N66604, '$class'})):compareTo(Target_N66604, get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
+                    case ((fun(Target_N66604) -> (erlang:get({Target_N66604, '$class'})):compareTo(Target_N66604, erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE'))) end)((erlang:get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
                     true ->
-                    MouseXNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE_X')), (get({ChildNode, '$class'})):getChildNodes(ChildNode)),
+                    MouseXNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE_X')), (erlang:get({ChildNode, '$class'})):getChildNodes(ChildNode)),
                     MouseXString = 'DomNodeHelper':getTextNodeValue(MouseXNode),
                     MouseXInteger = allbinary_java:to_string(MouseXString),
-                    MouseYNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE_Y')), (get({ChildNode, '$class'})):getChildNodes(ChildNode)),
+                    MouseYNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE_Y')), (erlang:get({ChildNode, '$class'})):getChildNodes(ChildNode)),
                     MouseYString = 'DomNodeHelper':getTextNodeValue(MouseYNode),
                     MouseYInteger = allbinary_java:to_string(MouseYString),
-                    NewPoint = 'Point':new((get({MouseXInteger, '$class'})):intValue(MouseXInteger), (get({MouseYInteger, '$class'})):intValue(MouseYInteger)),
-                    (get({This, '$class'})):setPoint(This, NewPoint);
+                    NewPoint = 'Point':new((erlang:get({MouseXInteger, '$class'})):intValue(MouseXInteger), (erlang:get({MouseYInteger, '$class'})):intValue(MouseYInteger)),
+                    (erlang:get({This, '$class'})):setPoint(This, NewPoint);
                     false ->
                     erlang:error({'Exception', "Action Script Input Unknown Node"})
                 end
                 end
-            end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1));
+            end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1));
             false ->
             erlang:error({'Exception', "Action Script Input Node Null"})
         end,
-        (get({This, '$class'})):setAllowsChildren(This, false),
-        put({This, mouseActionScriptInputJPanel}, 'MouseActionScriptInputJPanel':new(This)).
+        (erlang:get({This, '$class'})):setAllowsChildren(This, false),
+        erlang:put({This, mouseActionScriptInputJPanel}, 'MouseActionScriptInputJPanel':new(This)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'BasicProfileActionScriptInput':'$init'(This, get(allbinary_java:static_key('MouseActionScriptInput', 'NAME'))),
+        'BasicProfileActionScriptInput':'$init'(This, erlang:get(allbinary_java:static_key('MouseActionScriptInput', 'NAME'))),
         init_fields(This),
-        put({This, point}, 'Point':new()),
-        (get({This, '$class'})):setAllowsChildren(This, false),
-        put({This, mouseActionScriptInputJPanel}, 'MouseActionScriptInputJPanel':new(This)).
+        erlang:put({This, point}, 'Point':new()),
+        (erlang:get({This, '$class'})):setAllowsChildren(This, false),
+        erlang:put({This, mouseActionScriptInputJPanel}, 'MouseActionScriptInputJPanel':new(This)).
 
 setPoint(This, Point) ->
-        put({This, point}, Point).
+        erlang:put({This, point}, Point).
 
 getPoint(This) ->
-        get({This, point}).
+        erlang:get({This, point}).
 
 getButtonClicks(This) ->
-        get({This, buttons}).
+        erlang:get({This, buttons}).
 
 setButtonClicks(This, Buttons) when is_integer(Buttons) ->
-        put({This, buttons}, Buttons);
+        erlang:put({This, buttons}, Buttons);
 setButtonClicks(This, Argument1) ->
     'BasicProfileActionScriptInput':setButtonClicks(This, Argument1).
 
 showDialog(This) ->
-        (fun(Target_N67839) -> (get({Target_N67839, '$class'})):setVisible(Target_N67839, true) end)((get({get({This, mouseActionScriptInputJPanel}), '$class'})):getMouseActionJDialog(get({This, mouseActionScriptInputJPanel}))).
+        (fun(Target_N67839) -> (erlang:get({Target_N67839, '$class'})):setVisible(Target_N67839, true) end)((fun(Target_N67846) -> (erlang:get({Target_N67846, '$class'})):getMouseActionJDialog(Target_N67846) end)(erlang:get({This, mouseActionScriptInputJPanel}))).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N67910) -> (get({Target_N67910, '$class'})):createHashMap(Target_N67910) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('MouseActionScriptInputData', 'BUTTONS')), allbinary_java:to_string((get({This, '$class'})):getButtonClicks(This))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
+        HashMap = (fun(Target_N67910) -> (erlang:get({Target_N67910, '$class'})):createHashMap(Target_N67910) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'BUTTONS')), allbinary_java:to_string((erlang:get({This, '$class'})):getButtonClicks(This))),
+        (fun(Target_N68026) -> (erlang:get({Target_N68026, '$class'})):putF(Target_N68026, allbinary_java:string_concat(["HashMap: ", (erlang:get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()") end)(erlang:get({This, logUtil})),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
         Node = 'BasicProfileActionScriptInput':toXmlNode(This, Document),
-        MouseNode = 'ModDomHelper':createNodeWithValueNodes(Document, get(allbinary_java:static_key('MouseActionScriptInputData', 'NAME')), (get({This, '$class'})):toHashMap(This)),
-        (get({Node, '$class'})):appendChild(Node, MouseNode),
-        HashMap = (fun(Target_N68295) -> (get({Target_N68295, '$class'})):createHashMap(Target_N68295) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE_X')), allbinary_java:to_string(get({(get({This, '$class'})):getPoint(This), x}))),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE_Y')), allbinary_java:to_string(get({(get({This, '$class'})):getPoint(This), y}))),
-        (get({MouseNode, '$class'})):appendChild(MouseNode, 'ModDomHelper':createNodeWithValueNodes(Document, get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE')), HashMap)),
+        MouseNode = 'ModDomHelper':createNodeWithValueNodes(Document, erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'NAME')), (erlang:get({This, '$class'})):toHashMap(This)),
+        (erlang:get({Node, '$class'})):appendChild(Node, MouseNode),
+        HashMap = (fun(Target_N68295) -> (erlang:get({Target_N68295, '$class'})):createHashMap(Target_N68295) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE_X')), allbinary_java:to_string(erlang:get({(erlang:get({This, '$class'})):getPoint(This), x}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE_Y')), allbinary_java:to_string(erlang:get({(erlang:get({This, '$class'})):getPoint(This), y}))),
+        (erlang:get({MouseNode, '$class'})):appendChild(MouseNode, 'ModDomHelper':createNodeWithValueNodes(Document, erlang:get(allbinary_java:static_key('MouseActionScriptInputData', 'MOVE')), HashMap)),
         Node.
 
 % throws Exception
@@ -146,27 +146,27 @@ process(This, Frame) ->
 
 log(This) ->
         ButtonStringBuffer = 'StringMaker':new(),
-        (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, "1: "),
+        (erlang:get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, "1: "),
         BooleanFactory = 'BooleanFactory':getInstance(),
-        case ((((get({This, '$class'})):getButtonClicks(This) band get(allbinary_java:static_key('InputEvent', 'BUTTON1_MASK')))) =/= 0) of
+        case ((((erlang:get({This, '$class'})):getButtonClicks(This) band erlang:get(allbinary_java:static_key('InputEvent', 'BUTTON1_MASK')))) =/= 0) of
             true ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'TRUE_STRING'}));
+            (erlang:get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, erlang:get({BooleanFactory, 'TRUE_STRING'}));
             false ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'FALSE_STRING'}))
+            (erlang:get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, erlang:get({BooleanFactory, 'FALSE_STRING'}))
         end,
-        (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, " 2: "),
-        case ((((get({This, '$class'})):getButtonClicks(This) band get(allbinary_java:static_key('InputEvent', 'BUTTON2_MASK')))) =/= 0) of
+        (erlang:get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, " 2: "),
+        case ((((erlang:get({This, '$class'})):getButtonClicks(This) band erlang:get(allbinary_java:static_key('InputEvent', 'BUTTON2_MASK')))) =/= 0) of
             true ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'TRUE_STRING'}));
+            (erlang:get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, erlang:get({BooleanFactory, 'TRUE_STRING'}));
             false ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'FALSE_STRING'}))
+            (erlang:get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, erlang:get({BooleanFactory, 'FALSE_STRING'}))
         end,
-        (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, " 3: "),
-        case ((((get({This, '$class'})):getButtonClicks(This) band get(allbinary_java:static_key('InputEvent', 'BUTTON3_MASK')))) =/= 0) of
+        (erlang:get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, " 3: "),
+        case ((((erlang:get({This, '$class'})):getButtonClicks(This) band erlang:get(allbinary_java:static_key('InputEvent', 'BUTTON3_MASK')))) =/= 0) of
             true ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'TRUE_STRING'}));
+            (erlang:get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, erlang:get({BooleanFactory, 'TRUE_STRING'}));
             false ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'FALSE_STRING'}))
+            (erlang:get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, erlang:get({BooleanFactory, 'FALSE_STRING'}))
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Input Type: ", (fun(Target_N69358) -> (get({Target_N69358, '$class'})):getName(Target_N69358) end)((get({This, '$class'})):getInputRobotInterface(This))]), " Point: "]), (get({This, '$class'})):getPoint(This)]), " Buttons Clicked: "]), (get({ButtonStringBuffer, '$class'})):toString(ButtonStringBuffer)]), This, "log").
+        (fun(Target_N69314) -> (erlang:get({Target_N69314, '$class'})):putF(Target_N69314, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Input Type: ", (fun(Target_N69358) -> (erlang:get({Target_N69358, '$class'})):getName(Target_N69358) end)((erlang:get({This, '$class'})):getInputRobotInterface(This))]), " Point: "]), (erlang:get({This, '$class'})):getPoint(This)]), " Buttons Clicked: "]), (erlang:get({ButtonStringBuffer, '$class'})):toString(ButtonStringBuffer)]), This, "log") end)(erlang:get({This, logUtil})).
 

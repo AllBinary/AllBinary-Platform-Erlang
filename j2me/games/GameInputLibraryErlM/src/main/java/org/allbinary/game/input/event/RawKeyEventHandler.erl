@@ -24,102 +24,102 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'RawKeyEventHandler':new()),
-    put({?MODULE, 'TOTAL_LISTENERS'}, "Total Listeners: "),
-    put({?MODULE, 'LISTENER_LABEL'}, " Listener: "),
+    erlang:put({?MODULE, instance}, 'RawKeyEventHandler':new()),
+    erlang:put({?MODULE, 'TOTAL_LISTENERS'}, "Total Listeners: "),
+    erlang:put({?MODULE, 'LISTENER_LABEL'}, " Listener: "),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, eventListenerInterfaceList, undefined),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RawKeyEventHandler', instance)).
+        erlang:get(allbinary_java:static_key('RawKeyEventHandler', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, eventListenerInterfaceList}, 'BasicArrayListD':new()).
+        erlang:put({This, eventListenerInterfaceList}, 'BasicArrayListD':new()).
 
 removeAllListeners(This) ->
-        put({This, eventListenerInterfaceList}, 'BasicArrayListD':new()).
+        erlang:put({This, eventListenerInterfaceList}, 'BasicArrayListD':new()).
 
 addListeners(This, Vector) ->
-        put({local, eventListenerInterface}, undefined),
-        Size = (get({Vector, '$class'})):size(Vector),
+        erlang:put({local, ?MODULE, 'N66066', eventListenerInterface}, undefined),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            put({local, eventListenerInterface}, (get({Vector, '$class'})):get(Vector, Index)),
-            (get({This, '$class'})):addListener(This, get({local, eventListenerInterface}))
+            erlang:put({local, ?MODULE, 'N66066', eventListenerInterface}, (erlang:get({Vector, '$class'})):get(Vector, Index)),
+            (erlang:get({This, '$class'})):addListener(This, erlang:get({local, ?MODULE, 'N66066', eventListenerInterface}))
         end, lists:seq(0, Size - 1)).
 
 addListenerSingleThreaded(This, EventListenerInterface) ->
-        case (not (get({get({This, eventListenerInterfaceList}), '$class'})):contains(get({This, eventListenerInterfaceList}), EventListenerInterface)) of
+        case (not (fun(Target_N66362) -> (erlang:get({Target_N66362, '$class'})):contains(Target_N66362, EventListenerInterface) end)(erlang:get({This, eventListenerInterfaceList}))) of
             true ->
-            (get({get({This, eventListenerInterfaceList}), '$class'})):add(get({This, eventListenerInterfaceList}), EventListenerInterface);
+            (fun(Target_N66401) -> (erlang:get({Target_N66401, '$class'})):add(Target_N66401, EventListenerInterface) end)(erlang:get({This, eventListenerInterfaceList}));
             false -> ok
         end.
 
 addListener(This, EventListenerInterface) ->
-        case (not (get({get({This, eventListenerInterfaceList}), '$class'})):contains(get({This, eventListenerInterfaceList}), EventListenerInterface)) of
+        case (not (fun(Target_N66498) -> (erlang:get({Target_N66498, '$class'})):contains(Target_N66498, EventListenerInterface) end)(erlang:get({This, eventListenerInterfaceList}))) of
             true ->
-            (get({get({This, eventListenerInterfaceList}), '$class'})):add(get({This, eventListenerInterfaceList}), EventListenerInterface);
+            (fun(Target_N66537) -> (erlang:get({Target_N66537, '$class'})):add(Target_N66537, EventListenerInterface) end)(erlang:get({This, eventListenerInterfaceList}));
             false -> ok
         end.
 
 removeListenerSingleThreaded(This, EventListenerInterface) ->
-        (get({get({This, eventListenerInterfaceList}), '$class'})):remove(get({This, eventListenerInterfaceList}), EventListenerInterface).
+        (fun(Target_N66630) -> (erlang:get({Target_N66630, '$class'})):remove(Target_N66630, EventListenerInterface) end)(erlang:get({This, eventListenerInterfaceList})).
 
 removeListener(This, EventListenerInterface) ->
-        (get({get({This, eventListenerInterfaceList}), '$class'})):remove(get({This, eventListenerInterfaceList}), EventListenerInterface).
+        (fun(Target_N66720) -> (erlang:get({Target_N66720, '$class'})):remove(Target_N66720, EventListenerInterface) end)(erlang:get({This, eventListenerInterfaceList})).
 
 % throws Exception
 fireEvent(This, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
-        put({local, eventListenerInterface}, undefined),
-        put({local, index}, 0),
-        (fun Loop() -> case (get({local, index}) < (get({get({This, eventListenerInterfaceList}), '$class'})):size(get({This, eventListenerInterfaceList}))) of true ->
+        erlang:put({local, ?MODULE, 'N66795', eventListenerInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N66795', index}, 0),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66795', index}) < (fun(Target_N67174) -> (erlang:get({Target_N67174, '$class'})):size(Target_N67174) end)(erlang:get({This, eventListenerInterfaceList}))) of true ->
             try
-                put({local, eventListenerInterface}, (get({get({This, eventListenerInterfaceList}), '$class'})):get(get({This, eventListenerInterfaceList}), get({local, index}))),
-                (get({This, '$class'})):process(This, KeyCode, DeviceId, Repeated, get({local, eventListenerInterface}))
+                erlang:put({local, ?MODULE, 'N66795', eventListenerInterface}, (fun(Target_N66891) -> (erlang:get({Target_N66891, '$class'})):get(Target_N66891, erlang:get({local, ?MODULE, 'N66795', index})) end)(erlang:get({This, eventListenerInterfaceList}))),
+                (erlang:get({This, '$class'})):process(This, KeyCode, DeviceId, Repeated, erlang:get({local, ?MODULE, 'N66795', eventListenerInterface}))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E)
+                (fun(Target_N67047) -> (erlang:get({Target_N67047, '$class'})):put(Target_N67047, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
             end,
-            put({local, index}, get({local, index}) + 1),
+            erlang:put({local, ?MODULE, 'N66795', index}, erlang:get({local, ?MODULE, 'N66795', index}) + 1),
             Loop();
         false -> ok end end)().
 
 % throws Exception
 process(This, KeyCode, DeviceId, Repeated, EventListenerInterface) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
-        (get({EventListenerInterface, '$class'})):onEventRaw(EventListenerInterface, KeyCode, DeviceId, Repeated).
+        (erlang:get({EventListenerInterface, '$class'})):onEventRaw(EventListenerInterface, KeyCode, DeviceId, Repeated).
 
 getEventListenerInterfaceListP(This) ->
-        get({This, eventListenerInterfaceList}).
+        erlang:get({This, eventListenerInterfaceList}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('RawKeyEventHandler', 'TOTAL_LISTENERS'))),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({This, eventListenerInterfaceList}), '$class'})):size(get({This, eventListenerInterfaceList}))),
-        put({local, eventListenerInterface}, undefined),
-        put({local, index}, 0),
-        (fun Loop() -> case (get({local, index}) < (get({get({This, eventListenerInterfaceList}), '$class'})):size(get({This, eventListenerInterfaceList}))) of true ->
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('RawKeyEventHandler', 'TOTAL_LISTENERS'))),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N67698) -> (erlang:get({Target_N67698, '$class'})):size(Target_N67698) end)(erlang:get({This, eventListenerInterfaceList}))),
+        erlang:put({local, ?MODULE, 'N67585', eventListenerInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N67585', index}, 0),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N67585', index}) < (fun(Target_N68111) -> (erlang:get({Target_N68111, '$class'})):size(Target_N68111) end)(erlang:get({This, eventListenerInterfaceList}))) of true ->
             try
-                put({local, eventListenerInterface}, (get({get({This, eventListenerInterfaceList}), '$class'})):get(get({This, eventListenerInterfaceList}), get({local, index}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('RawKeyEventHandler', 'LISTENER_LABEL'))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({local, eventListenerInterface}), '$class'})):toString(get({local, eventListenerInterface})))
+                erlang:put({local, ?MODULE, 'N67585', eventListenerInterface}, (fun(Target_N67808) -> (erlang:get({Target_N67808, '$class'})):get(Target_N67808, erlang:get({local, ?MODULE, 'N67585', index})) end)(erlang:get({This, eventListenerInterfaceList}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('RawKeyEventHandler', 'LISTENER_LABEL'))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67908) -> (erlang:get({Target_N67908, '$class'})):toString(Target_N67908) end)(erlang:get({local, ?MODULE, 'N67585', eventListenerInterface})))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'TOSTRING'}), E)
+                (fun(Target_N67992) -> (erlang:get({Target_N67992, '$class'})):put(Target_N67992, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'TOSTRING'}), E) end)(erlang:get({This, logUtil}))
             end,
-            put({local, index}, get({local, index}) + 1),
+            erlang:put({local, ?MODULE, 'N67585', index}, erlang:get({local, ?MODULE, 'N67585', index}) + 1),
             Loop();
         false -> ok end end)(),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -19,18 +19,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GeographicMapCellTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'GeographicMapCellTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, geographicMapCellTypeArray}, array:new(512, {default, undefined})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, geographicMapCellTypeArray}, array:new(512, {default, undefined})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,13 +39,13 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GeographicMapCellTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('GeographicMapCellTypeFactory', instance)).
 
 get(This, Type) when is_integer(Type) ->
-        array:get(Type, get({This, geographicMapCellTypeArray})).
+        array:get(Type, erlang:get({This, geographicMapCellTypeArray})).
 
 getGeographicMapCellTypeArray(This) ->
-        get({This, geographicMapCellTypeArray}).
+        erlang:get({This, geographicMapCellTypeArray}).
 
 getStartType(This) ->
         erlang:error({'RuntimeException'}).

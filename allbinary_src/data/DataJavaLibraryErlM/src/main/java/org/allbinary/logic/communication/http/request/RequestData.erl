@@ -18,10 +18,10 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'REQUEST'}, "REQUESTDATA_REQUEST"),
-    put({?MODULE, 'PARAMETER'}, "REQUESTDATA_PARAMETER"),
-    put({?MODULE, 'VIEWS'}, "REQUESTDATA_VIEWS"),
-    put({?MODULE, 'VISITORS'}, "REQUESTDATA_VISITORS"),
+    erlang:put({?MODULE, 'REQUEST'}, "REQUESTDATA_REQUEST"),
+    erlang:put({?MODULE, 'PARAMETER'}, "REQUESTDATA_PARAMETER"),
+    erlang:put({?MODULE, 'VIEWS'}, "REQUESTDATA_VIEWS"),
+    erlang:put({?MODULE, 'VISITORS'}, "REQUESTDATA_VISITORS"),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

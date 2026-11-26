@@ -21,17 +21,17 @@
 -allbinary_implements(['TickableInterface']).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'NullTickable':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'NullTickable':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "NulLTickable"),
+    erlang:put({This, 'NAME'}, "NulLTickable"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,12 +40,12 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NullTickable', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('NullTickable', 'SINGLETON')).
 
 % throws Exception
 processTick(This, AllBinaryLayerManager) ->
         ok.
 
 getName(This) ->
-        get({This, 'NAME'}).
+        erlang:get({This, 'NAME'}).
 

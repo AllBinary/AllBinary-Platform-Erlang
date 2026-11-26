@@ -21,56 +21,56 @@ init_fields(This) ->
 new(PixelBuffer, Width, Height, AnimationBehavior) when (is_tuple(PixelBuffer) orelse PixelBuffer =:= undefined), is_integer(Width), is_integer(Height) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PixelBuffer, Width, Height, AnimationBehavior),
     This.
 
 '$init'(This, PixelBuffer, Width, Height, AnimationBehavior) when (is_tuple(PixelBuffer) orelse PixelBuffer =:= undefined), is_integer(Width), is_integer(Height) ->
         'IndexedAnimation':'$init'(This, AnimationBehavior),
         init_fields(This),
-        put({This, width}, 100),
-        put({This, height}, 100),
-        put({This, pixelBuffer}, PixelBuffer).
+        erlang:put({This, width}, 100),
+        erlang:put({This, height}, 100),
+        erlang:put({This, pixelBuffer}, PixelBuffer).
 
 setBasicColorP(This, BasicColor) ->
-        put({local, changed}, false),
-        case (((get({This, '$class'})):getBasicColorP(This) =:= undefined) orelse ((fun(Target_N66010) -> (get({Target_N66010, '$class'})):intValue(Target_N66010) end)((get({This, '$class'})):getBasicColorP(This)) =/= (get({BasicColor, '$class'})):intValue(BasicColor))) of
+        erlang:put({local, ?MODULE, 'N65945', changed}, false),
+        case (((erlang:get({This, '$class'})):getBasicColorP(This) =:= undefined) orelse ((fun(Target_N66010) -> (erlang:get({Target_N66010, '$class'})):intValue(Target_N66010) end)((erlang:get({This, '$class'})):getBasicColorP(This)) =/= (erlang:get({BasicColor, '$class'})):intValue(BasicColor))) of
             true ->
-            put({local, changed}, true);
+            erlang:put({local, ?MODULE, 'N65945', changed}, true);
             false -> ok
         end,
         'IndexedAnimation':setBasicColorP(This, BasicColor),
-        case get({local, changed}) of
+        case erlang:get({local, ?MODULE, 'N65945', changed}) of
             true ->
-            (get({This, '$class'})):updateModifiers(This);
+            (erlang:get({This, '$class'})):updateModifiers(This);
             false -> ok
         end.
 
 changeBasicColor(This, BasicColor) ->
-        put({local, changed}, false),
-        case (((get({This, '$class'})):getChangeBasicColor(This) =:= undefined) orelse ((fun(Target_N66260) -> (get({Target_N66260, '$class'})):intValue(Target_N66260) end)((get({This, '$class'})):getChangeBasicColor(This)) =/= (get({BasicColor, '$class'})):intValue(BasicColor))) of
+        erlang:put({local, ?MODULE, 'N66195', changed}, false),
+        case (((erlang:get({This, '$class'})):getChangeBasicColor(This) =:= undefined) orelse ((fun(Target_N66260) -> (erlang:get({Target_N66260, '$class'})):intValue(Target_N66260) end)((erlang:get({This, '$class'})):getChangeBasicColor(This)) =/= (erlang:get({BasicColor, '$class'})):intValue(BasicColor))) of
             true ->
-            put({local, changed}, true);
+            erlang:put({local, ?MODULE, 'N66195', changed}, true);
             false -> ok
         end,
         'IndexedAnimation':changeBasicColor(This, BasicColor),
-        case get({local, changed}) of
+        case erlang:get({local, ?MODULE, 'N66195', changed}) of
             true ->
-            (get({This, '$class'})):updateModifiers(This);
+            (erlang:get({This, '$class'})):updateModifiers(This);
             false -> ok
         end.
 
 setAlpha(This, Alpha) when is_integer(Alpha) ->
-        put({local, changed}, false),
-        case (get({This, alphaP}) =/= Alpha) of
+        erlang:put({local, ?MODULE, 'N66449', changed}, false),
+        case (erlang:get({This, alphaP}) =/= Alpha) of
             true ->
-            put({local, changed}, true);
+            erlang:put({local, ?MODULE, 'N66449', changed}, true);
             false -> ok
         end,
         'IndexedAnimation':setAlpha(This, Alpha),
-        case get({local, changed}) of
+        case erlang:get({local, ?MODULE, 'N66449', changed}) of
             true ->
-            (get({This, '$class'})):updateModifiers(This);
+            (erlang:get({This, '$class'})):updateModifiers(This);
             false -> ok
         end;
 setAlpha(This, Argument1) ->
@@ -90,5 +90,5 @@ updateModifiers(This) ->
         ok.
 
 paint(This, G) ->
-        (get({G, '$class'})):drawRGB(G, get({This, pixelBuffer}), 0, get({This, width}), 0, 0, get({This, width}), get({This, height}), true).
+        (erlang:get({G, '$class'})):drawRGB(G, erlang:get({This, pixelBuffer}), 0, erlang:get({This, width}), 0, 0, erlang:get({This, width}), erlang:get({This, height}), true).
 

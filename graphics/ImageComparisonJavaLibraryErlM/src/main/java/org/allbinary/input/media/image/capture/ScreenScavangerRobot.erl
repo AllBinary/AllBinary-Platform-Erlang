@@ -27,15 +27,15 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,14 +45,14 @@ new() ->
 
 % throws Exception
 getScreenAsBufferedImages(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getScreenAsBufferedImages"),
-        DimScreenSize = (fun(Target_N66040) -> (get({Target_N66040, '$class'})):getScreenSize(Target_N66040) end)('Toolkit':getDefaultToolkit()),
+        (fun(Target_N65973) -> (erlang:get({Target_N65973, '$class'})):putF(Target_N65973, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "getScreenAsBufferedImages") end)(erlang:get({This, logUtil})),
+        DimScreenSize = (fun(Target_N66040) -> (erlang:get({Target_N66040, '$class'})):getScreenSize(Target_N66040) end)('Toolkit':getDefaultToolkit()),
         RectScreenSize = 'Rectangle':new(DimScreenSize),
-        RobotHashtable = (fun(Target_N66155) -> (get({Target_N66155, '$class'})):get(Target_N66155) end)('InputRobotFactory':getInstance()),
-        BufferedImageArray = array:new(1, {default, undefined}),
+        RobotHashtable = (fun(Target_N66155) -> (erlang:get({Target_N66155, '$class'})):get(Target_N66155) end)('InputRobotFactory':getInstance()),
+        erlang:put({local, ?MODULE, 'N65962', bufferedImageArray}, array:new(1, {default, undefined})),
         Index = 0,
-        InputRobotInterface = (get({RobotHashtable, '$class'})):get(RobotHashtable, "Java Robot"),
-        array:set(Index, (get({InputRobotInterface, '$class'})):createScreenCapture(InputRobotInterface, RectScreenSize), BufferedImageArray),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Finish", This, "getScreenAsBufferedImages"),
-        BufferedImageArray.
+        InputRobotInterface = (erlang:get({RobotHashtable, '$class'})):get(RobotHashtable, "Java Robot"),
+        erlang:put({local, ?MODULE, 'N65962', bufferedImageArray}, array:set(Index, (erlang:get({InputRobotInterface, '$class'})):createScreenCapture(InputRobotInterface, RectScreenSize), erlang:get({local, ?MODULE, 'N65962', bufferedImageArray}))),
+        (fun(Target_N66424) -> (erlang:get({Target_N66424, '$class'})):putF(Target_N66424, "Finish", This, "getScreenAsBufferedImages") end)(erlang:get({This, logUtil})),
+        erlang:get({local, ?MODULE, 'N65962', bufferedImageArray}).
 

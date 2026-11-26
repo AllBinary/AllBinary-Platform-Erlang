@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ScaleProperties':new()),
+    erlang:put({?MODULE, instance}, 'ScaleProperties':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,5 +43,5 @@ new() ->
 
 
 toString(This) ->
-        (fun(Target_N65828) -> (get({Target_N65828, '$class'})):toString(Target_N65828) end)((fun(Target_N65835) -> (get({Target_N65835, '$class'})):appendint(Target_N65835, get({This, scaleHeight})) end)((fun(Target_N65842) -> (get({Target_N65842, '$class'})):append(Target_N65842, "scaleHeight: ") end)((fun(Target_N65849) -> (get({Target_N65849, '$class'})):appendint(Target_N65849, get({This, scaleWidth})) end)((fun(Target_N65856) -> (get({Target_N65856, '$class'})):append(Target_N65856, "scaleWidth: ") end)((fun(Target_N65863) -> (get({Target_N65863, '$class'})):appendfloat(Target_N65863, get({This, scaleY})) end)((fun(Target_N65870) -> (get({Target_N65870, '$class'})):append(Target_N65870, "scaleY: ") end)((fun(Target_N65877) -> (get({Target_N65877, '$class'})):appendfloat(Target_N65877, get({This, scaleX})) end)((fun(Target_N65884) -> (get({Target_N65884, '$class'})):append(Target_N65884, "scaleX: ") end)((fun(Target_N65891) -> (get({Target_N65891, '$class'})):appendboolean(Target_N65891, get({This, shouldScale})) end)((fun(Target_N65898) -> (get({Target_N65898, '$class'})):append(Target_N65898, get({'CommonLabels':getInstance(), 'COLON_SEP'})) end)('StringMaker':new()))))))))))).
+        (fun(Target_N65828) -> (erlang:get({Target_N65828, '$class'})):toString(Target_N65828) end)((fun(Target_N65835) -> (erlang:get({Target_N65835, '$class'})):appendint(Target_N65835, erlang:get({This, scaleHeight})) end)((fun(Target_N65842) -> (erlang:get({Target_N65842, '$class'})):append(Target_N65842, "scaleHeight: ") end)((fun(Target_N65849) -> (erlang:get({Target_N65849, '$class'})):appendint(Target_N65849, erlang:get({This, scaleWidth})) end)((fun(Target_N65856) -> (erlang:get({Target_N65856, '$class'})):append(Target_N65856, "scaleWidth: ") end)((fun(Target_N65863) -> (erlang:get({Target_N65863, '$class'})):appendfloat(Target_N65863, erlang:get({This, scaleY})) end)((fun(Target_N65870) -> (erlang:get({Target_N65870, '$class'})):append(Target_N65870, "scaleY: ") end)((fun(Target_N65877) -> (erlang:get({Target_N65877, '$class'})):appendfloat(Target_N65877, erlang:get({This, scaleX})) end)((fun(Target_N65884) -> (erlang:get({Target_N65884, '$class'})):append(Target_N65884, "scaleX: ") end)((fun(Target_N65891) -> (erlang:get({Target_N65891, '$class'})):appendboolean(Target_N65891, erlang:get({This, shouldScale})) end)((fun(Target_N65898) -> (erlang:get({Target_N65898, '$class'})):append(Target_N65898, erlang:get({'CommonLabels':getInstance(), 'COLON_SEP'})) end)('StringMaker':new()))))))))))).
 

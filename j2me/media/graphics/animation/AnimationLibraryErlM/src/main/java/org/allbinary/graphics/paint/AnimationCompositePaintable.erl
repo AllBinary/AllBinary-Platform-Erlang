@@ -31,18 +31,18 @@ init_fields(This) ->
 new(AnimationInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface),
     This.
 
 '$init'(This, AnimationInterface) ->
     'InitUpdatePaintable':'$init'(This),
     init_fields(This),
-        put({This, animationInterface}, AnimationInterface).
+        erlang:put({This, animationInterface}, AnimationInterface).
 
 paint(This, Graphics) ->
-        (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, 0, 0).
+        (fun(Target_N65763) -> (erlang:get({Target_N65763, '$class'})):paintXY(Target_N65763, Graphics, 0, 0) end)(erlang:get({This, animationInterface})).
 
 paintThreed(This, Graphics) ->
-        (get({get({This, animationInterface}), '$class'})):paintThreedXYZ(get({This, animationInterface}), Graphics, 0, 0, 0).
+        (fun(Target_N65861) -> (erlang:get({Target_N65861, '$class'})):paintThreedXYZ(Target_N65861, Graphics, 0, 0, 0) end)(erlang:get({This, animationInterface})).
 

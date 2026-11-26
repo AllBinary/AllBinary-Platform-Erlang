@@ -35,7 +35,7 @@
     apply('ModifyTable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, downloadableItem, undefined),
     ok.
 
@@ -43,35 +43,35 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     'ModifyTable':'$init'(This),
     init_fields(This),
-        InventoryTag = (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('AbTagData', 'PARENT'))),
+        InventoryTag = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('AbTagData', 'PARENT'))),
         InventoryItemViewParentTagHelper = 'InventoryItemViewParentTagHelper':getInstance(),
-        DownloadableInventoryItemView = (get({InventoryItemViewParentTagHelper, '$class'})):getDownloadableInventoryItemView(InventoryItemViewParentTagHelper, InventoryTag),
-        put({This, downloadableItem}, (get({DownloadableInventoryItemView, '$class'})):getDownloadableItem(DownloadableInventoryItemView)).
+        DownloadableInventoryItemView = (erlang:get({InventoryItemViewParentTagHelper, '$class'})):getDownloadableInventoryItemView(InventoryItemViewParentTagHelper, InventoryTag),
+        erlang:put({This, downloadableItem}, (erlang:get({DownloadableInventoryItemView, '$class'})):getDownloadableItem(DownloadableInventoryItemView)).
 
 insert(This) ->
         try
         try
-            Vector = (get({get({This, downloadableItem}), '$class'})):toVector(get({This, downloadableItem})),
-            (fun(Target_N66425) -> (get({Target_N66425, '$class'})):insert(Target_N66425, Vector) end)((fun(Target_N66432) -> (get({Target_N66432, '$class'})):getDownloadItemsEntityInstance(Target_N66432) end)('DownloadItemsEntityFactory':getInstance())),
-            Success = allbinary_java:string_concat([allbinary_java:string_concat(["Successfully inserted ", (get({get({This, downloadableItem}), '$class'})):getId(get({This, downloadableItem}))]), " into downloaditems table"]),
-            case (fun(Target_N66536) -> (get({Target_N66536, '$class'})):contains(Target_N66536, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Vector = (fun(Target_N66387) -> (erlang:get({Target_N66387, '$class'})):toVector(Target_N66387) end)(erlang:get({This, downloadableItem})),
+            (fun(Target_N66425) -> (erlang:get({Target_N66425, '$class'})):insert(Target_N66425, Vector) end)((fun(Target_N66432) -> (erlang:get({Target_N66432, '$class'})):getDownloadItemsEntityInstance(Target_N66432) end)('DownloadItemsEntityFactory':getInstance())),
+            Success = allbinary_java:string_concat([allbinary_java:string_concat(["Successfully inserted ", (fun(Target_N66492) -> (erlang:get({Target_N66492, '$class'})):getId(Target_N66492) end)(erlang:get({This, downloadableItem}))]), " into downloaditems table"]),
+            case (fun(Target_N66536) -> (erlang:get({Target_N66536, '$class'})):contains(Target_N66536, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert()");
+                (fun(Target_N66595) -> (erlang:get({Target_N66595, '$class'})):putF(Target_N66595, Success, This, "insert()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = allbinary_java:string_concat([allbinary_java:string_concat(["Failed to insert ", (get({get({This, downloadableItem}), '$class'})):getId(get({This, downloadableItem}))]), " into downloaditems table"]),
-            case (fun(Target_N66727) -> (get({Target_N66727, '$class'})):contains(Target_N66727, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Error = allbinary_java:string_concat([allbinary_java:string_concat(["Failed to insert ", (fun(Target_N66683) -> (erlang:get({Target_N66683, '$class'})):getId(Target_N66683) end)(erlang:get({This, downloadableItem}))]), " into downloaditems table"]),
+            case (fun(Target_N66727) -> (erlang:get({Target_N66727, '$class'})):contains(Target_N66727, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "inserts()", E);
+                (fun(Target_N66786) -> (erlang:get({Target_N66786, '$class'})):put(Target_N66786, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "inserts()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -81,19 +81,19 @@ insert(This) ->
 delete(This) ->
         try
         try
-            (fun(Target_N66921) -> (get({Target_N66921, '$class'})):delete(Target_N66921, (get({get({This, downloadableItem}), '$class'})):getId(get({This, downloadableItem}))) end)((fun(Target_N66928) -> (get({Target_N66928, '$class'})):getDownloadItemsEntityInstance(Target_N66928) end)('DownloadItemsEntityFactory':getInstance())),
+            (fun(Target_N66921) -> (erlang:get({Target_N66921, '$class'})):delete(Target_N66921, (fun(Target_N66954) -> (erlang:get({Target_N66954, '$class'})):getId(Target_N66954) end)(erlang:get({This, downloadableItem}))) end)((fun(Target_N66928) -> (erlang:get({Target_N66928, '$class'})):getDownloadItemsEntityInstance(Target_N66928) end)('DownloadItemsEntityFactory':getInstance())),
             Success = "Successfully deleted",
-            case (fun(Target_N67010) -> (get({Target_N67010, '$class'})):contains(Target_N67010, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67010) -> (erlang:get({Target_N67010, '$class'})):contains(Target_N67010, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
+                (fun(Target_N67069) -> (erlang:get({Target_N67069, '$class'})):putF(Target_N67069, Success, This, "delete()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to delete",
-            case (fun(Target_N67168) -> (get({Target_N67168, '$class'})):contains(Target_N67168, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67168) -> (erlang:get({Target_N67168, '$class'})):contains(Target_N67168, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
+                (fun(Target_N67227) -> (erlang:get({Target_N67227, '$class'})):put(Target_N67227, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -104,19 +104,19 @@ update(This) ->
         try
         try
             Success = "Update Successful",
-            Values = (get({get({This, downloadableItem}), '$class'})):toHashMap(get({This, downloadableItem})),
-            (fun(Target_N67439) -> (get({Target_N67439, '$class'})):update(Target_N67439, Values) end)((fun(Target_N67446) -> (get({Target_N67446, '$class'})):getDownloadItemsEntityInstance(Target_N67446) end)('DownloadItemsEntityFactory':getInstance())),
-            case (fun(Target_N67486) -> (get({Target_N67486, '$class'})):contains(Target_N67486, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Values = (fun(Target_N67401) -> (erlang:get({Target_N67401, '$class'})):toHashMap(Target_N67401) end)(erlang:get({This, downloadableItem})),
+            (fun(Target_N67439) -> (erlang:get({Target_N67439, '$class'})):update(Target_N67439, Values) end)((fun(Target_N67446) -> (erlang:get({Target_N67446, '$class'})):getDownloadItemsEntityInstance(Target_N67446) end)('DownloadItemsEntityFactory':getInstance())),
+            case (fun(Target_N67486) -> (erlang:get({Target_N67486, '$class'})):contains(Target_N67486, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([((get({get({This, downloadableItem}), '$class'})):getId(get({This, downloadableItem})) + get({'CommonSeps':getInstance(), 'SPACE'})), Success]), This, "update()");
+                (fun(Target_N67545) -> (erlang:get({Target_N67545, '$class'})):putF(Target_N67545, allbinary_java:string_concat([((fun(Target_N67573) -> (erlang:get({Target_N67573, '$class'})):getId(Target_N67573) end)(erlang:get({This, downloadableItem})) + erlang:get({'CommonSeps':getInstance(), 'SPACE'})), Success]), This, "update()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = allbinary_java:string_concat(["Failed to update: ", (get({get({This, downloadableItem}), '$class'})):getId(get({This, downloadableItem}))]),
-            case (fun(Target_N67721) -> (get({Target_N67721, '$class'})):contains(Target_N67721, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Error = allbinary_java:string_concat(["Failed to update: ", (fun(Target_N67682) -> (erlang:get({Target_N67682, '$class'})):getId(Target_N67682) end)(erlang:get({This, downloadableItem}))]),
+            case (fun(Target_N67721) -> (erlang:get({Target_N67721, '$class'})):contains(Target_N67721, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
+                (fun(Target_N67780) -> (erlang:get({Target_N67780, '$class'})):put(Target_N67780, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})

@@ -36,38 +36,38 @@
     apply('UsersView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'UsersView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-        Role = (fun(Target_N66168) -> (get({Target_N66168, '$class'})):get(Target_N66168, (fun(Target_N66193) -> (get({Target_N66193, '$class'})):toString(Target_N66193) end)(get(allbinary_java:static_key('UserRoleData', 'NAME')))) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface)),
+        HttpTransformInfoInterface = (erlang:get({This, '$class'})):getTransformInfoInterface(This),
+        Role = (fun(Target_N66168) -> (erlang:get({Target_N66168, '$class'})):get(Target_N66168, (fun(Target_N66193) -> (erlang:get({Target_N66193, '$class'})):toString(Target_N66193) end)(erlang:get(allbinary_java:static_key('UserRoleData', 'NAME')))) end)((erlang:get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface)),
         UserRole = 'UserRoleB':getRole(Role),
-        put({This, userVector}, (fun(Target_N66316) -> (get({Target_N66316, '$class'})):getUsersWithRole(Target_N66316, UserRole) end)('UserEntityFactory':getInstance())).
+        erlang:put({This, userVector}, (fun(Target_N66316) -> (erlang:get({Target_N66316, '$class'})):getUsersWithRole(Target_N66316, UserRole) end)('UserEntityFactory':getInstance())).
 
 isValid(This) ->
         try
         try
-            case ((get({get({This, userVector}), '$class'})):size(get({This, userVector})) > 0) of
+            case ((fun(Target_N66421) -> (erlang:get({Target_N66421, '$class'})):size(Target_N66421) end)(erlang:get({This, userVector})) > 0) of
                 true ->
                 throw({'$return', true});
                 false ->
                 throw({'$return', false})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66515) -> (get({Target_N66515, '$class'})):contains(Target_N66515, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66515) -> (erlang:get({Target_N66515, '$class'})):contains(Target_N66515, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N66574) -> (erlang:get({Target_N66574, '$class'})):put(Target_N66574, "Failed to validate", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -79,9 +79,9 @@ validationInfo(This) ->
         try
             throw({'$return', "No Users"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66737) -> (get({Target_N66737, '$class'})):contains(Target_N66737, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66737) -> (erlang:get({Target_N66737, '$class'})):contains(Target_N66737, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N66796) -> (erlang:get({Target_N66796, '$class'})):put(Target_N66796, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Getting Validation Info"})

@@ -18,18 +18,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'RendererStateFactory':new()),
+    erlang:put({?MODULE, instance}, 'RendererStateFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, loaded}, false),
-    put({This, surfaceChanged}, false),
+    erlang:put({This, loaded}, false),
+    erlang:put({This, surfaceChanged}, false),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,17 +38,17 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RendererStateFactory', instance)).
+        erlang:get(allbinary_java:static_key('RendererStateFactory', instance)).
 
 setLoaded(This, Loaded) when is_boolean(Loaded) ->
-        put({This, loaded}, Loaded).
+        erlang:put({This, loaded}, Loaded).
 
 isLoaded(This) ->
-        get({This, loaded}).
+        erlang:get({This, loaded}).
 
 setSurfaceChanged(This, Initialized) when is_boolean(Initialized) ->
-        put({This, surfaceChanged}, Initialized).
+        erlang:put({This, surfaceChanged}, Initialized).
 
 isSurfaceChanged(This) ->
-        get({This, surfaceChanged}).
+        erlang:get({This, surfaceChanged}).
 

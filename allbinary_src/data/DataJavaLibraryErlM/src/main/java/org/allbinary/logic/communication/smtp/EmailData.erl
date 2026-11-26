@@ -18,14 +18,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SERVER'}, "EMAIL_SERVER"),
-    put({?MODULE, 'NAME'}, "EMAIL_NAME"),
-    put({?MODULE, 'FROM'}, "EMAIL_FROM"),
-    put({?MODULE, 'TO'}, "EMAIL_TO"),
-    put({?MODULE, 'CC'}, "EMAIL_CC"),
-    put({?MODULE, 'BCC'}, "EMAIL_BCC"),
-    put({?MODULE, 'SUBJECT'}, "EMAIL_SUBJECT"),
-    put({?MODULE, 'CONTENT'}, "EMAIL_CONTENT"),
+    erlang:put({?MODULE, 'SERVER'}, "EMAIL_SERVER"),
+    erlang:put({?MODULE, 'NAME'}, "EMAIL_NAME"),
+    erlang:put({?MODULE, 'FROM'}, "EMAIL_FROM"),
+    erlang:put({?MODULE, 'TO'}, "EMAIL_TO"),
+    erlang:put({?MODULE, 'CC'}, "EMAIL_CC"),
+    erlang:put({?MODULE, 'BCC'}, "EMAIL_BCC"),
+    erlang:put({?MODULE, 'SUBJECT'}, "EMAIL_SUBJECT"),
+    erlang:put({?MODULE, 'CONTENT'}, "EMAIL_CONTENT"),
     ok.
 
 init_fields(This) ->
@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

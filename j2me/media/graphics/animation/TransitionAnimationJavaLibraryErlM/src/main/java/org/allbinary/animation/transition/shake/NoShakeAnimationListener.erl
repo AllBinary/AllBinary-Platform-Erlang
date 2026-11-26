@@ -22,7 +22,7 @@
     apply('ShakeAnimationListener', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NO_SHAKE_ANIMATION_LISTENER'}, 'NoShakeAnimationListener':new()),
+    erlang:put({?MODULE, 'NO_SHAKE_ANIMATION_LISTENER'}, 'NoShakeAnimationListener':new()),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

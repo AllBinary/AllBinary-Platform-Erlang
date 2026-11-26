@@ -24,16 +24,16 @@
 -allbinary_implements(['ShippingInterface']).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, name}, "Basic Shipping (5 to 7 working days)"),
-    put({This, description}, "We will soon provide a variety of shipping methods."),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, name}, "Basic Shipping (5 to 7 working days)"),
+    erlang:put({This, description}, "We will soon provide a variety of shipping methods."),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,16 +42,16 @@ new() ->
         ok.
 
 getCost(This, Order) ->
-        Basket = (get({Order, '$class'})):getBasket(Order),
+        Basket = (erlang:get({Order, '$class'})):getBasket(Order),
         Money = 'Money':new(),
-        (get({Money, '$class'})):add(Money, (get({Basket, '$class'})):getTotalWeight(Basket)),
-        (get({Money, '$class'})):multiply(Money, 1),
-        (get({Money, '$class'})):add(Money, "3.50"),
+        (erlang:get({Money, '$class'})):add(Money, (erlang:get({Basket, '$class'})):getTotalWeight(Basket)),
+        (erlang:get({Money, '$class'})):multiply(Money, 1),
+        (erlang:get({Money, '$class'})):add(Money, "3.50"),
         Money.
 
 getDescription(This) ->
-        get({This, description}).
+        erlang:get({This, description}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

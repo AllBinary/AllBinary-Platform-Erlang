@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
 
 % throws Exception
 getInstance(This, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellTypeFactory) ->
-        'BasicGeographicMap':new((fun(Target_N65846) -> (get({Target_N65846, '$class'})):getAt(Target_N65846, (((fun(Target_N65879) -> (get({Target_N65879, '$class'})):intValue(Target_N65879) end)((get({RaceTrackInfo, '$class'})):getId(RaceTrackInfo)) + 100) + 1)) end)('SmallIntegerSingletonFactory':getInstance()), (get({RaceTrackInfo, '$class'})):getName(RaceTrackInfo), (get({RaceTrackData, '$class'})):getCellTypeIdToGeographicMapCellTypeArray(RaceTrackData), (get({TiledLayerFactoryInterface, '$class'})):getMiniInstance(TiledLayerFactoryInterface, RaceTrackData), get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'}), get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'}), GeographicMapCellPositionFactoryInterface, 'GeographicMapCellPositionBaseFactory':new(), GeographicMapCellTypeFactory).
+        'BasicGeographicMap':new((fun(Target_N65846) -> (erlang:get({Target_N65846, '$class'})):getAt(Target_N65846, (((fun(Target_N65879) -> (erlang:get({Target_N65879, '$class'})):intValue(Target_N65879) end)((erlang:get({RaceTrackInfo, '$class'})):getId(RaceTrackInfo)) + 100) + 1)) end)('SmallIntegerSingletonFactory':getInstance()), (erlang:get({RaceTrackInfo, '$class'})):getName(RaceTrackInfo), (erlang:get({RaceTrackData, '$class'})):getCellTypeIdToGeographicMapCellTypeArray(RaceTrackData), (erlang:get({TiledLayerFactoryInterface, '$class'})):getMiniInstance(TiledLayerFactoryInterface, RaceTrackData), erlang:get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'}), erlang:get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'}), GeographicMapCellPositionFactoryInterface, 'GeographicMapCellPositionBaseFactory':new(), GeographicMapCellTypeFactory).
 

@@ -32,29 +32,29 @@ init_fields(This) ->
 new(Key) when (is_list(Key) orelse Key =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Key),
     This.
 
 '$init'(This, Key) when (is_list(Key) orelse Key =:= undefined) ->
     init_fields(This),
-        put({This, key}, Key).
+        erlang:put({This, key}, Key).
 
 getKey(This) ->
-        get({This, key}).
+        erlang:get({This, key}).
 
 setBufferedImage(This, BufferedImage) ->
-        (get({This, '$class'})):setIioImage(This, 'IIOImage':new(BufferedImage, undefined, undefined)).
+        (erlang:get({This, '$class'})):setIioImage(This, 'IIOImage':new(BufferedImage, undefined, undefined)).
 
 getIioImage(This) ->
-        get({This, iioImage}).
+        erlang:get({This, iioImage}).
 
 setIioImage(This, IioImage) ->
-        put({This, iioImage}, IioImage).
+        erlang:put({This, iioImage}, IioImage).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({This, '$class'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Reusable IIOImage"),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Reusable IIOImage"),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

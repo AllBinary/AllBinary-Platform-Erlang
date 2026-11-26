@@ -20,22 +20,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PlayerStateUtil':new()),
+    erlang:put({?MODULE, instance}, 'PlayerStateUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'UNREALIZED'}, "UNREALIZED"),
-    put({This, 'REALIZED'}, "REALIZED"),
-    put({This, 'PREFETCHED'}, "PREFETCHED"),
-    put({This, 'STARTED'}, "STARTED"),
-    put({This, 'CLOSED'}, "CLOSED"),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, 'UNREALIZED'}, "UNREALIZED"),
+    erlang:put({This, 'REALIZED'}, "REALIZED"),
+    erlang:put({This, 'PREFETCHED'}, "PREFETCHED"),
+    erlang:put({This, 'STARTED'}, "STARTED"),
+    erlang:put({This, 'CLOSED'}, "CLOSED"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,35 +44,35 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PlayerStateUtil', instance)).
+        erlang:get(allbinary_java:static_key('PlayerStateUtil', instance)).
 
 convert(This, State) when is_integer(State) ->
         try
-        case (State =:= get(allbinary_java:static_key('Player', 'UNREALIZED'))) of
+        case (State =:= erlang:get(allbinary_java:static_key('Player', 'UNREALIZED'))) of
             true ->
-            throw({'$return', get({This, 'UNREALIZED'})});
+            throw({'$return', erlang:get({This, 'UNREALIZED'})});
             false ->
-            case (State =:= get(allbinary_java:static_key('Player', 'REALIZED'))) of
+            case (State =:= erlang:get(allbinary_java:static_key('Player', 'REALIZED'))) of
             true ->
-            throw({'$return', get({This, 'REALIZED'})});
+            throw({'$return', erlang:get({This, 'REALIZED'})});
             false ->
-            case (State =:= get(allbinary_java:static_key('Player', 'PREFETCHED'))) of
+            case (State =:= erlang:get(allbinary_java:static_key('Player', 'PREFETCHED'))) of
             true ->
-            throw({'$return', get({This, 'PREFETCHED'})});
+            throw({'$return', erlang:get({This, 'PREFETCHED'})});
             false ->
-            case (State =:= get(allbinary_java:static_key('Player', 'STARTED'))) of
+            case (State =:= erlang:get(allbinary_java:static_key('Player', 'STARTED'))) of
             true ->
-            throw({'$return', get({This, 'STARTED'})});
+            throw({'$return', erlang:get({This, 'STARTED'})});
             false ->
-            case (State =:= get(allbinary_java:static_key('Player', 'CLOSED'))) of
+            case (State =:= erlang:get(allbinary_java:static_key('Player', 'CLOSED'))) of
             true ->
-            throw({'$return', get({This, 'CLOSED'})});
+            throw({'$return', erlang:get({This, 'CLOSED'})});
             false -> ok
         end
         end
         end
         end
         end,
-        get({get({This, commonStrings}), 'UNKNOWN'})
+        erlang:get({erlang:get({This, commonStrings}), 'UNKNOWN'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

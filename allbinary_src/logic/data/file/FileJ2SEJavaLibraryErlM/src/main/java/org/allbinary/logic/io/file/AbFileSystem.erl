@@ -25,18 +25,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbFileSystem':new()),
+    erlang:put({?MODULE, instance}, 'AbFileSystem':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,48 +45,48 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbFileSystem', instance)).
+        erlang:get(allbinary_java:static_key('AbFileSystem', instance)).
 
 isDirectoryOrFile(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         File = 'JavaFile':new(Path),
-        ((get({File, '$class'})):isDirectory(File) orelse (get({File, '$class'})):isFile(File)).
+        ((erlang:get({File, '$class'})):isDirectory(File) orelse (erlang:get({File, '$class'})):isFile(File)).
 
 isDirectory(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-        (fun(Target_N66133) -> (get({Target_N66133, '$class'})):isDirectory(Target_N66133) end)('JavaFile':new(Path)).
+        (fun(Target_N66133) -> (erlang:get({Target_N66133, '$class'})):isDirectory(Target_N66133) end)('JavaFile':new(Path)).
 
 getFilesAsStringArrayForPath(This, CurrentDirPath) when (is_list(CurrentDirPath) orelse CurrentDirPath =:= undefined) ->
         try
         File = 'JavaFile':new(CurrentDirPath),
-        case (get({File, '$class'})):exists(File) of
+        case (erlang:get({File, '$class'})):exists(File) of
             true ->
-            throw({'$return', (get({File, '$class'})):list(File)});
+            throw({'$return', (erlang:get({File, '$class'})):list(File)});
             false ->
-            throw({'$return', (fun(Target_N66302) -> (get({Target_N66302, '$class'})):getArrayInstance(Target_N66302) end)('StringUtil':getInstance())})
+            throw({'$return', (fun(Target_N66302) -> (erlang:get({Target_N66302, '$class'})):getArrayInstance(Target_N66302) end)('StringUtil':getInstance())})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 readAsString(This, FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
         Bytes = array:new(1000000, {default, 0}),
-        (get({This, '$class'})):readAsString(This, FileName, Bytes).
+        (erlang:get({This, '$class'})):readAsString(This, FileName, Bytes).
 
 readAsString(This, FileName, Bytes) when (is_list(FileName) orelse FileName =:= undefined), (is_tuple(Bytes) orelse Bytes =:= undefined) ->
         try
-        put({local, closeable}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+        erlang:put({local, ?MODULE, 'N66556', closeable}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
         try
             IdFile = 'FileInputStream':new(FileName),
-            put({local, closeable}, IdFile),
-            Size = (get({IdFile, '$class'})):read(IdFile, Bytes),
+            erlang:put({local, ?MODULE, 'N66556', closeable}, IdFile),
+            Size = (erlang:get({IdFile, '$class'})):read(IdFile, Bytes),
             case (Size > 0) of
                 true ->
                 throw({'$return', allbinary_java:to_string(Bytes, 0, Size)});
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "readAsString", E)
+            (fun(Target_N66877) -> (erlang:get({Target_N66877, '$class'})):put(Target_N66877, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "readAsString", E) end)(erlang:get({This, logUtil}))
         after
-            (get({This, '$class'})):close(This, get({local, closeable}))
+            (erlang:get({This, '$class'})):close(This, erlang:get({local, ?MODULE, 'N66556', closeable}))
         end,
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'})
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 close(This, Closeable) ->
@@ -95,12 +95,12 @@ close(This, Closeable) ->
             case (Closeable =/= undefined) of
                 true ->
                 InputStream = (Closeable),
-                (get({InputStream, '$class'})):close(InputStream);
+                (erlang:get({InputStream, '$class'})):close(InputStream);
                 false -> ok
             end,
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CLOSE'}), E),
+            (fun(Target_N67210) -> (erlang:get({Target_N67210, '$class'})):put(Target_N67210, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CLOSE'}), E) end)(erlang:get({This, logUtil})),
             throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

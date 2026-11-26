@@ -30,7 +30,7 @@
 -allbinary_implements(['Clip']).
 
 static_init() ->
-    put({?MODULE, 'NULL_CONTROL'}, 'NullJ2SEControl':new(get({get(allbinary_java:static_key('BooleanControl', 'Type')), 'MUTE'}))),
+    erlang:put({?MODULE, 'NULL_CONTROL'}, 'NullJ2SEControl':new(erlang:get({erlang:get(allbinary_java:static_key('BooleanControl', 'Type')), 'MUTE'}))),
     ok.
 
 init_fields(This) ->
@@ -39,7 +39,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -92,7 +92,7 @@ isActive(This) ->
         false.
 
 getFormat(This) ->
-        get(allbinary_java:static_key('NullAudioFormat', 'NULL_AUDIO_FORMAT')).
+        erlang:get(allbinary_java:static_key('NullAudioFormat', 'NULL_AUDIO_FORMAT')).
 
 getBufferSize(This) ->
         0.
@@ -113,7 +113,7 @@ getLevel(This) ->
         0.0.
 
 getLineInfo(This) ->
-        'Info':new(get({This, '$class'}), get(allbinary_java:static_key('NullAudioFormat', 'NULL_AUDIO_FORMAT'))).
+        'Info':new(erlang:get({This, '$class'}), erlang:get(allbinary_java:static_key('NullAudioFormat', 'NULL_AUDIO_FORMAT'))).
 
 % throws LineUnavailableException
 open(This) ->
@@ -132,7 +132,7 @@ isControlSupported(This, Control) ->
         false.
 
 getControl(This, Control) ->
-        get(allbinary_java:static_key('NullClip', 'NULL_CONTROL')).
+        erlang:get(allbinary_java:static_key('NullClip', 'NULL_CONTROL')).
 
 addLineListener(This, Listener) ->
         ok.

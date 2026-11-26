@@ -31,11 +31,11 @@ init_fields(This) ->
 new(Layer) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Layer),
     This.
 
 '$init'(This, Layer) ->
-        'RelativeLayerRelationship':'$init'(This, Layer, (fun(Target_N65691) -> (get({Target_N65691, '$class'})):createXY(Target_N65691, (get({Layer, '$class'})):getHalfWidth(Layer), (get({Layer, '$class'})):getHalfHeight(Layer)) end)('PointFactory':getInstance()), (fun(Target_N65750) -> (get({Target_N65750, '$class'})):getImmutableInstance(Target_N65750) end)('BasicArrayListUtil':getInstance())),
+        'RelativeLayerRelationship':'$init'(This, Layer, (fun(Target_N65691) -> (erlang:get({Target_N65691, '$class'})):createXY(Target_N65691, (erlang:get({Layer, '$class'})):getHalfWidth(Layer), (erlang:get({Layer, '$class'})):getHalfHeight(Layer)) end)('PointFactory':getInstance()), (fun(Target_N65750) -> (erlang:get({Target_N65750, '$class'})):getImmutableInstance(Target_N65750) end)('BasicArrayListUtil':getInstance())),
         init_fields(This).
 

@@ -32,36 +32,36 @@ init_fields(This) ->
 new(StoreName, GatewayName) when (is_list(StoreName) orelse StoreName =:= undefined), (is_list(GatewayName) orelse GatewayName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreName, GatewayName),
     This.
 
 '$init'(This, StoreName, GatewayName) when (is_list(StoreName) orelse StoreName =:= undefined), (is_list(GatewayName) orelse GatewayName =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):setStoreName(This, StoreName),
-        (get({This, '$class'})):setName(This, GatewayName).
+        (erlang:get({This, '$class'})):setStoreName(This, StoreName),
+        (erlang:get({This, '$class'})):setName(This, GatewayName).
 
 getStoreName(This) ->
-        get({This, storeName}).
+        erlang:get({This, storeName}).
 
 setStoreName(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-        put({This, storeName}, StoreName).
+        erlang:put({This, storeName}, StoreName).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
+        erlang:put({This, name}, Name).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({'PaymentGatewayPrimaryKey', '$class'})):getName('PaymentGatewayPrimaryKey')),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({'StoreFront', '$class'})):getName('StoreFront')),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " ="),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getStoreName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({'PaymentGateway', '$class'})):getName('PaymentGateway')),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "="),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getName(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({'PaymentGatewayPrimaryKey', '$class'})):getName('PaymentGatewayPrimaryKey')),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({'StoreFront', '$class'})):getName('StoreFront')),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " ="),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getStoreName(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({'PaymentGateway', '$class'})):getName('PaymentGateway')),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "="),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getName(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -25,14 +25,14 @@
     apply('TransformInfoObjectConfigGenerator', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,9 +42,9 @@ new() ->
         ok.
 
 process(This, Input) when (is_list(Input) orelse Input =:= undefined) ->
-        case (fun(Target_N65818) -> (get({Target_N65818, '$class'})):contains(Target_N65818, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N65818) -> (erlang:get({Target_N65818, '$class'})):contains(Target_N65818, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Processing", This, get({get({This, commonStrings}), 'PROCESS'}));
+            (fun(Target_N65877) -> (erlang:get({Target_N65877, '$class'})):putF(Target_N65877, "Processing", This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         Input;

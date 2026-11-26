@@ -30,10 +30,10 @@
 -allbinary_implements(['MotionGestureEventListener']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, motionGestureCollection}, 'BasicArrayListD':new()),
-    put({This, touchGestureCollection}, 'BasicArrayListD':new()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, motionGestureCollection}, 'BasicArrayListD':new()),
+    erlang:put({This, touchGestureCollection}, 'BasicArrayListD':new()),
     allbinary_java:init_field(This, signed, undefined),
     ok.
 
@@ -41,55 +41,55 @@ init_fields(This) ->
 new(Signed) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Signed),
     This.
 
 '$init'(This, Signed) ->
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, signed}, Signed).
+        (fun(Target_N66143) -> (erlang:get({Target_N66143, '$class'})):putF(Target_N66143, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, signed}, Signed).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This).
+        'ForcedLogUtil':log(erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This).
 
 onUpMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onDownMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onLeftMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onRightMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onDiagonalDownRightMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onDiagonalDownLeftMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onDiagonalUpRightMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onDiagonalUpLeftMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onPressedMotionGestureEvent(This, Ev) ->
-        (get({get({This, touchGestureCollection}), '$class'})):add(get({This, touchGestureCollection}), (get({Ev, '$class'})):getMotionGesture(Ev)).
+        (fun(Target_N67037) -> (erlang:get({Target_N67037, '$class'})):add(Target_N67037, (erlang:get({Ev, '$class'})):getMotionGesture(Ev)) end)(erlang:get({This, touchGestureCollection})).
 
 released(This, Ev) ->
         try
-            (get({get({This, touchGestureCollection}), '$class'})):add(get({This, touchGestureCollection}), (get({Ev, '$class'})):getMotionGesture(Ev)),
-            (get({get({This, signed}), '$class'})):onMotionGestureCompleted(get({This, signed}), get({This, touchGestureCollection})),
-            (get({get({This, touchGestureCollection}), '$class'})):clear(get({This, touchGestureCollection}))
+            (fun(Target_N67143) -> (erlang:get({Target_N67143, '$class'})):add(Target_N67143, (erlang:get({Ev, '$class'})):getMotionGesture(Ev)) end)(erlang:get({This, touchGestureCollection})),
+            (fun(Target_N67189) -> (erlang:get({Target_N67189, '$class'})):onMotionGestureCompleted(Target_N67189, erlang:get({This, touchGestureCollection})) end)(erlang:get({This, signed})),
+            (fun(Target_N67226) -> (erlang:get({Target_N67226, '$class'})):clear(Target_N67226) end)(erlang:get({This, touchGestureCollection}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonStrings}), 'EXCEPTION_LABEL'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67366) -> (get({Target_N67366, '$class'})):toString(Target_N67366, (get({Ev, '$class'})):getMotionGesture(Ev)) end)('StringUtil':getInstance())),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "release", E)
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67366) -> (erlang:get({Target_N67366, '$class'})):toString(Target_N67366, (erlang:get({Ev, '$class'})):getMotionGesture(Ev)) end)('StringUtil':getInstance())),
+            (fun(Target_N67415) -> (erlang:get({Target_N67415, '$class'})):put(Target_N67415, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "release", E) end)(erlang:get({This, logUtil}))
         end.
 
 onScrolledMotionGestureEvent(This, MotionGestureEvent) ->
@@ -97,25 +97,25 @@ onScrolledMotionGestureEvent(This, MotionGestureEvent) ->
 
 onMotionGestureEvent(This, Ev) ->
         try
-            MotionGestureInput = (get({Ev, '$class'})):getMotionGesture(Ev),
-            case (MotionGestureInput =:= get({'TouchMotionGestureFactory':getInstance(), 'PRESSED'})) of
+            MotionGestureInput = (erlang:get({Ev, '$class'})):getMotionGesture(Ev),
+            case (MotionGestureInput =:= erlang:get({'TouchMotionGestureFactory':getInstance(), 'PRESSED'})) of
                 true ->
-                (get({This, '$class'})):onPressedMotionGestureEvent(This, Ev);
+                (erlang:get({This, '$class'})):onPressedMotionGestureEvent(This, Ev);
                 false ->
-                case (MotionGestureInput =:= get({'TouchMotionGestureFactory':getInstance(), 'RELEASED'})) of
+                case (MotionGestureInput =:= erlang:get({'TouchMotionGestureFactory':getInstance(), 'RELEASED'})) of
                 true ->
-                (get({This, '$class'})):released(This, Ev);
+                (erlang:get({This, '$class'})):released(This, Ev);
                 false ->
-                (get({get({This, motionGestureCollection}), '$class'})):add(get({This, motionGestureCollection}), MotionGestureInput),
-                (get({get({This, signed}), '$class'})):onMotionGestureCompleted(get({This, signed}), get({This, motionGestureCollection})),
-                (get({get({This, motionGestureCollection}), '$class'})):clear(get({This, motionGestureCollection})),
-                (get({get({This, touchGestureCollection}), '$class'})):clear(get({This, touchGestureCollection}))
+                (fun(Target_N67738) -> (erlang:get({Target_N67738, '$class'})):add(Target_N67738, MotionGestureInput) end)(erlang:get({This, motionGestureCollection})),
+                (fun(Target_N67772) -> (erlang:get({Target_N67772, '$class'})):onMotionGestureCompleted(Target_N67772, erlang:get({This, motionGestureCollection})) end)(erlang:get({This, signed})),
+                (fun(Target_N67809) -> (erlang:get({Target_N67809, '$class'})):clear(Target_N67809) end)(erlang:get({This, motionGestureCollection})),
+                (fun(Target_N67832) -> (erlang:get({Target_N67832, '$class'})):clear(Target_N67832) end)(erlang:get({This, touchGestureCollection}))
             end
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonStrings}), 'EXCEPTION_LABEL'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68035) -> (get({Target_N68035, '$class'})):toString(Target_N68035, (get({Ev, '$class'})):getMotionGesture(Ev)) end)('StringUtil':getInstance())),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "onMotionGestureEvent", E)
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68035) -> (erlang:get({Target_N68035, '$class'})):toString(Target_N68035, (erlang:get({Ev, '$class'})):getMotionGesture(Ev)) end)('StringUtil':getInstance())),
+            (fun(Target_N68084) -> (erlang:get({Target_N68084, '$class'})):put(Target_N68084, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "onMotionGestureEvent", E) end)(erlang:get({This, logUtil}))
         end.
 

@@ -29,7 +29,7 @@ init_fields(This) ->
 new(ShaderComposite, HandleIndex) when is_integer(HandleIndex) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ShaderComposite, HandleIndex),
     This.
 

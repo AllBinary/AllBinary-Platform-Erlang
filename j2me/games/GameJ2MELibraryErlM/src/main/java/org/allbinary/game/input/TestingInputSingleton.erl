@@ -35,74 +35,74 @@
     apply('AllBinaryGameLayer', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'TestingInputSingleton':new()),
+    erlang:put({?MODULE, instance}, 'TestingInputSingleton':new()),
     ok.
 
 init_fields(This) ->
-    put({This, inputProcessorArray}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
-    put({This, testInputPaintable}, 'NullPaintable':getInstance()),
+    erlang:put({This, inputProcessorArray}, array:new(erlang:get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
+    erlang:put({This, testInputPaintable}, 'NullPaintable':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TestingInputSingleton', instance)).
+        erlang:get(allbinary_java:static_key('TestingInputSingleton', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'AllBinaryGameLayer':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), 'ViewPosition':getInstanceD()),
+        'AllBinaryGameLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), 'ViewPosition':getInstanceD()),
         init_fields(This),
-        'GameInputProcessorUtil':init(get({This, inputProcessorArray})).
+        'GameInputProcessorUtil':init(erlang:get({This, inputProcessorArray})).
 
 initInputProcessors(This) ->
         ok.
 
 initInputProcessorsForTestInput(This, ATestInputInterface) ->
         TestInputInterface = ATestInputInterface,
-        put({This, testInputPaintable}, TestInputInterface),
-        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'UP')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+        erlang:put({This, testInputPaintable}, TestInputInterface),
+        erlang:put({This, inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'UP')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
-, get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'DOWN')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+, erlang:get({This, inputProcessorArray}))),
+        erlang:put({This, inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'DOWN')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
-, get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'LEFT')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+, erlang:get({This, inputProcessorArray}))),
+        erlang:put({This, inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'LEFT')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
-, get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'RIGHT')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+, erlang:get({This, inputProcessorArray}))),
+        erlang:put({This, inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
-, get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM7')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+, erlang:get({This, inputProcessorArray}))),
+        erlang:put({This, inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM7')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
-, get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM9')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
+, erlang:get({This, inputProcessorArray}))),
+        erlang:put({This, inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM9')), 'GameInputProcessor':new() % Java anonymous class body: implement it as a module
 %             ok % processEvent
-, get({This, inputProcessorArray}))),
-        'GameInputProcessorUtil':init(get({This, inputProcessorArray})).
+, erlang:get({This, inputProcessorArray}))),
+        'GameInputProcessorUtil':init(erlang:get({This, inputProcessorArray})).
 
 % throws Exception
 processInputList(This, AllbinaryLayerManager, List) ->
-        put({local, key}, 0),
-        put({local, gameKeyEvent}, undefined),
-        Size = (get({List, '$class'})):size(List),
+        erlang:put({local, ?MODULE, 'N67331', key}, 0),
+        erlang:put({local, ?MODULE, 'N67331', gameKeyEvent}, undefined),
+        Size = (erlang:get({List, '$class'})):size(List),
         lists:foreach(fun(Index) ->
-            put({local, gameKeyEvent}, (array:get(Index, get({List, objectArray})))),
-            put({local, key}, (get({get({local, gameKeyEvent}), '$class'})):getKey(get({local, gameKeyEvent}))),
-            (fun(Target_N67544) -> (get({Target_N67544, '$class'})):processEvent(Target_N67544, AllbinaryLayerManager, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))) end)(array:get(get({local, key}), get({This, inputProcessorArray})))
+            erlang:put({local, ?MODULE, 'N67331', gameKeyEvent}, (array:get(Index, erlang:get({List, objectArray})))),
+            erlang:put({local, ?MODULE, 'N67331', key}, (fun(Target_N67523) -> (erlang:get({Target_N67523, '$class'})):getKey(Target_N67523) end)(erlang:get({local, ?MODULE, 'N67331', gameKeyEvent}))),
+            (fun(Target_N67544) -> (erlang:get({Target_N67544, '$class'})):processEvent(Target_N67544, AllbinaryLayerManager, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))) end)(array:get(erlang:get({local, ?MODULE, 'N67331', key}), erlang:get({This, inputProcessorArray})))
         end, lists:seq(0, Size - 1)).
 
 % throws Exception
 processInput(This, AllbinaryLayerManager) ->
-        (get({This, '$class'})):processInputList(This, AllbinaryLayerManager, (get({This, '$class'})):getGameKeyEventList(This)),
-        (fun(Target_N67800) -> (get({Target_N67800, '$class'})):clear(Target_N67800) end)((get({This, '$class'})):getGameKeyEventList(This)).
+        (erlang:get({This, '$class'})):processInputList(This, AllbinaryLayerManager, (erlang:get({This, '$class'})):getGameKeyEventList(This)),
+        (fun(Target_N67800) -> (erlang:get({Target_N67800, '$class'})):clear(Target_N67800) end)((erlang:get({This, '$class'})):getGameKeyEventList(This)).
 
 paint(This, Graphics) ->
-        (get({get({This, testInputPaintable}), '$class'})):paint(get({This, testInputPaintable}), Graphics).
+        (fun(Target_N67894) -> (erlang:get({Target_N67894, '$class'})):paint(Target_N67894, Graphics) end)(erlang:get({This, testInputPaintable})).
 
 implmentsGameInputInterface(This) ->
         true.

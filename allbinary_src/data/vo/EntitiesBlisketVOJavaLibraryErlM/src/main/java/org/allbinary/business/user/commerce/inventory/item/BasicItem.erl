@@ -36,9 +36,9 @@
 -allbinary_implements(['ItemInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, basicItemData}, 'BasicItemData':getInstance()),
     allbinary_java:init_field(This, itemId, undefined),
     allbinary_java:init_field(This, number, undefined),
     allbinary_java:init_field(This, inBaskets, undefined),
@@ -75,367 +75,367 @@ init_fields(This) ->
 new(ItemHashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ItemHashMap),
     This.
 
 '$init'(This, ItemHashMap) ->
     init_fields(This),
-        case (fun(Target_N67156) -> (get({Target_N67156, '$class'})):contains(Target_N67156, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N67156) -> (erlang:get({Target_N67156, '$class'})):contains(Target_N67156, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "Constructor(HashMap)");
+            (fun(Target_N67215) -> (erlang:get({Target_N67215, '$class'})):putF(Target_N67215, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "Constructor(HashMap)") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, itemId}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'ID'}))),
-        put({This, number}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'NUMBER'}))),
-        put({This, inBaskets}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'INBASKETS'}))),
-        put({This, weight}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'WEIGHT'}))),
-        put({This, enabled}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({'EntryData':getInstance(), 'ENABLE'}))),
-        put({This, newOrUsed}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'NEWORUSED'}))),
-        put({This, summary}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'SUMMARY'}))),
-        put({This, distributor}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'DISTRIBUTOR'}))),
-        put({This, idUsedByDistributor}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'IDUSEDBYDISTRIBUTOR'}))),
-        put({This, producedBy}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'PRODUCEDBY'}))),
-        put({This, productionDate}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'PRODUCTIONDATE'}))),
-        put({This, startProductionDate}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'STARTPRODUCTIONDATE'}))),
-        put({This, description}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'DESCRIPTION'}))),
-        put({This, keywords}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'KEYWORDS'}))),
-        put({This, category}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'CATEGORY'}))),
-        put({This, type}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'TYPE'}))),
-        put({This, smallImage}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'SMALLIMAGE'}))),
-        put({This, mediumImage}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'MEDIUMIMAGE'}))),
-        put({This, largeImage}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'LARGEIMAGE'}))),
-        put({This, timeEntered}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({'EntryData':getInstance(), 'TIMECREATED'}))),
-        put({This, lastModified}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}))),
-        put({This, price}, 'Money':new((get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'PRICE'})))),
-        put({This, comment}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'COMMENT'}))),
-        put({This, customs}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'CUSTOMS'}))),
-        (get({This, '$class'})):setDownloads(This, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'DOWNLOADS'}))),
-        put({This, groups}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'GROUPS'}))),
-        put({This, options}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'OPTIONS'}))),
-        put({This, permissions}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'PERMISSIONS'}))),
-        put({This, specials}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get({get({This, basicItemData}), 'SPECIALS'}))).
+        erlang:put({This, itemId}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'ID'}))),
+        erlang:put({This, number}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'NUMBER'}))),
+        erlang:put({This, inBaskets}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'INBASKETS'}))),
+        erlang:put({This, weight}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'WEIGHT'}))),
+        erlang:put({This, enabled}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({'EntryData':getInstance(), 'ENABLE'}))),
+        erlang:put({This, newOrUsed}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'NEWORUSED'}))),
+        erlang:put({This, summary}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'SUMMARY'}))),
+        erlang:put({This, distributor}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'DISTRIBUTOR'}))),
+        erlang:put({This, idUsedByDistributor}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'IDUSEDBYDISTRIBUTOR'}))),
+        erlang:put({This, producedBy}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'PRODUCEDBY'}))),
+        erlang:put({This, productionDate}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'PRODUCTIONDATE'}))),
+        erlang:put({This, startProductionDate}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'STARTPRODUCTIONDATE'}))),
+        erlang:put({This, description}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'DESCRIPTION'}))),
+        erlang:put({This, keywords}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'KEYWORDS'}))),
+        erlang:put({This, category}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'CATEGORY'}))),
+        erlang:put({This, type}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'TYPE'}))),
+        erlang:put({This, smallImage}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'SMALLIMAGE'}))),
+        erlang:put({This, mediumImage}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'MEDIUMIMAGE'}))),
+        erlang:put({This, largeImage}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'LARGEIMAGE'}))),
+        erlang:put({This, timeEntered}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({'EntryData':getInstance(), 'TIMECREATED'}))),
+        erlang:put({This, lastModified}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}))),
+        erlang:put({This, price}, 'Money':new((erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'PRICE'})))),
+        erlang:put({This, comment}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'COMMENT'}))),
+        erlang:put({This, customs}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'CUSTOMS'}))),
+        (erlang:get({This, '$class'})):setDownloads(This, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'DOWNLOADS'}))),
+        erlang:put({This, groups}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'GROUPS'}))),
+        erlang:put({This, options}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'OPTIONS'}))),
+        erlang:put({This, permissions}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'PERMISSIONS'}))),
+        erlang:put({This, specials}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get({erlang:get({This, basicItemData}), 'SPECIALS'}))).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        case (fun(Target_N69307) -> (get({Target_N69307, '$class'})):contains(Target_N69307, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N69307) -> (erlang:get({Target_N69307, '$class'})):contains(Target_N69307, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N69366) -> (erlang:get({Target_N69366, '$class'})):putF(Target_N69366, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        EMPTY = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        put({This, itemId}, (fun(Target_N69502) -> (get({Target_N69502, '$class'})):getNext(Target_N69502) end)('ProductIdGenerator':new())),
-        put({This, number}, get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
-        put({This, inBaskets}, EMPTY),
-        put({This, weight}, EMPTY),
-        put({This, enabled}, EMPTY),
-        put({This, newOrUsed}, EMPTY),
-        put({This, summary}, EMPTY),
-        put({This, distributor}, EMPTY),
-        put({This, idUsedByDistributor}, EMPTY),
-        put({This, producedBy}, EMPTY),
-        put({This, productionDate}, EMPTY),
-        put({This, startProductionDate}, EMPTY),
-        put({This, description}, EMPTY),
-        put({This, keywords}, EMPTY),
-        put({This, category}, EMPTY),
-        put({This, type}, EMPTY),
-        put({This, smallImage}, EMPTY),
-        put({This, mediumImage}, EMPTY),
-        put({This, largeImage}, EMPTY),
-        put({This, timeEntered}, EMPTY),
-        put({This, lastModified}, EMPTY),
-        put({This, price}, 'Money':new()),
-        put({This, comment}, EMPTY),
-        put({This, customs}, EMPTY),
-        (get({This, '$class'})):setDownloads(This, EMPTY),
-        put({This, groups}, EMPTY),
-        put({This, options}, EMPTY),
-        put({This, permissions}, EMPTY),
-        put({This, specials}, EMPTY).
+        EMPTY = erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
+        erlang:put({This, itemId}, (fun(Target_N69502) -> (erlang:get({Target_N69502, '$class'})):getNext(Target_N69502) end)('ProductIdGenerator':new())),
+        erlang:put({This, number}, erlang:get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
+        erlang:put({This, inBaskets}, EMPTY),
+        erlang:put({This, weight}, EMPTY),
+        erlang:put({This, enabled}, EMPTY),
+        erlang:put({This, newOrUsed}, EMPTY),
+        erlang:put({This, summary}, EMPTY),
+        erlang:put({This, distributor}, EMPTY),
+        erlang:put({This, idUsedByDistributor}, EMPTY),
+        erlang:put({This, producedBy}, EMPTY),
+        erlang:put({This, productionDate}, EMPTY),
+        erlang:put({This, startProductionDate}, EMPTY),
+        erlang:put({This, description}, EMPTY),
+        erlang:put({This, keywords}, EMPTY),
+        erlang:put({This, category}, EMPTY),
+        erlang:put({This, type}, EMPTY),
+        erlang:put({This, smallImage}, EMPTY),
+        erlang:put({This, mediumImage}, EMPTY),
+        erlang:put({This, largeImage}, EMPTY),
+        erlang:put({This, timeEntered}, EMPTY),
+        erlang:put({This, lastModified}, EMPTY),
+        erlang:put({This, price}, 'Money':new()),
+        erlang:put({This, comment}, EMPTY),
+        erlang:put({This, customs}, EMPTY),
+        (erlang:get({This, '$class'})):setDownloads(This, EMPTY),
+        erlang:put({This, groups}, EMPTY),
+        erlang:put({This, options}, EMPTY),
+        erlang:put({This, permissions}, EMPTY),
+        erlang:put({This, specials}, EMPTY).
 
 setId(This, ItemId) when (is_list(ItemId) orelse ItemId =:= undefined) ->
-        put({This, itemId}, ItemId).
+        erlang:put({This, itemId}, ItemId).
 
 setNumber(This, Number) when (is_list(Number) orelse Number =:= undefined) ->
-        put({This, number}, Number).
+        erlang:put({This, number}, Number).
 
 setInBaskets(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, inBaskets}, Value).
+        erlang:put({This, inBaskets}, Value).
 
 setWeight(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, weight}, Value).
+        erlang:put({This, weight}, Value).
 
 setNewOrUsed(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, newOrUsed}, Value).
+        erlang:put({This, newOrUsed}, Value).
 
 setSummary(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, summary}, Value).
+        erlang:put({This, summary}, Value).
 
 setDistributor(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, distributor}, Value).
+        erlang:put({This, distributor}, Value).
 
 setIdUsedByDistributor(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, idUsedByDistributor}, Value).
+        erlang:put({This, idUsedByDistributor}, Value).
 
 setProducedBy(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, producedBy}, Value).
+        erlang:put({This, producedBy}, Value).
 
 setProductionDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, productionDate}, Value).
+        erlang:put({This, productionDate}, Value).
 
 setStartProductionDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, startProductionDate}, Value).
+        erlang:put({This, startProductionDate}, Value).
 
 setDescription(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, description}, Value).
+        erlang:put({This, description}, Value).
 
 setKeywords(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, keywords}, Value).
+        erlang:put({This, keywords}, Value).
 
 setCategory(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, category}, Value).
+        erlang:put({This, category}, Value).
 
 setType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, type}, Value).
+        erlang:put({This, type}, Value).
 
 setSmallImage(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, smallImage}, Value).
+        erlang:put({This, smallImage}, Value).
 
 setMediumImage(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, mediumImage}, Value).
+        erlang:put({This, mediumImage}, Value).
 
 setLargeImage(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, largeImage}, Value).
+        erlang:put({This, largeImage}, Value).
 
 setTimeEntered(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, timeEntered}, Value).
+        erlang:put({This, timeEntered}, Value).
 
 setLastModified(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, lastModified}, Value).
+        erlang:put({This, lastModified}, Value).
 
 setPrice(This, Value) ->
-        put({This, price}, Value).
+        erlang:put({This, price}, Value).
 
 setComment(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, comment}, Value).
+        erlang:put({This, comment}, Value).
 
 setCustoms(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, customs}, Value).
+        erlang:put({This, customs}, Value).
 
 setDownloads(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, downloads}, Value),
-        case (not (fun(Target_N72073) -> (get({Target_N72073, '$class'})):isEmpty(Target_N72073, get({This, downloads})) end)('StringValidationUtil':getInstance())) of
+        erlang:put({This, downloads}, Value),
+        case (not (fun(Target_N72073) -> (erlang:get({Target_N72073, '$class'})):isEmpty(Target_N72073, erlang:get({This, downloads})) end)('StringValidationUtil':getInstance())) of
             true ->
-            DownloadInteger = allbinary_java:to_string(get({This, downloads})),
-            case ((get({DownloadInteger, '$class'})):intValue(DownloadInteger) =/= 0) of
+            DownloadInteger = allbinary_java:to_string(erlang:get({This, downloads})),
+            case ((erlang:get({DownloadInteger, '$class'})):intValue(DownloadInteger) =/= 0) of
                 true ->
-                (get({This, '$class'})):setDownloadable(This, true);
+                (erlang:get({This, '$class'})):setDownloadable(This, true);
                 false -> ok
             end;
             false -> ok
         end.
 
 setGroups(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, groups}, Value).
+        erlang:put({This, groups}, Value).
 
 setOptions(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, options}, Value).
+        erlang:put({This, options}, Value).
 
 setPermissions(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, permissions}, Value).
+        erlang:put({This, permissions}, Value).
 
 setSpecials(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, specials}, Value).
+        erlang:put({This, specials}, Value).
 
 setEnabled(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, enabled}, Value).
+        erlang:put({This, enabled}, Value).
 
 getId(This) ->
-        get({This, itemId}).
+        erlang:get({This, itemId}).
 
 getNumber(This) ->
-        get({This, number}).
+        erlang:get({This, number}).
 
 getInBaskets(This) ->
-        get({This, inBaskets}).
+        erlang:get({This, inBaskets}).
 
 getWeight(This) ->
-        get({This, weight}).
+        erlang:get({This, weight}).
 
 getNewOrUsed(This) ->
-        get({This, newOrUsed}).
+        erlang:get({This, newOrUsed}).
 
 getSummary(This) ->
-        get({This, summary}).
+        erlang:get({This, summary}).
 
 getDistributor(This) ->
-        get({This, distributor}).
+        erlang:get({This, distributor}).
 
 getIdUsedByDistributor(This) ->
-        get({This, idUsedByDistributor}).
+        erlang:get({This, idUsedByDistributor}).
 
 getProducedBy(This) ->
-        get({This, producedBy}).
+        erlang:get({This, producedBy}).
 
 getProductionDate(This) ->
-        get({This, productionDate}).
+        erlang:get({This, productionDate}).
 
 getStartProductionDate(This) ->
-        get({This, startProductionDate}).
+        erlang:get({This, startProductionDate}).
 
 getDescription(This) ->
-        get({This, description}).
+        erlang:get({This, description}).
 
 getKeywords(This) ->
-        get({This, keywords}).
+        erlang:get({This, keywords}).
 
 getCategory(This) ->
-        get({This, category}).
+        erlang:get({This, category}).
 
 getType(This) ->
-        get({This, type}).
+        erlang:get({This, type}).
 
 getSmallImage(This) ->
-        get({This, smallImage}).
+        erlang:get({This, smallImage}).
 
 getMediumImage(This) ->
-        get({This, mediumImage}).
+        erlang:get({This, mediumImage}).
 
 getLargeImage(This) ->
-        get({This, largeImage}).
+        erlang:get({This, largeImage}).
 
 getTimeEntered(This) ->
-        get({This, timeEntered}).
+        erlang:get({This, timeEntered}).
 
 getLastModified(This) ->
-        get({This, lastModified}).
+        erlang:get({This, lastModified}).
 
 getPrice(This) ->
-        get({This, price}).
+        erlang:get({This, price}).
 
 getComment(This) ->
-        get({This, comment}).
+        erlang:get({This, comment}).
 
 getCustoms(This) ->
-        get({This, customs}).
+        erlang:get({This, customs}).
 
 getDownloads(This) ->
-        get({This, downloads}).
+        erlang:get({This, downloads}).
 
 getGroups(This) ->
-        get({This, groups}).
+        erlang:get({This, groups}).
 
 getOptions(This) ->
-        get({This, options}).
+        erlang:get({This, options}).
 
 getPermissions(This) ->
-        get({This, permissions}).
+        erlang:get({This, permissions}).
 
 getSpecials(This) ->
-        get({This, specials}).
+        erlang:get({This, specials}).
 
 setDownloadable(This, Downloadable) when is_boolean(Downloadable) ->
-        put({This, downloadable}, Downloadable).
+        erlang:put({This, downloadable}, Downloadable).
 
 isDownloadable(This) ->
-        get({This, downloadable}).
+        erlang:get({This, downloadable}).
 
 getEnabled(This) ->
-        get({This, enabled}).
+        erlang:get({This, enabled}).
 
 getTotal(This) ->
-        ItemTotal = 'Money':new(get({This, price})),
-        (get({ItemTotal, '$class'})):multiply(ItemTotal, (get({get({This, number}), '$class'})):intValue(get({This, number}))),
+        ItemTotal = 'Money':new(erlang:get({This, price})),
+        (erlang:get({ItemTotal, '$class'})):multiply(ItemTotal, (fun(Target_N74137) -> (erlang:get({Target_N74137, '$class'})):intValue(Target_N74137) end)(erlang:get({This, number}))),
         ItemTotal.
 
 toHashMap(This) ->
-        case (fun(Target_N74219) -> (get({Target_N74219, '$class'})):contains(Target_N74219, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N74219) -> (erlang:get({Target_N74219, '$class'})):contains(Target_N74219, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "toHashMap");
+            (fun(Target_N74278) -> (erlang:get({Target_N74278, '$class'})):putF(Target_N74278, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "toHashMap") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        HashMap = (fun(Target_N74341) -> (get({Target_N74341, '$class'})):createHashMap(Target_N74341) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'ID'}), get({This, itemId})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'NUMBER'}), get({This, number})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'INBASKETS'}), get({This, inBaskets})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'WEIGHT'}), get({This, weight})),
-        (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'ENABLE'}), get({This, enabled})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'NEWORUSED'}), get({This, newOrUsed})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'SUMMARY'}), get({This, summary})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'DISTRIBUTOR'}), get({This, distributor})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'IDUSEDBYDISTRIBUTOR'}), get({This, idUsedByDistributor})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'PRODUCEDBY'}), get({This, producedBy})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'PRODUCTIONDATE'}), get({This, productionDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'STARTPRODUCTIONDATE'}), get({This, startProductionDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'DESCRIPTION'}), get({This, description})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'KEYWORDS'}), get({This, keywords})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'CATEGORY'}), get({This, category})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'TYPE'}), get({This, type})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'SMALLIMAGE'}), get({This, smallImage})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'MEDIUMIMAGE'}), get({This, mediumImage})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'LARGEIMAGE'}), get({This, largeImage})),
+        HashMap = (fun(Target_N74341) -> (erlang:get({Target_N74341, '$class'})):createHashMap(Target_N74341) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'ID'}), erlang:get({This, itemId})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'NUMBER'}), erlang:get({This, number})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'INBASKETS'}), erlang:get({This, inBaskets})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'WEIGHT'}), erlang:get({This, weight})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'EntryData':getInstance(), 'ENABLE'}), erlang:get({This, enabled})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'NEWORUSED'}), erlang:get({This, newOrUsed})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'SUMMARY'}), erlang:get({This, summary})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'DISTRIBUTOR'}), erlang:get({This, distributor})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'IDUSEDBYDISTRIBUTOR'}), erlang:get({This, idUsedByDistributor})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'PRODUCEDBY'}), erlang:get({This, producedBy})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'PRODUCTIONDATE'}), erlang:get({This, productionDate})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'STARTPRODUCTIONDATE'}), erlang:get({This, startProductionDate})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'DESCRIPTION'}), erlang:get({This, description})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'KEYWORDS'}), erlang:get({This, keywords})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'CATEGORY'}), erlang:get({This, category})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'TYPE'}), erlang:get({This, type})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'SMALLIMAGE'}), erlang:get({This, smallImage})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'MEDIUMIMAGE'}), erlang:get({This, mediumImage})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'LARGEIMAGE'}), erlang:get({This, largeImage})),
         Calendar = 'JavaCalendar':getInstance(),
-        Time = (fun(Target_N75401) -> (get({Target_N75401, '$class'})):toString(Target_N75401) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar)),
-        (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'PRICE'}), (get({get({This, price}), '$class'})):toString(get({This, price}))),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'COMMENT'}), get({This, comment})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'CUSTOMS'}), get({This, customs})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'DOWNLOADS'}), (get({This, '$class'})):getDownloads(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'GROUPS'}), get({This, groups})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'OPTIONS'}), get({This, options})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'PERMISSIONS'}), get({This, permissions})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'SPECIALS'}), get({This, specials})),
+        Time = (fun(Target_N75401) -> (erlang:get({Target_N75401, '$class'})):toString(Target_N75401) end)((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'PRICE'}), (fun(Target_N75547) -> (erlang:get({Target_N75547, '$class'})):toString(Target_N75547) end)(erlang:get({This, price}))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'COMMENT'}), erlang:get({This, comment})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'CUSTOMS'}), erlang:get({This, customs})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'DOWNLOADS'}), (erlang:get({This, '$class'})):getDownloads(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'GROUPS'}), erlang:get({This, groups})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'OPTIONS'}), erlang:get({This, options})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'PERMISSIONS'}), erlang:get({This, permissions})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'SPECIALS'}), erlang:get({This, specials})),
         HashMap.
 
 toVector(This) ->
-        case (fun(Target_N75968) -> (get({Target_N75968, '$class'})):contains(Target_N75968, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N75968) -> (erlang:get({Target_N75968, '$class'})):contains(Target_N75968, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "toVector");
+            (fun(Target_N76027) -> (erlang:get({Target_N76027, '$class'})):putF(Target_N76027, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "toVector") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         Values = 'BasicArrayListD':new(),
-        (get({Values, '$class'})):add(Values, get({This, itemId})),
-        (get({Values, '$class'})):add(Values, get({This, number})),
-        (get({Values, '$class'})):add(Values, get({This, inBaskets})),
-        (get({Values, '$class'})):add(Values, get({This, weight})),
-        (get({Values, '$class'})):add(Values, get({This, enabled})),
-        (get({Values, '$class'})):add(Values, get({This, newOrUsed})),
-        (get({Values, '$class'})):add(Values, get({This, summary})),
-        (get({Values, '$class'})):add(Values, get({This, distributor})),
-        (get({Values, '$class'})):add(Values, get({This, idUsedByDistributor})),
-        (get({Values, '$class'})):add(Values, get({This, producedBy})),
-        (get({Values, '$class'})):add(Values, get({This, productionDate})),
-        (get({Values, '$class'})):add(Values, get({This, startProductionDate})),
-        (get({Values, '$class'})):add(Values, get({This, description})),
-        (get({Values, '$class'})):add(Values, get({This, keywords})),
-        (get({Values, '$class'})):add(Values, get({This, category})),
-        (get({Values, '$class'})):add(Values, get({This, type})),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getSmallImage(This)),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getMediumImage(This)),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getLargeImage(This)),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemId})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, number})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, inBaskets})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, weight})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, enabled})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, newOrUsed})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, summary})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, distributor})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, idUsedByDistributor})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, producedBy})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, productionDate})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, startProductionDate})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, description})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, keywords})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, category})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, type})),
+        (erlang:get({Values, '$class'})):add(Values, (erlang:get({This, '$class'})):getSmallImage(This)),
+        (erlang:get({Values, '$class'})):add(Values, (erlang:get({This, '$class'})):getMediumImage(This)),
+        (erlang:get({Values, '$class'})):add(Values, (erlang:get({This, '$class'})):getLargeImage(This)),
         Calendar = 'JavaCalendar':getInstance(),
-        Time = (fun(Target_N76818) -> (get({Target_N76818, '$class'})):toString(Target_N76818) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar)),
-        (get({Values, '$class'})):add(Values, Time),
-        (get({Values, '$class'})):add(Values, Time),
-        (get({Values, '$class'})):add(Values, (get({get({This, price}), '$class'})):toString(get({This, price}))),
-        (get({Values, '$class'})):add(Values, get({This, comment})),
-        (get({Values, '$class'})):add(Values, get({This, customs})),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getDownloads(This)),
-        (get({Values, '$class'})):add(Values, get({This, groups})),
-        (get({Values, '$class'})):add(Values, get({This, options})),
-        (get({Values, '$class'})):add(Values, get({This, permissions})),
-        (get({Values, '$class'})):add(Values, get({This, specials})),
+        Time = (fun(Target_N76818) -> (erlang:get({Target_N76818, '$class'})):toString(Target_N76818) end)((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar)),
+        (erlang:get({Values, '$class'})):add(Values, Time),
+        (erlang:get({Values, '$class'})):add(Values, Time),
+        (erlang:get({Values, '$class'})):add(Values, (fun(Target_N76955) -> (erlang:get({Target_N76955, '$class'})):toString(Target_N76955) end)(erlang:get({This, price}))),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, comment})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, customs})),
+        (erlang:get({Values, '$class'})):add(Values, (erlang:get({This, '$class'})):getDownloads(This)),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, groups})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, options})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, permissions})),
+        (erlang:get({Values, '$class'})):add(Values, erlang:get({This, specials})),
         Values.
 
 % throws Exception
 getKey(This) ->
-        (get({This, '$class'})):getId(This).
+        (erlang:get({This, '$class'})):getId(This).
 

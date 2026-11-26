@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'TouchScreenFactory':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'TouchScreenFactory':new()),
     ok.
 
 init_fields(This) ->
     allbinary_java:init_field(This, multiTouch, false),
     allbinary_java:init_field(This, touch, false),
-    put({This, touchScreenType}, get({'TouchScreenTypesFactory':getInstance(), 'NOTOUCH'})),
+    erlang:put({This, touchScreenType}, erlang:get({'TouchScreenTypesFactory':getInstance(), 'NOTOUCH'})),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,17 +40,17 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('TouchScreenFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('TouchScreenFactory', 'SINGLETON')).
 
 isMultiTouch(This) ->
-        get({This, multiTouch}).
+        erlang:get({This, multiTouch}).
 
 setTouch(This, Touch) when is_boolean(Touch) ->
         ok.
 
 isTouch(This) ->
-        get({This, touch}).
+        erlang:get({This, touch}).
 
 getTouchScreenType(This) ->
-        get({This, touchScreenType}).
+        erlang:get({This, touchScreenType}).
 

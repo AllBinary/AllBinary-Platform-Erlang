@@ -34,57 +34,57 @@ init_fields(This) ->
 new(FileInputStream) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FileInputStream),
     This.
 
 '$init'(This, FileInputStream) ->
     'InputStream':'$init'(This),
     init_fields(This),
-        put({This, fileInputStream}, FileInputStream).
+        erlang:put({This, fileInputStream}, FileInputStream).
 
 mark(This, Readlimit) when is_integer(Readlimit) ->
-        (get({get({This, fileInputStream}), '$class'})):mark(get({This, fileInputStream}), Readlimit);
+        (fun(Target_N65837) -> (erlang:get({Target_N65837, '$class'})):mark(Target_N65837, Readlimit) end)(erlang:get({This, fileInputStream}));
 mark(This, Argument1) ->
     'InputStream':mark(This, Argument1).
 
 markSupported(This) ->
-        (get({get({This, fileInputStream}), '$class'})):markSupported(get({This, fileInputStream})).
+        (fun(Target_N65923) -> (erlang:get({Target_N65923, '$class'})):markSupported(Target_N65923) end)(erlang:get({This, fileInputStream})).
 
 % throws IOException
 reset(This) ->
-        (get({get({This, fileInputStream}), '$class'})):reset(get({This, fileInputStream})).
+        (fun(Target_N65983) -> (erlang:get({Target_N65983, '$class'})):reset(Target_N65983) end)(erlang:get({This, fileInputStream})).
 
 % throws IOException
 available(This) ->
-        (get({get({This, fileInputStream}), '$class'})):available(get({This, fileInputStream})).
+        (fun(Target_N66057) -> (erlang:get({Target_N66057, '$class'})):available(Target_N66057) end)(erlang:get({This, fileInputStream})).
 
 % throws IOException
 close(This) ->
-        (get({get({This, fileInputStream}), '$class'})):close(get({This, fileInputStream})).
+        (fun(Target_N66128) -> (erlang:get({Target_N66128, '$class'})):close(Target_N66128) end)(erlang:get({This, fileInputStream})).
 
 getChannel(This) ->
-        (get({get({This, fileInputStream}), '$class'})):getChannel(get({This, fileInputStream})).
+        (fun(Target_N66198) -> (erlang:get({Target_N66198, '$class'})):getChannel(Target_N66198) end)(erlang:get({This, fileInputStream})).
 
 % throws IOException
 read(This) ->
-        (get({get({This, fileInputStream}), '$class'})):read(get({This, fileInputStream})).
+        (fun(Target_N66251) -> (erlang:get({Target_N66251, '$class'})):read(Target_N66251) end)(erlang:get({This, fileInputStream})).
 
 % throws IOException
 read(This, B) when (is_tuple(B) orelse B =:= undefined) ->
-        (get({get({This, fileInputStream}), '$class'})):read(get({This, fileInputStream}), B);
+        (fun(Target_N66326) -> (erlang:get({Target_N66326, '$class'})):read(Target_N66326, B) end)(erlang:get({This, fileInputStream}));
 read(This, Argument1) ->
     'InputStream':read(This, Argument1).
 
 % throws IOException
 read(This, Buffer, Offset, Count) when (is_tuple(Buffer) orelse Buffer =:= undefined), is_integer(Offset), is_integer(Count) ->
-        (get({get({This, fileInputStream}), '$class'})):read(get({This, fileInputStream}), Buffer, Offset, Count);
+        (fun(Target_N66429) -> (erlang:get({Target_N66429, '$class'})):read(Target_N66429, Buffer, Offset, Count) end)(erlang:get({This, fileInputStream}));
 read(This, Argument1, Argument2, Argument3) ->
     'InputStream':read(This, Argument1, Argument2, Argument3).
 
 % throws IOException
 skip(This, N) when is_integer(N) ->
-        (get({get({This, fileInputStream}), '$class'})):skip(get({This, fileInputStream}), N);
+        (fun(Target_N66574) -> (erlang:get({Target_N66574, '$class'})):skip(Target_N66574, N) end)(erlang:get({This, fileInputStream}));
 skip(This, Argument1) ->
     'InputStream':skip(This, Argument1).
 

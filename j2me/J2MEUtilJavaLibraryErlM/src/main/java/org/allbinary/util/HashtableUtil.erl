@@ -20,17 +20,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HashtableUtil':new()),
+    erlang:put({?MODULE, instance}, 'HashtableUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
+    erlang:put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,39 +39,39 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HashtableUtil', instance)).
+        erlang:get(allbinary_java:static_key('HashtableUtil', instance)).
 
 putAll(This, FromHashtable, Hashtable) ->
-        Enumeration = (get({FromHashtable, '$class'})):keys(FromHashtable),
-        put({local, keyCanBeNull}, undefined),
-        put({local, valueCanBeNull}, undefined),
-        (fun Loop() -> case (get({get({This, enumerationUtil}), '$class'})):hasMoreElements(get({This, enumerationUtil}), Enumeration) of true ->
-            put({local, keyCanBeNull}, (get({get({This, enumerationUtil}), '$class'})):nextElement(get({This, enumerationUtil}), Enumeration)),
-            put({local, valueCanBeNull}, (get({Hashtable, '$class'})):get(Hashtable, get({local, keyCanBeNull}))),
-            case (get({local, valueCanBeNull}) =:= undefined) of
+        Enumeration = (erlang:get({FromHashtable, '$class'})):keys(FromHashtable),
+        erlang:put({local, ?MODULE, 'N65776', keyCanBeNull}, undefined),
+        erlang:put({local, ?MODULE, 'N65776', valueCanBeNull}, undefined),
+        (fun Loop() -> case (fun(Target_N66058) -> (erlang:get({Target_N66058, '$class'})):hasMoreElements(Target_N66058, Enumeration) end)(erlang:get({This, enumerationUtil})) of true ->
+            erlang:put({local, ?MODULE, 'N65776', keyCanBeNull}, (fun(Target_N65911) -> (erlang:get({Target_N65911, '$class'})):nextElement(Target_N65911, Enumeration) end)(erlang:get({This, enumerationUtil}))),
+            erlang:put({local, ?MODULE, 'N65776', valueCanBeNull}, (erlang:get({Hashtable, '$class'})):get(Hashtable, erlang:get({local, ?MODULE, 'N65776', keyCanBeNull}))),
+            case (erlang:get({local, ?MODULE, 'N65776', valueCanBeNull}) =:= undefined) of
                 true ->
                 ok;
                 false ->
-                (get({Hashtable, '$class'})):put(Hashtable, get({local, keyCanBeNull}), get({local, valueCanBeNull}))
+                (erlang:get({Hashtable, '$class'})):put(Hashtable, erlang:get({local, ?MODULE, 'N65776', keyCanBeNull}), erlang:get({local, ?MODULE, 'N65776', valueCanBeNull}))
             end,
             Loop();
         false -> ok end end)().
 
 getKeysAsArray(This, Hashtable) ->
-        ObjectArray = array:new((get({Hashtable, '$class'})):size(Hashtable), {default, undefined}),
-        put({local, index}, 0),
-        Enumeration = (get({Hashtable, '$class'})):keys(Hashtable),
-        (fun Loop() -> case (get({get({This, enumerationUtil}), '$class'})):hasMoreElements(get({This, enumerationUtil}), Enumeration) of true ->
-            array:set(allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1)), (get({get({This, enumerationUtil}), '$class'})):nextElement(get({This, enumerationUtil}), Enumeration), ObjectArray),
+        erlang:put({local, ?MODULE, 'N66195', objectArray}, array:new((erlang:get({Hashtable, '$class'})):size(Hashtable), {default, undefined})),
+        erlang:put({local, ?MODULE, 'N66195', index}, 0),
+        Enumeration = (erlang:get({Hashtable, '$class'})):keys(Hashtable),
+        (fun Loop() -> case (fun(Target_N66432) -> (erlang:get({Target_N66432, '$class'})):hasMoreElements(Target_N66432, Enumeration) end)(erlang:get({This, enumerationUtil})) of true ->
+            erlang:put({local, ?MODULE, 'N66195', objectArray}, array:set(allbinary_java:first(erlang:get({local, ?MODULE, 'N66195', index}), erlang:put({local, ?MODULE, 'N66195', index}, erlang:get({local, ?MODULE, 'N66195', index}) + 1)), (fun(Target_N66398) -> (erlang:get({Target_N66398, '$class'})):nextElement(Target_N66398, Enumeration) end)(erlang:get({This, enumerationUtil})), erlang:get({local, ?MODULE, 'N66195', objectArray}))),
             Loop();
         false -> ok end end)(),
-        ObjectArray.
+        erlang:get({local, ?MODULE, 'N66195', objectArray}).
 
 getKeysAsList(This, Hashtable) ->
-        List = 'BasicArrayListS':new((get({Hashtable, '$class'})):size(Hashtable)),
-        Enumeration = (get({Hashtable, '$class'})):keys(Hashtable),
-        (fun Loop() -> case (get({get({This, enumerationUtil}), '$class'})):hasMoreElements(get({This, enumerationUtil}), Enumeration) of true ->
-            (get({List, '$class'})):add(List, (get({get({This, enumerationUtil}), '$class'})):nextElement(get({This, enumerationUtil}), Enumeration)),
+        List = 'BasicArrayListS':new((erlang:get({Hashtable, '$class'})):size(Hashtable)),
+        Enumeration = (erlang:get({Hashtable, '$class'})):keys(Hashtable),
+        (fun Loop() -> case (fun(Target_N66738) -> (erlang:get({Target_N66738, '$class'})):hasMoreElements(Target_N66738, Enumeration) end)(erlang:get({This, enumerationUtil})) of true ->
+            (erlang:get({List, '$class'})):add(List, (fun(Target_N66703) -> (erlang:get({Target_N66703, '$class'})):nextElement(Target_N66703, Enumeration) end)(erlang:get({This, enumerationUtil}))),
             Loop();
         false -> ok end end)(),
         List.

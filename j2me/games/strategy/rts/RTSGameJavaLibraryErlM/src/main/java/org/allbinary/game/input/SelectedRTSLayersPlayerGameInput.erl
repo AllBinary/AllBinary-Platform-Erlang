@@ -49,12 +49,12 @@
     apply('PlayerGameInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, inputProcessorArray}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
+    erlang:put({This, inputProcessorArray}, array:new(erlang:get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
     allbinary_java:init_field(This, list, undefined),
-    put({This, isSingleKeyProcessing}, ((fun(Target_N66597) -> (get({Target_N66597, '$class'})):isFeature(Target_N66597, get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_REPEAT_PRESS'})) end)('Features':getInstance()) orelse (fun(Target_N66648) -> (get({Target_N66648, '$class'})):isFeature(Target_N66648, get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_PRESS'})) end)('Features':getInstance()))),
-    put({This, selectedRTSLayersList}, 'BasicArrayListD':new()),
-    put({This, preSelectedRTSLayersList}, 'BasicArrayListD':new()),
-    put({This, paintSelectedRTSLayersList}, (fun(Target_N66810) -> (get({Target_N66810, '$class'})):getImmutableInstance(Target_N66810) end)('BasicArrayListUtil':getInstance())),
+    erlang:put({This, isSingleKeyProcessing}, ((fun(Target_N66597) -> (erlang:get({Target_N66597, '$class'})):isFeature(Target_N66597, erlang:get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_REPEAT_PRESS'})) end)('Features':getInstance()) orelse (fun(Target_N66648) -> (erlang:get({Target_N66648, '$class'})):isFeature(Target_N66648, erlang:get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_PRESS'})) end)('Features':getInstance()))),
+    erlang:put({This, selectedRTSLayersList}, 'BasicArrayListD':new()),
+    erlang:put({This, preSelectedRTSLayersList}, 'BasicArrayListD':new()),
+    erlang:put({This, paintSelectedRTSLayersList}, (fun(Target_N66810) -> (erlang:get({Target_N66810, '$class'})):getImmutableInstance(Target_N66810) end)('BasicArrayListUtil':getInstance())),
     allbinary_java:init_field(This, rtsPlayerLayerInterface, undefined),
     allbinary_java:init_field(This, selectRTSLayerVisitorInterface, undefined),
     allbinary_java:init_field(This, upgradeGameNotificationEvent, undefined),
@@ -66,34 +66,34 @@ init_fields(This) ->
 new(TowerInfoPaintable, RtsPlayerLayerInterface, List, PlayerInputId, SelectRTSLayerVisitorFactoryInterface) when is_integer(PlayerInputId) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TowerInfoPaintable, RtsPlayerLayerInterface, List, PlayerInputId, SelectRTSLayerVisitorFactoryInterface),
     This.
 
 '$init'(This, TowerInfoPaintable, RtsPlayerLayerInterface, List, PlayerInputId, SelectRTSLayerVisitorFactoryInterface) when is_integer(PlayerInputId) ->
         'PlayerGameInput':'$init'(This, List, 'BasicArrayListD':new(), PlayerInputId),
         init_fields(This),
-        (get({This, '$class'})):initInputProcessors(This),
-        put({This, rtsPlayerLayerInterface}, RtsPlayerLayerInterface),
-        put({This, list}, List),
-        put({This, selectRTSLayerVisitorInterface}, (get({SelectRTSLayerVisitorFactoryInterface, '$class'})):create(SelectRTSLayerVisitorFactoryInterface, This)),
+        (erlang:get({This, '$class'})):initInputProcessors(This),
+        erlang:put({This, rtsPlayerLayerInterface}, RtsPlayerLayerInterface),
+        erlang:put({This, list}, List),
+        erlang:put({This, selectRTSLayerVisitorInterface}, (erlang:get({SelectRTSLayerVisitorFactoryInterface, '$class'})):create(SelectRTSLayerVisitorFactoryInterface, This)),
         SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
         BasicColorFactory = 'BasicColorFactory':getInstance(),
-        put({This, upgradeGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'UPGRADE'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        put({This, noMoneyGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'NO_MONEY'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
-        put({This, downgradeGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'DOWNGRADE'}), (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), get({BasicColorFactory, 'PINK'}), get({'BooleanFactory':getInstance(), 'FALSE'}))).
+        erlang:put({This, upgradeGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'UPGRADE'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
+        erlang:put({This, noMoneyGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'NO_MONEY'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
+        erlang:put({This, downgradeGameNotificationEvent}, 'GameNotificationEvent':new(This, erlang:get({'RTSGameStrings':getInstance(), 'DOWNGRADE'}), (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 2), erlang:get({BasicColorFactory, 'PINK'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))).
 
 % throws Exception
 setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
         GeographicMapCompositeInterface = AllBinaryGameLayerManager,
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        (get({get({This, upgradeGameNotificationEvent}), '$class'})):setBasicColorP(get({This, upgradeGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)),
-        (get({get({This, noMoneyGameNotificationEvent}), '$class'})):setBasicColorP(get({This, noMoneyGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)),
-        (get({get({This, downgradeGameNotificationEvent}), '$class'})):setBasicColorP(get({This, downgradeGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)).
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        (fun(Target_N67868) -> (erlang:get({Target_N67868, '$class'})):setBasicColorP(Target_N67868, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, upgradeGameNotificationEvent})),
+        (fun(Target_N67910) -> (erlang:get({Target_N67910, '$class'})):setBasicColorP(Target_N67910, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, noMoneyGameNotificationEvent})),
+        (fun(Target_N67952) -> (erlang:get({Target_N67952, '$class'})):setBasicColorP(Target_N67952, (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)) end)(erlang:get({This, downgradeGameNotificationEvent})).
 
 isSelected(This, RtsLayer) ->
         try
-        case (get({get({This, selectedRTSLayersList}), '$class'})):contains(get({This, selectedRTSLayersList}), RtsLayer) of
+        case (fun(Target_N68057) -> (erlang:get({Target_N68057, '$class'})):contains(Target_N68057, RtsLayer) end)(erlang:get({This, selectedRTSLayersList})) of
             true ->
             throw({'$return', true});
             false ->
@@ -103,82 +103,82 @@ isSelected(This, RtsLayer) ->
 
 % throws Exception
 upgrade(This) ->
-        put({local, anyChanged}, false),
+        erlang:put({local, ?MODULE, 'N68156', anyChanged}, false),
         lists:foreach(fun(Index) ->
-            RtsLayer = (get({get({This, selectedRTSLayersList}), '$class'})):get(get({This, selectedRTSLayersList}), Index),
-            case (get({RtsLayer, '$class'})):isUpgradeable(RtsLayer) of
+            RtsLayer = (fun(Target_N68213) -> (erlang:get({Target_N68213, '$class'})):get(Target_N68213, Index) end)(erlang:get({This, selectedRTSLayersList})),
+            case (erlang:get({RtsLayer, '$class'})):isUpgradeable(RtsLayer) of
                 true ->
-                Capital = (get({get({This, rtsPlayerLayerInterface}), '$class'})):getCapital(get({This, rtsPlayerLayerInterface})),
-                UpgradeCost = (get({RtsLayer, '$class'})):getUpgradeCost(RtsLayer),
-                case (UpgradeCost =< (get({Capital, '$class'})):getTotalMoney(Capital)) of
+                Capital = (fun(Target_N68303) -> (erlang:get({Target_N68303, '$class'})):getCapital(Target_N68303) end)(erlang:get({This, rtsPlayerLayerInterface})),
+                UpgradeCost = (erlang:get({RtsLayer, '$class'})):getUpgradeCost(RtsLayer),
+                case (UpgradeCost =< (erlang:get({Capital, '$class'})):getTotalMoney(Capital)) of
                     true ->
-                    put({local, anyChanged}, true),
-                    (get({get({This, rtsPlayerLayerInterface}), '$class'})):add(get({This, rtsPlayerLayerInterface}), 'UpgradeSound':getInstance()),
-                    (get({RtsLayer, '$class'})):upgrade(RtsLayer),
-                    (get({Capital, '$class'})):removeMoney(Capital, UpgradeCost),
-                    case (not (get({get({This, rtsPlayerLayerInterface}), '$class'})):implmentsArtificialIntelligenceCompositeInterface(get({This, rtsPlayerLayerInterface}))) of
+                    erlang:put({local, ?MODULE, 'N68156', anyChanged}, true),
+                    (fun(Target_N68568) -> (erlang:get({Target_N68568, '$class'})):add(Target_N68568, 'UpgradeSound':getInstance()) end)(erlang:get({This, rtsPlayerLayerInterface})),
+                    (erlang:get({RtsLayer, '$class'})):upgrade(RtsLayer),
+                    (erlang:get({Capital, '$class'})):removeMoney(Capital, UpgradeCost),
+                    case (not (fun(Target_N68665) -> (erlang:get({Target_N68665, '$class'})):implmentsArtificialIntelligenceCompositeInterface(Target_N68665) end)(erlang:get({This, rtsPlayerLayerInterface}))) of
                         true ->
-                        (fun(Target_N68693) -> (get({Target_N68693, '$class'})):fireEvent(Target_N68693, get({This, upgradeGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                        (fun(Target_N68693) -> (erlang:get({Target_N68693, '$class'})):fireEvent(Target_N68693, erlang:get({This, upgradeGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                         false -> ok
                     end;
                     false ->
-                    (get({get({This, rtsPlayerLayerInterface}), '$class'})):add(get({This, rtsPlayerLayerInterface}), 'ErrorSound':getInstance()),
-                    case (not (get({get({This, rtsPlayerLayerInterface}), '$class'})):implmentsArtificialIntelligenceCompositeInterface(get({This, rtsPlayerLayerInterface}))) of
+                    (fun(Target_N68417) -> (erlang:get({Target_N68417, '$class'})):add(Target_N68417, 'ErrorSound':getInstance()) end)(erlang:get({This, rtsPlayerLayerInterface})),
+                    case (not (fun(Target_N68463) -> (erlang:get({Target_N68463, '$class'})):implmentsArtificialIntelligenceCompositeInterface(Target_N68463) end)(erlang:get({This, rtsPlayerLayerInterface}))) of
                         true ->
-                        (fun(Target_N68491) -> (get({Target_N68491, '$class'})):fireEvent(Target_N68491, get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                        (fun(Target_N68491) -> (erlang:get({Target_N68491, '$class'})):fireEvent(Target_N68491, erlang:get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                         false -> ok
                     end
                 end;
                 false -> ok
             end
-        end, lists:seq(((get({get({This, selectedRTSLayersList}), '$class'})):size(get({This, selectedRTSLayersList})) - 1), 0, -1)),
-        case get({local, anyChanged}) of
+        end, lists:seq(((fun(Target_N68778) -> (erlang:get({Target_N68778, '$class'})):size(Target_N68778) end)(erlang:get({This, selectedRTSLayersList})) - 1), 0, -1)),
+        case erlang:get({local, ?MODULE, 'N68156', anyChanged}) of
             true ->
-            RtsPlayerGameInput = ((get({get({This, rtsPlayerLayerInterface}), '$class'})):getPlayerGameInput(get({This, rtsPlayerLayerInterface}))),
-            (get({RtsPlayerGameInput, '$class'})):updatePaintable(RtsPlayerGameInput);
+            RtsPlayerGameInput = ((fun(Target_N68871) -> (erlang:get({Target_N68871, '$class'})):getPlayerGameInput(Target_N68871) end)(erlang:get({This, rtsPlayerLayerInterface}))),
+            (erlang:get({RtsPlayerGameInput, '$class'})):updatePaintable(RtsPlayerGameInput);
             false -> ok
         end.
 
 % throws Exception
 downgrade(This) ->
-        put({local, anyChanged}, false),
-        put({local, index}, (get({get({This, selectedRTSLayersList}), '$class'})):size(get({This, selectedRTSLayersList}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            RtsLayer = (get({get({This, selectedRTSLayersList}), '$class'})):get(get({This, selectedRTSLayersList}), get({local, index})),
-            case (get({RtsLayer, '$class'})):isDowngradeable(RtsLayer) of
+        erlang:put({local, ?MODULE, 'N68971', anyChanged}, false),
+        erlang:put({local, ?MODULE, 'N68971', index}, (fun(Target_N69424) -> (erlang:get({Target_N69424, '$class'})):size(Target_N69424) end)(erlang:get({This, selectedRTSLayersList}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N68971', index}, erlang:get({local, ?MODULE, 'N68971', index}) - 1), erlang:get({local, ?MODULE, 'N68971', index}) end >= 0) of true ->
+            RtsLayer = (fun(Target_N69028) -> (erlang:get({Target_N69028, '$class'})):get(Target_N69028, erlang:get({local, ?MODULE, 'N68971', index})) end)(erlang:get({This, selectedRTSLayersList})),
+            case (erlang:get({RtsLayer, '$class'})):isDowngradeable(RtsLayer) of
                 true ->
-                put({local, anyChanged}, true),
-                (get({get({This, rtsPlayerLayerInterface}), '$class'})):add(get({This, rtsPlayerLayerInterface}), 'DowngradeSound':getInstance()),
-                DowngradeCost = (get({RtsLayer, '$class'})):getDowngradeCost(RtsLayer),
-                (get({RtsLayer, '$class'})):downgrade(RtsLayer),
-                Capital = (get({get({This, rtsPlayerLayerInterface}), '$class'})):getCapital(get({This, rtsPlayerLayerInterface})),
-                (get({Capital, '$class'})):addMoney(Capital, DowngradeCost),
-                case (not (get({get({This, rtsPlayerLayerInterface}), '$class'})):implmentsArtificialIntelligenceCompositeInterface(get({This, rtsPlayerLayerInterface}))) of
+                erlang:put({local, ?MODULE, 'N68971', anyChanged}, true),
+                (fun(Target_N69131) -> (erlang:get({Target_N69131, '$class'})):add(Target_N69131, 'DowngradeSound':getInstance()) end)(erlang:get({This, rtsPlayerLayerInterface})),
+                DowngradeCost = (erlang:get({RtsLayer, '$class'})):getDowngradeCost(RtsLayer),
+                (erlang:get({RtsLayer, '$class'})):downgrade(RtsLayer),
+                Capital = (fun(Target_N69240) -> (erlang:get({Target_N69240, '$class'})):getCapital(Target_N69240) end)(erlang:get({This, rtsPlayerLayerInterface})),
+                (erlang:get({Capital, '$class'})):addMoney(Capital, DowngradeCost),
+                case (not (fun(Target_N69313) -> (erlang:get({Target_N69313, '$class'})):implmentsArtificialIntelligenceCompositeInterface(Target_N69313) end)(erlang:get({This, rtsPlayerLayerInterface}))) of
                     true ->
-                    (fun(Target_N69341) -> (get({Target_N69341, '$class'})):fireEvent(Target_N69341, get({This, downgradeGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
+                    (fun(Target_N69341) -> (erlang:get({Target_N69341, '$class'})):fireEvent(Target_N69341, erlang:get({This, downgradeGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
                     false -> ok
                 end;
                 false -> ok
             end,
             Loop();
         false -> ok end end)(),
-        case get({local, anyChanged}) of
+        case erlang:get({local, ?MODULE, 'N68971', anyChanged}) of
             true ->
-            RtsPlayerGameInput = ((get({get({This, rtsPlayerLayerInterface}), '$class'})):getPlayerGameInput(get({This, rtsPlayerLayerInterface}))),
-            (get({RtsPlayerGameInput, '$class'})):updatePaintable(RtsPlayerGameInput);
+            RtsPlayerGameInput = ((fun(Target_N69496) -> (erlang:get({Target_N69496, '$class'})):getPlayerGameInput(Target_N69496) end)(erlang:get({This, rtsPlayerLayerInterface}))),
+            (erlang:get({RtsPlayerGameInput, '$class'})):updatePaintable(RtsPlayerGameInput);
             false -> ok
         end.
 
 initInputProcessors(This) ->
-        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), 'SelectedRTSLayersPlayerUpgradeGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get(allbinary_java:static_key('Canvas', 'KEY_NUM3')), 'SelectedRTSLayersPlayerDowngradeGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        'GameInputProcessorUtil':init(get({This, inputProcessorArray})).
+        erlang:put({This, inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1')), 'SelectedRTSLayersPlayerUpgradeGameInputProcessor':new(This), erlang:get({This, inputProcessorArray}))),
+        erlang:put({This, inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM3')), 'SelectedRTSLayersPlayerDowngradeGameInputProcessor':new(This), erlang:get({This, inputProcessorArray}))),
+        'GameInputProcessorUtil':init(erlang:get({This, inputProcessorArray})).
 
 % throws Exception
 processInputKey(This, Key) when is_integer(Key) ->
-        case (get({This, selectedRTSLayersList}) =/= undefined) of
+        case (erlang:get({This, selectedRTSLayersList}) =/= undefined) of
             true ->
-            (fun(Target_N69809) -> (get({Target_N69809, '$class'})):processEvent(Target_N69809, 'AllBinaryGameLayerManager':getNullInstance(), get(allbinary_java:static_key('GameKeyEvent', 'NONE'))) end)(array:get(Key, get({This, inputProcessorArray})));
+            (fun(Target_N69809) -> (erlang:get({Target_N69809, '$class'})):processEvent(Target_N69809, 'AllBinaryGameLayerManager':getNullInstance(), erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))) end)(array:get(Key, erlang:get({This, inputProcessorArray})));
             false -> ok
         end;
 processInputKey(This, Argument1) ->
@@ -187,74 +187,74 @@ processInputKey(This, Argument1) ->
 % throws Exception
 processInput(This, LayerManager) ->
         try
-            Size = (get({get({This, list}), '$class'})):size(get({This, list})),
-            put({local, key}, 0),
+            Size = (fun(Target_N69950) -> (erlang:get({Target_N69950, '$class'})):size(Target_N69950) end)(erlang:get({This, list})),
+            erlang:put({local, ?MODULE, 'N69923', key}, 0),
             lists:foreach(fun(Index) ->
-                GameKeyEvent = (get({get({This, list}), '$class'})):get(get({This, list}), Index),
-                put({local, key}, (get({GameKeyEvent, '$class'})):getKey(GameKeyEvent)),
-                (get({This, '$class'})):processInputKey(This, get({local, key}))
+                GameKeyEvent = (fun(Target_N70030) -> (erlang:get({Target_N70030, '$class'})):get(Target_N70030, Index) end)(erlang:get({This, list})),
+                erlang:put({local, ?MODULE, 'N69923', key}, (erlang:get({GameKeyEvent, '$class'})):getKey(GameKeyEvent)),
+                (erlang:get({This, '$class'})):processInputKey(This, erlang:get({local, ?MODULE, 'N69923', key}))
             end, lists:seq(0, Size - 1)),
-            case get({This, isSingleKeyProcessing}) of
+            case erlang:get({This, isSingleKeyProcessing}) of
                 true ->
-                (get({This, '$class'})):clear(This);
+                (erlang:get({This, '$class'})):clear(This);
                 false ->
-                (get({This, '$class'})):update(This)
+                (erlang:get({This, '$class'})):update(This)
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, gameInputStrings}), 'PROCESS_INPUT'}), E)
+            (fun(Target_N70284) -> (erlang:get({Target_N70284, '$class'})):put(Target_N70284, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, gameInputStrings}), 'PROCESS_INPUT'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getSelectedBasicArrayList(This) ->
-        get({This, selectedRTSLayersList}).
+        erlang:get({This, selectedRTSLayersList}).
 
 addSelectedRTSLayer(This, SelectedLayer) ->
-        put({This, paintSelectedRTSLayersList}, (fun(Target_N70501) -> (get({Target_N70501, '$class'})):getImmutableInstance(Target_N70501) end)('BasicArrayListUtil':getInstance())),
+        erlang:put({This, paintSelectedRTSLayersList}, (fun(Target_N70501) -> (erlang:get({Target_N70501, '$class'})):getImmutableInstance(Target_N70501) end)('BasicArrayListUtil':getInstance())),
         case (SelectedLayer =:= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
             true ->
-            (get({This, '$class'})):deselectAll(This),
-            (get({get({This, selectedRTSLayersList}), '$class'})):clear(get({This, selectedRTSLayersList}));
+            (erlang:get({This, '$class'})):deselectAll(This),
+            (fun(Target_N70669) -> (erlang:get({Target_N70669, '$class'})):clear(Target_N70669) end)(erlang:get({This, selectedRTSLayersList}));
             false ->
-            case (not (get({get({This, selectedRTSLayersList}), '$class'})):contains(get({This, selectedRTSLayersList}), SelectedLayer)) of
+            case (not (fun(Target_N70571) -> (erlang:get({Target_N70571, '$class'})):contains(Target_N70571, SelectedLayer) end)(erlang:get({This, selectedRTSLayersList}))) of
                 true ->
-                (get({get({This, selectedRTSLayersList}), '$class'})):add(get({This, selectedRTSLayersList}), SelectedLayer);
+                (fun(Target_N70610) -> (erlang:get({Target_N70610, '$class'})):add(Target_N70610, SelectedLayer) end)(erlang:get({This, selectedRTSLayersList}));
                 false -> ok
             end
         end,
-        put({This, paintSelectedRTSLayersList}, get({This, selectedRTSLayersList})).
+        erlang:put({This, paintSelectedRTSLayersList}, erlang:get({This, selectedRTSLayersList})).
 
 setSelectedRTSLayer(This, SelectedLayer) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Selected Layer: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Selected Layer: "),
         case (SelectedLayer =/= undefined) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({SelectedLayer, '$class'})):getName(SelectedLayer));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({SelectedLayer, '$class'})):getName(SelectedLayer));
             false -> ok
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "setSelectedRTSLayer"),
-        put({This, paintSelectedRTSLayersList}, (fun(Target_N70978) -> (get({Target_N70978, '$class'})):getImmutableInstance(Target_N70978) end)('BasicArrayListUtil':getInstance())),
-        (get({get({This, selectRTSLayerVisitorInterface}), '$class'})):visit(get({This, selectRTSLayerVisitorInterface}), SelectedLayer),
-        (get({This, '$class'})):deselectAll(This),
-        case ((get({get({This, selectedRTSLayersList}), '$class'})):size(get({This, selectedRTSLayersList})) > 0) of
+        (fun(Target_N70914) -> (erlang:get({Target_N70914, '$class'})):putF(Target_N70914, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "setSelectedRTSLayer") end)(erlang:get({This, logUtil})),
+        erlang:put({This, paintSelectedRTSLayersList}, (fun(Target_N70978) -> (erlang:get({Target_N70978, '$class'})):getImmutableInstance(Target_N70978) end)('BasicArrayListUtil':getInstance())),
+        (fun(Target_N71007) -> (erlang:get({Target_N71007, '$class'})):visit(Target_N71007, SelectedLayer) end)(erlang:get({This, selectRTSLayerVisitorInterface})),
+        (erlang:get({This, '$class'})):deselectAll(This),
+        case ((fun(Target_N71060) -> (erlang:get({Target_N71060, '$class'})):size(Target_N71060) end)(erlang:get({This, selectedRTSLayersList})) > 0) of
             true ->
-            (fun(Target_N71092) -> (get({Target_N71092, '$class'})):clear(Target_N71092) end)((get({This, '$class'})):getPreSelectedRTSLayersList(This)),
-            TempList = (get({This, '$class'})):getPreSelectedRTSLayersList(This),
-            put({This, preSelectedRTSLayersList}, get({This, selectedRTSLayersList})),
-            put({This, selectedRTSLayersList}, TempList),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N71239) -> (get({Target_N71239, '$class'})):toString(Target_N71239) end)((fun(Target_N71246) -> (get({Target_N71246, '$class'})):append(Target_N71246, (get({get({This, preSelectedRTSLayersList}), '$class'})):toString(get({This, preSelectedRTSLayersList}))) end)((fun(Target_N71253) -> (get({Target_N71253, '$class'})):append(Target_N71253, "Preselected: ") end)('StringMaker':new()))), This, "setSelectedRTSLayer");
+            (fun(Target_N71092) -> (erlang:get({Target_N71092, '$class'})):clear(Target_N71092) end)((erlang:get({This, '$class'})):getPreSelectedRTSLayersList(This)),
+            TempList = (erlang:get({This, '$class'})):getPreSelectedRTSLayersList(This),
+            erlang:put({This, preSelectedRTSLayersList}, erlang:get({This, selectedRTSLayersList})),
+            erlang:put({This, selectedRTSLayersList}, TempList),
+            (fun(Target_N71219) -> (erlang:get({Target_N71219, '$class'})):putF(Target_N71219, (fun(Target_N71239) -> (erlang:get({Target_N71239, '$class'})):toString(Target_N71239) end)((fun(Target_N71246) -> (erlang:get({Target_N71246, '$class'})):append(Target_N71246, (fun(Target_N71282) -> (erlang:get({Target_N71282, '$class'})):toString(Target_N71282) end)(erlang:get({This, preSelectedRTSLayersList}))) end)((fun(Target_N71253) -> (erlang:get({Target_N71253, '$class'})):append(Target_N71253, "Preselected: ") end)('StringMaker':new()))), This, "setSelectedRTSLayer") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         case (SelectedLayer =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
             true ->
-            (get({get({This, selectedRTSLayersList}), '$class'})):add(get({This, selectedRTSLayersList}), SelectedLayer);
+            (fun(Target_N71361) -> (erlang:get({Target_N71361, '$class'})):add(Target_N71361, SelectedLayer) end)(erlang:get({This, selectedRTSLayersList}));
             false -> ok
         end,
-        put({This, paintSelectedRTSLayersList}, get({This, selectedRTSLayersList})).
+        erlang:put({This, paintSelectedRTSLayersList}, erlang:get({This, selectedRTSLayersList})).
 
 getLastSelectedRtsLayer(This) ->
         try
-        case (get({This, '$class'})):isAnyRTSLayerSelected(This) of
+        case (erlang:get({This, '$class'})):isAnyRTSLayerSelected(This) of
             true ->
-            throw({'$return', (get({get({This, selectedRTSLayersList}), '$class'})):get(get({This, selectedRTSLayersList}), ((get({get({This, selectedRTSLayersList}), '$class'})):size(get({This, selectedRTSLayersList})) - 1))});
+            throw({'$return', (fun(Target_N71527) -> (erlang:get({Target_N71527, '$class'})):get(Target_N71527, ((fun(Target_N71551) -> (erlang:get({Target_N71551, '$class'})):size(Target_N71551) end)(erlang:get({This, selectedRTSLayersList})) - 1)) end)(erlang:get({This, selectedRTSLayersList}))});
             false ->
             throw({'$return', 'CollidableDestroyableDamageableLayer':getNullInstance()})
         end
@@ -262,34 +262,34 @@ getLastSelectedRtsLayer(This) ->
 
 selectAllPreselected(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Select all Preselected: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, preSelectedRTSLayersList}), '$class'})):toString(get({This, preSelectedRTSLayersList}))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selectAllPreselected"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Select all Preselected: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71713) -> (erlang:get({Target_N71713, '$class'})):toString(Target_N71713) end)(erlang:get({This, preSelectedRTSLayersList}))),
+        (fun(Target_N71738) -> (erlang:get({Target_N71738, '$class'})):putF(Target_N71738, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selectAllPreselected") end)(erlang:get({This, logUtil})),
         lists:foreach(fun(Index) ->
-            RtsLayer = (get({get({This, preSelectedRTSLayersList}), '$class'})):get(get({This, preSelectedRTSLayersList}), Index),
-            (get({RtsLayer, '$class'})):select(RtsLayer)
-        end, lists:seq(((get({get({This, preSelectedRTSLayersList}), '$class'})):size(get({This, preSelectedRTSLayersList})) - 1), 0, -1)).
+            RtsLayer = (fun(Target_N71806) -> (erlang:get({Target_N71806, '$class'})):get(Target_N71806, Index) end)(erlang:get({This, preSelectedRTSLayersList})),
+            (erlang:get({RtsLayer, '$class'})):select(RtsLayer)
+        end, lists:seq(((fun(Target_N71914) -> (erlang:get({Target_N71914, '$class'})):size(Target_N71914) end)(erlang:get({This, preSelectedRTSLayersList})) - 1), 0, -1)).
 
 deselectAllPreselected(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Deselect all Preselected: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, preSelectedRTSLayersList}), '$class'})):toString(get({This, preSelectedRTSLayersList}))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "deselectAllPreselected"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Deselect all Preselected: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72085) -> (erlang:get({Target_N72085, '$class'})):toString(Target_N72085) end)(erlang:get({This, preSelectedRTSLayersList}))),
+        (fun(Target_N72110) -> (erlang:get({Target_N72110, '$class'})):putF(Target_N72110, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "deselectAllPreselected") end)(erlang:get({This, logUtil})),
         lists:foreach(fun(Index) ->
-            RtsLayer = (get({get({This, preSelectedRTSLayersList}), '$class'})):get(get({This, preSelectedRTSLayersList}), Index),
-            (get({RtsLayer, '$class'})):deselect(RtsLayer)
-        end, lists:seq(((get({get({This, preSelectedRTSLayersList}), '$class'})):size(get({This, preSelectedRTSLayersList})) - 1), 0, -1)),
-        (get({get({This, preSelectedRTSLayersList}), '$class'})):clear(get({This, preSelectedRTSLayersList})).
+            RtsLayer = (fun(Target_N72178) -> (erlang:get({Target_N72178, '$class'})):get(Target_N72178, Index) end)(erlang:get({This, preSelectedRTSLayersList})),
+            (erlang:get({RtsLayer, '$class'})):deselect(RtsLayer)
+        end, lists:seq(((fun(Target_N72286) -> (erlang:get({Target_N72286, '$class'})):size(Target_N72286) end)(erlang:get({This, preSelectedRTSLayersList})) - 1), 0, -1)),
+        (fun(Target_N72342) -> (erlang:get({Target_N72342, '$class'})):clear(Target_N72342) end)(erlang:get({This, preSelectedRTSLayersList})).
 
 deselectAll(This) ->
         lists:foreach(fun(Index) ->
-            RtsLayer = (get({get({This, selectedRTSLayersList}), '$class'})):get(get({This, selectedRTSLayersList}), Index),
-            (get({RtsLayer, '$class'})):deselect(RtsLayer)
-        end, lists:seq(((get({get({This, selectedRTSLayersList}), '$class'})):size(get({This, selectedRTSLayersList})) - 1), 0, -1)).
+            RtsLayer = (fun(Target_N72409) -> (erlang:get({Target_N72409, '$class'})):get(Target_N72409, Index) end)(erlang:get({This, selectedRTSLayersList})),
+            (erlang:get({RtsLayer, '$class'})):deselect(RtsLayer)
+        end, lists:seq(((fun(Target_N72517) -> (erlang:get({Target_N72517, '$class'})):size(Target_N72517) end)(erlang:get({This, selectedRTSLayersList})) - 1), 0, -1)).
 
 isAnyRTSLayerSelected(This) ->
         try
-        case ((get({get({This, selectedRTSLayersList}), '$class'})):size(get({This, selectedRTSLayersList})) =:= 0) of
+        case ((fun(Target_N72602) -> (erlang:get({Target_N72602, '$class'})):size(Target_N72602) end)(erlang:get({This, selectedRTSLayersList})) =:= 0) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -298,8 +298,8 @@ isAnyRTSLayerSelected(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getPaintSelectedRTSLayersList(This) ->
-        get({This, paintSelectedRTSLayersList}).
+        erlang:get({This, paintSelectedRTSLayersList}).
 
 getPreSelectedRTSLayersList(This) ->
-        get({This, preSelectedRTSLayersList}).
+        erlang:get({This, preSelectedRTSLayersList}).
 

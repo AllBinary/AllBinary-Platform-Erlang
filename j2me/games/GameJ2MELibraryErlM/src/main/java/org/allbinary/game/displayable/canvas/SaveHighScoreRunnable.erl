@@ -25,7 +25,7 @@
 -allbinary_implements(['Runnable']).
 
 init_fields(This) ->
-    put({This, progressCanvas}, 'ProgressCanvasFactory':getInstance()),
+    erlang:put({This, progressCanvas}, 'ProgressCanvasFactory':getInstance()),
     allbinary_java:init_field(This, isLast, false),
     allbinary_java:init_field(This, textBox, undefined),
     ok.
@@ -34,27 +34,27 @@ init_fields(This) ->
 new(IsLast, TextBox) when is_boolean(IsLast) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, IsLast, TextBox),
     This.
 
 '$init'(This, IsLast, TextBox) when is_boolean(IsLast) ->
     init_fields(This),
-        put({This, isLast}, IsLast),
-        put({This, textBox}, TextBox).
+        erlang:put({This, isLast}, IsLast),
+        erlang:put({This, textBox}, TextBox).
 
 run(This) ->
         LogUtil = 'LogUtil':getInstance(),
         try
-            case get({This, isLast}) of
+            case erlang:get({This, isLast}) of
                 true ->
-                (get({get({This, textBox}), '$class'})):submit(get({This, textBox}));
+                (fun(Target_N66128) -> (erlang:get({Target_N66128, '$class'})):submit(Target_N66128) end)(erlang:get({This, textBox}));
                 false ->
-                (get({get({This, textBox}), '$class'})):saveHighScore(get({This, textBox}))
+                (fun(Target_N66098) -> (erlang:get({Target_N66098, '$class'})):saveHighScore(Target_N66098) end)(erlang:get({This, textBox}))
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), This, "run", E),
-            (get({get({This, progressCanvas}), '$class'})):'end'(get({This, progressCanvas}))
+            (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), This, "run", E),
+            (fun(Target_N66274) -> (erlang:get({Target_N66274, '$class'})):'end'(Target_N66274) end)(erlang:get({This, progressCanvas}))
         end.
 

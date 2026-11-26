@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PointsUtil':new()),
+    erlang:put({?MODULE, instance}, 'PointsUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,9 +40,9 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PointsUtil', instance)).
+        erlang:get(allbinary_java:static_key('PointsUtil', instance)).
 
 % throws Exception
 doTransforms(This, PointVector, Angle, FulcrumPoint) ->
-        (fun(Target_N65816) -> (get({Target_N65816, '$class'})):getListAtAngle(Target_N65816, (get({FulcrumPoint, '$class'})):getX(FulcrumPoint), (get({FulcrumPoint, '$class'})):getY(FulcrumPoint), PointVector, (fun(Target_N65881) -> (get({Target_N65881, '$class'})):getAt(Target_N65881, (get({Angle, '$class'})):intValue(Angle)) end)('AngleFactory':getInstance())) end)('VectorRotationGenerator':getInstance()).
+        (fun(Target_N65816) -> (erlang:get({Target_N65816, '$class'})):getListAtAngle(Target_N65816, (erlang:get({FulcrumPoint, '$class'})):getX(FulcrumPoint), (erlang:get({FulcrumPoint, '$class'})):getY(FulcrumPoint), PointVector, (fun(Target_N65881) -> (erlang:get({Target_N65881, '$class'})):getAt(Target_N65881, (erlang:get({Angle, '$class'})):intValue(Angle)) end)('AngleFactory':getInstance())) end)('VectorRotationGenerator':getInstance()).
 

@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,14 +43,14 @@ new() ->
         ok.
 
 getMinDimension(This) ->
-        get({This, minDimension}).
+        erlang:get({This, minDimension}).
 
 getMaxDimension(This) ->
-        get({This, maxDimension}).
+        erlang:get({This, maxDimension}).
 
 isTooSmall(This, Rectangle) ->
         try
-        case ((get({Rectangle, width}) < get({(get({This, '$class'})):getMinDimension(This), width})) orelse (get({Rectangle, height}) < get({(get({This, '$class'})):getMinDimension(This), height}))) of
+        case ((erlang:get({Rectangle, width}) < erlang:get({(erlang:get({This, '$class'})):getMinDimension(This), width})) orelse (erlang:get({Rectangle, height}) < erlang:get({(erlang:get({This, '$class'})):getMinDimension(This), height}))) of
             true ->
             throw({'$return', true});
             false ->
@@ -60,7 +60,7 @@ isTooSmall(This, Rectangle) ->
 
 isAreaTooSmall(This, Rectangle) ->
         try
-        case ((get({Rectangle, width}) * get({Rectangle, height})) < (get({This, '$class'})):getMinArea(This)) of
+        case ((erlang:get({Rectangle, width}) * erlang:get({Rectangle, height})) < (erlang:get({This, '$class'})):getMinArea(This)) of
             true ->
             throw({'$return', true});
             false ->
@@ -70,7 +70,7 @@ isAreaTooSmall(This, Rectangle) ->
 
 isTooBig(This, Rectangle) ->
         try
-        case ((get({Rectangle, width}) > get({(get({This, '$class'})):getMaxDimension(This), width})) orelse (get({Rectangle, height}) > get({(get({This, '$class'})):getMaxDimension(This), height}))) of
+        case ((erlang:get({Rectangle, width}) > erlang:get({(erlang:get({This, '$class'})):getMaxDimension(This), width})) orelse (erlang:get({Rectangle, height}) > erlang:get({(erlang:get({This, '$class'})):getMaxDimension(This), height}))) of
             true ->
             throw({'$return', true});
             false ->
@@ -83,20 +83,20 @@ isValid(This, Frame, BufferedImage, Rectangle) ->
         erlang:error({'RuntimeException'}).
 
 setMinDimension(This, MinDimension) ->
-        put({This, minDimension}, MinDimension).
+        erlang:put({This, minDimension}, MinDimension).
 
 setMaxDimension(This, MaxDimension) ->
-        put({This, maxDimension}, MaxDimension).
+        erlang:put({This, maxDimension}, MaxDimension).
 
 getMaxMotionRectangles(This) ->
-        get({This, maxMotionRectangles}).
+        erlang:get({This, maxMotionRectangles}).
 
 setMaxMotionRectangles(This, MaxMotionRectangles) when is_integer(MaxMotionRectangles) ->
-        put({This, maxMotionRectangles}, MaxMotionRectangles).
+        erlang:put({This, maxMotionRectangles}, MaxMotionRectangles).
 
 getMinArea(This) ->
-        get({This, minArea}).
+        erlang:get({This, minArea}).
 
 setMinArea(This, MinArea) when is_integer(MinArea) ->
-        put({This, minArea}, MinArea).
+        erlang:put({This, minArea}, MinArea).
 

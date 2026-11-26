@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,35 +44,35 @@ new() ->
         init_fields(This).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N65790) -> (get({Target_N65790, '$class'})):createHashMap(Target_N65790) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('JvmStatisticsData', 'FREE_MEMORY_BYTES')), (get({This, '$class'})):getFreeMemoryBytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('JvmStatisticsData', 'FREE_MEMORY_KILOBYTES')), (get({This, '$class'})):getFreeMemoryKilobytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('JvmStatisticsData', 'FREE_MEMORY_MEGABYTES')), (get({This, '$class'})):getFreeMemoryMegabytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('JvmStatisticsData', 'MAX_MEMORY_BYTES')), (get({This, '$class'})):getMaxMemoryBytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('JvmStatisticsData', 'MAX_MEMORY_KILOBYTES')), (get({This, '$class'})):getMaxMemoryKilobytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('JvmStatisticsData', 'MAX_MEMORY_MEGABYTES')), (get({This, '$class'})):getMaxMemoryMegabytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('JvmStatisticsData', 'NUMBER_OF_THREADS')), (get({This, '$class'})):getNumberOfThreadsString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('JvmStatisticsData', 'TOTAL_MEMORY_BYTES')), (get({This, '$class'})):getTotalMemoryBytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('JvmStatisticsData', 'TOTAL_MEMORY_KILOBYTES')), (get({This, '$class'})):getTotalMemoryKilobytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('JvmStatisticsData', 'TOTAL_MEMORY_MEGABYTES')), (get({This, '$class'})):getTotalMemoryMegabytesString(This)),
+        HashMap = (fun(Target_N65790) -> (erlang:get({Target_N65790, '$class'})):createHashMap(Target_N65790) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('JvmStatisticsData', 'FREE_MEMORY_BYTES')), (erlang:get({This, '$class'})):getFreeMemoryBytesString(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('JvmStatisticsData', 'FREE_MEMORY_KILOBYTES')), (erlang:get({This, '$class'})):getFreeMemoryKilobytesString(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('JvmStatisticsData', 'FREE_MEMORY_MEGABYTES')), (erlang:get({This, '$class'})):getFreeMemoryMegabytesString(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('JvmStatisticsData', 'MAX_MEMORY_BYTES')), (erlang:get({This, '$class'})):getMaxMemoryBytesString(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('JvmStatisticsData', 'MAX_MEMORY_KILOBYTES')), (erlang:get({This, '$class'})):getMaxMemoryKilobytesString(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('JvmStatisticsData', 'MAX_MEMORY_MEGABYTES')), (erlang:get({This, '$class'})):getMaxMemoryMegabytesString(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('JvmStatisticsData', 'NUMBER_OF_THREADS')), (erlang:get({This, '$class'})):getNumberOfThreadsString(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('JvmStatisticsData', 'TOTAL_MEMORY_BYTES')), (erlang:get({This, '$class'})):getTotalMemoryBytesString(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('JvmStatisticsData', 'TOTAL_MEMORY_KILOBYTES')), (erlang:get({This, '$class'})):getTotalMemoryKilobytesString(This)),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('JvmStatisticsData', 'TOTAL_MEMORY_MEGABYTES')), (erlang:get({This, '$class'})):getTotalMemoryMegabytesString(This)),
         HashMap.
 
 % throws Exception
 getKey(This) ->
-        get(allbinary_java:static_key('JvmStatisticsData', 'NAME')).
+        erlang:get(allbinary_java:static_key('JvmStatisticsData', 'NAME')).
 
 % throws Exception
 toVector(This) ->
         Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getFreeMemoryBytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getFreeMemoryKilobytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getFreeMemoryMegabytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getMaxMemoryBytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getMaxMemoryKilobytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getMaxMemoryMegabytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getNumberOfThreadsString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getTotalMemoryBytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getTotalMemoryKilobytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getTotalMemoryMegabytesString(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getFreeMemoryBytesString(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getFreeMemoryKilobytesString(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getFreeMemoryMegabytesString(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getMaxMemoryBytesString(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getMaxMemoryKilobytesString(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getMaxMemoryMegabytesString(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getNumberOfThreadsString(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getTotalMemoryBytesString(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getTotalMemoryKilobytesString(This)),
+        (erlang:get({Vector, '$class'})):add(Vector, (erlang:get({This, '$class'})):getTotalMemoryMegabytesString(This)),
         Vector.
 

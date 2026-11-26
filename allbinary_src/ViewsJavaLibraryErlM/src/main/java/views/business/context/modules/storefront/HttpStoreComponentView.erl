@@ -31,45 +31,45 @@
     apply('HttpComponentView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'HttpComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        case (fun(Target_N66046) -> (get({Target_N66046, '$class'})):contains(Target_N66046, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66046) -> (erlang:get({Target_N66046, '$class'})):contains(Target_N66046, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66105) -> (erlang:get({Target_N66105, '$class'})):putF(Target_N66105, allbinary_java:string_concat(["View Name: ", (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):setTransformDocumentInterface(This, 'TransformStoreDocumentFactory':getInstance((get({This, '$class'})):getPageContext(This), (get({This, '$class'})):getWeblisketSession(This))).
+        (erlang:get({This, '$class'})):setTransformDocumentInterface(This, 'TransformStoreDocumentFactory':getInstance((erlang:get({This, '$class'})):getPageContext(This), (erlang:get({This, '$class'})):getWeblisketSession(This))).
 
 % throws Exception
 view(This) ->
         try
         try
-            case (fun(Target_N66301) -> (get({Target_N66301, '$class'})):contains(Target_N66301, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66301) -> (erlang:get({Target_N66301, '$class'})):contains(Target_N66301, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "view");
+                (fun(Target_N66360) -> (erlang:get({Target_N66360, '$class'})):putF(Target_N66360, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "view") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            (get({This, '$class'})):toXmlDoc(This),
-            Success = 'XmlDocumentHelper':toString((get({This, '$class'})):getDoc(This)),
-            Result = (fun(Target_N66495) -> (get({Target_N66495, '$class'})):translate(Target_N66495, Success) end)('StoreTransformer':new(get({This, abeClientInformation}), (get({This, '$class'})):getTransformInfoInterface(This))),
+            (erlang:get({This, '$class'})):toXmlDoc(This),
+            Success = 'XmlDocumentHelper':toString((erlang:get({This, '$class'})):getDoc(This)),
+            Result = (fun(Target_N66495) -> (erlang:get({Target_N66495, '$class'})):translate(Target_N66495, Success) end)('StoreTransformer':new(erlang:get({This, abeClientInformation}), (erlang:get({This, '$class'})):getTransformInfoInterface(This))),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66594) -> (get({Target_N66594, '$class'})):contains(Target_N66594, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66594) -> (erlang:get({Target_N66594, '$class'})):contains(Target_N66594, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view", E);
+                (fun(Target_N66653) -> (erlang:get({Target_N66653, '$class'})):put(Target_N66653, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

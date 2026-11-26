@@ -18,8 +18,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'FIRST_POSITION'}, 1),
-    put({?MODULE, index}, get(allbinary_java:static_key('FinalPositionRaceTrackFactory', 'FIRST_POSITION'))),
+    erlang:put({?MODULE, 'FIRST_POSITION'}, 1),
+    erlang:put({?MODULE, index}, erlang:get(allbinary_java:static_key('FinalPositionRaceTrackFactory', 'FIRST_POSITION'))),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,8 +38,8 @@ new() ->
         ok.
 
 getInstance() ->
-        allbinary_java:first(get(allbinary_java:static_key('FinalPositionRaceTrackFactory', index)), put(allbinary_java:static_key('FinalPositionRaceTrackFactory', index), get(allbinary_java:static_key('FinalPositionRaceTrackFactory', index)) + 1)).
+        allbinary_java:first(erlang:get(allbinary_java:static_key('FinalPositionRaceTrackFactory', index)), erlang:put(allbinary_java:static_key('FinalPositionRaceTrackFactory', index), erlang:get(allbinary_java:static_key('FinalPositionRaceTrackFactory', index)) + 1)).
 
 reset() ->
-        put(allbinary_java:static_key('FinalPositionRaceTrackFactory', index), get(allbinary_java:static_key('FinalPositionRaceTrackFactory', 'FIRST_POSITION'))).
+        erlang:put(allbinary_java:static_key('FinalPositionRaceTrackFactory', index), erlang:get(allbinary_java:static_key('FinalPositionRaceTrackFactory', 'FIRST_POSITION'))).
 

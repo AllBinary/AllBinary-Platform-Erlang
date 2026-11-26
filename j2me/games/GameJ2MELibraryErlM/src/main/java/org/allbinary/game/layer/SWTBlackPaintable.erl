@@ -27,14 +27,14 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
-    put({This, 'BLACK'}, get({'BasicColorFactory':getInstance(), 'BLACK'})),
+    erlang:put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
+    erlang:put({This, 'BLACK'}, erlang:get({'BasicColorFactory':getInstance(), 'BLACK'})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,5 +44,5 @@ new() ->
 
 
 paint(This, Graphics) ->
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, get({This, 'BLACK'})).
+        (fun(Target_N65858) -> (erlang:get({Target_N65858, '$class'})):setBasicColorP(Target_N65858, Graphics, erlang:get({This, 'BLACK'})) end)(erlang:get({This, basicSetColorUtil})).
 

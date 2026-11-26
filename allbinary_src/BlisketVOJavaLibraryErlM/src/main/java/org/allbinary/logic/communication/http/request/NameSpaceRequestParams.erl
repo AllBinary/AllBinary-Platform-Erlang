@@ -43,39 +43,39 @@
     apply('RequestParams', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
         'RequestParams':'$init'(This),
         init_fields(This),
-        case (fun(Target_N66318) -> (get({Target_N66318, '$class'})):contains(Target_N66318, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66318) -> (erlang:get({Target_N66318, '$class'})):contains(Target_N66318, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Constructing empty", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66377) -> (erlang:get({Target_N66377, '$class'})):putF(Target_N66377, "Constructing empty", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 new(HttpServletRequest) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HttpServletRequest),
     This.
 
 '$init'(This, HttpServletRequest) ->
         'RequestParams':'$init'(This, HttpServletRequest),
         init_fields(This),
-        case (fun(Target_N66470) -> (get({Target_N66470, '$class'})):contains(Target_N66470, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66470) -> (erlang:get({Target_N66470, '$class'})):contains(Target_N66470, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Constructing from HttpServletRequest", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66529) -> (erlang:get({Target_N66529, '$class'})):putF(Target_N66529, "Constructing from HttpServletRequest", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end
 % unreachable Java constructor overload with the same guards as an earlier clause
@@ -84,15 +84,15 @@ new(HttpServletRequest) ->
 
 % throws Exception
 createPackageNode(This, Document, PackageName, PackagePropertiesHashMap) when (is_list(PackageName) orelse PackageName =:= undefined) ->
-        Node = (get({Document, '$class'})):createElement(Document, PackageName),
-        PropertyKeySet = (get({PackagePropertiesHashMap, '$class'})):keySet(PackagePropertiesHashMap),
-        PropertyKeySetArray = (get({PropertyKeySet, '$class'})):toArray(PropertyKeySet),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, PackageName),
+        PropertyKeySet = (erlang:get({PackagePropertiesHashMap, '$class'})):keySet(PackagePropertiesHashMap),
+        PropertyKeySetArray = (erlang:get({PropertyKeySet, '$class'})):toArray(PropertyKeySet),
         Size = array:size(PropertyKeySetArray),
         lists:foreach(fun(Index) ->
             PropertyName = array:get(Index, PropertyKeySetArray),
-            PropertyValue = (get({PackagePropertiesHashMap, '$class'})):get(PackagePropertiesHashMap, PropertyName),
+            PropertyValue = (erlang:get({PackagePropertiesHashMap, '$class'})):get(PackagePropertiesHashMap, PropertyName),
             PropertyNode = 'ModDomHelper':createTextNode(Document, PropertyName, PropertyValue),
-            (get({Node, '$class'})):appendChild(Node, PropertyNode)
+            (erlang:get({Node, '$class'})):appendChild(Node, PropertyNode)
         end, lists:seq(0, Size - 1)),
         Node;
 createPackageNode(This, Argument1, Argument2, Argument3) ->
@@ -103,21 +103,21 @@ createPackageMultiNode(This, Document, NameSpaceRequestParam, PackageName, Packa
         BeginIndex = allbinary_java:index_of(PackageName, $[),
         IndexValue = string:slice(PackageName, (BeginIndex + 1), ((string:length(PackageName) - 1)) - ((BeginIndex + 1))),
         MultiElementPackage = string:slice(PackageName, 0, (BeginIndex) - (0)),
-        put({local, selectedValue}, (get({NameSpaceRequestParam, '$class'})):getValue(NameSpaceRequestParam)),
-        PropertyValue = (get({PackagePropertiesHashMap, '$class'})):get(PackagePropertiesHashMap, get(allbinary_java:static_key('DomData', 'VALUE'))),
-        case ((get({PropertyValue, '$class'})):compareTo(PropertyValue, get(allbinary_java:static_key('NameSpaceRequestParamData', 'VALUE'))) =/= 0) of
+        erlang:put({local, ?MODULE, 'N67414', selectedValue}, (erlang:get({NameSpaceRequestParam, '$class'})):getValue(NameSpaceRequestParam)),
+        PropertyValue = (erlang:get({PackagePropertiesHashMap, '$class'})):get(PackagePropertiesHashMap, erlang:get(allbinary_java:static_key('DomData', 'VALUE'))),
+        case ((erlang:get({PropertyValue, '$class'})):compareTo(PropertyValue, erlang:get(allbinary_java:static_key('NameSpaceRequestParamData', 'VALUE'))) =/= 0) of
             true ->
-            put({local, selectedValue}, PropertyValue);
+            erlang:put({local, ?MODULE, 'N67414', selectedValue}, PropertyValue);
             false -> ok
         end,
-        case (fun(Target_N67814) -> (get({Target_N67814, '$class'})):contains(Target_N67814, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N67814) -> (erlang:get({Target_N67814, '$class'})):contains(Target_N67814, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nAppending Multinode Element: ", MultiElementPackage]), "["]), IndexValue]), "] "]), get({local, selectedValue})]), This, "createPackageMultiNode");
+            (fun(Target_N67873) -> (erlang:get({Target_N67873, '$class'})):putF(Target_N67873, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nAppending Multinode Element: ", MultiElementPackage]), "["]), IndexValue]), "] "]), erlang:get({local, ?MODULE, 'N67414', selectedValue})]), This, "createPackageMultiNode") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        NextNode = 'ModDomHelper':createNameValueNodes(Document, MultiElementPackage, get({local, selectedValue})),
-        IndexNode = 'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('DomData', 'INDEX')), IndexValue),
-        (get({NextNode, '$class'})):appendChild(NextNode, IndexNode),
+        NextNode = 'ModDomHelper':createNameValueNodes(Document, MultiElementPackage, erlang:get({local, ?MODULE, 'N67414', selectedValue})),
+        IndexNode = 'ModDomHelper':createTextNode(Document, erlang:get(allbinary_java:static_key('DomData', 'INDEX')), IndexValue),
+        (erlang:get({NextNode, '$class'})):appendChild(NextNode, IndexNode),
         NextNode;
 createPackageMultiNode(This, Argument1, Argument2, Argument3, Argument4) ->
     'RequestParams':createPackageMultiNode(This, Argument1, Argument2, Argument3, Argument4).
@@ -125,26 +125,26 @@ createPackageMultiNode(This, Argument1, Argument2, Argument3, Argument4) ->
 % throws Exception
 getRootNode(This, RootElementPackage, PackagePropertiesHashMap, Document) when (is_list(RootElementPackage) orelse RootElementPackage =:= undefined) ->
         try
-        RootNode = 'DomSearchHelper':getNodeNoThrow(RootElementPackage, (get({Document, '$class'})):getChildNodes(Document)),
+        RootNode = 'DomSearchHelper':getNodeNoThrow(RootElementPackage, (erlang:get({Document, '$class'})):getChildNodes(Document)),
         case (RootNode =:= undefined) of
             true ->
-            case (fun(Target_N68489) -> (get({Target_N68489, '$class'})):contains(Target_N68489, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68489) -> (erlang:get({Target_N68489, '$class'})):contains(Target_N68489, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nAppending Document Root: ", "\nElementName: "]), RootElementPackage]), "\nProperties: "]), (get({PackagePropertiesHashMap, '$class'})):toString(PackagePropertiesHashMap)]), This, "getRootNode");
+                (fun(Target_N68548) -> (erlang:get({Target_N68548, '$class'})):putF(Target_N68548, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nAppending Document Root: ", "\nElementName: "]), RootElementPackage]), "\nProperties: "]), (erlang:get({PackagePropertiesHashMap, '$class'})):toString(PackagePropertiesHashMap)]), This, "getRootNode") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            Node = (get({This, '$class'})):createPackageNode(This, Document, RootElementPackage, PackagePropertiesHashMap),
-            (get({Document, '$class'})):appendChild(Document, Node),
-            case (fun(Target_N68744) -> (get({Target_N68744, '$class'})):contains(Target_N68744, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Node = (erlang:get({This, '$class'})):createPackageNode(This, Document, RootElementPackage, PackagePropertiesHashMap),
+            (erlang:get({Document, '$class'})):appendChild(Document, Node),
+            case (fun(Target_N68744) -> (erlang:get({Target_N68744, '$class'})):contains(Target_N68744, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["\nAppended Document Created: ", 'XmlDocumentHelper':toString(Document)]), This, "getRootNode");
+                (fun(Target_N68803) -> (erlang:get({Target_N68803, '$class'})):putF(Target_N68803, allbinary_java:string_concat(["\nAppended Document Created: ", 'XmlDocumentHelper':toString(Document)]), This, "getRootNode") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Node});
             false ->
-            case (fun(Target_N68371) -> (get({Target_N68371, '$class'})):contains(Target_N68371, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68371) -> (erlang:get({Target_N68371, '$class'})):contains(Target_N68371, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "\nUsing Existing Root Node", This, "getRootNode");
+                (fun(Target_N68430) -> (erlang:get({Target_N68430, '$class'})):putF(Target_N68430, "\nUsing Existing Root Node", This, "getRootNode") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', RootNode})
@@ -155,44 +155,44 @@ getRootNode(This, Argument1, Argument2, Argument3) ->
 
 % throws Exception
 addNewProperties(This, Document, Node, NextPackagePropertiesHashMap) ->
-        case (fun(Target_N68985) -> (get({Target_N68985, '$class'})):contains(Target_N68985, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N68985) -> (erlang:get({Target_N68985, '$class'})):contains(Target_N68985, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69064) -> (get({Target_N69064, '$class'})):toString(Target_N69064) end)((fun(Target_N69071) -> (get({Target_N69071, '$class'})):append(Target_N69071, (get({Node, '$class'})):getNodeName(Node)) end)((fun(Target_N69078) -> (get({Target_N69078, '$class'})):append(Target_N69078, "\nto node: ") end)((fun(Target_N69085) -> (get({Target_N69085, '$class'})):append(Target_N69085, (get({NextPackagePropertiesHashMap, '$class'})):toString(NextPackagePropertiesHashMap)) end)((fun(Target_N69092) -> (get({Target_N69092, '$class'})):append(Target_N69092, "\nAdding Any New Properties: ") end)('StringMaker':new()))))), This, "addNewProperties");
+            (fun(Target_N69044) -> (erlang:get({Target_N69044, '$class'})):putF(Target_N69044, (fun(Target_N69064) -> (erlang:get({Target_N69064, '$class'})):toString(Target_N69064) end)((fun(Target_N69071) -> (erlang:get({Target_N69071, '$class'})):append(Target_N69071, (erlang:get({Node, '$class'})):getNodeName(Node)) end)((fun(Target_N69078) -> (erlang:get({Target_N69078, '$class'})):append(Target_N69078, "\nto node: ") end)((fun(Target_N69085) -> (erlang:get({Target_N69085, '$class'})):append(Target_N69085, (erlang:get({NextPackagePropertiesHashMap, '$class'})):toString(NextPackagePropertiesHashMap)) end)((fun(Target_N69092) -> (erlang:get({Target_N69092, '$class'})):append(Target_N69092, "\nAdding Any New Properties: ") end)('StringMaker':new()))))), This, "addNewProperties") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        PropertyNameSet = (get({NextPackagePropertiesHashMap, '$class'})):keySet(NextPackagePropertiesHashMap),
-        PropertyNameSetArray = (get({PropertyNameSet, '$class'})):toArray(PropertyNameSet),
+        PropertyNameSet = (erlang:get({NextPackagePropertiesHashMap, '$class'})):keySet(NextPackagePropertiesHashMap),
+        PropertyNameSetArray = (erlang:get({PropertyNameSet, '$class'})):toArray(PropertyNameSet),
         Size = array:size(PropertyNameSetArray),
         lists:foreach(fun(Index) ->
             NextPropertyName = array:get(Index, PropertyNameSetArray),
-            PropertyValue = (fun(Target_N69410) -> (get({Target_N69410, '$class'})):getNonNull(Target_N69410, (get({NextPackagePropertiesHashMap, '$class'})):get(NextPackagePropertiesHashMap, NextPropertyName)) end)('StringUtil':getInstance()),
-            ValueNode = 'DomSearchHelper':getNodeNoThrow(NextPropertyName, (get({Node, '$class'})):getChildNodes(Node)),
+            PropertyValue = (fun(Target_N69410) -> (erlang:get({Target_N69410, '$class'})):getNonNull(Target_N69410, (erlang:get({NextPackagePropertiesHashMap, '$class'})):get(NextPackagePropertiesHashMap, NextPropertyName)) end)('StringUtil':getInstance()),
+            ValueNode = 'DomSearchHelper':getNodeNoThrow(NextPropertyName, (erlang:get({Node, '$class'})):getChildNodes(Node)),
             case (ValueNode =/= undefined) of
                 true ->
                 ExistingElementNodeTextNodeValue = 'DomNodeHelper':getTextNodeValue(ValueNode),
-                case (fun(Target_N69893) -> (get({Target_N69893, '$class'})):contains(Target_N69893, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N69893) -> (erlang:get({Target_N69893, '$class'})):contains(Target_N69893, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nIf property: \"", NextPropertyName]), " is the same as:\n"]), "Node: "]), (get({Node, '$class'})):getNodeName(Node)]), " then: "]), PropertyValue]), "=="]), ExistingElementNodeTextNodeValue]), This, "addNewProperties");
+                    (fun(Target_N69952) -> (erlang:get({Target_N69952, '$class'})):putF(Target_N69952, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nIf property: \"", NextPropertyName]), " is the same as:\n"]), "Node: "]), (erlang:get({Node, '$class'})):getNodeName(Node)]), " then: "]), PropertyValue]), "=="]), ExistingElementNodeTextNodeValue]), This, "addNewProperties") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                case ((get({PropertyValue, '$class'})):compareTo(PropertyValue, ExistingElementNodeTextNodeValue) =/= 0) of
+                case ((erlang:get({PropertyValue, '$class'})):compareTo(PropertyValue, ExistingElementNodeTextNodeValue) =/= 0) of
                     true ->
-                    case (fun(Target_N70132) -> (get({Target_N70132, '$class'})):contains(Target_N70132, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    case (fun(Target_N70132) -> (erlang:get({Target_N70132, '$class'})):contains(Target_N70132, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "At least one Property from NameSpaceRequest Package was different from Node", This, "addNewProperties");
+                        (fun(Target_N70191) -> (erlang:get({Target_N70191, '$class'})):putF(Target_N70191, "At least one Property from NameSpaceRequest Package was different from Node", This, "addNewProperties") end)(erlang:get({This, logUtil}));
                         false -> ok
                     end,
                     erlang:error({'Exception', "Property Modifications Should Not Occur"});
                     false -> ok
                 end;
                 false ->
-                case (fun(Target_N69593) -> (get({Target_N69593, '$class'})):contains(Target_N69593, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N69593) -> (erlang:get({Target_N69593, '$class'})):contains(Target_N69593, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Adding a new Property: ", NextPropertyName]), "="]), PropertyValue]), This, "addNewProperties");
+                    (fun(Target_N69652) -> (erlang:get({Target_N69652, '$class'})):putF(Target_N69652, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Adding a new Property: ", NextPropertyName]), "="]), PropertyValue]), This, "addNewProperties") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 NewPropertyNode = 'ModDomHelper':createTextNode(Document, NextPropertyName, PropertyValue),
-                (get({Node, '$class'})):appendChild(Node, NewPropertyNode)
+                (erlang:get({Node, '$class'})):appendChild(Node, NewPropertyNode)
             end
         end, lists:seq(0, Size - 1)),
         Node.
@@ -200,21 +200,21 @@ addNewProperties(This, Document, Node, NextPackagePropertiesHashMap) ->
 % throws Exception
 isElementValueTextNodeEqual(This, NextPackagePropertiesHashMap, Node) ->
         try
-        case (fun(Target_N70441) -> (get({Target_N70441, '$class'})):contains(Target_N70441, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N70441) -> (erlang:get({Target_N70441, '$class'})):contains(Target_N70441, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nComparing the value property in: ", (get({NextPackagePropertiesHashMap, '$class'})):toString(NextPackagePropertiesHashMap)]), "\nto node child leaves of node: "]), (get({Node, '$class'})):getNodeName(Node)]), This, "isElementValueTextNodeEqual");
+            (fun(Target_N70500) -> (erlang:get({Target_N70500, '$class'})):putF(Target_N70500, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["\nComparing the value property in: ", (erlang:get({NextPackagePropertiesHashMap, '$class'})):toString(NextPackagePropertiesHashMap)]), "\nto node child leaves of node: "]), (erlang:get({Node, '$class'})):getNodeName(Node)]), This, "isElementValueTextNodeEqual") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        PropertyValue = (get({NextPackagePropertiesHashMap, '$class'})):get(NextPackagePropertiesHashMap, get(allbinary_java:static_key('DomData', 'VALUE'))),
-        ValueNode = 'DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('DomData', 'VALUE')), (get({Node, '$class'})):getChildNodes(Node)),
+        PropertyValue = (erlang:get({NextPackagePropertiesHashMap, '$class'})):get(NextPackagePropertiesHashMap, erlang:get(allbinary_java:static_key('DomData', 'VALUE'))),
+        ValueNode = 'DomSearchHelper':getNodeNoThrow(erlang:get(allbinary_java:static_key('DomData', 'VALUE')), (erlang:get({Node, '$class'})):getChildNodes(Node)),
         case (ValueNode =/= undefined) of
             true ->
             ExistingElementNodeTextNodeValue = 'DomNodeHelper':getTextNodeValue(ValueNode),
-            case ((get({PropertyValue, '$class'})):compareTo(PropertyValue, ExistingElementNodeTextNodeValue) =:= 0) of
+            case ((erlang:get({PropertyValue, '$class'})):compareTo(PropertyValue, ExistingElementNodeTextNodeValue) =:= 0) of
                 true ->
-                case (fun(Target_N70884) -> (get({Target_N70884, '$class'})):contains(Target_N70884, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N70884) -> (erlang:get({Target_N70884, '$class'})):contains(Target_N70884, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Value Node is the same", This, "isElementValueTextNodeEqual");
+                    (fun(Target_N70943) -> (erlang:get({Target_N70943, '$class'})):putF(Target_N70943, "Value Node is the same", This, "isElementValueTextNodeEqual") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', true});
@@ -229,15 +229,15 @@ isElementValueTextNodeEqual(This, NextPackagePropertiesHashMap, Node) ->
 % throws Exception
 isElementValueTextNodeUnique(This, NextPackagePropertiesHashMap, ElementNodeVector) ->
         try
-        case (fun(Target_N71083) -> (get({Target_N71083, '$class'})):contains(Target_N71083, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N71083) -> (erlang:get({Target_N71083, '$class'})):contains(Target_N71083, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat(["\nComparing Properties of: ", (get({ElementNodeVector, '$class'})):size(ElementNodeVector)]), " Nodes"]), This, "isElementValueTextNodeUnique");
+            (fun(Target_N71142) -> (erlang:get({Target_N71142, '$class'})):putF(Target_N71142, allbinary_java:string_concat([allbinary_java:string_concat(["\nComparing Properties of: ", (erlang:get({ElementNodeVector, '$class'})):size(ElementNodeVector)]), " Nodes"]), This, "isElementValueTextNodeUnique") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        Size = (get({ElementNodeVector, '$class'})):size(ElementNodeVector),
+        Size = (erlang:get({ElementNodeVector, '$class'})):size(ElementNodeVector),
         lists:foreach(fun(Index) ->
-            ExistingElementNode = (get({ElementNodeVector, '$class'})):get(ElementNodeVector, Index),
-            case (get({This, '$class'})):isElementValueTextNodeEqual(This, NextPackagePropertiesHashMap, ExistingElementNode) of
+            ExistingElementNode = (erlang:get({ElementNodeVector, '$class'})):get(ElementNodeVector, Index),
+            case (erlang:get({This, '$class'})):isElementValueTextNodeEqual(This, NextPackagePropertiesHashMap, ExistingElementNode) of
                 true ->
                 throw({'$return', Index});
                 false -> ok
@@ -248,62 +248,62 @@ isElementValueTextNodeUnique(This, NextPackagePropertiesHashMap, ElementNodeVect
 
 % throws Exception
 addChildren(This, Document, RootNode, NameSpaceRequestParam) ->
-        put({local, node}, RootNode),
-        PackageVector = (get({NameSpaceRequestParam, '$class'})):getPackages(NameSpaceRequestParam),
-        Size = (get({PackageVector, '$class'})):size(PackageVector),
+        erlang:put({local, ?MODULE, 'N71531', node}, RootNode),
+        PackageVector = (erlang:get({NameSpaceRequestParam, '$class'})):getPackages(NameSpaceRequestParam),
+        Size = (erlang:get({PackageVector, '$class'})):size(PackageVector),
         lists:foreach(fun(Index) ->
-            NextPackageName = (get({PackageVector, '$class'})):get(PackageVector, Index),
-            case (fun(Target_N71755) -> (get({Target_N71755, '$class'})):contains(Target_N71755, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            NextPackageName = (erlang:get({PackageVector, '$class'})):get(PackageVector, Index),
+            case (fun(Target_N71755) -> (erlang:get({Target_N71755, '$class'})):contains(Target_N71755, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N71834) -> (get({Target_N71834, '$class'})):toString(Target_N71834) end)((fun(Target_N71841) -> (get({Target_N71841, '$class'})):append(Target_N71841, NextPackageName) end)((fun(Target_N71848) -> (get({Target_N71848, '$class'})):append(Target_N71848, "\nwith new PackageName: ") end)((fun(Target_N71855) -> (get({Target_N71855, '$class'})):append(Target_N71855, (get({get({local, node}), '$class'})):getNodeName(get({local, node}))) end)((fun(Target_N71862) -> (get({Target_N71862, '$class'})):append(Target_N71862, "\nTrying to Add Child to Node: ") end)('StringMaker':new()))))), This, "addChildren");
+                (fun(Target_N71814) -> (erlang:get({Target_N71814, '$class'})):putF(Target_N71814, (fun(Target_N71834) -> (erlang:get({Target_N71834, '$class'})):toString(Target_N71834) end)((fun(Target_N71841) -> (erlang:get({Target_N71841, '$class'})):append(Target_N71841, NextPackageName) end)((fun(Target_N71848) -> (erlang:get({Target_N71848, '$class'})):append(Target_N71848, "\nwith new PackageName: ") end)((fun(Target_N71855) -> (erlang:get({Target_N71855, '$class'})):append(Target_N71855, (fun(Target_N71891) -> (erlang:get({Target_N71891, '$class'})):getNodeName(Target_N71891) end)(erlang:get({local, ?MODULE, 'N71531', node}))) end)((fun(Target_N71862) -> (erlang:get({Target_N71862, '$class'})):append(Target_N71862, "\nTrying to Add Child to Node: ") end)('StringMaker':new()))))), This, "addChildren") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            NextPackagePropertiesHashMap = (get({NameSpaceRequestParam, '$class'})):getPackageProperties(NameSpaceRequestParam, Index),
-            ElementNodeVector = 'DomSearchHelper':getAllNodesNoThrow(NextPackageName, (get({get({local, node}), '$class'})):getChildNodes(get({local, node}))),
-            case (fun(Target_N72070) -> (get({Target_N72070, '$class'})):contains(Target_N72070, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            NextPackagePropertiesHashMap = (erlang:get({NameSpaceRequestParam, '$class'})):getPackageProperties(NameSpaceRequestParam, Index),
+            ElementNodeVector = 'DomSearchHelper':getAllNodesNoThrow(NextPackageName, (fun(Target_N72033) -> (erlang:get({Target_N72033, '$class'})):getChildNodes(Target_N72033) end)(erlang:get({local, ?MODULE, 'N71531', node}))),
+            case (fun(Target_N72070) -> (erlang:get({Target_N72070, '$class'})):contains(Target_N72070, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat(["\nDocument Contains ", (get({ElementNodeVector, '$class'})):size(ElementNodeVector)]), " Node(s) With Same Name"]), This, "addChildren");
+                (fun(Target_N72129) -> (erlang:get({Target_N72129, '$class'})):putF(Target_N72129, allbinary_java:string_concat([allbinary_java:string_concat(["\nDocument Contains ", (erlang:get({ElementNodeVector, '$class'})):size(ElementNodeVector)]), " Node(s) With Same Name"]), This, "addChildren") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            IsElementValueTextNodeUniqueIndex = (get({This, '$class'})):isElementValueTextNodeUnique(This, NextPackagePropertiesHashMap, ElementNodeVector),
-            case (((((get({ElementNodeVector, '$class'})):size(ElementNodeVector) =:= 0) orelse (IsElementValueTextNodeUniqueIndex =:= (-1)))) andalso (not lists:suffix(get({'CommonSeps':getInstance(), 'BRACKET_CLOSE'}), NextPackageName))) of
+            IsElementValueTextNodeUniqueIndex = (erlang:get({This, '$class'})):isElementValueTextNodeUnique(This, NextPackagePropertiesHashMap, ElementNodeVector),
+            case (((((erlang:get({ElementNodeVector, '$class'})):size(ElementNodeVector) =:= 0) orelse (IsElementValueTextNodeUniqueIndex =:= (-1)))) andalso (not lists:suffix(erlang:get({'CommonSeps':getInstance(), 'BRACKET_CLOSE'}), NextPackageName))) of
                 true ->
-                put({local, nextNode}, (get({This, '$class'})):createPackageNode(This, Document, NextPackageName, NextPackagePropertiesHashMap)),
-                (get({get({local, node}), '$class'})):appendChild(get({local, node}), get({local, nextNode})),
-                put({local, node}, get({local, nextNode})),
-                case (fun(Target_N73245) -> (get({Target_N73245, '$class'})):contains(Target_N73245, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                erlang:put({local, ?MODULE, 'N71531', nextNode}, (erlang:get({This, '$class'})):createPackageNode(This, Document, NextPackageName, NextPackagePropertiesHashMap)),
+                (fun(Target_N73185) -> (erlang:get({Target_N73185, '$class'})):appendChild(Target_N73185, erlang:get({local, ?MODULE, 'N71531', nextNode})) end)(erlang:get({local, ?MODULE, 'N71531', node})),
+                erlang:put({local, ?MODULE, 'N71531', node}, erlang:get({local, ?MODULE, 'N71531', nextNode})),
+                case (fun(Target_N73245) -> (erlang:get({Target_N73245, '$class'})):contains(Target_N73245, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["\nAppended Package: ", (get({get({local, node}), '$class'})):getNodeName(get({local, node}))]), This, "addChildren"),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["\nAppended Document Created: ", 'XmlDocumentHelper':toString(Document)]), This, "addChildren");
+                    (fun(Target_N73304) -> (erlang:get({Target_N73304, '$class'})):putF(Target_N73304, allbinary_java:string_concat(["\nAppended Package: ", (fun(Target_N73332) -> (erlang:get({Target_N73332, '$class'})):getNodeName(Target_N73332) end)(erlang:get({local, ?MODULE, 'N71531', node}))]), This, "addChildren") end)(erlang:get({This, logUtil})),
+                    (fun(Target_N73362) -> (erlang:get({Target_N73362, '$class'})):putF(Target_N73362, allbinary_java:string_concat(["\nAppended Document Created: ", 'XmlDocumentHelper':toString(Document)]), This, "addChildren") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end;
                 false ->
-                case lists:suffix(get({'CommonSeps':getInstance(), 'BRACKET_CLOSE'}), NextPackageName) of
+                case lists:suffix(erlang:get({'CommonSeps':getInstance(), 'BRACKET_CLOSE'}), NextPackageName) of
                 true ->
-                case (fun(Target_N72753) -> (get({Target_N72753, '$class'})):contains(Target_N72753, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N72753) -> (erlang:get({Target_N72753, '$class'})):contains(Target_N72753, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Package is MultiNode: just append", This, "addChildren");
+                    (fun(Target_N72812) -> (erlang:get({Target_N72812, '$class'})):putF(Target_N72812, "Package is MultiNode: just append", This, "addChildren") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                put({local, nextNode}, (get({This, '$class'})):createPackageMultiNode(This, Document, NameSpaceRequestParam, NextPackageName, NextPackagePropertiesHashMap)),
-                (get({get({local, node}), '$class'})):appendChild(get({local, node}), get({local, nextNode})),
-                put({local, node}, get({local, nextNode})),
-                case (fun(Target_N72981) -> (get({Target_N72981, '$class'})):contains(Target_N72981, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                erlang:put({local, ?MODULE, 'N71531', nextNode}, (erlang:get({This, '$class'})):createPackageMultiNode(This, Document, NameSpaceRequestParam, NextPackageName, NextPackagePropertiesHashMap)),
+                (fun(Target_N72925) -> (erlang:get({Target_N72925, '$class'})):appendChild(Target_N72925, erlang:get({local, ?MODULE, 'N71531', nextNode})) end)(erlang:get({local, ?MODULE, 'N71531', node})),
+                erlang:put({local, ?MODULE, 'N71531', node}, erlang:get({local, ?MODULE, 'N71531', nextNode})),
+                case (fun(Target_N72981) -> (erlang:get({Target_N72981, '$class'})):contains(Target_N72981, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["\nAppended Multinode Element: ", 'XmlDocumentHelper':toString(Document)]), This, "addChildren");
+                    (fun(Target_N73040) -> (erlang:get({Target_N73040, '$class'})):putF(Target_N73040, allbinary_java:string_concat(["\nAppended Multinode Element: ", 'XmlDocumentHelper':toString(Document)]), This, "addChildren") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end;
                 false ->
-                case (fun(Target_N72423) -> (get({Target_N72423, '$class'})):contains(Target_N72423, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N72423) -> (erlang:get({Target_N72423, '$class'})):contains(Target_N72423, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Value Node already exists: Now compare (properties to leaf nodes)", This, "addChildren");
+                    (fun(Target_N72482) -> (erlang:get({Target_N72482, '$class'})):putF(Target_N72482, "Value Node already exists: Now compare (properties to leaf nodes)", This, "addChildren") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                NodeNameDuplicateNode = (get({ElementNodeVector, '$class'})):get(ElementNodeVector, IsElementValueTextNodeUniqueIndex),
-                put({local, node}, (get({This, '$class'})):addNewProperties(This, Document, NodeNameDuplicateNode, NextPackagePropertiesHashMap)),
-                case (fun(Target_N72643) -> (get({Target_N72643, '$class'})):contains(Target_N72643, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                NodeNameDuplicateNode = (erlang:get({ElementNodeVector, '$class'})):get(ElementNodeVector, IsElementValueTextNodeUniqueIndex),
+                erlang:put({local, ?MODULE, 'N71531', node}, (erlang:get({This, '$class'})):addNewProperties(This, Document, NodeNameDuplicateNode, NextPackagePropertiesHashMap)),
+                case (fun(Target_N72643) -> (erlang:get({Target_N72643, '$class'})):contains(Target_N72643, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "\nDuplicate Node Found: Moving to next child ^", This, "addChildre");
+                    (fun(Target_N72702) -> (erlang:get({Target_N72702, '$class'})):putF(Target_N72702, "\nDuplicate Node Found: Moving to next child ^", This, "addChildre") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end
             end
@@ -314,21 +314,21 @@ addChildren(This, Document, RootNode, NameSpaceRequestParam) ->
 % throws Exception
 addNameSpace(This, Key, Value, Document) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
         try
-        case (fun(Target_N73614) -> (get({Target_N73614, '$class'})):contains(Target_N73614, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N73614) -> (erlang:get({Target_N73614, '$class'})):contains(Target_N73614, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N73693) -> (get({Target_N73693, '$class'})):toString(Target_N73693) end)((fun(Target_N73700) -> (get({Target_N73700, '$class'})):append(Target_N73700, Value) end)((fun(Target_N73707) -> (get({Target_N73707, '$class'})):append(Target_N73707, " Value: ") end)((fun(Target_N73714) -> (get({Target_N73714, '$class'})):append(Target_N73714, Key) end)((fun(Target_N73721) -> (get({Target_N73721, '$class'})):append(Target_N73721, "NameSpace key: ") end)('StringMaker':new()))))), This, "addNameSpace");
+            (fun(Target_N73673) -> (erlang:get({Target_N73673, '$class'})):putF(Target_N73673, (fun(Target_N73693) -> (erlang:get({Target_N73693, '$class'})):toString(Target_N73693) end)((fun(Target_N73700) -> (erlang:get({Target_N73700, '$class'})):append(Target_N73700, Value) end)((fun(Target_N73707) -> (erlang:get({Target_N73707, '$class'})):append(Target_N73707, " Value: ") end)((fun(Target_N73714) -> (erlang:get({Target_N73714, '$class'})):append(Target_N73714, Key) end)((fun(Target_N73721) -> (erlang:get({Target_N73721, '$class'})):append(Target_N73721, "NameSpace key: ") end)('StringMaker':new()))))), This, "addNameSpace") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         NameSpaceRequestParam = 'NameSpaceRequestParam':new(Key, Value),
-        PackageVector = (get({NameSpaceRequestParam, '$class'})):getPackages(NameSpaceRequestParam),
-        Size = (get({PackageVector, '$class'})):size(PackageVector),
+        PackageVector = (erlang:get({NameSpaceRequestParam, '$class'})):getPackages(NameSpaceRequestParam),
+        Size = (erlang:get({PackageVector, '$class'})):size(PackageVector),
         lists:foreach(fun(Index) ->
-            PackageName = (get({PackageVector, '$class'})):get(PackageVector, Index),
-            PackagePropertiesHashMap = (get({NameSpaceRequestParam, '$class'})):getPackageProperties(NameSpaceRequestParam, (get({PackageVector, '$class'})):indexOf(PackageVector, PackageName)),
-            RootNode = (get({This, '$class'})):getRootNode(This, PackageName, PackagePropertiesHashMap, Document),
+            PackageName = (erlang:get({PackageVector, '$class'})):get(PackageVector, Index),
+            PackagePropertiesHashMap = (erlang:get({NameSpaceRequestParam, '$class'})):getPackageProperties(NameSpaceRequestParam, (erlang:get({PackageVector, '$class'})):indexOf(PackageVector, PackageName)),
+            RootNode = (erlang:get({This, '$class'})):getRootNode(This, PackageName, PackagePropertiesHashMap, Document),
             case (Index < (Size - 1)) of
                 true ->
-                throw({'$return', (get({This, '$class'})):addChildren(This, Document, RootNode, NameSpaceRequestParam)});
+                throw({'$return', (erlang:get({This, '$class'})):addChildren(This, Document, RootNode, NameSpaceRequestParam)});
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
@@ -339,63 +339,63 @@ addNameSpace(This, Argument1, Argument2, Argument3) ->
 
 % throws Exception
 toHashMap(This) ->
-        put({local, document}, 'DomDocumentHelper':create()),
-        HashMap = (fun(Target_N74504) -> (get({Target_N74504, '$class'})):createHashMap(Target_N74504) end)('StdUtil':getInstance()),
-        Keys = (fun(Target_N74562) -> (get({Target_N74562, '$class'})):keySet(Target_N74562) end)((get({This, '$class'})):getMap(This)),
-        KeyArray = (get({Keys, '$class'})):toArray(Keys),
+        erlang:put({local, ?MODULE, 'N74435', document}, 'DomDocumentHelper':create()),
+        HashMap = (fun(Target_N74504) -> (erlang:get({Target_N74504, '$class'})):createHashMap(Target_N74504) end)('StdUtil':getInstance()),
+        Keys = (fun(Target_N74562) -> (erlang:get({Target_N74562, '$class'})):keySet(Target_N74562) end)((erlang:get({This, '$class'})):getMap(This)),
+        KeyArray = (erlang:get({Keys, '$class'})):toArray(Keys),
         KeySize = array:size(KeyArray),
-        case (fun(Target_N74701) -> (get({Target_N74701, '$class'})):contains(Target_N74701, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N74701) -> (erlang:get({Target_N74701, '$class'})):contains(Target_N74701, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["NameSpace Request Size: ", (get({Keys, '$class'})):size(Keys)]), This, "toHashMap");
+            (fun(Target_N74760) -> (erlang:get({Target_N74760, '$class'})):putF(Target_N74760, allbinary_java:string_concat(["NameSpace Request Size: ", (erlang:get({Keys, '$class'})):size(Keys)]), This, "toHashMap") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         lists:foreach(fun(I) ->
             Key = array:get(I, KeyArray),
-            AnyType = (fun(Target_N74896) -> (get({Target_N74896, '$class'})):get(Target_N74896, Key) end)((get({This, '$class'})):getMap(This)),
-            ClassName = atom_to_list(get({AnyType, '$class'})),
-            case (fun(Target_N75008) -> (get({Target_N75008, '$class'})):contains(Target_N75008, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            AnyType = (fun(Target_N74896) -> (erlang:get({Target_N74896, '$class'})):get(Target_N74896, Key) end)((erlang:get({This, '$class'})):getMap(This)),
+            ClassName = atom_to_list(erlang:get({AnyType, '$class'})),
+            case (fun(Target_N75008) -> (erlang:get({Target_N75008, '$class'})):contains(Target_N75008, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Request Param Class: ", ClassName]), This, "toHashMap");
+                (fun(Target_N75067) -> (erlang:get({Target_N75067, '$class'})):putF(Target_N75067, allbinary_java:string_concat(["Request Param Class: ", ClassName]), This, "toHashMap") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            case allbinary_java:instance_of((fun(Target_N75123) -> (get({Target_N75123, '$class'})):get(Target_N75123, Key) end)((get({This, '$class'})):getMap(This)), 'String') of
+            case allbinary_java:instance_of((fun(Target_N75123) -> (erlang:get({Target_N75123, '$class'})):get(Target_N75123, Key) end)((erlang:get({This, '$class'})):getMap(This)), 'String') of
                 true ->
-                Value = (fun(Target_N75692) -> (get({Target_N75692, '$class'})):get(Target_N75692, Key) end)((get({This, '$class'})):getMap(This)),
-                case (allbinary_java:index_of(Key, get(allbinary_java:static_key('NameSpaceRequestParamData', 'NAME'))) < 0) of
+                Value = (fun(Target_N75692) -> (erlang:get({Target_N75692, '$class'})):get(Target_N75692, Key) end)((erlang:get({This, '$class'})):getMap(This)),
+                case (allbinary_java:index_of(Key, erlang:get(allbinary_java:static_key('NameSpaceRequestParamData', 'NAME'))) < 0) of
                     true ->
-                    case (fun(Target_N75894) -> (get({Target_N75894, '$class'})):contains(Target_N75894, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    case (fun(Target_N75894) -> (erlang:get({Target_N75894, '$class'})):contains(Target_N75894, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Not NameSpace key: ", Key]), " Value: "]), Value]), This, "toHashMap()");
+                        (fun(Target_N75953) -> (erlang:get({Target_N75953, '$class'})):putF(Target_N75953, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Not NameSpace key: ", Key]), " Value: "]), Value]), This, "toHashMap()") end)(erlang:get({This, logUtil}));
                         false -> ok
                     end,
-                    (get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(Value));
+                    (erlang:get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(Value));
                     false ->
-                    put({local, document}, (get({This, '$class'})):addNameSpace(This, allbinary_java:to_string(Key), allbinary_java:to_string(Value), get({local, document})))
+                    erlang:put({local, ?MODULE, 'N74435', document}, (erlang:get({This, '$class'})):addNameSpace(This, allbinary_java:to_string(Key), allbinary_java:to_string(Value), erlang:get({local, ?MODULE, 'N74435', document})))
                 end;
                 false ->
-                case allbinary_java:instance_of((fun(Target_N75168) -> (get({Target_N75168, '$class'})):get(Target_N75168, Key) end)((get({This, '$class'})):getMap(This)), '') of
+                case allbinary_java:instance_of((fun(Target_N75168) -> (erlang:get({Target_N75168, '$class'})):get(Target_N75168, Key) end)((erlang:get({This, '$class'})):getMap(This)), '') of
                 true ->
-                Values = (fun(Target_N75231) -> (get({Target_N75231, '$class'})):get(Target_N75231, Key) end)((get({This, '$class'})):getMap(This)),
-                case (allbinary_java:index_of(Key, get(allbinary_java:static_key('NameSpaceRequestParamData', 'NAME'))) < 0) of
+                Values = (fun(Target_N75231) -> (erlang:get({Target_N75231, '$class'})):get(Target_N75231, Key) end)((erlang:get({This, '$class'})):getMap(This)),
+                case (allbinary_java:index_of(Key, erlang:get(allbinary_java:static_key('NameSpaceRequestParamData', 'NAME'))) < 0) of
                     true ->
-                    case (fun(Target_N75451) -> (get({Target_N75451, '$class'})):contains(Target_N75451, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    case (fun(Target_N75451) -> (erlang:get({Target_N75451, '$class'})):contains(Target_N75451, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Not NameSpace key: ", Key]), " Value: "]), array:get(0, Values)]), This, "toHashMap()");
+                        (fun(Target_N75510) -> (erlang:get({Target_N75510, '$class'})):putF(Target_N75510, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Not NameSpace key: ", Key]), " Value: "]), array:get(0, Values)]), This, "toHashMap()") end)(erlang:get({This, logUtil}));
                         false -> ok
                     end,
-                    (get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values)));
+                    (erlang:get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values)));
                     false ->
-                    put({local, document}, (get({This, '$class'})):addNameSpace(This, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values)), get({local, document})))
+                    erlang:put({local, ?MODULE, 'N74435', document}, (erlang:get({This, '$class'})):addNameSpace(This, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values)), erlang:get({local, ?MODULE, 'N74435', document})))
                 end;
                 false -> ok
             end
             end
         end, lists:seq(0, KeySize - 1)),
-        case (fun(Target_N76169) -> (get({Target_N76169, '$class'})):contains(Target_N76169, get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N76169) -> (erlang:get({Target_N76169, '$class'})):contains(Target_N76169, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["NameSpaceRequestParams: ", (fun(Target_N76272) -> (get({Target_N76272, '$class'})):toString(Target_N76272) end)((get({This, '$class'})):getMap(This))]), "\ntoHashMap(): "]), (get({HashMap, '$class'})):toString(HashMap)]), "\nDocument Created: "]), 'XmlDocumentHelper':toString(get({local, document}))]), This, "toHashMap()");
+            (fun(Target_N76228) -> (erlang:get({Target_N76228, '$class'})):putF(Target_N76228, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["NameSpaceRequestParams: ", (fun(Target_N76272) -> (erlang:get({Target_N76272, '$class'})):toString(Target_N76272) end)((erlang:get({This, '$class'})):getMap(This))]), "\ntoHashMap(): "]), (erlang:get({HashMap, '$class'})):toString(HashMap)]), "\nDocument Created: "]), 'XmlDocumentHelper':toString(erlang:get({local, ?MODULE, 'N74435', document}))]), This, "toHashMap()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('NameSpaceRequestParamData', 'DOCUMENT')), get({local, document})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('NameSpaceRequestParamData', 'DOCUMENT')), erlang:get({local, ?MODULE, 'N74435', document})),
         HashMap.
 

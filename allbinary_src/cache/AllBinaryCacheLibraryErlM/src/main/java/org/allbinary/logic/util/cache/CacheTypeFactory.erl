@@ -7,20 +7,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CacheTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'CacheTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NO_CACHE'}, 'CacheType':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-    put({This, 'CACHE'}, 'CacheType':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-    put({This, 'SET'}, 'CacheType':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), "Set")),
-    put({This, 'CACHE_VECTOR'}, 'CacheType':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+    erlang:put({This, 'NO_CACHE'}, 'CacheType':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+    erlang:put({This, 'CACHE'}, 'CacheType':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+    erlang:put({This, 'SET'}, 'CacheType':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), "Set")),
+    erlang:put({This, 'CACHE_VECTOR'}, 'CacheType':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -29,5 +29,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CacheTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('CacheTypeFactory', instance)).
 

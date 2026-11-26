@@ -39,11 +39,11 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
-    put({This, highScores}, 'NullHighScoresSingletonFactory':getInstance()),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
+    erlang:put({This, highScores}, 'NullHighScoresSingletonFactory':getInstance()),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     allbinary_java:init_field(This, charHeight, 0),
     ok.
 
@@ -51,7 +51,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -61,60 +61,60 @@ new() ->
         ok.
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, charHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, charHeight}, (erlang:get({Font, '$class'})):getHeight(Font)),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 onEvent(This, EventObject) ->
         ColorChangeEvent = EventObject,
-        put({This, basicColor}, (get({ColorChangeEvent, '$class'})):getBasicColorP(ColorChangeEvent)).
+        erlang:put({This, basicColor}, (erlang:get({ColorChangeEvent, '$class'})):getBasicColorP(ColorChangeEvent)).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        Width = (get({get({This, displayInfoSingleton}), '$class'})):getLastWidth(get({This, displayInfoSingleton})),
-        Height = (get({get({This, displayInfoSingleton}), '$class'})):getLastHeight(get({This, displayInfoSingleton})),
-        (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N66805) -> (get({Target_N66805, '$class'})):intValue(Target_N66805) end)((get({This, '$class'})):getBasicColorP(This))),
-        Heading = (get({get({This, highScores}), '$class'})):getHeading(get({This, highScores})),
-        TopScoresWidth = (((fun(Target_N66898) -> (get({Target_N66898, '$class'})):stringWidth(Target_N66898, Heading) end)((get({Graphics, '$class'})):getFont(Graphics)) bsr 1)),
-        CharHeight = get({This, charHeight}),
-        (get({Graphics, '$class'})):drawString(Graphics, Heading, (((Width bsr 1)) - TopScoresWidth), CharHeight, get({This, anchor})),
-        (get({Graphics, '$class'})):drawString(Graphics, (get({get({This, highScores}), '$class'})):getColumnOneHeading(get({This, highScores})), 10, (CharHeight * 3), get({This, anchor})),
-        ColumnTwoHeading = (get({get({This, highScores}), '$class'})):getColumnTwoHeading(get({This, highScores})),
-        ColumnTwoHeadingWidth = (fun(Target_N67214) -> (get({Target_N67214, '$class'})):stringWidth(Target_N67214, ColumnTwoHeading) end)((get({Graphics, '$class'})):getFont(Graphics)),
-        (get({Graphics, '$class'})):drawString(Graphics, ColumnTwoHeading, ((Width - 10) - ColumnTwoHeadingWidth), (CharHeight * 3), get({This, anchor})),
-        put({local, index}, 4),
-        put({local, largestSecondColumnWidth}, ColumnTwoHeadingWidth),
-        List = (get({get({This, highScores}), '$class'})):getList(get({This, highScores})),
-        Size = (get({List, '$class'})):size(List),
-        put({local, vectorIndex}, 0),
-        put({local, highScore}, undefined),
-        (fun Loop() -> case ((get({local, vectorIndex}) < Size) andalso ((CharHeight * get({local, index})) < (Height - ((CharHeight * 2))))) of true ->
-            put({local, highScore}, array:get(get({local, vectorIndex}), get({List, objectArray}))),
-            NextScoreWidth = (fun(Target_N67623) -> (get({Target_N67623, '$class'})):stringWidth(Target_N67623, (get({get({local, highScore}), '$class'})):getScoreString(get({local, highScore}))) end)((get({Graphics, '$class'})):getFont(Graphics)),
-            case (NextScoreWidth > get({local, largestSecondColumnWidth})) of
+        (fun(Target_N66652) -> (erlang:get({Target_N66652, '$class'})):process(Target_N66652, Graphics) end)(erlang:get({This, myFontProcessor})),
+        Width = (fun(Target_N66701) -> (erlang:get({Target_N66701, '$class'})):getLastWidth(Target_N66701) end)(erlang:get({This, displayInfoSingleton})),
+        Height = (fun(Target_N66754) -> (erlang:get({Target_N66754, '$class'})):getLastHeight(Target_N66754) end)(erlang:get({This, displayInfoSingleton})),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N66805) -> (erlang:get({Target_N66805, '$class'})):intValue(Target_N66805) end)((erlang:get({This, '$class'})):getBasicColorP(This))),
+        Heading = (fun(Target_N66838) -> (erlang:get({Target_N66838, '$class'})):getHeading(Target_N66838) end)(erlang:get({This, highScores})),
+        TopScoresWidth = (((fun(Target_N66898) -> (erlang:get({Target_N66898, '$class'})):stringWidth(Target_N66898, Heading) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1)),
+        CharHeight = erlang:get({This, charHeight}),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, Heading, (((Width bsr 1)) - TopScoresWidth), CharHeight, erlang:get({This, anchor})),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, (fun(Target_N67096) -> (erlang:get({Target_N67096, '$class'})):getColumnOneHeading(Target_N67096) end)(erlang:get({This, highScores})), 10, (CharHeight * 3), erlang:get({This, anchor})),
+        ColumnTwoHeading = (fun(Target_N67161) -> (erlang:get({Target_N67161, '$class'})):getColumnTwoHeading(Target_N67161) end)(erlang:get({This, highScores})),
+        ColumnTwoHeadingWidth = (fun(Target_N67214) -> (erlang:get({Target_N67214, '$class'})):stringWidth(Target_N67214, ColumnTwoHeading) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, ColumnTwoHeading, ((Width - 10) - ColumnTwoHeadingWidth), (CharHeight * 3), erlang:get({This, anchor})),
+        erlang:put({local, ?MODULE, 'N66641', index}, 4),
+        erlang:put({local, ?MODULE, 'N66641', largestSecondColumnWidth}, ColumnTwoHeadingWidth),
+        List = (fun(Target_N67419) -> (erlang:get({Target_N67419, '$class'})):getList(Target_N67419) end)(erlang:get({This, highScores})),
+        Size = (erlang:get({List, '$class'})):size(List),
+        erlang:put({local, ?MODULE, 'N66641', vectorIndex}, 0),
+        erlang:put({local, ?MODULE, 'N66641', highScore}, undefined),
+        (fun Loop() -> case ((erlang:get({local, ?MODULE, 'N66641', vectorIndex}) < Size) andalso ((CharHeight * erlang:get({local, ?MODULE, 'N66641', index})) < (Height - ((CharHeight * 2))))) of true ->
+            erlang:put({local, ?MODULE, 'N66641', highScore}, array:get(erlang:get({local, ?MODULE, 'N66641', vectorIndex}), erlang:get({List, objectArray}))),
+            NextScoreWidth = (fun(Target_N67623) -> (erlang:get({Target_N67623, '$class'})):stringWidth(Target_N67623, (fun(Target_N67648) -> (erlang:get({Target_N67648, '$class'})):getScoreString(Target_N67648) end)(erlang:get({local, ?MODULE, 'N66641', highScore}))) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)),
+            case (NextScoreWidth > erlang:get({local, ?MODULE, 'N66641', largestSecondColumnWidth})) of
                 true ->
-                put({local, largestSecondColumnWidth}, NextScoreWidth);
+                erlang:put({local, ?MODULE, 'N66641', largestSecondColumnWidth}, NextScoreWidth);
                 false -> ok
             end,
-            put({local, vectorIndex}, get({local, vectorIndex}) + 1),
+            erlang:put({local, ?MODULE, 'N66641', vectorIndex}, erlang:get({local, ?MODULE, 'N66641', vectorIndex}) + 1),
             Loop();
         false -> ok end end)(),
-        put({local, vectorIndex}, 0),
-        (fun Loop() -> case ((get({local, vectorIndex}) < Size) andalso ((CharHeight * get({local, index})) < (Height - ((CharHeight * 2))))) of true ->
-            put({local, highScore}, array:get(get({local, vectorIndex}), get({List, objectArray}))),
-            (get({Graphics, '$class'})):drawString(Graphics, (get({get({local, highScore}), '$class'})):getName(get({local, highScore})), 10, (CharHeight * get({local, index})), get({This, anchor})),
-            (get({Graphics, '$class'})):drawString(Graphics, (get({get({local, highScore}), '$class'})):getScoreString(get({local, highScore})), ((Width - 10) - get({local, largestSecondColumnWidth})), (CharHeight * get({local, index})), get({This, anchor})),
-            put({local, index}, get({local, index}) + 1),
-            put({local, vectorIndex}, get({local, vectorIndex}) + 1),
+        erlang:put({local, ?MODULE, 'N66641', vectorIndex}, 0),
+        (fun Loop() -> case ((erlang:get({local, ?MODULE, 'N66641', vectorIndex}) < Size) andalso ((CharHeight * erlang:get({local, ?MODULE, 'N66641', index})) < (Height - ((CharHeight * 2))))) of true ->
+            erlang:put({local, ?MODULE, 'N66641', highScore}, array:get(erlang:get({local, ?MODULE, 'N66641', vectorIndex}), erlang:get({List, objectArray}))),
+            (erlang:get({Graphics, '$class'})):drawString(Graphics, (fun(Target_N67947) -> (erlang:get({Target_N67947, '$class'})):getName(Target_N67947) end)(erlang:get({local, ?MODULE, 'N66641', highScore})), 10, (CharHeight * erlang:get({local, ?MODULE, 'N66641', index})), erlang:get({This, anchor})),
+            (erlang:get({Graphics, '$class'})):drawString(Graphics, (fun(Target_N68026) -> (erlang:get({Target_N68026, '$class'})):getScoreString(Target_N68026) end)(erlang:get({local, ?MODULE, 'N66641', highScore})), ((Width - 10) - erlang:get({local, ?MODULE, 'N66641', largestSecondColumnWidth})), (CharHeight * erlang:get({local, ?MODULE, 'N66641', index})), erlang:get({This, anchor})),
+            erlang:put({local, ?MODULE, 'N66641', index}, erlang:get({local, ?MODULE, 'N66641', index}) + 1),
+            erlang:put({local, ?MODULE, 'N66641', vectorIndex}, erlang:get({local, ?MODULE, 'N66641', vectorIndex}) + 1),
             Loop();
         false -> ok end end)().
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor).
+        erlang:put({This, basicColor}, BasicColor).
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 
 setHighScores(This, HighScores) ->
-        put({This, highScores}, HighScores).
+        erlang:put({This, highScores}, HighScores).
 

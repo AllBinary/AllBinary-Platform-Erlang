@@ -31,29 +31,29 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, vector}, 'BasicArrayListD':new()),
-        put({This, defaultListModel}, 'DefaultListModel':new()).
+        erlang:put({This, vector}, 'BasicArrayListD':new()),
+        erlang:put({This, defaultListModel}, 'DefaultListModel':new()).
 
 initDefaultModelList(This) ->
-        put({This, defaultListModel}, 'DefaultListModel':new()),
-        Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
+        erlang:put({This, defaultListModel}, 'DefaultListModel':new()),
+        Size = (fun(Target_N65909) -> (erlang:get({Target_N65909, '$class'})):size(Target_N65909) end)(erlang:get({This, vector})),
         lists:foreach(fun(Index) ->
-            ModuleName = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),
-            (get({get({This, defaultListModel}), '$class'})):addElement(get({This, defaultListModel}), ModuleName)
+            ModuleName = (fun(Target_N65962) -> (erlang:get({Target_N65962, '$class'})):get(Target_N65962, Index) end)(erlang:get({This, vector})),
+            (fun(Target_N66020) -> (erlang:get({Target_N66020, '$class'})):addElement(Target_N66020, ModuleName) end)(erlang:get({This, defaultListModel}))
         end, lists:seq(0, Size - 1)).
 
 getListModel(This) ->
-        get({This, defaultListModel}).
+        erlang:get({This, defaultListModel}).
 
 add(This, String) when (is_list(String) orelse String =:= undefined) ->
-        (get({get({This, vector}), '$class'})):add(get({This, vector}), String).
+        (fun(Target_N66202) -> (erlang:get({Target_N66202, '$class'})):add(Target_N66202, String) end)(erlang:get({This, vector})).
 
 remove(This, String) when (is_list(String) orelse String =:= undefined) ->
-        (get({get({This, vector}), '$class'})):remove(get({This, vector}), String).
+        (fun(Target_N66281) -> (erlang:get({Target_N66281, '$class'})):remove(Target_N66281, String) end)(erlang:get({This, vector})).
 

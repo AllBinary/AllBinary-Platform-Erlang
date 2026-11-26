@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -34,5 +34,5 @@ new() ->
 
 
 getImage(This) ->
-        get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')).
+        erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')).
 

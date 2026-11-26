@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AllBinaryMediaManagerShutdown':new()),
+    erlang:put({?MODULE, instance}, 'AllBinaryMediaManagerShutdown':new()),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,6 +41,6 @@ new() ->
 shutdown(SoundsFactoryInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'START'}), get(allbinary_java:static_key('AllBinaryMediaManagerShutdown', instance)), "shutdown"),
+        (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({CommonStrings, 'START'}), erlang:get(allbinary_java:static_key('AllBinaryMediaManagerShutdown', instance)), "shutdown"),
         'AllBinaryMediaManager':shutdown(SoundsFactoryInterface).
 

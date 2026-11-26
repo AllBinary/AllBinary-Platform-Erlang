@@ -52,35 +52,35 @@ init_fields(This) ->
 new(Basket) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Basket),
     This.
 
 '$init'(This, Basket) ->
     init_fields(This),
-        put({This, basket}, Basket),
-        put({This, id}, undefined),
-        put({This, shippingType}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+        erlang:put({This, basket}, Basket),
+        erlang:put({This, id}, undefined),
+        erlang:put({This, shippingType}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
 
 new(StoreName, Basket, Id, ShippingType, Special, PaymentMethod) when (is_list(StoreName) orelse StoreName =:= undefined), (is_list(Id) orelse Id =:= undefined), (is_list(ShippingType) orelse ShippingType =:= undefined), (is_list(Special) orelse Special =:= undefined), (is_list(PaymentMethod) orelse PaymentMethod =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreName, Basket, Id, ShippingType, Special, PaymentMethod),
     This.
 
 '$init'(This, StoreName, Basket, Id, ShippingType, Special, PaymentMethod) when (is_list(StoreName) orelse StoreName =:= undefined), (is_list(Id) orelse Id =:= undefined), (is_list(ShippingType) orelse ShippingType =:= undefined), (is_list(Special) orelse Special =:= undefined), (is_list(PaymentMethod) orelse PaymentMethod =:= undefined) ->
     init_fields(This),
-        put({This, storeName}, StoreName),
-        put({This, basket}, Basket),
-        put({This, id}, Id),
-        put({This, shippingType}, ShippingType),
-        put({This, special}, Special),
-        put({This, paymentMethod}, PaymentMethod).
+        erlang:put({This, storeName}, StoreName),
+        erlang:put({This, basket}, Basket),
+        erlang:put({This, id}, Id),
+        erlang:put({This, shippingType}, ShippingType),
+        erlang:put({This, special}, Special),
+        erlang:put({This, paymentMethod}, PaymentMethod).
 
 isIdValid(This) ->
         try
-        case (((((get({This, '$class'})):getId(This) =:= undefined) orelse ((fun(Target_N66869) -> (get({Target_N66869, '$class'})):compareTo(Target_N66869, get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)((get({This, '$class'})):getId(This)) =:= 0)) orelse ((fun(Target_N66925) -> (get({Target_N66925, '$class'})):length(Target_N66925) end)((get({This, '$class'})):getId(This)) > get(allbinary_java:static_key('OrderHistoryData', 'MAXIDLEN')))) orelse (not (fun(Target_N66966) -> (get({Target_N66966, '$class'})):isNumber(Target_N66966, (get({This, '$class'})):getId(This)) end)('StringValidationUtil':getInstance()))) of
+        case (((((erlang:get({This, '$class'})):getId(This) =:= undefined) orelse ((fun(Target_N66869) -> (erlang:get({Target_N66869, '$class'})):compareTo(Target_N66869, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)((erlang:get({This, '$class'})):getId(This)) =:= 0)) orelse ((fun(Target_N66925) -> (erlang:get({Target_N66925, '$class'})):length(Target_N66925) end)((erlang:get({This, '$class'})):getId(This)) > erlang:get(allbinary_java:static_key('OrderHistoryData', 'MAXIDLEN')))) orelse (not (fun(Target_N66966) -> (erlang:get({Target_N66966, '$class'})):isNumber(Target_N66966, (erlang:get({This, '$class'})):getId(This)) end)('StringValidationUtil':getInstance()))) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -93,71 +93,71 @@ isValid(This) ->
 
 getIdValidationInfo(This) ->
         try
-        EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        case (((((get({This, '$class'})):getId(This) =:= undefined) orelse ((fun(Target_N67234) -> (get({Target_N67234, '$class'})):compareTo(Target_N67234, EMPTY_STRING) end)((get({This, '$class'})):getId(This)) =:= 0)) orelse ((fun(Target_N67274) -> (get({Target_N67274, '$class'})):length(Target_N67274) end)((get({This, '$class'})):getId(This)) > get(allbinary_java:static_key('OrderHistoryData', 'MAXIDLEN')))) orelse (not (fun(Target_N67315) -> (get({Target_N67315, '$class'})):isNumber(Target_N67315, (get({This, '$class'})):getId(This)) end)('StringValidationUtil':getInstance()))) of
+        EMPTY_STRING = erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
+        case (((((erlang:get({This, '$class'})):getId(This) =:= undefined) orelse ((fun(Target_N67234) -> (erlang:get({Target_N67234, '$class'})):compareTo(Target_N67234, EMPTY_STRING) end)((erlang:get({This, '$class'})):getId(This)) =:= 0)) orelse ((fun(Target_N67274) -> (erlang:get({Target_N67274, '$class'})):length(Target_N67274) end)((erlang:get({This, '$class'})):getId(This)) > erlang:get(allbinary_java:static_key('OrderHistoryData', 'MAXIDLEN')))) orelse (not (fun(Target_N67315) -> (erlang:get({Target_N67315, '$class'})):isNumber(Target_N67315, (erlang:get({This, '$class'})):getId(This)) end)('StringValidationUtil':getInstance()))) of
             true ->
-            throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Please enter a valid order Id < ", get(allbinary_java:static_key('OrderHistoryData', 'MAXIDLEN'))]), " digits in length.<br>"])});
+            throw({'$return', allbinary_java:string_concat([allbinary_java:string_concat(["Please enter a valid order Id < ", erlang:get(allbinary_java:static_key('OrderHistoryData', 'MAXIDLEN'))]), " digits in length.<br>"])});
             false -> ok
         end,
         EMPTY_STRING
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setShippingMethod(This, ShippingType) when (is_list(ShippingType) orelse ShippingType =:= undefined) ->
-        put({This, shippingType}, ShippingType).
+        erlang:put({This, shippingType}, ShippingType).
 
 setPaymentMethod(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, paymentMethod}, Value).
+        erlang:put({This, paymentMethod}, Value).
 
 setSpecial(This, Special) when (is_list(Special) orelse Special =:= undefined) ->
-        put({This, special}, Special).
+        erlang:put({This, special}, Special).
 
 setId(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, id}, Value).
+        erlang:put({This, id}, Value).
 
 setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeName}, Value).
+        erlang:put({This, storeName}, Value).
 
 setUserComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userComment}, Value).
+        erlang:put({This, userComment}, Value).
 
 setUserCancelComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userCancelComment}, Value).
+        erlang:put({This, userCancelComment}, Value).
 
 setStoreComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeComment}, Value).
+        erlang:put({This, storeComment}, Value).
 
 setStoreCancelComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeCancelComment}, Value).
+        erlang:put({This, storeCancelComment}, Value).
 
 getBasket(This) ->
-        get({This, basket}).
+        erlang:get({This, basket}).
 
 getShippingMethod(This) ->
-        get({This, shippingType}).
+        erlang:get({This, shippingType}).
 
 getPaymentMethod(This) ->
-        get({This, paymentMethod}).
+        erlang:get({This, paymentMethod}).
 
 getSpecial(This) ->
-        get({This, special}).
+        erlang:get({This, special}).
 
 getId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 
 getStoreName(This) ->
-        get({This, storeName}).
+        erlang:get({This, storeName}).
 
 getUserComments(This) ->
-        get({This, userComment}).
+        erlang:get({This, userComment}).
 
 getUserCancelComments(This) ->
-        get({This, userCancelComment}).
+        erlang:get({This, userCancelComment}).
 
 getStoreComments(This) ->
-        get({This, storeComment}).
+        erlang:get({This, storeComment}).
 
 getStoreCancelComments(This) ->
-        get({This, storeCancelComment}).
+        erlang:get({This, storeCancelComment}).
 
 reviewOrder(This, PaymentMethod) when (is_list(PaymentMethod) orelse PaymentMethod =:= undefined) ->
         "Create your own Order.reviewOrder".
@@ -169,30 +169,30 @@ emailOrder(This, UserName, PaymentMethod, StoreFrontInterface) when (is_list(Use
         "Create your own Order.emailOrder".
 
 toHashMapOrder(This) ->
-        HashMap = (fun(Target_N68773) -> (get({Target_N68773, '$class'})):createHashMap(Target_N68773) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('PaymentData', 'METHOD')), get({This, paymentMethod})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('ShippingMethodData', 'NAME')), get({This, shippingType})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})),
-        (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'SPECIAL'}), get({This, special})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderData', 'ID')), get({This, id})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderData', 'CUSTOMERCOMMENT')), get({This, userComment})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderData', 'CUSTOMERCANCELCOMMENT')), get({This, userCancelComment})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderData', 'STORECOMMENT')), get({This, storeComment})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderData', 'STORECANCELCOMMENT')), get({This, storeCancelComment})),
+        HashMap = (fun(Target_N68773) -> (erlang:get({Target_N68773, '$class'})):createHashMap(Target_N68773) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('PaymentData', 'METHOD')), erlang:get({This, paymentMethod})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('ShippingMethodData', 'NAME')), erlang:get({This, shippingType})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'}), erlang:get({This, storeName})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'EntryData':getInstance(), 'SPECIAL'}), erlang:get({This, special})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderData', 'ID')), erlang:get({This, id})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderData', 'CUSTOMERCOMMENT')), erlang:get({This, userComment})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderData', 'CUSTOMERCANCELCOMMENT')), erlang:get({This, userCancelComment})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderData', 'STORECOMMENT')), erlang:get({This, storeComment})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderData', 'STORECANCELCOMMENT')), erlang:get({This, storeCancelComment})),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        HashMap = (get({This, '$class'})):toHashMapOrder(This),
-        KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        KeyArray = (get({KeySet, '$class'})):toArray(KeySet),
+        HashMap = (erlang:get({This, '$class'})):toHashMapOrder(This),
+        KeySet = (erlang:get({HashMap, '$class'})):keySet(HashMap),
+        KeyArray = (erlang:get({KeySet, '$class'})):toArray(KeySet),
         Size = array:size(KeyArray),
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('OrderData', 'ORDER'))),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('OrderData', 'ORDER'))),
         lists:foreach(fun(I) ->
             Name = array:get(I, KeyArray),
-            put({local, value}, (get({HashMap, '$class'})):get(HashMap, Name)),
-            put({local, value}, (fun(Target_N69699) -> (get({Target_N69699, '$class'})):getNonNull(Target_N69699, get({local, value})) end)('StringUtil':getInstance())),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})))
+            erlang:put({local, ?MODULE, 'N69313', value}, (erlang:get({HashMap, '$class'})):get(HashMap, Name)),
+            erlang:put({local, ?MODULE, 'N69313', value}, (fun(Target_N69699) -> (erlang:get({Target_N69699, '$class'})):getNonNull(Target_N69699, erlang:get({local, ?MODULE, 'N69313', value})) end)('StringUtil':getInstance())),
+            (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, erlang:get({local, ?MODULE, 'N69313', value})))
         end, lists:seq(0, Size - 1)),
         Node.
 

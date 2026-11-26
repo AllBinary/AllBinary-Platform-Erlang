@@ -28,42 +28,42 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, file, undefined),
-    put({This, userRoles}, 'BasicArrayListD':new()),
+    erlang:put({This, userRoles}, 'BasicArrayListD':new()),
     ok.
 
 
 new(FullPath) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FullPath),
     This.
 
 '$init'(This, FullPath) ->
     init_fields(This),
-        put({This, file}, 'AbFile':createAbFileFromAbPath('AbPath':new((get({FullPath, '$class'})):toFileSystemString(FullPath), get({'FileUploadData':getInstance(), 'FILE'})))),
-        case (fun(Target_N66213) -> (get({Target_N66213, '$class'})):contains(Target_N66213, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        erlang:put({This, file}, 'AbFile':createAbFileFromAbPath('AbPath':new((erlang:get({FullPath, '$class'})):toFileSystemString(FullPath), erlang:get({'FileUploadData':getInstance(), 'FILE'})))),
+        case (fun(Target_N66213) -> (erlang:get({Target_N66213, '$class'})):contains(Target_N66213, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Loading Privileges: ", (get({FullPath, '$class'})):toFileSystemString(FullPath)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66272) -> (erlang:get({Target_N66272, '$class'})):putF(Target_N66272, allbinary_java:string_concat(["Loading Privileges: ", (erlang:get({FullPath, '$class'})):toFileSystemString(FullPath)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        case (get({This, '$class'})):isFile(This) of
+        case (erlang:get({This, '$class'})):isFile(This) of
             true ->
-            (get({get({This, userRoles}), '$class'})):add(get({This, userRoles}), get({'BasicUserRoleFactory':getInstance(), 'ADMINISTRATOR'}));
+            (fun(Target_N66367) -> (erlang:get({Target_N66367, '$class'})):add(Target_N66367, erlang:get({'BasicUserRoleFactory':getInstance(), 'ADMINISTRATOR'})) end)(erlang:get({This, userRoles}));
             false -> ok
         end,
-        case (fun(Target_N66424) -> (get({Target_N66424, '$class'})):contains(Target_N66424, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66424) -> (erlang:get({Target_N66424, '$class'})):contains(Target_N66424, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["User Roles: ", get({This, userRoles})]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66483) -> (erlang:get({Target_N66483, '$class'})):putF(Target_N66483, allbinary_java:string_concat(["User Roles: ", erlang:get({This, userRoles})]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 isFile(This) ->
-        (get({get({This, file}), '$class'})):isFile(get({This, file})).
+        (fun(Target_N66607) -> (erlang:get({Target_N66607, '$class'})):isFile(Target_N66607) end)(erlang:get({This, file})).
 
 getUserRoles(This) ->
-        get({This, userRoles}).
+        erlang:get({This, userRoles}).
 

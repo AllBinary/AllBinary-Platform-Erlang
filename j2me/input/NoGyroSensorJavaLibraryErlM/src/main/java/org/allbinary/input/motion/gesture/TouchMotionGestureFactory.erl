@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -42,35 +42,35 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('TouchMotionGestureFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('TouchMotionGestureFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('TouchMotionGestureFactory', instance), 'TouchMotionGestureFactory':new());
+            erlang:put(allbinary_java:static_key('TouchMotionGestureFactory', instance), 'TouchMotionGestureFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('TouchMotionGestureFactory', instance)).
+        erlang:get(allbinary_java:static_key('TouchMotionGestureFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        MAX = get({'InputFactory':getInstance(), 'MAX'}),
-        put({This, 'LEFT'}, 'MotionGestureInput':new((MAX - 3), "Left Touch")),
-        put({This, 'RIGHT'}, 'MotionGestureInput':new((MAX - 4), "Right Touch")),
-        put({This, 'UP'}, 'MotionGestureInput':new((MAX - 5), "Up Touch")),
-        put({This, 'DOWN'}, 'MotionGestureInput':new((MAX - 6), "Down Touch")),
-        put({This, 'PRESSED'}, 'MotionGestureInput':new((MAX - 7), "Screen Press")),
-        put({This, 'RELEASED'}, 'MotionGestureInput':new((MAX - 8), "Released")),
-        put({This, 'DIAGONAL_DOWN_RIGHT'}, 'MotionGestureInput':new((MAX - 9), "Diagonal Dn R")),
-        put({This, 'DIAGONAL_DOWN_LEFT'}, 'MotionGestureInput':new((MAX - 10), "Diagonal Dn L")),
-        put({This, 'DIAGONAL_UP_RIGHT'}, 'MotionGestureInput':new((MAX - 11), "Diagonal Up R")),
-        put({This, 'DIAGONAL_UP_LEFT'}, 'MotionGestureInput':new((MAX - 12), "Diagonal Up L")),
-        put({This, 'SCROLL_UP'}, 'MotionGestureInput':new((MAX - 13), "Scroll Up")),
-        put({This, 'SCROLL_DOWN'}, 'MotionGestureInput':new((MAX - 14), "Scroll Down")),
-        put({This, 'NO_MOTION'}, 'MotionGestureInput':new((MAX - 2), "No Motion")),
-        put({This, 'LAST_MOTION'}, 'MotionGestureInput':new((MAX - 19), "Last Motion")).
+        MAX = erlang:get({'InputFactory':getInstance(), 'MAX'}),
+        erlang:put({This, 'LEFT'}, 'MotionGestureInput':new((MAX - 3), "Left Touch")),
+        erlang:put({This, 'RIGHT'}, 'MotionGestureInput':new((MAX - 4), "Right Touch")),
+        erlang:put({This, 'UP'}, 'MotionGestureInput':new((MAX - 5), "Up Touch")),
+        erlang:put({This, 'DOWN'}, 'MotionGestureInput':new((MAX - 6), "Down Touch")),
+        erlang:put({This, 'PRESSED'}, 'MotionGestureInput':new((MAX - 7), "Screen Press")),
+        erlang:put({This, 'RELEASED'}, 'MotionGestureInput':new((MAX - 8), "Released")),
+        erlang:put({This, 'DIAGONAL_DOWN_RIGHT'}, 'MotionGestureInput':new((MAX - 9), "Diagonal Dn R")),
+        erlang:put({This, 'DIAGONAL_DOWN_LEFT'}, 'MotionGestureInput':new((MAX - 10), "Diagonal Dn L")),
+        erlang:put({This, 'DIAGONAL_UP_RIGHT'}, 'MotionGestureInput':new((MAX - 11), "Diagonal Up R")),
+        erlang:put({This, 'DIAGONAL_UP_LEFT'}, 'MotionGestureInput':new((MAX - 12), "Diagonal Up L")),
+        erlang:put({This, 'SCROLL_UP'}, 'MotionGestureInput':new((MAX - 13), "Scroll Up")),
+        erlang:put({This, 'SCROLL_DOWN'}, 'MotionGestureInput':new((MAX - 14), "Scroll Down")),
+        erlang:put({This, 'NO_MOTION'}, 'MotionGestureInput':new((MAX - 2), "No Motion")),
+        erlang:put({This, 'LAST_MOTION'}, 'MotionGestureInput':new((MAX - 19), "Last Motion")).
 

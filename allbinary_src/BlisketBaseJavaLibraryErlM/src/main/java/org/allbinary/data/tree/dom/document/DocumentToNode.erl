@@ -20,12 +20,12 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'XMLROOT'}, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"),
-    put({?MODULE, 'XMLROOTSTART'}, "<?xml"),
-    put({?MODULE, 'XMLROOTEND'}, "?>"),
-    put({?MODULE, 'XMLJSPROOTSTART'}, "<jsp:root"),
-    put({?MODULE, 'XMLEND'}, ">"),
-    put({?MODULE, 'XMLJSPROOTENDSTART'}, "</jsp:root"),
+    erlang:put({?MODULE, 'XMLROOT'}, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"),
+    erlang:put({?MODULE, 'XMLROOTSTART'}, "<?xml"),
+    erlang:put({?MODULE, 'XMLROOTEND'}, "?>"),
+    erlang:put({?MODULE, 'XMLJSPROOTSTART'}, "<jsp:root"),
+    erlang:put({?MODULE, 'XMLEND'}, ">"),
+    erlang:put({?MODULE, 'XMLJSPROOTENDSTART'}, "</jsp:root"),
     ok.
 
 init_fields(This) ->
@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,25 +45,25 @@ new() ->
 
 % throws Exception
 convertDocumentToNodeString(DocumentString) when (is_list(DocumentString) orelse DocumentString =:= undefined) ->
-        put({local, documentString}, DocumentString),
-        put({local, documentString}, 'DocumentToNode':remove(get({local, documentString}), get(allbinary_java:static_key('DocumentToNode', 'XMLJSPROOTSTART')), get(allbinary_java:static_key('DocumentToNode', 'XMLEND')))),
-        put({local, documentString}, 'DocumentToNode':remove(get({local, documentString}), get(allbinary_java:static_key('DocumentToNode', 'XMLJSPROOTENDSTART')), get(allbinary_java:static_key('DocumentToNode', 'XMLEND')))),
-        ReplaceXmlRoot = 'Replace':new(get(allbinary_java:static_key('DocumentToNode', 'XMLROOT')), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        (get({ReplaceXmlRoot, '$class'})):all(ReplaceXmlRoot, get({local, documentString})).
+        erlang:put({local, ?MODULE, 'N65937', documentString}, DocumentString),
+        erlang:put({local, ?MODULE, 'N65937', documentString}, 'DocumentToNode':remove(erlang:get({local, ?MODULE, 'N65937', documentString}), erlang:get(allbinary_java:static_key('DocumentToNode', 'XMLJSPROOTSTART')), erlang:get(allbinary_java:static_key('DocumentToNode', 'XMLEND')))),
+        erlang:put({local, ?MODULE, 'N65937', documentString}, 'DocumentToNode':remove(erlang:get({local, ?MODULE, 'N65937', documentString}), erlang:get(allbinary_java:static_key('DocumentToNode', 'XMLJSPROOTENDSTART')), erlang:get(allbinary_java:static_key('DocumentToNode', 'XMLEND')))),
+        ReplaceXmlRoot = 'Replace':new(erlang:get(allbinary_java:static_key('DocumentToNode', 'XMLROOT')), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        (erlang:get({ReplaceXmlRoot, '$class'})):all(ReplaceXmlRoot, erlang:get({local, ?MODULE, 'N65937', documentString})).
 
 removeXmlDefinitionFromDocumentString(DocumentString) when (is_list(DocumentString) orelse DocumentString =:= undefined) ->
-        'DocumentToNode':remove(DocumentString, get(allbinary_java:static_key('DocumentToNode', 'XMLROOTSTART')), get(allbinary_java:static_key('DocumentToNode', 'XMLROOTEND'))).
+        'DocumentToNode':remove(DocumentString, erlang:get(allbinary_java:static_key('DocumentToNode', 'XMLROOTSTART')), erlang:get(allbinary_java:static_key('DocumentToNode', 'XMLROOTEND'))).
 
 remove(DocumentString, Start, End) when (is_list(DocumentString) orelse DocumentString =:= undefined), (is_list(Start) orelse Start =:= undefined), (is_list(End) orelse End =:= undefined) ->
         try
-        put({local, startIndex}, 0),
-        (fun Loop() -> case ((begin put({local, startIndex}, allbinary_java:index_of(DocumentString, Start)), get({local, startIndex}) end) =/= (-1)) of true ->
-            case (get({local, startIndex}) >= 0) of
+        erlang:put({local, ?MODULE, 'N66376', startIndex}, 0),
+        (fun Loop() -> case ((begin erlang:put({local, ?MODULE, 'N66376', startIndex}, allbinary_java:index_of(DocumentString, Start)), erlang:get({local, ?MODULE, 'N66376', startIndex}) end) =/= (-1)) of true ->
+            case (erlang:get({local, ?MODULE, 'N66376', startIndex}) >= 0) of
                 true ->
-                EndIndex = (get({DocumentString, '$class'})):indexOf(DocumentString, End, get({local, startIndex})),
+                EndIndex = (erlang:get({DocumentString, '$class'})):indexOf(DocumentString, End, erlang:get({local, ?MODULE, 'N66376', startIndex})),
                 case (EndIndex >= 0) of
                     true ->
-                    StartString = string:slice(DocumentString, 0, (get({local, startIndex})) - (0)),
+                    StartString = string:slice(DocumentString, 0, (erlang:get({local, ?MODULE, 'N66376', startIndex})) - (0)),
                     ResultString = string:slice(DocumentString, (EndIndex + 1)),
                     throw({'$return', allbinary_java:string_concat([StartString, ResultString])});
                     false -> ok

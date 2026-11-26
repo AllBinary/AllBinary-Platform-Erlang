@@ -42,35 +42,35 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
-        'InventoryItemView':'$init'(This, TransformInfoInterface, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        'InventoryItemView':'$init'(This, TransformInfoInterface, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         init_fields(This),
-        (get({This, '$class'})):getFormData(This).
+        (erlang:get({This, '$class'})):getFormData(This).
 
 % throws Exception
 getFormData(This) ->
-        HashMap = (fun(Target_N66127) -> (get({Target_N66127, '$class'})):toHashMap(Target_N66127) end)('RequestParams':new(get({This, request}))),
+        HashMap = (fun(Target_N66127) -> (erlang:get({Target_N66127, '$class'})):toHashMap(Target_N66127) end)('RequestParams':new(erlang:get({This, request}))),
         case (HashMap =:= undefined) of
             true ->
             erlang:error({'Exception', "No Request Params Found"});
             false -> ok
         end,
-        put({This, id}, (get({HashMap, '$class'})):get(HashMap, get({get({This, basicItemData}), 'ID'}))).
+        erlang:put({This, id}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({erlang:get({This, basicItemData}), 'ID'}))).
 
 isValid(This) ->
         try
         try
-            case ((get({This, id}) =:= undefined) orelse (not (fun(Target_N66358) -> (get({Target_N66358, '$class'})):isNumber(Target_N66358, get({This, id})) end)('StringValidationUtil':getInstance()))) of
+            case ((erlang:get({This, id}) =:= undefined) orelse (not (fun(Target_N66358) -> (erlang:get({Target_N66358, '$class'})):isNumber(Target_N66358, erlang:get({This, id})) end)('StringValidationUtil':getInstance()))) of
                 true ->
                 throw({'$return', false});
                 false -> ok
             end,
-            put({This, itemInterface}, (fun(Target_N66444) -> (get({Target_N66444, '$class'})):getItem(Target_N66444, get({This, id})) end)((fun(Target_N66451) -> (get({Target_N66451, '$class'})):getInventoryEntityInstance(Target_N66451) end)('InventoryEntityFactory':getInstance()))),
-            case (get({This, itemInterface}) =:= undefined) of
+            erlang:put({This, itemInterface}, (fun(Target_N66444) -> (erlang:get({Target_N66444, '$class'})):getItem(Target_N66444, erlang:get({This, id})) end)((fun(Target_N66451) -> (erlang:get({Target_N66451, '$class'})):getInventoryEntityInstance(Target_N66451) end)('InventoryEntityFactory':getInstance()))),
+            case (erlang:get({This, itemInterface}) =:= undefined) of
                 true ->
                 throw({'$return', false});
                 false -> ok
@@ -91,17 +91,17 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            case ((get({This, id}) =:= undefined) orelse (not (fun(Target_N66810) -> (get({Target_N66810, '$class'})):isNumber(Target_N66810, get({This, id})) end)('StringValidationUtil':getInstance()))) of
+            case ((erlang:get({This, id}) =:= undefined) orelse (not (fun(Target_N66810) -> (erlang:get({Target_N66810, '$class'})):isNumber(Target_N66810, erlang:get({This, id})) end)('StringValidationUtil':getInstance()))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Id is not valid.<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Id is not valid.<br />");
                 false -> ok
             end,
-            case ((fun(Target_N66892) -> (get({Target_N66892, '$class'})):getItem(Target_N66892, get({This, id})) end)((fun(Target_N66899) -> (get({Target_N66899, '$class'})):getInventoryEntityInstance(Target_N66899) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
+            case ((fun(Target_N66892) -> (erlang:get({Target_N66892, '$class'})):getItem(Target_N66892, erlang:get({This, id})) end)((fun(Target_N66899) -> (erlang:get({Target_N66899, '$class'})):getInventoryEntityInstance(Target_N66899) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Item does not exist.<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Item does not exist.<br />");
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', "Unkown Validation Error.<br />"})
         end

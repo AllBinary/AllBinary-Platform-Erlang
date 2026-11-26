@@ -18,25 +18,25 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HtmlInputData':new()),
+    erlang:put({?MODULE, instance}, 'HtmlInputData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'TEXT'}, "text"),
-    put({This, 'RADIO'}, "radio"),
-    put({This, 'CHECKBOX'}, "checkbox"),
-    put({This, 'HIDDEN'}, "hidden"),
-    put({This, 'IMAGE'}, "image"),
-    put({This, 'PASSWORD'}, "password"),
-    put({This, 'RESET'}, "reset"),
-    put({This, 'SUBMIT'}, "submit"),
-    put({This, 'TYPES'}, array:from_list([get({This, 'TEXT'}), get({This, 'RADIO'}), get({This, 'CHECKBOX'}), get({This, 'HIDDEN'}), get({This, 'IMAGE'}), get({This, 'PASSWORD'}), get({This, 'RADIO'}), get({This, 'RESET'}), get({This, 'SUBMIT'})])),
+    erlang:put({This, 'TEXT'}, "text"),
+    erlang:put({This, 'RADIO'}, "radio"),
+    erlang:put({This, 'CHECKBOX'}, "checkbox"),
+    erlang:put({This, 'HIDDEN'}, "hidden"),
+    erlang:put({This, 'IMAGE'}, "image"),
+    erlang:put({This, 'PASSWORD'}, "password"),
+    erlang:put({This, 'RESET'}, "reset"),
+    erlang:put({This, 'SUBMIT'}, "submit"),
+    erlang:put({This, 'TYPES'}, array:from_list([erlang:get({This, 'TEXT'}), erlang:get({This, 'RADIO'}), erlang:get({This, 'CHECKBOX'}), erlang:get({This, 'HIDDEN'}), erlang:get({This, 'IMAGE'}), erlang:get({This, 'PASSWORD'}), erlang:get({This, 'RADIO'}), erlang:get({This, 'RESET'}), erlang:get({This, 'SUBMIT'})])),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,5 +45,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HtmlInputData', instance)).
+        erlang:get(allbinary_java:static_key('HtmlInputData', instance)).
 

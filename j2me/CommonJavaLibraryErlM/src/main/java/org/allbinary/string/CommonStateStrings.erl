@@ -18,28 +18,28 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CommonStateStrings':new()),
+    erlang:put({?MODULE, instance}, 'CommonStateStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'CONTEXT'}, "Context: "),
-    put({This, 'FINISH'}, "finish"),
-    put({This, 'CREATE'}, "onCreate"),
-    put({This, 'START'}, "onStart"),
-    put({This, 'RESTART'}, "onRestart"),
-    put({This, 'RESUME'}, "onResume"),
-    put({This, 'PAUSE'}, "onPause"),
-    put({This, 'STOP'}, "onStop"),
-    put({This, 'DESTROY'}, "onDestroy"),
-    put({This, 'BIND'}, "onBind"),
-    put({This, 'ON_SAVE_INSTANCE_STATE'}, "onSaveInstanceState"),
-    put({This, 'ON_START_COMMAND'}, "onStartCommand"),
+    erlang:put({This, 'CONTEXT'}, "Context: "),
+    erlang:put({This, 'FINISH'}, "finish"),
+    erlang:put({This, 'CREATE'}, "onCreate"),
+    erlang:put({This, 'START'}, "onStart"),
+    erlang:put({This, 'RESTART'}, "onRestart"),
+    erlang:put({This, 'RESUME'}, "onResume"),
+    erlang:put({This, 'PAUSE'}, "onPause"),
+    erlang:put({This, 'STOP'}, "onStop"),
+    erlang:put({This, 'DESTROY'}, "onDestroy"),
+    erlang:put({This, 'BIND'}, "onBind"),
+    erlang:put({This, 'ON_SAVE_INSTANCE_STATE'}, "onSaveInstanceState"),
+    erlang:put({This, 'ON_START_COMMAND'}, "onStartCommand"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,5 +48,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CommonStateStrings', instance)).
+        erlang:get(allbinary_java:static_key('CommonStateStrings', instance)).
 

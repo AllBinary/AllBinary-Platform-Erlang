@@ -18,24 +18,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'URIResolverStrings':new()),
+    erlang:put({?MODULE, instance}, 'URIResolverStrings':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'IMPORT_URL'}, "/{import url}"),
-    put({This, 'ATTEMPT'}, "attempt to use xsl:import: href="),
-    put({This, 'BASE'}, "\nBase= "),
-    put({This, 'NEW_PATH'}, "\nNew path= "),
-    put({This, 'NOTE'}, "\nNote: "),
-    put({This, 'URL_GLOBAL'}, " is a urlglobal"),
-    put({This, 'REQUIRED_EXTENSION'}, "\nRequired Extension: "),
-    put({This, 'RESOLVE'}, "resolve"),
+    erlang:put({This, 'IMPORT_URL'}, "/{import url}"),
+    erlang:put({This, 'ATTEMPT'}, "attempt to use xsl:import: href="),
+    erlang:put({This, 'BASE'}, "\nBase= "),
+    erlang:put({This, 'NEW_PATH'}, "\nNew path= "),
+    erlang:put({This, 'NOTE'}, "\nNote: "),
+    erlang:put({This, 'URL_GLOBAL'}, " is a urlglobal"),
+    erlang:put({This, 'REQUIRED_EXTENSION'}, "\nRequired Extension: "),
+    erlang:put({This, 'RESOLVE'}, "resolve"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,5 +44,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('URIResolverStrings', instance)).
+        erlang:get(allbinary_java:static_key('URIResolverStrings', instance)).
 

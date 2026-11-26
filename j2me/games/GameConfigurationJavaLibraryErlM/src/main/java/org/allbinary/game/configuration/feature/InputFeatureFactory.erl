@@ -18,25 +18,25 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'InputFeatureFactory':new()),
+    erlang:put({?MODULE, instance}, 'InputFeatureFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'REMOVE_DUPLICATE_KEY_PRESSES'}, 'InputFeature':new("Remove Duplicate Key Presses")),
-    put({This, 'INPUT_MAPPING'}, 'InputFeature':new("Input Mapping")),
-    put({This, 'MULTI_KEY_PRESS'}, 'InputFeature':new("Multi Key Press")),
-    put({This, 'SINGLE_KEY_REPEAT_PRESS'}, 'InputFeature':new("Single Key Repeat Press")),
-    put({This, 'SINGLE_KEY_PRESS'}, 'InputFeature':new("Single Key Press")),
+    erlang:put({This, 'REMOVE_DUPLICATE_KEY_PRESSES'}, 'InputFeature':new("Remove Duplicate Key Presses")),
+    erlang:put({This, 'INPUT_MAPPING'}, 'InputFeature':new("Input Mapping")),
+    erlang:put({This, 'MULTI_KEY_PRESS'}, 'InputFeature':new("Multi Key Press")),
+    erlang:put({This, 'SINGLE_KEY_REPEAT_PRESS'}, 'InputFeature':new("Single Key Repeat Press")),
+    erlang:put({This, 'SINGLE_KEY_PRESS'}, 'InputFeature':new("Single Key Press")),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('InputFeatureFactory', instance)).
+        erlang:get(allbinary_java:static_key('InputFeatureFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,7 +47,7 @@ new() ->
 isSingleKeyProcessing(This) ->
         try
         Features = 'Features':getInstance(),
-        case ((get({Features, '$class'})):isFeature(Features, get({This, 'SINGLE_KEY_REPEAT_PRESS'})) orelse (get({Features, '$class'})):isFeature(Features, get({This, 'SINGLE_KEY_PRESS'}))) of
+        case ((erlang:get({Features, '$class'})):isFeature(Features, erlang:get({This, 'SINGLE_KEY_REPEAT_PRESS'})) orelse (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({This, 'SINGLE_KEY_PRESS'}))) of
             true ->
             throw({'$return', true});
             false ->

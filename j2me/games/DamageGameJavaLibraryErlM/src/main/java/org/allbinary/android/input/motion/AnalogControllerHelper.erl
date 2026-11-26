@@ -21,58 +21,58 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, reduceTimeFactor, 0),
-    put({This, 'SCALE_VALUE'}, get({'AnalogControllerConfigurationFactory':getInstance(), 'SCALE_VALUE'})),
-    put({This, rightTimeElapsedHelper}, 'TimeDelayHelper':new(0)),
-    put({This, leftTimeElapsedHelper}, 'TimeDelayHelper':new(0)),
-    put({This, downTimeElapsedHelper}, 'TimeDelayHelper':new(0)),
-    put({This, upTimeElapsedHelper}, 'TimeDelayHelper':new(0)),
+    erlang:put({This, 'SCALE_VALUE'}, erlang:get({'AnalogControllerConfigurationFactory':getInstance(), 'SCALE_VALUE'})),
+    erlang:put({This, rightTimeElapsedHelper}, 'TimeDelayHelper':new(0)),
+    erlang:put({This, leftTimeElapsedHelper}, 'TimeDelayHelper':new(0)),
+    erlang:put({This, downTimeElapsedHelper}, 'TimeDelayHelper':new(0)),
+    erlang:put({This, upTimeElapsedHelper}, 'TimeDelayHelper':new(0)),
     ok.
 
 
 new(ReduceTimeFactor) when is_integer(ReduceTimeFactor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ReduceTimeFactor),
     This.
 
 '$init'(This, ReduceTimeFactor) when is_integer(ReduceTimeFactor) ->
     init_fields(This),
-        put({This, reduceTimeFactor}, ReduceTimeFactor).
+        erlang:put({This, reduceTimeFactor}, ReduceTimeFactor).
 
 % throws Exception
 right(This, CollidableDestroyableDamageableLayer, XAnalogValue) when is_integer(XAnalogValue) ->
-        put({get({This, rightTimeElapsedHelper}), delay}, ((((get({This, 'SCALE_VALUE'}) - XAnalogValue)) bsr get({This, reduceTimeFactor})))),
-        case (get({get({This, rightTimeElapsedHelper}), '$class'})):isTimeTNT(get({This, rightTimeElapsedHelper})) of
+        erlang:put({erlang:get({This, rightTimeElapsedHelper}), delay}, ((((erlang:get({This, 'SCALE_VALUE'}) - XAnalogValue)) bsr erlang:get({This, reduceTimeFactor})))),
+        case (fun(Target_N66097) -> (erlang:get({Target_N66097, '$class'})):isTimeTNT(Target_N66097) end)(erlang:get({This, rightTimeElapsedHelper})) of
             true ->
-            (get({CollidableDestroyableDamageableLayer, '$class'})):right(CollidableDestroyableDamageableLayer);
+            (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):right(CollidableDestroyableDamageableLayer);
             false -> ok
         end.
 
 % throws Exception
 left(This, CollidableDestroyableDamageableLayer, XAnalogValue) when is_integer(XAnalogValue) ->
-        put({get({This, leftTimeElapsedHelper}), delay}, ((((get({This, 'SCALE_VALUE'}) + XAnalogValue)) bsr get({This, reduceTimeFactor})))),
-        case (get({get({This, leftTimeElapsedHelper}), '$class'})):isTimeTNT(get({This, leftTimeElapsedHelper})) of
+        erlang:put({erlang:get({This, leftTimeElapsedHelper}), delay}, ((((erlang:get({This, 'SCALE_VALUE'}) + XAnalogValue)) bsr erlang:get({This, reduceTimeFactor})))),
+        case (fun(Target_N66292) -> (erlang:get({Target_N66292, '$class'})):isTimeTNT(Target_N66292) end)(erlang:get({This, leftTimeElapsedHelper})) of
             true ->
-            (get({CollidableDestroyableDamageableLayer, '$class'})):left(CollidableDestroyableDamageableLayer);
+            (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):left(CollidableDestroyableDamageableLayer);
             false -> ok
         end.
 
 % throws Exception
 up(This, CollidableDestroyableDamageableLayer, XAnalogValue) when is_integer(XAnalogValue) ->
-        put({get({This, upTimeElapsedHelper}), delay}, ((((get({This, 'SCALE_VALUE'}) - XAnalogValue)) bsr get({This, reduceTimeFactor})))),
-        case (get({get({This, upTimeElapsedHelper}), '$class'})):isTimeTNT(get({This, upTimeElapsedHelper})) of
+        erlang:put({erlang:get({This, upTimeElapsedHelper}), delay}, ((((erlang:get({This, 'SCALE_VALUE'}) - XAnalogValue)) bsr erlang:get({This, reduceTimeFactor})))),
+        case (fun(Target_N66487) -> (erlang:get({Target_N66487, '$class'})):isTimeTNT(Target_N66487) end)(erlang:get({This, upTimeElapsedHelper})) of
             true ->
-            (get({CollidableDestroyableDamageableLayer, '$class'})):up(CollidableDestroyableDamageableLayer);
+            (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):up(CollidableDestroyableDamageableLayer);
             false -> ok
         end.
 
 % throws Exception
 down(This, CollidableDestroyableDamageableLayer, XAnalogValue) when is_integer(XAnalogValue) ->
-        put({get({This, downTimeElapsedHelper}), delay}, ((((get({This, 'SCALE_VALUE'}) + XAnalogValue)) bsr get({This, reduceTimeFactor})))),
-        case (get({get({This, downTimeElapsedHelper}), '$class'})):isTimeTNT(get({This, downTimeElapsedHelper})) of
+        erlang:put({erlang:get({This, downTimeElapsedHelper}), delay}, ((((erlang:get({This, 'SCALE_VALUE'}) + XAnalogValue)) bsr erlang:get({This, reduceTimeFactor})))),
+        case (fun(Target_N66682) -> (erlang:get({Target_N66682, '$class'})):isTimeTNT(Target_N66682) end)(erlang:get({This, downTimeElapsedHelper})) of
             true ->
-            (get({CollidableDestroyableDamageableLayer, '$class'})):down(CollidableDestroyableDamageableLayer);
+            (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):down(CollidableDestroyableDamageableLayer);
             false -> ok
         end.
 

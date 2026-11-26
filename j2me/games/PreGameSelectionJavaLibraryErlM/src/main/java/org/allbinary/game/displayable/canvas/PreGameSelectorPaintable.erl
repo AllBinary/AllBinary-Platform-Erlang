@@ -36,27 +36,27 @@ init_fields(This) ->
 new(Title, PreGameScrollSelectionForm) when (is_list(Title) orelse Title =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Title, PreGameScrollSelectionForm),
     This.
 
 '$init'(This, Title, PreGameScrollSelectionForm) when (is_list(Title) orelse Title =:= undefined) ->
     'InitUpdatePaintable':'$init'(This),
     init_fields(This),
-        put({This, title}, Title),
+        erlang:put({This, title}, Title),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        put({This, canvasDrawLineString}, 'CanvasDrawLineString':new((get({DisplayInfo, '$class'})):getLastHalfWidth(DisplayInfo), 0)),
-        put({This, preGameScrollSelectionForm}, PreGameScrollSelectionForm).
+        erlang:put({This, canvasDrawLineString}, 'CanvasDrawLineString':new((erlang:get({DisplayInfo, '$class'})):getLastHalfWidth(DisplayInfo), 0)),
+        erlang:put({This, preGameScrollSelectionForm}, PreGameScrollSelectionForm).
 
 update(This) ->
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        put({This, canvasDrawLineString}, 'CanvasDrawLineString':new((get({DisplayInfo, '$class'})):getLastHalfWidth(DisplayInfo), 0)).
+        erlang:put({This, canvasDrawLineString}, 'CanvasDrawLineString':new((erlang:get({DisplayInfo, '$class'})):getLastHalfWidth(DisplayInfo), 0)).
 
 paint(This, Graphics) ->
-        (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N66221) -> (get({Target_N66221, '$class'})):intValue(Target_N66221) end)(get({'BasicColorFactory':getInstance(), 'WHITE'}))),
-        (get({get({This, canvasDrawLineString}), '$class'})):paint(get({This, canvasDrawLineString}), Graphics, get({This, title}), 0),
-        (fun(Target_N66305) -> (get({Target_N66305, '$class'})):paint(Target_N66305, Graphics) end)((get({This, '$class'})):getPreGameSelectionForm(This)).
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N66221) -> (erlang:get({Target_N66221, '$class'})):intValue(Target_N66221) end)(erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}))),
+        (fun(Target_N66259) -> (erlang:get({Target_N66259, '$class'})):paint(Target_N66259, Graphics, erlang:get({This, title}), 0) end)(erlang:get({This, canvasDrawLineString})),
+        (fun(Target_N66305) -> (erlang:get({Target_N66305, '$class'})):paint(Target_N66305, Graphics) end)((erlang:get({This, '$class'})):getPreGameSelectionForm(This)).
 
 getPreGameSelectionForm(This) ->
-        get({This, preGameScrollSelectionForm}).
+        erlang:get({This, preGameScrollSelectionForm}).
 

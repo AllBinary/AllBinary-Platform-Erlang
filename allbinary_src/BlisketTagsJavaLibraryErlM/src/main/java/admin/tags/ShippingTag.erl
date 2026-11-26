@@ -35,7 +35,7 @@
     apply('CustomTagSupport', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, command, undefined),
     allbinary_java:init_field(This, storeName, undefined),
     allbinary_java:init_field(This, propertiesHashMap, undefined),
@@ -45,7 +45,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -55,12 +55,12 @@ new() ->
         ok.
 
 setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command);
+        erlang:put({This, command}, Command);
 setCommand(This, Argument1) ->
     'CustomTagSupport':setCommand(This, Argument1).
 
 setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeName}, Value);
+        erlang:put({This, storeName}, Value);
 setStoreName(This, Argument1) ->
     'CustomTagSupport':setStoreName(This, Argument1).
 
@@ -68,10 +68,10 @@ setStoreName(This, Argument1) ->
 setShippingType(This) ->
         try
         try
-            AnyType = (fun(Target_N66315) -> (get({Target_N66315, '$class'})):getInstance(Target_N66315, get({This, propertiesHashMap}), get({This, pageContext})) end)('ShippingHelperFactory':new()),
-            AddressHelperClass = get({AnyType, '$class'}),
+            AnyType = (fun(Target_N66315) -> (erlang:get({Target_N66315, '$class'})):getInstance(Target_N66315, erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})) end)('ShippingHelperFactory':new()),
+            AddressHelperClass = erlang:get({AnyType, '$class'}),
             Method = 'Class':getMethod(AddressHelperClass, "setShippingType", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -82,21 +82,21 @@ setShippingType(This) ->
 doStartTag(This) ->
         try
         try
-            case (get({This, command}) =/= undefined) of
+            case (erlang:get({This, command}) =/= undefined) of
                 true ->
-                put({This, propertiesHashMap}, (fun(Target_N66886) -> (get({Target_N66886, '$class'})):createHashMap(Target_N66886) end)('StdUtil':getInstance())),
-                (get({get({This, propertiesHashMap}), '$class'})):put(get({This, propertiesHashMap}), get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})),
-                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('GLOBALS2', 'SETSHIPPINGTYPE'))) =:= 0) of
+                erlang:put({This, propertiesHashMap}, (fun(Target_N66886) -> (erlang:get({Target_N66886, '$class'})):createHashMap(Target_N66886) end)('StdUtil':getInstance())),
+                (fun(Target_N66915) -> (erlang:get({Target_N66915, '$class'})):put(Target_N66915, erlang:get({'StoreFrontData':getInstance(), 'NAME'}), erlang:get({This, storeName})) end)(erlang:get({This, propertiesHashMap})),
+                case ((fun(Target_N66980) -> (erlang:get({Target_N66980, '$class'})):compareTo(Target_N66980, erlang:get(allbinary_java:static_key('GLOBALS2', 'SETSHIPPINGTYPE'))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setShippingType(This);
+                    (erlang:get({This, '$class'})):setShippingType(This);
                     false -> ok
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

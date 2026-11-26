@@ -34,7 +34,7 @@
     apply('WorkFlowView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, workFlowName, undefined),
     ok.
 
@@ -42,33 +42,33 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'WorkFlowView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, workFlowName}, (fun(Target_N66072) -> (get({Target_N66072, '$class'})):getParameter(Target_N66072, get({'WorkFlowData':getInstance(), 'NAME'})) end)((fun(Target_N66079) -> (get({Target_N66079, '$class'})):getRequest(Target_N66079) end)((get({This, '$class'})):getPageContext(This)))),
-        case (fun(Target_N66131) -> (get({Target_N66131, '$class'})):contains(Target_N66131, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        erlang:put({This, workFlowName}, (fun(Target_N66072) -> (erlang:get({Target_N66072, '$class'})):getParameter(Target_N66072, erlang:get({'WorkFlowData':getInstance(), 'NAME'})) end)((fun(Target_N66079) -> (erlang:get({Target_N66079, '$class'})):getRequest(Target_N66079) end)((erlang:get({This, '$class'})):getPageContext(This)))),
+        case (fun(Target_N66131) -> (erlang:get({Target_N66131, '$class'})):contains(Target_N66131, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Name: ", get({This, workFlowName})]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66190) -> (erlang:get({Target_N66190, '$class'})):putF(Target_N66190, allbinary_java:string_concat(["Name: ", erlang:get({This, workFlowName})]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 isValid(This) ->
         try
         try
-            case (get({This, workFlowName}) =:= undefined) of
+            case (erlang:get({This, workFlowName}) =:= undefined) of
                 true ->
                 throw({'$return', false});
                 false -> ok
             end,
-            case ((fun(Target_N66376) -> (get({Target_N66376, '$class'})):get(Target_N66376, get({This, workFlowName}), (fun(Target_N66420) -> (get({Target_N66420, '$class'})):getStoreName(Target_N66420) end)((get({This, '$class'})):getWeblisketSession(This))) end)((fun(Target_N66383) -> (get({Target_N66383, '$class'})):create2(Target_N66383) end)('WorkFlowEntityFactory':getInstance())) =:= undefined) of
+            case ((fun(Target_N66376) -> (erlang:get({Target_N66376, '$class'})):get(Target_N66376, erlang:get({This, workFlowName}), (fun(Target_N66420) -> (erlang:get({Target_N66420, '$class'})):getStoreName(Target_N66420) end)((erlang:get({This, '$class'})):getWeblisketSession(This))) end)((fun(Target_N66383) -> (erlang:get({Target_N66383, '$class'})):create2(Target_N66383) end)('WorkFlowEntityFactory':getInstance())) =:= undefined) of
                 true ->
-                case (fun(Target_N66453) -> (get({Target_N66453, '$class'})):contains(Target_N66453, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N66453) -> (erlang:get({Target_N66453, '$class'})):contains(Target_N66453, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "WorkFlow does not exist.", This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (fun(Target_N66512) -> (erlang:get({Target_N66512, '$class'})):putF(Target_N66512, "WorkFlow does not exist.", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false});
@@ -76,9 +76,9 @@ isValid(This) ->
             end,
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66622) -> (get({Target_N66622, '$class'})):contains(Target_N66622, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66622) -> (erlang:get({Target_N66622, '$class'})):contains(Target_N66622, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N66681) -> (erlang:get({Target_N66681, '$class'})):put(Target_N66681, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -89,26 +89,26 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            case (get({This, workFlowName}) =:= undefined) of
+            case (erlang:get({This, workFlowName}) =:= undefined) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "WorkFlow name is invalid<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "WorkFlow name is invalid<br />");
                 false -> ok
             end,
-            case ((fun(Target_N66924) -> (get({Target_N66924, '$class'})):get(Target_N66924, get({This, workFlowName}), (fun(Target_N66968) -> (get({Target_N66968, '$class'})):getStoreName(Target_N66968) end)((get({This, '$class'})):getWeblisketSession(This))) end)((fun(Target_N66931) -> (get({Target_N66931, '$class'})):create2(Target_N66931) end)('WorkFlowEntityFactory':getInstance())) =:= undefined) of
+            case ((fun(Target_N66924) -> (erlang:get({Target_N66924, '$class'})):get(Target_N66924, erlang:get({This, workFlowName}), (fun(Target_N66968) -> (erlang:get({Target_N66968, '$class'})):getStoreName(Target_N66968) end)((erlang:get({This, '$class'})):getWeblisketSession(This))) end)((fun(Target_N66931) -> (erlang:get({Target_N66931, '$class'})):create2(Target_N66931) end)('WorkFlowEntityFactory':getInstance())) =:= undefined) of
                 true ->
-                case (fun(Target_N67001) -> (get({Target_N67001, '$class'})):contains(Target_N67001, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67001) -> (erlang:get({Target_N67001, '$class'})):contains(Target_N67001, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "WorkFlow does not exist.", This, "validationInfo()");
+                    (fun(Target_N67060) -> (erlang:get({Target_N67060, '$class'})):putF(Target_N67060, "WorkFlow does not exist.", This, "validationInfo()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                (get({StringBuffer, '$class'})):append(StringBuffer, "WorkFlow does not exist<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "WorkFlow does not exist<br />");
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67162) -> (get({Target_N67162, '$class'})):contains(Target_N67162, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67162) -> (erlang:get({Target_N67162, '$class'})):contains(Target_N67162, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N67221) -> (erlang:get({Target_N67221, '$class'})):put(Target_N67221, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})

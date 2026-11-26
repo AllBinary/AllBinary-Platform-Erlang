@@ -33,20 +33,20 @@ init_fields(This) ->
 new(GameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas),
     This.
 
 '$init'(This, GameCanvas) ->
     'Processor':'$init'(This),
     init_fields(This),
-        put({This, gameCanvas}, GameCanvas).
+        erlang:put({This, gameCanvas}, GameCanvas).
 
 % throws Exception
 process(This) ->
-        case (fun(Target_N65835) -> (get({Target_N65835, '$class'})):isInGame(Target_N65835) end)('ProgressCanvasFactory':getInstance()) of
+        case (fun(Target_N65835) -> (erlang:get({Target_N65835, '$class'})):isInGame(Target_N65835) end)('ProgressCanvasFactory':getInstance()) of
             true ->
-            (get({get({This, gameCanvas}), '$class'})):setProcessGameProcessorInit(get({This, gameCanvas}));
+            (fun(Target_N65867) -> (erlang:get({Target_N65867, '$class'})):setProcessGameProcessorInit(Target_N65867) end)(erlang:get({This, gameCanvas}));
             false -> ok
         end.
 

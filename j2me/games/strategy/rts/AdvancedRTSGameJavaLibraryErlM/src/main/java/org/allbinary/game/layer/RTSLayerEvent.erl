@@ -23,14 +23,14 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, rtsLayer}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
+    erlang:put({This, rtsLayer}, erlang:get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
     ok.
 
 
 new(RtsLayer) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RtsLayer),
     This.
 
@@ -40,14 +40,14 @@ new(RtsLayer) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "RTSLayerEvent: \n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "RTSLayer: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65891) -> (get({Target_N65891, '$class'})):toString(Target_N65891) end)((get({This, '$class'})):getRtsLayer(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "RTSLayerEvent: \n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "RTSLayer: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65891) -> (erlang:get({Target_N65891, '$class'})):toString(Target_N65891) end)((erlang:get({This, '$class'})):getRtsLayer(This))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getRtsLayer(This) ->
-        get({This, rtsLayer}).
+        erlang:get({This, rtsLayer}).
 
 setRtsLayer(This, RtsLayer) ->
-        put({This, rtsLayer}, RtsLayer).
+        erlang:put({This, rtsLayer}, RtsLayer).
 

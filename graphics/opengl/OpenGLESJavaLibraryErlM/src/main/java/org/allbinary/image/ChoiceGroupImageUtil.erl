@@ -24,7 +24,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ChoiceGroupImageUtil':new()),
+    erlang:put({?MODULE, instance}, 'ChoiceGroupImageUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,68 +42,68 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ChoiceGroupImageUtil', instance)).
+        erlang:get(allbinary_java:static_key('ChoiceGroupImageUtil', instance)).
 
 init(This) ->
         Features = 'Features':getInstance(),
         ChoiceGroupFactory = 'ChoiceGroupImageFactory':getInstance(),
-        ImageArray = (get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory),
-        case (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
+        erlang:put({local, ?MODULE, 'N65856', imageArray}, (erlang:get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory)),
+        case (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
             true ->
             PreResourceImageUtil = 'PreResourceImageUtil':getInstance(),
-            Size = array:size(ImageArray),
+            Size = array:size(erlang:get({local, ?MODULE, 'N65856', imageArray})),
             lists:foreach(fun(Index) ->
-                array:set(Index, (get({PreResourceImageUtil, '$class'})):encapsulate(PreResourceImageUtil, array:get(Index, ImageArray)), ImageArray)
+                erlang:put({local, ?MODULE, 'N65856', imageArray}, array:set(Index, (erlang:get({PreResourceImageUtil, '$class'})):encapsulate(PreResourceImageUtil, array:get(Index, erlang:get({local, ?MODULE, 'N65856', imageArray}))), erlang:get({local, ?MODULE, 'N65856', imageArray})))
             end, lists:seq(0, Size - 1)),
-            (get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray);
+            (erlang:get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, erlang:get({local, ?MODULE, 'N65856', imageArray}));
             false -> ok
         end.
 
 update(This, Gl) ->
         Features = 'Features':getInstance(),
         ChoiceGroupFactory = 'ChoiceGroupImageFactory':getInstance(),
-        ImageArray = (get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory),
-        case (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
+        ImageArray = (erlang:get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory),
+        case (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
             true ->
             PreResourceImageUtil = 'PreResourceImageUtil':getInstance(),
             Size = array:size(ImageArray),
             lists:foreach(fun(Index) ->
-                (get({PreResourceImageUtil, '$class'})):updateGL(PreResourceImageUtil, Gl, array:get(Index, ImageArray))
+                (erlang:get({PreResourceImageUtil, '$class'})):updateGL(PreResourceImageUtil, Gl, array:get(Index, ImageArray))
             end, lists:seq(0, Size - 1));
             false -> ok
         end,
-        (get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray)
+        (erlang:get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray)
 % unreachable Java overload update(Graphics graphics) has the same guards as an earlier clause
 .
 
 update__LGL_2(This, Gl) ->
         Features = 'Features':getInstance(),
         ChoiceGroupFactory = 'ChoiceGroupImageFactory':getInstance(),
-        ImageArray = (get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory),
-        case (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
+        ImageArray = (erlang:get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory),
+        case (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
             true ->
             PreResourceImageUtil = 'PreResourceImageUtil':getInstance(),
             Size = array:size(ImageArray),
             lists:foreach(fun(Index) ->
-                (get({PreResourceImageUtil, '$class'})):updateGL(PreResourceImageUtil, Gl, array:get(Index, ImageArray))
+                (erlang:get({PreResourceImageUtil, '$class'})):updateGL(PreResourceImageUtil, Gl, array:get(Index, ImageArray))
             end, lists:seq(0, Size - 1));
             false -> ok
         end,
-        (get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray).
+        (erlang:get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray).
 
 update__LGraphics_2(This, Graphics) ->
         Features = 'Features':getInstance(),
         ChoiceGroupFactory = 'ChoiceGroupImageFactory':getInstance(),
-        ImageArray = (get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory),
-        case (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
+        ImageArray = (erlang:get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory),
+        case (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
             true ->
             PreResourceImageUtil = 'PreResourceImageUtil':getInstance(),
             Size = array:size(ImageArray),
             lists:foreach(fun(Index) ->
-                (get({PreResourceImageUtil, '$class'})):update(PreResourceImageUtil, Graphics, array:get(Index, ImageArray))
+                (erlang:get({PreResourceImageUtil, '$class'})):update(PreResourceImageUtil, Graphics, array:get(Index, ImageArray))
             end, lists:seq(0, Size - 1));
             false -> ok
         end,
-        (get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray).
+        (erlang:get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray).
 
 

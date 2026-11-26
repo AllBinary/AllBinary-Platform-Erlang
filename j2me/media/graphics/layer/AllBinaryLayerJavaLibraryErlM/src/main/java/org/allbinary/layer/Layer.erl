@@ -24,74 +24,74 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'ID'}, (fun(Target_N65830) -> (get({Target_N65830, '$class'})):getAt(Target_N65830, 0) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'ID'}, (fun(Target_N65830) -> (erlang:get({Target_N65830, '$class'})):getAt(Target_N65830, 0) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, x, 0),
     allbinary_java:init_field(This, y, 0),
-    put({This, z}, 3),
+    erlang:put({This, z}, 3),
     allbinary_java:init_field(This, width, 0),
     allbinary_java:init_field(This, height, 0),
-    put({This, visible}, true),
+    erlang:put({This, visible}, true),
     ok.
 
 
 new(Width, Height) when is_integer(Width), is_integer(Height) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height),
     This.
 
 '$init'(This, Width, Height) when is_integer(Width), is_integer(Height) ->
     init_fields(This),
-        (get({This, '$class'})):setLayerWidth(This, Width),
-        (get({This, '$class'})):setLayerHeight(This, Height).
+        (erlang:get({This, '$class'})):setLayerWidth(This, Width),
+        (erlang:get({This, '$class'})):setLayerHeight(This, Height).
 
 setPosition(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        put({This, x}, X),
-        put({This, y}, Y),
-        put({This, z}, Z).
+        erlang:put({This, x}, X),
+        erlang:put({This, y}, Y),
+        erlang:put({This, z}, Z).
 
 moveDXY(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        put({This, x}, (get({This, x}) + Dx)),
-        put({This, y}, (get({This, y}) + Dy)).
+        erlang:put({This, x}, (erlang:get({This, x}) + Dx)),
+        erlang:put({This, y}, (erlang:get({This, y}) + Dy)).
 
 moveDXYZ(This, Dx, Dy, Dz) when is_integer(Dx), is_integer(Dy), is_integer(Dz) ->
-        put({This, x}, (get({This, x}) + Dx)),
-        put({This, y}, (get({This, y}) + Dy)),
-        put({This, z}, (get({This, z}) + Dz)).
+        erlang:put({This, x}, (erlang:get({This, x}) + Dx)),
+        erlang:put({This, y}, (erlang:get({This, y}) + Dy)),
+        erlang:put({This, z}, (erlang:get({This, z}) + Dz)).
 
 getXP(This) ->
-        get({This, x}).
+        erlang:get({This, x}).
 
 getYP(This) ->
-        get({This, y}).
+        erlang:get({This, y}).
 
 getZP(This) ->
-        get({This, z}).
+        erlang:get({This, z}).
 
 getWidth(This) ->
-        get({This, width}).
+        erlang:get({This, width}).
 
 getHeight(This) ->
-        get({This, height}).
+        erlang:get({This, height}).
 
 getDepth(This) ->
         0.
 
 setVisible(This, Visible) when is_boolean(Visible) ->
-        put({This, visible}, Visible).
+        erlang:put({This, visible}, Visible).
 
 isVisible(This) ->
-        get({This, visible}).
+        erlang:get({This, visible}).
 
 paint(This, Graphics) ->
         CommonStrings = 'CommonStrings':getInstance(),
         CanvasStrings = 'CanvasStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'NOT_IMPLEMENTED'}), This, get({CanvasStrings, 'PAINT'})).
+        (fun(Target_N67049) -> (erlang:get({Target_N67049, '$class'})):putF(Target_N67049, erlang:get({CommonStrings, 'NOT_IMPLEMENTED'}), This, erlang:get({CanvasStrings, 'PAINT'})) end)(erlang:get({This, logUtil})).
 
 setLayerWidth(This, Width) when is_integer(Width) ->
         case (Width < 0) of
@@ -99,7 +99,7 @@ setLayerWidth(This, Width) when is_integer(Width) ->
             erlang:error({'IllegalArgumentException'});
             false -> ok
         end,
-        put({This, width}, Width).
+        erlang:put({This, width}, Width).
 
 setLayerHeight(This, Height) when is_integer(Height) ->
         case (Height < 0) of
@@ -107,7 +107,7 @@ setLayerHeight(This, Height) when is_integer(Height) ->
             erlang:error({'IllegalArgumentException'});
             false -> ok
         end,
-        put({This, height}, Height).
+        erlang:put({This, height}, Height).
 
 toStringAppend(This, StringBuffer) ->
         ok.

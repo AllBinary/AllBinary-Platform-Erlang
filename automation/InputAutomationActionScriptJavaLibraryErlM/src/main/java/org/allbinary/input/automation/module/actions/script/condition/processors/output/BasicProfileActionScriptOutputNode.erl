@@ -27,18 +27,18 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        ActionNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('GenericProfileActionScriptOutputData', 'NAME')), (get({Node, '$class'})):getChildNodes(Node)).
+        ActionNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('GenericProfileActionScriptOutputData', 'NAME')), (erlang:get({Node, '$class'})):getChildNodes(Node)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,6 +48,6 @@ new() ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('GenericProfileActionScriptOutputData', 'NAME'))),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('GenericProfileActionScriptOutputData', 'NAME'))),
         Node.
 

@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,15 +36,15 @@ new() ->
 getInstanceD() ->
         StringUtil = 'StringUtil':getInstance(),
         NullUtil = 'NullUtil':getInstance(),
-        'Log':new(get({StringUtil, 'EMPTY_STRING'}), get({NullUtil, 'NULL_OBJECT'}), get({StringUtil, 'EMPTY_STRING'}), get({NullUtil, 'NULL_OBJECT'})).
+        'Log':new(erlang:get({StringUtil, 'EMPTY_STRING'}), erlang:get({NullUtil, 'NULL_OBJECT'}), erlang:get({StringUtil, 'EMPTY_STRING'}), erlang:get({NullUtil, 'NULL_OBJECT'})).
 
 getInstanceNoF(SpecialMessage, AnyType, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined) ->
-        'Log':new(SpecialMessage, AnyType, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), Exception).
+        'Log':new(SpecialMessage, AnyType, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), Exception).
 
 getInstance(SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         'Log':new(SpecialMessage, AnyType, FunctionName, Exception).
 
 getInstanceF(SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         NullUtil = 'NullUtil':getInstance(),
-        'Log':new(SpecialMessage, AnyType, FunctionName, get({NullUtil, 'NULL_OBJECT'})).
+        'Log':new(SpecialMessage, AnyType, FunctionName, erlang:get({NullUtil, 'NULL_OBJECT'})).
 

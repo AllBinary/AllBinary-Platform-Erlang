@@ -32,7 +32,7 @@ init_fields(This) ->
 new(ARole, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout) when (is_list(ARole) orelse ARole =:= undefined), is_integer(A_int_RoleId), is_integer(ASessionTimeout), is_integer(ASessionInactivityTimeout) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ARole, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout),
     This.
 
@@ -42,34 +42,34 @@ new(ARole, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout) when (is_li
 new(ARole, ADisplayValue, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout) when (is_list(ARole) orelse ARole =:= undefined), (is_list(ADisplayValue) orelse ADisplayValue =:= undefined), is_integer(A_int_RoleId), is_integer(ASessionTimeout), is_integer(ASessionInactivityTimeout) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ARole, ADisplayValue, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout),
     This.
 
 '$init'(This, ARole, ADisplayValue, A_int_RoleId, ASessionTimeout, ASessionInactivityTimeout) when (is_list(ARole) orelse ARole =:= undefined), (is_list(ADisplayValue) orelse ADisplayValue =:= undefined), is_integer(A_int_RoleId), is_integer(ASessionTimeout), is_integer(ASessionInactivityTimeout) ->
     init_fields(This),
-        put({This, m_int_RoleId}, A_int_RoleId),
-        put({This, role}, ARole),
-        put({This, displayValue}, ADisplayValue),
-        put({This, sessionTimeout}, ASessionTimeout),
-        put({This, sessionInactivityTimeout}, ASessionInactivityTimeout),
-        (fun(Target_N66050) -> (get({Target_N66050, '$class'})):add(Target_N66050, This) end)(get({'BasicUserRoles':getInstance(), roleVector})).
+        erlang:put({This, m_int_RoleId}, A_int_RoleId),
+        erlang:put({This, role}, ARole),
+        erlang:put({This, displayValue}, ADisplayValue),
+        erlang:put({This, sessionTimeout}, ASessionTimeout),
+        erlang:put({This, sessionInactivityTimeout}, ASessionInactivityTimeout),
+        (fun(Target_N66050) -> (erlang:get({Target_N66050, '$class'})):add(Target_N66050, This) end)(erlang:get({'BasicUserRoles':getInstance(), roleVector})).
 
 getRoleId(This) ->
-        get({This, m_int_RoleId}).
+        erlang:get({This, m_int_RoleId}).
 
 getRole(This) ->
-        get({This, role}).
+        erlang:get({This, role}).
 
 getSessionTimeout(This) ->
-        get({This, sessionTimeout}).
+        erlang:get({This, sessionTimeout}).
 
 getSessionInactivityTimeout(This) ->
-        get({This, sessionInactivityTimeout}).
+        erlang:get({This, sessionInactivityTimeout}).
 
 equals(This, BasicUserRole) ->
         try
-        case ((get({This, '$class'})):getRoleId(This) =:= (get({BasicUserRole, '$class'})):getRoleId(BasicUserRole)) of
+        case ((erlang:get({This, '$class'})):getRoleId(This) =:= (erlang:get({BasicUserRole, '$class'})):getRoleId(BasicUserRole)) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -78,5 +78,5 @@ equals(This, BasicUserRole) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toString(This) ->
-        (get({This, '$class'})):getRole(This).
+        (erlang:get({This, '$class'})):getRole(This).
 

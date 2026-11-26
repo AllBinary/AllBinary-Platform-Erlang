@@ -29,17 +29,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ThreadFactoryUtil':new()),
+    erlang:put({?MODULE, instance}, 'ThreadFactoryUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,35 +48,35 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ThreadFactoryUtil', instance)).
+        erlang:get(allbinary_java:static_key('ThreadFactoryUtil', instance)).
 
 getInstanceGameCanvasRunnable(This, Runnable) ->
-        (get({This, '$class'})):getInstanceType(This, Runnable, (get({Runnable, '$class'})):getType(Runnable)).
+        (erlang:get({This, '$class'})):getInstanceType(This, Runnable, (erlang:get({Runnable, '$class'})):getType(Runnable)).
 
 getInstanceForRunnable(This, Runnable) ->
-        (get({This, '$class'})):getInstanceType(This, Runnable, (get({Runnable, '$class'})):getType(Runnable)).
+        (erlang:get({This, '$class'})):getInstanceType(This, Runnable, (erlang:get({Runnable, '$class'})):getType(Runnable)).
 
 getInstanceType(This, Runnable, Type) when is_integer(Type) ->
         CommonStrings = 'CommonStrings':getInstance(),
         case 'J2MEUtil':isHTML() of
             true ->
-            case ((Type =:= get(allbinary_java:static_key('DemoCanvas', 'TYPE'))) orelse (Type =:= get(allbinary_java:static_key('AllBinaryGameCanvas', 'TYPE')))) of
+            case ((Type =:= erlang:get(allbinary_java:static_key('DemoCanvas', 'TYPE'))) orelse (Type =:= erlang:get(allbinary_java:static_key('AllBinaryGameCanvas', 'TYPE')))) of
                 true ->
                 DemoGameSingleThreadStartRunnable = 'RunnableCanvasSingleThreadStartRunnable':new(Runnable),
-                'PreLogUtil':put((fun(Target_N66720) -> (get({Target_N66720, '$class'})):toString(Target_N66720) end)((fun(Target_N66727) -> (get({Target_N66727, '$class'})):append(Target_N66727, (fun(Target_N66763) -> (get({Target_N66763, '$class'})):toString(Target_N66763, Runnable) end)('StringUtil':getInstance())) end)((fun(Target_N66734) -> (get({Target_N66734, '$class'})):append(Target_N66734, "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ") end)('StringMaker':new()))), This, get({CommonStrings, 'CONSTRUCTOR'})),
-                put({local, primaryThreadPool}, 'PrimaryThreadPool':getInstance()),
-                (get({get({local, primaryThreadPool}), '$class'})):runTask(get({local, primaryThreadPool}), DemoGameSingleThreadStartRunnable);
+                'PreLogUtil':put((fun(Target_N66720) -> (erlang:get({Target_N66720, '$class'})):toString(Target_N66720) end)((fun(Target_N66727) -> (erlang:get({Target_N66727, '$class'})):append(Target_N66727, (fun(Target_N66763) -> (erlang:get({Target_N66763, '$class'})):toString(Target_N66763, Runnable) end)('StringUtil':getInstance())) end)((fun(Target_N66734) -> (erlang:get({Target_N66734, '$class'})):append(Target_N66734, "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ") end)('StringMaker':new()))), This, erlang:get({CommonStrings, 'CONSTRUCTOR'})),
+                erlang:put({local, ?MODULE, 'N66270', primaryThreadPool}, 'PrimaryThreadPool':getInstance()),
+                (fun(Target_N66876) -> (erlang:get({Target_N66876, '$class'})):runTask(Target_N66876, DemoGameSingleThreadStartRunnable) end)(erlang:get({local, ?MODULE, 'N66270', primaryThreadPool}));
                 false ->
-                'PreLogUtil':put((fun(Target_N66443) -> (get({Target_N66443, '$class'})):toString(Target_N66443) end)((fun(Target_N66450) -> (get({Target_N66450, '$class'})):append(Target_N66450, (fun(Target_N66486) -> (get({Target_N66486, '$class'})):toString(Target_N66486, Runnable) end)('StringUtil':getInstance())) end)((fun(Target_N66457) -> (get({Target_N66457, '$class'})):append(Target_N66457, "Using Pseudo Thread for Runnable under PlayN/HTML5: ") end)('StringMaker':new()))), This, get({CommonStrings, 'CONSTRUCTOR'})),
-                put({local, primaryThreadPool}, 'PrimaryThreadPool':getInstance()),
-                (get({get({local, primaryThreadPool}), '$class'})):runTask(get({local, primaryThreadPool}), Runnable)
+                'PreLogUtil':put((fun(Target_N66443) -> (erlang:get({Target_N66443, '$class'})):toString(Target_N66443) end)((fun(Target_N66450) -> (erlang:get({Target_N66450, '$class'})):append(Target_N66450, (fun(Target_N66486) -> (erlang:get({Target_N66486, '$class'})):toString(Target_N66486, Runnable) end)('StringUtil':getInstance())) end)((fun(Target_N66457) -> (erlang:get({Target_N66457, '$class'})):append(Target_N66457, "Using Pseudo Thread for Runnable under PlayN/HTML5: ") end)('StringMaker':new()))), This, erlang:get({CommonStrings, 'CONSTRUCTOR'})),
+                erlang:put({local, ?MODULE, 'N66270', primaryThreadPool}, 'PrimaryThreadPool':getInstance()),
+                (fun(Target_N66592) -> (erlang:get({Target_N66592, '$class'})):runTask(Target_N66592, Runnable) end)(erlang:get({local, ?MODULE, 'N66270', primaryThreadPool}))
             end;
             false -> ok
         end,
-        Thread = 'Thread':new(Runnable, (get({Runnable, '$class'})):toString(Runnable)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({Thread, '$class'})):toString(Thread), This, get({CommonStrings, 'CONSTRUCTOR'})),
+        Thread = 'Thread':new(Runnable, (erlang:get({Runnable, '$class'})):toString(Runnable)),
+        (fun(Target_N66986) -> (erlang:get({Target_N66986, '$class'})):putF(Target_N66986, (erlang:get({Thread, '$class'})):toString(Thread), This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
         Thread.
 
 start(This, Thread) ->
-        (get({Thread, '$class'})):start(Thread).
+        (erlang:get({Thread, '$class'})):start(Thread).
 

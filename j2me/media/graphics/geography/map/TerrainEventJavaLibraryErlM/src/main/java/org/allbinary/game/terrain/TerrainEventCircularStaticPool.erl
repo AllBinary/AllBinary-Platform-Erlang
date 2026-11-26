@@ -19,17 +19,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TerrainEventCircularStaticPool':new()),
+    erlang:put({?MODULE, instance}, 'TerrainEventCircularStaticPool':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EVENT_POOL'}, 'AllBinaryEventCircularPool':new(20)),
+    erlang:put({This, 'EVENT_POOL'}, 'AllBinaryEventCircularPool':new(20)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,14 +38,14 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TerrainEventCircularStaticPool', instance)).
+        erlang:get(allbinary_java:static_key('TerrainEventCircularStaticPool', instance)).
 
 init(This) ->
-        (get({get({This, 'EVENT_POOL'}), '$class'})):initAllBinaryEventCircularPool(get({This, 'EVENT_POOL'}), 'TerrainEventFactory':new()).
+        (fun(Target_N65782) -> (erlang:get({Target_N65782, '$class'})):initAllBinaryEventCircularPool(Target_N65782, 'TerrainEventFactory':new()) end)(erlang:get({This, 'EVENT_POOL'})).
 
 % throws Exception
 getNext(This, BasicTerrainInfo) ->
-        TrackingEvent = (get({get({This, 'EVENT_POOL'}), '$class'})):getNextInstance(get({This, 'EVENT_POOL'})),
-        (get({TrackingEvent, '$class'})):setBasicTerrainInfoForCircularStaticPool(TrackingEvent, BasicTerrainInfo),
+        TrackingEvent = (fun(Target_N65856) -> (erlang:get({Target_N65856, '$class'})):getNextInstance(Target_N65856) end)(erlang:get({This, 'EVENT_POOL'})),
+        (erlang:get({TrackingEvent, '$class'})):setBasicTerrainInfoForCircularStaticPool(TrackingEvent, BasicTerrainInfo),
         TrackingEvent.
 

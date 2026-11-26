@@ -30,7 +30,7 @@ init_fields(This) ->
 new(ScrollMapPlayerGameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ScrollMapPlayerGameInput),
     This.
 
@@ -40,5 +40,5 @@ new(ScrollMapPlayerGameInput) ->
 
 % throws Exception
 processEvent(This, AllbinaryLayerManager, GameKeyEvent) ->
-        (get({get({This, scrollMapPlayerGameInput}), '$class'})):down(get({This, scrollMapPlayerGameInput})).
+        (fun(Target_N65723) -> (erlang:get({Target_N65723, '$class'})):down(Target_N65723) end)(erlang:get({This, scrollMapPlayerGameInput})).
 

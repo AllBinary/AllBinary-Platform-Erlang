@@ -36,71 +36,71 @@
     apply('ArtificialIntelligence', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'AI_VISITOR'}, (fun(Target_N65978) -> (get({Target_N65978, '$class'})):getAt(Target_N65978, 2) end)('SmallIntegerSingletonFactory':getInstance())),
-    put({?MODULE, 'ID'}, (fun(Target_N66047) -> (get({Target_N66047, '$class'})):getAt(Target_N66047, 1) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'AI_VISITOR'}, (fun(Target_N65978) -> (erlang:get({Target_N65978, '$class'})):getAt(Target_N65978, 2) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'ID'}, (fun(Target_N66047) -> (erlang:get({Target_N66047, '$class'})):getAt(Target_N66047, 1) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
     allbinary_java:init_field(This, ownerLayerInterface, undefined),
     allbinary_java:init_field(This, gameInput, undefined),
-    put({This, lastKey}, (-1)),
+    erlang:put({This, lastKey}, (-1)),
     ok.
 
 
 new(OwnerLayerInterface, GameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, OwnerLayerInterface, GameInput) ->
     'ArtificialIntelligence':'$init'(This),
     init_fields(This),
-        put({This, ownerLayerInterface}, OwnerLayerInterface),
-        put({This, gameInput}, GameInput).
+        erlang:put({This, ownerLayerInterface}, OwnerLayerInterface),
+        erlang:put({This, gameInput}, GameInput).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 % throws Exception
 processKeyAI(This, Key) when is_integer(Key) ->
         case (Key =/= (-1)) of
             true ->
-            (get({get({This, gameInput}), '$class'})):add(get({This, gameInput}), (get({get({This, gameKeyEventFactory}), '$class'})):getInstanceForKey(get({This, gameKeyEventFactory}), This, Key));
+            (fun(Target_N66611) -> (erlang:get({Target_N66611, '$class'})):add(Target_N66611, (fun(Target_N66631) -> (erlang:get({Target_N66631, '$class'})):getInstanceForKey(Target_N66631, This, Key) end)(erlang:get({This, gameKeyEventFactory}))) end)(erlang:get({This, gameInput}));
             false -> ok
         end;
 processKeyAI(This, Argument1) ->
     'ArtificialIntelligence':processKeyAI(This, Argument1).
 
 setLastKey(This, LastKey) when is_integer(LastKey) ->
-        put({This, lastKey}, LastKey);
+        erlang:put({This, lastKey}, LastKey);
 setLastKey(This, Argument1) ->
     'ArtificialIntelligence':setLastKey(This, Argument1).
 
 getLastKey(This) ->
-        get({This, lastKey}).
+        erlang:get({This, lastKey}).
 
 getOwnerLayerInterface(This) ->
-        get({This, ownerLayerInterface}).
+        erlang:get({This, ownerLayerInterface}).
 
 getGameInput(This) ->
-        get({This, gameInput}).
+        erlang:get({This, gameInput}).
 
 getName(This) ->
-        atom_to_list(get({This, '$class'})).
+        atom_to_list(erlang:get({This, '$class'})).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " LastKey: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'CanvasUtil':getKeyName((get({This, '$class'})):getLastKey(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getName(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " LastKey: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'CanvasUtil':getKeyName((erlang:get({This, '$class'})):getLastKey(This))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getSourceId(This) ->
         1.

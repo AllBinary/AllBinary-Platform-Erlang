@@ -31,7 +31,7 @@ init_fields(This) ->
 new(Collidable) when is_boolean(Collidable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),
     This.
 
@@ -42,16 +42,16 @@ new(Collidable) when is_boolean(Collidable) ->
 isCollision(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
         try
         CollisionTypeFactory = 'CollisionTypeFactory':getInstance(),
-        CollisionType = (fun(Target_N65830) -> (get({Target_N65830, '$class'})):getCollisionTypeWith(Target_N65830, OwnerLayer) end)((get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)),
-        case (CollisionType =:= get({CollisionTypeFactory, 'PICKUP'})) of
+        CollisionType = (fun(Target_N65830) -> (erlang:get({Target_N65830, '$class'})):getCollisionTypeWith(Target_N65830, OwnerLayer) end)((erlang:get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)),
+        case (CollisionType =:= erlang:get({CollisionTypeFactory, 'PICKUP'})) of
             true ->
             ok;
             false ->
-            case (CollisionType =:= get({CollisionTypeFactory, 'COLLISION'})) of
+            case (CollisionType =:= erlang:get({CollisionTypeFactory, 'COLLISION'})) of
             true ->
             throw({'$return', 'CollidableDestroyableDamageableBehavior':isCollision(This, OwnerLayer, CollidableInterfaceCompositeInterface)});
             false ->
-            case (((((get({CollidableInterfaceCompositeInterface, '$class'})):getX2(CollidableInterfaceCompositeInterface) =< (get({OwnerLayer, '$class'})):getXP(OwnerLayer)) orelse ((get({CollidableInterfaceCompositeInterface, '$class'})):getY2(CollidableInterfaceCompositeInterface) =< (get({OwnerLayer, '$class'})):getYP(OwnerLayer))) orelse ((get({CollidableInterfaceCompositeInterface, '$class'})):getYP(CollidableInterfaceCompositeInterface) >= (get({OwnerLayer, '$class'})):getY2(OwnerLayer))) orelse ((get({CollidableInterfaceCompositeInterface, '$class'})):getXP(CollidableInterfaceCompositeInterface) >= (get({OwnerLayer, '$class'})):getX2(OwnerLayer))) of
+            case (((((erlang:get({CollidableInterfaceCompositeInterface, '$class'})):getX2(CollidableInterfaceCompositeInterface) =< (erlang:get({OwnerLayer, '$class'})):getXP(OwnerLayer)) orelse ((erlang:get({CollidableInterfaceCompositeInterface, '$class'})):getY2(CollidableInterfaceCompositeInterface) =< (erlang:get({OwnerLayer, '$class'})):getYP(OwnerLayer))) orelse ((erlang:get({CollidableInterfaceCompositeInterface, '$class'})):getYP(CollidableInterfaceCompositeInterface) >= (erlang:get({OwnerLayer, '$class'})):getY2(OwnerLayer))) orelse ((erlang:get({CollidableInterfaceCompositeInterface, '$class'})):getXP(CollidableInterfaceCompositeInterface) >= (erlang:get({OwnerLayer, '$class'})):getX2(OwnerLayer))) of
                 true ->
                 throw({'$return', false});
                 false ->
@@ -65,16 +65,16 @@ isCollision(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
 % throws Exception
 collide(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
         CollisionTypeFactory = 'CollisionTypeFactory':getInstance(),
-        CollisionType = (fun(Target_N66371) -> (get({Target_N66371, '$class'})):getCollisionTypeWith(Target_N66371, OwnerLayer) end)((get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)),
-        case (CollisionType =:= get({CollisionTypeFactory, 'PICKUP'})) of
+        CollisionType = (fun(Target_N66371) -> (erlang:get({Target_N66371, '$class'})):getCollisionTypeWith(Target_N66371, OwnerLayer) end)((erlang:get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)),
+        case (CollisionType =:= erlang:get({CollisionTypeFactory, 'PICKUP'})) of
             true ->
             ok;
             false ->
-            case (CollisionType =:= get({CollisionTypeFactory, 'COLLISION'})) of
+            case (CollisionType =:= erlang:get({CollisionTypeFactory, 'COLLISION'})) of
             true ->
             'CollidableDestroyableDamageableBehavior':collide(This, OwnerLayer, CollidableInterfaceCompositeInterface);
             false ->
-            (get({This, '$class'})):collideNone(This, OwnerLayer, CollidableInterfaceCompositeInterface)
+            (erlang:get({This, '$class'})):collideNone(This, OwnerLayer, CollidableInterfaceCompositeInterface)
         end
         end.
 

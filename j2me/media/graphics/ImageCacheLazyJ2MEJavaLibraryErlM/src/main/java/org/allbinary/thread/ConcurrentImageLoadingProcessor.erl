@@ -27,7 +27,7 @@
     apply('BaseImageLoadingProcessor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, runnable, undefined),
     ok.
 
@@ -35,19 +35,19 @@ init_fields(This) ->
 new(ImageCache) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ImageCache),
     This.
 
 '$init'(This, ImageCache) ->
     'BaseImageLoadingProcessor':'$init'(This),
     init_fields(This),
-        put({This, runnable}, 'ImageCacheRunnable':new(ImageCache)).
+        erlang:put({This, runnable}, 'ImageCacheRunnable':new(ImageCache)).
 
 runTask(This) ->
-        case (not (get({get({This, runnable}), '$class'})):isRunning(get({This, runnable}))) of
+        case (not (fun(Target_N66572) -> (erlang:get({Target_N66572, '$class'})):isRunning(Target_N66572) end)(erlang:get({This, runnable}))) of
             true ->
-            (fun(Target_N66600) -> (get({Target_N66600, '$class'})):runTask(Target_N66600, get({This, runnable})) end)('ImageThreadPool':getInstance());
+            (fun(Target_N66600) -> (erlang:get({Target_N66600, '$class'})):runTask(Target_N66600, erlang:get({This, runnable})) end)('ImageThreadPool':getInstance());
             false -> ok
         end.
 % Java nested class ImageCacheRunnable: move it to its own module 'ImageCacheRunnable'

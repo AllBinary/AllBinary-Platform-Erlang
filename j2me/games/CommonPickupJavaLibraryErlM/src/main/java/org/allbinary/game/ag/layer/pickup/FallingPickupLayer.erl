@@ -33,7 +33,7 @@
     apply('PickupLayer', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "FallingPickupLayer"),
+    erlang:put({?MODULE, 'NAME'}, "FallingPickupLayer"),
     ok.
 
 init_fields(This) ->
@@ -43,16 +43,16 @@ init_fields(This) ->
 new(RemoteInfo) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo),
     This.
 
 '$init'(This, RemoteInfo) ->
-        'PickupLayer':'$init'(This, get(allbinary_java:static_key('FallingPickupLayer', 'NAME')), RemoteInfo, 0, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), (fun(Target_N65975) -> (get({Target_N65975, '$class'})):getInstance(Target_N65975, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
+        'PickupLayer':'$init'(This, erlang:get(allbinary_java:static_key('FallingPickupLayer', 'NAME')), RemoteInfo, 0, erlang:get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), (fun(Target_N65975) -> (erlang:get({Target_N65975, '$class'})):getInstance(Target_N65975, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
         init_fields(This).
 
 processTick(This, AllBinaryLayerManager) ->
-        (get({This, '$class'})):setPosition(This, get({This, x}), (get({This, y}) + 1), get({This, z})).
+        (erlang:get({This, '$class'})):setPosition(This, erlang:get({This, x}), (erlang:get({This, y}) + 1), erlang:get({This, z})).
 
 implmentsTickableInterface(This) ->
         true.

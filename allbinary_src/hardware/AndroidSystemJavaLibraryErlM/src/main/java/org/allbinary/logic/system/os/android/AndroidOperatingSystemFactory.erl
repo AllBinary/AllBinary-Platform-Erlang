@@ -25,22 +25,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AndroidOperatingSystemFactory':new()),
+    erlang:put({?MODULE, instance}, 'AndroidOperatingSystemFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tsUtil}, 'TsUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, tsUtil}, 'TsUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AndroidOperatingSystemFactory', instance)).
+        erlang:get(allbinary_java:static_key('AndroidOperatingSystemFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,25 +52,25 @@ new() ->
 getOperatingSystemInstance(This) ->
         try
         try
-            put({local, 'GenericOperatingSystem'}, undefined),
+            erlang:put({local, ?MODULE, 'N66039', 'GenericOperatingSystem'}, undefined),
             SystemProperties = 'SystemProperties':getInstance(),
-            OsName = (get({SystemProperties, '$class'})):getName(SystemProperties),
-            case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), OsName, get({'OperatingSystems':getInstance(), 'ANDROID'})) =:= 0) of
+            OsName = (erlang:get({SystemProperties, '$class'})):getName(SystemProperties),
+            case ((fun(Target_N66182) -> (erlang:get({Target_N66182, '$class'})):compareTo(Target_N66182, OsName, erlang:get({'OperatingSystems':getInstance(), 'ANDROID'})) end)(erlang:get({This, tsUtil})) =:= 0) of
                 true ->
-                put({local, 'GenericOperatingSystem'}, 'AndroidOS':new());
+                erlang:put({local, ?MODULE, 'N66039', 'GenericOperatingSystem'}, 'AndroidOS':new());
                 false ->
-                case (fun(Target_N66249) -> (get({Target_N66249, '$class'})):isUnknownSpecificOSAllowed(Target_N66249) end)('OperatingSystems':getInstance()) of
+                case (fun(Target_N66249) -> (erlang:get({Target_N66249, '$class'})):isUnknownSpecificOSAllowed(Target_N66249) end)('OperatingSystems':getInstance()) of
                     true ->
-                    put({local, 'GenericOperatingSystem'}, 'AndroidOS':new());
+                    erlang:put({local, ?MODULE, 'N66039', 'GenericOperatingSystem'}, 'AndroidOS':new());
                     false ->
                     erlang:error({'Exception', allbinary_java:string_concat(["Specific Android OS Not Supported: ", OsName])})
                 end
             end,
-            throw({'$return', get({local, 'GenericOperatingSystem'})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N66039', 'GenericOperatingSystem'})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to get OperatingSystem returning NoOperatingSystem", This, get({CommonStrings, 'GET_INSTANCE'}), E),
-            throw({'$return', get(allbinary_java:static_key('NoOperatingSystem', 'NO_OPERATING_SYSTEM'))})
+            (fun(Target_N66469) -> (erlang:get({Target_N66469, '$class'})):put(Target_N66469, "Failed to get OperatingSystem returning NoOperatingSystem", This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil})),
+            throw({'$return', erlang:get(allbinary_java:static_key('NoOperatingSystem', 'NO_OPERATING_SYSTEM'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

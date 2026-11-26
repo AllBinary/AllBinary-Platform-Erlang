@@ -34,19 +34,19 @@
     apply('ImageCache', Function, Arguments).
 
 init_fields(This) ->
-    put({This, imageCache}, 'ImageCacheFactory':getInstance()),
-    put({This, preResourceImageUtil}, 'PreResourceImageUtil':getInstance()),
-    put({This, gl}, get(allbinary_java:static_key('NullGL10', 'NULL_GL10'))),
-    put({This, lock}, 'SynchObject':new()),
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, renderer}, 'AllBinaryRendererBase3':new()),
+    erlang:put({This, imageCache}, 'ImageCacheFactory':getInstance()),
+    erlang:put({This, preResourceImageUtil}, 'PreResourceImageUtil':getInstance()),
+    erlang:put({This, gl}, erlang:get(allbinary_java:static_key('NullGL10', 'NULL_GL10'))),
+    erlang:put({This, lock}, 'SynchObject':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, renderer}, 'AllBinaryRendererBase3':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -56,44 +56,44 @@ new() ->
         ok.
 
 addListener(This, Renderer) ->
-        put({This, renderer}, Renderer).
+        erlang:put({This, renderer}, Renderer).
 
 % throws Exception
 update(This, Gl) ->
-        put({This, gl}, Gl),
+        erlang:put({This, gl}, Gl),
         begin % synchronized
             lists:foreach(fun(Index) ->
-                OpenGLESImage = (array:get(Index, get({get({This, list}), objectArray}))),
-                case (OpenGLESImage =/= get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))) of
+                OpenGLESImage = (array:get(Index, erlang:get({erlang:get({This, list}), objectArray}))),
+                case (OpenGLESImage =/= erlang:get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))) of
                     true ->
-                    (get({OpenGLESImage, '$class'})):set(OpenGLESImage, Gl);
+                    (erlang:get({OpenGLESImage, '$class'})):set(OpenGLESImage, Gl);
                     false -> ok
                 end
-            end, lists:seq(((get({get({This, list}), '$class'})):size(get({This, list})) - 1), 0, -1))
+            end, lists:seq(((fun(Target_N66540) -> (erlang:get({Target_N66540, '$class'})):size(Target_N66540) end)(erlang:get({This, list})) - 1), 0, -1))
         end.
 
 % throws Exception
 createImage(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:= undefined), is_integer(Width), is_integer(Height) ->
-        put({local, width}, Width),
-        put({local, height}, Height),
-        put({local, textureSize}, get({local, width})),
-        case (get({local, height}) > get({local, width})) of
+        erlang:put({local, ?MODULE, 'N66662', width}, Width),
+        erlang:put({local, ?MODULE, 'N66662', height}, Height),
+        erlang:put({local, ?MODULE, 'N66662', textureSize}, erlang:get({local, ?MODULE, 'N66662', width})),
+        case (erlang:get({local, ?MODULE, 'N66662', height}) > erlang:get({local, ?MODULE, 'N66662', width})) of
             true ->
-            put({local, textureSize}, get({local, height}));
+            erlang:put({local, ?MODULE, 'N66662', textureSize}, erlang:get({local, ?MODULE, 'N66662', height}));
             false -> ok
         end,
-        (fun Loop() -> case (((get({local, textureSize}) rem 4)) =/= 0) of true ->
-            put({local, textureSize}, get({local, textureSize}) + 1),
+        (fun Loop() -> case (((erlang:get({local, ?MODULE, 'N66662', textureSize}) rem 4)) =/= 0) of true ->
+            erlang:put({local, ?MODULE, 'N66662', textureSize}, erlang:get({local, ?MODULE, 'N66662', textureSize}) + 1),
             Loop();
         false -> ok end end)(),
-        put({local, width}, get({local, textureSize})),
-        put({local, height}, get({local, textureSize})),
-        Image2 = (get({get({This, imageCache}), '$class'})):get(get({This, imageCache}), Caller, get({local, width}), get({local, height})),
-        Image = (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), Image2),
+        erlang:put({local, ?MODULE, 'N66662', width}, erlang:get({local, ?MODULE, 'N66662', textureSize})),
+        erlang:put({local, ?MODULE, 'N66662', height}, erlang:get({local, ?MODULE, 'N66662', textureSize})),
+        Image2 = (fun(Target_N66884) -> (erlang:get({Target_N66884, '$class'})):get(Target_N66884, Caller, erlang:get({local, ?MODULE, 'N66662', width}), erlang:get({local, ?MODULE, 'N66662', height})) end)(erlang:get({This, imageCache})),
+        Image = (fun(Target_N66964) -> (erlang:get({Target_N66964, '$class'})):encapsulate(Target_N66964, Image2) end)(erlang:get({This, preResourceImageUtil})),
         begin % synchronized
-            case (Image =/= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
+            case (Image =/= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
                 true ->
-                (get({get({This, list}), '$class'})):add(get({This, list}), Image);
+                (fun(Target_N67058) -> (erlang:get({Target_N67058, '$class'})):add(Target_N67058, Image) end)(erlang:get({This, list}));
                 false -> ok
             end
         end,
@@ -103,32 +103,32 @@ createImage(This, Argument1, Argument2, Argument3) ->
 
 % throws Exception
 createImageFromInputStream(This, Key, InputStream) ->
-        CachedImage = (get({get({This, imageCache}), '$class'})):getWithKey(get({This, imageCache}), Key),
-        Image = (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), CachedImage),
+        CachedImage = (fun(Target_N67245) -> (erlang:get({Target_N67245, '$class'})):getWithKey(Target_N67245, Key) end)(erlang:get({This, imageCache})),
+        Image = (fun(Target_N67309) -> (erlang:get({Target_N67309, '$class'})):encapsulate(Target_N67309, CachedImage) end)(erlang:get({This, preResourceImageUtil})),
         begin % synchronized
-            case (Image =/= get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
+            case (Image =/= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
                 true ->
-                (get({get({This, list}), '$class'})):add(get({This, list}), Image);
+                (fun(Target_N67407) -> (erlang:get({Target_N67407, '$class'})):add(Target_N67407, Image) end)(erlang:get({This, list}));
                 false -> ok
             end
         end,
         Image.
 
 getGlP(This) ->
-        get({This, gl}).
+        erlang:get({This, gl}).
 
 init(This, Image) ->
         try
             begin % synchronized
-                case (get({get({This, list}), '$class'})):contains(get({This, list}), Image) of
+                case (fun(Target_N67642) -> (erlang:get({Target_N67642, '$class'})):contains(Target_N67642, Image) end)(erlang:get({This, list})) of
                     true ->
                     erlang:error({'RuntimeException'});
                     false -> ok
                 end,
-                (get({get({This, list}), '$class'})):add(get({This, list}), Image)
+                (fun(Target_N67699) -> (erlang:get({Target_N67699, '$class'})):add(Target_N67699, Image) end)(erlang:get({This, list}))
             end,
-            (get({get({This, renderer}), '$class'})):add(get({This, renderer}), Image)
+            (fun(Target_N67751) -> (erlang:get({Target_N67751, '$class'})):add(Target_N67751, Image) end)(erlang:get({This, renderer}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E)
+            (fun(Target_N67797) -> (erlang:get({Target_N67797, '$class'})):put(Target_N67797, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}), E) end)(erlang:get({This, logUtil}))
         end.
 

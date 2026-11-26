@@ -33,24 +33,24 @@ init_fields(This) ->
 new(TimeCreated) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TimeCreated),
     This.
 
 '$init'(This, TimeCreated) ->
     init_fields(This),
-        (get({This, '$class'})):setTimeCreated(This, TimeCreated)
+        (erlang:get({This, '$class'})):setTimeCreated(This, TimeCreated)
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 % throws Exception
 toXmlNode(This, Document) ->
-        'ModDomHelper':createTextNode(Document, get({'EntryData':getInstance(), 'TIMECREATED'}), (fun(Target_N66044) -> (get({Target_N66044, '$class'})):toString(Target_N66044) end)((get({This, '$class'})):getTimeCreated(This))).
+        'ModDomHelper':createTextNode(Document, erlang:get({'EntryData':getInstance(), 'TIMECREATED'}), (fun(Target_N66044) -> (erlang:get({Target_N66044, '$class'})):toString(Target_N66044) end)((erlang:get({This, '$class'})):getTimeCreated(This))).
 
 getTimeCreated(This) ->
-        get({This, timeCreated}).
+        erlang:get({This, timeCreated}).
 
 setTimeCreated(This, TimeCreated) ->
-        put({This, timeCreated}, TimeCreated).
+        erlang:put({This, timeCreated}, TimeCreated).
 

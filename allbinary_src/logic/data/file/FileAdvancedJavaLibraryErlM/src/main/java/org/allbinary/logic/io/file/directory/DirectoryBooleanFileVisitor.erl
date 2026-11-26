@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,16 +37,16 @@ new() ->
         ok.
 
 visit(This, AnyType) ->
-        (get({This, '$class'})):visit(This, AnyType)
+        (erlang:get({This, '$class'})):visit(This, AnyType)
 % unreachable Java overload visit(AbFile file) has the same guards as an earlier clause
 .
 
 visit__LAny_2(This, AnyType) ->
-        (get({This, '$class'})):visit(This, AnyType).
+        (erlang:get({This, '$class'})):visit(This, AnyType).
 
 visit__LAbFile_2(This, File) ->
         try
-        case (get({File, '$class'})):isDirectory(File) of
+        case (erlang:get({File, '$class'})):isDirectory(File) of
             true ->
             throw({'$return', true});
             false -> ok

@@ -29,8 +29,8 @@
 -allbinary_implements(['ShippingMethodsInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, shippingVector, undefined),
     allbinary_java:init_field(This, defaultShippingMethodInterface, undefined),
     ok.
@@ -39,35 +39,35 @@ init_fields(This) ->
 new(AbeClientInformation, StoreFrontInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, StoreFrontInterface),
     This.
 
 '$init'(This, AbeClientInformation, StoreFrontInterface) ->
     init_fields(This),
-        put({This, defaultShippingMethodInterface}, (fun(Target_N66115) -> (get({Target_N66115, '$class'})):getDefaultInstance(Target_N66115) end)('ShippingMethodsFactory':new(AbeClientInformation, StoreFrontInterface))),
-        put({This, shippingVector}, (fun(Target_N66174) -> (get({Target_N66174, '$class'})):getInstance(Target_N66174) end)('ShippingMethodsFactory':new(AbeClientInformation, StoreFrontInterface))).
+        erlang:put({This, defaultShippingMethodInterface}, (fun(Target_N66115) -> (erlang:get({Target_N66115, '$class'})):getDefaultInstance(Target_N66115) end)('ShippingMethodsFactory':new(AbeClientInformation, StoreFrontInterface))),
+        erlang:put({This, shippingVector}, (fun(Target_N66174) -> (erlang:get({Target_N66174, '$class'})):getInstance(Target_N66174) end)('ShippingMethodsFactory':new(AbeClientInformation, StoreFrontInterface))).
 
 get(This) ->
-        get({This, shippingVector}).
+        erlang:get({This, shippingVector}).
 
 % throws Exception
 getShippingInterface(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
         try
-        put({local, shipping}, undefined),
-        Size = (get({get({This, shippingVector}), '$class'})):size(get({This, shippingVector})),
+        erlang:put({local, ?MODULE, 'N66336', shipping}, undefined),
+        Size = (fun(Target_N66389) -> (erlang:get({Target_N66389, '$class'})):size(Target_N66389) end)(erlang:get({This, shippingVector})),
         lists:foreach(fun(Index) ->
-            put({local, shipping}, (get({get({This, shippingVector}), '$class'})):get(get({This, shippingVector}), Index)),
-            case ((get({Name, '$class'})):compareTo(Name, (get({get({local, shipping}), '$class'})):getName(get({local, shipping}))) =:= 0) of
+            erlang:put({local, ?MODULE, 'N66336', shipping}, (fun(Target_N66446) -> (erlang:get({Target_N66446, '$class'})):get(Target_N66446, Index) end)(erlang:get({This, shippingVector}))),
+            case ((erlang:get({Name, '$class'})):compareTo(Name, (fun(Target_N66511) -> (erlang:get({Target_N66511, '$class'})):getName(Target_N66511) end)(erlang:get({local, ?MODULE, 'N66336', shipping}))) =:= 0) of
                 true ->
-                throw({'$return', get({local, shipping})});
+                throw({'$return', erlang:get({local, ?MODULE, 'N66336', shipping})});
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
         Error = allbinary_java:string_concat(["Error Finding Shipping: ", Name]),
-        case (fun(Target_N66660) -> (get({Target_N66660, '$class'})):contains(Target_N66660, get({'LogConfigTypeFactory':getInstance(), 'SHIPPINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66660) -> (erlang:get({Target_N66660, '$class'})):contains(Target_N66660, erlang:get({'LogConfigTypeFactory':getInstance(), 'SHIPPINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getShippingInterface(String name)");
+            (fun(Target_N66719) -> (erlang:get({Target_N66719, '$class'})):putF(Target_N66719, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getShippingInterface(String name)") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         erlang:error({'Exception', Error})
@@ -75,5 +75,5 @@ getShippingInterface(This, Name) when (is_list(Name) orelse Name =:= undefined) 
 
 % throws Exception
 getDefault(This) ->
-        get({This, defaultShippingMethodInterface}).
+        erlang:get({This, defaultShippingMethodInterface}).
 

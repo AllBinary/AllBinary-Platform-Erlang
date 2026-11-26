@@ -19,17 +19,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLVersionValidator':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLVersionValidator':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EGL_CONTEXT_CLIENT_VERSION_VALUE'}, (-1)),
+    erlang:put({This, 'EGL_CONTEXT_CLIENT_VERSION_VALUE'}, (-1)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,7 +38,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLVersionValidator', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLVersionValidator', instance)).
 
 isGL31OrHigher(This) ->
         false.

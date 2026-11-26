@@ -30,7 +30,7 @@ init_fields(This) ->
 new(BasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor),
     This.
 
@@ -39,6 +39,6 @@ new(BasicColor) ->
         init_fields(This).
 
 paint(This, Graphics) ->
-        (get({Graphics, '$class'})):setColor(Graphics, get({This, colorP})),
-        (get({Graphics, '$class'})):fillRect(Graphics, (-(get({Graphics, '$class'})):getClipX(Graphics)), (-(get({Graphics, '$class'})):getClipY(Graphics)), ((get({get({This, displayInfoSingleton}), '$class'})):getLastWidth(get({This, displayInfoSingleton})) + (((get({Graphics, '$class'})):getClipX(Graphics) * 2))), ((get({get({This, displayInfoSingleton}), '$class'})):getLastHeight(get({This, displayInfoSingleton})) + (((get({Graphics, '$class'})):getClipY(Graphics) * 2)))).
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, colorP})),
+        (erlang:get({Graphics, '$class'})):fillRect(Graphics, (-(erlang:get({Graphics, '$class'})):getClipX(Graphics)), (-(erlang:get({Graphics, '$class'})):getClipY(Graphics)), ((fun(Target_N65815) -> (erlang:get({Target_N65815, '$class'})):getLastWidth(Target_N65815) end)(erlang:get({This, displayInfoSingleton})) + (((erlang:get({Graphics, '$class'})):getClipX(Graphics) * 2))), ((fun(Target_N65868) -> (erlang:get({Target_N65868, '$class'})):getLastHeight(Target_N65868) end)(erlang:get({This, displayInfoSingleton})) + (((erlang:get({Graphics, '$class'})):getClipY(Graphics) * 2)))).
 

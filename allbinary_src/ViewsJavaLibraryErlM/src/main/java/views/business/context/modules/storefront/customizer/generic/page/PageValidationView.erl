@@ -45,106 +45,106 @@
     apply('PageView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'PageView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        case (fun(Target_N66482) -> (get({Target_N66482, '$class'})):contains(Target_N66482, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66482) -> (erlang:get({Target_N66482, '$class'})):contains(Target_N66482, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "PageViewValidation()");
+            (fun(Target_N66541) -> (erlang:get({Target_N66541, '$class'})):putF(Target_N66541, allbinary_java:string_concat(["View Name: ", (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "PageViewValidation()") end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 isValid(This) ->
         try
         try
-            put({local, isValid}, true),
-            case (fun(Target_N66706) -> (get({Target_N66706, '$class'})):contains(Target_N66706, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({local, ?MODULE, 'N66644', isValid}, true),
+            case (fun(Target_N66706) -> (erlang:get({Target_N66706, '$class'})):contains(Target_N66706, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N66765) -> (erlang:get({Target_N66765, '$class'})):putF(Target_N66765, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             TransformInfoEntityInterface = 'TransformInfoEntityBuilder':getInstance(),
-            PageObjectConfigInterface = (fun(Target_N66890) -> (get({Target_N66890, '$class'})):getObjectConfigInterface(Target_N66890) end)((get({This, '$class'})):getTransformInfoInterface(This)),
-            AllViewsToBeModifiedVector = (get({PageObjectConfigInterface, '$class'})):getGroupTransforms(PageObjectConfigInterface),
-            case (fun(Target_N66979) -> (get({Target_N66979, '$class'})):contains(Target_N66979, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            PageObjectConfigInterface = (fun(Target_N66890) -> (erlang:get({Target_N66890, '$class'})):getObjectConfigInterface(Target_N66890) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)),
+            AllViewsToBeModifiedVector = (erlang:get({PageObjectConfigInterface, '$class'})):getGroupTransforms(PageObjectConfigInterface),
+            case (fun(Target_N66979) -> (erlang:get({Target_N66979, '$class'})):contains(Target_N66979, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Views To Be Modified: ", (get({AllViewsToBeModifiedVector, '$class'})):size(AllViewsToBeModifiedVector)]), This, "get(transformInfoInterface)");
+                (fun(Target_N67038) -> (erlang:get({Target_N67038, '$class'})):putF(Target_N67038, allbinary_java:string_concat(["Views To Be Modified: ", (erlang:get({AllViewsToBeModifiedVector, '$class'})):size(AllViewsToBeModifiedVector)]), This, "get(transformInfoInterface)") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            Size = (get({AllViewsToBeModifiedVector, '$class'})):size(AllViewsToBeModifiedVector),
+            Size = (erlang:get({AllViewsToBeModifiedVector, '$class'})):size(AllViewsToBeModifiedVector),
             lists:foreach(fun(Index) ->
-                TransformInfoInterface = (get({AllViewsToBeModifiedVector, '$class'})):get(AllViewsToBeModifiedVector, Index),
-                ViewNameOfViewToBeModified = (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface),
-                case (fun(Target_N67262) -> (get({Target_N67262, '$class'})):contains(Target_N67262, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                TransformInfoInterface = (erlang:get({AllViewsToBeModifiedVector, '$class'})):get(AllViewsToBeModifiedVector, Index),
+                ViewNameOfViewToBeModified = (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface),
+                case (fun(Target_N67262) -> (erlang:get({Target_N67262, '$class'})):contains(Target_N67262, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (fun(Target_N67377) -> (get({Target_N67377, '$class'})):getName(Target_N67377) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " is modifying view: "),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), ViewNameOfViewToBeModified),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, "insert()");
+                    erlang:put({local, ?MODULE, 'N66644', stringBuffer}, 'StringMaker':new()),
+                    (fun(Target_N67360) -> (erlang:get({Target_N67360, '$class'})):append(Target_N67360, (fun(Target_N67377) -> (erlang:get({Target_N67377, '$class'})):getName(Target_N67377) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This))) end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                    (fun(Target_N67402) -> (erlang:get({Target_N67402, '$class'})):append(Target_N67402, " is modifying view: ") end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                    (fun(Target_N67429) -> (erlang:get({Target_N67429, '$class'})):append(Target_N67429, ViewNameOfViewToBeModified) end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                    (fun(Target_N67460) -> (erlang:get({Target_N67460, '$class'})):putF(Target_N67460, (fun(Target_N67480) -> (erlang:get({Target_N67480, '$class'})):toString(Target_N67480) end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})), This, "insert()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-                SpecifiedTransformInfoInterface = (get({TransformInfoEntityInterface, '$class'})):get(TransformInfoEntityInterface, ViewNameOfViewToBeModified, (get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface), (get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)),
-                case (fun(Target_N67648) -> (get({Target_N67648, '$class'})):contains(Target_N67648, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                HttpTransformInfoInterface = (erlang:get({This, '$class'})):getTransformInfoInterface(This),
+                SpecifiedTransformInfoInterface = (erlang:get({TransformInfoEntityInterface, '$class'})):get(TransformInfoEntityInterface, ViewNameOfViewToBeModified, (erlang:get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface), (erlang:get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)),
+                case (fun(Target_N67648) -> (erlang:get({Target_N67648, '$class'})):contains(Target_N67648, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (fun(Target_N67763) -> (get({Target_N67763, '$class'})):getName(Target_N67763) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " is adding data to view: "),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), ViewNameOfViewToBeModified),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, "insert()");
+                    erlang:put({local, ?MODULE, 'N66644', stringBuffer}, 'StringMaker':new()),
+                    (fun(Target_N67746) -> (erlang:get({Target_N67746, '$class'})):append(Target_N67746, (fun(Target_N67763) -> (erlang:get({Target_N67763, '$class'})):getName(Target_N67763) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This))) end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                    (fun(Target_N67788) -> (erlang:get({Target_N67788, '$class'})):append(Target_N67788, " is adding data to view: ") end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                    (fun(Target_N67815) -> (erlang:get({Target_N67815, '$class'})):append(Target_N67815, ViewNameOfViewToBeModified) end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                    (fun(Target_N67846) -> (erlang:get({Target_N67846, '$class'})):putF(Target_N67846, (fun(Target_N67866) -> (erlang:get({Target_N67866, '$class'})):toString(Target_N67866) end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})), This, "insert()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                HashMap = (fun(Target_N67906) -> (get({Target_N67906, '$class'})):createHashMap(Target_N67906) end)('StdUtil':getInstance()),
-                Title = (fun(Target_N67957) -> (get({Target_N67957, '$class'})):substring(Target_N67957, (fun(Target_N67982) -> (get({Target_N67982, '$class'})):length(Target_N67982) end)((fun(Target_N67989) -> (get({Target_N67989, '$class'})):getStoreName(Target_N67989) end)((get({This, '$class'})):getTransformInfoInterface(This)))) end)((get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)),
-                case ((get({Title, '$class'})):compareTo(Title, "index") =:= 0) of
+                HashMap = (fun(Target_N67906) -> (erlang:get({Target_N67906, '$class'})):createHashMap(Target_N67906) end)('StdUtil':getInstance()),
+                Title = (fun(Target_N67957) -> (erlang:get({Target_N67957, '$class'})):substring(Target_N67957, (fun(Target_N67982) -> (erlang:get({Target_N67982, '$class'})):length(Target_N67982) end)((fun(Target_N67989) -> (erlang:get({Target_N67989, '$class'})):getStoreName(Target_N67989) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)))) end)((erlang:get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)),
+                case ((erlang:get({Title, '$class'})):compareTo(Title, "index") =:= 0) of
                     true ->
-                    (get({HashMap, '$class'})):put(HashMap, get({'TitleData':getInstance(), 'TEXT'}), allbinary_java:string_concat([(fun(Target_N68210) -> (get({Target_N68210, '$class'})):getStoreName(Target_N68210) end)((get({This, '$class'})):getTransformInfoInterface(This)), " - Home Page"]));
+                    (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'TitleData':getInstance(), 'TEXT'}), allbinary_java:string_concat([(fun(Target_N68210) -> (erlang:get({Target_N68210, '$class'})):getStoreName(Target_N68210) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)), " - Home Page"]));
                     false ->
-                    (get({HashMap, '$class'})):put(HashMap, get({'TitleData':getInstance(), 'TEXT'}), allbinary_java:string_concat([allbinary_java:string_concat([(fun(Target_N68119) -> (get({Target_N68119, '$class'})):getStoreName(Target_N68119) end)((get({This, '$class'})):getTransformInfoInterface(This)), " -"]), Title]))
+                    (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'TitleData':getInstance(), 'TEXT'}), allbinary_java:string_concat([allbinary_java:string_concat([(fun(Target_N68119) -> (erlang:get({Target_N68119, '$class'})):getStoreName(Target_N68119) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)), " -"]), Title]))
                 end,
                 PageValidation = 'PageValidation':new(HashMap),
-                case ((get({PageValidation, '$class'})):isValid(PageValidation) =:= false) of
+                case ((erlang:get({PageValidation, '$class'})):isValid(PageValidation) =:= false) of
                     true ->
-                    put({local, isValid}, false);
+                    erlang:put({local, ?MODULE, 'N66644', isValid}, false);
                     false -> ok
                 end,
-                case (get({local, isValid}) =:= true) of
+                case (erlang:get({local, ?MODULE, 'N66644', isValid}) =:= true) of
                     true ->
                     Document = 'DomDocumentHelper':create(),
-                    (get({Document, '$class'})):appendChild(Document, (get({PageValidation, '$class'})):toXmlNode(PageValidation, Document)),
+                    (erlang:get({Document, '$class'})):appendChild(Document, (erlang:get({PageValidation, '$class'})):toXmlNode(PageValidation, Document)),
                     DocumentString = 'XmlDocumentHelper':toString(Document),
-                    case (fun(Target_N68562) -> (get({Target_N68562, '$class'})):contains(Target_N68562, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    case (fun(Target_N68562) -> (erlang:get({Target_N68562, '$class'})):contains(Target_N68562, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        put({local, stringBuffer}, 'StringMaker':new()),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), ViewNameOfViewToBeModified),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " is changing data in "),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (fun(Target_N68735) -> (get({Target_N68735, '$class'})):toString(Target_N68735) end)((get({SpecifiedTransformInfoInterface, '$class'})):getDataFilePath(SpecifiedTransformInfoInterface))),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to the following data:\n"),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), DocumentString),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                        erlang:put({local, ?MODULE, 'N66644', stringBuffer}, 'StringMaker':new()),
+                        (fun(Target_N68660) -> (erlang:get({Target_N68660, '$class'})):append(Target_N68660, ViewNameOfViewToBeModified) end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                        (fun(Target_N68691) -> (erlang:get({Target_N68691, '$class'})):append(Target_N68691, " is changing data in ") end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                        (fun(Target_N68718) -> (erlang:get({Target_N68718, '$class'})):append(Target_N68718, (fun(Target_N68735) -> (erlang:get({Target_N68735, '$class'})):toString(Target_N68735) end)((erlang:get({SpecifiedTransformInfoInterface, '$class'})):getDataFilePath(SpecifiedTransformInfoInterface))) end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                        (fun(Target_N68765) -> (erlang:get({Target_N68765, '$class'})):append(Target_N68765, " to the following data:\n") end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                        (fun(Target_N68792) -> (erlang:get({Target_N68792, '$class'})):append(Target_N68792, DocumentString) end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})),
+                        (fun(Target_N68823) -> (erlang:get({Target_N68823, '$class'})):putF(Target_N68823, (fun(Target_N68843) -> (erlang:get({Target_N68843, '$class'})):toString(Target_N68843) end)(erlang:get({local, ?MODULE, 'N66644', stringBuffer})), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                         false -> ok
                     end,
-                    (fun(Target_N68890) -> (get({Target_N68890, '$class'})):write(Target_N68890, SpecifiedTransformInfoInterface, DocumentString) end)('CustomizerUtil':getInstance());
+                    (fun(Target_N68890) -> (erlang:get({Target_N68890, '$class'})):write(Target_N68890, SpecifiedTransformInfoInterface, DocumentString) end)('CustomizerUtil':getInstance());
                     false -> ok
                 end
             end, lists:seq(0, Size - 1)),
-            throw({'$return', get({local, isValid})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N66644', isValid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N69034) -> (get({Target_N69034, '$class'})):contains(Target_N69034, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69034) -> (erlang:get({Target_N69034, '$class'})):contains(Target_N69034, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N69093) -> (erlang:get({Target_N69093, '$class'})):put(Target_N69093, "Failed to validate", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -156,36 +156,36 @@ validationInfo(This) ->
         try
             StringBuffer = 'StringMaker':new(),
             TransformInfoEntityInterface = 'TransformInfoEntityBuilder':getInstance(),
-            ObjectConfig = (fun(Target_N69326) -> (get({Target_N69326, '$class'})):getObjectConfigInterface(Target_N69326) end)((get({This, '$class'})):getTransformInfoInterface(This)),
-            HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-            AllViewsToBeModifiedVector = (get({ObjectConfig, '$class'})):getGroupTransforms(ObjectConfig),
-            Size = (get({AllViewsToBeModifiedVector, '$class'})):size(AllViewsToBeModifiedVector),
+            ObjectConfig = (fun(Target_N69326) -> (erlang:get({Target_N69326, '$class'})):getObjectConfigInterface(Target_N69326) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)),
+            HttpTransformInfoInterface = (erlang:get({This, '$class'})):getTransformInfoInterface(This),
+            AllViewsToBeModifiedVector = (erlang:get({ObjectConfig, '$class'})):getGroupTransforms(ObjectConfig),
+            Size = (erlang:get({AllViewsToBeModifiedVector, '$class'})):size(AllViewsToBeModifiedVector),
             lists:foreach(fun(Index) ->
-                TransformInfoInterface = (get({AllViewsToBeModifiedVector, '$class'})):get(AllViewsToBeModifiedVector, Index),
-                ViewNameOfViewToBeModified = (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface),
-                SpecifiedTransformInfoInterface = (get({TransformInfoEntityInterface, '$class'})):get(TransformInfoEntityInterface, ViewNameOfViewToBeModified, (get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface), (get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)),
-                HashMap = (fun(Target_N69714) -> (get({Target_N69714, '$class'})):createHashMap(Target_N69714) end)('StdUtil':getInstance()),
-                Title = (fun(Target_N69765) -> (get({Target_N69765, '$class'})):substring(Target_N69765, (fun(Target_N69790) -> (get({Target_N69790, '$class'})):length(Target_N69790) end)((fun(Target_N69797) -> (get({Target_N69797, '$class'})):getStoreName(Target_N69797) end)((get({This, '$class'})):getTransformInfoInterface(This)))) end)((get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)),
-                case ((get({Title, '$class'})):compareTo(Title, "index") =:= 0) of
+                TransformInfoInterface = (erlang:get({AllViewsToBeModifiedVector, '$class'})):get(AllViewsToBeModifiedVector, Index),
+                ViewNameOfViewToBeModified = (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface),
+                SpecifiedTransformInfoInterface = (erlang:get({TransformInfoEntityInterface, '$class'})):get(TransformInfoEntityInterface, ViewNameOfViewToBeModified, (erlang:get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface), (erlang:get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)),
+                HashMap = (fun(Target_N69714) -> (erlang:get({Target_N69714, '$class'})):createHashMap(Target_N69714) end)('StdUtil':getInstance()),
+                Title = (fun(Target_N69765) -> (erlang:get({Target_N69765, '$class'})):substring(Target_N69765, (fun(Target_N69790) -> (erlang:get({Target_N69790, '$class'})):length(Target_N69790) end)((fun(Target_N69797) -> (erlang:get({Target_N69797, '$class'})):getStoreName(Target_N69797) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)))) end)((erlang:get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)),
+                case ((erlang:get({Title, '$class'})):compareTo(Title, "index") =:= 0) of
                     true ->
-                    (get({HashMap, '$class'})):put(HashMap, get({'TitleData':getInstance(), 'TEXT'}), allbinary_java:string_concat([(fun(Target_N70018) -> (get({Target_N70018, '$class'})):getStoreName(Target_N70018) end)((get({This, '$class'})):getTransformInfoInterface(This)), " - Home Page"]));
+                    (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'TitleData':getInstance(), 'TEXT'}), allbinary_java:string_concat([(fun(Target_N70018) -> (erlang:get({Target_N70018, '$class'})):getStoreName(Target_N70018) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)), " - Home Page"]));
                     false ->
-                    (get({HashMap, '$class'})):put(HashMap, get({'TitleData':getInstance(), 'TEXT'}), allbinary_java:string_concat([allbinary_java:string_concat([(fun(Target_N69927) -> (get({Target_N69927, '$class'})):getStoreName(Target_N69927) end)((get({This, '$class'})):getTransformInfoInterface(This)), " -"]), Title]))
+                    (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'TitleData':getInstance(), 'TEXT'}), allbinary_java:string_concat([allbinary_java:string_concat([(fun(Target_N69927) -> (erlang:get({Target_N69927, '$class'})):getStoreName(Target_N69927) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)), " -"]), Title]))
                 end,
                 PageValidation = 'PageValidation':new(HashMap),
-                case ((get({PageValidation, '$class'})):isValid(PageValidation) =:= false) of
+                case ((erlang:get({PageValidation, '$class'})):isValid(PageValidation) =:= false) of
                     true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat(["TransformInfo Name for PageValidation:", (get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)])),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat(["PageValidation:", HashMap])),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat(["PageValidation Info:", (get({PageValidation, '$class'})):validationInfo(PageValidation)]));
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat(["TransformInfo Name for PageValidation:", (erlang:get({SpecifiedTransformInfoInterface, '$class'})):getName(SpecifiedTransformInfoInterface)])),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat(["PageValidation:", HashMap])),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat(["PageValidation Info:", (erlang:get({PageValidation, '$class'})):validationInfo(PageValidation)]));
                     false -> ok
                 end
             end, lists:seq(0, Size - 1)),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N70383) -> (get({Target_N70383, '$class'})):contains(Target_N70383, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70383) -> (erlang:get({Target_N70383, '$class'})):contains(Target_N70383, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N70442) -> (erlang:get({Target_N70442, '$class'})):put(Target_N70442, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "An auto generated page name was invalid."})

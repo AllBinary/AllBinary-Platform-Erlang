@@ -34,51 +34,51 @@ init_fields(This) ->
 new(Keywords, SearchParams, XslFile, ContentType) when (is_list(Keywords) orelse Keywords =:= undefined), (is_list(XslFile) orelse XslFile =:= undefined), (is_list(ContentType) orelse ContentType =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Keywords, SearchParams, XslFile, ContentType),
     This.
 
 '$init'(This, Keywords, SearchParams, XslFile, ContentType) when (is_list(Keywords) orelse Keywords =:= undefined), (is_list(XslFile) orelse XslFile =:= undefined), (is_list(ContentType) orelse ContentType =:= undefined) ->
     init_fields(This),
-        put({This, keywords}, Keywords),
-        put({This, searchParams}, SearchParams),
-        put({This, xslFile}, XslFile),
-        put({This, pageName}, get({This, pageName})),
-        put({This, contentType}, ContentType).
+        erlang:put({This, keywords}, Keywords),
+        erlang:put({This, searchParams}, SearchParams),
+        erlang:put({This, xslFile}, XslFile),
+        erlang:put({This, pageName}, erlang:get({This, pageName})),
+        erlang:put({This, contentType}, ContentType).
 
 setKeywords(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, keywords}, Value).
+        erlang:put({This, keywords}, Value).
 
 setParams(This, SearchParams) ->
-        put({This, searchParams}, SearchParams).
+        erlang:put({This, searchParams}, SearchParams).
 
 setXslFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, xslFile}, Value).
+        erlang:put({This, xslFile}, Value).
 
 setFileBaseName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, pageName}, Value).
+        erlang:put({This, pageName}, Value).
 
 setContentType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, contentType}, Value).
+        erlang:put({This, contentType}, Value).
 
 getKeywords(This) ->
-        get({This, keywords}).
+        erlang:get({This, keywords}).
 
 getParams(This) ->
-        get({This, searchParams}).
+        erlang:get({This, searchParams}).
 
 % throws Exception
 getXslFile(This) ->
-        Path = allbinary_java:string_concat([('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), get({This, xslFile})]),
+        Path = allbinary_java:string_concat([('URLGLOBALS':getMainPath() + erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), erlang:get({This, xslFile})]),
         Path.
 
 getFileBaseName(This) ->
-        get({This, pageName}).
+        erlang:get({This, pageName}).
 
 getContentType(This) ->
-        get({This, contentType}).
+        erlang:get({This, contentType}).
 
 % throws Exception
 getFileBaseNameNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'FILENAME')), (get({This, '$class'})):getFileBaseName(This)).
+        'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('SearchData', 'FILENAME')), (erlang:get({This, '$class'})):getFileBaseName(This)).
 

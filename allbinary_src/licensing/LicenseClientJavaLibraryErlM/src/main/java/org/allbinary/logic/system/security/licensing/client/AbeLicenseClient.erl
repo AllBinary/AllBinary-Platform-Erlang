@@ -27,16 +27,16 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'MINSERVERS'}, 3),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, 'MINSERVERS'}, 3),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,34 +48,34 @@ new() ->
 get(This, AbeClientInformation) ->
         try
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'GET'})),
+            (fun(Target_N66059) -> (erlang:get({Target_N66059, '$class'})):putF(Target_N66059, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
             XmlRpcAbeLicenseClient = 'XmlRpcAbeLicenseRetrievalClient':new(AbeClientInformation),
-            AbeLicenseInterface = (get({XmlRpcAbeLicenseClient, '$class'})):get(XmlRpcAbeLicenseClient, undefined),
-            LicenseId = (get({AbeLicenseInterface, '$class'})):getLicenseId(AbeLicenseInterface),
-            Servers = (get({AbeLicenseInterface, '$class'})):getServers(AbeLicenseInterface),
-            put({local, isNewLicenseId}, false),
-            put({local, isBetterServerList}, false),
+            AbeLicenseInterface = (erlang:get({XmlRpcAbeLicenseClient, '$class'})):get(XmlRpcAbeLicenseClient, undefined),
+            LicenseId = (erlang:get({AbeLicenseInterface, '$class'})):getLicenseId(AbeLicenseInterface),
+            Servers = (erlang:get({AbeLicenseInterface, '$class'})):getServers(AbeLicenseInterface),
+            erlang:put({local, ?MODULE, 'N66040', isNewLicenseId}, false),
+            erlang:put({local, ?MODULE, 'N66040', isBetterServerList}, false),
             StringValidationUtil = 'StringValidationUtil':getInstance(),
-            case ((get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({AbeClientInformation, '$class'})):getLicenseId(AbeClientInformation)) andalso (not (get({AbeClientInformation, '$class'})):isSameId(AbeClientInformation, LicenseId))) of
+            case ((erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (erlang:get({AbeClientInformation, '$class'})):getLicenseId(AbeClientInformation)) andalso (not (erlang:get({AbeClientInformation, '$class'})):isSameId(AbeClientInformation, LicenseId))) of
                 true ->
-                put({local, isNewLicenseId}, true);
+                erlang:put({local, ?MODULE, 'N66040', isNewLicenseId}, true);
                 false -> ok
             end,
-            case (((get({Servers, '$class'})):size(Servers) >= get({This, 'MINSERVERS'})) andalso (get({AbeClientInformation, '$class'})):isLargerOrDifferentServerList(AbeClientInformation, Servers)) of
+            case (((erlang:get({Servers, '$class'})):size(Servers) >= erlang:get({This, 'MINSERVERS'})) andalso (erlang:get({AbeClientInformation, '$class'})):isLargerOrDifferentServerList(AbeClientInformation, Servers)) of
                 true ->
-                put({local, isBetterServerList}, true);
+                erlang:put({local, ?MODULE, 'N66040', isBetterServerList}, true);
                 false -> ok
             end,
-            case (get({local, isBetterServerList}) orelse get({local, isNewLicenseId})) of
+            case (erlang:get({local, ?MODULE, 'N66040', isBetterServerList}) orelse erlang:get({local, ?MODULE, 'N66040', isNewLicenseId})) of
                 true ->
-                InitInfo = (fun(Target_N66711) -> (get({Target_N66711, '$class'})):read(Target_N66711) end)('LicenseInitInfoUtil':getInstance()),
-                (get({InitInfo, '$class'})):setLicenseId(InitInfo, LicenseId),
-                (get({InitInfo, '$class'})):setServerList(InitInfo, Servers),
-                (fun(Target_N66816) -> (get({Target_N66816, '$class'})):write(Target_N66816, InitInfo) end)('LicenseInitInfoUtil':getInstance()),
-                (get({AbeClientInformation, '$class'})):init(AbeClientInformation);
+                InitInfo = (fun(Target_N66711) -> (erlang:get({Target_N66711, '$class'})):read(Target_N66711) end)('LicenseInitInfoUtil':getInstance()),
+                (erlang:get({InitInfo, '$class'})):setLicenseId(InitInfo, LicenseId),
+                (erlang:get({InitInfo, '$class'})):setServerList(InitInfo, Servers),
+                (fun(Target_N66816) -> (erlang:get({Target_N66816, '$class'})):write(Target_N66816, InitInfo) end)('LicenseInitInfoUtil':getInstance()),
+                (erlang:get({AbeClientInformation, '$class'})):init(AbeClientInformation);
                 false -> ok
             end,
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'GET'})),
+            (fun(Target_N66878) -> (erlang:get({Target_N66878, '$class'})):putF(Target_N66878, erlang:get({erlang:get({This, commonStrings}), 'END'}), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
             throw({'$return', AbeLicenseInterface})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)

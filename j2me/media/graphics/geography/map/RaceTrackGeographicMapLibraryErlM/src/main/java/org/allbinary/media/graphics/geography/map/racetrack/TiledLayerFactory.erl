@@ -24,7 +24,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -33,10 +33,10 @@ new() ->
 
 
 getInstance(This, RaceTrackData) ->
-        MapArray = (get({RaceTrackData, '$class'})):getMapArray(RaceTrackData),
-        'TiledLayer':new(array:size(array:get(0, MapArray)), array:size(MapArray), (get({RaceTrackData, '$class'})):getTileSetImage(RaceTrackData), (get({RaceTrackData, '$class'})):getCellWidth(RaceTrackData), (get({RaceTrackData, '$class'})):getCellHeight(RaceTrackData)).
+        MapArray = (erlang:get({RaceTrackData, '$class'})):getMapArray(RaceTrackData),
+        'TiledLayer':new(array:size(array:get(0, MapArray)), array:size(MapArray), (erlang:get({RaceTrackData, '$class'})):getTileSetImage(RaceTrackData), (erlang:get({RaceTrackData, '$class'})):getCellWidth(RaceTrackData), (erlang:get({RaceTrackData, '$class'})):getCellHeight(RaceTrackData)).
 
 getMiniInstance(This, RaceTrackData) ->
-        MapArray = (get({RaceTrackData, '$class'})):getMapArray(RaceTrackData),
-        'TiledLayer':new(array:size(array:get(0, MapArray)), array:size(MapArray), (get({RaceTrackData, '$class'})):getMiniTileSetImage(RaceTrackData), (get({RaceTrackData, '$class'})):getMiniCellWidth(RaceTrackData), (get({RaceTrackData, '$class'})):getMiniCellHeight(RaceTrackData)).
+        MapArray = (erlang:get({RaceTrackData, '$class'})):getMapArray(RaceTrackData),
+        'TiledLayer':new(array:size(array:get(0, MapArray)), array:size(MapArray), (erlang:get({RaceTrackData, '$class'})):getMiniTileSetImage(RaceTrackData), (erlang:get({RaceTrackData, '$class'})):getMiniCellWidth(RaceTrackData), (erlang:get({RaceTrackData, '$class'})):getMiniCellHeight(RaceTrackData)).
 

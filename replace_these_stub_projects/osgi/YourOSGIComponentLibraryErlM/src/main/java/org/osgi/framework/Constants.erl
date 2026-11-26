@@ -8,7 +8,7 @@
 % Java interface
 
 static_init() ->
-    put({?MODULE, 'BUNDLE_SYMBOLICNAME'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({?MODULE, 'BUNDLE_SYMBOLICNAME'}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 

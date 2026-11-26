@@ -32,18 +32,18 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'AllBinaryOrientationSensor':'$init'(This),
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        (fun(Target_N65671) -> (erlang:get({Target_N65671, '$class'})):putF(Target_N65671, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})).
 
 % throws Exception
 getOrientation(This) ->
-        get(allbinary_java:static_key('Orientation', 'NONE')).
+        erlang:get(allbinary_java:static_key('Orientation', 'NONE')).
 
 onSensorChange(This) ->
         ok.

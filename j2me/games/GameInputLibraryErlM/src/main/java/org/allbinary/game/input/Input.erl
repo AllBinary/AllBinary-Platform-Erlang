@@ -21,39 +21,39 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, id, 0),
-    put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, name}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(Id, Name) when is_integer(Id), (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Name),
     This.
 
 '$init'(This, Id, Name) when is_integer(Id), (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):setId(This, Id),
-        (get({This, '$class'})):setName(This, Name).
+        (erlang:get({This, '$class'})):setId(This, Id),
+        (erlang:get({This, '$class'})):setName(This, Name).
 
 getId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 
 setId(This, Key) when is_integer(Key) ->
-        put({This, id}, Key).
+        erlang:put({This, id}, Key).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 setName(This, KeyName) when (is_list(KeyName) orelse KeyName =:= undefined) ->
-        put({This, name}, KeyName).
+        erlang:put({This, name}, KeyName).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Name: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Id: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getId(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Name: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getName(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Id: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getId(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -26,10 +26,10 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, upgradeCost}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, downGradeCost}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, 'UPGRADE'}, "Up: $"),
-    put({This, 'DOWNGRADE'}, "Down: $-"),
+    erlang:put({This, upgradeCost}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, downGradeCost}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, 'UPGRADE'}, "Up: $"),
+    erlang:put({This, 'DOWNGRADE'}, "Down: $-"),
     allbinary_java:init_field(This, upgradableRTSLayerHudPaintable, undefined),
     ok.
 
@@ -37,46 +37,46 @@ init_fields(This) ->
 new(UpgradableRTSLayerHudPaintable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UpgradableRTSLayerHudPaintable),
     This.
 
 '$init'(This, UpgradableRTSLayerHudPaintable) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, upgradableRTSLayerHudPaintable}, UpgradableRTSLayerHudPaintable).
+        erlang:put({This, upgradableRTSLayerHudPaintable}, UpgradableRTSLayerHudPaintable).
 
 update(This, RtsLayer) ->
-        case (get({RtsLayer, '$class'})):isUpgradeable(RtsLayer) of
+        case (erlang:get({RtsLayer, '$class'})):isUpgradeable(RtsLayer) of
             true ->
-            (get({This, '$class'})):setUpgradeCost(This, (fun(Target_N66093) -> (get({Target_N66093, '$class'})):toString(Target_N66093) end)((fun(Target_N66100) -> (get({Target_N66100, '$class'})):appendint(Target_N66100, trunc((get({RtsLayer, '$class'})):getUpgradeCost(RtsLayer))) end)((fun(Target_N66107) -> (get({Target_N66107, '$class'})):append(Target_N66107, get({This, 'UPGRADE'})) end)('StringMaker':new()))));
+            (erlang:get({This, '$class'})):setUpgradeCost(This, (fun(Target_N66093) -> (erlang:get({Target_N66093, '$class'})):toString(Target_N66093) end)((fun(Target_N66100) -> (erlang:get({Target_N66100, '$class'})):appendint(Target_N66100, trunc((erlang:get({RtsLayer, '$class'})):getUpgradeCost(RtsLayer))) end)((fun(Target_N66107) -> (erlang:get({Target_N66107, '$class'})):append(Target_N66107, erlang:get({This, 'UPGRADE'})) end)('StringMaker':new()))));
             false ->
-            (get({This, '$class'})):setUpgradeCost(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
+            (erlang:get({This, '$class'})):setUpgradeCost(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
         end,
-        case (get({RtsLayer, '$class'})):isDowngradeable(RtsLayer) of
+        case (erlang:get({RtsLayer, '$class'})):isDowngradeable(RtsLayer) of
             true ->
-            (get({This, '$class'})):setDownGradeCost(This, (fun(Target_N66256) -> (get({Target_N66256, '$class'})):toString(Target_N66256) end)((fun(Target_N66263) -> (get({Target_N66263, '$class'})):appendint(Target_N66263, trunc((get({RtsLayer, '$class'})):getDowngradeCost(RtsLayer))) end)((fun(Target_N66270) -> (get({Target_N66270, '$class'})):append(Target_N66270, get({This, 'DOWNGRADE'})) end)('StringMaker':new()))));
+            (erlang:get({This, '$class'})):setDownGradeCost(This, (fun(Target_N66256) -> (erlang:get({Target_N66256, '$class'})):toString(Target_N66256) end)((fun(Target_N66263) -> (erlang:get({Target_N66263, '$class'})):appendint(Target_N66263, trunc((erlang:get({RtsLayer, '$class'})):getDowngradeCost(RtsLayer))) end)((fun(Target_N66270) -> (erlang:get({Target_N66270, '$class'})):append(Target_N66270, erlang:get({This, 'DOWNGRADE'})) end)('StringMaker':new()))));
             false ->
-            (get({This, '$class'})):setDownGradeCost(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
+            (erlang:get({This, '$class'})):setDownGradeCost(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
         end.
 
 paint(This, Graphics) ->
-        (get({Graphics, '$class'})):drawString(Graphics, (get({This, '$class'})):getDownGradeCost(This), get({get({This, upgradableRTSLayerHudPaintable}), textX}), get({get({This, upgradableRTSLayerHudPaintable}), costY1}), 0),
-        (get({Graphics, '$class'})):drawString(Graphics, (get({This, '$class'})):getUpgradeCost(This), get({get({This, upgradableRTSLayerHudPaintable}), textX}), get({get({This, upgradableRTSLayerHudPaintable}), costY}), 0).
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, (erlang:get({This, '$class'})):getDownGradeCost(This), erlang:get({erlang:get({This, upgradableRTSLayerHudPaintable}), textX}), erlang:get({erlang:get({This, upgradableRTSLayerHudPaintable}), costY1}), 0),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, (erlang:get({This, '$class'})):getUpgradeCost(This), erlang:get({erlang:get({This, upgradableRTSLayerHudPaintable}), textX}), erlang:get({erlang:get({This, upgradableRTSLayerHudPaintable}), costY}), 0).
 
 setUpgradeCost(This, UpgradeCost) when (is_list(UpgradeCost) orelse UpgradeCost =:= undefined) ->
-        put({This, upgradeCost}, UpgradeCost);
+        erlang:put({This, upgradeCost}, UpgradeCost);
 setUpgradeCost(This, Argument1) ->
     'Paintable':setUpgradeCost(This, Argument1).
 
 getUpgradeCost(This) ->
-        get({This, upgradeCost}).
+        erlang:get({This, upgradeCost}).
 
 setDownGradeCost(This, DownGradeCost) when (is_list(DownGradeCost) orelse DownGradeCost =:= undefined) ->
-        put({This, downGradeCost}, DownGradeCost);
+        erlang:put({This, downGradeCost}, DownGradeCost);
 setDownGradeCost(This, Argument1) ->
     'Paintable':setDownGradeCost(This, Argument1).
 
 getDownGradeCost(This) ->
-        get({This, downGradeCost}).
+        erlang:get({This, downGradeCost}).
 

@@ -24,11 +24,11 @@
     apply('HtmlTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'END'}, ">"),
-    put({This, 'START'}, "<td "),
-    put({This, 'ENDTAG'}, "</td>"),
-    put({This, 'HEIGHT'}, "height"),
-    put({This, 'WIDTH'}, "width"),
+    erlang:put({This, 'END'}, ">"),
+    erlang:put({This, 'START'}, "<td "),
+    erlang:put({This, 'ENDTAG'}, "</td>"),
+    erlang:put({This, 'HEIGHT'}, "height"),
+    erlang:put({This, 'WIDTH'}, "width"),
     allbinary_java:init_field(This, height, undefined),
     allbinary_java:init_field(This, width, undefined),
     allbinary_java:init_field(This, before, undefined),
@@ -40,48 +40,48 @@ init_fields(This) ->
 new(Before, Width, Height, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Width) orelse Width =:= undefined), (is_list(Height) orelse Height =:= undefined), (is_list(After) orelse After =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Before, Width, Height, After),
     This.
 
 '$init'(This, Before, Width, Height, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Width) orelse Width =:= undefined), (is_list(Height) orelse Height =:= undefined), (is_list(After) orelse After =:= undefined) ->
     'HtmlTag':'$init'(This),
     init_fields(This),
-        put({This, before}, allbinary_java:to_string(Before)),
-        put({This, 'after'}, allbinary_java:to_string(After)),
-        put({This, height}, allbinary_java:to_string(Height)),
-        put({This, width}, allbinary_java:to_string(Width)),
-        (get({This, '$class'})):addAttribute(This, get({This, 'HEIGHT'}), get({This, height})),
-        (get({This, '$class'})):addAttribute(This, get({This, 'WIDTH'}), get({This, width})).
+        erlang:put({This, before}, allbinary_java:to_string(Before)),
+        erlang:put({This, 'after'}, allbinary_java:to_string(After)),
+        erlang:put({This, height}, allbinary_java:to_string(Height)),
+        erlang:put({This, width}, allbinary_java:to_string(Width)),
+        (erlang:get({This, '$class'})):addAttribute(This, erlang:get({This, 'HEIGHT'}), erlang:get({This, height})),
+        (erlang:get({This, '$class'})):addAttribute(This, erlang:get({This, 'WIDTH'}), erlang:get({This, width})).
 
 addText(This, Body) when (is_list(Body) orelse Body =:= undefined) ->
-        put({This, body}, Body);
+        erlang:put({This, body}, Body);
 addText(This, Argument1) ->
     'HtmlTag':addText(This, Argument1).
 
 toString(This) ->
         StringUtil = 'StringUtil':getInstance(),
-        put({local, result}, get({StringUtil, 'EMPTY_STRING'})),
-        AttributeKeys = (fun(Target_N66543) -> (get({Target_N66543, '$class'})):toArray(Target_N66543) end)((get({get({This, otherAttributes}), '$class'})):keySet(get({This, otherAttributes}))),
+        erlang:put({local, ?MODULE, 'N66431', result}, erlang:get({StringUtil, 'EMPTY_STRING'})),
+        AttributeKeys = (fun(Target_N66543) -> (erlang:get({Target_N66543, '$class'})):toArray(Target_N66543) end)((fun(Target_N66550) -> (erlang:get({Target_N66550, '$class'})):keySet(Target_N66550) end)(erlang:get({This, otherAttributes}))),
         AttributeSize = array:size(AttributeKeys),
-        put({local, result}, get({This, before})),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'START'})])),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), " "])),
+        erlang:put({local, ?MODULE, 'N66431', result}, erlang:get({This, before})),
+        erlang:put({local, ?MODULE, 'N66431', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66431', result}), erlang:get({This, 'START'})])),
+        erlang:put({local, ?MODULE, 'N66431', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66431', result}), " "])),
         lists:foreach(fun(I) ->
             Key = array:get(I, AttributeKeys),
-            Value = (get({get({This, otherAttributes}), '$class'})):get(get({This, otherAttributes}), Key),
-            case ((Value =/= undefined) andalso ((get({Value, '$class'})):compareTo(Value, get({StringUtil, 'EMPTY_STRING'})) =/= 0)) of
+            Value = (fun(Target_N66788) -> (erlang:get({Target_N66788, '$class'})):get(Target_N66788, Key) end)(erlang:get({This, otherAttributes})),
+            case ((Value =/= undefined) andalso ((erlang:get({Value, '$class'})):compareTo(Value, erlang:get({StringUtil, 'EMPTY_STRING'})) =/= 0)) of
                 true ->
-                put({local, result}, allbinary_java:string_concat([get({local, result}), Key])),
-                put({local, result}, allbinary_java:string_concat([get({local, result}), "=\""])),
-                put({local, result}, allbinary_java:string_concat([get({local, result}), Value])),
-                put({local, result}, allbinary_java:string_concat([get({local, result}), "\" "]));
+                erlang:put({local, ?MODULE, 'N66431', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66431', result}), Key])),
+                erlang:put({local, ?MODULE, 'N66431', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66431', result}), "=\""])),
+                erlang:put({local, ?MODULE, 'N66431', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66431', result}), Value])),
+                erlang:put({local, ?MODULE, 'N66431', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66431', result}), "\" "]));
                 false -> ok
             end
         end, lists:seq(0, AttributeSize - 1)),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'END'})])),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, body})])),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'ENDTAG'})])),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'after'})])),
-        get({local, result}).
+        erlang:put({local, ?MODULE, 'N66431', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66431', result}), erlang:get({This, 'END'})])),
+        erlang:put({local, ?MODULE, 'N66431', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66431', result}), erlang:get({This, body})])),
+        erlang:put({local, ?MODULE, 'N66431', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66431', result}), erlang:get({This, 'ENDTAG'})])),
+        erlang:put({local, ?MODULE, 'N66431', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66431', result}), erlang:get({This, 'after'})])),
+        erlang:get({local, ?MODULE, 'N66431', result}).
 

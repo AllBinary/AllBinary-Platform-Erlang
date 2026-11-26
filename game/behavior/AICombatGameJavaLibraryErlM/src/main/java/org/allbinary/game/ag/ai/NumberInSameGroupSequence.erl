@@ -39,22 +39,22 @@ getInstance() ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO'}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 100)),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ONE'}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 101)),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_TWO'}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 102)),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_THREE'}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 103)),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR'}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 104)),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE'}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 105)),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SIX'}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 106)),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN'}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 107)),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT'}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 108)),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_NINE'}, (get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 109)),
-        put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE'}, array:from_list([get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO'}), get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ONE'}), get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_THREE'}), get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR'}), get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE'}), get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SIX'}), get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN'}), get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT'}), get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_NINE'})])).
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO'}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 100)),
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ONE'}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 101)),
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_TWO'}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 102)),
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_THREE'}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 103)),
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR'}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 104)),
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE'}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 105)),
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SIX'}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 106)),
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN'}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 107)),
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT'}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 108)),
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_NINE'}, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 109)),
+        erlang:put({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE'}, array:from_list([erlang:get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO'}), erlang:get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_ONE'}), erlang:get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_THREE'}), erlang:get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR'}), erlang:get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE'}), erlang:get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SIX'}), erlang:get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN'}), erlang:get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT'}), erlang:get({This, 'NUMBER_ON_SAME_TEAM_SEQUENCE_NINE'})])).
 

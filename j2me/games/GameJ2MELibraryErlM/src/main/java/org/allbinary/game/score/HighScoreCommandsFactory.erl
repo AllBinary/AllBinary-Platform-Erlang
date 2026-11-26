@@ -23,7 +23,7 @@
     apply('HighScoreCommandsBaseFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'HighScoreCommandsFactory':new()),
+    erlang:put({?MODULE, instance}, 'HighScoreCommandsFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -31,16 +31,16 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HighScoreCommandsFactory', instance)).
+        erlang:get(allbinary_java:static_key('HighScoreCommandsFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'HighScoreCommandsBaseFactory':'$init'(This, array:from_list([get({'HighScoreCommands':getInstance(), 'PERSONAL'}), get({'HighScoreCommands':getInstance(), 'WORLD'})])),
+        'HighScoreCommandsBaseFactory':'$init'(This, array:from_list([erlang:get({'HighScoreCommands':getInstance(), 'PERSONAL'}), erlang:get({'HighScoreCommands':getInstance(), 'WORLD'})])),
         init_fields(This).
 

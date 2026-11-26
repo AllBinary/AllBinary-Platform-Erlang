@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TimeStampUtil':new()),
+    erlang:put({?MODULE, instance}, 'TimeStampUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -28,12 +28,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TimeStampUtil', instance)).
+        erlang:get(allbinary_java:static_key('TimeStampUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,5 +44,5 @@ new() ->
 getAsString(This) ->
         SimpleDataFormat = 'DateTimeFormat':getFormat("yyyy-MM-dd HH:mm:ss.SSS"),
         Date = 'Date':new(),
-        (get({SimpleDataFormat, '$class'})):format(SimpleDataFormat, Date).
+        (erlang:get({SimpleDataFormat, '$class'})):format(SimpleDataFormat, Date).
 

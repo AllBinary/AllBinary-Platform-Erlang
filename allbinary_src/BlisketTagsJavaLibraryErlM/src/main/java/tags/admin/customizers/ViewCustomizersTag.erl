@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,12 +44,12 @@ new() ->
 doStartTag(This) ->
         try
         try
-            (get({This, '$class'})):setName(This, "Add Validation Customizers View"),
-            (get({This, '$class'})):setObjectFile(This, "views.admin.customizers.CustomizersValidationView"),
+            (erlang:get({This, '$class'})):setName(This, "Add Validation Customizers View"),
+            (erlang:get({This, '$class'})):setObjectFile(This, "views.admin.customizers.CustomizersValidationView"),
             throw({'$return', 'StoreValidationTransformTag':doStartTag(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

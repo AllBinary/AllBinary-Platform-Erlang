@@ -30,7 +30,7 @@ init_fields(This) ->
 new(Source) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Source),
     This.
 
@@ -45,14 +45,14 @@ toString(This) ->
         'EventObject':toString(This).
 
 getCommand(This) ->
-        MyEventSource = (get({This, '$class'})):getSource(This),
-        (get({MyEventSource, '$class'})):getCommand(MyEventSource).
+        MyEventSource = (erlang:get({This, '$class'})):getSource(This),
+        (erlang:get({MyEventSource, '$class'})):getCommand(MyEventSource).
 
 getTreeNode(This) ->
-        MyEventSource = (get({This, '$class'})):getSource(This),
-        (get({MyEventSource, '$class'})):getTreeNode(MyEventSource).
+        MyEventSource = (erlang:get({This, '$class'})):getSource(This),
+        (erlang:get({MyEventSource, '$class'})):getTreeNode(MyEventSource).
 
 getAngle(This) ->
-        MyEventSource = (get({This, '$class'})):getSource(This),
-        (get({MyEventSource, '$class'})):getAngle(MyEventSource).
+        MyEventSource = (erlang:get({This, '$class'})):getSource(This),
+        (erlang:get({MyEventSource, '$class'})):getAngle(MyEventSource).
 

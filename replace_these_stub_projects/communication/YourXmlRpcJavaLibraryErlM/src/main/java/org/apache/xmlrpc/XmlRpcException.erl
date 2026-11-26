@@ -16,7 +16,7 @@ init_fields(This) ->
 new(Code, Message) when is_integer(Code), (is_list(Message) orelse Message =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Code, Message),
     This.
 

@@ -32,16 +32,16 @@ init_fields(This) ->
 new(SecuredNativeLibraryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SecuredNativeLibraryInterface),
     This.
 
 '$init'(This, SecuredNativeLibraryInterface) ->
-        'NativeLibraryHelperWrapper':'$init'(This, (get({SecuredNativeLibraryInterface, '$class'})):getLibraryName(SecuredNativeLibraryInterface)),
+        'NativeLibraryHelperWrapper':'$init'(This, (erlang:get({SecuredNativeLibraryInterface, '$class'})):getLibraryName(SecuredNativeLibraryInterface)),
         init_fields(This),
-        put({This, securedNativeLibraryInterface}, SecuredNativeLibraryInterface).
+        erlang:put({This, securedNativeLibraryInterface}, SecuredNativeLibraryInterface).
 
 % throws LicensingException
 unlock(This, AbeClientInformation) ->
-        (get({get({This, securedNativeLibraryInterface}), '$class'})):unlock(get({This, securedNativeLibraryInterface}), (fun(Target_N65876) -> (get({Target_N65876, '$class'})):getKey(Target_N65876, AbeClientInformation, (get({get({This, securedNativeLibraryInterface}), '$class'})):getName(get({This, securedNativeLibraryInterface}))) end)('AbKeys':getInstance())).
+        (fun(Target_N65856) -> (erlang:get({Target_N65856, '$class'})):unlock(Target_N65856, (fun(Target_N65876) -> (erlang:get({Target_N65876, '$class'})):getKey(Target_N65876, AbeClientInformation, (fun(Target_N65909) -> (erlang:get({Target_N65909, '$class'})):getName(Target_N65909) end)(erlang:get({This, securedNativeLibraryInterface}))) end)('AbKeys':getInstance())) end)(erlang:get({This, securedNativeLibraryInterface})).
 

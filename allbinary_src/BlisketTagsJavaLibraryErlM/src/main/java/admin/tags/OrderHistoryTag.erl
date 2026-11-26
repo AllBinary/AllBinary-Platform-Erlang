@@ -33,7 +33,7 @@
     apply('TableTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, status, undefined),
     ok.
 
@@ -41,18 +41,18 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'TableTag':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'OrderHistoryHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'OrderHistoryRequestHelperFactory':new()).
+        (erlang:get({This, '$class'})):setTagHelperFactory(This, 'OrderHistoryHelperFactory':new()),
+        (erlang:get({This, '$class'})):setTagRequestHelperFactory(This, 'OrderHistoryRequestHelperFactory':new()).
 
 setStatus(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, status}, Value);
+        erlang:put({This, status}, Value);
 setStatus(This, Argument1) ->
     'TableTag':setStatus(This, Argument1).
 
@@ -60,21 +60,21 @@ setStatus(This, Argument1) ->
 setOrderStatus(This) ->
         try
         try
-            Request = (get({get({This, pageContext}), '$class'})):getRequest(get({This, pageContext})),
-            AnyType = (fun(Target_N66269) -> (get({Target_N66269, '$class'})):getInstance(Target_N66269, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('OrderHistoryRequestHelperFactory':new()),
-            case (get({This, status}) =:= undefined) of
+            Request = (fun(Target_N66214) -> (erlang:get({Target_N66214, '$class'})):getRequest(Target_N66214) end)(erlang:get({This, pageContext})),
+            AnyType = (fun(Target_N66269) -> (erlang:get({Target_N66269, '$class'})):getInstance(Target_N66269, (erlang:get({This, '$class'})):getPropertiesHashMap(This), erlang:get({This, pageContext})) end)('OrderHistoryRequestHelperFactory':new()),
+            case (erlang:get({This, status}) =:= undefined) of
                 true ->
-                put({local, helperClass}, get({AnyType, '$class'})),
-                put({local, method}, 'Class':getMethod(get({local, helperClass}), "setOrderStatus", undefined)),
-                put({local, result}, (get({get({local, method}), '$class'})):invoke(get({local, method}), AnyType, undefined)),
-                throw({'$return', get({local, result})});
+                erlang:put({local, ?MODULE, 'N66184', helperClass}, erlang:get({AnyType, '$class'})),
+                erlang:put({local, ?MODULE, 'N66184', method}, 'Class':getMethod(erlang:get({local, ?MODULE, 'N66184', helperClass}), "setOrderStatus", undefined)),
+                erlang:put({local, ?MODULE, 'N66184', result}, (fun(Target_N66766) -> (erlang:get({Target_N66766, '$class'})):invoke(Target_N66766, AnyType, undefined) end)(erlang:get({local, ?MODULE, 'N66184', method}))),
+                throw({'$return', erlang:get({local, ?MODULE, 'N66184', result})});
                 false ->
-                put({local, helperClass}, get({AnyType, '$class'})),
-                MethodParams = array:from_list([get({get({This, status}), '$class'})]),
-                put({local, method}, 'Class':getMethod(get({local, helperClass}), "setOrderStatus", MethodParams)),
-                MethodArgs = array:from_list([get({This, status})]),
-                put({local, result}, (get({get({local, method}), '$class'})):invoke(get({local, method}), AnyType, MethodArgs)),
-                throw({'$return', get({local, result})})
+                erlang:put({local, ?MODULE, 'N66184', helperClass}, erlang:get({AnyType, '$class'})),
+                MethodParams = array:from_list([erlang:get({erlang:get({This, status}), '$class'})]),
+                erlang:put({local, ?MODULE, 'N66184', method}, 'Class':getMethod(erlang:get({local, ?MODULE, 'N66184', helperClass}), "setOrderStatus", MethodParams)),
+                MethodArgs = array:from_list([erlang:get({This, status})]),
+                erlang:put({local, ?MODULE, 'N66184', result}, (fun(Target_N66577) -> (erlang:get({Target_N66577, '$class'})):invoke(Target_N66577, AnyType, MethodArgs) end)(erlang:get({local, ?MODULE, 'N66184', method}))),
+                throw({'$return', erlang:get({local, ?MODULE, 'N66184', result})})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -85,14 +85,14 @@ setOrderStatus(This) ->
 doStartTag(This) ->
         try
         try
-            case (get({This, '$class'})):isEnabled(This) of
+            case (erlang:get({This, '$class'})):isEnabled(This) of
                 true ->
-                case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+                case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                     true ->
-                    (fun(Target_N67173) -> (get({Target_N67173, '$class'})):put(Target_N67173, get(allbinary_java:static_key('OrderHistoryData', 'STATUS')), get({This, status})) end)((get({This, '$class'})):getPropertiesHashMap(This)),
-                    case ((fun(Target_N67230) -> (get({Target_N67230, '$class'})):compareTo(Target_N67230, get(allbinary_java:static_key('OrderHistoryData', 'SETSTATUS'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    (fun(Target_N67173) -> (erlang:get({Target_N67173, '$class'})):put(Target_N67173, erlang:get(allbinary_java:static_key('OrderHistoryData', 'STATUS')), erlang:get({This, status})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This)),
+                    case ((fun(Target_N67230) -> (erlang:get({Target_N67230, '$class'})):compareTo(Target_N67230, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SETSTATUS'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
-                        (get({This, '$class'})):setOrderStatus(This);
+                        (erlang:get({This, '$class'})):setOrderStatus(This);
                         false ->
                         throw({'$return', 'TableTag':doStartTag(This)})
                     end;
@@ -100,10 +100,10 @@ doStartTag(This) ->
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -40,42 +40,42 @@ init_fields(This) ->
 new(AnimationInterface, LifeInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, LifeInterface, Location, Direction),
     This.
 
 '$init'(This, AnimationInterface, LifeInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
-        'BasicHud':'$init'(This, Location, Direction, 2, get({'BasicColorFactory':getInstance(), 'WHITE'})),
+        'BasicHud':'$init'(This, Location, Direction, 2, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
         init_fields(This),
-        put({This, lifeInterface}, LifeInterface),
-        Size = trunc((fun(Target_N66056) -> (get({Target_N66056, '$class'})):getMaxlives(Target_N66056) end)((get({This, '$class'})):getLifeInterface(This))),
-        put({This, xArray}, array:new(Size, {default, 0})),
-        put({This, animationInterface}, AnimationInterface),
-        put({This, updateMaxWidth}, ((get({get({This, lifeInterface}), '$class'})):getMaxlives(get({This, lifeInterface})) * 16)),
-        put({This, updateMaxHeight}, 16).
+        erlang:put({This, lifeInterface}, LifeInterface),
+        Size = trunc((fun(Target_N66056) -> (erlang:get({Target_N66056, '$class'})):getMaxlives(Target_N66056) end)((erlang:get({This, '$class'})):getLifeInterface(This))),
+        erlang:put({This, xArray}, array:new(Size, {default, 0})),
+        erlang:put({This, animationInterface}, AnimationInterface),
+        erlang:put({This, updateMaxWidth}, ((fun(Target_N66185) -> (erlang:get({Target_N66185, '$class'})):getMaxlives(Target_N66185) end)(erlang:get({This, lifeInterface})) * 16)),
+        erlang:put({This, updateMaxHeight}, 16).
 
 updateMeasurement(This, Graphics) ->
         'BasicHud':updateMeasurement(This, Graphics),
-        MaxLives = trunc((fun(Target_N66375) -> (get({Target_N66375, '$class'})):getMaxlives(Target_N66375) end)((get({This, '$class'})):getLifeInterface(This))),
+        MaxLives = trunc((fun(Target_N66375) -> (erlang:get({Target_N66375, '$class'})):getMaxlives(Target_N66375) end)((erlang:get({This, '$class'})):getLifeInterface(This))),
         lists:foreach(fun(Index) ->
-            put({This, xArray}, array:set(Index, ((get({This, '$class'})):getX(This) + ((Index * 16))), get({This, xArray})))
+            erlang:put({This, xArray}, array:set(Index, ((erlang:get({This, '$class'})):getX(This) + ((Index * 16))), erlang:get({This, xArray})))
         end, lists:seq(0, MaxLives - 1)).
 
 onDisplayChangeEvent(This, DisplayChangeEvent) ->
         'BasicHud':onDisplayChangeEvent(This, DisplayChangeEvent),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})).
+        erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})).
 
 setX(This, X) when is_integer(X) ->
         'BasicHud':setX(This, X),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor}));
+        erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor}));
 setX(This, Argument1) ->
     'BasicHud':setX(This, Argument1).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        put({local, index}, trunc((fun(Target_N66990) -> (get({Target_N66990, '$class'})):get(Target_N66990) end)((get({This, '$class'})):getLifeInterface(This)))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, array:get(get({local, index}), get({This, xArray})), (get({This, '$class'})):getY(This)),
+        (fun(Target_N66846) -> (erlang:get({Target_N66846, '$class'})):process(Target_N66846, Graphics) end)(erlang:get({This, myFontProcessor})),
+        erlang:put({local, ?MODULE, 'N66835', index}, trunc((fun(Target_N66990) -> (erlang:get({Target_N66990, '$class'})):get(Target_N66990) end)((erlang:get({This, '$class'})):getLifeInterface(This)))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66835', index}, erlang:get({local, ?MODULE, 'N66835', index}) - 1), erlang:get({local, ?MODULE, 'N66835', index}) end >= 0) of true ->
+            (fun(Target_N66888) -> (erlang:get({Target_N66888, '$class'})):paintXY(Target_N66888, Graphics, array:get(erlang:get({local, ?MODULE, 'N66835', index}), erlang:get({This, xArray})), (erlang:get({This, '$class'})):getY(This)) end)(erlang:get({This, animationInterface})),
             Loop();
         false -> ok end end)().
 
@@ -83,5 +83,5 @@ paintThreed(This, Graphics) ->
         ok.
 
 getLifeInterface(This) ->
-        get({This, lifeInterface}).
+        erlang:get({This, lifeInterface}).
 

@@ -30,36 +30,36 @@
     apply('InitSql', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tableName}, "storefronts"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, tableName}, "storefronts"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
         'InitSql':'$init'(This, 'UserDbInitInfo':new()),
         init_fields(This),
-        (get({This, '$class'})):setTable(This, get({This, tableName})).
+        (erlang:get({This, '$class'})):setTable(This, erlang:get({This, tableName})).
 
 % throws Exception
 getStoreFrontInterface(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        KeysAndValues = (fun(Target_N66057) -> (get({Target_N66057, '$class'})):createHashMap(Target_N66057) end)('StdUtil':getInstance()),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), Name),
+        KeysAndValues = (fun(Target_N66057) -> (erlang:get({Target_N66057, '$class'})):createHashMap(Target_N66057) end)('StdUtil':getInstance()),
+        (erlang:get({KeysAndValues, '$class'})):put(KeysAndValues, erlang:get({'StoreFrontData':getInstance(), 'NAME'}), Name),
         StoreHashMap = 'InitSql':getRow(This, KeysAndValues),
         case (StoreHashMap =:= undefined) of
             true ->
             erlang:error({'Exception', allbinary_java:string_concat(["No Such Store: ", Name])});
             false -> ok
         end,
-        case (fun(Target_N66260) -> (get({Target_N66260, '$class'})):contains(Target_N66260, get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66260) -> (erlang:get({Target_N66260, '$class'})):contains(Target_N66260, erlang:get({'LogConfigTypeFactory':getInstance(), 'FACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["StoreFront: ", (get({StoreHashMap, '$class'})):toString(StoreHashMap)]), This, "getStore()");
+            (fun(Target_N66319) -> (erlang:get({Target_N66319, '$class'})):putF(Target_N66319, allbinary_java:string_concat(["StoreFront: ", (erlang:get({StoreHashMap, '$class'})):toString(StoreHashMap)]), This, "getStore()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         'BasicStoreFront':new(StoreHashMap);

@@ -21,18 +21,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ColorFromEventUtil':new()),
+    erlang:put({?MODULE, instance}, 'ColorFromEventUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'YELLOW'}, get({'BasicColorFactory':getInstance(), 'YELLOW'})),
-    put({This, 'COLOR_INT'}, (get({get({This, 'YELLOW'}), '$class'})):intValue(get({This, 'YELLOW'}))),
+    erlang:put({This, 'YELLOW'}, erlang:get({'BasicColorFactory':getInstance(), 'YELLOW'})),
+    erlang:put({This, 'COLOR_INT'}, (fun(Target_N65869) -> (erlang:get({Target_N65869, '$class'})):intValue(Target_N65869) end)(erlang:get({This, 'YELLOW'}))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,17 +41,17 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ColorFromEventUtil', instance)).
+        erlang:get(allbinary_java:static_key('ColorFromEventUtil', instance)).
 
 getForegroundColor(This, GameCanvasInterface) ->
-        put({local, color}, get({This, 'YELLOW'})),
-        GeographicMapCompositeInterface = (get({GameCanvasInterface, '$class'})):getLayerManager(GameCanvasInterface),
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        erlang:put({local, ?MODULE, 'N65899', color}, erlang:get({This, 'YELLOW'})),
+        GeographicMapCompositeInterface = (erlang:get({GameCanvasInterface, '$class'})):getLayerManager(GameCanvasInterface),
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
         case (GeographicMapInterface =/= undefined) of
             true ->
-            ForegroundBasicColor = (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface),
-            put({local, color}, ForegroundBasicColor);
+            ForegroundBasicColor = (erlang:get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface),
+            erlang:put({local, ?MODULE, 'N65899', color}, ForegroundBasicColor);
             false -> ok
         end,
-        get({local, color}).
+        erlang:get({local, ?MODULE, 'N65899', color}).
 

@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,7 +42,7 @@ new() ->
 new(UserHashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UserHashMap),
     This.
 
@@ -52,8 +52,8 @@ new(UserHashMap) ->
 
 validateSession(This, WeblisketSession) ->
         'User':validateSession(This, WeblisketSession),
-        (get({This, '$class'})):updateSession(This, WeblisketSession).
+        (erlang:get({This, '$class'})):updateSession(This, WeblisketSession).
 
 updateSession(This, WeblisketSession) ->
-        (get({WeblisketSession, '$class'})):setStoreName(WeblisketSession, (get({This, '$class'})):getPermissions(This)).
+        (erlang:get({WeblisketSession, '$class'})):setStoreName(WeblisketSession, (erlang:get({This, '$class'})):getPermissions(This)).
 

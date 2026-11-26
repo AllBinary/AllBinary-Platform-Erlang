@@ -22,26 +22,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StringUtil':new()),
+    erlang:put({?MODULE, instance}, 'StringUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'INIT_STRING'}, allbinary_java:to_string("")),
-    put({This, 'NULL_STRING'}, "null"),
-    put({This, 'EMPTY_STRING'}, ""),
-    put({This, 'ONE_EMPTY_STRING_ARRAY'}, array:from_list([get({This, 'EMPTY_STRING'})])),
-    put({This, 'ONE_EMPTY_STRING_ARRAY_OF_ARRAYS'}, array:new(0, {default, array:new(0, {default, undefined})})),
-    put({This, stringArray}, array:new(0, {default, undefined})),
+    erlang:put({This, 'INIT_STRING'}, allbinary_java:to_string("")),
+    erlang:put({This, 'NULL_STRING'}, "null"),
+    erlang:put({This, 'EMPTY_STRING'}, ""),
+    erlang:put({This, 'ONE_EMPTY_STRING_ARRAY'}, array:from_list([erlang:get({This, 'EMPTY_STRING'})])),
+    erlang:put({This, 'ONE_EMPTY_STRING_ARRAY_OF_ARRAYS'}, array:new(0, {default, array:new(0, {default, undefined})})),
+    erlang:put({This, stringArray}, array:new(0, {default, undefined})),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StringUtil', instance)).
+        erlang:get(allbinary_java:static_key('StringUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -53,27 +53,27 @@ getNonNull(This, String) when (is_list(String) orelse String =:= undefined) ->
         String.
 
 getArrayInstance(This) ->
-        get({This, stringArray}).
+        erlang:get({This, stringArray}).
 
 count(This, String, AChar) when (is_list(String) orelse String =:= undefined), is_integer(AChar) ->
-        put({local, count}, 0),
+        erlang:put({local, ?MODULE, 'N66319', count}, 0),
         Size = string:length(String),
         lists:foreach(fun(Index) ->
             case (lists:nth((Index) + 1, String) =:= AChar) of
                 true ->
-                put({local, count}, get({local, count}) + 1);
+                erlang:put({local, ?MODULE, 'N66319', count}, erlang:get({local, ?MODULE, 'N66319', count}) + 1);
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        get({local, count}).
+        erlang:get({local, ?MODULE, 'N66319', count}).
 
 toString(This, AnyType) ->
         try
         case (AnyType =/= undefined) of
             true ->
-            throw({'$return', (get({AnyType, '$class'})):toString(AnyType)});
+            throw({'$return', (erlang:get({AnyType, '$class'})):toString(AnyType)});
             false ->
-            throw({'$return', get({This, 'NULL_STRING'})})
+            throw({'$return', erlang:get({This, 'NULL_STRING'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -28,17 +28,17 @@ init_fields(This) ->
 new(Data) when (is_list(Data) orelse Data =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Data),
     This.
 
 '$init'(This, Data) when (is_list(Data) orelse Data =:= undefined) ->
     init_fields(This),
-        put({This, data}, Data).
+        erlang:put({This, data}, Data).
 
 compareTo(This, ComponentInterface) ->
         true.
 
 toString(This) ->
-        get({This, data}).
+        erlang:get({This, data}).
 

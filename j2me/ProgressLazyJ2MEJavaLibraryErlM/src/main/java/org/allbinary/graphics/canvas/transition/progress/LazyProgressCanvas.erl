@@ -32,7 +32,7 @@ init_fields(This) ->
 new(Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
@@ -42,30 +42,30 @@ new(Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orel
 
 start(This) ->
         'ProgressCanvas':start(This),
-        put({This, hasPainted}, false).
+        erlang:put({This, hasPainted}, false).
 
 'end'(This) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'END_METHOD_NAME'})),
-            (get({This, '$class'})):endActual(This),
-            put({This, paintable}, get({This, 'GAUGE_PAINTABLE'})),
-            (fun(Target_N66054) -> (get({Target_N66054, '$class'})):runTask(Target_N66054) end)('ImageCacheFactory':getInstance()),
-            (fun(Target_N66082) -> (get({Target_N66082, '$class'})):progressEnded(Target_N66082) end)('ImageCacheFactory':getInstance())
+            (fun(Target_N65941) -> (erlang:get({Target_N65941, '$class'})):putF(Target_N65941, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'END_METHOD_NAME'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):endActual(This),
+            erlang:put({This, paintable}, erlang:get({This, 'GAUGE_PAINTABLE'})),
+            (fun(Target_N66054) -> (erlang:get({Target_N66054, '$class'})):runTask(Target_N66054) end)('ImageCacheFactory':getInstance()),
+            (fun(Target_N66082) -> (erlang:get({Target_N66082, '$class'})):progressEnded(Target_N66082) end)('ImageCacheFactory':getInstance())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'END_METHOD_NAME'}))
+            (fun(Target_N66122) -> (erlang:get({Target_N66122, '$class'})):putF(Target_N66122, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'END_METHOD_NAME'})) end)(erlang:get({This, logUtil}))
         end.
 
 inGame(This) ->
-        put({This, inGameProcessor}, 'Processor':getInstance()).
+        erlang:put({This, inGameProcessor}, 'Processor':getInstance()).
 
 endFromInitialLazyLoadingComplete(This) ->
         'ProgressCanvas':endFromInitialLazyLoadingComplete(This),
-        put({This, paintable}, 'NullPaintable':getInstance()).
+        erlang:put({This, paintable}, 'NullPaintable':getInstance()).
 
 endIfPaintedSinceStart(This) ->
-        case ((get({This, paintable}) =:= get({This, 'GAUGE_PAINTABLE'})) andalso get({This, hasPainted})) of
+        case ((erlang:get({This, paintable}) =:= erlang:get({This, 'GAUGE_PAINTABLE'})) andalso erlang:get({This, hasPainted})) of
             true ->
-            (get({This, '$class'})):endFromInitialLazyLoadingComplete(This);
+            (erlang:get({This, '$class'})):endFromInitialLazyLoadingComplete(This);
             false -> ok
         end.
 

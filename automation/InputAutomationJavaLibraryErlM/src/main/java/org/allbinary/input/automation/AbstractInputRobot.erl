@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, helpSet, undefined),
     ok.
 
@@ -30,34 +30,34 @@ init_fields(This) ->
 new(HelpSet) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HelpSet),
     This.
 
 '$init'(This, HelpSet) ->
     init_fields(This),
-        (get({This, '$class'})):setHelpSet(This, HelpSet).
+        (erlang:get({This, '$class'})):setHelpSet(This, HelpSet).
 
 getHelpSet(This) ->
-        get({This, helpSet}).
+        erlang:get({This, helpSet}).
 
 mouseMove(This, Point) ->
-        (get({This, '$class'})):mouseMove(This, get({Point, x}), get({Point, y})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Moved Mouse To: x: ", get({Point, x})]), " y: "]), get({Point, y})]), This, "moveMouse").
+        (erlang:get({This, '$class'})):mouseMove(This, erlang:get({Point, x}), erlang:get({Point, y})),
+        (fun(Target_N65923) -> (erlang:get({Target_N65923, '$class'})):putF(Target_N65923, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Moved Mouse To: x: ", erlang:get({Point, x})]), " y: "]), erlang:get({Point, y})]), This, "moveMouse") end)(erlang:get({This, logUtil})).
 
 % throws Exception
 mouseMoveToTarget(This, Rectangle, X, Y) ->
         Point = 'PointHelper':getCenterPoint(Rectangle),
-        (get({This, '$class'})):mouseMove(This, (get({Point, x}) + X), (get({Point, y}) + Y)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Moved Mouse To: x: ", get({Point, x})]), " y: "]), get({Point, y})]), " in the middle of: "]), Rectangle]), This, "moveMouseToTarget").
+        (erlang:get({This, '$class'})):mouseMove(This, (erlang:get({Point, x}) + X), (erlang:get({Point, y}) + Y)),
+        (fun(Target_N66186) -> (erlang:get({Target_N66186, '$class'})):putF(Target_N66186, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Moved Mouse To: x: ", erlang:get({Point, x})]), " y: "]), erlang:get({Point, y})]), " in the middle of: "]), Rectangle]), This, "moveMouseToTarget") end)(erlang:get({This, logUtil})).
 
 % throws Exception
 mouseMoveToTarget(This, Rectangle) ->
-        (get({This, '$class'})):mouseMoveToTarget(This, Rectangle, 0, 0).
+        (erlang:get({This, '$class'})):mouseMoveToTarget(This, Rectangle, 0, 0).
 
 mouseMove(This, X, Y) ->
         erlang:error({'RuntimeException'}).
 
 setHelpSet(This, HelpSet) ->
-        put({This, helpSet}, HelpSet).
+        erlang:put({This, helpSet}, HelpSet).
 

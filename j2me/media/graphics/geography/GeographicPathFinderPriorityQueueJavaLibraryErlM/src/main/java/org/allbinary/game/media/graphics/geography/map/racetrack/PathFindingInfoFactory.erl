@@ -32,8 +32,8 @@
     apply('BasePathFindingInfoFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'PathFindingInfoFactory':new()),
-    put({?MODULE, 'MAX'}, 32768),
+    erlang:put({?MODULE, instance}, 'PathFindingInfoFactory':new()),
+    erlang:put({?MODULE, 'MAX'}, 32768),
     ok.
 
 init_fields(This) ->
@@ -43,33 +43,33 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PathFindingInfoFactory', instance)).
+        erlang:get(allbinary_java:static_key('PathFindingInfoFactory', instance)).
 
 initMax(Max) when is_integer(Max) ->
-        put(allbinary_java:static_key('PathFindingInfoFactory', 'MAX'), Max);
+        erlang:put(allbinary_java:static_key('PathFindingInfoFactory', 'MAX'), Max);
 initMax(Argument1) ->
     'BasePathFindingInfoFactory':initMax(Argument1).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'BasePathFindingInfoFactory':'$init'(This),
     init_fields(This),
-        put({This, pathFindingInfo}, 'PathFindingInfo':new('PathFindingNodeCostInfoFactory':new(get(allbinary_java:static_key('PathFindingInfoFactory', 'MAX'))), 'BasicArrayListS':new(1), 'BasicArrayListS':new(1))),
-        put({This, pathFinder}, 'PathFinder':new()).
+        erlang:put({This, pathFindingInfo}, 'PathFindingInfo':new('PathFindingNodeCostInfoFactory':new(erlang:get(allbinary_java:static_key('PathFindingInfoFactory', 'MAX'))), 'BasicArrayListS':new(1), 'BasicArrayListS':new(1))),
+        erlang:put({This, pathFinder}, 'PathFinder':new()).
 
 % throws Exception
 getInstancePathFindingInfo(This, GeographicMapInterface, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
-        PathFindingInfo = 'PathFindingInfo':new((get({get({This, pathFindingInfo}), '$class'})):getPathFindingNodeCostInfoFactoryInterface(get({This, pathFindingInfo})), 'BasicArrayListS':new(1), 'BasicArrayListS':new(1)),
-        (fun(Target_N66582) -> (get({Target_N66582, '$class'})):init(Target_N66582) end)('RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance()),
-        (get({This, '$class'})):init(This, GeographicMapInterface, PathFindingInfo, MapArray),
-        (get({get({This, pathFinder}), '$class'})):init(get({This, pathFinder}), GeographicMapInterface),
-        (get({PathFindingInfo, '$class'})):setPathFinder(PathFindingInfo, get({This, pathFinder})),
+        PathFindingInfo = 'PathFindingInfo':new((fun(Target_N66500) -> (erlang:get({Target_N66500, '$class'})):getPathFindingNodeCostInfoFactoryInterface(Target_N66500) end)(erlang:get({This, pathFindingInfo})), 'BasicArrayListS':new(1), 'BasicArrayListS':new(1)),
+        (fun(Target_N66582) -> (erlang:get({Target_N66582, '$class'})):init(Target_N66582) end)('RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance()),
+        (erlang:get({This, '$class'})):init(This, GeographicMapInterface, PathFindingInfo, MapArray),
+        (fun(Target_N66652) -> (erlang:get({Target_N66652, '$class'})):init(Target_N66652, GeographicMapInterface) end)(erlang:get({This, pathFinder})),
+        (erlang:get({PathFindingInfo, '$class'})):setPathFinder(PathFindingInfo, erlang:get({This, pathFinder})),
         PathFindingInfo;
 getInstancePathFindingInfo(This, Argument1, Argument2) ->
     'BasePathFindingInfoFactory':getInstancePathFindingInfo(This, Argument1, Argument2).
@@ -77,7 +77,7 @@ getInstancePathFindingInfo(This, Argument1, Argument2) ->
 % throws Exception
 init(This, GeographicMapInterface, PathFindingInfo, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
         'BasePathFindingInfoFactory':init(This, GeographicMapInterface, PathFindingInfo, MapArray),
-        (get({This, '$class'})):buildPathFindingNodes(This, GeographicMapInterface, PathFindingInfo, MapArray);
+        (erlang:get({This, '$class'})):buildPathFindingNodes(This, GeographicMapInterface, PathFindingInfo, MapArray);
 init(This, Argument1, Argument2, Argument3) ->
     'BasePathFindingInfoFactory':init(This, Argument1, Argument2, Argument3).
 
@@ -89,13 +89,13 @@ buildPathFindingNodesForCellPosition(This, Argument1, Argument2, Argument3, Argu
 
 % throws Exception
 buildPathFindingNodes(This, GeographicMapInterface, PathFindingInfo, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
-        GeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-        AllBinaryTiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        TotalColumns = (get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer),
-        TotalRows = (get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer),
+        GeographicMapCellPositionFactory = (erlang:get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
+        AllBinaryTiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        TotalColumns = (erlang:get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer),
+        TotalRows = (erlang:get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer),
         lists:foreach(fun(Column) ->
             lists:foreach(fun(Row) ->
-                (get({This, '$class'})):buildPathFindingNodesForCellPosition(This, GeographicMapInterface, PathFindingInfo, MapArray, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, Row))
+                (erlang:get({This, '$class'})):buildPathFindingNodesForCellPosition(This, GeographicMapInterface, PathFindingInfo, MapArray, (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, Row))
             end, lists:seq(0, TotalRows - 1))
         end, lists:seq(0, TotalColumns - 1));
 buildPathFindingNodes(This, Argument1, Argument2, Argument3) ->

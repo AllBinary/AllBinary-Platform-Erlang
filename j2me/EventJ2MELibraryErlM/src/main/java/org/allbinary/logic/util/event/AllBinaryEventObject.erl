@@ -23,7 +23,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_EVENT'}, 'AllBinaryEventObject':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'}))),
+    erlang:put({?MODULE, 'NULL_EVENT'}, 'AllBinaryEventObject':new(erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}))),
     ok.
 
 init_fields(This) ->
@@ -34,17 +34,17 @@ init_fields(This) ->
 new(AnyType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
     This.
 
 '$init'(This, AnyType) ->
     init_fields(This),
-        put({This, source}, AnyType).
+        erlang:put({This, source}, AnyType).
 
 getSource(This) ->
-        get({This, source}).
+        erlang:get({This, source}).
 
 setSource(This, Source) ->
-        put({This, source}, Source).
+        erlang:put({This, source}, Source).
 

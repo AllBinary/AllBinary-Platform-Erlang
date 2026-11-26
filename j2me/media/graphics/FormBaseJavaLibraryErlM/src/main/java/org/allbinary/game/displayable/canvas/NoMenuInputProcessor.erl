@@ -26,7 +26,7 @@
     apply('BasicMenuInputProcessor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'NoMenuInputProcessor':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'NoMenuInputProcessor':new()),
     ok.
 
 init_fields(This) ->
@@ -34,17 +34,17 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NoMenuInputProcessor', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('NoMenuInputProcessor', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'BasicMenuInputProcessor':'$init'(This, (fun(Target_N65846) -> (get({Target_N65846, '$class'})):getImmutableInstance(Target_N65846) end)('BasicArrayListUtil':getInstance()), (-1), get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
+        'BasicMenuInputProcessor':'$init'(This, (fun(Target_N65846) -> (erlang:get({Target_N65846, '$class'})):getImmutableInstance(Target_N65846) end)('BasicArrayListUtil':getInstance()), (-1), erlang:get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
         init_fields(This).
 
 onDownGameKeyEvent(This, GameKeyEvent) ->

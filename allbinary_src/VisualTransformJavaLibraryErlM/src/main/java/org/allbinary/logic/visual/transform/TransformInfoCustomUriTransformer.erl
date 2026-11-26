@@ -35,13 +35,13 @@ init_fields(This) ->
 new(AbeClientInformation, TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, TransformInfoInterface),
     This.
 
 '$init'(This, AbeClientInformation, TransformInfoInterface) ->
         'BasicTransformer':'$init'(This, AbeClientInformation, TransformInfoInterface),
         init_fields(This),
-        TransformInfoObjectConfigInterface = (fun(Target_N65917) -> (get({Target_N65917, '$class'})):getInstance(Target_N65917, AbeClientInformation, TransformInfoInterface) end)('TransformInfoObjectConfigAndManipulatorFactory':getInstance()),
-        (get({This, '$class'})):setURIResolver(This, 'CustomUriResolver':new((get({TransformInfoObjectConfigInterface, '$class'})):getImportUriPath(TransformInfoObjectConfigInterface), (get({This, '$class'})):getURIResolver(This))).
+        TransformInfoObjectConfigInterface = (fun(Target_N65917) -> (erlang:get({Target_N65917, '$class'})):getInstance(Target_N65917, AbeClientInformation, TransformInfoInterface) end)('TransformInfoObjectConfigAndManipulatorFactory':getInstance()),
+        (erlang:get({This, '$class'})):setURIResolver(This, 'CustomUriResolver':new((erlang:get({TransformInfoObjectConfigInterface, '$class'})):getImportUriPath(TransformInfoObjectConfigInterface), (erlang:get({This, '$class'})):getURIResolver(This))).
 

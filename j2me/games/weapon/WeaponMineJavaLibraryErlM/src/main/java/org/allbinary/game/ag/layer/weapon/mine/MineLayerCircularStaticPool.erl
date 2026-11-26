@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'WEAPON_LAYER_CIRCULAR_STATIC_POOL'}, 'WeaponLayerCircularPool':new()),
+    erlang:put({?MODULE, 'WEAPON_LAYER_CIRCULAR_STATIC_POOL'}, 'WeaponLayerCircularPool':new()),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,8 +40,8 @@ new() ->
 % throws Exception
 init(ViewPositionFactoryInterface) ->
         'MineCountedPickedUpLayerInterfaceFactory':init(),
-        (fun(Target_N65735) -> (get({Target_N65735, '$class'})):initAllBinaryLayerCircularPool(Target_N65735, 'MineLayerFactory':new(ViewPositionFactoryInterface), 20) end)(get(allbinary_java:static_key('MineLayerCircularStaticPool', 'WEAPON_LAYER_CIRCULAR_STATIC_POOL'))).
+        (fun(Target_N65735) -> (erlang:get({Target_N65735, '$class'})):initAllBinaryLayerCircularPool(Target_N65735, 'MineLayerFactory':new(ViewPositionFactoryInterface), 20) end)(erlang:get(allbinary_java:static_key('MineLayerCircularStaticPool', 'WEAPON_LAYER_CIRCULAR_STATIC_POOL'))).
 
 getInstance() ->
-        get(allbinary_java:static_key('MineLayerCircularStaticPool', 'WEAPON_LAYER_CIRCULAR_STATIC_POOL')).
+        erlang:get(allbinary_java:static_key('MineLayerCircularStaticPool', 'WEAPON_LAYER_CIRCULAR_STATIC_POOL')).
 

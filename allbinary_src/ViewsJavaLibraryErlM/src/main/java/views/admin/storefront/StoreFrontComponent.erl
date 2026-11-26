@@ -30,7 +30,7 @@
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, newStoreFrontInterface, undefined),
     ok.
 
@@ -38,17 +38,17 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, newStoreFrontInterface}, 'StoreFront':new((fun(Target_N66035) -> (get({Target_N66035, '$class'})):getRequest(Target_N66035) end)((get({This, '$class'})):getPageContext(This)))),
-        case ((get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface})) =:= undefined) of
+        erlang:put({This, newStoreFrontInterface}, 'StoreFront':new((fun(Target_N66035) -> (erlang:get({Target_N66035, '$class'})):getRequest(Target_N66035) end)((erlang:get({This, '$class'})):getPageContext(This)))),
+        case ((fun(Target_N66083) -> (erlang:get({Target_N66083, '$class'})):getName(Target_N66083) end)(erlang:get({This, newStoreFrontInterface})) =:= undefined) of
             true ->
-            (get({get({This, newStoreFrontInterface}), '$class'})):setName(get({This, newStoreFrontInterface}), (fun(Target_N66134) -> (get({Target_N66134, '$class'})):getStoreName(Target_N66134) end)((get({This, '$class'})):getWeblisketSession(This)));
+            (fun(Target_N66114) -> (erlang:get({Target_N66114, '$class'})):setName(Target_N66114, (fun(Target_N66134) -> (erlang:get({Target_N66134, '$class'})):getStoreName(Target_N66134) end)((erlang:get({This, '$class'})):getWeblisketSession(This))) end)(erlang:get({This, newStoreFrontInterface}));
             false -> ok
         end.
 
@@ -58,9 +58,9 @@ view(This) ->
         try
             throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66258) -> (get({Target_N66258, '$class'})):contains(Target_N66258, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66258) -> (erlang:get({Target_N66258, '$class'})):contains(Target_N66258, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view", E);
+                (fun(Target_N66317) -> (erlang:get({Target_N66317, '$class'})):put(Target_N66317, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

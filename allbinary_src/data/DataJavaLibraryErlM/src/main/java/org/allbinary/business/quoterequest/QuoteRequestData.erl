@@ -18,26 +18,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'QuoteRequestData':new()),
+    erlang:put({?MODULE, instance}, 'QuoteRequestData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'ID'}, "QUOTEREQUEST_ID"),
-    put({This, 'PROJECT_INFO'}, "QUOTEREQUEST_PROJECT_INFO"),
-    put({This, 'CUSTOMER_COMMENTS'}, "QUOTEREQUEST_CUSTOMER_COMMENTS"),
-    put({This, 'BUDGET'}, "QUOTEREQUEST_BUDGET"),
-    put({This, 'TIMEFRAME'}, "QUOTEREQUEST_TIMEFRAME"),
-    put({This, 'COMMENTS'}, "QUOTEREQUEST_COMMENTS"),
+    erlang:put({This, 'ID'}, "QUOTEREQUEST_ID"),
+    erlang:put({This, 'PROJECT_INFO'}, "QUOTEREQUEST_PROJECT_INFO"),
+    erlang:put({This, 'CUSTOMER_COMMENTS'}, "QUOTEREQUEST_CUSTOMER_COMMENTS"),
+    erlang:put({This, 'BUDGET'}, "QUOTEREQUEST_BUDGET"),
+    erlang:put({This, 'TIMEFRAME'}, "QUOTEREQUEST_TIMEFRAME"),
+    erlang:put({This, 'COMMENTS'}, "QUOTEREQUEST_COMMENTS"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('QuoteRequestData', instance)).
+        erlang:get(allbinary_java:static_key('QuoteRequestData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

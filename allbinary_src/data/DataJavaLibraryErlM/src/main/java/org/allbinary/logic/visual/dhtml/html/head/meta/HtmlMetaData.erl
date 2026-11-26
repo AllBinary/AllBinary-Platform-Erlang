@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HtmlMetaData':new()),
+    erlang:put({?MODULE, instance}, 'HtmlMetaData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "HTMLMETA_NAME"),
-    put({This, 'LABEL'}, "HTMLMETA_LABEL"),
-    put({This, 'VALUE'}, "meta"),
+    erlang:put({This, 'NAME'}, "HTMLMETA_NAME"),
+    erlang:put({This, 'LABEL'}, "HTMLMETA_LABEL"),
+    erlang:put({This, 'VALUE'}, "meta"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,5 +40,5 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('HtmlMetaData', instance)).
+        erlang:get(allbinary_java:static_key('HtmlMetaData', instance)).
 

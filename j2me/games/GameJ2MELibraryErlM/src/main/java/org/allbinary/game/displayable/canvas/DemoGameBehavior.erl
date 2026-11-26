@@ -23,17 +23,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'DemoGameBehavior':new()),
+    erlang:put({?MODULE, instance}, 'DemoGameBehavior':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,7 +42,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DemoGameBehavior', instance)).
+        erlang:get(allbinary_java:static_key('DemoGameBehavior', instance)).
 
 % throws Exception
 init(This) ->
@@ -60,7 +60,7 @@ updateTouch(This, AllBinaryGameCanvas) ->
 
 % throws Exception
 updateScreenButtonPaintable(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):setTouchPaintableP(AllBinaryGameCanvas, 'NullPaintable':getInstance()).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):setTouchPaintableP(AllBinaryGameCanvas, 'NullPaintable':getInstance()).
 
 % throws Exception
 setGameState(This, AllBinaryGameCanvas) ->
@@ -80,7 +80,7 @@ buildGame(This, AllBinaryGameCanvas) ->
 % throws Exception
 run(This, AllBinaryGameCanvas) ->
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66504) -> (get({Target_N66504, '$class'})):toString(Target_N66504) end)(get({'GameTypeFactory':getInstance(), 'BOT'})), This, get({CommonStrings, 'RUN'})).
+        (fun(Target_N66484) -> (erlang:get({Target_N66484, '$class'})):putF(Target_N66484, (fun(Target_N66504) -> (erlang:get({Target_N66504, '$class'})):toString(Target_N66504) end)(erlang:get({'GameTypeFactory':getInstance(), 'BOT'})), This, erlang:get({CommonStrings, 'RUN'})) end)(erlang:get({This, logUtil})).
 
 % throws Exception
 setHighScore(This, AbeClientInformation, AllBinaryGameCanvas, Name, Score, AutoSubmit, IsLast) when (is_list(Name) orelse Name =:= undefined), is_integer(Score), is_boolean(AutoSubmit), is_boolean(IsLast) ->

@@ -51,20 +51,20 @@
     apply('DownloadableInventoryItemView', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'ADDPRODUCT'}, "Finish"),
-    put({?MODULE, 'ADDANOTHERDOWNLOADABLE'}, "Add Another"),
+    erlang:put({?MODULE, 'ADDPRODUCT'}, "Finish"),
+    erlang:put({?MODULE, 'ADDANOTHERDOWNLOADABLE'}, "Add Another"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, basicItemData}, 'BasicItemData':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -75,133 +75,133 @@ new(TransformInfoInterface) ->
 isValid(This) ->
         try
         try
-            Command = (fun(Target_N66903) -> (get({Target_N66903, '$class'})):get(Target_N66903, get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case ((fun(Target_N66973) -> (get({Target_N66973, '$class'})):isEmpty(Target_N66973, Command) end)('StringValidationUtil':getInstance()) orelse ((((get({Command, '$class'})):compareTo(Command, get(allbinary_java:static_key('AddFileValidationView', 'ADDPRODUCT'))) =/= 0) andalso ((get({Command, '$class'})):compareTo(Command, get(allbinary_java:static_key('AddFileValidationView', 'ADDANOTHERDOWNLOADABLE'))) =/= 0)))) of
+            Command = (fun(Target_N66903) -> (erlang:get({Target_N66903, '$class'})):get(Target_N66903, erlang:get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+            case ((fun(Target_N66973) -> (erlang:get({Target_N66973, '$class'})):isEmpty(Target_N66973, Command) end)('StringValidationUtil':getInstance()) orelse ((((erlang:get({Command, '$class'})):compareTo(Command, erlang:get(allbinary_java:static_key('AddFileValidationView', 'ADDPRODUCT'))) =/= 0) andalso ((erlang:get({Command, '$class'})):compareTo(Command, erlang:get(allbinary_java:static_key('AddFileValidationView', 'ADDANOTHERDOWNLOADABLE'))) =/= 0)))) of
                 true ->
-                case (fun(Target_N67106) -> (get({Target_N67106, '$class'})):contains(Target_N67106, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67106) -> (erlang:get({Target_N67106, '$class'})):contains(Target_N67106, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Invalid AdminCommand=", Command]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (fun(Target_N67165) -> (erlang:get({Target_N67165, '$class'})):putF(Target_N67165, allbinary_java:string_concat(["Invalid AdminCommand=", Command]), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false});
                 false -> ok
             end,
             try
-                InventoryEntity = (fun(Target_N67272) -> (get({Target_N67272, '$class'})):getInventoryEntityInstance(Target_N67272) end)('InventoryEntityFactory':getInstance()),
-                put({This, itemInterface}, (get({InventoryEntity, '$class'})):getItem(InventoryEntity, get({This, id})))
+                InventoryEntity = (fun(Target_N67272) -> (erlang:get({Target_N67272, '$class'})):getInventoryEntityInstance(Target_N67272) end)('InventoryEntityFactory':getInstance()),
+                erlang:put({This, itemInterface}, (erlang:get({InventoryEntity, '$class'})):getItem(InventoryEntity, erlang:get({This, id})))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                case (fun(Target_N67377) -> (get({Target_N67377, '$class'})):contains(Target_N67377, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67377) -> (erlang:get({Target_N67377, '$class'})):contains(Target_N67377, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Existing Item With MoneyException", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                    (fun(Target_N67436) -> (erlang:get({Target_N67436, '$class'})):put(Target_N67436, "Existing Item With MoneyException", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end
             end,
-            case (get({This, itemInterface}) =:= undefined) of
+            case (erlang:get({This, itemInterface}) =:= undefined) of
                 true ->
-                case (fun(Target_N67548) -> (get({Target_N67548, '$class'})):contains(Target_N67548, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67548) -> (erlang:get({Target_N67548, '$class'})):contains(Target_N67548, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Item Does Not Exist", This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (fun(Target_N67607) -> (erlang:get({Target_N67607, '$class'})):putF(Target_N67607, "Item Does Not Exist", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false});
                 false -> ok
             end,
-            case ((fun(Target_N67689) -> (get({Target_N67689, '$class'})):isValid(Target_N67689) end)('BasicItemValidation':new(get({This, itemInterface}))) =:= false) of
+            case ((fun(Target_N67689) -> (erlang:get({Target_N67689, '$class'})):isValid(Target_N67689) end)('BasicItemValidation':new(erlang:get({This, itemInterface}))) =:= false) of
                 true ->
-                case (fun(Target_N67748) -> (get({Target_N67748, '$class'})):contains(Target_N67748, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N67748) -> (erlang:get({Target_N67748, '$class'})):contains(Target_N67748, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "BasicItem is not valid", This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (fun(Target_N67807) -> (erlang:get({Target_N67807, '$class'})):putF(Target_N67807, "BasicItem is not valid", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false});
                 false -> ok
             end,
-            StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N67910) -> (get({Target_N67910, '$class'})):getStoreName(Target_N67910) end)((get({This, '$class'})):getWeblisketSession(This))),
-            FullCategory = (fun(Target_N67958) -> (get({Target_N67958, '$class'})):toString(Target_N67958) end)((fun(Target_N67965) -> (get({Target_N67965, '$class'})):append(Target_N67965, (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))) end)((fun(Target_N67972) -> (get({Target_N67972, '$class'})):append(Target_N67972, (get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)) end)((fun(Target_N67979) -> (get({Target_N67979, '$class'})):append(Target_N67979, 'URLGLOBALS':getWebappPath()) end)('StringMaker':new())))),
+            StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N67910) -> (erlang:get({Target_N67910, '$class'})):getStoreName(Target_N67910) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
+            FullCategory = (fun(Target_N67958) -> (erlang:get({Target_N67958, '$class'})):toString(Target_N67958) end)((fun(Target_N67965) -> (erlang:get({Target_N67965, '$class'})):append(Target_N67965, (fun(Target_N68040) -> (erlang:get({Target_N68040, '$class'})):getCategory(Target_N68040) end)(erlang:get({This, itemInterface}))) end)((fun(Target_N67972) -> (erlang:get({Target_N67972, '$class'})):append(Target_N67972, (erlang:get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)) end)((fun(Target_N67979) -> (erlang:get({Target_N67979, '$class'})):append(Target_N67979, 'URLGLOBALS':getWebappPath()) end)('StringMaker':new())))),
             CategoryFile = 'AbFile':createAbFile(FullCategory),
-            case (not (get({CategoryFile, '$class'})):isDirectory(CategoryFile)) of
+            case (not (erlang:get({CategoryFile, '$class'})):isDirectory(CategoryFile)) of
                 true ->
-                case (fun(Target_N68172) -> (get({Target_N68172, '$class'})):contains(Target_N68172, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N68172) -> (erlang:get({Target_N68172, '$class'})):contains(Target_N68172, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Category Does Not Exist: ", FullCategory]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (fun(Target_N68231) -> (erlang:get({Target_N68231, '$class'})):putF(Target_N68231, allbinary_java:string_concat(["Category Does Not Exist: ", FullCategory]), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false});
                 false -> ok
             end,
-            DownloadableFileObject = (fun(Target_N68330) -> (get({Target_N68330, '$class'})):get(Target_N68330, get(allbinary_java:static_key('DownloadItemData', 'FILE'))) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case (fun(Target_N68387) -> (get({Target_N68387, '$class'})):isValid(Target_N68387, DownloadableFileObject) end)('HttpFileUploadUtil':getInstance()) of
+            DownloadableFileObject = (fun(Target_N68330) -> (erlang:get({Target_N68330, '$class'})):get(Target_N68330, erlang:get(allbinary_java:static_key('DownloadItemData', 'FILE'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+            case (fun(Target_N68387) -> (erlang:get({Target_N68387, '$class'})):isValid(Target_N68387, DownloadableFileObject) end)('HttpFileUploadUtil':getInstance()) of
                 true ->
-                put({local, fileItem}, DownloadableFileObject),
-                put({local, fileName}, (get({get({local, fileItem}), '$class'})):getName(get({local, fileItem}))),
-                put({local, size}, (get({get({local, fileItem}), '$class'})):getSize(get({local, fileItem}))),
-                'HttpFileUploadUtil':log(get({local, fileItem})),
-                case ((get({This, '$class'})):isValid(This, get({local, fileName}), get({local, size})) =:= false) of
+                erlang:put({local, ?MODULE, 'N66873', fileItem}, DownloadableFileObject),
+                erlang:put({local, ?MODULE, 'N66873', fileName}, (fun(Target_N68534) -> (erlang:get({Target_N68534, '$class'})):getName(Target_N68534) end)(erlang:get({local, ?MODULE, 'N66873', fileItem}))),
+                erlang:put({local, ?MODULE, 'N66873', size}, (fun(Target_N68577) -> (erlang:get({Target_N68577, '$class'})):getSize(Target_N68577) end)(erlang:get({local, ?MODULE, 'N66873', fileItem}))),
+                'HttpFileUploadUtil':log(erlang:get({local, ?MODULE, 'N66873', fileItem})),
+                case ((erlang:get({This, '$class'})):isValid(This, erlang:get({local, ?MODULE, 'N66873', fileName}), erlang:get({local, ?MODULE, 'N66873', size})) =:= false) of
                     true ->
                     throw({'$return', false});
                     false ->
-                    (get({This, '$class'})):processFile(This, get({local, fileItem})),
-                    (fun(Target_N68728) -> (get({Target_N68728, '$class'})):put(Target_N68728, get(allbinary_java:static_key('DownloadItemData', 'SIZE')), allbinary_java:to_string(get({local, size}))) end)((get({This, '$class'})):getRequestHashMap(This))
+                    (erlang:get({This, '$class'})):processFile(This, erlang:get({local, ?MODULE, 'N66873', fileItem})),
+                    (fun(Target_N68728) -> (erlang:get({Target_N68728, '$class'})):put(Target_N68728, erlang:get(allbinary_java:static_key('DownloadItemData', 'SIZE')), allbinary_java:to_string(erlang:get({local, ?MODULE, 'N66873', size}))) end)((erlang:get({This, '$class'})):getRequestHashMap(This))
                 end;
                 false ->
-                (fun(Target_N68430) -> (get({Target_N68430, '$class'})):remove(Target_N68430, get(allbinary_java:static_key('DownloadItemData', 'FILE'))) end)((get({This, '$class'})):getRequestHashMap(This))
+                (fun(Target_N68430) -> (erlang:get({Target_N68430, '$class'})):remove(Target_N68430, erlang:get(allbinary_java:static_key('DownloadItemData', 'FILE'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This))
             end,
-            LicenseFileObject = (fun(Target_N68838) -> (get({Target_N68838, '$class'})):get(Target_N68838, get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE'))) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case (fun(Target_N68895) -> (get({Target_N68895, '$class'})):isValid(Target_N68895, LicenseFileObject) end)('HttpFileUploadUtil':getInstance()) of
+            LicenseFileObject = (fun(Target_N68838) -> (erlang:get({Target_N68838, '$class'})):get(Target_N68838, erlang:get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+            case (fun(Target_N68895) -> (erlang:get({Target_N68895, '$class'})):isValid(Target_N68895, LicenseFileObject) end)('HttpFileUploadUtil':getInstance()) of
                 true ->
-                put({local, fileItem}, LicenseFileObject),
-                put({local, fileName}, (get({get({local, fileItem}), '$class'})):getName(get({local, fileItem}))),
-                put({local, size}, (get({get({local, fileItem}), '$class'})):getSize(get({local, fileItem}))),
-                'HttpFileUploadUtil':log(get({local, fileItem})),
-                case ((get({This, '$class'})):isValid(This, get({local, fileName}), get({local, size})) =:= false) of
+                erlang:put({local, ?MODULE, 'N66873', fileItem}, LicenseFileObject),
+                erlang:put({local, ?MODULE, 'N66873', fileName}, (fun(Target_N69042) -> (erlang:get({Target_N69042, '$class'})):getName(Target_N69042) end)(erlang:get({local, ?MODULE, 'N66873', fileItem}))),
+                erlang:put({local, ?MODULE, 'N66873', size}, (fun(Target_N69085) -> (erlang:get({Target_N69085, '$class'})):getSize(Target_N69085) end)(erlang:get({local, ?MODULE, 'N66873', fileItem}))),
+                'HttpFileUploadUtil':log(erlang:get({local, ?MODULE, 'N66873', fileItem})),
+                case ((erlang:get({This, '$class'})):isValid(This, erlang:get({local, ?MODULE, 'N66873', fileName}), erlang:get({local, ?MODULE, 'N66873', size})) =:= false) of
                     true ->
                     ok;
                     false ->
-                    (get({This, '$class'})):processFile(This, get({local, fileItem}))
+                    (erlang:get({This, '$class'})):processFile(This, erlang:get({local, ?MODULE, 'N66873', fileItem}))
                 end;
                 false ->
-                (fun(Target_N68938) -> (get({Target_N68938, '$class'})):remove(Target_N68938, get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE'))) end)((get({This, '$class'})):getRequestHashMap(This))
+                (fun(Target_N68938) -> (erlang:get({Target_N68938, '$class'})):remove(Target_N68938, erlang:get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This))
             end,
-            ExtraFilesObject = (fun(Target_N69249) -> (get({Target_N69249, '$class'})):get(Target_N69249, get(allbinary_java:static_key('DownloadItemData', 'EXTRA_FILES'))) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case (fun(Target_N69306) -> (get({Target_N69306, '$class'})):isValid(Target_N69306, ExtraFilesObject) end)('HttpFileUploadUtil':getInstance()) of
+            ExtraFilesObject = (fun(Target_N69249) -> (erlang:get({Target_N69249, '$class'})):get(Target_N69249, erlang:get(allbinary_java:static_key('DownloadItemData', 'EXTRA_FILES'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+            case (fun(Target_N69306) -> (erlang:get({Target_N69306, '$class'})):isValid(Target_N69306, ExtraFilesObject) end)('HttpFileUploadUtil':getInstance()) of
                 true ->
-                put({local, fileItem}, ExtraFilesObject),
-                put({local, fileName}, (get({get({local, fileItem}), '$class'})):getName(get({local, fileItem}))),
-                put({local, size}, (get({get({local, fileItem}), '$class'})):getSize(get({local, fileItem}))),
-                'HttpFileUploadUtil':log(get({local, fileItem})),
-                case ((get({This, '$class'})):isValid(This, get({local, fileName}), get({local, size})) =:= false) of
+                erlang:put({local, ?MODULE, 'N66873', fileItem}, ExtraFilesObject),
+                erlang:put({local, ?MODULE, 'N66873', fileName}, (fun(Target_N69453) -> (erlang:get({Target_N69453, '$class'})):getName(Target_N69453) end)(erlang:get({local, ?MODULE, 'N66873', fileItem}))),
+                erlang:put({local, ?MODULE, 'N66873', size}, (fun(Target_N69496) -> (erlang:get({Target_N69496, '$class'})):getSize(Target_N69496) end)(erlang:get({local, ?MODULE, 'N66873', fileItem}))),
+                'HttpFileUploadUtil':log(erlang:get({local, ?MODULE, 'N66873', fileItem})),
+                case ((erlang:get({This, '$class'})):isValid(This, erlang:get({local, ?MODULE, 'N66873', fileName}), erlang:get({local, ?MODULE, 'N66873', size})) =:= false) of
                     true ->
                     ok;
                     false ->
-                    (get({This, '$class'})):processFile(This, get({local, fileItem})),
-                    (get({This, '$class'})):unzip(This, get({local, fileItem}))
+                    (erlang:get({This, '$class'})):processFile(This, erlang:get({local, ?MODULE, 'N66873', fileItem})),
+                    (erlang:get({This, '$class'})):unzip(This, erlang:get({local, ?MODULE, 'N66873', fileItem}))
                 end;
                 false ->
-                (fun(Target_N69349) -> (get({Target_N69349, '$class'})):remove(Target_N69349, get(allbinary_java:static_key('DownloadItemData', 'EXTRA_FILES'))) end)((get({This, '$class'})):getRequestHashMap(This))
+                (fun(Target_N69349) -> (erlang:get({Target_N69349, '$class'})):remove(Target_N69349, erlang:get(allbinary_java:static_key('DownloadItemData', 'EXTRA_FILES'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This))
             end,
-            HashMap = (get({This, '$class'})):getRequestHashMap(This),
-            (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'ID'}), (get({get({This, itemInterface}), '$class'})):getId(get({This, itemInterface}))),
-            LicenseObject = (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE'))),
+            HashMap = (erlang:get({This, '$class'})):getRequestHashMap(This),
+            (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'ID'}), (fun(Target_N69749) -> (erlang:get({Target_N69749, '$class'})):getId(Target_N69749) end)(erlang:get({This, itemInterface}))),
+            LicenseObject = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE'))),
             case (LicenseObject =/= undefined) of
                 true ->
-                (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE')), (get({(LicenseObject), '$class'})):getName((LicenseObject)));
+                (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE')), (erlang:get({(LicenseObject), '$class'})):getName((LicenseObject)));
                 false ->
-                (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE')), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
+                (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE')), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
             end,
-            FileObject = (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('DownloadItemData', 'FILE'))),
+            FileObject = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'FILE'))),
             case (FileObject =/= undefined) of
                 true ->
-                (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DownloadItemData', 'FILE')), (get({(FileObject), '$class'})):getName((FileObject)));
+                (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'FILE')), (erlang:get({(FileObject), '$class'})):getName((FileObject)));
                 false ->
-                (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('DownloadItemData', 'FILE')), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
+                (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('DownloadItemData', 'FILE')), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
             end,
-            put({This, downloadableItem}, 'DownloadableItem':new(HashMap)),
-            DownloadableItemValidation = 'DownloadableItemValidation':new(get({This, downloadableItem})),
-            case ((get({DownloadableItemValidation, '$class'})):isValid(DownloadableItemValidation) =:= false) of
+            erlang:put({This, downloadableItem}, 'DownloadableItem':new(HashMap)),
+            DownloadableItemValidation = 'DownloadableItemValidation':new(erlang:get({This, downloadableItem})),
+            case ((erlang:get({DownloadableItemValidation, '$class'})):isValid(DownloadableItemValidation) =:= false) of
                 true ->
-                case (fun(Target_N70375) -> (get({Target_N70375, '$class'})):contains(Target_N70375, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N70375) -> (erlang:get({Target_N70375, '$class'})):contains(Target_N70375, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "DownloadableItem is not valid", This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    (fun(Target_N70434) -> (erlang:get({Target_N70434, '$class'})):putF(Target_N70434, "DownloadableItem is not valid", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false});
@@ -209,9 +209,9 @@ isValid(This) ->
             end,
             throw({'$return', true})
         catch _:E_N70533 when E_N70533 =/= '$break', E_N70533 =/= '$continue', (not is_tuple(E_N70533) orelse element(1, E_N70533) =/= '$return') ->
-            case (fun(Target_N70544) -> (get({Target_N70544, '$class'})):contains(Target_N70544, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70544) -> (erlang:get({Target_N70544, '$class'})):contains(Target_N70544, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Exception in validation", This, get({get({This, commonStrings}), 'IS_VALID'}), E_N70533);
+                (fun(Target_N70603) -> (erlang:get({Target_N70603, '$class'})):put(Target_N70603, "Exception in validation", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E_N70533) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -228,99 +228,99 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            Command = (fun(Target_N70890) -> (get({Target_N70890, '$class'})):get(Target_N70890, get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case ((fun(Target_N70960) -> (get({Target_N70960, '$class'})):isEmpty(Target_N70960, Command) end)('StringValidationUtil':getInstance()) orelse ((((get({Command, '$class'})):compareTo(Command, get(allbinary_java:static_key('AddFileValidationView', 'ADDPRODUCT'))) =/= 0) andalso ((get({Command, '$class'})):compareTo(Command, get(allbinary_java:static_key('AddFileValidationView', 'ADDANOTHERDOWNLOADABLE'))) =/= 0)))) of
+            Command = (fun(Target_N70890) -> (erlang:get({Target_N70890, '$class'})):get(Target_N70890, erlang:get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+            case ((fun(Target_N70960) -> (erlang:get({Target_N70960, '$class'})):isEmpty(Target_N70960, Command) end)('StringValidationUtil':getInstance()) orelse ((((erlang:get({Command, '$class'})):compareTo(Command, erlang:get(allbinary_java:static_key('AddFileValidationView', 'ADDPRODUCT'))) =/= 0) andalso ((erlang:get({Command, '$class'})):compareTo(Command, erlang:get(allbinary_java:static_key('AddFileValidationView', 'ADDANOTHERDOWNLOADABLE'))) =/= 0)))) of
                 true ->
-                throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})});
+                throw({'$return', erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})});
                 false -> ok
             end,
-            case (get({This, itemInterface}) =:= undefined) of
+            case (erlang:get({This, itemInterface}) =:= undefined) of
                 true ->
                 ITEM_NOT_FOUND = "Item Does Not Exist",
-                case (fun(Target_N71193) -> (get({Target_N71193, '$class'})):contains(Target_N71193, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N71193) -> (erlang:get({Target_N71193, '$class'})):contains(Target_N71193, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), ITEM_NOT_FOUND, This, "validationInfo()");
+                    (fun(Target_N71252) -> (erlang:get({Target_N71252, '$class'})):putF(Target_N71252, ITEM_NOT_FOUND, This, "validationInfo()") end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', ITEM_NOT_FOUND});
                 false -> ok
             end,
-            BasicItemValidation = 'BasicItemValidation':new(get({This, itemInterface})),
-            case ((get({BasicItemValidation, '$class'})):isValid(BasicItemValidation) =:= false) of
+            BasicItemValidation = 'BasicItemValidation':new(erlang:get({This, itemInterface})),
+            case ((erlang:get({BasicItemValidation, '$class'})):isValid(BasicItemValidation) =:= false) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({BasicItemValidation, '$class'})):validationInfo(BasicItemValidation)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "<br/>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({BasicItemValidation, '$class'})):validationInfo(BasicItemValidation)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br/>");
                 false -> ok
             end,
-            StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N71503) -> (get({Target_N71503, '$class'})):getStoreName(Target_N71503) end)((get({This, '$class'})):getWeblisketSession(This))),
-            FullCategory = (fun(Target_N71551) -> (get({Target_N71551, '$class'})):toString(Target_N71551) end)((fun(Target_N71558) -> (get({Target_N71558, '$class'})):append(Target_N71558, (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))) end)((fun(Target_N71565) -> (get({Target_N71565, '$class'})):append(Target_N71565, (get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)) end)((fun(Target_N71572) -> (get({Target_N71572, '$class'})):append(Target_N71572, 'URLGLOBALS':getWebappPath()) end)('StringMaker':new())))),
-            case (fun(Target_N71674) -> (get({Target_N71674, '$class'})):contains(Target_N71674, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N71503) -> (erlang:get({Target_N71503, '$class'})):getStoreName(Target_N71503) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
+            FullCategory = (fun(Target_N71551) -> (erlang:get({Target_N71551, '$class'})):toString(Target_N71551) end)((fun(Target_N71558) -> (erlang:get({Target_N71558, '$class'})):append(Target_N71558, (fun(Target_N71633) -> (erlang:get({Target_N71633, '$class'})):getCategory(Target_N71633) end)(erlang:get({This, itemInterface}))) end)((fun(Target_N71565) -> (erlang:get({Target_N71565, '$class'})):append(Target_N71565, (erlang:get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)) end)((fun(Target_N71572) -> (erlang:get({Target_N71572, '$class'})):append(Target_N71572, 'URLGLOBALS':getWebappPath()) end)('StringMaker':new())))),
+            case (fun(Target_N71674) -> (erlang:get({Target_N71674, '$class'})):contains(Target_N71674, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Category: ", FullCategory]), This, "validationInfo()");
+                (fun(Target_N71733) -> (erlang:get({Target_N71733, '$class'})):putF(Target_N71733, allbinary_java:string_concat(["Category: ", FullCategory]), This, "validationInfo()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             CategoryFile = 'AbFile':createAbFile(FullCategory),
-            case (not (get({CategoryFile, '$class'})):isDirectory(CategoryFile)) of
+            case (not (erlang:get({CategoryFile, '$class'})):isDirectory(CategoryFile)) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Category "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " does not exist."),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Category "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71913) -> (erlang:get({Target_N71913, '$class'})):getCategory(Target_N71913) end)(erlang:get({This, itemInterface}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " does not exist."),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
                 false -> ok
             end,
-            DownloadableFileObject = (fun(Target_N72003) -> (get({Target_N72003, '$class'})):get(Target_N72003, get(allbinary_java:static_key('DownloadItemData', 'FILE'))) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case (fun(Target_N72060) -> (get({Target_N72060, '$class'})):isValid(Target_N72060, DownloadableFileObject) end)('HttpFileUploadUtil':getInstance()) of
+            DownloadableFileObject = (fun(Target_N72003) -> (erlang:get({Target_N72003, '$class'})):get(Target_N72003, erlang:get(allbinary_java:static_key('DownloadItemData', 'FILE'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+            case (fun(Target_N72060) -> (erlang:get({Target_N72060, '$class'})):isValid(Target_N72060, DownloadableFileObject) end)('HttpFileUploadUtil':getInstance()) of
                 true ->
-                put({local, fileItem}, DownloadableFileObject),
-                put({local, fileName}, (get({get({local, fileItem}), '$class'})):getName(get({local, fileItem}))),
-                put({local, size}, (get({get({local, fileItem}), '$class'})):getSize(get({local, fileItem}))),
-                (get({This, '$class'})):validationInfo(This, StringBuffer, get({local, fileName}), get({local, size}));
+                erlang:put({local, ?MODULE, 'N70821', fileItem}, DownloadableFileObject),
+                erlang:put({local, ?MODULE, 'N70821', fileName}, (fun(Target_N72219) -> (erlang:get({Target_N72219, '$class'})):getName(Target_N72219) end)(erlang:get({local, ?MODULE, 'N70821', fileItem}))),
+                erlang:put({local, ?MODULE, 'N70821', size}, (fun(Target_N72262) -> (erlang:get({Target_N72262, '$class'})):getSize(Target_N72262) end)(erlang:get({local, ?MODULE, 'N70821', fileItem}))),
+                (erlang:get({This, '$class'})):validationInfo(This, StringBuffer, erlang:get({local, ?MODULE, 'N70821', fileName}), erlang:get({local, ?MODULE, 'N70821', size}));
                 false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Download File Missing"),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "<br/>")
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Download File Missing"),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br/>")
             end,
-            LicenseFileObject = (fun(Target_N72346) -> (get({Target_N72346, '$class'})):get(Target_N72346, get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE'))) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case (fun(Target_N72403) -> (get({Target_N72403, '$class'})):isValid(Target_N72403, LicenseFileObject) end)('HttpFileUploadUtil':getInstance()) of
+            LicenseFileObject = (fun(Target_N72346) -> (erlang:get({Target_N72346, '$class'})):get(Target_N72346, erlang:get(allbinary_java:static_key('DownloadItemData', 'LICENSE_FILE'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+            case (fun(Target_N72403) -> (erlang:get({Target_N72403, '$class'})):isValid(Target_N72403, LicenseFileObject) end)('HttpFileUploadUtil':getInstance()) of
                 true ->
-                put({local, fileItem}, LicenseFileObject),
-                put({local, fileName}, (get({get({local, fileItem}), '$class'})):getName(get({local, fileItem}))),
-                put({local, size}, (get({get({local, fileItem}), '$class'})):getSize(get({local, fileItem}))),
-                (get({This, '$class'})):validationInfo(This, StringBuffer, get({local, fileName}), get({local, size}));
-                false ->
-                ok
-            end,
-            ExtraFilesObject = (fun(Target_N72631) -> (get({Target_N72631, '$class'})):get(Target_N72631, get(allbinary_java:static_key('DownloadItemData', 'EXTRA_FILES'))) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case (fun(Target_N72688) -> (get({Target_N72688, '$class'})):isValid(Target_N72688, ExtraFilesObject) end)('HttpFileUploadUtil':getInstance()) of
-                true ->
-                put({local, fileItem}, ExtraFilesObject),
-                put({local, fileName}, (get({get({local, fileItem}), '$class'})):getName(get({local, fileItem}))),
-                put({local, size}, (get({get({local, fileItem}), '$class'})):getSize(get({local, fileItem}))),
-                (get({This, '$class'})):validationInfo(This, StringBuffer, get({local, fileName}), get({local, size}));
+                erlang:put({local, ?MODULE, 'N70821', fileItem}, LicenseFileObject),
+                erlang:put({local, ?MODULE, 'N70821', fileName}, (fun(Target_N72504) -> (erlang:get({Target_N72504, '$class'})):getName(Target_N72504) end)(erlang:get({local, ?MODULE, 'N70821', fileItem}))),
+                erlang:put({local, ?MODULE, 'N70821', size}, (fun(Target_N72547) -> (erlang:get({Target_N72547, '$class'})):getSize(Target_N72547) end)(erlang:get({local, ?MODULE, 'N70821', fileItem}))),
+                (erlang:get({This, '$class'})):validationInfo(This, StringBuffer, erlang:get({local, ?MODULE, 'N70821', fileName}), erlang:get({local, ?MODULE, 'N70821', size}));
                 false ->
                 ok
             end,
-            case (get({This, downloadableItem}) =/= undefined) of
+            ExtraFilesObject = (fun(Target_N72631) -> (erlang:get({Target_N72631, '$class'})):get(Target_N72631, erlang:get(allbinary_java:static_key('DownloadItemData', 'EXTRA_FILES'))) end)((erlang:get({This, '$class'})):getRequestHashMap(This)),
+            case (fun(Target_N72688) -> (erlang:get({Target_N72688, '$class'})):isValid(Target_N72688, ExtraFilesObject) end)('HttpFileUploadUtil':getInstance()) of
                 true ->
-                DownloadableItemValidation = 'DownloadableItemValidation':new(get({This, downloadableItem})),
-                case ((get({DownloadableItemValidation, '$class'})):isValid(DownloadableItemValidation) =:= false) of
+                erlang:put({local, ?MODULE, 'N70821', fileItem}, ExtraFilesObject),
+                erlang:put({local, ?MODULE, 'N70821', fileName}, (fun(Target_N72789) -> (erlang:get({Target_N72789, '$class'})):getName(Target_N72789) end)(erlang:get({local, ?MODULE, 'N70821', fileItem}))),
+                erlang:put({local, ?MODULE, 'N70821', size}, (fun(Target_N72832) -> (erlang:get({Target_N72832, '$class'})):getSize(Target_N72832) end)(erlang:get({local, ?MODULE, 'N70821', fileItem}))),
+                (erlang:get({This, '$class'})):validationInfo(This, StringBuffer, erlang:get({local, ?MODULE, 'N70821', fileName}), erlang:get({local, ?MODULE, 'N70821', size}));
+                false ->
+                ok
+            end,
+            case (erlang:get({This, downloadableItem}) =/= undefined) of
+                true ->
+                DownloadableItemValidation = 'DownloadableItemValidation':new(erlang:get({This, downloadableItem})),
+                case ((erlang:get({DownloadableItemValidation, '$class'})):isValid(DownloadableItemValidation) =:= false) of
                     true ->
-                    Log = (get({DownloadableItemValidation, '$class'})):validationInfo(DownloadableItemValidation),
-                    case (fun(Target_N73083) -> (get({Target_N73083, '$class'})):contains(Target_N73083, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    Log = (erlang:get({DownloadableItemValidation, '$class'})):validationInfo(DownloadableItemValidation),
+                    case (fun(Target_N73083) -> (erlang:get({Target_N73083, '$class'})):contains(Target_N73083, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Log, This, get({get({This, commonStrings}), 'IS_VALID'}));
+                        (fun(Target_N73142) -> (erlang:get({Target_N73142, '$class'})):putF(Target_N73142, Log, This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                         false -> ok
                     end,
-                    (get({StringBuffer, '$class'})):append(StringBuffer, Log),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "<br/>");
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Log),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br/>");
                     false -> ok
                 end;
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N73297) -> (get({Target_N73297, '$class'})):contains(Target_N73297, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N73297) -> (erlang:get({Target_N73297, '$class'})):contains(Target_N73297, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N73356) -> (erlang:get({Target_N73356, '$class'})):put(Target_N73356, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Getting Validation Info"})
@@ -331,18 +331,18 @@ validationInfo(This) ->
 isValid(This, FileName, Size) when (is_list(FileName) orelse FileName =:= undefined), is_integer(Size) ->
         try
         FileData = 'FileData':getInstance(),
-        case (Size > get({FileData, 'MINDOWNLOADABLEFILESIZE'})) of
+        case (Size > erlang:get({FileData, 'MINDOWNLOADABLEFILESIZE'})) of
             true ->
-            case (Size < get({FileData, 'MAXDOWNLOADABLEFILESIZE'})) of
+            case (Size < erlang:get({FileData, 'MAXDOWNLOADABLEFILESIZE'})) of
                 true ->
-                case (not (fun(Target_N74217) -> (get({Target_N74217, '$class'})):isValidRequired(Target_N74217, FileName, get({FileData, 'MINLEN'}), get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
+                case (not (fun(Target_N74217) -> (erlang:get({Target_N74217, '$class'})):isValidRequired(Target_N74217, FileName, erlang:get({FileData, 'MINLEN'}), erlang:get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
                     true ->
-                    case (fun(Target_N74296) -> (get({Target_N74296, '$class'})):contains(Target_N74296, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                    case (fun(Target_N74296) -> (erlang:get({Target_N74296, '$class'})):contains(Target_N74296, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                         true ->
-                        put({local, stringBuffer}, 'StringMaker':new()),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "File name is not valid: "),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), FileName),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                        erlang:put({local, ?MODULE, 'N73453', stringBuffer}, 'StringMaker':new()),
+                        (fun(Target_N74394) -> (erlang:get({Target_N74394, '$class'})):append(Target_N74394, "File name is not valid: ") end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})),
+                        (fun(Target_N74421) -> (erlang:get({Target_N74421, '$class'})):append(Target_N74421, FileName) end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})),
+                        (fun(Target_N74452) -> (erlang:get({Target_N74452, '$class'})):putF(Target_N74452, (fun(Target_N74472) -> (erlang:get({Target_N74472, '$class'})):toString(Target_N74472) end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                         false -> ok
                     end,
                     throw({'$return', false});
@@ -350,27 +350,27 @@ isValid(This, FileName, Size) when (is_list(FileName) orelse FileName =:= undefi
                     ok
                 end;
                 false ->
-                case (fun(Target_N73897) -> (get({Target_N73897, '$class'})):contains(Target_N73897, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                case (fun(Target_N73897) -> (erlang:get({Target_N73897, '$class'})):contains(Target_N73897, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "File Size To Large: "),
-                    (get({get({local, stringBuffer}), '$class'})):appendlong(get({local, stringBuffer}), Size),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), ">"),
-                    (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), trunc(get({FileData, 'MAXDOWNLOADABLEFILESIZE'}))),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                    erlang:put({local, ?MODULE, 'N73453', stringBuffer}, 'StringMaker':new()),
+                    (fun(Target_N73995) -> (erlang:get({Target_N73995, '$class'})):append(Target_N73995, "File Size To Large: ") end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})),
+                    (fun(Target_N74022) -> (erlang:get({Target_N74022, '$class'})):appendlong(Target_N74022, Size) end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})),
+                    (fun(Target_N74053) -> (erlang:get({Target_N74053, '$class'})):append(Target_N74053, ">") end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})),
+                    (fun(Target_N74080) -> (erlang:get({Target_N74080, '$class'})):appendint(Target_N74080, trunc(erlang:get({FileData, 'MAXDOWNLOADABLEFILESIZE'}))) end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})),
+                    (fun(Target_N74119) -> (erlang:get({Target_N74119, '$class'})):putF(Target_N74119, (fun(Target_N74139) -> (erlang:get({Target_N74139, '$class'})):toString(Target_N74139) end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', false})
             end;
             false ->
-            case (fun(Target_N73544) -> (get({Target_N73544, '$class'})):contains(Target_N73544, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N73544) -> (erlang:get({Target_N73544, '$class'})):contains(Target_N73544, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "File Size To Small: "),
-                (get({get({local, stringBuffer}), '$class'})):appendlong(get({local, stringBuffer}), Size),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), ">"),
-                (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), trunc(get({FileData, 'MINDOWNLOADABLEFILESIZE'}))),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                erlang:put({local, ?MODULE, 'N73453', stringBuffer}, 'StringMaker':new()),
+                (fun(Target_N73642) -> (erlang:get({Target_N73642, '$class'})):append(Target_N73642, "File Size To Small: ") end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})),
+                (fun(Target_N73669) -> (erlang:get({Target_N73669, '$class'})):appendlong(Target_N73669, Size) end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})),
+                (fun(Target_N73700) -> (erlang:get({Target_N73700, '$class'})):append(Target_N73700, ">") end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})),
+                (fun(Target_N73727) -> (erlang:get({Target_N73727, '$class'})):appendint(Target_N73727, trunc(erlang:get({FileData, 'MINDOWNLOADABLEFILESIZE'}))) end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})),
+                (fun(Target_N73766) -> (erlang:get({Target_N73766, '$class'})):putF(Target_N73766, (fun(Target_N73786) -> (erlang:get({Target_N73786, '$class'})):toString(Target_N73786) end)(erlang:get({local, ?MODULE, 'N73453', stringBuffer})), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -382,28 +382,28 @@ isValid(This, Argument1, Argument2) ->
 
 validationInfo(This, StringBuffer, FileName, Size) when (is_list(FileName) orelse FileName =:= undefined), is_integer(Size) ->
         FileData = 'FileData':getInstance(),
-        case (Size > get({FileData, 'MINDOWNLOADABLEFILESIZE'})) of
+        case (Size > erlang:get({FileData, 'MINDOWNLOADABLEFILESIZE'})) of
             true ->
-            case (Size < get({FileData, 'MAXDOWNLOADABLEFILESIZE'})) of
+            case (Size < erlang:get({FileData, 'MAXDOWNLOADABLEFILESIZE'})) of
                 true ->
-                case (not (fun(Target_N74929) -> (get({Target_N74929, '$class'})):isValidRequired(Target_N74929, FileName, get({FileData, 'MINLEN'}), get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
+                case (not (fun(Target_N74929) -> (erlang:get({Target_N74929, '$class'})):isValidRequired(Target_N74929, FileName, erlang:get({FileData, 'MINLEN'}), erlang:get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
                     true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "File Name must be more than "),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MINLEN'}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " and less than "),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MAXLEN'}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " characters in length: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "<br/>");
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "File Name must be more than "),
+                    (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({FileData, 'MINLEN'}))),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " and less than "),
+                    (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({FileData, 'MAXLEN'}))),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " characters in length: "),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, FileName),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br/>");
                     false ->
                     ok
                 end;
                 false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "File Is Not The Right Size. "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MINDOWNLOADABLEFILESIZE'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "< >"),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MAXDOWNLOADABLEFILESIZE'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "<br/>")
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "File Is Not The Right Size. "),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({FileData, 'MINDOWNLOADABLEFILESIZE'}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "< >"),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({FileData, 'MAXDOWNLOADABLEFILESIZE'}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br/>")
             end;
             false -> ok
         end;

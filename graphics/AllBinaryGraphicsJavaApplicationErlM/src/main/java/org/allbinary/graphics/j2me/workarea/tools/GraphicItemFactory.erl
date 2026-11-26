@@ -23,50 +23,50 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GraphicItemFactory':new()),
+    erlang:put({?MODULE, instance}, 'GraphicItemFactory':new()),
     ok.
 
 init_fields(This) ->
     allbinary_java:init_field(This, graphicItems, undefined),
-    put({This, 'DEFAULT'}, 'SelectionToolFactory':new()),
+    erlang:put({This, 'DEFAULT'}, 'SelectionToolFactory':new()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GraphicItemFactory', instance)).
+        erlang:get(allbinary_java:static_key('GraphicItemFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, graphicItems}, (fun(Target_N65927) -> (get({Target_N65927, '$class'})):createHashMap(Target_N65927) end)('StdUtil':getInstance())),
-        (get({get({This, graphicItems}), '$class'})):put(get({This, graphicItems}), 'LinesGraphicItem':getStaticName(), 'LinesGraphicItemFactory':new()).
+        erlang:put({This, graphicItems}, (fun(Target_N65927) -> (erlang:get({Target_N65927, '$class'})):createHashMap(Target_N65927) end)('StdUtil':getInstance())),
+        (fun(Target_N65956) -> (erlang:get({Target_N65956, '$class'})):put(Target_N65956, 'LinesGraphicItem':getStaticName(), 'LinesGraphicItemFactory':new()) end)(erlang:get({This, graphicItems})).
 
 getInstance(This, ItemName) when (is_list(ItemName) orelse ItemName =:= undefined) ->
-        put({local, graphicsItemInterfaceFactoryInterface}, (get({get({This, graphicItems}), '$class'})):get(get({This, graphicItems}), ItemName)),
-        case (get({local, graphicsItemInterfaceFactoryInterface}) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N66021', graphicsItemInterfaceFactoryInterface}, (fun(Target_N66043) -> (erlang:get({Target_N66043, '$class'})):get(Target_N66043, ItemName) end)(erlang:get({This, graphicItems}))),
+        case (erlang:get({local, ?MODULE, 'N66021', graphicsItemInterfaceFactoryInterface}) =:= undefined) of
             true ->
-            put({local, graphicsItemInterfaceFactoryInterface}, get({This, 'DEFAULT'}));
+            erlang:put({local, ?MODULE, 'N66021', graphicsItemInterfaceFactoryInterface}, erlang:get({This, 'DEFAULT'}));
             false -> ok
         end,
-        get({local, graphicsItemInterfaceFactoryInterface});
+        erlang:get({local, ?MODULE, 'N66021', graphicsItemInterfaceFactoryInterface});
 % throws Exception
 getInstance(This, GraphicItemNodeList) ->
-        NumberOfItems = (get({GraphicItemNodeList, '$class'})):size(GraphicItemNodeList),
-        GraphicItemHashMap = (fun(Target_N66262) -> (get({Target_N66262, '$class'})):createHashMap(Target_N66262) end)('StdUtil':getInstance()),
-        case 'LOGGING':contains(get(allbinary_java:static_key('LOGGING', 'MENUEVENT'))) of
+        NumberOfItems = (erlang:get({GraphicItemNodeList, '$class'})):size(GraphicItemNodeList),
+        GraphicItemHashMap = (fun(Target_N66262) -> (erlang:get({Target_N66262, '$class'})):createHashMap(Target_N66262) end)('StdUtil':getInstance()),
+        case 'LOGGING':contains(erlang:get(allbinary_java:static_key('LOGGING', 'MENUEVENT'))) of
             true ->
             ok;
             false -> ok
         end,
         lists:foreach(fun(Index) ->
-            GraphicItem = 'GraphicItemBuilder':getInstance((get({GraphicItemNodeList, '$class'})):get(GraphicItemNodeList, Index)),
-            (get({GraphicItemHashMap, '$class'})):put(GraphicItemHashMap, (get({GraphicItem, '$class'})):getTreeNode(GraphicItem), GraphicItem)
+            GraphicItem = 'GraphicItemBuilder':getInstance((erlang:get({GraphicItemNodeList, '$class'})):get(GraphicItemNodeList, Index)),
+            (erlang:get({GraphicItemHashMap, '$class'})):put(GraphicItemHashMap, (erlang:get({GraphicItem, '$class'})):getTreeNode(GraphicItem), GraphicItem)
         end, lists:seq(0, NumberOfItems - 1)),
         GraphicItemHashMap.
 

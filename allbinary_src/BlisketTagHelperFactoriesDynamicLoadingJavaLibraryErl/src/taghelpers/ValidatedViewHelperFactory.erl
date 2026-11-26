@@ -25,8 +25,8 @@
 -allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "taghelpers.ValidationViewHelper"),
-    put({?MODULE, 'FACTORYNAME'}, "taghelpers.ValidationViewHelperFactory"),
+    erlang:put({?MODULE, 'CLASSNAME'}, "taghelpers.ValidationViewHelper"),
+    erlang:put({?MODULE, 'FACTORYNAME'}, "taghelpers.ValidationViewHelperFactory"),
     ok.
 
 init_fields(This) ->
@@ -36,7 +36,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,5 +46,5 @@ new() ->
 
 % throws Exception, LicensingException
 getInstance(This, HashMap, PageContext) ->
-        'HelperFactory':getInstance(get(allbinary_java:static_key('ValidatedViewHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('ValidatedViewHelperFactory', 'CLASSNAME')), HashMap, PageContext).
+        'HelperFactory':getInstance(erlang:get(allbinary_java:static_key('ValidatedViewHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('ValidatedViewHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 

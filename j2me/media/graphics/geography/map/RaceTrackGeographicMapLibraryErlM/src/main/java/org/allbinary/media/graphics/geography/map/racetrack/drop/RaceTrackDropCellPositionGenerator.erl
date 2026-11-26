@@ -41,36 +41,36 @@
     apply('BaseDropCellPositionGenerator', Function, Arguments).
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     allbinary_java:init_field(This, timeDelayHelper, undefined),
-    put({This, 'STRAIGHTAWAY'}, 4),
-    put({This, raceTrackGeographicMap}, get(allbinary_java:static_key('NullRaceTrackGeographicMap', 'NULL_RACE_TRACK_GEOGRAPHIC_MAP'))),
-    put({This, raceTrackGeographicMapCellTypeFactory}, 'GeographicMapCellTypeFactory':getInstance()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, 'STRAIGHTAWAY'}, 4),
+    erlang:put({This, raceTrackGeographicMap}, erlang:get(allbinary_java:static_key('NullRaceTrackGeographicMap', 'NULL_RACE_TRACK_GEOGRAPHIC_MAP'))),
+    erlang:put({This, raceTrackGeographicMapCellTypeFactory}, 'GeographicMapCellTypeFactory':getInstance()),
+    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'BaseDropCellPositionGenerator':'$init'(This),
     init_fields(This),
-        put({This, timeDelayHelper}, 'TimeDelayHelper':new(10000)).
+        erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(10000)).
 
 init(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})).
+        (fun(Target_N66584) -> (erlang:get({Target_N66584, '$class'})):clear(Target_N66584) end)(erlang:get({This, list})).
 
 % throws Exception
 isDropAllowedAt(This, GeographicMapCellPosition) ->
         try
-        RaceTrackGeographicMapCellType = (get({get({This, raceTrackGeographicMap}), '$class'})):getCellTypeAt(get({This, raceTrackGeographicMap}), GeographicMapCellPosition),
-        RaceTrackGeographicMapCellTypeFactory = get({This, raceTrackGeographicMapCellTypeFactory}),
-        case ((RaceTrackGeographicMapCellType =:= get({RaceTrackGeographicMapCellTypeFactory, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'})) orelse (RaceTrackGeographicMapCellType =:= get({RaceTrackGeographicMapCellTypeFactory, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'}))) of
+        RaceTrackGeographicMapCellType = (fun(Target_N66650) -> (erlang:get({Target_N66650, '$class'})):getCellTypeAt(Target_N66650, GeographicMapCellPosition) end)(erlang:get({This, raceTrackGeographicMap})),
+        RaceTrackGeographicMapCellTypeFactory = erlang:get({This, raceTrackGeographicMapCellTypeFactory}),
+        case ((RaceTrackGeographicMapCellType =:= erlang:get({RaceTrackGeographicMapCellTypeFactory, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'})) orelse (RaceTrackGeographicMapCellType =:= erlang:get({RaceTrackGeographicMapCellTypeFactory, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'}))) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -80,30 +80,30 @@ isDropAllowedAt(This, GeographicMapCellPosition) ->
 
 % throws Exception
 update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
-        (get({This, '$class'})):init(This),
+        (erlang:get({This, '$class'})):init(This),
         BaseRaceTrackGeographicMap = GeographicMapInterface,
-        put({This, raceTrackGeographicMap}, BaseRaceTrackGeographicMap),
-        put({This, raceTrackGeographicMapCellTypeFactory}, (get({BaseRaceTrackGeographicMap, '$class'})):getGeographicMapCellTypeFactory(BaseRaceTrackGeographicMap)),
+        erlang:put({This, raceTrackGeographicMap}, BaseRaceTrackGeographicMap),
+        erlang:put({This, raceTrackGeographicMapCellTypeFactory}, (erlang:get({BaseRaceTrackGeographicMap, '$class'})):getGeographicMapCellTypeFactory(BaseRaceTrackGeographicMap)),
         RoadGeographicMapCellHistory = 'RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance(),
-        TrackedList = (get({RoadGeographicMapCellHistory, '$class'})):getTracked(RoadGeographicMapCellHistory),
-        put({local, geographicMapCellPosition}, undefined),
-        LastIndex = ((get({TrackedList, '$class'})):size(TrackedList) - 1),
-        put({local, total}, 0),
-        put({local, ahead}, 0),
+        TrackedList = (erlang:get({RoadGeographicMapCellHistory, '$class'})):getTracked(RoadGeographicMapCellHistory),
+        erlang:put({local, ?MODULE, 'N66923', geographicMapCellPosition}, undefined),
+        LastIndex = ((erlang:get({TrackedList, '$class'})):size(TrackedList) - 1),
+        erlang:put({local, ?MODULE, 'N66923', total}, 0),
+        erlang:put({local, ?MODULE, 'N66923', ahead}, 0),
         lists:foreach(fun(Index) ->
-            put({local, geographicMapCellPosition}, (get({TrackedList, '$class'})):get(TrackedList, Index)),
-            put({local, total}, 0),
-            put({local, ahead}, Index),
-            try (fun Loop() -> case (get({This, '$class'})):isDropAllowedAt(This, (get({TrackedList, '$class'})):get(TrackedList, get({local, ahead}))) of true ->
-                put({local, total}, get({local, total}) + 1),
-                case (get({local, total}) > get({This, 'STRAIGHTAWAY'})) of
+            erlang:put({local, ?MODULE, 'N66923', geographicMapCellPosition}, (erlang:get({TrackedList, '$class'})):get(TrackedList, Index)),
+            erlang:put({local, ?MODULE, 'N66923', total}, 0),
+            erlang:put({local, ?MODULE, 'N66923', ahead}, Index),
+            try (fun Loop() -> case (erlang:get({This, '$class'})):isDropAllowedAt(This, (erlang:get({TrackedList, '$class'})):get(TrackedList, erlang:get({local, ?MODULE, 'N66923', ahead}))) of true ->
+                erlang:put({local, ?MODULE, 'N66923', total}, erlang:get({local, ?MODULE, 'N66923', total}) + 1),
+                case (erlang:get({local, ?MODULE, 'N66923', total}) > erlang:get({This, 'STRAIGHTAWAY'})) of
                     true ->
-                    (get({get({This, list}), '$class'})):add(get({This, list}), get({local, geographicMapCellPosition})),
+                    (fun(Target_N67486) -> (erlang:get({Target_N67486, '$class'})):add(Target_N67486, erlang:get({local, ?MODULE, 'N66923', geographicMapCellPosition})) end)(erlang:get({This, list})),
                     throw('$break');
                     false -> ok
                 end,
-                put({local, ahead}, get({local, ahead}) + 1),
-                case (get({local, ahead}) > LastIndex) of
+                erlang:put({local, ?MODULE, 'N66923', ahead}, erlang:get({local, ?MODULE, 'N66923', ahead}) + 1),
+                case (erlang:get({local, ?MODULE, 'N66923', ahead}) > LastIndex) of
                     true ->
                     throw('$break');
                     false -> ok
@@ -111,23 +111,23 @@ update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
                 Loop();
             false -> ok end end)() catch throw:'$break' -> ok end
         end, lists:seq(LastIndex, 0 + 1, -1)),
-        Size = (get({get({This, list}), '$class'})):size(get({This, list})),
+        Size = (fun(Target_N67716) -> (erlang:get({Target_N67716, '$class'})):size(Target_N67716) end)(erlang:get({This, list})),
         lists:foreach(fun(Index) ->
-            (get({This, '$class'})):drop(This, AllBinaryGameLayerManager, Index)
+            (erlang:get({This, '$class'})):drop(This, AllBinaryGameLayerManager, Index)
         end, lists:seq((Size - 1), 0, -1)).
 
 % throws Exception
 processTick(This, AllBinaryLayerManager) ->
-        case (get({get({This, timeDelayHelper}), '$class'})):isTime(get({This, timeDelayHelper}), get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) of
+        case (fun(Target_N68023) -> (erlang:get({Target_N68023, '$class'})):isTime(Target_N68023, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, timeDelayHelper})) of
             true ->
-            Index = (get({get({This, basicArrayListUtil}), '$class'})):getRandomIndex(get({This, basicArrayListUtil}), get({This, list})),
-            (get({This, '$class'})):drop(This, AllBinaryLayerManager, Index);
+            Index = (fun(Target_N68085) -> (erlang:get({Target_N68085, '$class'})):getRandomIndex(Target_N68085, erlang:get({This, list})) end)(erlang:get({This, basicArrayListUtil})),
+            (erlang:get({This, '$class'})):drop(This, AllBinaryLayerManager, Index);
             false -> ok
         end.
 
 % throws Exception
 drop(This, AllBinaryLayerManager, Index) when is_integer(Index) ->
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})});
+        erlang:error({'Exception', erlang:get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})});
 drop(This, Argument1, Argument2) ->
     'BaseDropCellPositionGenerator':drop(This, Argument1, Argument2).
 

@@ -29,21 +29,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TagWorkFlowFactory':new()),
+    erlang:put({?MODULE, instance}, 'TagWorkFlowFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TagWorkFlowFactory', instance)).
+        erlang:get(allbinary_java:static_key('TagWorkFlowFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -55,25 +55,25 @@ new() ->
 getInstance(This, AbeClientInformation, PropertiesHashMap, PageContext) ->
         try
         try
-            put({local, workFlowClassName}, (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get(allbinary_java:static_key('DynamicObjectData', 'NAME')))),
-            Params = array:new(2, {default, undefined}),
-            Classes = array:new(2, {default, undefined}),
-            array:set(0, get({PropertiesHashMap, '$class'}), Classes),
-            array:set(1, (fun(Target_N66414) -> (get({Target_N66414, '$class'})):getClass(Target_N66414, AbeClientInformation, "javax.servlet.jsp.PageContext") end)('AbeFactory':getInstance()), Classes),
-            array:set(0, PropertiesHashMap, Params),
-            array:set(1, PageContext, Params),
-            throw({'$return', (fun(Target_N66555) -> (get({Target_N66555, '$class'})):getInstance(Target_N66555, AbeClientInformation, get({local, workFlowClassName}), Classes, Params) end)('AbeFactory':getInstance())})
+            erlang:put({local, ?MODULE, 'N66125', workFlowClassName}, (erlang:get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, erlang:get(allbinary_java:static_key('DynamicObjectData', 'NAME')))),
+            erlang:put({local, ?MODULE, 'N66125', params}, array:new(2, {default, undefined})),
+            erlang:put({local, ?MODULE, 'N66125', classes}, array:new(2, {default, undefined})),
+            erlang:put({local, ?MODULE, 'N66125', classes}, array:set(0, erlang:get({PropertiesHashMap, '$class'}), erlang:get({local, ?MODULE, 'N66125', classes}))),
+            erlang:put({local, ?MODULE, 'N66125', classes}, array:set(1, (fun(Target_N66414) -> (erlang:get({Target_N66414, '$class'})):getClass(Target_N66414, AbeClientInformation, "javax.servlet.jsp.PageContext") end)('AbeFactory':getInstance()), erlang:get({local, ?MODULE, 'N66125', classes}))),
+            erlang:put({local, ?MODULE, 'N66125', params}, array:set(0, PropertiesHashMap, erlang:get({local, ?MODULE, 'N66125', params}))),
+            erlang:put({local, ?MODULE, 'N66125', params}, array:set(1, PageContext, erlang:get({local, ?MODULE, 'N66125', params}))),
+            throw({'$return', (fun(Target_N66555) -> (erlang:get({Target_N66555, '$class'})):getInstance(Target_N66555, AbeClientInformation, erlang:get({local, ?MODULE, 'N66125', workFlowClassName}), erlang:get({local, ?MODULE, 'N66125', classes}), erlang:get({local, ?MODULE, 'N66125', params})) end)('AbeFactory':getInstance())})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66639) -> (get({Target_N66639, '$class'})):contains(Target_N66639, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66639) -> (erlang:get({Target_N66639, '$class'})):contains(Target_N66639, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                put({local, workFlowClassName}, (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get(allbinary_java:static_key('DynamicObjectData', 'NAME')))),
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Failed To Get Instance: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({local, workFlowClassName})),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "->"),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), atom_to_list(get({get(allbinary_java:static_key('TagWorkFlowFactory', instance)), '$class'}))),
-                put({local, commonStrings}, 'CommonStrings':getInstance()),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({local, commonStrings}), 'GET_INSTANCE'}), E);
+                erlang:put({local, ?MODULE, 'N66125', workFlowClassName}, (erlang:get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, erlang:get(allbinary_java:static_key('DynamicObjectData', 'NAME')))),
+                erlang:put({local, ?MODULE, 'N66125', stringBuffer}, 'StringMaker':new()),
+                (fun(Target_N66825) -> (erlang:get({Target_N66825, '$class'})):append(Target_N66825, "Failed To Get Instance: ") end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})),
+                (fun(Target_N66852) -> (erlang:get({Target_N66852, '$class'})):append(Target_N66852, erlang:get({local, ?MODULE, 'N66125', workFlowClassName})) end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})),
+                (fun(Target_N66883) -> (erlang:get({Target_N66883, '$class'})):append(Target_N66883, "->") end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})),
+                (fun(Target_N66910) -> (erlang:get({Target_N66910, '$class'})):append(Target_N66910, atom_to_list(erlang:get({erlang:get(allbinary_java:static_key('TagWorkFlowFactory', instance)), '$class'}))) end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})),
+                erlang:put({local, ?MODULE, 'N66125', commonStrings}, 'CommonStrings':getInstance()),
+                (fun(Target_N67015) -> (erlang:get({Target_N67015, '$class'})):put(Target_N67015, (fun(Target_N67035) -> (erlang:get({Target_N67035, '$class'})):toString(Target_N67035) end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})), This, erlang:get({erlang:get({local, ?MODULE, 'N66125', commonStrings}), 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

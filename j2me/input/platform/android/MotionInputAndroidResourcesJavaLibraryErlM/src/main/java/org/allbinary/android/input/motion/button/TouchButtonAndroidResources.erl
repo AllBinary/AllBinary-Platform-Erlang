@@ -42,7 +42,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -55,35 +55,35 @@ init(This) ->
         ResourceUtil = 'ResourceUtil':getInstance(),
         AndroidResources = 'AndroidResources':getInstance(),
         RESOURCE_STRING_ARRAY = array:from_list(['TouchButtonBlankResource':getInstance(), 'TouchButtonGenericActionResource':getInstance(), 'TouchButtonStartResource':getInstance(), 'TouchButtonUpResource':getInstance(), 'TouchButtonDownResource':getInstance(), 'TouchButtonTurnLeftResource':getInstance(), 'TouchButtonTurnRightResource':getInstance(), 'TouchButtonStrafeLeftResource':getInstance(), 'TouchButtonStrafeRightResource':getInstance()]),
-        RESOURCE_ARRAY = array:new(array:size(RESOURCE_STRING_ARRAY), {default, 0}),
-        case (get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) =:= 128) of
+        erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:new(array:size(RESOURCE_STRING_ARRAY), {default, 0})),
+        case (erlang:get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) =:= 128) of
             true ->
-            array:set(0, get({get({AndroidResources, raw}), touch_button_128_by_128}), RESOURCE_ARRAY),
-            array:set(1, get({get({AndroidResources, raw}), touch_button_generic_action_128_by_128}), RESOURCE_ARRAY),
-            array:set(2, get({get({AndroidResources, raw}), touch_button_start_128_by_128}), RESOURCE_ARRAY),
-            array:set(3, get({get({AndroidResources, raw}), touch_button_up_arrow_128_by_128}), RESOURCE_ARRAY),
-            array:set(4, get({get({AndroidResources, raw}), touch_button_down_arrow_128_by_128}), RESOURCE_ARRAY),
-            array:set(5, get({get({AndroidResources, raw}), touch_button_turn_left_arrow_128_by_128}), RESOURCE_ARRAY),
-            array:set(6, get({get({AndroidResources, raw}), touch_button_turn_right_arrow_128_by_128}), RESOURCE_ARRAY),
-            array:set(7, get({get({AndroidResources, raw}), touch_button_strafe_left_arrow_128_by_128}), RESOURCE_ARRAY),
-            array:set(8, get({get({AndroidResources, raw}), touch_button_strafe_right_arrow_128_by_128}), RESOURCE_ARRAY),
-            case (fun(Target_N67402) -> (get({Target_N67402, '$class'})):isOverScan(Target_N67402) end)((fun(Target_N67409) -> (get({Target_N67409, '$class'})):getOperatingSystemInstance(Target_N67409) end)('OperatingSystemFactory':getInstance())) of
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(0, erlang:get({erlang:get({AndroidResources, raw}), touch_button_128_by_128}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(1, erlang:get({erlang:get({AndroidResources, raw}), touch_button_generic_action_128_by_128}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(2, erlang:get({erlang:get({AndroidResources, raw}), touch_button_start_128_by_128}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(3, erlang:get({erlang:get({AndroidResources, raw}), touch_button_up_arrow_128_by_128}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(4, erlang:get({erlang:get({AndroidResources, raw}), touch_button_down_arrow_128_by_128}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(5, erlang:get({erlang:get({AndroidResources, raw}), touch_button_turn_left_arrow_128_by_128}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(6, erlang:get({erlang:get({AndroidResources, raw}), touch_button_turn_right_arrow_128_by_128}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(7, erlang:get({erlang:get({AndroidResources, raw}), touch_button_strafe_left_arrow_128_by_128}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(8, erlang:get({erlang:get({AndroidResources, raw}), touch_button_strafe_right_arrow_128_by_128}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            case (fun(Target_N67402) -> (erlang:get({Target_N67402, '$class'})):isOverScan(Target_N67402) end)((fun(Target_N67409) -> (erlang:get({Target_N67409, '$class'})):getOperatingSystemInstance(Target_N67409) end)('OperatingSystemFactory':getInstance())) of
                 true ->
-                (get({ResourceUtil, '$class'})):addResource(ResourceUtil, get({array:get(2, RESOURCE_STRING_ARRAY), 'HINT'}), allbinary_java:to_string(get({get({AndroidResources, raw}), ouya_o})));
+                (erlang:get({ResourceUtil, '$class'})):addResource(ResourceUtil, erlang:get({array:get(2, RESOURCE_STRING_ARRAY), 'HINT'}), allbinary_java:to_string(erlang:get({erlang:get({AndroidResources, raw}), ouya_o})));
                 false -> ok
             end;
             false ->
-            array:set(0, get({get({AndroidResources, raw}), touch_button_64_by_64}), RESOURCE_ARRAY),
-            array:set(1, get({get({AndroidResources, raw}), touch_button_generic_action_64_by_64}), RESOURCE_ARRAY),
-            array:set(2, get({get({AndroidResources, raw}), touch_button_start_64_by_64}), RESOURCE_ARRAY),
-            array:set(3, get({get({AndroidResources, raw}), touch_button_up_arrow_64_by_64}), RESOURCE_ARRAY),
-            array:set(4, get({get({AndroidResources, raw}), touch_button_down_arrow_64_by_64}), RESOURCE_ARRAY),
-            array:set(5, get({get({AndroidResources, raw}), touch_button_turn_left_arrow_64_by_64}), RESOURCE_ARRAY),
-            array:set(6, get({get({AndroidResources, raw}), touch_button_turn_right_arrow_64_by_64}), RESOURCE_ARRAY),
-            array:set(7, get({get({AndroidResources, raw}), touch_button_strafe_left_arrow_64_by_64}), RESOURCE_ARRAY),
-            array:set(8, get({get({AndroidResources, raw}), touch_button_strafe_right_arrow_64_by_64}), RESOURCE_ARRAY)
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(0, erlang:get({erlang:get({AndroidResources, raw}), touch_button_64_by_64}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(1, erlang:get({erlang:get({AndroidResources, raw}), touch_button_generic_action_64_by_64}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(2, erlang:get({erlang:get({AndroidResources, raw}), touch_button_start_64_by_64}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(3, erlang:get({erlang:get({AndroidResources, raw}), touch_button_up_arrow_64_by_64}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(4, erlang:get({erlang:get({AndroidResources, raw}), touch_button_down_arrow_64_by_64}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(5, erlang:get({erlang:get({AndroidResources, raw}), touch_button_turn_left_arrow_64_by_64}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(6, erlang:get({erlang:get({AndroidResources, raw}), touch_button_turn_right_arrow_64_by_64}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(7, erlang:get({erlang:get({AndroidResources, raw}), touch_button_strafe_left_arrow_64_by_64}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))),
+            erlang:put({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}, array:set(8, erlang:get({erlang:get({AndroidResources, raw}), touch_button_strafe_right_arrow_64_by_64}), erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'})))
         end,
         lists:foreach(fun(Index) ->
-            (get({ResourceUtil, '$class'})):addResource(ResourceUtil, get({array:get(Index, RESOURCE_STRING_ARRAY), 'RESOURCE'}), allbinary_java:to_string(array:get(Index, RESOURCE_ARRAY)))
-        end, lists:seq(0, array:size(RESOURCE_ARRAY) - 1)).
+            (erlang:get({ResourceUtil, '$class'})):addResource(ResourceUtil, erlang:get({array:get(Index, RESOURCE_STRING_ARRAY), 'RESOURCE'}), allbinary_java:to_string(array:get(Index, erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'}))))
+        end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N66101', 'RESOURCE_ARRAY'})) - 1)).
 

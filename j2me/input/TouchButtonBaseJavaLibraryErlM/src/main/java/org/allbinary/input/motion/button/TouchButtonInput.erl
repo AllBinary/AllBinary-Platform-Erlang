@@ -33,17 +33,17 @@
     apply('Input', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
-    put({This, 'TOUCH_BUTTON_SOURCE_ID'}, get({get({This, gameKeyEventFactory}), 'TOUCH_BUTTON_SOURCE_ID'})),
-    put({This, gameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
+    erlang:put({This, 'TOUCH_BUTTON_SOURCE_ID'}, erlang:get({erlang:get({This, gameKeyEventFactory}), 'TOUCH_BUTTON_SOURCE_ID'})),
+    erlang:put({This, gameKeyEvent}, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
     ok.
 
 
 new(Id, Name) when is_integer(Id), (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Id, Name),
     This.
 
@@ -51,20 +51,20 @@ new(Id, Name) when is_integer(Id), (is_list(Name) orelse Name =:= undefined) ->
         'Input':'$init'(This, Id, Name),
         init_fields(This),
         InputFactory = 'InputFactory':getInstance(),
-        (get({InputFactory, '$class'})):add(InputFactory, (get({This, '$class'})):getId(This), This).
+        (erlang:get({InputFactory, '$class'})):add(InputFactory, (erlang:get({This, '$class'})):getId(This), This).
 
 update(This, InputToGameKeyMapping) ->
         try
-            GameKey = (get({InputToGameKeyMapping, '$class'})):getInstance(InputToGameKeyMapping, (get({This, '$class'})):getId(This)),
-            put({This, gameKeyEvent}, (get({get({This, gameKeyEventFactory}), '$class'})):getInstanceForInput(get({This, gameKeyEventFactory}), This, GameKey))
+            GameKey = (erlang:get({InputToGameKeyMapping, '$class'})):getInstance(InputToGameKeyMapping, (erlang:get({This, '$class'})):getId(This)),
+            erlang:put({This, gameKeyEvent}, (fun(Target_N66347) -> (erlang:get({Target_N66347, '$class'})):getInstanceForInput(Target_N66347, This, GameKey) end)(erlang:get({This, gameKeyEventFactory})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'UPDATE'}), E)
+            (fun(Target_N66447) -> (erlang:get({Target_N66447, '$class'})):put(Target_N66447, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'UPDATE'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getSourceId(This) ->
-        get({This, 'TOUCH_BUTTON_SOURCE_ID'}).
+        erlang:get({This, 'TOUCH_BUTTON_SOURCE_ID'}).
 
 getGameKeyEvent(This) ->
-        get({This, gameKeyEvent}).
+        erlang:get({This, gameKeyEvent}).
 

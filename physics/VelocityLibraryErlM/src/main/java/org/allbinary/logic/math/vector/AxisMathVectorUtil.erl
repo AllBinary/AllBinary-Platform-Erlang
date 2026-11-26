@@ -19,17 +19,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AxisMathVectorUtil':new()),
+    erlang:put({?MODULE, instance}, 'AxisMathVectorUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, noDecimalTrigTable}, 'NoDecimalTrigTable':getInstance()),
+    erlang:put({This, noDecimalTrigTable}, 'NoDecimalTrigTable':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,14 +38,14 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AxisMathVectorUtil', instance)).
+        erlang:get(allbinary_java:static_key('AxisMathVectorUtil', instance)).
 
 calculateX(This, Magnitude, Angle) when is_integer(Magnitude), is_integer(Angle) ->
-        ((Magnitude * (get({get({This, noDecimalTrigTable}), '$class'})):cos(get({This, noDecimalTrigTable}), Angle)) / 10).
+        allbinary_java:divide((Magnitude * (fun(Target_N65794) -> (erlang:get({Target_N65794, '$class'})):cos(Target_N65794, Angle) end)(erlang:get({This, noDecimalTrigTable}))), 10).
 
 calculateY(This, Magnitude, Angle) when is_integer(Magnitude), is_integer(Angle) ->
-        ((Magnitude * (get({get({This, noDecimalTrigTable}), '$class'})):sin(get({This, noDecimalTrigTable}), Angle)) / 10).
+        allbinary_java:divide((Magnitude * (fun(Target_N65905) -> (erlang:get({Target_N65905, '$class'})):sin(Target_N65905, Angle) end)(erlang:get({This, noDecimalTrigTable}))), 10).
 
 calculateZ(This, Magnitude, OtherAngle) when is_integer(Magnitude), is_integer(OtherAngle) ->
-        ((Magnitude * (get({get({This, noDecimalTrigTable}), '$class'})):sin(get({This, noDecimalTrigTable}), OtherAngle)) / 10).
+        allbinary_java:divide((Magnitude * (fun(Target_N66016) -> (erlang:get({Target_N66016, '$class'})):sin(Target_N66016, OtherAngle) end)(erlang:get({This, noDecimalTrigTable}))), 10).
 

@@ -30,19 +30,19 @@
     apply('BasicQueue', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'BasicEmailQueue':new()),
-    put({?MODULE, basicEmailQueue}, undefined),
+    erlang:put({?MODULE, instance}, 'BasicEmailQueue':new()),
+    erlang:put({?MODULE, basicEmailQueue}, undefined),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,43 +52,43 @@ new() ->
         ok.
 
 getInstance() ->
-        case (get(allbinary_java:static_key('BasicEmailQueue', basicEmailQueue)) =:= undefined) of
+        case (erlang:get(allbinary_java:static_key('BasicEmailQueue', basicEmailQueue)) =:= undefined) of
             true ->
-            put(allbinary_java:static_key('BasicEmailQueue', basicEmailQueue), 'BasicEmailQueue':new());
+            erlang:put(allbinary_java:static_key('BasicEmailQueue', basicEmailQueue), 'BasicEmailQueue':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('BasicEmailQueue', basicEmailQueue)).
+        erlang:get(allbinary_java:static_key('BasicEmailQueue', basicEmailQueue)).
 
 % throws Exception
 offer(This, EmailInterface) ->
-        (get({This, '$class'})):offer(This, EmailInterface),
-        (get({This, '$class'})):post(This, EmailInterface),
+        (erlang:get({This, '$class'})):offer(This, EmailInterface),
+        (erlang:get({This, '$class'})):post(This, EmailInterface),
         true.
 
 remove(This, EmailInterface) ->
-        (get({This, '$class'})):remove(This, EmailInterface).
+        (erlang:get({This, '$class'})):remove(This, EmailInterface).
 
 remove(This) ->
         undefined.
 
 % throws Exception
 post(This, EmailInterface) ->
-        case (get({This, '$class'})):send(This, EmailInterface) of
+        case (erlang:get({This, '$class'})):send(This, EmailInterface) of
             true ->
-            (get({This, '$class'})):remove(This, EmailInterface),
-            (get({This, '$class'})):processAllUnsent(This);
+            (erlang:get({This, '$class'})):remove(This, EmailInterface),
+            (erlang:get({This, '$class'})):processAllUnsent(This);
             false -> ok
         end.
 
 % throws Exception
 processAllUnsent(This) ->
-        Size = (get({get({This, queueVector}), '$class'})):size(get({This, queueVector})),
+        Size = (fun(Target_N66533) -> (erlang:get({Target_N66533, '$class'})):size(Target_N66533) end)(erlang:get({This, queueVector})),
         lists:foreach(fun(Index) ->
-            EmailInterface = (get({get({This, queueVector}), '$class'})):get(get({This, queueVector}), Index),
-            case (get({This, '$class'})):send(This, EmailInterface) of
+            EmailInterface = (fun(Target_N66583) -> (erlang:get({Target_N66583, '$class'})):get(Target_N66583, Index) end)(erlang:get({This, queueVector})),
+            case (erlang:get({This, '$class'})):send(This, EmailInterface) of
                 true ->
-                (get({This, '$class'})):remove(This, EmailInterface),
-                (get({This, '$class'})):processAllUnsent(This);
+                (erlang:get({This, '$class'})):remove(This, EmailInterface),
+                (erlang:get({This, '$class'})):processAllUnsent(This);
                 false -> ok
             end
         end, lists:seq(0, Size - 1)).
@@ -96,22 +96,22 @@ processAllUnsent(This) ->
 send(This, EmailInterface) ->
         try
         try
-            case (fun(Target_N66830) -> (get({Target_N66830, '$class'})):contains(Target_N66830, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66830) -> (erlang:get({Target_N66830, '$class'})):contains(Target_N66830, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Sending: ", (get({EmailInterface, '$class'})):log(EmailInterface)]), This, "send");
+                (fun(Target_N66889) -> (erlang:get({Target_N66889, '$class'})):putF(Target_N66889, allbinary_java:string_concat(["Sending: ", (erlang:get({EmailInterface, '$class'})):log(EmailInterface)]), This, "send") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            'Transport':send((get({EmailInterface, '$class'})):getMimeMessage(EmailInterface)),
-            case (fun(Target_N66993) -> (get({Target_N66993, '$class'})):contains(Target_N66993, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            'Transport':send((erlang:get({EmailInterface, '$class'})):getMimeMessage(EmailInterface)),
+            case (fun(Target_N66993) -> (erlang:get({Target_N66993, '$class'})):contains(Target_N66993, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Email Send Debug: ", (get({EmailInterface, '$class'})):getDebugInfo(EmailInterface)]), This, "send");
+                (fun(Target_N67052) -> (erlang:get({Target_N67052, '$class'})):putF(Target_N67052, allbinary_java:string_concat(["Email Send Debug: ", (erlang:get({EmailInterface, '$class'})):getDebugInfo(EmailInterface)]), This, "send") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67133) -> (get({Target_N67133, '$class'})):contains(Target_N67133, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67133) -> (erlang:get({Target_N67133, '$class'})):contains(Target_N67133, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Failed Email Send Debug: ", (get({EmailInterface, '$class'})):getDebugInfo(EmailInterface)]), This, "send", E);
+                (fun(Target_N67192) -> (erlang:get({Target_N67192, '$class'})):put(Target_N67192, allbinary_java:string_concat(["Failed Email Send Debug: ", (erlang:get({EmailInterface, '$class'})):getDebugInfo(EmailInterface)]), This, "send", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})

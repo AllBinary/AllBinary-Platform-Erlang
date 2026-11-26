@@ -32,17 +32,17 @@ init_fields(This) ->
 new(StoreFrontOrdersHistoryStatisticsInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontOrdersHistoryStatisticsInterface),
     This.
 
 '$init'(This, StoreFrontOrdersHistoryStatisticsInterface) ->
     init_fields(This),
-        put({This, storeFrontOrdersHistoryStatisticsInterface}, StoreFrontOrdersHistoryStatisticsInterface).
+        erlang:put({This, storeFrontOrdersHistoryStatisticsInterface}, StoreFrontOrdersHistoryStatisticsInterface).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        HashMap = (get({get({This, storeFrontOrdersHistoryStatisticsInterface}), '$class'})):toHashMap(get({This, storeFrontOrdersHistoryStatisticsInterface})),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'StoreFrontOrdersHistoryStatisticsData':getInstance(), 'NAME'}), HashMap),
+        HashMap = (fun(Target_N65889) -> (erlang:get({Target_N65889, '$class'})):toHashMap(Target_N65889) end)(erlang:get({This, storeFrontOrdersHistoryStatisticsInterface})),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get({'StoreFrontOrdersHistoryStatisticsData':getInstance(), 'NAME'}), HashMap),
         Node.
 

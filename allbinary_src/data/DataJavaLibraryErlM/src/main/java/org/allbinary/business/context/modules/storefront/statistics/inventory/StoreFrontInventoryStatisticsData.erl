@@ -18,23 +18,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StoreFrontInventoryStatisticsData':new()),
+    erlang:put({?MODULE, instance}, 'StoreFrontInventoryStatisticsData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "STOREFRONT_INVENTORY_STATISTICS_NAME"),
-    put({This, 'NUMBEROFITEMS'}, "STOREFRONT_INVENTORY_STATISTICS_NUMBER_OF_ITEMS"),
-    put({This, 'TOTALVALUE'}, "STOREFRONT_INVENTORY_STATISTICS_TOTAL_VALUE"),
+    erlang:put({This, 'NAME'}, "STOREFRONT_INVENTORY_STATISTICS_NAME"),
+    erlang:put({This, 'NUMBEROFITEMS'}, "STOREFRONT_INVENTORY_STATISTICS_NUMBER_OF_ITEMS"),
+    erlang:put({This, 'TOTALVALUE'}, "STOREFRONT_INVENTORY_STATISTICS_TOTAL_VALUE"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StoreFrontInventoryStatisticsData', instance)).
+        erlang:get(allbinary_java:static_key('StoreFrontInventoryStatisticsData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

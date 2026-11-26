@@ -28,38 +28,38 @@ init_fields(This) ->
 new(Width, Height, Points, TotalFrames) when is_integer(Width), is_integer(Height), (is_tuple(Points) orelse Points =:= undefined), is_integer(TotalFrames) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height, Points, TotalFrames),
     This.
 
 '$init'(This, Width, Height, Points, TotalFrames) when is_integer(Width), is_integer(Height), (is_tuple(Points) orelse Points =:= undefined), is_integer(TotalFrames) ->
     init_fields(This),
-        put({This, width}, Width),
-        put({This, height}, Height),
-        put({This, points}, Points),
-        put({This, totalFrames}, TotalFrames).
+        erlang:put({This, width}, Width),
+        erlang:put({This, height}, Height),
+        erlang:put({This, points}, Points),
+        erlang:put({This, totalFrames}, TotalFrames).
 
 getWidth(This) ->
-        get({This, width}).
+        erlang:get({This, width}).
 
 setWidth(This, Width) when is_integer(Width) ->
-        put({This, width}, Width).
+        erlang:put({This, width}, Width).
 
 getHeight(This) ->
-        get({This, height}).
+        erlang:get({This, height}).
 
 setHeight(This, Height) when is_integer(Height) ->
-        put({This, height}, Height).
+        erlang:put({This, height}, Height).
 
 getPoints(This) ->
-        get({This, points}).
+        erlang:get({This, points}).
 
 setPoints(This, Points) when (is_tuple(Points) orelse Points =:= undefined) ->
-        put({This, points}, Points).
+        erlang:put({This, points}, Points).
 
 getTotalFrames(This) ->
-        get({This, totalFrames}).
+        erlang:get({This, totalFrames}).
 
 setTotalFrames(This, TotalFrames) when is_integer(TotalFrames) ->
-        put({This, totalFrames}, TotalFrames).
+        erlang:put({This, totalFrames}, TotalFrames).
 

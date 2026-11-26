@@ -29,15 +29,15 @@
     apply('MiniMapLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, image}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, image}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(GeographicMapInterface, ViewPosition) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, ViewPosition),
     This.
 
@@ -47,11 +47,11 @@ new(GeographicMapInterface, ViewPosition) ->
 
 % throws Exception
 init(This) ->
-        AWidth = (get({get({This, allBinaryTiledLayer}), '$class'})):getWidth(get({This, allBinaryTiledLayer})),
-        AHeight = (get({get({This, allBinaryTiledLayer}), '$class'})):getHeight(get({This, allBinaryTiledLayer})),
-        put({This, image}, 'PaintableToImageUtil':getImage(get({This, allBinaryTiledLayer}), AWidth, AHeight)).
+        AWidth = (fun(Target_N65957) -> (erlang:get({Target_N65957, '$class'})):getWidth(Target_N65957) end)(erlang:get({This, allBinaryTiledLayer})),
+        AHeight = (fun(Target_N65999) -> (erlang:get({Target_N65999, '$class'})):getHeight(Target_N65999) end)(erlang:get({This, allBinaryTiledLayer})),
+        erlang:put({This, image}, 'PaintableToImageUtil':getImage(erlang:get({This, allBinaryTiledLayer}), AWidth, AHeight)).
 
 paint(This, Graphics) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, image}), get({This, x}), get({This, y}), get({This, anchor})),
-        (get({This, '$class'})):paintDots(This, Graphics).
+        (erlang:get({Graphics, '$class'})):drawImage(Graphics, erlang:get({This, image}), erlang:get({This, x}), erlang:get({This, y}), erlang:get({This, anchor})),
+        (erlang:get({This, '$class'})):paintDots(This, Graphics).
 

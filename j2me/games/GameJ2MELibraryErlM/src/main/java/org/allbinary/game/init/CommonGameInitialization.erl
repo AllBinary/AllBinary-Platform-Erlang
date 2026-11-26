@@ -32,14 +32,14 @@
     apply('BaseGameInitialization', Function, Arguments).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 new(ResourceInitializationArray, Portion) when (is_tuple(ResourceInitializationArray) orelse ResourceInitializationArray =:= undefined), is_integer(Portion) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ResourceInitializationArray, Portion),
     This.
 
@@ -51,18 +51,18 @@ new(ResourceInitializationArray, Portion) when (is_tuple(ResourceInitializationA
 init(This, AbeClientInformation, CommandListener, Level) when is_integer(Level) ->
         'BaseGameInitialization':init(This, AbeClientInformation, CommandListener, Level),
         ResourceLoadingLevelFactory = 'ResourceLoadingLevelFactory':getInstance(),
-        case ((not (get({This, '$class'})):isGameInitialized(This)) andalso (Level =:= (get({get({ResourceLoadingLevelFactory, 'LOAD_ALL'}), '$class'})):getLevel(get({ResourceLoadingLevelFactory, 'LOAD_ALL'})))) of
+        case ((not (erlang:get({This, '$class'})):isGameInitialized(This)) andalso (Level =:= (fun(Target_N66184) -> (erlang:get({Target_N66184, '$class'})):getLevel(Target_N66184) end)(erlang:get({ResourceLoadingLevelFactory, 'LOAD_ALL'})))) of
             true ->
-            (get({This, '$class'})):setGameInitialized(This, true),
+            (erlang:get({This, '$class'})):setGameInitialized(This, true),
             ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-            (fun(Target_N66294) -> (get({Target_N66294, '$class'})):init(Target_N66294) end)('SmallIntegerSingletonFactory':getInstance()),
-            (get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 50, "Integers"),
-            (fun(Target_N66353) -> (get({Target_N66353, '$class'})):init(Target_N66353) end)('PointFactory':getInstance()),
-            (get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 50, "Points"),
+            (fun(Target_N66294) -> (erlang:get({Target_N66294, '$class'})):init(Target_N66294) end)('SmallIntegerSingletonFactory':getInstance()),
+            (erlang:get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 50, "Integers"),
+            (fun(Target_N66353) -> (erlang:get({Target_N66353, '$class'})):init(Target_N66353) end)('PointFactory':getInstance()),
+            (erlang:get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 50, "Points"),
             'AngleFactory':getInstance(),
-            (get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 50, "Angles"),
-            (get({This, '$class'})):initGame(This),
-            (fun(Target_N66478) -> (get({Target_N66478, '$class'})):init(Target_N66478) end)(array:get(get({This, 'GAME_RESOURCES'}), get({This, resourceInitializationArray})));
+            (erlang:get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 50, "Angles"),
+            (erlang:get({This, '$class'})):initGame(This),
+            (fun(Target_N66478) -> (erlang:get({Target_N66478, '$class'})):init(Target_N66478) end)(array:get(erlang:get({This, 'GAME_RESOURCES'}), erlang:get({This, resourceInitializationArray})));
             false -> ok
         end,
         'BaseGameInitialization':resourceInitialization(This, Level);
@@ -71,5 +71,5 @@ init(This, Argument1, Argument2, Argument3) ->
 
 % throws Exception
 initGame(This) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 

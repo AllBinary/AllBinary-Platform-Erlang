@@ -20,17 +20,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'InitInfo2':new()),
+    erlang:put({?MODULE, instance}, 'InitInfo2':new()),
     ok.
 
 init_fields(This) ->
-    put({This, directory}, 'Directory':getInstance()),
+    erlang:put({This, directory}, 'Directory':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,11 +39,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('InitInfo2', instance)).
+        erlang:get(allbinary_java:static_key('InitInfo2', instance)).
 
 isTestHtmlPathValid(This, Value) ->
-        (get({get({This, directory}), '$class'})):create(get({This, directory}), Value).
+        (fun(Target_N65823) -> (erlang:get({Target_N65823, '$class'})):create(Target_N65823, Value) end)(erlang:get({This, directory})).
 
 isMainPathValid(This, Value) ->
-        (get({get({This, directory}), '$class'})):create(get({This, directory}), Value).
+        (fun(Target_N65903) -> (erlang:get({Target_N65903, '$class'})):create(Target_N65903, Value) end)(erlang:get({This, directory})).
 

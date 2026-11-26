@@ -30,21 +30,21 @@ init_fields(This) ->
 new(Key) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Key),
     This.
 
 '$init'(This, Key) ->
     init_fields(This),
-        put({This, key}, Key),
-        put({This, color}, 'Color':new((get({(Key), '$class'})):intValue((Key)))).
+        erlang:put({This, key}, Key),
+        erlang:put({This, color}, 'Color':new((erlang:get({(Key), '$class'})):intValue((Key)))).
 
 getKey(This) ->
-        get({This, key}).
+        erlang:get({This, key}).
 
 getColor(This) ->
-        get({This, color}).
+        erlang:get({This, color}).
 
 setColor(This, Color) ->
-        put({This, color}, Color).
+        erlang:put({This, color}, Color).
 

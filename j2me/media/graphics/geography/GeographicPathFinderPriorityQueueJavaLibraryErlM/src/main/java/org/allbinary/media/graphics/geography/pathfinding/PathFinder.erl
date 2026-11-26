@@ -37,19 +37,19 @@
     apply('GeographicPathFinderBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
-    put({This, mathUtil}, 'MathUtil':getInstance()),
-    put({This, openPriorityQueue}, 'ABPriorityQueue':new()),
-    put({This, closedSet}, 'ABHashSet':new()),
-    put({This, geographicMapInterface}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({This, costArray}, get(allbinary_java:static_key('PathFindingNodeCost', 'NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY'))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, mathUtil}, 'MathUtil':getInstance()),
+    erlang:put({This, openPriorityQueue}, 'ABPriorityQueue':new()),
+    erlang:put({This, closedSet}, 'ABHashSet':new()),
+    erlang:put({This, geographicMapInterface}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({This, costArray}, erlang:get(allbinary_java:static_key('PathFindingNodeCost', 'NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY'))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -60,30 +60,30 @@ new() ->
 
 % throws Exception
 init(This, GeographicMapInterface) ->
-        put({This, geographicMapInterface}, GeographicMapInterface),
-        TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        put({This, costArray}, array:new((get({TiledLayer, '$class'})):getColumns(TiledLayer), {default, array:new((get({TiledLayer, '$class'})):getRows(TiledLayer), {default, undefined})})),
-        BasicGeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-        put({local, node}, undefined),
-        SizeX = array:size(get({This, costArray})),
-        SizeY = array:size(array:get(0, get({This, costArray}))),
+        erlang:put({This, geographicMapInterface}, GeographicMapInterface),
+        TiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        erlang:put({This, costArray}, array:new((erlang:get({TiledLayer, '$class'})):getColumns(TiledLayer), {default, array:new((erlang:get({TiledLayer, '$class'})):getRows(TiledLayer), {default, undefined})})),
+        BasicGeographicMapCellPositionFactory = (erlang:get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
+        erlang:put({local, ?MODULE, 'N66479', node}, undefined),
+        SizeX = array:size(erlang:get({This, costArray})),
+        SizeY = array:size(array:get(0, erlang:get({This, costArray}))),
         lists:foreach(fun(Column) ->
             lists:foreach(fun(Row) ->
-                GeographicMapCellType = (get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, (get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row)),
+                GeographicMapCellType = (erlang:get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, (erlang:get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row)),
                 RaceTrackGeographicMapCellType = GeographicMapCellType,
-                put({local, node}, 'PathFindingNodeCost':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'}), (get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row), 'PathFindingNodeCostInfo':new(trunc((get({RaceTrackGeographicMapCellType, '$class'})):getTravelCost(RaceTrackGeographicMapCellType)), (-1)))),
-                put({This, costArray}, array:set(Column, array:set(Row, get({local, node}), array:get(Column, get({This, costArray}))), get({This, costArray})))
+                erlang:put({local, ?MODULE, 'N66479', node}, 'PathFindingNodeCost':new(erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}), (erlang:get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row), 'PathFindingNodeCostInfo':new(trunc((erlang:get({RaceTrackGeographicMapCellType, '$class'})):getTravelCost(RaceTrackGeographicMapCellType)), (-1)))),
+                erlang:put({This, costArray}, array:set(Column, array:set(Row, erlang:get({local, ?MODULE, 'N66479', node}), array:get(Column, erlang:get({This, costArray}))), erlang:get({This, costArray})))
             end, lists:seq(0, SizeY - 1))
         end, lists:seq(0, SizeX - 1)).
 
 searchTotalPath(This, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths) when is_integer(TotalPaths) ->
         try
         try
-            throw({'$return', (get({This, '$class'})):search(This, (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0))})
+            throw({'$return', (erlang:get({This, '$class'})):search(This, (erlang:get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (erlang:get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "search", E),
-            throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))})
+            (fun(Target_N67536) -> (erlang:get({Target_N67536, '$class'})):put(Target_N67536, erlang:get({CommonStrings, 'EXCEPTION'}), This, "search", E) end)(erlang:get({This, logUtil})),
+            throw({'$return', (fun(Target_N67593) -> (erlang:get({Target_N67593, '$class'})):getImmutableInstance(Target_N67593) end)(erlang:get({This, basicArrayListUtil}))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 searchTotalPath(This, Argument1, Argument2, Argument3) ->
@@ -92,112 +92,112 @@ searchTotalPath(This, Argument1, Argument2, Argument3) ->
 % throws Exception
 searchTotalPathN(This, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths, MultipassState) when is_integer(TotalPaths) ->
         try
-        case (get({MultipassState, step}) =:= 0) of
+        case (erlang:get({MultipassState, step}) =:= 0) of
             true ->
-            put({MultipassState, step}, get({MultipassState, step}) + 1);
+            erlang:put({MultipassState, step}, erlang:get({MultipassState, step}) + 1);
             false ->
-            case (get({MultipassState, step}) =:= 1) of
+            case (erlang:get({MultipassState, step}) =:= 1) of
             true ->
-            (get({This, '$class'})):searchStart(This, (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0), MultipassState);
+            (erlang:get({This, '$class'})):searchStart(This, (erlang:get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (erlang:get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0), MultipassState);
             false ->
-            case (get({MultipassState, step}) =:= 2) of
+            case (erlang:get({MultipassState, step}) =:= 2) of
             true ->
-            throw({'$return', (get({This, '$class'})):searchN(This, (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0), MultipassState)});
+            throw({'$return', (erlang:get({This, '$class'})):searchN(This, (erlang:get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (erlang:get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0), MultipassState)});
             false -> ok
         end
         end
         end,
-        (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))
+        (fun(Target_N68083) -> (erlang:get({Target_N68083, '$class'})):getImmutableInstance(Target_N68083) end)(erlang:get({This, basicArrayListUtil}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 searchTotalPathN(This, Argument1, Argument2, Argument3, Argument4) ->
     'GeographicPathFinderBase':searchTotalPathN(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 search(This, StartPathFindingNode, EndPathFindingNode) ->
-        List = (get({This, '$class'})):findPath(This, get({StartPathFindingNode, geographicMapCellPosition}), get({EndPathFindingNode, geographicMapCellPosition})),
+        List = (erlang:get({This, '$class'})):findPath(This, erlang:get({StartPathFindingNode, geographicMapCellPosition}), erlang:get({EndPathFindingNode, geographicMapCellPosition})),
         PathList = 'BasicArrayListD':new(),
-        (get({PathList, '$class'})):add(PathList, List),
+        (erlang:get({PathList, '$class'})):add(PathList, List),
         PathList.
 
 % throws Exception
 searchStart(This, StartPathFindingNode, EndPathFindingNode, MultipassState) ->
-        (get({This, '$class'})):findPathStart(This, get({StartPathFindingNode, geographicMapCellPosition}), get({EndPathFindingNode, geographicMapCellPosition}), MultipassState).
+        (erlang:get({This, '$class'})):findPathStart(This, erlang:get({StartPathFindingNode, geographicMapCellPosition}), erlang:get({EndPathFindingNode, geographicMapCellPosition}), MultipassState).
 
 % throws Exception
 searchN(This, StartPathFindingNode, EndPathFindingNode, MultipassState) ->
         try
-        List = (get({This, '$class'})):findPathEnd(This, get({StartPathFindingNode, geographicMapCellPosition}), get({EndPathFindingNode, geographicMapCellPosition}), MultipassState),
+        List = (erlang:get({This, '$class'})):findPathEnd(This, erlang:get({StartPathFindingNode, geographicMapCellPosition}), erlang:get({EndPathFindingNode, geographicMapCellPosition}), MultipassState),
         case (List =:= undefined) of
             true ->
-            throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))});
+            throw({'$return', (fun(Target_N68803) -> (erlang:get({Target_N68803, '$class'})):getImmutableInstance(Target_N68803) end)(erlang:get({This, basicArrayListUtil}))});
             false -> ok
         end,
         PathList = 'BasicArrayListD':new(),
-        (get({PathList, '$class'})):add(PathList, List),
-        put({MultipassState, iteration}, 0),
-        put({MultipassState, step}, 0),
+        (erlang:get({PathList, '$class'})):add(PathList, List),
+        erlang:put({MultipassState, iteration}, 0),
+        erlang:put({MultipassState, step}, 0),
         PathList
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 findPath(This, Start, Target) ->
         try
-        (get({get({This, openPriorityQueue}), '$class'})):clear(get({This, openPriorityQueue})),
-        (get({get({This, closedSet}), '$class'})):clear(get({This, closedSet})),
-        put({local, discoveryCalculation}, 0),
-        put({local, node}, undefined),
-        TargetColumn = (get({Target, '$class'})):getColumn(Target),
-        TargetRow = (get({Target, '$class'})):getRow(Target),
-        SizeX = array:size(get({This, costArray})),
-        SizeY = array:size(array:get(0, get({This, costArray}))),
+        (fun(Target_N69096) -> (erlang:get({Target_N69096, '$class'})):clear(Target_N69096) end)(erlang:get({This, openPriorityQueue})),
+        (fun(Target_N69119) -> (erlang:get({Target_N69119, '$class'})):clear(Target_N69119) end)(erlang:get({This, closedSet})),
+        erlang:put({local, ?MODULE, 'N69085', discoveryCalculation}, 0),
+        erlang:put({local, ?MODULE, 'N69085', node}, undefined),
+        TargetColumn = (erlang:get({Target, '$class'})):getColumn(Target),
+        TargetRow = (erlang:get({Target, '$class'})):getRow(Target),
+        SizeX = array:size(erlang:get({This, costArray})),
+        SizeY = array:size(array:get(0, erlang:get({This, costArray}))),
         lists:foreach(fun(Column) ->
             lists:foreach(fun(Row) ->
-                put({local, discoveryCalculation}, (trunc((get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), (Column - TargetColumn))) + (get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), (Row - TargetRow)))),
-                put({local, node}, array:get(Row, array:get(Column, get({This, costArray})))),
-                put({get({get({local, node}), pathFindingNodeCostInfoP}), totalCostP}, 0),
-                put({get({get({local, node}), pathFindingNodeCostInfoP}), costToEndP}, get({local, discoveryCalculation}))
+                erlang:put({local, ?MODULE, 'N69085', discoveryCalculation}, (trunc((fun(Target_N69425) -> (erlang:get({Target_N69425, '$class'})):abs(Target_N69425, (Column - TargetColumn)) end)(erlang:get({This, mathUtil}))) + (fun(Target_N69473) -> (erlang:get({Target_N69473, '$class'})):abs(Target_N69473, (Row - TargetRow)) end)(erlang:get({This, mathUtil})))),
+                erlang:put({local, ?MODULE, 'N69085', node}, array:get(Row, array:get(Column, erlang:get({This, costArray})))),
+                erlang:put({erlang:get({erlang:get({local, ?MODULE, 'N69085', node}), pathFindingNodeCostInfoP}), totalCostP}, 0),
+                erlang:put({erlang:get({erlang:get({local, ?MODULE, 'N69085', node}), pathFindingNodeCostInfoP}), costToEndP}, erlang:get({local, ?MODULE, 'N69085', discoveryCalculation}))
             end, lists:seq(0, SizeY - 1))
         end, lists:seq(0, SizeX - 1)),
-        StartNode = array:get((get({Start, '$class'})):getRow(Start), array:get((get({Start, '$class'})):getColumn(Start), get({This, costArray}))),
-        (get({get({This, openPriorityQueue}), '$class'})):add(get({This, openPriorityQueue}), StartNode),
-        GeographicMapInterface = get({This, geographicMapInterface}),
-        BasicGeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-        AllBinaryTiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        TargetNode = array:get((get({Target, '$class'})):getRow(Target), array:get((get({Target, '$class'})):getColumn(Target), get({This, costArray}))),
-        put({local, current}, undefined),
+        StartNode = array:get((erlang:get({Start, '$class'})):getRow(Start), array:get((erlang:get({Start, '$class'})):getColumn(Start), erlang:get({This, costArray}))),
+        (fun(Target_N69869) -> (erlang:get({Target_N69869, '$class'})):add(Target_N69869, StartNode) end)(erlang:get({This, openPriorityQueue})),
+        GeographicMapInterface = erlang:get({This, geographicMapInterface}),
+        BasicGeographicMapCellPositionFactory = (erlang:get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
+        AllBinaryTiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        TargetNode = array:get((erlang:get({Target, '$class'})):getRow(Target), array:get((erlang:get({Target, '$class'})):getColumn(Target), erlang:get({This, costArray}))),
+        erlang:put({local, ?MODULE, 'N69085', current}, undefined),
         (fun Loop() ->
-            put({local, current}, (get({get({This, openPriorityQueue}), '$class'})):poll(get({This, openPriorityQueue}))),
-            (get({get({This, closedSet}), '$class'})):add(get({This, closedSet}), get({local, current})),
-            case (get({get({local, current}), '$class'})):equals(get({local, current}), TargetNode) of
+            erlang:put({local, ?MODULE, 'N69085', current}, (fun(Target_N70192) -> (erlang:get({Target_N70192, '$class'})):poll(Target_N70192) end)(erlang:get({This, openPriorityQueue}))),
+            (fun(Target_N70216) -> (erlang:get({Target_N70216, '$class'})):add(Target_N70216, erlang:get({local, ?MODULE, 'N69085', current})) end)(erlang:get({This, closedSet})),
+            case (fun(Target_N70250) -> (erlang:get({Target_N70250, '$class'})):equals(Target_N70250, TargetNode) end)(erlang:get({local, ?MODULE, 'N69085', current})) of
                 true ->
-                throw({'$return', (get({This, '$class'})):extractPath(This, Start, get({local, current}))});
+                throw({'$return', (erlang:get({This, '$class'})):extractPath(This, Start, erlang:get({local, ?MODULE, 'N69085', current}))});
                 false -> ok
             end,
-            put({local, neighbor}, undefined),
-            put({local, neighborInfo}, undefined),
-            put({local, calculatedCost}, 0),
+            erlang:put({local, ?MODULE, 'N69085', neighbor}, undefined),
+            erlang:put({local, ?MODULE, 'N69085', neighborInfo}, undefined),
+            erlang:put({local, ?MODULE, 'N69085', calculatedCost}, 0),
             lists:foreach(fun(Column) ->
                 lists:foreach(fun(Row) ->
                     try
-                    case (((((Column > 0) andalso (Row > 0)) andalso (Column < (get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer))) andalso (Row < (get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer))) andalso (get({GeographicMapInterface, '$class'})):isOnMap(GeographicMapInterface, (get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row))) of
+                    case (((((Column > 0) andalso (Row > 0)) andalso (Column < (erlang:get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer))) andalso (Row < (erlang:get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer))) andalso (erlang:get({GeographicMapInterface, '$class'})):isOnMap(GeographicMapInterface, (erlang:get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row))) of
                         true ->
-                        put({local, neighbor}, array:get(Row, array:get(Column, get({This, costArray})))),
-                        case (get({get({This, closedSet}), '$class'})):contains(get({This, closedSet}), get({local, neighbor})) of
+                        erlang:put({local, ?MODULE, 'N69085', neighbor}, array:get(Row, array:get(Column, erlang:get({This, costArray})))),
+                        case (fun(Target_N70641) -> (erlang:get({Target_N70641, '$class'})):contains(Target_N70641, erlang:get({local, ?MODULE, 'N69085', neighbor})) end)(erlang:get({This, closedSet})) of
                             true ->
                             throw('$continue');
                             false -> ok
                         end,
-                        put({local, neighborInfo}, get({get({local, neighbor}), pathFindingNodeCostInfoP})),
-                        put({local, calculatedCost}, ((get({get({local, neighborInfo}), costToEndP}) + get({get({local, neighborInfo}), costFromStartP})) + get({get({get({local, current}), pathFindingNodeCostInfoP}), totalCostP}))),
-                        case ((get({local, calculatedCost}) < get({get({local, neighborInfo}), totalCostP})) orelse (not (get({get({This, openPriorityQueue}), '$class'})):contains(get({This, openPriorityQueue}), get({local, neighbor})))) of
+                        erlang:put({local, ?MODULE, 'N69085', neighborInfo}, erlang:get({erlang:get({local, ?MODULE, 'N69085', neighbor}), pathFindingNodeCostInfoP})),
+                        erlang:put({local, ?MODULE, 'N69085', calculatedCost}, ((erlang:get({erlang:get({local, ?MODULE, 'N69085', neighborInfo}), costToEndP}) + erlang:get({erlang:get({local, ?MODULE, 'N69085', neighborInfo}), costFromStartP})) + erlang:get({erlang:get({erlang:get({local, ?MODULE, 'N69085', current}), pathFindingNodeCostInfoP}), totalCostP}))),
+                        case ((erlang:get({local, ?MODULE, 'N69085', calculatedCost}) < erlang:get({erlang:get({local, ?MODULE, 'N69085', neighborInfo}), totalCostP})) orelse (not (fun(Target_N70838) -> (erlang:get({Target_N70838, '$class'})):contains(Target_N70838, erlang:get({local, ?MODULE, 'N69085', neighbor})) end)(erlang:get({This, openPriorityQueue})))) of
                             true ->
-                            put({get({local, neighborInfo}), totalCostP}, get({local, calculatedCost})),
-                            put({get({local, neighbor}), parent}, get({local, current})),
-                            case (not (get({get({This, openPriorityQueue}), '$class'})):contains(get({This, openPriorityQueue}), get({local, neighbor}))) of
+                            erlang:put({erlang:get({local, ?MODULE, 'N69085', neighborInfo}), totalCostP}, erlang:get({local, ?MODULE, 'N69085', calculatedCost})),
+                            erlang:put({erlang:get({local, ?MODULE, 'N69085', neighbor}), parent}, erlang:get({local, ?MODULE, 'N69085', current})),
+                            case (not (fun(Target_N70948) -> (erlang:get({Target_N70948, '$class'})):contains(Target_N70948, erlang:get({local, ?MODULE, 'N69085', neighbor})) end)(erlang:get({This, openPriorityQueue}))) of
                                 true ->
-                                case (get({GeographicMapInterface, '$class'})):isOfFourDirections(GeographicMapInterface, get({get({local, current}), geographicMapCellPosition}), get({get({local, neighbor}), geographicMapCellPosition})) of
+                                case (erlang:get({GeographicMapInterface, '$class'})):isOfFourDirections(GeographicMapInterface, erlang:get({erlang:get({local, ?MODULE, 'N69085', current}), geographicMapCellPosition}), erlang:get({erlang:get({local, ?MODULE, 'N69085', neighbor}), geographicMapCellPosition})) of
                                     true ->
-                                    (get({get({This, openPriorityQueue}), '$class'})):add(get({This, openPriorityQueue}), get({local, neighbor}));
+                                    (fun(Target_N71046) -> (erlang:get({Target_N71046, '$class'})):add(Target_N71046, erlang:get({local, ?MODULE, 'N69085', neighbor})) end)(erlang:get({This, openPriorityQueue}));
                                     false -> ok
                                 end;
                                 false -> ok
@@ -207,77 +207,77 @@ findPath(This, Start, Target) ->
                         false -> ok
                     end
                     catch throw:'$continue' -> ok end
-                end, lists:seq(((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getRow(get({get({local, current}), geographicMapCellPosition})) - 1), ((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getRow(get({get({local, current}), geographicMapCellPosition})) + 2) - 1))
-            end, lists:seq(((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getColumn(get({get({local, current}), geographicMapCellPosition})) - 1), ((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getColumn(get({get({local, current}), geographicMapCellPosition})) + 2) - 1)),
-            case (not (get({get({This, openPriorityQueue}), '$class'})):isEmpty(get({This, openPriorityQueue}))) of true -> Loop(); false -> ok end
+                end, lists:seq(((fun(Target_N71151) -> (erlang:get({Target_N71151, '$class'})):getRow(Target_N71151) end)(erlang:get({erlang:get({local, ?MODULE, 'N69085', current}), geographicMapCellPosition})) - 1), ((fun(Target_N71107) -> (erlang:get({Target_N71107, '$class'})):getRow(Target_N71107) end)(erlang:get({erlang:get({local, ?MODULE, 'N69085', current}), geographicMapCellPosition})) + 2) - 1))
+            end, lists:seq(((fun(Target_N71271) -> (erlang:get({Target_N71271, '$class'})):getColumn(Target_N71271) end)(erlang:get({erlang:get({local, ?MODULE, 'N69085', current}), geographicMapCellPosition})) - 1), ((fun(Target_N71227) -> (erlang:get({Target_N71227, '$class'})):getColumn(Target_N71227) end)(erlang:get({erlang:get({local, ?MODULE, 'N69085', current}), geographicMapCellPosition})) + 2) - 1)),
+            case (not (fun(Target_N71335) -> (erlang:get({Target_N71335, '$class'})):isEmpty(Target_N71335) end)(erlang:get({This, openPriorityQueue}))) of true -> Loop(); false -> ok end
         end)(),
         erlang:error({'RuntimeException'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 findPathStart(This, Start, Target, MultipassState) ->
-        (get({get({This, openPriorityQueue}), '$class'})):clear(get({This, openPriorityQueue})),
-        (get({get({This, closedSet}), '$class'})):clear(get({This, closedSet})),
-        put({local, discoveryCalculation}, 0),
-        put({local, node}, undefined),
-        TargetColumn = (get({Target, '$class'})):getColumn(Target),
-        TargetRow = (get({Target, '$class'})):getRow(Target),
-        SizeX = array:size(get({This, costArray})),
-        SizeY = array:size(array:get(0, get({This, costArray}))),
+        (fun(Target_N71471) -> (erlang:get({Target_N71471, '$class'})):clear(Target_N71471) end)(erlang:get({This, openPriorityQueue})),
+        (fun(Target_N71494) -> (erlang:get({Target_N71494, '$class'})):clear(Target_N71494) end)(erlang:get({This, closedSet})),
+        erlang:put({local, ?MODULE, 'N71460', discoveryCalculation}, 0),
+        erlang:put({local, ?MODULE, 'N71460', node}, undefined),
+        TargetColumn = (erlang:get({Target, '$class'})):getColumn(Target),
+        TargetRow = (erlang:get({Target, '$class'})):getRow(Target),
+        SizeX = array:size(erlang:get({This, costArray})),
+        SizeY = array:size(array:get(0, erlang:get({This, costArray}))),
         lists:foreach(fun(Column) ->
             lists:foreach(fun(Row) ->
-                put({local, discoveryCalculation}, (trunc((get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), (Column - TargetColumn))) + (get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), (Row - TargetRow)))),
-                put({local, node}, array:get(Row, array:get(Column, get({This, costArray})))),
-                put({get({get({local, node}), pathFindingNodeCostInfoP}), totalCostP}, 0),
-                put({get({get({local, node}), pathFindingNodeCostInfoP}), costToEndP}, get({local, discoveryCalculation}))
+                erlang:put({local, ?MODULE, 'N71460', discoveryCalculation}, (trunc((fun(Target_N71800) -> (erlang:get({Target_N71800, '$class'})):abs(Target_N71800, (Column - TargetColumn)) end)(erlang:get({This, mathUtil}))) + (fun(Target_N71848) -> (erlang:get({Target_N71848, '$class'})):abs(Target_N71848, (Row - TargetRow)) end)(erlang:get({This, mathUtil})))),
+                erlang:put({local, ?MODULE, 'N71460', node}, array:get(Row, array:get(Column, erlang:get({This, costArray})))),
+                erlang:put({erlang:get({erlang:get({local, ?MODULE, 'N71460', node}), pathFindingNodeCostInfoP}), totalCostP}, 0),
+                erlang:put({erlang:get({erlang:get({local, ?MODULE, 'N71460', node}), pathFindingNodeCostInfoP}), costToEndP}, erlang:get({local, ?MODULE, 'N71460', discoveryCalculation}))
             end, lists:seq(0, SizeY - 1))
         end, lists:seq(0, SizeX - 1)),
-        StartNode = array:get((get({Start, '$class'})):getRow(Start), array:get((get({Start, '$class'})):getColumn(Start), get({This, costArray}))),
-        (get({get({This, openPriorityQueue}), '$class'})):add(get({This, openPriorityQueue}), StartNode),
-        put({MultipassState, step}, get({MultipassState, step}) + 1).
+        StartNode = array:get((erlang:get({Start, '$class'})):getRow(Start), array:get((erlang:get({Start, '$class'})):getColumn(Start), erlang:get({This, costArray}))),
+        (fun(Target_N72248) -> (erlang:get({Target_N72248, '$class'})):add(Target_N72248, StartNode) end)(erlang:get({This, openPriorityQueue})),
+        erlang:put({MultipassState, step}, erlang:get({MultipassState, step}) + 1).
 
 % throws Exception
 findPathEnd(This, Start, Target, MultipassState) ->
         try
-        GeographicMapInterface = get({This, geographicMapInterface}),
-        BasicGeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-        AllBinaryTiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        TargetNode = array:get((get({Target, '$class'})):getRow(Target), array:get((get({Target, '$class'})):getColumn(Target), get({This, costArray}))),
-        put({local, current}, undefined),
-        put({local, total}, 0),
+        GeographicMapInterface = erlang:get({This, geographicMapInterface}),
+        BasicGeographicMapCellPositionFactory = (erlang:get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
+        AllBinaryTiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        TargetNode = array:get((erlang:get({Target, '$class'})):getRow(Target), array:get((erlang:get({Target, '$class'})):getColumn(Target), erlang:get({This, costArray}))),
+        erlang:put({local, ?MODULE, 'N72411', current}, undefined),
+        erlang:put({local, ?MODULE, 'N72411', total}, 0),
         (fun Loop() ->
-            put({local, current}, (get({get({This, openPriorityQueue}), '$class'})):poll(get({This, openPriorityQueue}))),
-            (get({get({This, closedSet}), '$class'})):add(get({This, closedSet}), get({local, current})),
-            case (get({get({local, current}), '$class'})):equals(get({local, current}), TargetNode) of
+            erlang:put({local, ?MODULE, 'N72411', current}, (fun(Target_N72738) -> (erlang:get({Target_N72738, '$class'})):poll(Target_N72738) end)(erlang:get({This, openPriorityQueue}))),
+            (fun(Target_N72762) -> (erlang:get({Target_N72762, '$class'})):add(Target_N72762, erlang:get({local, ?MODULE, 'N72411', current})) end)(erlang:get({This, closedSet})),
+            case (fun(Target_N72796) -> (erlang:get({Target_N72796, '$class'})):equals(Target_N72796, TargetNode) end)(erlang:get({local, ?MODULE, 'N72411', current})) of
                 true ->
-                throw({'$return', (get({This, '$class'})):extractPath(This, Start, get({local, current}))});
+                throw({'$return', (erlang:get({This, '$class'})):extractPath(This, Start, erlang:get({local, ?MODULE, 'N72411', current}))});
                 false -> ok
             end,
-            put({local, neighbor}, undefined),
-            put({local, neighborInfo}, undefined),
-            put({local, calculatedCost}, 0),
+            erlang:put({local, ?MODULE, 'N72411', neighbor}, undefined),
+            erlang:put({local, ?MODULE, 'N72411', neighborInfo}, undefined),
+            erlang:put({local, ?MODULE, 'N72411', calculatedCost}, 0),
             lists:foreach(fun(Column) ->
                 lists:foreach(fun(Row) ->
                     try
-                    case (((((Column > 0) andalso (Row > 0)) andalso (Column < (get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer))) andalso (Row < (get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer))) andalso (get({GeographicMapInterface, '$class'})):isOnMap(GeographicMapInterface, (get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row))) of
+                    case (((((Column > 0) andalso (Row > 0)) andalso (Column < (erlang:get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer))) andalso (Row < (erlang:get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer))) andalso (erlang:get({GeographicMapInterface, '$class'})):isOnMap(GeographicMapInterface, (erlang:get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row))) of
                         true ->
-                        put({local, neighbor}, array:get(Row, array:get(Column, get({This, costArray})))),
-                        case (get({get({This, closedSet}), '$class'})):contains(get({This, closedSet}), get({local, neighbor})) of
+                        erlang:put({local, ?MODULE, 'N72411', neighbor}, array:get(Row, array:get(Column, erlang:get({This, costArray})))),
+                        case (fun(Target_N73187) -> (erlang:get({Target_N73187, '$class'})):contains(Target_N73187, erlang:get({local, ?MODULE, 'N72411', neighbor})) end)(erlang:get({This, closedSet})) of
                             true ->
                             throw('$continue');
                             false -> ok
                         end,
-                        put({local, neighborInfo}, get({get({local, neighbor}), pathFindingNodeCostInfoP})),
-                        put({local, calculatedCost}, ((get({get({local, neighborInfo}), costToEndP}) + get({get({local, neighborInfo}), costFromStartP})) + get({get({get({local, current}), pathFindingNodeCostInfoP}), totalCostP}))),
-                        case ((get({local, calculatedCost}) < get({get({local, neighborInfo}), totalCostP})) orelse (not (get({get({This, openPriorityQueue}), '$class'})):contains(get({This, openPriorityQueue}), get({local, neighbor})))) of
+                        erlang:put({local, ?MODULE, 'N72411', neighborInfo}, erlang:get({erlang:get({local, ?MODULE, 'N72411', neighbor}), pathFindingNodeCostInfoP})),
+                        erlang:put({local, ?MODULE, 'N72411', calculatedCost}, ((erlang:get({erlang:get({local, ?MODULE, 'N72411', neighborInfo}), costToEndP}) + erlang:get({erlang:get({local, ?MODULE, 'N72411', neighborInfo}), costFromStartP})) + erlang:get({erlang:get({erlang:get({local, ?MODULE, 'N72411', current}), pathFindingNodeCostInfoP}), totalCostP}))),
+                        case ((erlang:get({local, ?MODULE, 'N72411', calculatedCost}) < erlang:get({erlang:get({local, ?MODULE, 'N72411', neighborInfo}), totalCostP})) orelse (not (fun(Target_N73384) -> (erlang:get({Target_N73384, '$class'})):contains(Target_N73384, erlang:get({local, ?MODULE, 'N72411', neighbor})) end)(erlang:get({This, openPriorityQueue})))) of
                             true ->
-                            put({get({local, neighborInfo}), totalCostP}, get({local, calculatedCost})),
-                            put({get({local, neighbor}), parent}, get({local, current})),
-                            case (not (get({get({This, openPriorityQueue}), '$class'})):contains(get({This, openPriorityQueue}), get({local, neighbor}))) of
+                            erlang:put({erlang:get({local, ?MODULE, 'N72411', neighborInfo}), totalCostP}, erlang:get({local, ?MODULE, 'N72411', calculatedCost})),
+                            erlang:put({erlang:get({local, ?MODULE, 'N72411', neighbor}), parent}, erlang:get({local, ?MODULE, 'N72411', current})),
+                            case (not (fun(Target_N73494) -> (erlang:get({Target_N73494, '$class'})):contains(Target_N73494, erlang:get({local, ?MODULE, 'N72411', neighbor})) end)(erlang:get({This, openPriorityQueue}))) of
                                 true ->
-                                case (get({GeographicMapInterface, '$class'})):isOfFourDirections(GeographicMapInterface, get({get({local, current}), geographicMapCellPosition}), get({get({local, neighbor}), geographicMapCellPosition})) of
+                                case (erlang:get({GeographicMapInterface, '$class'})):isOfFourDirections(GeographicMapInterface, erlang:get({erlang:get({local, ?MODULE, 'N72411', current}), geographicMapCellPosition}), erlang:get({erlang:get({local, ?MODULE, 'N72411', neighbor}), geographicMapCellPosition})) of
                                     true ->
-                                    (get({get({This, openPriorityQueue}), '$class'})):add(get({This, openPriorityQueue}), get({local, neighbor}));
+                                    (fun(Target_N73592) -> (erlang:get({Target_N73592, '$class'})):add(Target_N73592, erlang:get({local, ?MODULE, 'N72411', neighbor})) end)(erlang:get({This, openPriorityQueue}));
                                     false -> ok
                                 end;
                                 false -> ok
@@ -287,28 +287,28 @@ findPathEnd(This, Start, Target, MultipassState) ->
                         false -> ok
                     end
                     catch throw:'$continue' -> ok end
-                end, lists:seq(((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getRow(get({get({local, current}), geographicMapCellPosition})) - 1), ((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getRow(get({get({local, current}), geographicMapCellPosition})) + 2) - 1))
-            end, lists:seq(((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getColumn(get({get({local, current}), geographicMapCellPosition})) - 1), ((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getColumn(get({get({local, current}), geographicMapCellPosition})) + 2) - 1)),
-            put({local, total}, get({local, total}) + 1),
-            case (get({local, total}) > 10) of
+                end, lists:seq(((fun(Target_N73697) -> (erlang:get({Target_N73697, '$class'})):getRow(Target_N73697) end)(erlang:get({erlang:get({local, ?MODULE, 'N72411', current}), geographicMapCellPosition})) - 1), ((fun(Target_N73653) -> (erlang:get({Target_N73653, '$class'})):getRow(Target_N73653) end)(erlang:get({erlang:get({local, ?MODULE, 'N72411', current}), geographicMapCellPosition})) + 2) - 1))
+            end, lists:seq(((fun(Target_N73817) -> (erlang:get({Target_N73817, '$class'})):getColumn(Target_N73817) end)(erlang:get({erlang:get({local, ?MODULE, 'N72411', current}), geographicMapCellPosition})) - 1), ((fun(Target_N73773) -> (erlang:get({Target_N73773, '$class'})):getColumn(Target_N73773) end)(erlang:get({erlang:get({local, ?MODULE, 'N72411', current}), geographicMapCellPosition})) + 2) - 1)),
+            erlang:put({local, ?MODULE, 'N72411', total}, erlang:get({local, ?MODULE, 'N72411', total}) + 1),
+            case (erlang:get({local, ?MODULE, 'N72411', total}) > 10) of
                 true ->
-                throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))});
+                throw({'$return', (fun(Target_N73920) -> (erlang:get({Target_N73920, '$class'})):getImmutableInstance(Target_N73920) end)(erlang:get({This, basicArrayListUtil}))});
                 false -> ok
             end,
-            case (not (get({get({This, openPriorityQueue}), '$class'})):isEmpty(get({This, openPriorityQueue}))) of true -> Loop(); false -> ok end
+            case (not (fun(Target_N73949) -> (erlang:get({Target_N73949, '$class'})):isEmpty(Target_N73949) end)(erlang:get({This, openPriorityQueue}))) of true -> Loop(); false -> ok end
         end)(),
         erlang:error({'RuntimeException'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 extractPath(This, Start, Current) ->
-        put({local, current}, Current),
+        erlang:put({local, ?MODULE, 'N74098', current}, Current),
         Path = 'BasicArrayListD':new(),
-        (fun Loop() -> case (get({get({local, current}), parent}) =/= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of true ->
-            (get({Path, '$class'})):add(Path, get({get({local, current}), geographicMapCellPosition})),
-            put({local, current}, get({get({local, current}), parent})),
+        (fun Loop() -> case (erlang:get({erlang:get({local, ?MODULE, 'N74098', current}), parent}) =/= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of true ->
+            (erlang:get({Path, '$class'})):add(Path, erlang:get({erlang:get({local, ?MODULE, 'N74098', current}), geographicMapCellPosition})),
+            erlang:put({local, ?MODULE, 'N74098', current}, erlang:get({erlang:get({local, ?MODULE, 'N74098', current}), parent})),
             Loop();
         false -> ok end end)(),
-        (get({Path, '$class'})):add(Path, Start),
-        (get({get({This, basicArrayListUtil}), '$class'})):reverse(get({This, basicArrayListUtil}), Path),
+        (erlang:get({Path, '$class'})):add(Path, Start),
+        (fun(Target_N74326) -> (erlang:get({Target_N74326, '$class'})):reverse(Target_N74326, Path) end)(erlang:get({This, basicArrayListUtil})),
         Path.
 

@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ColorUtil':new()),
+    erlang:put({?MODULE, instance}, 'ColorUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,11 +37,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ColorUtil', instance)).
+        erlang:get(allbinary_java:static_key('ColorUtil', instance)).
 
 isGreyishOrWhiteLike(This, Color) ->
         try
-        case (((erlang:abs(((get({Color, '$class'})):getRed(Color) - (get({Color, '$class'})):getGreen(Color))) > 20) orelse (erlang:abs(((get({Color, '$class'})):getRed(Color) - (get({Color, '$class'})):getBlue(Color))) > 20)) orelse (erlang:abs(((get({Color, '$class'})):getGreen(Color) - (get({Color, '$class'})):getBlue(Color))) > 20)) of
+        case (((erlang:abs(((erlang:get({Color, '$class'})):getRed(Color) - (erlang:get({Color, '$class'})):getGreen(Color))) > 20) orelse (erlang:abs(((erlang:get({Color, '$class'})):getRed(Color) - (erlang:get({Color, '$class'})):getBlue(Color))) > 20)) orelse (erlang:abs(((erlang:get({Color, '$class'})):getGreen(Color) - (erlang:get({Color, '$class'})):getBlue(Color))) > 20)) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -51,7 +51,7 @@ isGreyishOrWhiteLike(This, Color) ->
 
 isDark(This, Color) ->
         try
-        case ((((get({Color, '$class'})):getRed(Color) < 16#77) andalso ((get({Color, '$class'})):getRed(Color) < 16#77)) andalso ((get({Color, '$class'})):getRed(Color) < 16#77)) of
+        case ((((erlang:get({Color, '$class'})):getRed(Color) < 16#77) andalso ((erlang:get({Color, '$class'})):getRed(Color) < 16#77)) andalso ((erlang:get({Color, '$class'})):getRed(Color) < 16#77)) of
             true ->
             throw({'$return', true});
             false -> ok

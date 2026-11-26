@@ -40,29 +40,29 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     'TagHelper':'$init'(This),
     init_fields(This),
-        StoreName = (get({HashMap, '$class'})):get(HashMap, get({'StoreFrontData':getInstance(), 'NAME'})),
+        StoreName = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'})),
         case (StoreName =/= undefined) of
             true ->
-            put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName)),
-            put({This, currentLocation}, (fun(Target_N66326) -> (get({Target_N66326, '$class'})):all(Target_N66326, ((get({get({This, storeFrontInterface}), '$class'})):getCurrentHostName(get({This, storeFrontInterface})) + (get({get({This, storeFrontInterface}), '$class'})):getCurrentHostNamePath(get({This, storeFrontInterface})))) end)('Replace':new(get({'CommonSeps':getInstance(), 'SPACE'}), "%20"))),
-            put({This, currentHomeLocation}, (fun(Target_N66443) -> (get({Target_N66443, '$class'})):all(Target_N66443, ((get({get({This, storeFrontInterface}), '$class'})):getCurrentHomeHostName(get({This, storeFrontInterface})) + (get({get({This, storeFrontInterface}), '$class'})):getCurrentHomeHostNamePath(get({This, storeFrontInterface})))) end)('Replace':new(get({'CommonSeps':getInstance(), 'SPACE'}), "%20")));
+            erlang:put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName)),
+            erlang:put({This, currentLocation}, (fun(Target_N66326) -> (erlang:get({Target_N66326, '$class'})):all(Target_N66326, ((fun(Target_N66382) -> (erlang:get({Target_N66382, '$class'})):getCurrentHostName(Target_N66382) end)(erlang:get({This, storeFrontInterface})) + (fun(Target_N66401) -> (erlang:get({Target_N66401, '$class'})):getCurrentHostNamePath(Target_N66401) end)(erlang:get({This, storeFrontInterface})))) end)('Replace':new(erlang:get({'CommonSeps':getInstance(), 'SPACE'}), "%20"))),
+            erlang:put({This, currentHomeLocation}, (fun(Target_N66443) -> (erlang:get({Target_N66443, '$class'})):all(Target_N66443, ((fun(Target_N66499) -> (erlang:get({Target_N66499, '$class'})):getCurrentHomeHostName(Target_N66499) end)(erlang:get({This, storeFrontInterface})) + (fun(Target_N66518) -> (erlang:get({Target_N66518, '$class'})):getCurrentHomeHostNamePath(Target_N66518) end)(erlang:get({This, storeFrontInterface})))) end)('Replace':new(erlang:get({'CommonSeps':getInstance(), 'SPACE'}), "%20")));
             false ->
             StringUtil = 'StringUtil':getInstance(),
-            put({This, storeFrontInterface}, 'StoreFront':new()),
-            put({This, currentLocation}, get({StringUtil, 'EMPTY_STRING'})),
-            put({This, currentHomeLocation}, get({StringUtil, 'EMPTY_STRING'}))
+            erlang:put({This, storeFrontInterface}, 'StoreFront':new()),
+            erlang:put({This, currentLocation}, erlang:get({StringUtil, 'EMPTY_STRING'})),
+            erlang:put({This, currentHomeLocation}, erlang:get({StringUtil, 'EMPTY_STRING'}))
         end.
 
 getCurrentLocation(This) ->
-        get({This, currentLocation}).
+        erlang:get({This, currentLocation}).
 
 getCurrentHomeLocation(This) ->
-        get({This, currentHomeLocation}).
+        erlang:get({This, currentHomeLocation}).
 

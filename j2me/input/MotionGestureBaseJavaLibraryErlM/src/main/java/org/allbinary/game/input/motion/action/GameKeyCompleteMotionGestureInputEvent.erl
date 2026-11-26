@@ -32,10 +32,10 @@
     apply('CompleteMotionGestureInputEvent', Function, Arguments).
 
 init_fields(This) ->
-    put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
-    put({This, 'SOURCE_ID'}, get({get({This, gameKeyEventFactory}), 'MOTION_GESTURE_SOURCE_ID'})),
-    put({This, gameKey}, get(allbinary_java:static_key('GameKey', 'NULL_GAME_KEY'))),
-    put({This, gameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    erlang:put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
+    erlang:put({This, 'SOURCE_ID'}, erlang:get({erlang:get({This, gameKeyEventFactory}), 'MOTION_GESTURE_SOURCE_ID'})),
+    erlang:put({This, gameKey}, erlang:get(allbinary_java:static_key('GameKey', 'NULL_GAME_KEY'))),
+    erlang:put({This, gameKeyEvent}, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
     allbinary_java:init_field(This, inputToGameKeyMapping, undefined),
     ok.
 
@@ -43,38 +43,38 @@ init_fields(This) ->
 new(Name, MotionGestureInput, InputToGameKeyMapping) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, MotionGestureInput, InputToGameKeyMapping),
     This.
 
 '$init'(This, Name, MotionGestureInput, InputToGameKeyMapping) when (is_list(Name) orelse Name =:= undefined) ->
         'CompleteMotionGestureInputEvent':'$init'(This, Name, MotionGestureInput),
         init_fields(This),
-        put({This, inputToGameKeyMapping}, InputToGameKeyMapping),
-        (fun(Target_N66154) -> (get({Target_N66154, '$class'})):add(Target_N66154, This) end)('GameKeyCompleteMotionGestureInputEventFactory':getInstance()),
-        (get({This, '$class'})):update(This).
+        erlang:put({This, inputToGameKeyMapping}, InputToGameKeyMapping),
+        (fun(Target_N66154) -> (erlang:get({Target_N66154, '$class'})):add(Target_N66154, This) end)('GameKeyCompleteMotionGestureInputEventFactory':getInstance()),
+        (erlang:get({This, '$class'})):update(This).
 
 getSourceId(This) ->
-        get({This, 'SOURCE_ID'}).
+        erlang:get({This, 'SOURCE_ID'}).
 
 update(This) ->
         try
-            (get({This, '$class'})):setGameKey(This, (get({get({This, inputToGameKeyMapping}), '$class'})):getInstance(get({This, inputToGameKeyMapping}), (fun(Target_N66371) -> (get({Target_N66371, '$class'})):getId(Target_N66371) end)((get({This, '$class'})):getMotionGestureInput(This)))),
-            (get({This, '$class'})):setGameKeyEvent(This, (get({get({This, gameKeyEventFactory}), '$class'})):getInstanceForInput(get({This, gameKeyEventFactory}), This, (get({This, '$class'})):getGameKey(This)))
+            (erlang:get({This, '$class'})):setGameKey(This, (fun(Target_N66351) -> (erlang:get({Target_N66351, '$class'})):getInstance(Target_N66351, (fun(Target_N66371) -> (erlang:get({Target_N66371, '$class'})):getId(Target_N66371) end)((erlang:get({This, '$class'})):getMotionGestureInput(This))) end)(erlang:get({This, inputToGameKeyMapping}))),
+            (erlang:get({This, '$class'})):setGameKeyEvent(This, (fun(Target_N66410) -> (erlang:get({Target_N66410, '$class'})):getInstanceForInput(Target_N66410, This, (erlang:get({This, '$class'})):getGameKey(This)) end)(erlang:get({This, gameKeyEventFactory})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'UPDATE'}), E)
+            (fun(Target_N66514) -> (erlang:get({Target_N66514, '$class'})):put(Target_N66514, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'UPDATE'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 setGameKeyEvent(This, GameKeyEvent) ->
-        put({This, gameKeyEvent}, GameKeyEvent).
+        erlang:put({This, gameKeyEvent}, GameKeyEvent).
 
 getGameKeyEvent(This) ->
-        get({This, gameKeyEvent}).
+        erlang:get({This, gameKeyEvent}).
 
 setGameKey(This, GameKey) ->
-        put({This, gameKey}, GameKey).
+        erlang:put({This, gameKey}, GameKey).
 
 getGameKey(This) ->
-        get({This, gameKey}).
+        erlang:get({This, gameKey}).
 

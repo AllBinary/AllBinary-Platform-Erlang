@@ -36,65 +36,65 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, customTextBox, undefined),
-    put({This, lastText}, get({'StringUtil':getInstance(), 'INIT_STRING'})),
-    put({This, hasChanged}, true),
-    put({This, textChangeListener}, 'TextChangeListener':getInstance()),
+    erlang:put({This, lastText}, erlang:get({'StringUtil':getInstance(), 'INIT_STRING'})),
+    erlang:put({This, hasChanged}, true),
+    erlang:put({This, textChangeListener}, 'TextChangeListener':getInstance()),
     ok.
 
 
 new(CustomTextBox) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CustomTextBox),
     This.
 
 '$init'(This, CustomTextBox) ->
         'IndexedAnimation':'$init'(This, 'AnimationBehavior':getInstance()),
         init_fields(This),
-        put({This, customTextBox}, CustomTextBox).
+        erlang:put({This, customTextBox}, CustomTextBox).
 
 setBasicColorP(This, BasicColor) ->
-        (fun(Target_N66169) -> (get({Target_N66169, '$class'})):setForegroundBasicColorP(Target_N66169, BasicColor) end)((get({get({This, customTextBox}), '$class'})):getTextFieldItem(get({This, customTextBox}))).
+        (fun(Target_N66169) -> (erlang:get({Target_N66169, '$class'})):setForegroundBasicColorP(Target_N66169, BasicColor) end)((fun(Target_N66176) -> (erlang:get({Target_N66176, '$class'})):getTextFieldItem(Target_N66176) end)(erlang:get({This, customTextBox}))).
 
 setBackgroundBasicColorP(This, BasicColor) ->
-        (fun(Target_N66274) -> (get({Target_N66274, '$class'})):setBackgroundBasicColorP(Target_N66274, BasicColor) end)((get({get({This, customTextBox}), '$class'})):getTextFieldItem(get({This, customTextBox}))).
+        (fun(Target_N66274) -> (erlang:get({Target_N66274, '$class'})):setBackgroundBasicColorP(Target_N66274, BasicColor) end)((fun(Target_N66281) -> (erlang:get({Target_N66281, '$class'})):getTextFieldItem(Target_N66281) end)(erlang:get({This, customTextBox}))).
 
 setTextWithOnMeasure(This, Text, TextChangeListener) when (is_list(Text) orelse Text =:= undefined) ->
-        (get({This, '$class'})):setText(This, Text),
-        put({This, textChangeListener}, TextChangeListener);
+        (erlang:get({This, '$class'})):setText(This, Text),
+        erlang:put({This, textChangeListener}, TextChangeListener);
 setTextWithOnMeasure(This, Argument1, Argument2) ->
     'IndexedAnimation':setTextWithOnMeasure(This, Argument1, Argument2).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        (get({get({This, textChangeListener}), '$class'})):onMeasure(get({This, textChangeListener})),
-        put({This, textChangeListener}, 'TextChangeListener':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        (fun(Target_N66570) -> (erlang:get({Target_N66570, '$class'})):onMeasure(Target_N66570) end)(erlang:get({This, textChangeListener})),
+        erlang:put({This, textChangeListener}, 'TextChangeListener':getInstance()).
 
 setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        case (get({This, lastText}) =/= Text) of
+        case (erlang:get({This, lastText}) =/= Text) of
             true ->
-            put({This, hasChanged}, true),
-            put({This, lastText}, Text),
-            (fun(Target_N66780) -> (get({Target_N66780, '$class'})):setString(Target_N66780, Text) end)((get({get({This, customTextBox}), '$class'})):getTextFieldItem(get({This, customTextBox})));
+            erlang:put({This, hasChanged}, true),
+            erlang:put({This, lastText}, Text),
+            (fun(Target_N66780) -> (erlang:get({Target_N66780, '$class'})):setString(Target_N66780, Text) end)((fun(Target_N66787) -> (erlang:get({Target_N66787, '$class'})):getTextFieldItem(Target_N66787) end)(erlang:get({This, customTextBox})));
             false -> ok
         end;
 setText(This, Argument1) ->
     'IndexedAnimation':setText(This, Argument1).
 
 getText(This) ->
-        (fun(Target_N66892) -> (get({Target_N66892, '$class'})):getString(Target_N66892) end)((get({get({This, customTextBox}), '$class'})):getTextFieldItem(get({This, customTextBox}))).
+        (fun(Target_N66892) -> (erlang:get({Target_N66892, '$class'})):getString(Target_N66892) end)((fun(Target_N66899) -> (erlang:get({Target_N66899, '$class'})):getTextFieldItem(Target_N66899) end)(erlang:get({This, customTextBox}))).
 
 onEventRaw(This, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
-        (get({get({This, customTextBox}), '$class'})):onEventRaw(get({This, customTextBox}), KeyCode, DeviceId, Repeated);
+        (fun(Target_N66964) -> (erlang:get({Target_N66964, '$class'})):onEventRaw(Target_N66964, KeyCode, DeviceId, Repeated) end)(erlang:get({This, customTextBox}));
 onEventRaw(This, Argument1, Argument2, Argument3) ->
     'IndexedAnimation':onEventRaw(This, Argument1, Argument2, Argument3).
 
 getFontHeight(This) ->
-        (fun(Target_N67113) -> (get({Target_N67113, '$class'})):getFontHeight(Target_N67113) end)((get({get({This, customTextBox}), '$class'})):getTextFieldItem(get({This, customTextBox}))).
+        (fun(Target_N67113) -> (erlang:get({Target_N67113, '$class'})):getFontHeight(Target_N67113) end)((fun(Target_N67120) -> (erlang:get({Target_N67120, '$class'})):getTextFieldItem(Target_N67120) end)(erlang:get({This, customTextBox}))).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, customTextBox}), '$class'})):paintXY(get({This, customTextBox}), Graphics, X, Y);
+        (fun(Target_N67181) -> (erlang:get({Target_N67181, '$class'})):paintXY(Target_N67181, Graphics, X, Y) end)(erlang:get({This, customTextBox}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

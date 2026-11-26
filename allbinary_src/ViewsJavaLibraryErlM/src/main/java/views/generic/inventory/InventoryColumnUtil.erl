@@ -25,18 +25,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'InventoryColumnUtil':new()),
+    erlang:put({?MODULE, instance}, 'InventoryColumnUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, basicItemData}, 'BasicItemData':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,19 +45,19 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('InventoryColumnUtil', instance)).
+        erlang:get(allbinary_java:static_key('InventoryColumnUtil', instance)).
 
 getColumnWhereLike(This, InventoryEntity, Category, Column) when (is_list(Category) orelse Category =:= undefined), (is_list(Column) orelse Column =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Start Category: ", Category]), This, "getKeywords"),
+        (fun(Target_N66023) -> (erlang:get({Target_N66023, '$class'})):putF(Target_N66023, allbinary_java:string_concat(["Start Category: ", Category]), This, "getKeywords") end)(erlang:get({This, logUtil})),
         Keywords = 'BasicArrayListD':new(),
-        VectorOfHashMaps = (get({InventoryEntity, '$class'})):getAllRows(InventoryEntity),
-        Size = (get({VectorOfHashMaps, '$class'})):size(VectorOfHashMaps),
+        VectorOfHashMaps = (erlang:get({InventoryEntity, '$class'})):getAllRows(InventoryEntity),
+        Size = (erlang:get({VectorOfHashMaps, '$class'})):size(VectorOfHashMaps),
         lists:foreach(fun(Index) ->
-            HashMap = (get({VectorOfHashMaps, '$class'})):get(VectorOfHashMaps, Index),
-            CategoryName = (get({HashMap, '$class'})):get(HashMap, get({get({This, basicItemData}), 'CATEGORY'})),
-            case ((not (fun(Target_N66354) -> (get({Target_N66354, '$class'})):isEmpty(Target_N66354, CategoryName) end)('StringValidationUtil':getInstance())) andalso lists:prefix(Category, CategoryName)) of
+            HashMap = (erlang:get({VectorOfHashMaps, '$class'})):get(VectorOfHashMaps, Index),
+            CategoryName = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({erlang:get({This, basicItemData}), 'CATEGORY'})),
+            case ((not (fun(Target_N66354) -> (erlang:get({Target_N66354, '$class'})):isEmpty(Target_N66354, CategoryName) end)('StringValidationUtil':getInstance())) andalso lists:prefix(Category, CategoryName)) of
                 true ->
-                (get({Keywords, '$class'})):add(Keywords, (get({HashMap, '$class'})):get(HashMap, Column));
+                (erlang:get({Keywords, '$class'})):add(Keywords, (erlang:get({HashMap, '$class'})):get(HashMap, Column));
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),

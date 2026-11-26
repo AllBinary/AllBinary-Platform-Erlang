@@ -18,12 +18,12 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'ANYSINGLECHARACTERMATCH'}, "_"),
-    put({?MODULE, 'ANYMULTICHARACTERMATCH'}, "%"),
-    put({?MODULE, 'MAXNUM'}, 19),
-    put({?MODULE, 'MINSTRING'}, 1),
-    put({?MODULE, 'MAXSTRING'}, 255),
-    put({?MODULE, 'MAXBLOB'}, 32000),
+    erlang:put({?MODULE, 'ANYSINGLECHARACTERMATCH'}, "_"),
+    erlang:put({?MODULE, 'ANYMULTICHARACTERMATCH'}, "%"),
+    erlang:put({?MODULE, 'MAXNUM'}, 19),
+    erlang:put({?MODULE, 'MINSTRING'}, 1),
+    erlang:put({?MODULE, 'MAXSTRING'}, 255),
+    erlang:put({?MODULE, 'MAXBLOB'}, 32000),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

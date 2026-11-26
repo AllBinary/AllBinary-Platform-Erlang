@@ -30,7 +30,7 @@ init_fields(This) ->
 new(Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Layout, AltText, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
@@ -42,14 +42,14 @@ isFocusable(This) ->
         true.
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        StringComponent = (get({This, '$class'})):getLabelStringComponent(This),
+        (fun(Target_N65864) -> (erlang:get({Target_N65864, '$class'})):process(Target_N65864, Graphics) end)(erlang:get({This, myFontProcessor})),
+        StringComponent = (erlang:get({This, '$class'})):getLabelStringComponent(This),
         case (StringComponent =/= undefined) of
             true ->
-            (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N65977) -> (get({Target_N65977, '$class'})):intValue(Target_N65977) end)((get({StringComponent, '$class'})):getForegroundBasicColor(StringComponent)));
+            (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N65977) -> (erlang:get({Target_N65977, '$class'})):intValue(Target_N65977) end)((erlang:get({StringComponent, '$class'})):getForegroundBasicColor(StringComponent)));
             false -> ok
         end,
-        (get({Graphics, '$class'})):drawString(Graphics, (get({This, '$class'})):getLabel(This), (X + 2), Y, 0);
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, (erlang:get({This, '$class'})):getLabel(This), (X + 2), Y, 0);
 paintXY(This, Argument1, Argument2, Argument3) ->
     'ABTextItem':paintXY(This, Argument1, Argument2, Argument3).
 

@@ -23,19 +23,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CommandUriAction':new()),
+    erlang:put({?MODULE, instance}, 'CommandUriAction':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, hashtable}, (fun(Target_N65932) -> (get({Target_N65932, '$class'})):createHashtable(Target_N65932) end)('StdUtil':getInstance())),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, hashtable}, (fun(Target_N65932) -> (erlang:get({Target_N65932, '$class'})):createHashtable(Target_N65932) end)('StdUtil':getInstance())),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,19 +44,19 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CommandUriAction', instance)).
+        erlang:get(allbinary_java:static_key('CommandUriAction', instance)).
 
 add(This, Command, Url) when (is_list(Url) orelse Url =:= undefined) ->
-        (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), Command, Url).
+        (fun(Target_N66001) -> (erlang:get({Target_N66001, '$class'})):put(Target_N66001, Command, Url) end)(erlang:get({This, hashtable})).
 
 process(This, Command) ->
         try
             ok
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'PROCESS'}), E)
+            (fun(Target_N66121) -> (erlang:get({Target_N66121, '$class'})):put(Target_N66121, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getIntent(This, Command) ->
-        Url = (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), Command),
-        get({This, intent}).
+        Url = (fun(Target_N66274) -> (erlang:get({Target_N66274, '$class'})):get(Target_N66274, Command) end)(erlang:get({This, hashtable})),
+        erlang:get({This, intent}).
 

@@ -13,47 +13,47 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, fullscreen}, true),
-    put({This, showTitleBar}, false),
-    put({This, progressBarView}, false),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, fullscreen}, true),
+    erlang:put({This, showTitleBar}, false),
+    erlang:put({This, progressBarView}, false),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('ApplicationConfiguration', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('ApplicationConfiguration', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('ApplicationConfiguration', instance), 'ApplicationConfiguration':new());
+            erlang:put(allbinary_java:static_key('ApplicationConfiguration', instance), 'ApplicationConfiguration':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('ApplicationConfiguration', instance)).
+        erlang:get(allbinary_java:static_key('ApplicationConfiguration', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         try
-            (get({This, '$class'})):read(This)
+            (erlang:get({This, '$class'})):read(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'CONSTRUCTOR'}), E)
+            (fun(Target_N66255) -> (erlang:get({Target_N66255, '$class'})):put(Target_N66255, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 read(This) ->
-        (get({This, '$class'})):setFullscreen(This, true),
-        (get({This, '$class'})):setProgressBarView(This, false),
-        (get({This, '$class'})):setShowTitleBar(This, false),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Read Configuration: ", (get({This, '$class'})):toString(This)]), This, "read").
+        (erlang:get({This, '$class'})):setFullscreen(This, true),
+        (erlang:get({This, '$class'})):setProgressBarView(This, false),
+        (erlang:get({This, '$class'})):setShowTitleBar(This, false),
+        (fun(Target_N66450) -> (erlang:get({Target_N66450, '$class'})):putF(Target_N66450, allbinary_java:string_concat(["Read Configuration: ", (erlang:get({This, '$class'})):toString(This)]), This, "read") end)(erlang:get({This, logUtil})).
 
 % throws Exception
 write(This) ->
@@ -61,22 +61,22 @@ write(This) ->
 
 % throws Exception
 update(This, GameFeature) ->
-        case (GameFeature =:= get({'MainFeatureFactory':getInstance(), 'FULL_SCREEN'})) of
+        case (GameFeature =:= erlang:get({'MainFeatureFactory':getInstance(), 'FULL_SCREEN'})) of
             true ->
             Features = 'Features':getInstance(),
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
+            case (erlang:get({Features, '$class'})):isFeature(Features, GameFeature) of
                 true ->
-                case (not (get({This, '$class'})):isFullscreen(This)) of
+                case (not (erlang:get({This, '$class'})):isFullscreen(This)) of
                     true ->
-                    (get({This, '$class'})):setFullscreen(This, true),
-                    (get({This, '$class'})):write(This);
+                    (erlang:get({This, '$class'})):setFullscreen(This, true),
+                    (erlang:get({This, '$class'})):write(This);
                     false -> ok
                 end;
                 false ->
-                case (get({This, '$class'})):isFullscreen(This) of
+                case (erlang:get({This, '$class'})):isFullscreen(This) of
                     true ->
-                    (get({This, '$class'})):setFullscreen(This, false),
-                    (get({This, '$class'})):write(This);
+                    (erlang:get({This, '$class'})):setFullscreen(This, false),
+                    (erlang:get({This, '$class'})):write(This);
                     false -> ok
                 end
             end;
@@ -84,30 +84,30 @@ update(This, GameFeature) ->
         end.
 
 setFullscreen(This, Fullscreen) when is_boolean(Fullscreen) ->
-        put({This, fullscreen}, Fullscreen).
+        erlang:put({This, fullscreen}, Fullscreen).
 
 isFullscreen(This) ->
-        get({This, fullscreen}).
+        erlang:get({This, fullscreen}).
 
 setShowTitleBar(This, ShowTitleBar) when is_boolean(ShowTitleBar) ->
-        put({This, showTitleBar}, ShowTitleBar).
+        erlang:put({This, showTitleBar}, ShowTitleBar).
 
 isShowTitleBar(This) ->
-        get({This, showTitleBar}).
+        erlang:get({This, showTitleBar}).
 
 setProgressBarView(This, ProgressBarView) when is_boolean(ProgressBarView) ->
-        put({This, progressBarView}, ProgressBarView).
+        erlang:put({This, progressBarView}, ProgressBarView).
 
 isProgressBarView(This) ->
-        get({This, progressBarView}).
+        erlang:get({This, progressBarView}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "isFullscreen: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isFullscreen(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " isProgressBarView: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isProgressBarView(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " isShowTitleBar: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isShowTitleBar(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "isFullscreen: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isFullscreen(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " isProgressBarView: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isProgressBarView(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " isShowTitleBar: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isShowTitleBar(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

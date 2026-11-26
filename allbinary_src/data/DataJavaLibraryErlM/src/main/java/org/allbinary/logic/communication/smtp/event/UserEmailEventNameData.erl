@@ -21,32 +21,32 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, userNameEvenNameHashMap}, (fun(Target_N65702) -> (get({Target_N65702, '$class'})):createHashMap(Target_N65702) end)('StdUtil':getInstance())),
-    put({?MODULE, nextId}, 0),
-    put({?MODULE, 'INSTALLER'}, 'UserEmailEventNameData':new("Installer")),
-    put({?MODULE, 'EXCEPTION'}, 'UserEmailEventNameData':new("Exception")),
-    put({?MODULE, 'LOGGEDEXCEPTION'}, 'UserEmailEventNameData':new("Logged Exception")),
-    put({?MODULE, 'ERROR'}, 'UserEmailEventNameData':new("Error")),
-    put({?MODULE, 'OUTOFMEMORY'}, 'UserEmailEventNameData':new("Out Of Memory Error")),
-    put({?MODULE, 'ADMINGENERATINGSTATICPAGES'}, 'UserEmailEventNameData':new("Admin Generating Static Pages")),
-    put({?MODULE, 'STOREERROROCCURRED'}, 'UserEmailEventNameData':new("Store Error Occurred")),
-    put({?MODULE, 'STOREOUTOFMEMORY'}, 'UserEmailEventNameData':new("Store Out Of Memory Error")),
-    put({?MODULE, 'STORECREATED'}, 'UserEmailEventNameData':new("Store Created")),
-    put({?MODULE, 'STOREOPENED'}, 'UserEmailEventNameData':new("Store Opened")),
-    put({?MODULE, 'STORECLOSED'}, 'UserEmailEventNameData':new("Store Closed")),
-    put({?MODULE, 'STOREGENERATINGSTATICPAGES'}, 'UserEmailEventNameData':new("Store Generating Static Pages")),
-    put({?MODULE, 'PRODUCTISOUT'}, 'UserEmailEventNameData':new("Product Is Out")),
-    put({?MODULE, 'PRODUCTISAVAILABLE'}, 'UserEmailEventNameData':new("Product Is Available")),
-    put({?MODULE, 'PRODUCTISOLD'}, 'UserEmailEventNameData':new("Product Is Old")),
-    put({?MODULE, 'PRODUCTISONSALE'}, 'UserEmailEventNameData':new("Product Is On Sale")),
-    put({?MODULE, 'PRODUCTSALEISOVER'}, 'UserEmailEventNameData':new("Product Sale Is Over")),
-    put({?MODULE, 'ORDERPREPROCESSING'}, 'UserEmailEventNameData':new(get(allbinary_java:static_key('OrderHistoryData', 'PREPROCESSING')))),
-    put({?MODULE, 'ORDERPROCESSING'}, 'UserEmailEventNameData':new(get(allbinary_java:static_key('OrderHistoryData', 'PROCESSING')))),
-    put({?MODULE, 'ORDERCANCELLED'}, 'UserEmailEventNameData':new(get(allbinary_java:static_key('OrderHistoryData', 'CANCELLED')))),
-    put({?MODULE, 'ORDERPARTIALLYSHIPPED'}, 'UserEmailEventNameData':new(get(allbinary_java:static_key('OrderHistoryData', 'PARTIALLYSHIPPED')))),
-    put({?MODULE, 'ORDERSHIPPED'}, 'UserEmailEventNameData':new(get(allbinary_java:static_key('OrderHistoryData', 'SHIPPED')))),
-    put({?MODULE, 'QUOTEREQUEST'}, 'UserEmailEventNameData':new("Quote Request")),
-    put({?MODULE, 'NEWPASSWORD'}, 'UserEmailEventNameData':new("New Password")),
+    erlang:put({?MODULE, userNameEvenNameHashMap}, (fun(Target_N65702) -> (erlang:get({Target_N65702, '$class'})):createHashMap(Target_N65702) end)('StdUtil':getInstance())),
+    erlang:put({?MODULE, nextId}, 0),
+    erlang:put({?MODULE, 'INSTALLER'}, 'UserEmailEventNameData':new("Installer")),
+    erlang:put({?MODULE, 'EXCEPTION'}, 'UserEmailEventNameData':new("Exception")),
+    erlang:put({?MODULE, 'LOGGEDEXCEPTION'}, 'UserEmailEventNameData':new("Logged Exception")),
+    erlang:put({?MODULE, 'ERROR'}, 'UserEmailEventNameData':new("Error")),
+    erlang:put({?MODULE, 'OUTOFMEMORY'}, 'UserEmailEventNameData':new("Out Of Memory Error")),
+    erlang:put({?MODULE, 'ADMINGENERATINGSTATICPAGES'}, 'UserEmailEventNameData':new("Admin Generating Static Pages")),
+    erlang:put({?MODULE, 'STOREERROROCCURRED'}, 'UserEmailEventNameData':new("Store Error Occurred")),
+    erlang:put({?MODULE, 'STOREOUTOFMEMORY'}, 'UserEmailEventNameData':new("Store Out Of Memory Error")),
+    erlang:put({?MODULE, 'STORECREATED'}, 'UserEmailEventNameData':new("Store Created")),
+    erlang:put({?MODULE, 'STOREOPENED'}, 'UserEmailEventNameData':new("Store Opened")),
+    erlang:put({?MODULE, 'STORECLOSED'}, 'UserEmailEventNameData':new("Store Closed")),
+    erlang:put({?MODULE, 'STOREGENERATINGSTATICPAGES'}, 'UserEmailEventNameData':new("Store Generating Static Pages")),
+    erlang:put({?MODULE, 'PRODUCTISOUT'}, 'UserEmailEventNameData':new("Product Is Out")),
+    erlang:put({?MODULE, 'PRODUCTISAVAILABLE'}, 'UserEmailEventNameData':new("Product Is Available")),
+    erlang:put({?MODULE, 'PRODUCTISOLD'}, 'UserEmailEventNameData':new("Product Is Old")),
+    erlang:put({?MODULE, 'PRODUCTISONSALE'}, 'UserEmailEventNameData':new("Product Is On Sale")),
+    erlang:put({?MODULE, 'PRODUCTSALEISOVER'}, 'UserEmailEventNameData':new("Product Sale Is Over")),
+    erlang:put({?MODULE, 'ORDERPREPROCESSING'}, 'UserEmailEventNameData':new(erlang:get(allbinary_java:static_key('OrderHistoryData', 'PREPROCESSING')))),
+    erlang:put({?MODULE, 'ORDERPROCESSING'}, 'UserEmailEventNameData':new(erlang:get(allbinary_java:static_key('OrderHistoryData', 'PROCESSING')))),
+    erlang:put({?MODULE, 'ORDERCANCELLED'}, 'UserEmailEventNameData':new(erlang:get(allbinary_java:static_key('OrderHistoryData', 'CANCELLED')))),
+    erlang:put({?MODULE, 'ORDERPARTIALLYSHIPPED'}, 'UserEmailEventNameData':new(erlang:get(allbinary_java:static_key('OrderHistoryData', 'PARTIALLYSHIPPED')))),
+    erlang:put({?MODULE, 'ORDERSHIPPED'}, 'UserEmailEventNameData':new(erlang:get(allbinary_java:static_key('OrderHistoryData', 'SHIPPED')))),
+    erlang:put({?MODULE, 'QUOTEREQUEST'}, 'UserEmailEventNameData':new("Quote Request")),
+    erlang:put({?MODULE, 'NEWPASSWORD'}, 'UserEmailEventNameData':new("New Password")),
     ok.
 
 init_fields(This) ->
@@ -58,27 +58,27 @@ init_fields(This) ->
 new(EventHandlerName) when (is_list(EventHandlerName) orelse EventHandlerName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, EventHandlerName),
     This.
 
 '$init'(This, EventHandlerName) when (is_list(EventHandlerName) orelse EventHandlerName =:= undefined) ->
     init_fields(This),
-        put({This, eventHandlerName}, EventHandlerName),
-        (get({This, '$class'})):initNextId(This),
-        (fun(Target_N65885) -> (get({Target_N65885, '$class'})):put(Target_N65885, get({This, eventHandlerName}), This) end)(get(allbinary_java:static_key('UserEmailEventNameData', userNameEvenNameHashMap))).
+        erlang:put({This, eventHandlerName}, EventHandlerName),
+        (erlang:get({This, '$class'})):initNextId(This),
+        (fun(Target_N65885) -> (erlang:get({Target_N65885, '$class'})):put(Target_N65885, erlang:get({This, eventHandlerName}), This) end)(erlang:get(allbinary_java:static_key('UserEmailEventNameData', userNameEvenNameHashMap))).
 
 initNextId(This) ->
-        put({This, eventNameId}, get(allbinary_java:static_key('UserEmailEventNameData', nextId))),
-        put(allbinary_java:static_key('UserEmailEventNameData', nextId), get(allbinary_java:static_key('UserEmailEventNameData', nextId)) + 1).
+        erlang:put({This, eventNameId}, erlang:get(allbinary_java:static_key('UserEmailEventNameData', nextId))),
+        erlang:put(allbinary_java:static_key('UserEmailEventNameData', nextId), erlang:get(allbinary_java:static_key('UserEmailEventNameData', nextId)) + 1).
 
 isEvent(This, UserEmailEventNameString) when (is_list(UserEmailEventNameString) orelse UserEmailEventNameString =:= undefined) ->
-        (fun(Target_N67514) -> (get({Target_N67514, '$class'})):containsKey(Target_N67514, UserEmailEventNameString) end)(get(allbinary_java:static_key('UserEmailEventNameData', userNameEvenNameHashMap))).
+        (fun(Target_N67514) -> (erlang:get({Target_N67514, '$class'})):containsKey(Target_N67514, UserEmailEventNameString) end)(erlang:get(allbinary_java:static_key('UserEmailEventNameData', userNameEvenNameHashMap))).
 
 % throws Exception
 getInstance(UserEmailEventNameString) when (is_list(UserEmailEventNameString) orelse UserEmailEventNameString =:= undefined) ->
         try
-        UserEmailEventNameData = (fun(Target_N67610) -> (get({Target_N67610, '$class'})):get(Target_N67610, UserEmailEventNameString) end)(get(allbinary_java:static_key('UserEmailEventNameData', userNameEvenNameHashMap))),
+        UserEmailEventNameData = (fun(Target_N67610) -> (erlang:get({Target_N67610, '$class'})):get(Target_N67610, UserEmailEventNameString) end)(erlang:get(allbinary_java:static_key('UserEmailEventNameData', userNameEvenNameHashMap))),
         case (UserEmailEventNameData =:= undefined) of
             true ->
             erlang:error({'Exception'});
@@ -88,5 +88,5 @@ getInstance(UserEmailEventNameString) when (is_list(UserEmailEventNameString) or
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toString(This) ->
-        get({This, eventHandlerName}).
+        erlang:get({This, eventHandlerName}).
 

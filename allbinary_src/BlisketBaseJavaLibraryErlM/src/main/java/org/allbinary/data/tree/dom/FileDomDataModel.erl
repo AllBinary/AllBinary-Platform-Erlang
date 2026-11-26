@@ -32,17 +32,17 @@ init_fields(This) ->
 new(File) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, File),
     This.
 
 '$init'(This, File) ->
     init_fields(This),
-        put({This, file}, File).
+        erlang:put({This, file}, File).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        TableMappingInterface = 'FileTableMapping':new(get({This, file})),
-        HashMap = (get({TableMappingInterface, '$class'})):toHashMap(TableMappingInterface),
+        TableMappingInterface = 'FileTableMapping':new(erlang:get({This, file})),
+        HashMap = (erlang:get({TableMappingInterface, '$class'})):toHashMap(TableMappingInterface),
         'ModDomHelper':createNodeWithValueNodes(Document, "file", HashMap).
 

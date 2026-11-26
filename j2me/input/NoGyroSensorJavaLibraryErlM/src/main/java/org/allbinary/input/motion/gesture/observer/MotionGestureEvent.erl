@@ -31,62 +31,62 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'PREVIOUS'}, " Previous: "),
-    put({?MODULE, 'HASHCODE'}, " hashcode: "),
+    erlang:put({?MODULE, 'PREVIOUS'}, " Previous: "),
+    erlang:put({?MODULE, 'HASHCODE'}, " hashcode: "),
     ok.
 
 init_fields(This) ->
-    put({This, motionGesture}, get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})),
+    erlang:put({This, motionGesture}, erlang:get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})),
     allbinary_java:init_field(This, id, 0),
-    put({This, previousPoint}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
-    put({This, currentPoint}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
-    put({This, commonLabels}, 'CommonLabels':getInstance()),
+    erlang:put({This, previousPoint}, erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
+    erlang:put({This, currentPoint}, erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
+    erlang:put({This, commonLabels}, 'CommonLabels':getInstance()),
     ok.
 
 
 new(Source, Id, MotionGesture) when is_integer(Id) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Source, Id, MotionGesture),
     This.
 
 '$init'(This, Source, Id, MotionGesture) when is_integer(Id) ->
         'AllBinaryEventObject':'$init'(This, Source),
         init_fields(This),
-        put({This, id}, Id),
-        (get({This, '$class'})):setMotionGesture(This, MotionGesture).
+        erlang:put({This, id}, Id),
+        (erlang:get({This, '$class'})):setMotionGesture(This, MotionGesture).
 
 getMotionGesture(This) ->
-        get({This, motionGesture}).
+        erlang:get({This, motionGesture}).
 
 setMotionGesture(This, MotionGesture) ->
-        put({This, motionGesture}, MotionGesture).
+        erlang:put({This, motionGesture}, MotionGesture).
 
 getPreviousPoint(This) ->
-        get({This, previousPoint}).
+        erlang:get({This, previousPoint}).
 
 setPreviousPoint(This, PreviousPoint) ->
-        put({This, previousPoint}, PreviousPoint).
+        erlang:put({This, previousPoint}, PreviousPoint).
 
 getCurrentPoint(This) ->
-        get({This, currentPoint}).
+        erlang:get({This, currentPoint}).
 
 setCurrentPoint(This, CurrentPoint) ->
-        put({This, currentPoint}, CurrentPoint).
+        erlang:put({This, currentPoint}, CurrentPoint).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
         StringUtil = 'StringUtil':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, get({This, motionGesture}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonLabels}), 'CURRENT'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, get({This, currentPoint}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('MotionGestureEvent', 'PREVIOUS'))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, get({This, previousPoint}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('MotionGestureEvent', 'HASHCODE'))),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67105) -> (get({Target_N67105, '$class'})):hashCode(Target_N67105, This) end)('TsUtil':getInstance()))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, erlang:get({This, motionGesture}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonLabels}), 'CURRENT'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, erlang:get({This, currentPoint}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('MotionGestureEvent', 'PREVIOUS'))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, erlang:get({This, previousPoint}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('MotionGestureEvent', 'HASHCODE'))),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67105) -> (erlang:get({Target_N67105, '$class'})):hashCode(Target_N67105, This) end)('TsUtil':getInstance()))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 

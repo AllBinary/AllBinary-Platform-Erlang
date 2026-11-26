@@ -31,14 +31,14 @@
     apply('PaymentGatewayViewAbstract', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -51,12 +51,12 @@ view(This) ->
         try
         try
             PaymentGatewayEntityInterface = 'PaymentGatewayEntityFactory':getInstance(),
-            ExistingGateways = (get({PaymentGatewayEntityInterface, '$class'})):findPaymentTypeVectorByStore(PaymentGatewayEntityInterface, (fun(Target_N66144) -> (get({Target_N66144, '$class'})):getStoreName(Target_N66144) end)((get({This, '$class'})):getPaymentGatewayPrimaryKey(This))),
-            throw({'$return', (fun(Target_N66184) -> (get({Target_N66184, '$class'})):view(Target_N66184) end)('PaymentGatewaysView':new((get({This, '$class'})):getTransformInfoInterface(This), ExistingGateways))})
+            ExistingGateways = (erlang:get({PaymentGatewayEntityInterface, '$class'})):findPaymentTypeVectorByStore(PaymentGatewayEntityInterface, (fun(Target_N66144) -> (erlang:get({Target_N66144, '$class'})):getStoreName(Target_N66144) end)((erlang:get({This, '$class'})):getPaymentGatewayPrimaryKey(This))),
+            throw({'$return', (fun(Target_N66184) -> (erlang:get({Target_N66184, '$class'})):view(Target_N66184) end)('PaymentGatewaysView':new((erlang:get({This, '$class'})):getTransformInfoInterface(This), ExistingGateways))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66242) -> (get({Target_N66242, '$class'})):contains(Target_N66242, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66242) -> (erlang:get({Target_N66242, '$class'})):contains(Target_N66242, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view", E);
+                (fun(Target_N66301) -> (erlang:get({Target_N66301, '$class'})):put(Target_N66301, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

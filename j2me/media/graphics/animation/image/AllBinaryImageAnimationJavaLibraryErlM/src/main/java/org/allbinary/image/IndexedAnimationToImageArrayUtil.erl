@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -35,11 +35,11 @@ new() ->
 
 % throws Exception
 getInstance(Width, Height, SequentialAnimationInterface) when is_integer(Width), is_integer(Height) ->
-        Size = (get({SequentialAnimationInterface, '$class'})):getAnimationSize(SequentialAnimationInterface),
-        ImageArray = array:new(Size, {default, undefined}),
+        Size = (erlang:get({SequentialAnimationInterface, '$class'})):getAnimationSize(SequentialAnimationInterface),
+        erlang:put({local, ?MODULE, 'N65628', imageArray}, array:new(Size, {default, undefined})),
         lists:foreach(fun(Index) ->
-            (get({SequentialAnimationInterface, '$class'})):setFrame(SequentialAnimationInterface, Index),
-            array:set(Index, (fun(Target_N65800) -> (get({Target_N65800, '$class'})):getInstanceWH(Target_N65800, Width, Height, SequentialAnimationInterface) end)('AnimationFrameToImageUtil':getInstance()), ImageArray)
+            (erlang:get({SequentialAnimationInterface, '$class'})):setFrame(SequentialAnimationInterface, Index),
+            erlang:put({local, ?MODULE, 'N65628', imageArray}, array:set(Index, (fun(Target_N65800) -> (erlang:get({Target_N65800, '$class'})):getInstanceWH(Target_N65800, Width, Height, SequentialAnimationInterface) end)('AnimationFrameToImageUtil':getInstance()), erlang:get({local, ?MODULE, 'N65628', imageArray})))
         end, lists:seq(0, Size - 1)),
-        ImageArray.
+        erlang:get({local, ?MODULE, 'N65628', imageArray}).
 

@@ -30,18 +30,18 @@ init_fields(This) ->
 new(View) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, View),
     This.
 
 '$init'(This, View) ->
     'BaseViewWrapper':'$init'(This),
     init_fields(This),
-        put({This, view}, View).
+        erlang:put({This, view}, View).
 
 invalidate(This) ->
-        (get({get({This, view}), '$class'})):invalidate(get({This, view})).
+        (fun(Target_N65740) -> (erlang:get({Target_N65740, '$class'})):invalidate(Target_N65740) end)(erlang:get({This, view})).
 
 postInvalidate(This) ->
-        (get({get({This, view}), '$class'})):postInvalidate(get({This, view})).
+        (fun(Target_N65799) -> (erlang:get({Target_N65799, '$class'})):postInvalidate(Target_N65799) end)(erlang:get({This, view})).
 

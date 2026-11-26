@@ -29,10 +29,10 @@
     apply('JPanel', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, canvasStrings}, 'CanvasStrings':getInstance()),
-    put({This, isDrawn}, false),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, canvasStrings}, 'CanvasStrings':getInstance()),
+    erlang:put({This, isDrawn}, false),
     allbinary_java:init_field(This, bufferedImage, undefined),
     ok.
 
@@ -40,29 +40,29 @@ init_fields(This) ->
 new(BufferedImage) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage),
     This.
 
 '$init'(This, BufferedImage) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        put({This, bufferedImage}, BufferedImage),
-        (get({This, '$class'})):setSize(This, (get({get({This, bufferedImage}), '$class'})):getWidth(get({This, bufferedImage}), undefined), (get({get({This, bufferedImage}), '$class'})):getHeight(get({This, bufferedImage}), undefined)).
+        (erlang:get({This, '$class'})):initComponents(This),
+        erlang:put({This, bufferedImage}, BufferedImage),
+        (erlang:get({This, '$class'})):setSize(This, (fun(Target_N66041) -> (erlang:get({Target_N66041, '$class'})):getWidth(Target_N66041, undefined) end)(erlang:get({This, bufferedImage})), (fun(Target_N66066) -> (erlang:get({Target_N66066, '$class'})):getHeight(Target_N66066, undefined) end)(erlang:get({This, bufferedImage}))).
 
 paint(This, Graphics) ->
-        case (not get({This, isDrawn})) of
+        case (not erlang:get({This, isDrawn})) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, canvasStrings}), 'PAINT'})),
-            (get({Graphics, '$class'})):drawImage(Graphics, get({This, bufferedImage}), 0, 0, (get({get({This, bufferedImage}), '$class'})):getWidth(get({This, bufferedImage}), undefined), (get({get({This, bufferedImage}), '$class'})):getHeight(get({This, bufferedImage}), undefined), undefined),
-            put({This, isDrawn}, true);
+            (fun(Target_N66163) -> (erlang:get({Target_N66163, '$class'})):putF(Target_N66163, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, canvasStrings}), 'PAINT'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({Graphics, '$class'})):drawImage(Graphics, erlang:get({This, bufferedImage}), 0, 0, (fun(Target_N66263) -> (erlang:get({Target_N66263, '$class'})):getWidth(Target_N66263, undefined) end)(erlang:get({This, bufferedImage})), (fun(Target_N66288) -> (erlang:get({Target_N66288, '$class'})):getHeight(Target_N66288, undefined) end)(erlang:get({This, bufferedImage})), undefined),
+            erlang:put({This, isDrawn}, true);
             false -> ok
         end.
 
 initComponents(This) ->
         Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66482) -> (get({Target_N66482, '$class'})):addGap(Target_N66482, 0, 400, 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66583) -> (get({Target_N66583, '$class'})):addGap(Target_N66583, 0, 300, 'Short':'MAX_VALUE'()) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
+        (erlang:get({This, '$class'})):setLayout(This, Layout),
+        (erlang:get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66482) -> (erlang:get({Target_N66482, '$class'})):addGap(Target_N66482, 0, 400, 'Short':'MAX_VALUE'()) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (erlang:get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66583) -> (erlang:get({Target_N66583, '$class'})):addGap(Target_N66583, 0, 300, 'Short':'MAX_VALUE'()) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
 

@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,12 +40,12 @@ new() ->
 
 accept(This, F) ->
         try
-        case (get({F, '$class'})):isDirectory(F) of
+        case (erlang:get({F, '$class'})):isDirectory(F) of
             true ->
             throw({'$return', true});
             false -> ok
         end,
-        S = (get({F, '$class'})):getName(F),
+        S = (erlang:get({F, '$class'})):getName(F),
         I = allbinary_java:last_index_of(S, $.),
         case ((I > 0) andalso (I < (string:length(S) - 1))) of
             true ->

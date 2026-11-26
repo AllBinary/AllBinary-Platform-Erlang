@@ -30,7 +30,7 @@ init_fields(This) ->
 new(Rectangle) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Rectangle),
     This.
 
@@ -39,5 +39,5 @@ new(Rectangle) ->
         init_fields(This).
 
 getRectangle(This) ->
-        (get({This, '$class'})):getSource(This).
+        (erlang:get({This, '$class'})):getSource(This).
 

@@ -46,82 +46,82 @@ init_fields(This) ->
 new(TransformInfoInterface, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, CategoryPropertiesFactoryInterface, Level),
     This.
 
 '$init'(This, TransformInfoInterface, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
         'Category':'$init'(This, CategoryPropertiesFactoryInterface, Level),
         init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, themeVector}, 'BasicArrayListD':new()).
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
+        erlang:put({This, themeVector}, 'BasicArrayListD':new()).
 
 new(TransformInfoInterface, Node, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Node, CategoryPropertiesFactoryInterface, Level),
     This;
 new(TransformInfoInterface, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
     This.
 
 '$init'(This, TransformInfoInterface, Node, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
         'Category':'$init'(This, CategoryPropertiesFactoryInterface, Level),
         init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, themeVector}, 'BasicArrayListD':new()),
-        (get({This, '$class'})):addThemes(This, Node);
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
+        erlang:put({This, themeVector}, 'BasicArrayListD':new()),
+        (erlang:get({This, '$class'})):addThemes(This, Node);
 '$init'(This, TransformInfoInterface, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
         'Category':'$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
         init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, themeVector}, 'BasicArrayListD':new()).
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
+        erlang:put({This, themeVector}, 'BasicArrayListD':new()).
 
 
 new(TransformInfoInterface, Node, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Node, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
     This.
 
 '$init'(This, TransformInfoInterface, Node, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
         'Category':'$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
         init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, themeVector}, 'BasicArrayListD':new()),
-        (get({This, '$class'})):addThemes(This, Node).
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
+        erlang:put({This, themeVector}, 'BasicArrayListD':new()),
+        (erlang:get({This, '$class'})):addThemes(This, Node).
 
 getTransformInfoInterface(This) ->
-        get({This, transformInfoInterface}).
+        erlang:get({This, transformInfoInterface}).
 
 % throws Exception
 addThemes(This, Node) ->
-        ThemesNode = 'DomSearchHelper':getNode(get({'ThemesData':getInstance(), 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-        NodeList = (get({ThemesNode, '$class'})):getChildNodes(ThemesNode),
+        ThemesNode = 'DomSearchHelper':getNode(erlang:get({'ThemesData':getInstance(), 'NAME'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
+        NodeList = (erlang:get({ThemesNode, '$class'})):getChildNodes(ThemesNode),
         lists:foreach(fun(Index) ->
-            ThemeNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N67174) -> (get({Target_N67174, '$class'})):compareTo(Target_N67174, get({'ThemeData':getInstance(), 'NAME'})) end)((get({ThemeNode, '$class'})):getNodeName(ThemeNode)) =:= 0) of
+            ThemeNode = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            case ((fun(Target_N67174) -> (erlang:get({Target_N67174, '$class'})):compareTo(Target_N67174, erlang:get({'ThemeData':getInstance(), 'NAME'})) end)((erlang:get({ThemeNode, '$class'})):getNodeName(ThemeNode)) =:= 0) of
                 true ->
-                (get({get({This, themeVector}), '$class'})):add(get({This, themeVector}), 'ThemeValidation':new(This, ThemeNode));
+                (fun(Target_N67238) -> (erlang:get({Target_N67238, '$class'})):add(Target_N67238, 'ThemeValidation':new(This, ThemeNode)) end)(erlang:get({This, themeVector}));
                 false -> ok
             end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)).
+        end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1)).
 
 addTheme(This, ThemeValidation) ->
-        (get({get({This, themeVector}), '$class'})):add(get({This, themeVector}), ThemeValidation).
+        (fun(Target_N67423) -> (erlang:get({Target_N67423, '$class'})):add(Target_N67423, ThemeValidation) end)(erlang:get({This, themeVector})).
 
 getThemes(This) ->
-        get({This, themeVector}).
+        erlang:get({This, themeVector}).
 
 % throws Exception
 isValid(This) ->
         try
-        case (not (fun(Target_N67559) -> (get({Target_N67559, '$class'})):booleanValue(Target_N67559) end)('Category':isValid(This))) of
+        case (not (fun(Target_N67559) -> (erlang:get({Target_N67559, '$class'})):booleanValue(Target_N67559) end)('Category':isValid(This))) of
             true ->
             throw({'$return', false});
             false -> ok
@@ -132,7 +132,7 @@ isValid(This) ->
 % throws Exception
 toHashMap(This) ->
         CategoryHashMap = 'Category':toHashMap(This),
-        (get({CategoryHashMap, '$class'})):put(CategoryHashMap, get({'ThemesData':getInstance(), 'NAME'}), get({This, themeVector})),
+        (erlang:get({CategoryHashMap, '$class'})):put(CategoryHashMap, erlang:get({'ThemesData':getInstance(), 'NAME'}), erlang:get({This, themeVector})),
         CategoryHashMap.
 
 % throws Exception

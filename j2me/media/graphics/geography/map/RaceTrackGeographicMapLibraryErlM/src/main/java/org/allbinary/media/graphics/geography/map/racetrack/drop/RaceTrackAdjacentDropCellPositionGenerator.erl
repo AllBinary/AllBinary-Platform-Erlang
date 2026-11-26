@@ -46,25 +46,25 @@
     apply('RaceTrackDropCellPositionGenerator', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'RaceTrackAdjacentDropCellPositionGenerator':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'RaceTrackAdjacentDropCellPositionGenerator':new()),
     ok.
 
 init_fields(This) ->
-    put({This, layerCoveringCellPositionsUtil}, 'LayerCoveringCellPositionsUtil':getInstance()),
-    put({This, groupCommonFactory}, 'GroupCommonFactory':getInstance()),
-    put({This, surroundingCellPositions}, array:new(4, {default, undefined})),
-    put({This, hashtable}, (fun(Target_N67650) -> (get({Target_N67650, '$class'})):createHashtable(Target_N67650) end)('StdUtil':getInstance())),
-    put({This, geographicMapDirectionUtil}, 'GeographicMapDirectionUtil':getInstance()),
+    erlang:put({This, layerCoveringCellPositionsUtil}, 'LayerCoveringCellPositionsUtil':getInstance()),
+    erlang:put({This, groupCommonFactory}, 'GroupCommonFactory':getInstance()),
+    erlang:put({This, surroundingCellPositions}, array:new(4, {default, undefined})),
+    erlang:put({This, hashtable}, (fun(Target_N67650) -> (erlang:get({Target_N67650, '$class'})):createHashtable(Target_N67650) end)('StdUtil':getInstance())),
+    erlang:put({This, geographicMapDirectionUtil}, 'GeographicMapDirectionUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RaceTrackAdjacentDropCellPositionGenerator', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('RaceTrackAdjacentDropCellPositionGenerator', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -75,84 +75,84 @@ new() ->
 
 % throws Exception
 getFirstNonRoadAdjacentCellPosition(This, Column, Row) when is_integer(Column), is_integer(Row) ->
-        put({local, nonRoadGeographicMapCellPosition}, get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-        GeographicMapCellPositionFactory = (get({get({This, raceTrackGeographicMap}), '$class'})):getGeographicMapCellPositionFactory(get({This, raceTrackGeographicMap})),
-        put({This, surroundingCellPositions}, array:set(0, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, (Row - 1)), get({This, surroundingCellPositions}))),
-        put({This, surroundingCellPositions}, array:set(1, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, (Row + 1)), get({This, surroundingCellPositions}))),
-        put({This, surroundingCellPositions}, array:set(2, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (Column - 1), Row), get({This, surroundingCellPositions}))),
-        put({This, surroundingCellPositions}, array:set(3, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (Column + 1), Row), get({This, surroundingCellPositions}))),
-        BaseRaceTrackGeographicMap = get({This, raceTrackGeographicMap}),
-        RaceTrackGeographicMapCellTypeFactory = (get({BaseRaceTrackGeographicMap, '$class'})):getGeographicMapCellTypeFactory(BaseRaceTrackGeographicMap),
-        put({local, geographicMapCellPosition}, undefined),
-        put({local, raceTrackGeographicMapCellType}, undefined),
-        put({local, index}, array:size(get({This, surroundingCellPositions}))),
-        try (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, geographicMapCellPosition}, array:get(get({local, index}), get({This, surroundingCellPositions}))),
-            put({local, raceTrackGeographicMapCellType}, (get({get({This, raceTrackGeographicMap}), '$class'})):getCellTypeAt(get({This, raceTrackGeographicMap}), get({local, geographicMapCellPosition}))),
-            case (not (get({RaceTrackGeographicMapCellTypeFactory, '$class'})):isPath(RaceTrackGeographicMapCellTypeFactory, get({local, raceTrackGeographicMapCellType}))) of
+        erlang:put({local, ?MODULE, 'N66722', nonRoadGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+        GeographicMapCellPositionFactory = (fun(Target_N66791) -> (erlang:get({Target_N66791, '$class'})):getGeographicMapCellPositionFactory(Target_N66791) end)(erlang:get({This, raceTrackGeographicMap})),
+        erlang:put({This, surroundingCellPositions}, array:set(0, (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, (Row - 1)), erlang:get({This, surroundingCellPositions}))),
+        erlang:put({This, surroundingCellPositions}, array:set(1, (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, (Row + 1)), erlang:get({This, surroundingCellPositions}))),
+        erlang:put({This, surroundingCellPositions}, array:set(2, (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (Column - 1), Row), erlang:get({This, surroundingCellPositions}))),
+        erlang:put({This, surroundingCellPositions}, array:set(3, (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (Column + 1), Row), erlang:get({This, surroundingCellPositions}))),
+        BaseRaceTrackGeographicMap = erlang:get({This, raceTrackGeographicMap}),
+        RaceTrackGeographicMapCellTypeFactory = (erlang:get({BaseRaceTrackGeographicMap, '$class'})):getGeographicMapCellTypeFactory(BaseRaceTrackGeographicMap),
+        erlang:put({local, ?MODULE, 'N66722', geographicMapCellPosition}, undefined),
+        erlang:put({local, ?MODULE, 'N66722', raceTrackGeographicMapCellType}, undefined),
+        erlang:put({local, ?MODULE, 'N66722', index}, array:size(erlang:get({This, surroundingCellPositions}))),
+        try (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66722', index}, erlang:get({local, ?MODULE, 'N66722', index}) - 1), erlang:get({local, ?MODULE, 'N66722', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N66722', geographicMapCellPosition}, array:get(erlang:get({local, ?MODULE, 'N66722', index}), erlang:get({This, surroundingCellPositions}))),
+            erlang:put({local, ?MODULE, 'N66722', raceTrackGeographicMapCellType}, (fun(Target_N67361) -> (erlang:get({Target_N67361, '$class'})):getCellTypeAt(Target_N67361, erlang:get({local, ?MODULE, 'N66722', geographicMapCellPosition})) end)(erlang:get({This, raceTrackGeographicMap}))),
+            case (not (erlang:get({RaceTrackGeographicMapCellTypeFactory, '$class'})):isPath(RaceTrackGeographicMapCellTypeFactory, erlang:get({local, ?MODULE, 'N66722', raceTrackGeographicMapCellType}))) of
                 true ->
-                put({local, nonRoadGeographicMapCellPosition}, get({local, geographicMapCellPosition})),
+                erlang:put({local, ?MODULE, 'N66722', nonRoadGeographicMapCellPosition}, erlang:get({local, ?MODULE, 'N66722', geographicMapCellPosition})),
                 throw('$break');
                 false -> ok
             end,
             Loop();
         false -> ok end end)() catch throw:'$break' -> ok end,
-        get({local, nonRoadGeographicMapCellPosition});
+        erlang:get({local, ?MODULE, 'N66722', nonRoadGeographicMapCellPosition});
 getFirstNonRoadAdjacentCellPosition(This, Argument1, Argument2) ->
     'RaceTrackDropCellPositionGenerator':getFirstNonRoadAdjacentCellPosition(This, Argument1, Argument2).
 
 % throws Exception
 update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
-        (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), get(allbinary_java:static_key('AllBinaryGameLayerManager', 'ID')), AllBinaryGameLayerManager),
+        (fun(Target_N67719) -> (erlang:get({Target_N67719, '$class'})):put(Target_N67719, erlang:get(allbinary_java:static_key('AllBinaryGameLayerManager', 'ID')), AllBinaryGameLayerManager) end)(erlang:get({This, hashtable})),
         'RaceTrackDropCellPositionGenerator':update(This, AllBinaryGameLayerManager, GeographicMapInterface).
 
 % throws Exception
 drop(This, AllBinaryLayerManager, Index) when is_integer(Index) ->
         try
-        GeographicMapCellPosition = (get({get({This, list}), '$class'})):get(get({This, list}), Index),
-        RandomGeographicMapCellPosition = (get({This, '$class'})):getFirstNonRoadAdjacentCellPosition(This, (get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), (get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition)),
+        GeographicMapCellPosition = (fun(Target_N67969) -> (erlang:get({Target_N67969, '$class'})):get(Target_N67969, Index) end)(erlang:get({This, list})),
+        RandomGeographicMapCellPosition = (erlang:get({This, '$class'})):getFirstNonRoadAdjacentCellPosition(This, (erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), (erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition)),
         case (RandomGeographicMapCellPosition =:= undefined) of
             true ->
             throw({'$return', ok});
             false -> ok
         end,
         DropCellPositionHistory = 'DropCellPositionHistory':getInstance(),
-        case (not (get({DropCellPositionHistory, '$class'})):isCellPositionWithDrop(DropCellPositionHistory, GeographicMapCellPosition)) of
+        case (not (erlang:get({DropCellPositionHistory, '$class'})):isCellPositionWithDrop(DropCellPositionHistory, GeographicMapCellPosition)) of
             true ->
-            Direction = (get({get({This, geographicMapDirectionUtil}), '$class'})):getDirectionFromCellPositionToAdjacentCellPosition(get({This, geographicMapDirectionUtil}), RandomGeographicMapCellPosition, GeographicMapCellPosition),
-            ObjectCanBeNull = (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), get({get({This, groupCommonFactory}), 'ID'})),
+            Direction = (fun(Target_N68246) -> (erlang:get({Target_N68246, '$class'})):getDirectionFromCellPositionToAdjacentCellPosition(Target_N68246, RandomGeographicMapCellPosition, GeographicMapCellPosition) end)(erlang:get({This, geographicMapDirectionUtil})),
+            ObjectCanBeNull = (fun(Target_N68318) -> (erlang:get({Target_N68318, '$class'})):get(Target_N68318, erlang:get({erlang:get({This, groupCommonFactory}), 'ID'})) end)(erlang:get({This, hashtable})),
             case (ObjectCanBeNull =/= undefined) of
                 true ->
                 ok;
                 false ->
-                (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), get({get({This, groupCommonFactory}), 'ID'}), get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'}))
+                (fun(Target_N68406) -> (erlang:get({Target_N68406, '$class'})):put(Target_N68406, erlang:get({erlang:get({This, groupCommonFactory}), 'ID'}), erlang:get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'})) end)(erlang:get({This, hashtable}))
             end,
-            (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), get({'DirectionFactory':getInstance(), 'NAME'}), Direction),
-            Point = (get({RandomGeographicMapCellPosition, '$class'})):getPoint(RandomGeographicMapCellPosition),
-            X = (get({Point, '$class'})):getX(Point),
-            Y = (get({Point, '$class'})):getY(Point),
-            Z = (get({Point, '$class'})):getZ(Point),
-            LayerInterface = (fun(Target_N68742) -> (get({Target_N68742, '$class'})):getNextInstance(Target_N68742, get({This, hashtable}), X, Y, Z) end)((fun(Target_N68749) -> (get({Target_N68749, '$class'})):getRandomInstance(Target_N68749) end)('RaceTrackAdjacentDropLayerFactory':getInstance())),
-            BaseRaceTrackGeographicMap = get({This, raceTrackGeographicMap}),
-            List = (get({get({This, layerCoveringCellPositionsUtil}), '$class'})):getAll(get({This, layerCoveringCellPositionsUtil}), BaseRaceTrackGeographicMap, RandomGeographicMapCellPosition, LayerInterface, 'BasicArrayListD':new()),
-            case (get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, List) of
+            (fun(Target_N68481) -> (erlang:get({Target_N68481, '$class'})):put(Target_N68481, erlang:get({'DirectionFactory':getInstance(), 'NAME'}), Direction) end)(erlang:get({This, hashtable})),
+            Point = (erlang:get({RandomGeographicMapCellPosition, '$class'})):getPoint(RandomGeographicMapCellPosition),
+            X = (erlang:get({Point, '$class'})):getX(Point),
+            Y = (erlang:get({Point, '$class'})):getY(Point),
+            Z = (erlang:get({Point, '$class'})):getZ(Point),
+            LayerInterface = (fun(Target_N68742) -> (erlang:get({Target_N68742, '$class'})):getNextInstance(Target_N68742, erlang:get({This, hashtable}), X, Y, Z) end)((fun(Target_N68749) -> (erlang:get({Target_N68749, '$class'})):getRandomInstance(Target_N68749) end)('RaceTrackAdjacentDropLayerFactory':getInstance())),
+            BaseRaceTrackGeographicMap = erlang:get({This, raceTrackGeographicMap}),
+            List = (fun(Target_N68904) -> (erlang:get({Target_N68904, '$class'})):getAll(Target_N68904, BaseRaceTrackGeographicMap, RandomGeographicMapCellPosition, LayerInterface, 'BasicArrayListD':new()) end)(erlang:get({This, layerCoveringCellPositionsUtil})),
+            case (erlang:get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, List) of
                 true ->
                 throw({'$return', ok});
                 false -> ok
             end,
-            put({local, geographicMapCellType}, undefined),
-            put({local, index2}, (get({List, '$class'})):size(List)),
-            (fun Loop() -> case (begin put({local, index2}, get({local, index2}) - 1), get({local, index2}) end >= 0) of true ->
-                put({local, geographicMapCellType}, (get({get({This, raceTrackGeographicMap}), '$class'})):getCellTypeAt(get({This, raceTrackGeographicMap}), (get({List, '$class'})):get(List, get({local, index2})))),
-                case (get({get({This, raceTrackGeographicMapCellTypeFactory}), '$class'})):isPath(get({This, raceTrackGeographicMapCellTypeFactory}), get({local, geographicMapCellType})) of
+            erlang:put({local, ?MODULE, 'N67940', geographicMapCellType}, undefined),
+            erlang:put({local, ?MODULE, 'N67940', index2}, (erlang:get({List, '$class'})):size(List)),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N67940', index2}, erlang:get({local, ?MODULE, 'N67940', index2}) - 1), erlang:get({local, ?MODULE, 'N67940', index2}) end >= 0) of true ->
+                erlang:put({local, ?MODULE, 'N67940', geographicMapCellType}, (fun(Target_N69074) -> (erlang:get({Target_N69074, '$class'})):getCellTypeAt(Target_N69074, (erlang:get({List, '$class'})):get(List, erlang:get({local, ?MODULE, 'N67940', index2}))) end)(erlang:get({This, raceTrackGeographicMap}))),
+                case (fun(Target_N69140) -> (erlang:get({Target_N69140, '$class'})):isPath(Target_N69140, erlang:get({local, ?MODULE, 'N67940', geographicMapCellType})) end)(erlang:get({This, raceTrackGeographicMapCellTypeFactory})) of
                     true ->
                     throw({'$return', ok});
                     false -> ok
                 end,
                 Loop();
             false -> ok end end)(),
-            (get({DropCellPositionHistory, '$class'})):addAll(DropCellPositionHistory, List, LayerInterface),
-            (get({AllBinaryLayerManager, '$class'})):append(AllBinaryLayerManager, LayerInterface);
+            (erlang:get({DropCellPositionHistory, '$class'})):addAll(DropCellPositionHistory, List, LayerInterface),
+            (erlang:get({AllBinaryLayerManager, '$class'})):append(AllBinaryLayerManager, LayerInterface);
             false -> ok
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;

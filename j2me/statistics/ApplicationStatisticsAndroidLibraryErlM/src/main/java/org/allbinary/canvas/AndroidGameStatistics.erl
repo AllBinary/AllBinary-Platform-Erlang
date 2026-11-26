@@ -27,18 +27,18 @@
     apply('BaseGameStatistics', Function, Arguments).
 
 init_fields(This) ->
-    put({This, view}, get(allbinary_java:static_key('BaseViewWrapper', 'NULL_VIEW_WRAPPER'))),
+    erlang:put({This, view}, erlang:get(allbinary_java:static_key('BaseViewWrapper', 'NULL_VIEW_WRAPPER'))),
     allbinary_java:init_field(This, totalOnDraws, 0),
-    put({This, 'ANDROID_STRING_ARRAY'}, array:new(14, {default, undefined})),
-    put({This, 'TOTAL_ONDRAWS'}, " Total onDraws: "),
-    put({This, 'ONDRAWS_RATE'}, " onDraws(/10) Sec: "),
+    erlang:put({This, 'ANDROID_STRING_ARRAY'}, array:new(14, {default, undefined})),
+    erlang:put({This, 'TOTAL_ONDRAWS'}, " Total onDraws: "),
+    erlang:put({This, 'ONDRAWS_RATE'}, " onDraws(/10) Sec: "),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,53 +47,53 @@ new() ->
     init_fields(This),
         StringUtil = 'StringUtil':getInstance(),
         lists:foreach(fun(Index) ->
-            put({This, 'ANDROID_STRING_ARRAY'}, array:set(Index, get({StringUtil, 'EMPTY_STRING'}), get({This, 'ANDROID_STRING_ARRAY'})))
-        end, lists:seq(0, array:size(get({This, 'ANDROID_STRING_ARRAY'})) - 1)).
+            erlang:put({This, 'ANDROID_STRING_ARRAY'}, array:set(Index, erlang:get({StringUtil, 'EMPTY_STRING'}), erlang:get({This, 'ANDROID_STRING_ARRAY'})))
+        end, lists:seq(0, array:size(erlang:get({This, 'ANDROID_STRING_ARRAY'})) - 1)).
 
 initView(This, View) ->
         'BaseGameStatistics':init(This),
-        put({This, view}, 'ViewWrapper':new(View)),
-        put({This, totalOnDraws}, 0).
+        erlang:put({This, view}, 'ViewWrapper':new(View)),
+        erlang:put({This, totalOnDraws}, 0).
 
 process(This) ->
-        (get({get({This, view}), '$class'})):postInvalidate(get({This, view})).
+        (fun(Target_N66210) -> (erlang:get({Target_N66210, '$class'})):postInvalidate(Target_N66210) end)(erlang:get({This, view})).
 
 nextOnDraw(This) ->
-        put({This, totalOnDraws}, get({This, totalOnDraws}) + 1).
+        erlang:put({This, totalOnDraws}, erlang:get({This, totalOnDraws}) + 1).
 
 toStringArray(This) ->
         StringArray = 'BaseGameStatistics':toStringArray(This),
         lists:foreach(fun(Index) ->
-            put({This, 'ANDROID_STRING_ARRAY'}, array:set(Index, array:get(Index, StringArray), get({This, 'ANDROID_STRING_ARRAY'})))
+            erlang:put({This, 'ANDROID_STRING_ARRAY'}, array:set(Index, array:get(Index, StringArray), erlang:get({This, 'ANDROID_STRING_ARRAY'})))
         end, lists:seq(0, array:size(StringArray) - 1)),
-        put({local, totalTime}, (fun(Target_N66586) -> (get({Target_N66586, '$class'})):getElapsed(Target_N66586, get({get({This, gameTickTimeDelayHelper}), startTime})) end)((get({This, '$class'})):getTimeDelayHelper(This))),
-        put({local, totalTime}, ((get({local, totalTime}) div 10000))),
-        put({This, 'ANDROID_STRING_ARRAY'}, array:set(10, get({This, 'TOTAL_ONDRAWS'}), get({This, 'ANDROID_STRING_ARRAY'}))),
-        put({This, 'ANDROID_STRING_ARRAY'}, array:set(11, allbinary_java:to_string(get({This, totalOnDraws})), get({This, 'ANDROID_STRING_ARRAY'}))),
-        put({This, 'ANDROID_STRING_ARRAY'}, array:set(12, get({This, 'ONDRAWS_RATE'}), get({This, 'ANDROID_STRING_ARRAY'}))),
-        put({This, 'ANDROID_STRING_ARRAY'}, array:set(13, allbinary_java:to_string((get({This, totalOnDraws}) div get({local, totalTime}))), get({This, 'ANDROID_STRING_ARRAY'}))),
-        get({This, 'ANDROID_STRING_ARRAY'}).
+        erlang:put({local, ?MODULE, 'N66383', totalTime}, (fun(Target_N66586) -> (erlang:get({Target_N66586, '$class'})):getElapsed(Target_N66586, erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime})) end)((erlang:get({This, '$class'})):getTimeDelayHelper(This))),
+        erlang:put({local, ?MODULE, 'N66383', totalTime}, ((erlang:get({local, ?MODULE, 'N66383', totalTime}) div 10000))),
+        erlang:put({This, 'ANDROID_STRING_ARRAY'}, array:set(10, erlang:get({This, 'TOTAL_ONDRAWS'}), erlang:get({This, 'ANDROID_STRING_ARRAY'}))),
+        erlang:put({This, 'ANDROID_STRING_ARRAY'}, array:set(11, allbinary_java:to_string(erlang:get({This, totalOnDraws})), erlang:get({This, 'ANDROID_STRING_ARRAY'}))),
+        erlang:put({This, 'ANDROID_STRING_ARRAY'}, array:set(12, erlang:get({This, 'ONDRAWS_RATE'}), erlang:get({This, 'ANDROID_STRING_ARRAY'}))),
+        erlang:put({This, 'ANDROID_STRING_ARRAY'}, array:set(13, allbinary_java:to_string((erlang:get({This, totalOnDraws}) div erlang:get({local, ?MODULE, 'N66383', totalTime}))), erlang:get({This, 'ANDROID_STRING_ARRAY'}))),
+        erlang:get({This, 'ANDROID_STRING_ARRAY'}).
 
 toString(This) ->
         try
-        put({local, totalTime}, (fun(Target_N66956) -> (get({Target_N66956, '$class'})):getElapsed(Target_N66956, get({get({This, gameTickTimeDelayHelper}), startTime})) end)((get({This, '$class'})):getTimeDelayHelper(This))),
-        put({local, totalTime}, ((get({local, totalTime}) div 1000))),
-        case (get({local, totalTime}) > 0) of
+        erlang:put({local, ?MODULE, 'N66937', totalTime}, (fun(Target_N66956) -> (erlang:get({Target_N66956, '$class'})):getElapsed(Target_N66956, erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime})) end)((erlang:get({This, '$class'})):getTimeDelayHelper(This))),
+        erlang:put({local, ?MODULE, 'N66937', totalTime}, ((erlang:get({local, ?MODULE, 'N66937', totalTime}) div 1000))),
+        case (erlang:get({local, ?MODULE, 'N66937', totalTime}) > 0) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'BaseGameStatistics':toStringAt(This, get({local, totalTime}))),
-            case (get({This, totalOnDraws}) > 0) of
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'BaseGameStatistics':toStringAt(This, erlang:get({local, ?MODULE, 'N66937', totalTime}))),
+            case (erlang:get({This, totalOnDraws}) > 0) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'TOTAL_ONDRAWS'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:to_string(get({This, totalOnDraws}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'ONDRAWS_RATE'})),
-                DrawsOverTime = allbinary_java:to_string((get({This, totalOnDraws}) div get({local, totalTime}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, DrawsOverTime);
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'TOTAL_ONDRAWS'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:to_string(erlang:get({This, totalOnDraws}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'ONDRAWS_RATE'})),
+                DrawsOverTime = allbinary_java:to_string((erlang:get({This, totalOnDraws}) div erlang:get({local, ?MODULE, 'N66937', totalTime}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, DrawsOverTime);
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
             false ->
-            throw({'$return', get({This, 'NOT'})})
+            throw({'$return', erlang:get({This, 'NOT'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

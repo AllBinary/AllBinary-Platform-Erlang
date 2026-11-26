@@ -25,21 +25,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OSGIServiceUtil':new()),
+    erlang:put({?MODULE, instance}, 'OSGIServiceUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OSGIServiceUtil', instance)).
+        erlang:get(allbinary_java:static_key('OSGIServiceUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -53,18 +53,18 @@ getServicesObjectVector(This, BundleContext, ServiceReferences) when (is_tuple(S
         case (ServiceReferences =/= undefined) of
             true ->
             Size = array:size(ServiceReferences),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Service References: ", Size]), This, "getServicesObjectVector"),
+            (fun(Target_N66071) -> (erlang:get({Target_N66071, '$class'})):putF(Target_N66071, allbinary_java:string_concat(["Service References: ", Size]), This, "getServicesObjectVector") end)(erlang:get({This, logUtil})),
             lists:foreach(fun(Index) ->
                 ServiceReference = array:get(Index, ServiceReferences),
                 case (ServiceReference =/= undefined) of
                     true ->
-                    OsgiServiceInterface = (get({BundleContext, '$class'})):getService(BundleContext, ServiceReference),
+                    OsgiServiceInterface = (erlang:get({BundleContext, '$class'})):getService(BundleContext, ServiceReference),
                     case (OsgiServiceInterface =:= undefined) of
                         true ->
                         erlang:error({'Exception', "No Service For Reference"});
                         false -> ok
                     end,
-                    (get({Vector, '$class'})):add(Vector, OsgiServiceInterface);
+                    (erlang:get({Vector, '$class'})):add(Vector, OsgiServiceInterface);
                     false -> ok
                 end
             end, lists:seq(0, Size - 1));

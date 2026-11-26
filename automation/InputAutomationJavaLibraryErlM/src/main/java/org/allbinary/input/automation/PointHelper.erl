@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, two}, 2.0),
+    erlang:put({?MODULE, two}, 2.0),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,7 +39,7 @@ new() ->
         ok.
 
 getCenterPoint(Rectangle) ->
-        X = ((get({Rectangle, '$class'})):getX(Rectangle) + ((get({Rectangle, '$class'})):getWidth(Rectangle) / get(allbinary_java:static_key('PointHelper', two)))),
-        Y = ((get({Rectangle, '$class'})):getY(Rectangle) + ((get({Rectangle, '$class'})):getHeight(Rectangle) / get(allbinary_java:static_key('PointHelper', two)))),
+        X = ((erlang:get({Rectangle, '$class'})):getX(Rectangle) + allbinary_java:divide((erlang:get({Rectangle, '$class'})):getWidth(Rectangle), erlang:get(allbinary_java:static_key('PointHelper', two)))),
+        Y = ((erlang:get({Rectangle, '$class'})):getY(Rectangle) + allbinary_java:divide((erlang:get({Rectangle, '$class'})):getHeight(Rectangle), erlang:get(allbinary_java:static_key('PointHelper', two)))),
         'PointFactory':getInstance(trunc(X), trunc(Y)).
 

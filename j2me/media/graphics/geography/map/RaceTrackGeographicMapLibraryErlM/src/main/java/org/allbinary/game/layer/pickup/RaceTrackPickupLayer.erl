@@ -32,35 +32,35 @@
     apply('PickupLayer', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "RaceTrackPickupLayer"),
+    erlang:put({?MODULE, 'NAME'}, "RaceTrackPickupLayer"),
     ok.
 
 init_fields(This) ->
-    put({This, viewPositionEventHandler}, 'ViewPositionEventHandler':getInstance()),
+    erlang:put({This, viewPositionEventHandler}, 'ViewPositionEventHandler':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'PickupLayer':'$init'(This, get(allbinary_java:static_key('RaceTrackPickupLayer', 'NAME')), get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), 0, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), (fun(Target_N65979) -> (get({Target_N65979, '$class'})):getInstance(Target_N65979, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'TileLayerPositionIntoViewPosition':new()),
+        'PickupLayer':'$init'(This, erlang:get(allbinary_java:static_key('RaceTrackPickupLayer', 'NAME')), erlang:get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), 0, erlang:get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), (fun(Target_N65979) -> (erlang:get({Target_N65979, '$class'})):getInstance(Target_N65979, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'TileLayerPositionIntoViewPosition':new()),
         init_fields(This).
 
 setTiledLayer(This, TiledLayer) ->
-        ViewPosition = (get({This, '$class'})):getViewPosition(This),
-        (get({ViewPosition, '$class'})):setTiledLayer(ViewPosition, TiledLayer),
-        (get({get({This, viewPositionEventHandler}), '$class'})):addListener(get({This, viewPositionEventHandler}), This).
+        ViewPosition = (erlang:get({This, '$class'})):getViewPosition(This),
+        (erlang:get({ViewPosition, '$class'})):setTiledLayer(ViewPosition, TiledLayer),
+        (fun(Target_N66245) -> (erlang:get({Target_N66245, '$class'})):addListener(Target_N66245, This) end)(erlang:get({This, viewPositionEventHandler})).
 
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         'PickupLayer':setDestroyed(This, Destroyed),
-        case (get({This, '$class'})):isDestroyed(This) of
+        case (erlang:get({This, '$class'})):isDestroyed(This) of
             true ->
-            (get({get({This, viewPositionEventHandler}), '$class'})):removeListener(get({This, viewPositionEventHandler}), This);
+            (fun(Target_N66376) -> (erlang:get({Target_N66376, '$class'})):removeListener(Target_N66376, This) end)(erlang:get({This, viewPositionEventHandler}));
             false -> ok
         end;
 setDestroyed(This, Argument1) ->

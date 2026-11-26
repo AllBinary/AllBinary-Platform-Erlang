@@ -33,23 +33,23 @@
     apply('DefaultMutableTreeNode', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'EDIT'}, "Edit"),
-    put({?MODULE, 'DELETE'}, "Delete"),
-    put({?MODULE, 'NEW_CONDITION'}, "New Condition"),
-    put({?MODULE, 'NEW_INPUT'}, "New Input"),
-    put({?MODULE, 'NEW_OUTPUT'}, "New Output"),
-    put({?MODULE, 'NEW_COLOR_AT'}, "Color At"),
-    put({?MODULE, 'NEW_TIME_INTERVAL'}, "Time Interval"),
-    put({?MODULE, 'NEW_ALWAYS'}, "Always On/Off"),
-    put({?MODULE, 'NEW_KEY_INPUT'}, "Key"),
-    put({?MODULE, 'NEW_MOUSE_INPUT'}, "Mouse"),
-    put({?MODULE, 'NEW_JOYSTICK_INPUT'}, "Joystick"),
-    put({?MODULE, 'NEW_IMAGE_OUTPUT'}, "Image"),
+    erlang:put({?MODULE, 'EDIT'}, "Edit"),
+    erlang:put({?MODULE, 'DELETE'}, "Delete"),
+    erlang:put({?MODULE, 'NEW_CONDITION'}, "New Condition"),
+    erlang:put({?MODULE, 'NEW_INPUT'}, "New Input"),
+    erlang:put({?MODULE, 'NEW_OUTPUT'}, "New Output"),
+    erlang:put({?MODULE, 'NEW_COLOR_AT'}, "Color At"),
+    erlang:put({?MODULE, 'NEW_TIME_INTERVAL'}, "Time Interval"),
+    erlang:put({?MODULE, 'NEW_ALWAYS'}, "Always On/Off"),
+    erlang:put({?MODULE, 'NEW_KEY_INPUT'}, "Key"),
+    erlang:put({?MODULE, 'NEW_MOUSE_INPUT'}, "Mouse"),
+    erlang:put({?MODULE, 'NEW_JOYSTICK_INPUT'}, "Joystick"),
+    erlang:put({?MODULE, 'NEW_IMAGE_OUTPUT'}, "Image"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, jPopupMenu, undefined),
     ok.
 
@@ -57,55 +57,55 @@ init_fields(This) ->
 new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, Node),
     This.
 
 '$init'(This, Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
         'DefaultMutableTreeNode':'$init'(This, Label),
         init_fields(This),
-        (get({This, '$class'})):init(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Label: ", Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        (erlang:get({This, '$class'})):init(This),
+        (fun(Target_N66490) -> (erlang:get({Target_N66490, '$class'})):putF(Target_N66490, allbinary_java:string_concat(["Label: ", Label]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})).
 
 new(Label) when (is_list(Label) orelse Label =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label),
     This.
 
 '$init'(This, Label) when (is_list(Label) orelse Label =:= undefined) ->
         'DefaultMutableTreeNode':'$init'(This, Label),
         init_fields(This),
-        (get({This, '$class'})):init(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Label: ", Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        (erlang:get({This, '$class'})):init(This),
+        (fun(Target_N66645) -> (erlang:get({Target_N66645, '$class'})):putF(Target_N66645, allbinary_java:string_concat(["Label: ", Label]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})).
 
 init(This) ->
-        (get({This, '$class'})):setJPopupMenu(This, 'JPopupMenu':new()),
-        JMenuItemEdit = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'EDIT'))),
-        JMenuItemDelete = 'JMenuItem':new(get(allbinary_java:static_key('ProfileActionScriptItem', 'DELETE'))),
-        (get({JMenuItemEdit, '$class'})):addActionListener(JMenuItemEdit, This),
-        (get({JMenuItemDelete, '$class'})):addActionListener(JMenuItemDelete, This),
-        (fun(Target_N66938) -> (get({Target_N66938, '$class'})):add(Target_N66938, JMenuItemEdit) end)((get({This, '$class'})):getJPopupMenu(This)),
-        (fun(Target_N66972) -> (get({Target_N66972, '$class'})):add(Target_N66972, JMenuItemDelete) end)((get({This, '$class'})):getJPopupMenu(This)).
+        (erlang:get({This, '$class'})):setJPopupMenu(This, 'JPopupMenu':new()),
+        JMenuItemEdit = 'JMenuItem':new(erlang:get(allbinary_java:static_key('ProfileActionScriptItem', 'EDIT'))),
+        JMenuItemDelete = 'JMenuItem':new(erlang:get(allbinary_java:static_key('ProfileActionScriptItem', 'DELETE'))),
+        (erlang:get({JMenuItemEdit, '$class'})):addActionListener(JMenuItemEdit, This),
+        (erlang:get({JMenuItemDelete, '$class'})):addActionListener(JMenuItemDelete, This),
+        (fun(Target_N66938) -> (erlang:get({Target_N66938, '$class'})):add(Target_N66938, JMenuItemEdit) end)((erlang:get({This, '$class'})):getJPopupMenu(This)),
+        (fun(Target_N66972) -> (erlang:get({Target_N66972, '$class'})):add(Target_N66972, JMenuItemDelete) end)((erlang:get({This, '$class'})):getJPopupMenu(This)).
 
 % throws Exception
 process(This, Frame) ->
         erlang:error({'RuntimeException'}).
 
 getJPopupMenu(This) ->
-        get({This, jPopupMenu}).
+        erlang:get({This, jPopupMenu}).
 
 showDialog(This) ->
         erlang:error({'RuntimeException'}).
 
 actionPerformed(This, ActionEvent) ->
-        case ((fun(Target_N67193) -> (get({Target_N67193, '$class'})):compareTo(Target_N67193, get(allbinary_java:static_key('ProfileActionScriptItem', 'EDIT'))) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
+        case ((fun(Target_N67193) -> (erlang:get({Target_N67193, '$class'})):compareTo(Target_N67193, erlang:get(allbinary_java:static_key('ProfileActionScriptItem', 'EDIT'))) end)((erlang:get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
             true ->
-            (get({This, '$class'})):showDialog(This);
+            (erlang:get({This, '$class'})):showDialog(This);
             false -> ok
         end.
 
 setJPopupMenu(This, JPopupMenu) ->
-        put({This, jPopupMenu}, JPopupMenu).
+        erlang:put({This, jPopupMenu}, JPopupMenu).
 

@@ -28,47 +28,47 @@
     apply('Processor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, gameStateFactory}, 'GameStateFactory':getInstance()),
+    erlang:put({This, gameStateFactory}, 'GameStateFactory':getInstance()),
     allbinary_java:init_field(This, gameCanvas, undefined),
-    put({This, 'WAIT'}, 5000),
+    erlang:put({This, 'WAIT'}, 5000),
     ok.
 
 
 new(GameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameCanvas),
     This.
 
 '$init'(This, GameCanvas) ->
     'Processor':'$init'(This),
     init_fields(This),
-        put({This, gameCanvas}, GameCanvas).
+        erlang:put({This, gameCanvas}, GameCanvas).
 
 % throws Exception
 process(This) ->
-        case (get({get({This, gameCanvas}), '$class'})):isHighScoreSubmitted(get({This, gameCanvas})) of
+        case (fun(Target_N65973) -> (erlang:get({Target_N65973, '$class'})):isHighScoreSubmitted(Target_N65973) end)(erlang:get({This, gameCanvas})) of
             true ->
-            case (fun(Target_N66000) -> (get({Target_N66000, '$class'})):isElapsedTNT(Target_N66000, get({This, 'WAIT'})) end)((get({get({This, gameCanvas}), '$class'})):getGameStateTimeHelper(get({This, gameCanvas}))) of
+            case (fun(Target_N66000) -> (erlang:get({Target_N66000, '$class'})):isElapsedTNT(Target_N66000, erlang:get({This, 'WAIT'})) end)((fun(Target_N66007) -> (erlang:get({Target_N66007, '$class'})):getGameStateTimeHelper(Target_N66007) end)(erlang:get({This, gameCanvas}))) of
                 true ->
-                case ((get({get({This, gameCanvas}), '$class'})):getGameState(get({This, gameCanvas})) =:= get({get({This, gameStateFactory}), 'SHOW_END_RESULT_GAME_STATE'})) of
+                case ((fun(Target_N66053) -> (erlang:get({Target_N66053, '$class'})):getGameState(Target_N66053) end)(erlang:get({This, gameCanvas})) =:= erlang:get({erlang:get({This, gameStateFactory}), 'SHOW_END_RESULT_GAME_STATE'})) of
                     true ->
-                    HighScoresBase = get({get({This, gameCanvas}), highScoresHelper}),
-                    HighScores = (get({HighScoresBase, '$class'})):getSelectedHighScores(HighScoresBase),
+                    HighScoresBase = erlang:get({erlang:get({This, gameCanvas}), highScoresHelper}),
+                    HighScores = (erlang:get({HighScoresBase, '$class'})):getSelectedHighScores(HighScoresBase),
                     case (HighScores =/= 'NullHighScoresSingletonFactory':getInstance()) of
                         true ->
-                        (get({HighScoresBase, '$class'})):selectHighScores(HighScoresBase),
-                        (fun(Target_N66413) -> (get({Target_N66413, '$class'})):setHighScores(Target_N66413, HighScores) end)((get({get({This, gameCanvas}), '$class'})):getRealHighScoresPaintable(get({This, gameCanvas}))),
-                        (get({get({This, gameCanvas}), '$class'})):setGameState(get({This, gameCanvas}), get({get({This, gameStateFactory}), 'SHOW_HIGH_SCORE_GAME_STATE'})),
-                        (get({get({This, gameCanvas}), '$class'})):setHighScoresPaintable(get({This, gameCanvas}), (get({get({This, gameCanvas}), '$class'})):getRealHighScoresPaintable(get({This, gameCanvas})));
+                        (erlang:get({HighScoresBase, '$class'})):selectHighScores(HighScoresBase),
+                        (fun(Target_N66413) -> (erlang:get({Target_N66413, '$class'})):setHighScores(Target_N66413, HighScores) end)((fun(Target_N66420) -> (erlang:get({Target_N66420, '$class'})):getRealHighScoresPaintable(Target_N66420) end)(erlang:get({This, gameCanvas}))),
+                        (fun(Target_N66455) -> (erlang:get({Target_N66455, '$class'})):setGameState(Target_N66455, erlang:get({erlang:get({This, gameStateFactory}), 'SHOW_HIGH_SCORE_GAME_STATE'})) end)(erlang:get({This, gameCanvas})),
+                        (fun(Target_N66500) -> (erlang:get({Target_N66500, '$class'})):setHighScoresPaintable(Target_N66500, (fun(Target_N66520) -> (erlang:get({Target_N66520, '$class'})):getRealHighScoresPaintable(Target_N66520) end)(erlang:get({This, gameCanvas}))) end)(erlang:get({This, gameCanvas}));
                         false -> ok
                     end;
                     false ->
-                    case ((get({get({This, gameCanvas}), '$class'})):getGameState(get({This, gameCanvas})) =:= get({get({This, gameStateFactory}), 'SHOW_HIGH_SCORE_GAME_STATE'})) of
+                    case ((fun(Target_N66099) -> (erlang:get({Target_N66099, '$class'})):getGameState(Target_N66099) end)(erlang:get({This, gameCanvas})) =:= erlang:get({erlang:get({This, gameStateFactory}), 'SHOW_HIGH_SCORE_GAME_STATE'})) of
                     true ->
-                    (get({get({This, gameCanvas}), '$class'})):setGameState(get({This, gameCanvas}), get({get({This, gameStateFactory}), 'SHOW_END_RESULT_GAME_STATE'})),
-                    (get({get({This, gameCanvas}), '$class'})):setHighScoresPaintable(get({This, gameCanvas}), 'NullPaintable':getInstance());
+                    (fun(Target_N66146) -> (erlang:get({Target_N66146, '$class'})):setGameState(Target_N66146, erlang:get({erlang:get({This, gameStateFactory}), 'SHOW_END_RESULT_GAME_STATE'})) end)(erlang:get({This, gameCanvas})),
+                    (fun(Target_N66191) -> (erlang:get({Target_N66191, '$class'})):setHighScoresPaintable(Target_N66191, 'NullPaintable':getInstance()) end)(erlang:get({This, gameCanvas}));
                     false -> ok
                 end
                 end;

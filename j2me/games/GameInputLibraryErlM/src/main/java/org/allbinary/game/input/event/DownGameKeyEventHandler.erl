@@ -24,33 +24,33 @@
     apply('DownGameKeyEventHandlerBase', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'DownGameKeyEventHandler':new()),
-    put({?MODULE, instanceArray}, array:from_list(['DownGameKeyEventHandlerBase':new(), 'DownGameKeyEventHandlerBase':new(), 'DownGameKeyEventHandlerBase':new(), 'DownGameKeyEventHandlerBase':new(), 'DownGameKeyEventHandlerBase':new(), 'DownGameKeyEventHandlerBase':new()])),
+    erlang:put({?MODULE, instance}, 'DownGameKeyEventHandler':new()),
+    erlang:put({?MODULE, instanceArray}, array:from_list(['DownGameKeyEventHandlerBase':new(), 'DownGameKeyEventHandlerBase':new(), 'DownGameKeyEventHandlerBase':new(), 'DownGameKeyEventHandlerBase':new(), 'DownGameKeyEventHandlerBase':new(), 'DownGameKeyEventHandlerBase':new()])),
     ok.
 
 init_fields(This) ->
-    put({This, playerInputIdFactory}, 'LocalPlayerInputIdFactory':getInstance()),
+    erlang:put({This, playerInputIdFactory}, 'LocalPlayerInputIdFactory':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DownGameKeyEventHandler', instance)).
+        erlang:get(allbinary_java:static_key('DownGameKeyEventHandler', instance)).
 
 getInstanceForDevice(This, DeviceId) when is_integer(DeviceId) ->
-        PlayerInputId = (get({get({This, playerInputIdFactory}), '$class'})):getPlayerForDevice(get({This, playerInputIdFactory}), DeviceId),
-        array:get(PlayerInputId, get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray)));
+        PlayerInputId = (fun(Target_N65966) -> (erlang:get({Target_N65966, '$class'})):getPlayerForDevice(Target_N65966, DeviceId) end)(erlang:get({This, playerInputIdFactory})),
+        array:get(PlayerInputId, erlang:get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray)));
 getInstanceForDevice(This, Argument1) ->
     'DownGameKeyEventHandlerBase':getInstanceForDevice(This, Argument1).
 
 getInstanceForPlayer(This, PlayerInputId) when is_integer(PlayerInputId) ->
-        array:get(PlayerInputId, get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray)));
+        array:get(PlayerInputId, erlang:get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray)));
 getInstanceForPlayer(This, Argument1) ->
     'DownGameKeyEventHandlerBase':getInstanceForPlayer(This, Argument1).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -62,18 +62,18 @@ new() ->
 removeAllListeners(This) ->
         'DownGameKeyEventHandlerBase':removeAllListeners(This),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66208) -> (get({Target_N66208, '$class'})):removeAllListeners(Target_N66208) end)(array:get(Index, get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))))
-        end, lists:seq((array:size(get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))) - 1), 0, -1)).
+            (fun(Target_N66208) -> (erlang:get({Target_N66208, '$class'})):removeAllListeners(Target_N66208) end)(array:get(Index, erlang:get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))))
+        end, lists:seq((array:size(erlang:get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))) - 1), 0, -1)).
 
 removeListenerSingleThreaded(This, EventListenerInterface) ->
         'DownGameKeyEventHandlerBase':removeListenerSingleThreaded(This, EventListenerInterface),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66409) -> (get({Target_N66409, '$class'})):removeListenerSingleThreaded(Target_N66409, EventListenerInterface) end)(array:get(Index, get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))))
-        end, lists:seq((array:size(get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))) - 1), 0, -1)).
+            (fun(Target_N66409) -> (erlang:get({Target_N66409, '$class'})):removeListenerSingleThreaded(Target_N66409, EventListenerInterface) end)(array:get(Index, erlang:get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))))
+        end, lists:seq((array:size(erlang:get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))) - 1), 0, -1)).
 
 removeListener(This, EventListenerInterface) ->
         'DownGameKeyEventHandlerBase':removeListener(This, EventListenerInterface),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66641) -> (get({Target_N66641, '$class'})):removeListener(Target_N66641, EventListenerInterface) end)(array:get(Index, get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))))
-        end, lists:seq((array:size(get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))) - 1), 0, -1)).
+            (fun(Target_N66641) -> (erlang:get({Target_N66641, '$class'})):removeListener(Target_N66641, EventListenerInterface) end)(array:get(Index, erlang:get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))))
+        end, lists:seq((array:size(erlang:get(allbinary_java:static_key('DownGameKeyEventHandler', instanceArray))) - 1), 0, -1)).
 

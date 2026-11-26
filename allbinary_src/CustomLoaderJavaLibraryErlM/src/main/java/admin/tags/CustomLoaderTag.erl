@@ -34,7 +34,7 @@
     apply('CustomTagSupport', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, command, undefined),
     allbinary_java:init_field(This, webappPath, undefined),
     allbinary_java:init_field(This, propertiesHashMap, undefined),
@@ -44,7 +44,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,24 +54,24 @@ new() ->
         ok.
 
 setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command);
+        erlang:put({This, command}, Command);
 setCommand(This, Argument1) ->
     'CustomTagSupport':setCommand(This, Argument1).
 
 setWebappPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, webappPath}, Value);
+        erlang:put({This, webappPath}, Value);
 setWebappPath(This, Argument1) ->
     'CustomTagSupport':setWebappPath(This, Argument1).
 
 % throws LicensingException
 setCustomLoaderWebappPath(This) ->
         try
-            AnyType = (fun(Target_N66275) -> (get({Target_N66275, '$class'})):getInstance(Target_N66275, get({This, propertiesHashMap}), get({This, pageContext})) end)('CustomLoaderHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
-            MethodParams = array:from_list([get({get({This, webappPath}), '$class'})]),
-            MethodArgs = array:from_list([get({This, webappPath})]),
+            AnyType = (fun(Target_N66275) -> (erlang:get({Target_N66275, '$class'})):getInstance(Target_N66275, erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})) end)('CustomLoaderHelperFactory':new()),
+            HelperClass = erlang:get({AnyType, '$class'}),
+            MethodParams = array:from_list([erlang:get({erlang:get({This, webappPath}), '$class'})]),
+            MethodArgs = array:from_list([erlang:get({This, webappPath})]),
             SetMethod = 'Class':getMethod(HelperClass, "setWebappPath", MethodParams),
-            (get({SetMethod, '$class'})):invoke(SetMethod, AnyType, MethodArgs)
+            (erlang:get({SetMethod, '$class'})):invoke(SetMethod, AnyType, MethodArgs)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end.
@@ -80,25 +80,25 @@ setCustomLoaderWebappPath(This) ->
 doStartTag(This) ->
         try
         try
-            case (fun(Target_N66824) -> (get({Target_N66824, '$class'})):contains(Target_N66824, get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66824) -> (erlang:get({Target_N66824, '$class'})):contains(Target_N66824, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
+                (fun(Target_N66883) -> (erlang:get({Target_N66883, '$class'})):putF(Target_N66883, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, tagStrings}), 'DO_START_TAG'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            case (get({This, command}) =/= undefined) of
+            case (erlang:get({This, command}) =/= undefined) of
                 true ->
-                put({This, propertiesHashMap}, (fun(Target_N66992) -> (get({Target_N66992, '$class'})):createHashMap(Target_N66992) end)('StdUtil':getInstance())),
-                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('GLOBALS2', 'SET'))) =:= 0) of
+                erlang:put({This, propertiesHashMap}, (fun(Target_N66992) -> (erlang:get({Target_N66992, '$class'})):createHashMap(Target_N66992) end)('StdUtil':getInstance())),
+                case ((fun(Target_N67025) -> (erlang:get({Target_N67025, '$class'})):compareTo(Target_N67025, erlang:get(allbinary_java:static_key('GLOBALS2', 'SET'))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    (get({This, '$class'})):setCustomLoaderWebappPath(This);
+                    (erlang:get({This, '$class'})):setCustomLoaderWebappPath(This);
                     false -> ok
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

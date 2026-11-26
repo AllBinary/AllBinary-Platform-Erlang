@@ -22,19 +22,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_LAYER_PROCESSOR'}, 'BasicLayerProcessor':new()),
+    erlang:put({?MODULE, 'NULL_LAYER_PROCESSOR'}, 'BasicLayerProcessor':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,16 +43,16 @@ new() ->
         ok.
 
 add(This, LayerInterface) ->
-        case (not (get({get({This, list}), '$class'})):contains(get({This, list}), LayerInterface)) of
+        case (not (fun(Target_N65867) -> (erlang:get({Target_N65867, '$class'})):contains(Target_N65867, LayerInterface) end)(erlang:get({This, list}))) of
             true ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), LayerInterface);
+            (fun(Target_N65906) -> (erlang:get({Target_N65906, '$class'})):add(Target_N65906, LayerInterface) end)(erlang:get({This, list}));
             false -> ok
         end.
 
 % throws Exception
 process(This, AllBinaryLayerManager) ->
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
 
 getList(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 

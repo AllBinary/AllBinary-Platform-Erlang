@@ -12,7 +12,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -22,7 +22,7 @@ new() ->
 
 getInstance() ->
         try
-        SDK_VERSION = (fun(Target_N65630) -> (get({Target_N65630, '$class'})):getVersion(Target_N65630) end)('AndroidInfoFactory':getInstance()),
+        SDK_VERSION = (fun(Target_N65630) -> (erlang:get({Target_N65630, '$class'})):getVersion(Target_N65630) end)('AndroidInfoFactory':getInstance()),
         case (SDK_VERSION =< 8) of
             true ->
             throw({'$return', 'AndroidAPI1KeyFactory':getInstance()});

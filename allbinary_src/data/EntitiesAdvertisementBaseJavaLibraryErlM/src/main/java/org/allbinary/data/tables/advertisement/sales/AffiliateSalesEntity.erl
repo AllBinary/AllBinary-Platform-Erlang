@@ -36,35 +36,35 @@
     apply('AbSqlBean', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tableName}, "affiliate"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, tableName}, "affiliate"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
         'AbSqlBean':'$init'(This, 'UserDbInitInfo':new()),
         init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+        (erlang:get({This, '$class'})):setTableName(This, erlang:get({This, tableName})).
 
 delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         try
-            'AbSqlBean':deleteWhere(This, get({'StoreFrontData':getInstance(), 'NAME'}), Value),
-            case (fun(Target_N66243) -> (get({Target_N66243, '$class'})):contains(Target_N66243, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            'AbSqlBean':deleteWhere(This, erlang:get({'StoreFrontData':getInstance(), 'NAME'}), Value),
+            case (fun(Target_N66243) -> (erlang:get({Target_N66243, '$class'})):contains(Target_N66243, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}));
+                (fun(Target_N66302) -> (erlang:get({Target_N66302, '$class'})):putF(Target_N66302, erlang:get({erlang:get({This, commonStrings}), 'SUCCESS'}), This, erlang:get({erlang:get({This, commonStrings}), delete})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66384) -> (get({Target_N66384, '$class'})):contains(Target_N66384, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66384) -> (erlang:get({Target_N66384, '$class'})):contains(Target_N66384, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
+                (fun(Target_N66443) -> (erlang:get({Target_N66443, '$class'})):put(Target_N66443, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, erlang:get({erlang:get({This, commonStrings}), delete}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end;
@@ -74,18 +74,18 @@ delete(This, Argument1) ->
 createTableStatement(This) ->
         EntryData = 'EntryData':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getTableName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'START'})),
-        (fun(Target_N66792) -> (get({Target_N66792, '$class'})):append(Target_N66792, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N66799) -> (get({Target_N66799, '$class'})):append(Target_N66799, get({EntryData, 'ID'})) end)((fun(Target_N66806) -> (get({Target_N66806, '$class'})):append(Target_N66806, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N66813) -> (get({Target_N66813, '$class'})):append(Target_N66813, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N66820) -> (get({Target_N66820, '$class'})):append(Target_N66820, get({EntryData, 'LASTMODIFIED'})) end)((fun(Target_N66827) -> (get({Target_N66827, '$class'})):append(Target_N66827, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N66834) -> (get({Target_N66834, '$class'})):append(Target_N66834, get({EntryData, 'TIMECREATED'})) end)((fun(Target_N66841) -> (get({Target_N66841, '$class'})):append(Target_N66841, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N66848) -> (get({Target_N66848, '$class'})):append(Target_N66848, get(allbinary_java:static_key('DynamicObjectData', 'NAME'))) end)((fun(Target_N66855) -> (get({Target_N66855, '$class'})):append(Target_N66855, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N66862) -> (get({Target_N66862, '$class'})):append(Target_N66862, get(allbinary_java:static_key('GroupData', 'NAME'))) end)((fun(Target_N66874) -> (get({Target_N66874, '$class'})):append(Target_N66874, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N66881) -> (get({Target_N66881, '$class'})):append(Target_N66881, get({'StoreFrontData':getInstance(), 'NAME'})) end)((fun(Target_N66888) -> (get({Target_N66888, '$class'})):append(Target_N66888, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({EntryData, 'ID'})))))))))))))))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'CREATE_TABLE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getTableName(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, sqlStrings}), 'START'})),
+        (fun(Target_N66792) -> (erlang:get({Target_N66792, '$class'})):append(Target_N66792, erlang:get({erlang:get({This, sqlStrings}), 'END'})) end)((fun(Target_N66799) -> (erlang:get({Target_N66799, '$class'})):append(Target_N66799, erlang:get({EntryData, 'ID'})) end)((fun(Target_N66806) -> (erlang:get({Target_N66806, '$class'})):append(Target_N66806, erlang:get({erlang:get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N66813) -> (erlang:get({Target_N66813, '$class'})):append(Target_N66813, erlang:get({erlang:get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N66820) -> (erlang:get({Target_N66820, '$class'})):append(Target_N66820, erlang:get({EntryData, 'LASTMODIFIED'})) end)((fun(Target_N66827) -> (erlang:get({Target_N66827, '$class'})):append(Target_N66827, erlang:get({erlang:get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N66834) -> (erlang:get({Target_N66834, '$class'})):append(Target_N66834, erlang:get({EntryData, 'TIMECREATED'})) end)((fun(Target_N66841) -> (erlang:get({Target_N66841, '$class'})):append(Target_N66841, erlang:get({erlang:get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N66848) -> (erlang:get({Target_N66848, '$class'})):append(Target_N66848, erlang:get(allbinary_java:static_key('DynamicObjectData', 'NAME'))) end)((fun(Target_N66855) -> (erlang:get({Target_N66855, '$class'})):append(Target_N66855, erlang:get({erlang:get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N66862) -> (erlang:get({Target_N66862, '$class'})):append(Target_N66862, erlang:get(allbinary_java:static_key('GroupData', 'NAME'))) end)((fun(Target_N66874) -> (erlang:get({Target_N66874, '$class'})):append(Target_N66874, erlang:get({erlang:get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N66881) -> (erlang:get({Target_N66881, '$class'})):append(Target_N66881, erlang:get({'StoreFrontData':getInstance(), 'NAME'})) end)((fun(Target_N66888) -> (erlang:get({Target_N66888, '$class'})):append(Target_N66888, erlang:get({erlang:get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({EntryData, 'ID'})))))))))))))))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 createTable(This) ->
-        ReturnStr = 'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)),
+        ReturnStr = 'AbSqlBean':createTable(This, (erlang:get({This, '$class'})):createTableStatement(This)),
         ReturnStr.
 
 update(This, UpdatedValues) ->
-        'AbSqlBean':updateWhere(This, get({'EntryData':getInstance(), 'ID'}), (get({UpdatedValues, '$class'})):get(UpdatedValues, get({'EntryData':getInstance(), 'ID'})), UpdatedValues).
+        'AbSqlBean':updateWhere(This, erlang:get({'EntryData':getInstance(), 'ID'}), (erlang:get({UpdatedValues, '$class'})):get(UpdatedValues, erlang:get({'EntryData':getInstance(), 'ID'})), UpdatedValues).
 
 dropTable(This) ->
         'AbSqlBean':dropTable(This).

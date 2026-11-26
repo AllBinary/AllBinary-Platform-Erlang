@@ -25,7 +25,7 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, gameKeyEventHandler}, 'InputMappingEventHandler':new()),
+    erlang:put({?MODULE, gameKeyEventHandler}, 'InputMappingEventHandler':new()),
     ok.
 
 init_fields(This) ->
@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,10 +45,10 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('InputMappingEventHandler', gameKeyEventHandler)).
+        erlang:get(allbinary_java:static_key('InputMappingEventHandler', gameKeyEventHandler)).
 
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         InputMappingEventListenerInterface = EventListenerInterface,
-        (get({InputMappingEventListenerInterface, '$class'})):onInputMappingEvent(InputMappingEventListenerInterface, EventObject).
+        (erlang:get({InputMappingEventListenerInterface, '$class'})):onInputMappingEvent(InputMappingEventListenerInterface, EventObject).
 

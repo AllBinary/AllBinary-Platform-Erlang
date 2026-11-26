@@ -58,69 +58,69 @@
 -allbinary_implements(['ProductListingInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, directory}, 'Directory':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, directory}, 'Directory':getInstance()),
+    erlang:put({This, basicItemData}, 'BasicItemData':getInstance()),
     allbinary_java:init_field(This, storeFronts, undefined),
     allbinary_java:init_field(This, staticPages, undefined),
     allbinary_java:init_field(This, inventory, undefined),
     allbinary_java:init_field(This, searchRequest, undefined),
-    put({This, 'INVENTORY'}, ".InventoryView"),
+    erlang:put({This, 'INVENTORY'}, ".InventoryView"),
     ok.
 
 
 new(SearchRequest) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SearchRequest),
     This.
 
 '$init'(This, SearchRequest) ->
     init_fields(This),
-        put({This, searchRequest}, SearchRequest),
-        put({This, storeFronts}, 'StoreFrontsEntity':new()),
-        put({This, staticPages}, 'StaticPagesEntity':new()),
-        put({This, inventory}, 'InventoryEntity':new()).
+        erlang:put({This, searchRequest}, SearchRequest),
+        erlang:put({This, storeFronts}, 'StoreFrontsEntity':new()),
+        erlang:put({This, staticPages}, 'StaticPagesEntity':new()),
+        erlang:put({This, inventory}, 'InventoryEntity':new()).
 
 % throws Exception
 getHashSet(This, StoreFront) ->
         InventoryColumnUtil = 'InventoryColumnUtil':getInstance(),
-        Keywords = (get({InventoryColumnUtil, '$class'})):getColumnWhereLike(InventoryColumnUtil, get({This, inventory}), (get({StoreFront, '$class'})):getCategoryPath(StoreFront), get({get({This, basicItemData}), 'KEYWORDS'})),
-        SubStoreVector = (get({StoreFront, '$class'})):getSubStores(StoreFront),
-        Size = (get({SubStoreVector, '$class'})):size(SubStoreVector),
+        Keywords = (erlang:get({InventoryColumnUtil, '$class'})):getColumnWhereLike(InventoryColumnUtil, erlang:get({This, inventory}), (erlang:get({StoreFront, '$class'})):getCategoryPath(StoreFront), erlang:get({erlang:get({This, basicItemData}), 'KEYWORDS'})),
+        SubStoreVector = (erlang:get({StoreFront, '$class'})):getSubStores(StoreFront),
+        Size = (erlang:get({SubStoreVector, '$class'})):size(SubStoreVector),
         lists:foreach(fun(Index) ->
-            SubStore = (get({SubStoreVector, '$class'})):get(SubStoreVector, Index),
-            SubstoreKeywords = (get({InventoryColumnUtil, '$class'})):getColumnWhereLike(InventoryColumnUtil, get({This, inventory}), allbinary_java:string_concat([get({'AbPathData':getInstance(), 'SEPARATOR'}), SubStore]), get({get({This, basicItemData}), 'CATEGORY'})),
-            (get({Keywords, '$class'})):addAllList(Keywords, SubstoreKeywords)
+            SubStore = (erlang:get({SubStoreVector, '$class'})):get(SubStoreVector, Index),
+            SubstoreKeywords = (erlang:get({InventoryColumnUtil, '$class'})):getColumnWhereLike(InventoryColumnUtil, erlang:get({This, inventory}), allbinary_java:string_concat([erlang:get({'AbPathData':getInstance(), 'SEPARATOR'}), SubStore]), erlang:get({erlang:get({This, basicItemData}), 'CATEGORY'})),
+            (erlang:get({Keywords, '$class'})):addAllList(Keywords, SubstoreKeywords)
         end, lists:seq(0, Size - 1)),
         UniqueTokens = 'UniqueTokens':new(),
-        KeywordHashSet = (get({UniqueTokens, '$class'})):getWhithoutDashesAndSkipNumberOnlyTokens(UniqueTokens, Keywords),
+        KeywordHashSet = (erlang:get({UniqueTokens, '$class'})):getWhithoutDashesAndSkipNumberOnlyTokens(UniqueTokens, Keywords),
         KeywordHashSet.
 
 % throws Exception
 savePage(This, File, Data) when (is_list(File) orelse File =:= undefined), (is_list(Data) orelse Data =:= undefined) ->
-        case (fun(Target_N67998) -> (get({Target_N67998, '$class'})):contains(Target_N67998, get({'LogConfigTypeFactory':getInstance(), 'STATICPAGEGENERATIONLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N67998) -> (erlang:get({Target_N67998, '$class'})):contains(Target_N67998, erlang:get({'LogConfigTypeFactory':getInstance(), 'STATICPAGEGENERATIONLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Creating File: ", File]), This, "generateAll()");
+            (fun(Target_N68057) -> (erlang:get({Target_N68057, '$class'})):putF(Target_N68057, allbinary_java:string_concat(["Creating File: ", File]), This, "generateAll()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         NewFile = 'AbFile':createAbFile(File),
-        case (get({NewFile, '$class'})):exists(NewFile) of
+        case (erlang:get({NewFile, '$class'})):exists(NewFile) of
             true ->
-            (get({NewFile, '$class'})):delete(NewFile);
+            (erlang:get({NewFile, '$class'})):delete(NewFile);
             false -> ok
         end,
-        (get({NewFile, '$class'})):createNewFile(NewFile),
-        case (get({NewFile, '$class'})):exists(NewFile) of
+        (erlang:get({NewFile, '$class'})):createNewFile(NewFile),
+        case (erlang:get({NewFile, '$class'})):exists(NewFile) of
             true ->
-            IdOutData = (fun(Target_N68310) -> (get({Target_N68310, '$class'})):getInstanceForAbFile(Target_N68310, NewFile) end)('DataOutputStreamFactory':getInstance()),
-            (get({IdOutData, '$class'})):writeBytes(IdOutData, Data),
-            (get({IdOutData, '$class'})):flush(IdOutData),
-            (fun(Target_N68415) -> (get({Target_N68415, '$class'})):close(Target_N68415, IdOutData) end)('StreamUtil':getInstance()),
-            case (fun(Target_N68454) -> (get({Target_N68454, '$class'})):contains(Target_N68454, get({'LogConfigTypeFactory':getInstance(), 'STATICPAGEGENERATIONLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            IdOutData = (fun(Target_N68310) -> (erlang:get({Target_N68310, '$class'})):getInstanceForAbFile(Target_N68310, NewFile) end)('DataOutputStreamFactory':getInstance()),
+            (erlang:get({IdOutData, '$class'})):writeBytes(IdOutData, Data),
+            (erlang:get({IdOutData, '$class'})):flush(IdOutData),
+            (fun(Target_N68415) -> (erlang:get({Target_N68415, '$class'})):close(Target_N68415, IdOutData) end)('StreamUtil':getInstance()),
+            case (fun(Target_N68454) -> (erlang:get({Target_N68454, '$class'})):contains(Target_N68454, erlang:get({'LogConfigTypeFactory':getInstance(), 'STATICPAGEGENERATIONLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Wrote Total Bytes: ", (get({NewFile, '$class'})):length(NewFile)]), This, "generateAll()");
+                (fun(Target_N68513) -> (erlang:get({Target_N68513, '$class'})):putF(Target_N68513, allbinary_java:string_concat(["Wrote Total Bytes: ", (erlang:get({NewFile, '$class'})):length(NewFile)]), This, "generateAll()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end;
             false ->
@@ -131,110 +131,110 @@ savePage(This, File, Data) when (is_list(File) orelse File =:= undefined), (is_l
 create(This, KeywordData, KeywordFilenameHashMap, Vector, StaticPath) when (is_list(KeywordData) orelse KeywordData =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
         HashMap = 'SpecialCharacterUtil':getHashMap(),
-        (get({HashMap, '$class'})):put(HashMap, get({'CommonSeps':getInstance(), 'SPACE'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        PageName = (fun(Target_N68811) -> (get({Target_N68811, '$class'})):all(Target_N68811, KeywordData) end)('Replace':new(HashMap)),
-        SearchParams = (get({get({This, searchRequest}), '$class'})):getParams(get({This, searchRequest})),
-        (get({SearchParams, '$class'})):add(SearchParams, get({get({This, basicItemData}), 'KEYWORDS'}), KeywordData),
-        (get({SearchParams, '$class'})):setStartPage(SearchParams, get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
-        (get({get({This, searchRequest}), '$class'})):setParams(get({This, searchRequest}), SearchParams),
-        (get({get({This, searchRequest}), '$class'})):setFileBaseName(get({This, searchRequest}), PageName),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'CommonSeps':getInstance(), 'SPACE'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        PageName = (fun(Target_N68811) -> (erlang:get({Target_N68811, '$class'})):all(Target_N68811, KeywordData) end)('Replace':new(HashMap)),
+        SearchParams = (fun(Target_N68880) -> (erlang:get({Target_N68880, '$class'})):getParams(Target_N68880) end)(erlang:get({This, searchRequest})),
+        (erlang:get({SearchParams, '$class'})):add(SearchParams, erlang:get({erlang:get({This, basicItemData}), 'KEYWORDS'}), KeywordData),
+        (erlang:get({SearchParams, '$class'})):setStartPage(SearchParams, erlang:get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
+        (fun(Target_N69016) -> (erlang:get({Target_N69016, '$class'})):setParams(Target_N69016, SearchParams) end)(erlang:get({This, searchRequest})),
+        (fun(Target_N69050) -> (erlang:get({Target_N69050, '$class'})):setFileBaseName(Target_N69050, PageName) end)(erlang:get({This, searchRequest})),
         AbeClientInformation = 'ServiceClientInformationInterfaceFactory':getInstance(),
         InventorySearchUtil = 'InventorySearchUtil':getInstance(),
-        ProductListingPages = (get({InventorySearchUtil, '$class'})):search(InventorySearchUtil, AbeClientInformation, get({This, searchRequest}), Vector),
+        ProductListingPages = (erlang:get({InventorySearchUtil, '$class'})):search(InventorySearchUtil, AbeClientInformation, erlang:get({This, searchRequest}), Vector),
         try lists:foreach(fun(Index) ->
             case (array:get(Index, ProductListingPages) =:= undefined) of
                 true ->
                 throw('$break');
                 false -> ok
             end,
-            case (fun(Target_N69317) -> (get({Target_N69317, '$class'})):contains(Target_N69317, get({'LogConfigTypeFactory':getInstance(), 'STATICPAGEGENERATIONLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69317) -> (erlang:get({Target_N69317, '$class'})):contains(Target_N69317, erlang:get({'LogConfigTypeFactory':getInstance(), 'STATICPAGEGENERATIONLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Saving Listing: ", Index]), This, "generateAll()");
+                (fun(Target_N69376) -> (erlang:get({Target_N69376, '$class'})):putF(Target_N69376, allbinary_java:string_concat(["Saving Listing: ", Index]), This, "generateAll()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            put({local, indexStr}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            erlang:put({local, ?MODULE, 'N68639', indexStr}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
             case (Index > 0) of
                 true ->
-                put({local, indexStr}, (get({Index, '$class'})):toString(Index));
+                erlang:put({local, ?MODULE, 'N68639', indexStr}, (erlang:get({Index, '$class'})):toString(Index));
                 false -> ok
             end,
-            (get({KeywordFilenameHashMap, '$class'})):put(KeywordFilenameHashMap, KeywordData, allbinary_java:string_concat([PageName, get({local, indexStr})])),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({StaticPath, '$class'})):toString(StaticPath)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, PageName),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({local, indexStr})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'InputOutputTypeData':getInstance(), 'DEFAULT'})),
-            File = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            case (not (get({get({This, directory}), '$class'})):create(get({This, directory}), StaticPath)) of
+            (erlang:get({KeywordFilenameHashMap, '$class'})):put(KeywordFilenameHashMap, KeywordData, allbinary_java:string_concat([PageName, erlang:get({local, ?MODULE, 'N68639', indexStr})])),
+            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StaticPath, '$class'})):toString(StaticPath)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, PageName),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({local, ?MODULE, 'N68639', indexStr})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'InputOutputTypeData':getInstance(), 'DEFAULT'})),
+            File = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
+            case (not (fun(Target_N69893) -> (erlang:get({Target_N69893, '$class'})):create(Target_N69893, StaticPath) end)(erlang:get({This, directory}))) of
                 true ->
                 erlang:error({'Exception', allbinary_java:string_concat(["Could Not Create Directory: ", StaticPath])});
                 false -> ok
             end,
-            (get({This, '$class'})):savePage(This, File, array:get(Index, ProductListingPages))
+            (erlang:get({This, '$class'})):savePage(This, File, array:get(Index, ProductListingPages))
         end, lists:seq(0, array:size(ProductListingPages) - 1)) catch throw:'$break' -> ok end.
 
 addStaticPageInfoToDatabase(This, StoreFront, KeywordFilenameHashMap) ->
-        KeywordHashSet = (get({KeywordFilenameHashMap, '$class'})):keySet(KeywordFilenameHashMap),
-        KeywordArray = (get({KeywordHashSet, '$class'})):toArray(KeywordHashSet),
+        KeywordHashSet = (erlang:get({KeywordFilenameHashMap, '$class'})):keySet(KeywordFilenameHashMap),
+        KeywordArray = (erlang:get({KeywordHashSet, '$class'})):toArray(KeywordHashSet),
         Size = array:size(KeywordArray),
         lists:foreach(fun(Index) ->
             InsertVector = 'BasicArrayListD':new(),
             KeywordData = array:get(Index, KeywordArray),
-            FileName = (get({KeywordFilenameHashMap, '$class'})):get(KeywordFilenameHashMap, KeywordData),
-            (get({InsertVector, '$class'})):add(InsertVector, (get({StoreFront, '$class'})):getName(StoreFront)),
-            (get({InsertVector, '$class'})):add(InsertVector, KeywordData),
-            (get({InsertVector, '$class'})):add(InsertVector, FileName),
-            (get({get({This, staticPages}), '$class'})):insert(get({This, staticPages}), InsertVector)
+            FileName = (erlang:get({KeywordFilenameHashMap, '$class'})):get(KeywordFilenameHashMap, KeywordData),
+            (erlang:get({InsertVector, '$class'})):add(InsertVector, (erlang:get({StoreFront, '$class'})):getName(StoreFront)),
+            (erlang:get({InsertVector, '$class'})):add(InsertVector, KeywordData),
+            (erlang:get({InsertVector, '$class'})):add(InsertVector, FileName),
+            (fun(Target_N70623) -> (erlang:get({Target_N70623, '$class'})):insert(Target_N70623, InsertVector) end)(erlang:get({This, staticPages}))
         end, lists:seq(0, Size - 1)).
 
 % throws Exception
 generateAll(This) ->
         try
         try
-            StoreFront = (get({get({This, searchRequest}), '$class'})):getStoreFront(get({This, searchRequest})),
+            StoreFront = (fun(Target_N70808) -> (erlang:get({Target_N70808, '$class'})):getStoreFront(Target_N70808) end)(erlang:get({This, searchRequest})),
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFront, '$class'})):getName(StoreFront)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFront, '$class'})):getStaticPath(StoreFront)),
-            StaticPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            case (fun(Target_N71149) -> (get({Target_N71149, '$class'})):contains(Target_N71149, get({'LogConfigTypeFactory':getInstance(), 'STATICPAGEGENERATIONLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StoreFront, '$class'})):getName(StoreFront)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StoreFront, '$class'})):getStaticPath(StoreFront)),
+            StaticPath = 'AbPath':new((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            case (fun(Target_N71149) -> (erlang:get({Target_N71149, '$class'})):contains(Target_N71149, erlang:get({'LogConfigTypeFactory':getInstance(), 'STATICPAGEGENERATIONLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Store Static Pages Path: ", StaticPath]), This, "generateAll()");
+                (fun(Target_N71208) -> (erlang:get({Target_N71208, '$class'})):putF(Target_N71208, allbinary_java:string_concat(["Store Static Pages Path: ", StaticPath]), This, "generateAll()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            KeywordHashSet = (get({This, '$class'})):getHashSet(This, StoreFront),
-            KeywordArray = (get({KeywordHashSet, '$class'})):toArray(KeywordHashSet),
+            KeywordHashSet = (erlang:get({This, '$class'})):getHashSet(This, StoreFront),
+            KeywordArray = (erlang:get({KeywordHashSet, '$class'})):toArray(KeywordHashSet),
             Size = array:size(KeywordArray),
-            KeywordFilenameHashMap = (fun(Target_N71430) -> (get({Target_N71430, '$class'})):createHashMap(Target_N71430) end)('StdUtil':getInstance()),
+            KeywordFilenameHashMap = (fun(Target_N71430) -> (erlang:get({Target_N71430, '$class'})):createHashMap(Target_N71430) end)('StdUtil':getInstance()),
             case (Size =:= 0) of
                 true ->
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Products For "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFront, '$class'})):getName(StoreFront)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Store Not Found"),
-                throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+                (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Products For "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StoreFront, '$class'})):getName(StoreFront)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Store Not Found"),
+                throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
                 false -> ok
             end,
             InventorySearchUtil = 'InventorySearchUtil':getInstance(),
-            Vector = (get({InventorySearchUtil, '$class'})):getBasicItemIdColumn(InventorySearchUtil, get({This, searchRequest})),
+            Vector = (erlang:get({InventorySearchUtil, '$class'})):getBasicItemIdColumn(InventorySearchUtil, erlang:get({This, searchRequest})),
             lists:foreach(fun(Index) ->
                 KeywordData = array:get(Index, KeywordArray),
                 case (string:length(KeywordData) > 1) of
                     true ->
-                    (get({This, '$class'})):create(This, KeywordData, KeywordFilenameHashMap, Vector, StaticPath);
+                    (erlang:get({This, '$class'})):create(This, KeywordData, KeywordFilenameHashMap, Vector, StaticPath);
                     false -> ok
                 end
             end, lists:seq(0, Size - 1)),
-            (get({This, '$class'})):addStaticPageInfoToDatabase(This, StoreFront, KeywordFilenameHashMap),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Static Files Generated Successfully For "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFront, '$class'})):getName(StoreFront)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " it used packages "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFront, '$class'})):getPackageLocation(StoreFront)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'INVENTORY'})),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            (erlang:get({This, '$class'})):addStaticPageInfoToDatabase(This, StoreFront, KeywordFilenameHashMap),
+            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Static Files Generated Successfully For "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StoreFront, '$class'})):getName(StoreFront)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " it used packages "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StoreFront, '$class'})):getPackageLocation(StoreFront)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'INVENTORY'})),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
@@ -242,32 +242,32 @@ generateAll(This) ->
 
 % throws Exception
 generateAll(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-        put({local, storeName}, StoreName),
+        erlang:put({local, ?MODULE, 'N72333', storeName}, StoreName),
         try
         try
             StringBuffer = 'StringMaker':new(),
-            case (get({local, storeName}) =/= undefined) of
+            case (erlang:get({local, ?MODULE, 'N72333', storeName}) =/= undefined) of
                 true ->
-                case ((get({get({local, storeName}), '$class'})):compareTo(get({local, storeName}), get(allbinary_java:static_key('GLOBALS2', 'GENERATEALLSTORES'))) =/= 0) of
+                case ((fun(Target_N72434) -> (erlang:get({Target_N72434, '$class'})):compareTo(Target_N72434, erlang:get(allbinary_java:static_key('GLOBALS2', 'GENERATEALLSTORES'))) end)(erlang:get({local, ?MODULE, 'N72333', storeName})) =/= 0) of
                     true ->
-                    (get({get({This, searchRequest}), '$class'})):setStoreFront(get({This, searchRequest}), (get({get({This, storeFronts}), '$class'})):getStoreFrontInterface(get({This, storeFronts}), get({local, storeName}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):generateAll(This)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
+                    (fun(Target_N72832) -> (erlang:get({Target_N72832, '$class'})):setStoreFront(Target_N72832, (fun(Target_N72852) -> (erlang:get({Target_N72852, '$class'})):getStoreFrontInterface(Target_N72852, erlang:get({local, ?MODULE, 'N72333', storeName})) end)(erlang:get({This, storeFronts}))) end)(erlang:get({This, searchRequest})),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):generateAll(This)),
+                    (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
                     false ->
-                    StoreFrontVector = (get({get({This, storeFronts}), '$class'})):getStoreFrontNames(get({This, storeFronts})),
-                    Size = (get({StoreFrontVector, '$class'})):size(StoreFrontVector),
+                    StoreFrontVector = (fun(Target_N72490) -> (erlang:get({Target_N72490, '$class'})):getStoreFrontNames(Target_N72490) end)(erlang:get({This, storeFronts})),
+                    Size = (erlang:get({StoreFrontVector, '$class'})):size(StoreFrontVector),
                     lists:foreach(fun(Index) ->
-                        put({local, storeName}, (get({StoreFrontVector, '$class'})):get(StoreFrontVector, Index)),
-                        (get({get({This, searchRequest}), '$class'})):setStoreFront(get({This, searchRequest}), (get({get({This, storeFronts}), '$class'})):getStoreFrontInterface(get({This, storeFronts}), get({local, storeName}))),
-                        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):generateAll(This)),
-                        (get({StringBuffer, '$class'})):append(StringBuffer, "<br />")
+                        erlang:put({local, ?MODULE, 'N72333', storeName}, (erlang:get({StoreFrontVector, '$class'})):get(StoreFrontVector, Index)),
+                        (fun(Target_N72638) -> (erlang:get({Target_N72638, '$class'})):setStoreFront(Target_N72638, (fun(Target_N72658) -> (erlang:get({Target_N72658, '$class'})):getStoreFrontInterface(Target_N72658, erlang:get({local, ?MODULE, 'N72333', storeName})) end)(erlang:get({This, storeFronts}))) end)(erlang:get({This, searchRequest})),
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):generateAll(This)),
+                        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "<br />")
                     end, lists:seq(0, Size - 1))
                 end;
                 false ->
                 throw({'$return', "Generation Failed No Store Specified<br/>"})
             end,
-            (get({StringBuffer, '$class'})):append(StringBuffer, "All Static Pages Generated<br/>"),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "All Static Pages Generated<br/>"),
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end

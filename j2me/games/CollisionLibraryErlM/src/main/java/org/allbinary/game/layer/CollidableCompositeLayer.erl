@@ -38,26 +38,26 @@
     apply('AllBinaryGameLayer', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_COLLIDABLE_COMPOSITE_LAYER'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'NULL_COLLIDABLE_COMPOSITE_LAYER'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, collidableInferface}, (fun(Target_N66310) -> (get({Target_N66310, '$class'})):createBehavior(Target_N66310) end)('CollidableNeverCollideBehaviorFactory':getInstance())),
+    erlang:put({This, collidableInferface}, (fun(Target_N66310) -> (erlang:get({Target_N66310, '$class'})):createBehavior(Target_N66310) end)('CollidableNeverCollideBehaviorFactory':getInstance())),
     ok.
 
 
 getNullInstance() ->
-        case (get(allbinary_java:static_key('CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER'), 'CollidableCompositeLayer':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), get(allbinary_java:static_key('ViewPositionBase', 'NULL_VIEW_POSITION')), 'CollidableNeverCollideBehaviorFactory':getInstance()));
+            erlang:put(allbinary_java:static_key('CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER'), 'CollidableCompositeLayer':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), erlang:get(allbinary_java:static_key('ViewPositionBase', 'NULL_VIEW_POSITION')), 'CollidableNeverCollideBehaviorFactory':getInstance()));
             false -> ok
         end,
-        get(allbinary_java:static_key('CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER')).
+        erlang:get(allbinary_java:static_key('CollidableCompositeLayer', 'NULL_COLLIDABLE_COMPOSITE_LAYER')).
 
 new(Name, LayerInfo, ViewPosition, CollidableBaseBehaviorFactory) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, LayerInfo, ViewPosition, CollidableBaseBehaviorFactory),
     This.
 
@@ -66,19 +66,19 @@ new(Name, LayerInfo, ViewPosition, CollidableBaseBehaviorFactory) when (is_list(
         init_fields(This),
         case (CollidableBaseBehaviorFactory =/= 'CollidableNeverCollideBehaviorFactory':getInstance()) of
             true ->
-            (get({This, '$class'})):setCollidableInferface(This, (get({CollidableBaseBehaviorFactory, '$class'})):createBehavior(CollidableBaseBehaviorFactory));
+            (erlang:get({This, '$class'})):setCollidableInferface(This, (erlang:get({CollidableBaseBehaviorFactory, '$class'})):createBehavior(CollidableBaseBehaviorFactory));
             false -> ok
         end.
 
 getArtificialIntelligenceInterface(This) ->
-        'ForcedLogUtil':log(get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This),
+        'ForcedLogUtil':log(erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This),
         'ArtificialIntelligence':getInstance().
 
 getCollidableInferface(This) ->
-        get({This, collidableInferface}).
+        erlang:get({This, collidableInferface}).
 
 setCollidableInferface(This, CollidableInferface) ->
-        put({This, collidableInferface}, CollidableInferface).
+        erlang:put({This, collidableInferface}, CollidableInferface).
 
 implmentsCollidableInterface(This) ->
         true.
@@ -86,11 +86,11 @@ implmentsCollidableInterface(This) ->
 toStringAppend(This, StringBuffer) ->
         CommonSeps = 'CommonSeps':getInstance(),
         'AllBinaryGameLayer':toStringAppend(This, StringBuffer),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66995) -> (get({Target_N66995, '$class'})):toString(Target_N66995) end)((get({This, '$class'})):getCollidableInferface(This))).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66995) -> (erlang:get({Target_N66995, '$class'})):toString(Target_N66995) end)((erlang:get({This, '$class'})):getCollidableInferface(This))).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({This, '$class'})):toStringAppend(This, StringBuffer),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({This, '$class'})):toStringAppend(This, StringBuffer),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

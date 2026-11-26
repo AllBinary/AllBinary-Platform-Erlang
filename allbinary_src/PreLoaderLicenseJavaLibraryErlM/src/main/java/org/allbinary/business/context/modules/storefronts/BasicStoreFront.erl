@@ -63,7 +63,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -74,133 +74,133 @@ new() ->
 new(StoreHashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreHashMap),
     This.
 
 '$init'(This, StoreHashMap) ->
     init_fields(This),
         StoreFrontData = 'StoreFrontData':getInstance(),
-        put({This, name}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'NAME'}))),
-        put({This, userName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get(allbinary_java:static_key('UserData', 'USERNAME')))),
-        put({This, basketName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'NAME'}))),
-        put({This, homeHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOMEHOSTNAME'}))),
-        put({This, homeHostNamePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOMEHOSTNAMEPATH'}))),
-        put({This, hostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOSTNAME'}))),
-        put({This, hostNamePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOSTNAMEPATH'}))),
-        put({This, testHomeHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOMEHOSTNAME'}))),
-        put({This, testHomeHostNamePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOMEHOSTNAMEPATH'}))),
-        put({This, testHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOSTNAME'}))),
-        put({This, testHostNamePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOSTNAMEPATH'}))),
-        put({This, imagePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'IMAGEPATH'}))),
-        put({This, staticPath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'STATICPATH'}))),
-        put({This, categoryPath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'CATEGORYPATH'}))),
-        put({This, inventoryControl}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'INVENTORYCONTROL'}))),
-        put({This, subStores}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'SUBSTORES'}))),
-        put({This, tagLocation}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TAGLOCATION'}))),
-        put({This, packageLocation}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'PACKAGELOCATION'}))),
-        put({This, ftp}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTP'}))),
-        put({This, ftpPath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTPPATH'}))),
-        put({This, ftpUserName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTPUSERNAME'}))),
-        put({This, ftpPassword}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTPPASSWORD'}))),
-        put({This, testFtp}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTP'}))),
-        put({This, testFtpPath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTPPATH'}))),
-        put({This, testFtpUserName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTPUSERNAME'}))),
-        put({This, testFtpPassword}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTPPASSWORD'}))),
-        put({This, timeCreated}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({'EntryData':getInstance(), 'TIMECREATED'}))),
-        put({This, lastModified}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}))).
+        erlang:put({This, name}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'NAME'}))),
+        erlang:put({This, userName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get(allbinary_java:static_key('UserData', 'USERNAME')))),
+        erlang:put({This, basketName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'NAME'}))),
+        erlang:put({This, homeHostName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'HOMEHOSTNAME'}))),
+        erlang:put({This, homeHostNamePath}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'HOMEHOSTNAMEPATH'}))),
+        erlang:put({This, hostName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'HOSTNAME'}))),
+        erlang:put({This, hostNamePath}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'HOSTNAMEPATH'}))),
+        erlang:put({This, testHomeHostName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTHOMEHOSTNAME'}))),
+        erlang:put({This, testHomeHostNamePath}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTHOMEHOSTNAMEPATH'}))),
+        erlang:put({This, testHostName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTHOSTNAME'}))),
+        erlang:put({This, testHostNamePath}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTHOSTNAMEPATH'}))),
+        erlang:put({This, imagePath}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'IMAGEPATH'}))),
+        erlang:put({This, staticPath}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'STATICPATH'}))),
+        erlang:put({This, categoryPath}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'CATEGORYPATH'}))),
+        erlang:put({This, inventoryControl}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'INVENTORYCONTROL'}))),
+        erlang:put({This, subStores}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'SUBSTORES'}))),
+        erlang:put({This, tagLocation}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TAGLOCATION'}))),
+        erlang:put({This, packageLocation}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'PACKAGELOCATION'}))),
+        erlang:put({This, ftp}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'FTP'}))),
+        erlang:put({This, ftpPath}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'FTPPATH'}))),
+        erlang:put({This, ftpUserName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'FTPUSERNAME'}))),
+        erlang:put({This, ftpPassword}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'FTPPASSWORD'}))),
+        erlang:put({This, testFtp}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTFTP'}))),
+        erlang:put({This, testFtpPath}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTFTPPATH'}))),
+        erlang:put({This, testFtpUserName}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTFTPUSERNAME'}))),
+        erlang:put({This, testFtpPassword}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({StoreFrontData, 'TESTFTPPASSWORD'}))),
+        erlang:put({This, timeCreated}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({'EntryData':getInstance(), 'TIMECREATED'}))),
+        erlang:put({This, lastModified}, (erlang:get({StoreHashMap, '$class'})):get(StoreHashMap, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}))).
 
 getTestHtmlPath(This) ->
-        ('URLGLOBALS':getTestHtmlPath() + (get({This, '$class'})):getCurrentHostNamePath(This)).
+        ('URLGLOBALS':getTestHtmlPath() + (erlang:get({This, '$class'})):getCurrentHostNamePath(This)).
 
 getCurrentHostName(This) ->
-        put({local, location}, undefined),
+        erlang:put({local, ?MODULE, 'N68768', location}, undefined),
         case 'URLGLOBALS':isTestingMode() of
             true ->
-            put({local, location}, (get({This, '$class'})):getTestHostName(This));
+            erlang:put({local, ?MODULE, 'N68768', location}, (erlang:get({This, '$class'})):getTestHostName(This));
             false ->
-            put({local, location}, (get({This, '$class'})):getHostName(This))
+            erlang:put({local, ?MODULE, 'N68768', location}, (erlang:get({This, '$class'})):getHostName(This))
         end,
-        get({local, location}).
+        erlang:get({local, ?MODULE, 'N68768', location}).
 
 getCurrentHostNamePath(This) ->
-        put({local, location}, undefined),
+        erlang:put({local, ?MODULE, 'N68934', location}, undefined),
         case 'URLGLOBALS':isTestingMode() of
             true ->
-            put({local, location}, (get({This, '$class'})):getTestHostNamePath(This));
+            erlang:put({local, ?MODULE, 'N68934', location}, (erlang:get({This, '$class'})):getTestHostNamePath(This));
             false ->
-            put({local, location}, (get({This, '$class'})):getHostNamePath(This))
+            erlang:put({local, ?MODULE, 'N68934', location}, (erlang:get({This, '$class'})):getHostNamePath(This))
         end,
-        get({local, location}).
+        erlang:get({local, ?MODULE, 'N68934', location}).
 
 getCurrentHomeHostName(This) ->
-        put({local, location}, undefined),
+        erlang:put({local, ?MODULE, 'N69100', location}, undefined),
         case 'URLGLOBALS':isTestingMode() of
             true ->
-            put({local, location}, (get({This, '$class'})):getTestHomeHostName(This));
+            erlang:put({local, ?MODULE, 'N69100', location}, (erlang:get({This, '$class'})):getTestHomeHostName(This));
             false ->
-            put({local, location}, (get({This, '$class'})):getHomeHostName(This))
+            erlang:put({local, ?MODULE, 'N69100', location}, (erlang:get({This, '$class'})):getHomeHostName(This))
         end,
-        get({local, location}).
+        erlang:get({local, ?MODULE, 'N69100', location}).
 
 getCurrentHomeHostNamePath(This) ->
-        put({local, location}, undefined),
+        erlang:put({local, ?MODULE, 'N69266', location}, undefined),
         case 'URLGLOBALS':isTestingMode() of
             true ->
-            put({local, location}, (get({This, '$class'})):getTestHomeHostNamePath(This));
+            erlang:put({local, ?MODULE, 'N69266', location}, (erlang:get({This, '$class'})):getTestHomeHostNamePath(This));
             false ->
-            put({local, location}, (get({This, '$class'})):getHomeHostNamePath(This))
+            erlang:put({local, ?MODULE, 'N69266', location}, (erlang:get({This, '$class'})):getHomeHostNamePath(This))
         end,
-        get({local, location}).
+        erlang:get({local, ?MODULE, 'N69266', location}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getUserName(This) ->
-        get({This, userName}).
+        erlang:get({This, userName}).
 
 getBasketName(This) ->
-        get({This, basketName}).
+        erlang:get({This, basketName}).
 
 getHomeHostName(This) ->
-        get({This, homeHostName}).
+        erlang:get({This, homeHostName}).
 
 getHomeHostNamePath(This) ->
-        get({This, homeHostNamePath}).
+        erlang:get({This, homeHostNamePath}).
 
 getHostName(This) ->
-        get({This, hostName}).
+        erlang:get({This, hostName}).
 
 getHostNamePath(This) ->
-        get({This, hostNamePath}).
+        erlang:get({This, hostNamePath}).
 
 getTestHomeHostName(This) ->
-        get({This, testHomeHostName}).
+        erlang:get({This, testHomeHostName}).
 
 getTestHomeHostNamePath(This) ->
-        get({This, testHomeHostNamePath}).
+        erlang:get({This, testHomeHostNamePath}).
 
 getTestHostName(This) ->
-        get({This, testHostName}).
+        erlang:get({This, testHostName}).
 
 getTestHostNamePath(This) ->
-        get({This, testHostNamePath}).
+        erlang:get({This, testHostNamePath}).
 
 getStaticPath(This) ->
-        get({This, staticPath}).
+        erlang:get({This, staticPath}).
 
 getCategoryPath(This) ->
-        get({This, categoryPath}).
+        erlang:get({This, categoryPath}).
 
 getInventoryControl(This) ->
-        get({This, inventoryControl}).
+        erlang:get({This, inventoryControl}).
 
 % throws Exception
 getSubStores(This) ->
         try
         try
-            Tokenizer = 'Tokenizer':new(get({'CommonSeps':getInstance(), 'SEMICOLON'})),
-            SubStoreVector = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, get({This, subStores}), 'BasicArrayListD':new()),
+            Tokenizer = 'Tokenizer':new(erlang:get({'CommonSeps':getInstance(), 'SEMICOLON'})),
+            SubStoreVector = (erlang:get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, erlang:get({This, subStores}), 'BasicArrayListD':new()),
             throw({'$return', SubStoreVector})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -208,38 +208,38 @@ getSubStores(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getTagLocation(This) ->
-        get({This, tagLocation}).
+        erlang:get({This, tagLocation}).
 
 getPackageLocation(This) ->
-        get({This, packageLocation}).
+        erlang:get({This, packageLocation}).
 
 getFtp(This) ->
-        get({This, ftp}).
+        erlang:get({This, ftp}).
 
 getFtpUserName(This) ->
-        get({This, ftpUserName}).
+        erlang:get({This, ftpUserName}).
 
 getFtpPassword(This) ->
-        get({This, ftpPassword}).
+        erlang:get({This, ftpPassword}).
 
 getTestFtp(This) ->
-        get({This, testFtp}).
+        erlang:get({This, testFtp}).
 
 getTestFtpUserName(This) ->
-        get({This, testFtpUserName}).
+        erlang:get({This, testFtpUserName}).
 
 getTestFtpPassword(This) ->
-        get({This, testFtpPassword}).
+        erlang:get({This, testFtpPassword}).
 
 getFtpPath(This) ->
-        get({This, ftpPath}).
+        erlang:get({This, ftpPath}).
 
 getTestFtpPath(This) ->
-        get({This, testFtpPath}).
+        erlang:get({This, testFtpPath}).
 
 getTimeCreated(This) ->
-        get({This, timeCreated}).
+        erlang:get({This, timeCreated}).
 
 getLastModified(This) ->
-        get({This, lastModified}).
+        erlang:get({This, lastModified}).
 

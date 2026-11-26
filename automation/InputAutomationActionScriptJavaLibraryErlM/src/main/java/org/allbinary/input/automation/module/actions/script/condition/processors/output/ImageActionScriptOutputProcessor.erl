@@ -25,14 +25,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,13 +44,13 @@ new() ->
 process(ImageActionScriptOutputInterface, Frame) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, allbinary_java:string_concat(["Start - Processing at: ", (get({ImageActionScriptOutputInterface, '$class'})):toString(ImageActionScriptOutputInterface)]), "ImageActionScriptOutputProcessor", get({CommonStrings, 'PROCESS'})),
-        ImageTypes = (get({ImageActionScriptOutputInterface, '$class'})):getImageTypes(ImageActionScriptOutputInterface),
-        Vector = (get({ImageTypes, '$class'})):getVector(ImageTypes),
-        Size = (get({Vector, '$class'})):size(Vector),
+        (erlang:get({LogUtil, '$class'})):putF(LogUtil, allbinary_java:string_concat(["Start - Processing at: ", (erlang:get({ImageActionScriptOutputInterface, '$class'})):toString(ImageActionScriptOutputInterface)]), "ImageActionScriptOutputProcessor", erlang:get({CommonStrings, 'PROCESS'})),
+        ImageTypes = (erlang:get({ImageActionScriptOutputInterface, '$class'})):getImageTypes(ImageActionScriptOutputInterface),
+        Vector = (erlang:get({ImageTypes, '$class'})):getVector(ImageTypes),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            ImageType = (get({Vector, '$class'})):get(Vector, Index),
+            ImageType = (erlang:get({Vector, '$class'})):get(Vector, Index),
             ImageIOInterface = 'InputImageIOInterfaceFactory':getInstance(ImageType),
-            (get({ImageIOInterface, '$class'})):save(ImageIOInterface, Frame)
+            (erlang:get({ImageIOInterface, '$class'})):save(ImageIOInterface, Frame)
         end, lists:seq(0, Size - 1)).
 

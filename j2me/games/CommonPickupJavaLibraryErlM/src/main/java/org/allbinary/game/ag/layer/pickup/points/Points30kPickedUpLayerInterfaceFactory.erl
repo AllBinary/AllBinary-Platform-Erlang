@@ -33,36 +33,36 @@
     apply('PickedUpLayerInterfaceFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, pickedUpLayerInterfaceFactoryInterface}, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
+    erlang:put({?MODULE, pickedUpLayerInterfaceFactoryInterface}, erlang:get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
     ok.
 
 init_fields(This) ->
-    put({This, pool}, 'PointsLayerCircularStaticPool':new('PointsLayerFactory':new(((fun(Target_N66082) -> (get({Target_N66082, '$class'})):getCompetitionValue(Target_N66082) end)('GameConfigurationUtil':getInstance()) * 30000)), 1)),
+    erlang:put({This, pool}, 'PointsLayerCircularStaticPool':new('PointsLayerFactory':new(((fun(Target_N66082) -> (erlang:get({Target_N66082, '$class'})):getCompetitionValue(Target_N66082) end)('GameConfigurationUtil':getInstance()) * 30000)), 1)),
     ok.
 
 
 % throws Exception
 init() ->
-        put(allbinary_java:static_key('Points30kPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface), 'Points30kPickedUpLayerInterfaceFactory':new()).
+        erlang:put(allbinary_java:static_key('Points30kPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface), 'Points30kPickedUpLayerInterfaceFactory':new()).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'PickedUpLayerInterfaceFactory':'$init'(This, get({'PickedUpLayerTypeFactory':getInstance(), 'POINTS'}), 'IconLayerFactory':getInstance((fun(Target_N66189) -> (get({Target_N66189, '$class'})):getInstance(Target_N66189, 0) end)((fun(Target_N66196) -> (get({Target_N66196, '$class'})):get(Target_N66196, get({'PointsResources':getInstance(), 'RESOURCE_3'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), 10, 10), (fun(Target_N66265) -> (get({Target_N66265, '$class'})):getInstance(Target_N66265, 0) end)((fun(Target_N66272) -> (get({Target_N66272, '$class'})):get(Target_N66272, get({'PointsResources':getInstance(), 'RESOURCE_3'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()))),
+        'PickedUpLayerInterfaceFactory':'$init'(This, erlang:get({'PickedUpLayerTypeFactory':getInstance(), 'POINTS'}), 'IconLayerFactory':getInstance((fun(Target_N66189) -> (erlang:get({Target_N66189, '$class'})):getInstance(Target_N66189, 0) end)((fun(Target_N66196) -> (erlang:get({Target_N66196, '$class'})):get(Target_N66196, erlang:get({'PointsResources':getInstance(), 'RESOURCE_3'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), 10, 10), (fun(Target_N66265) -> (erlang:get({Target_N66265, '$class'})):getInstance(Target_N66265, 0) end)((fun(Target_N66272) -> (erlang:get({Target_N66272, '$class'})):get(Target_N66272, erlang:get({'PointsResources':getInstance(), 'RESOURCE_3'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()))),
         init_fields(This).
 
 getTotal(This) ->
         1.
 
 getInstance() ->
-        get(allbinary_java:static_key('Points30kPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface)).
+        erlang:get(allbinary_java:static_key('Points30kPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface)).
 
 % throws Exception
 process(This, SourceLayerInterface) ->
-        (get({get({This, pool}), '$class'})):visit(get({This, pool}), SourceLayerInterface).
+        (fun(Target_N66457) -> (erlang:get({Target_N66457, '$class'})):visit(Target_N66457, SourceLayerInterface) end)(erlang:get({This, pool})).
 

@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PathFindingNodeCostInfoData':new()),
+    erlang:put({?MODULE, instance}, 'PathFindingNodeCostInfoData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'MAX_TOTAL_COST'}, 'Integer':'MAX_VALUE'()),
-    put({This, 'MAX_NODE_COST'}, ('Integer':'MAX_VALUE'() / 10000)),
+    erlang:put({This, 'MAX_TOTAL_COST'}, 'Integer':'MAX_VALUE'()),
+    erlang:put({This, 'MAX_NODE_COST'}, allbinary_java:divide('Integer':'MAX_VALUE'(), 10000)),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PathFindingNodeCostInfoData', instance)).
+        erlang:get(allbinary_java:static_key('PathFindingNodeCostInfoData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

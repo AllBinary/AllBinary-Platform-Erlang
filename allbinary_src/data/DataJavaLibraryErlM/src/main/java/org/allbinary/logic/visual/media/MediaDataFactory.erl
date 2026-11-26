@@ -18,36 +18,36 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MediaDataFactory':new()),
+    erlang:put({?MODULE, instance}, 'MediaDataFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'AVI'}, 'MediaData':new("avi")),
-    put({This, 'BMP'}, 'MediaData':new("bmp")),
-    put({This, 'CEL'}, 'MediaData':new("cel")),
-    put({This, 'FITS'}, 'MediaData':new("fits")),
-    put({This, 'FLI'}, 'MediaData':new("fli")),
-    put({This, 'GBR'}, 'MediaData':new("gbr")),
-    put({This, 'GIF'}, 'MediaData':new("gif")),
-    put({This, 'GIH'}, 'MediaData':new("gih")),
-    put({This, 'JPG'}, 'MediaData':new("jpg")),
-    put({This, 'PIX'}, 'MediaData':new("pix")),
-    put({This, 'PNG'}, 'MediaData':new("png")),
-    put({This, 'PNM'}, 'MediaData':new("pnm")),
-    put({This, 'PSD'}, 'MediaData':new("psd")),
-    put({This, 'PSP'}, 'MediaData':new("psp")),
-    put({This, 'PS'}, 'MediaData':new("ps")),
-    put({This, 'SGI'}, 'MediaData':new("SGI")),
-    put({This, 'SWF'}, 'MediaData':new("swf")),
-    put({This, 'TGA'}, 'MediaData':new("tga")),
-    put({This, 'TIFF'}, 'MediaData':new("tiff")),
-    put({This, 'WMF'}, 'MediaData':new("wmf")),
+    erlang:put({This, 'AVI'}, 'MediaData':new("avi")),
+    erlang:put({This, 'BMP'}, 'MediaData':new("bmp")),
+    erlang:put({This, 'CEL'}, 'MediaData':new("cel")),
+    erlang:put({This, 'FITS'}, 'MediaData':new("fits")),
+    erlang:put({This, 'FLI'}, 'MediaData':new("fli")),
+    erlang:put({This, 'GBR'}, 'MediaData':new("gbr")),
+    erlang:put({This, 'GIF'}, 'MediaData':new("gif")),
+    erlang:put({This, 'GIH'}, 'MediaData':new("gih")),
+    erlang:put({This, 'JPG'}, 'MediaData':new("jpg")),
+    erlang:put({This, 'PIX'}, 'MediaData':new("pix")),
+    erlang:put({This, 'PNG'}, 'MediaData':new("png")),
+    erlang:put({This, 'PNM'}, 'MediaData':new("pnm")),
+    erlang:put({This, 'PSD'}, 'MediaData':new("psd")),
+    erlang:put({This, 'PSP'}, 'MediaData':new("psp")),
+    erlang:put({This, 'PS'}, 'MediaData':new("ps")),
+    erlang:put({This, 'SGI'}, 'MediaData':new("SGI")),
+    erlang:put({This, 'SWF'}, 'MediaData':new("swf")),
+    erlang:put({This, 'TGA'}, 'MediaData':new("tga")),
+    erlang:put({This, 'TIFF'}, 'MediaData':new("tiff")),
+    erlang:put({This, 'WMF'}, 'MediaData':new("wmf")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -56,5 +56,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MediaDataFactory', instance)).
+        erlang:get(allbinary_java:static_key('MediaDataFactory', instance)).
 

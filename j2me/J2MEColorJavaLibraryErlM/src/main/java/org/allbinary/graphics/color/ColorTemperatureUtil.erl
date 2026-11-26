@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ColorTemperatureUtil':new()),
+    erlang:put({?MODULE, instance}, 'ColorTemperatureUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
+    erlang:put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,37 +37,37 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ColorTemperatureUtil', instance)).
+        erlang:get(allbinary_java:static_key('ColorTemperatureUtil', instance)).
 
 getBasicColor(This, ThirdTemp) when is_integer(ThirdTemp) ->
-        put({local, basicColor}, get({get({This, basicColorFactory}), 'RED'})),
+        erlang:put({local, ?MODULE, 'N65734', basicColor}, erlang:get({erlang:get({This, basicColorFactory}), 'RED'})),
         case (ThirdTemp > 3700) of
             true ->
-            put({local, basicColor}, get({get({This, basicColorFactory}), 'PURPLE'}));
+            erlang:put({local, ?MODULE, 'N65734', basicColor}, erlang:get({erlang:get({This, basicColorFactory}), 'PURPLE'}));
             false ->
             case (ThirdTemp > 3200) of
             true ->
-            put({local, basicColor}, get({get({This, basicColorFactory}), 'BLUE'}));
+            erlang:put({local, ?MODULE, 'N65734', basicColor}, erlang:get({erlang:get({This, basicColorFactory}), 'BLUE'}));
             false ->
             case (ThirdTemp > 2700) of
             true ->
-            put({local, basicColor}, get({get({This, basicColorFactory}), 'PUCE'}));
+            erlang:put({local, ?MODULE, 'N65734', basicColor}, erlang:get({erlang:get({This, basicColorFactory}), 'PUCE'}));
             false ->
             case (ThirdTemp > 2200) of
             true ->
-            put({local, basicColor}, get({get({This, basicColorFactory}), 'WHITE'}));
+            erlang:put({local, ?MODULE, 'N65734', basicColor}, erlang:get({erlang:get({This, basicColorFactory}), 'WHITE'}));
             false ->
             case (ThirdTemp > 1700) of
             true ->
-            put({local, basicColor}, get({get({This, basicColorFactory}), 'GREEN'}));
+            erlang:put({local, ?MODULE, 'N65734', basicColor}, erlang:get({erlang:get({This, basicColorFactory}), 'GREEN'}));
             false ->
             case (ThirdTemp > 1200) of
             true ->
-            put({local, basicColor}, get({get({This, basicColorFactory}), 'YELLOW'}));
+            erlang:put({local, ?MODULE, 'N65734', basicColor}, erlang:get({erlang:get({This, basicColorFactory}), 'YELLOW'}));
             false ->
             case (ThirdTemp > 700) of
             true ->
-            put({local, basicColor}, get({get({This, basicColorFactory}), 'ORANGE'}));
+            erlang:put({local, ?MODULE, 'N65734', basicColor}, erlang:get({erlang:get({This, basicColorFactory}), 'ORANGE'}));
             false -> ok
         end
         end
@@ -76,5 +76,5 @@ getBasicColor(This, ThirdTemp) when is_integer(ThirdTemp) ->
         end
         end
         end,
-        get({local, basicColor}).
+        erlang:get({local, ?MODULE, 'N65734', basicColor}).
 

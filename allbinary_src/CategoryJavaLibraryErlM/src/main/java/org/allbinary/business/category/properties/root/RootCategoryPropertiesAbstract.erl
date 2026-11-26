@@ -30,15 +30,15 @@
 -allbinary_implements(['RootCategoryPropertiesInterface']).
 
 init_fields(This) ->
-    put({This, category}, get({'CategoryData':getInstance(), 'ROOTCATEGORY'})),
-    put({This, fileName}, allbinary_java:string_concat([allbinary_java:string_concat([get({This, category}), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})])),
+    erlang:put({This, category}, erlang:get({'CategoryData':getInstance(), 'ROOTCATEGORY'})),
+    erlang:put({This, fileName}, allbinary_java:string_concat([allbinary_java:string_concat([erlang:get({This, category}), erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), erlang:get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})])),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,10 +47,10 @@ new() ->
         ok.
 
 getKey(This) ->
-        (get({This, '$class'})):getValue(This).
+        (erlang:get({This, '$class'})):getValue(This).
 
 getValue(This) ->
-        get({This, category}).
+        erlang:get({This, category}).
 
 % throws Exception
 setValue(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
@@ -84,19 +84,19 @@ getPath(This, CategoryHierarchyInterface) ->
         'AbPath':createAbPath().
 
 getFileName(This) ->
-        get({This, fileName}).
+        erlang:get({This, fileName}).
 
 isValid(This) ->
         true.
 
 toHashMap(This) ->
-        CategoryHashMap = (fun(Target_N66859) -> (get({Target_N66859, '$class'})):createHashMap(Target_N66859) end)('StdUtil':getInstance()),
-        (get({CategoryHashMap, '$class'})):put(CategoryHashMap, get({'CategoryData':getInstance(), 'NAME'}), get({This, category})),
+        CategoryHashMap = (fun(Target_N66859) -> (erlang:get({Target_N66859, '$class'})):createHashMap(Target_N66859) end)('StdUtil':getInstance()),
+        (erlang:get({CategoryHashMap, '$class'})):put(CategoryHashMap, erlang:get({'CategoryData':getInstance(), 'NAME'}), erlang:get({This, category})),
         CategoryHashMap.
 
 toVector(This) ->
         CategoryVector = 'BasicArrayListD':new(),
-        (get({CategoryVector, '$class'})):add(CategoryVector, get({This, category})),
+        (erlang:get({CategoryVector, '$class'})):add(CategoryVector, erlang:get({This, category})),
         CategoryVector.
 
 % throws Exception

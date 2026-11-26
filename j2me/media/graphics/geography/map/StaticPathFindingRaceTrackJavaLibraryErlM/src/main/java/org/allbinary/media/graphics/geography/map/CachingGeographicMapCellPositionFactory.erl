@@ -30,7 +30,7 @@ init_fields(This) ->
 new(GeographicMapInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface),
     This.
 
@@ -42,15 +42,15 @@ new(GeographicMapInterface) ->
 createInstance(This, I_column, I_row, Width, Height) when is_integer(I_column), is_integer(I_row), is_integer(Width), is_integer(Height) ->
         Hashtable = 'GeographicMapCellPositionFactory':getHashtable(),
         CellPositionKey = 'CellPosition':toStringColRow(I_column, I_row),
-        put({local, cellPositionCanBeNull}, (get({Hashtable, '$class'})):get(Hashtable, CellPositionKey)),
-        case (get({local, cellPositionCanBeNull}) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N65730', cellPositionCanBeNull}, (erlang:get({Hashtable, '$class'})):get(Hashtable, CellPositionKey)),
+        case (erlang:get({local, ?MODULE, 'N65730', cellPositionCanBeNull}) =:= undefined) of
             true ->
-            put({local, cellPositionCanBeNull}, (get({get({This, geographicMapCellPositionFactoryInterface}), '$class'})):getInstance(get({This, geographicMapCellPositionFactoryInterface}), get({This, geographicMapInterface}), I_column, I_row, (get({This, '$class'})):getColumns(This), (get({This, '$class'})):getRows(This), Width, Height)),
-            put({This, geographicMapCellPositionArray}, array:set(I_row, array:set(I_column, get({local, cellPositionCanBeNull}), array:get(I_row, get({This, geographicMapCellPositionArray}))), get({This, geographicMapCellPositionArray}))),
-            (get({Hashtable, '$class'})):put(Hashtable, CellPositionKey, get({local, cellPositionCanBeNull}));
+            erlang:put({local, ?MODULE, 'N65730', cellPositionCanBeNull}, (fun(Target_N65969) -> (erlang:get({Target_N65969, '$class'})):getInstance(Target_N65969, erlang:get({This, geographicMapInterface}), I_column, I_row, (erlang:get({This, '$class'})):getColumns(This), (erlang:get({This, '$class'})):getRows(This), Width, Height) end)(erlang:get({This, geographicMapCellPositionFactoryInterface}))),
+            erlang:put({This, geographicMapCellPositionArray}, array:set(I_row, array:set(I_column, erlang:get({local, ?MODULE, 'N65730', cellPositionCanBeNull}), array:get(I_row, erlang:get({This, geographicMapCellPositionArray}))), erlang:get({This, geographicMapCellPositionArray}))),
+            (erlang:get({Hashtable, '$class'})):put(Hashtable, CellPositionKey, erlang:get({local, ?MODULE, 'N65730', cellPositionCanBeNull}));
             false -> ok
         end,
-        get({local, cellPositionCanBeNull});
+        erlang:get({local, ?MODULE, 'N65730', cellPositionCanBeNull});
 createInstance(This, Argument1, Argument2, Argument3, Argument4) ->
     'BasicGeographicMapCellPositionFactory':createInstance(This, Argument1, Argument2, Argument3, Argument4).
 

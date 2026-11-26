@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, eventHandlerArray}, array:from_list(['WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new()])),
+    erlang:put({?MODULE, eventHandlerArray}, array:from_list(['WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new(), 'WaypointEventHandler':new()])),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,11 +37,11 @@ new() ->
 
 
 getInstance(GroupInterface) ->
-        GroupId = trunc((get({GroupInterface, '$class'})):getGroupId(GroupInterface)),
-        array:get(GroupId, get(allbinary_java:static_key('WaypointEventHandlerFactory', eventHandlerArray))).
+        GroupId = trunc((erlang:get({GroupInterface, '$class'})):getGroupId(GroupInterface)),
+        array:get(GroupId, erlang:get(allbinary_java:static_key('WaypointEventHandlerFactory', eventHandlerArray))).
 
 removeAll() ->
         lists:foreach(fun(Index) ->
-            (fun(Target_N65969) -> (get({Target_N65969, '$class'})):removeAllListeners(Target_N65969) end)(array:get(Index, get(allbinary_java:static_key('WaypointEventHandlerFactory', eventHandlerArray))))
-        end, lists:seq((array:size(get(allbinary_java:static_key('WaypointEventHandlerFactory', eventHandlerArray))) - 1), 0, -1)).
+            (fun(Target_N65969) -> (erlang:get({Target_N65969, '$class'})):removeAllListeners(Target_N65969) end)(array:get(Index, erlang:get(allbinary_java:static_key('WaypointEventHandlerFactory', eventHandlerArray))))
+        end, lists:seq((array:size(erlang:get(allbinary_java:static_key('WaypointEventHandlerFactory', eventHandlerArray))) - 1), 0, -1)).
 

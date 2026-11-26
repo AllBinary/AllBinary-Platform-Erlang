@@ -19,14 +19,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, name}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(Name, AnyType) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, AnyType),
     This.
 
@@ -35,8 +35,8 @@ new(Name, AnyType) when (is_list(Name) orelse Name =:= undefined) ->
         ok.
 
 getKey(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 toString(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

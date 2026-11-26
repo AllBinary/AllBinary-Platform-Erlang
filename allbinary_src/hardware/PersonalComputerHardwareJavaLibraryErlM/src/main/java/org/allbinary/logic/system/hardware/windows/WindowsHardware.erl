@@ -52,35 +52,35 @@ init_fields(This) ->
     allbinary_java:init_field(This, hardDriveInterfaceVector, undefined),
     allbinary_java:init_field(This, macInterfaceVector, undefined),
     allbinary_java:init_field(This, monitorInterfaceVector, undefined),
-    put({This, 'NAME'}, "Windows Hardware Profile"),
-    put({This, 'MINHARDWARE'}, 0),
-    put({This, componentFactory}, 'ComponentFactory':getInstance()),
+    erlang:put({This, 'NAME'}, "Windows Hardware Profile"),
+    erlang:put({This, 'MINHARDWARE'}, 0),
+    erlang:put({This, componentFactory}, 'ComponentFactory':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         try
-            put({This, componentInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, videoInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, hardDriveControllerInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, cpuInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, usbInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, ethernetInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, multimediaInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, fireWireInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, bridgeInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, hardDriveInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, macInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, monitorInterfaceVector}, 'BasicArrayListD':new()),
-            case ((get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})) < get({This, 'MINHARDWARE'})) of
+            erlang:put({This, componentInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, videoInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, hardDriveControllerInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, cpuInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, usbInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, ethernetInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, multimediaInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, fireWireInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, bridgeInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, hardDriveInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, macInterfaceVector}, 'BasicArrayListD':new()),
+            erlang:put({This, monitorInterfaceVector}, 'BasicArrayListD':new()),
+            case ((fun(Target_N67263) -> (erlang:get({Target_N67263, '$class'})):size(Target_N67263) end)(erlang:get({This, componentInterfaceVector})) < erlang:get({This, 'MINHARDWARE'})) of
                 true ->
                 erlang:error({'Exception', "Not Enough Data For A Valid License On Windows"});
                 false -> ok
@@ -91,33 +91,33 @@ new() ->
 
 getComponentType(This, Component) when (is_list(Component) orelse Component =:= undefined) ->
         try
-        case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'ETHERNET'}), '$class'})):toString(get({get({This, componentFactory}), 'ETHERNET'}))) >= 0) of
+        case (allbinary_java:index_of(Component, (fun(Target_N67421) -> (erlang:get({Target_N67421, '$class'})):toString(Target_N67421) end)(erlang:get({erlang:get({This, componentFactory}), 'ETHERNET'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'ETHERNET'}), '$class'})):toString(get({get({This, componentFactory}), 'ETHERNET'}))});
+            throw({'$return', (fun(Target_N68052) -> (erlang:get({Target_N68052, '$class'})):toString(Target_N68052) end)(erlang:get({erlang:get({This, componentFactory}), 'ETHERNET'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'BRIDGE'}), '$class'})):toString(get({get({This, componentFactory}), 'BRIDGE'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67479) -> (erlang:get({Target_N67479, '$class'})):toString(Target_N67479) end)(erlang:get({erlang:get({This, componentFactory}), 'BRIDGE'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'BRIDGE'}), '$class'})):toString(get({get({This, componentFactory}), 'BRIDGE'}))});
+            throw({'$return', (fun(Target_N68013) -> (erlang:get({Target_N68013, '$class'})):toString(Target_N68013) end)(erlang:get({erlang:get({This, componentFactory}), 'BRIDGE'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'IDE'}), '$class'})):toString(get({get({This, componentFactory}), 'IDE'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67537) -> (erlang:get({Target_N67537, '$class'})):toString(Target_N67537) end)(erlang:get({erlang:get({This, componentFactory}), 'IDE'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'IDE'}), '$class'})):toString(get({get({This, componentFactory}), 'IDE'}))});
+            throw({'$return', (fun(Target_N67974) -> (erlang:get({Target_N67974, '$class'})):toString(Target_N67974) end)(erlang:get({erlang:get({This, componentFactory}), 'IDE'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'MULTIMEDIA'}), '$class'})):toString(get({get({This, componentFactory}), 'MULTIMEDIA'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67595) -> (erlang:get({Target_N67595, '$class'})):toString(Target_N67595) end)(erlang:get({erlang:get({This, componentFactory}), 'MULTIMEDIA'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'MULTIMEDIA'}), '$class'})):toString(get({get({This, componentFactory}), 'MULTIMEDIA'}))});
+            throw({'$return', (fun(Target_N67935) -> (erlang:get({Target_N67935, '$class'})):toString(Target_N67935) end)(erlang:get({erlang:get({This, componentFactory}), 'MULTIMEDIA'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'SCSI'}), '$class'})):toString(get({get({This, componentFactory}), 'SCSI'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67653) -> (erlang:get({Target_N67653, '$class'})):toString(Target_N67653) end)(erlang:get({erlang:get({This, componentFactory}), 'SCSI'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'SCSI'}), '$class'})):toString(get({get({This, componentFactory}), 'SCSI'}))});
+            throw({'$return', (fun(Target_N67896) -> (erlang:get({Target_N67896, '$class'})):toString(Target_N67896) end)(erlang:get({erlang:get({This, componentFactory}), 'SCSI'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'USB'}), '$class'})):toString(get({get({This, componentFactory}), 'USB'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67711) -> (erlang:get({Target_N67711, '$class'})):toString(Target_N67711) end)(erlang:get({erlang:get({This, componentFactory}), 'USB'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'USB'}), '$class'})):toString(get({get({This, componentFactory}), 'USB'}))});
+            throw({'$return', (fun(Target_N67857) -> (erlang:get({Target_N67857, '$class'})):toString(Target_N67857) end)(erlang:get({erlang:get({This, componentFactory}), 'USB'}))});
             false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'VGA'}), '$class'})):toString(get({get({This, componentFactory}), 'VGA'}))) >= 0) of
+            case (allbinary_java:index_of(Component, (fun(Target_N67769) -> (erlang:get({Target_N67769, '$class'})):toString(Target_N67769) end)(erlang:get({erlang:get({This, componentFactory}), 'VGA'}))) >= 0) of
             true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'VGA'}), '$class'})):toString(get({get({This, componentFactory}), 'VGA'}))});
+            throw({'$return', (fun(Target_N67818) -> (erlang:get({Target_N67818, '$class'})):toString(Target_N67818) end)(erlang:get({erlang:get({This, componentFactory}), 'VGA'}))});
             false ->
             throw({'$return', undefined})
         end
@@ -130,54 +130,54 @@ getComponentType(This, Component) when (is_list(Component) orelse Component =:= 
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getMultimedia(This, Index) when is_integer(Index) ->
-        (get({get({This, multimediaInterfaceVector}), '$class'})):get(get({This, multimediaInterfaceVector}), Index).
+        (fun(Target_N68139) -> (erlang:get({Target_N68139, '$class'})):get(Target_N68139, Index) end)(erlang:get({This, multimediaInterfaceVector})).
 
 getBridge(This, Index) when is_integer(Index) ->
-        (get({get({This, bridgeInterfaceVector}), '$class'})):get(get({This, bridgeInterfaceVector}), Index).
+        (fun(Target_N68231) -> (erlang:get({Target_N68231, '$class'})):get(Target_N68231, Index) end)(erlang:get({This, bridgeInterfaceVector})).
 
 getCpu(This, Index) when is_integer(Index) ->
-        (get({get({This, cpuInterfaceVector}), '$class'})):get(get({This, cpuInterfaceVector}), Index).
+        (fun(Target_N68323) -> (erlang:get({Target_N68323, '$class'})):get(Target_N68323, Index) end)(erlang:get({This, cpuInterfaceVector})).
 
 getEthernet(This, Index) when is_integer(Index) ->
-        (get({get({This, ethernetInterfaceVector}), '$class'})):get(get({This, ethernetInterfaceVector}), Index).
+        (fun(Target_N68415) -> (erlang:get({Target_N68415, '$class'})):get(Target_N68415, Index) end)(erlang:get({This, ethernetInterfaceVector})).
 
 getFireWire(This, Index) when is_integer(Index) ->
-        (get({get({This, fireWireInterfaceVector}), '$class'})):get(get({This, fireWireInterfaceVector}), Index).
+        (fun(Target_N68507) -> (erlang:get({Target_N68507, '$class'})):get(Target_N68507, Index) end)(erlang:get({This, fireWireInterfaceVector})).
 
 getHardDriveController(This, Index) when is_integer(Index) ->
-        (get({get({This, hardDriveControllerInterfaceVector}), '$class'})):get(get({This, hardDriveControllerInterfaceVector}), Index).
+        (fun(Target_N68599) -> (erlang:get({Target_N68599, '$class'})):get(Target_N68599, Index) end)(erlang:get({This, hardDriveControllerInterfaceVector})).
 
 getHardDrive(This, Index) when is_integer(Index) ->
-        (get({get({This, hardDriveInterfaceVector}), '$class'})):get(get({This, hardDriveInterfaceVector}), Index).
+        (fun(Target_N68691) -> (erlang:get({Target_N68691, '$class'})):get(Target_N68691, Index) end)(erlang:get({This, hardDriveInterfaceVector})).
 
 getMachineAccessControlAddress(This, Index) when is_integer(Index) ->
-        (get({get({This, macInterfaceVector}), '$class'})):get(get({This, macInterfaceVector}), Index).
+        (fun(Target_N68783) -> (erlang:get({Target_N68783, '$class'})):get(Target_N68783, Index) end)(erlang:get({This, macInterfaceVector})).
 
 getMonitor(This, Index) when is_integer(Index) ->
-        (get({get({This, monitorInterfaceVector}), '$class'})):get(get({This, monitorInterfaceVector}), Index).
+        (fun(Target_N68875) -> (erlang:get({Target_N68875, '$class'})):get(Target_N68875, Index) end)(erlang:get({This, monitorInterfaceVector})).
 
 getUsb(This, Index) when is_integer(Index) ->
-        (get({get({This, usbInterfaceVector}), '$class'})):get(get({This, usbInterfaceVector}), Index).
+        (fun(Target_N68967) -> (erlang:get({Target_N68967, '$class'})):get(Target_N68967, Index) end)(erlang:get({This, usbInterfaceVector})).
 
 getVideo(This, Index) when is_integer(Index) ->
-        (get({get({This, videoInterfaceVector}), '$class'})):get(get({This, videoInterfaceVector}), Index).
+        (fun(Target_N69059) -> (erlang:get({Target_N69059, '$class'})):get(Target_N69059, Index) end)(erlang:get({This, videoInterfaceVector})).
 
 getComponent(This, Index) when is_integer(Index) ->
-        (get({get({This, componentInterfaceVector}), '$class'})):get(get({This, componentInterfaceVector}), Index).
+        (fun(Target_N69151) -> (erlang:get({Target_N69151, '$class'})):get(Target_N69151, Index) end)(erlang:get({This, componentInterfaceVector})).
 
 toString(This) ->
         HardwareBuffer = 'StringMaker':new(),
-        Size = (get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})),
+        Size = (fun(Target_N69301) -> (erlang:get({Target_N69301, '$class'})):size(Target_N69301) end)(erlang:get({This, componentInterfaceVector})),
         lists:foreach(fun(Index) ->
-            ComponentInterface = (get({get({This, componentInterfaceVector}), '$class'})):get(get({This, componentInterfaceVector}), Index),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, (get({ComponentInterface, '$class'})):toString(ComponentInterface)),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'}))
+            ComponentInterface = (fun(Target_N69354) -> (erlang:get({Target_N69354, '$class'})):get(Target_N69354, Index) end)(erlang:get({This, componentInterfaceVector})),
+            (erlang:get({HardwareBuffer, '$class'})):append(HardwareBuffer, (erlang:get({ComponentInterface, '$class'})):toString(ComponentInterface)),
+            (erlang:get({HardwareBuffer, '$class'})):append(HardwareBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'}))
         end, lists:seq(0, Size - 1)),
-        (get({HardwareBuffer, '$class'})):toString(HardwareBuffer).
+        (erlang:get({HardwareBuffer, '$class'})):toString(HardwareBuffer).
 
 compareTo(This, HardwareInterface) ->
         true.
 
 difference(This, HardwareInterface) ->
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
+        erlang:get({'StdUtil':getInstance(), 'NULL_TABLE'}).
 

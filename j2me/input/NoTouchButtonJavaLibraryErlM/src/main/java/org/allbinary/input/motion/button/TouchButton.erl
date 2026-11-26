@@ -35,14 +35,14 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, touchButtonInput, undefined),
     allbinary_java:init_field(This, animationInterface, undefined),
     allbinary_java:init_field(This, rawRectangle, undefined),
     allbinary_java:init_field(This, xBorder, 0),
     allbinary_java:init_field(This, yBorder, 0),
-    put({This, rectangle}, get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
+    erlang:put({This, rectangle}, erlang:get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
     allbinary_java:init_field(This, cellPosition, undefined),
     allbinary_java:init_field(This, animationX, 0),
     allbinary_java:init_field(This, animationY, 0),
@@ -52,57 +52,57 @@ init_fields(This) ->
 new(TouchButtonInput, AnimationInterface, RawRectangle, CellPosition, XBorder, YBorder) when is_integer(XBorder), is_integer(YBorder) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TouchButtonInput, AnimationInterface, RawRectangle, CellPosition, XBorder, YBorder),
     This.
 
 '$init'(This, TouchButtonInput, AnimationInterface, RawRectangle, CellPosition, XBorder, YBorder) when is_integer(XBorder), is_integer(YBorder) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, touchButtonInput}, TouchButtonInput),
-        put({This, animationInterface}, AnimationInterface),
-        put({This, rawRectangle}, RawRectangle),
-        put({This, cellPosition}, CellPosition),
-        put({This, xBorder}, XBorder),
-        put({This, yBorder}, YBorder),
-        (get({This, '$class'})):updateRectangle(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66569) -> (get({Target_N66569, '$class'})):toString(Target_N66569) end)((fun(Target_N66576) -> (get({Target_N66576, '$class'})):append(Target_N66576, (get({This, '$class'})):toString(This)) end)((fun(Target_N66583) -> (get({Target_N66583, '$class'})):append(Target_N66583, "Created: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        erlang:put({This, touchButtonInput}, TouchButtonInput),
+        erlang:put({This, animationInterface}, AnimationInterface),
+        erlang:put({This, rawRectangle}, RawRectangle),
+        erlang:put({This, cellPosition}, CellPosition),
+        erlang:put({This, xBorder}, XBorder),
+        erlang:put({This, yBorder}, YBorder),
+        (erlang:get({This, '$class'})):updateRectangle(This),
+        (fun(Target_N66549) -> (erlang:get({Target_N66549, '$class'})):putF(Target_N66549, (fun(Target_N66569) -> (erlang:get({Target_N66569, '$class'})):toString(Target_N66569) end)((fun(Target_N66576) -> (erlang:get({Target_N66576, '$class'})):append(Target_N66576, (erlang:get({This, '$class'})):toString(This)) end)((fun(Target_N66583) -> (erlang:get({Target_N66583, '$class'})):append(Target_N66583, "Created: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})).
 
 paint(This, Graphics) ->
-        (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, get({This, animationX}), get({This, animationY})).
+        (fun(Target_N66773) -> (erlang:get({Target_N66773, '$class'})):paintXY(Target_N66773, Graphics, erlang:get({This, animationX}), erlang:get({This, animationY})) end)(erlang:get({This, animationInterface})).
 
 updateRectangle(This) ->
         try
-            X = ((get({get({This, rawRectangle}), '$class'})):getWidth(get({This, rawRectangle})) * (get({get({This, cellPosition}), '$class'})):getColumn(get({This, cellPosition}))),
-            Y = ((get({get({This, rawRectangle}), '$class'})):getHeight(get({This, rawRectangle})) * (get({get({This, cellPosition}), '$class'})):getRow(get({This, cellPosition}))),
+            X = ((fun(Target_N66909) -> (erlang:get({Target_N66909, '$class'})):getWidth(Target_N66909) end)(erlang:get({This, rawRectangle})) * (fun(Target_N66928) -> (erlang:get({Target_N66928, '$class'})):getColumn(Target_N66928) end)(erlang:get({This, cellPosition}))),
+            Y = ((fun(Target_N66982) -> (erlang:get({Target_N66982, '$class'})):getHeight(Target_N66982) end)(erlang:get({This, rawRectangle})) * (fun(Target_N67001) -> (erlang:get({Target_N67001, '$class'})):getRow(Target_N67001) end)(erlang:get({This, cellPosition}))),
             PointFactory = 'PointFactory':getInstance(),
-            put({This, rectangle}, 'Rectangle':new((get({PointFactory, '$class'})):createXY(PointFactory, (X + get({This, xBorder})), (Y + get({This, yBorder}))), (get({get({This, rawRectangle}), '$class'})):getWidth(get({This, rawRectangle})), (get({get({This, rawRectangle}), '$class'})):getHeight(get({This, rawRectangle})))),
-            Point = (get({get({This, rectangle}), '$class'})):getPoint(get({This, rectangle})),
-            put({This, animationX}, (get({Point, '$class'})):getX(Point)),
-            put({This, animationY}, (get({Point, '$class'})):getY(Point))
+            erlang:put({This, rectangle}, 'Rectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, (X + erlang:get({This, xBorder})), (Y + erlang:get({This, yBorder}))), (fun(Target_N67181) -> (erlang:get({Target_N67181, '$class'})):getWidth(Target_N67181) end)(erlang:get({This, rawRectangle})), (fun(Target_N67200) -> (erlang:get({Target_N67200, '$class'})):getHeight(Target_N67200) end)(erlang:get({This, rawRectangle})))),
+            Point = (fun(Target_N67241) -> (erlang:get({Target_N67241, '$class'})):getPoint(Target_N67241) end)(erlang:get({This, rectangle})),
+            erlang:put({This, animationX}, (erlang:get({Point, '$class'})):getX(Point)),
+            erlang:put({This, animationY}, (erlang:get({Point, '$class'})):getY(Point))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "updateRectangle", E)
+            (fun(Target_N67363) -> (erlang:get({Target_N67363, '$class'})):put(Target_N67363, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "updateRectangle", E) end)(erlang:get({This, logUtil}))
         end.
 
 getCellPositionP(This) ->
-        get({This, cellPosition}).
+        erlang:get({This, cellPosition}).
 
 getRectangleP(This) ->
-        get({This, rectangle}).
+        erlang:get({This, rectangle}).
 
 getTouchButtonInput(This) ->
-        get({This, touchButtonInput}).
+        erlang:get({This, touchButtonInput}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
         StringUtil = 'StringUtil':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "TouchButton: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, get({This, rectangle}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " CellPosition: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, get({This, cellPosition}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " xBorder: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, xBorder})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " yBorder: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, yBorder})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "TouchButton: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, erlang:get({This, rectangle}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " CellPosition: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, erlang:get({This, cellPosition}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " xBorder: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, xBorder})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " yBorder: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({This, yBorder})),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

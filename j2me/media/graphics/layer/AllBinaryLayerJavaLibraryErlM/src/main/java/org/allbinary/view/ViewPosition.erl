@@ -23,7 +23,7 @@
     apply('ViewPositionBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, allbinaryLayer}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    erlang:put({This, allbinaryLayer}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     ok.
 
 
@@ -33,7 +33,7 @@ getInstanceD() ->
 new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, X, Y, Z),
     This.
 
@@ -42,23 +42,23 @@ new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         init_fields(This).
 
 getX(This) ->
-        (get({get({This, allbinaryLayer}), '$class'})):getXP(get({This, allbinaryLayer})).
+        (fun(Target_N65840) -> (erlang:get({Target_N65840, '$class'})):getXP(Target_N65840) end)(erlang:get({This, allbinaryLayer})).
 
 getY(This) ->
-        (get({get({This, allbinaryLayer}), '$class'})):getYP(get({This, allbinaryLayer})).
+        (fun(Target_N65900) -> (erlang:get({Target_N65900, '$class'})):getYP(Target_N65900) end)(erlang:get({This, allbinaryLayer})).
 
 getZ(This) ->
-        (get({get({This, allbinaryLayer}), '$class'})):getZP(get({This, allbinaryLayer})).
+        (fun(Target_N65960) -> (erlang:get({Target_N65960, '$class'})):getZP(Target_N65960) end)(erlang:get({This, allbinaryLayer})).
 
 getX2(This) ->
-        ((get({This, '$class'})):getX(This) + (get({get({This, allbinaryLayer}), '$class'})):getWidth(get({This, allbinaryLayer}))).
+        ((erlang:get({This, '$class'})):getX(This) + (fun(Target_N66035) -> (erlang:get({Target_N66035, '$class'})):getWidth(Target_N66035) end)(erlang:get({This, allbinaryLayer}))).
 
 getY2(This) ->
-        ((get({This, '$class'})):getY(This) + (get({get({This, allbinaryLayer}), '$class'})):getHeight(get({This, allbinaryLayer}))).
+        ((erlang:get({This, '$class'})):getY(This) + (fun(Target_N66111) -> (erlang:get({Target_N66111, '$class'})):getHeight(Target_N66111) end)(erlang:get({This, allbinaryLayer}))).
 
 getZ2(This) ->
-        trunc((((get({This, '$class'})):getZ(This) + (get({get({This, allbinaryLayer}), '$class'})):getDepth(get({This, allbinaryLayer}))))).
+        trunc((((erlang:get({This, '$class'})):getZ(This) + (fun(Target_N66193) -> (erlang:get({Target_N66193, '$class'})):getDepth(Target_N66193) end)(erlang:get({This, allbinaryLayer}))))).
 
 setAllbinaryLayer(This, AllbinaryLayer) ->
-        put({This, allbinaryLayer}, AllbinaryLayer).
+        erlang:put({This, allbinaryLayer}, AllbinaryLayer).
 

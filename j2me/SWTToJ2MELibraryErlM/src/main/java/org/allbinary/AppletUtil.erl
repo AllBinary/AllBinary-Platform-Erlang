@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, applet}, false),
+    erlang:put({?MODULE, applet}, false),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,8 +37,8 @@ new() ->
         ok.
 
 setApplet() ->
-        put(allbinary_java:static_key('AppletUtil', applet), true).
+        erlang:put(allbinary_java:static_key('AppletUtil', applet), true).
 
 isAppletLoader(AnyType) ->
-        get(allbinary_java:static_key('AppletUtil', applet)).
+        erlang:get(allbinary_java:static_key('AppletUtil', applet)).
 

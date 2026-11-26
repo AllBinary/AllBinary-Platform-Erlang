@@ -33,22 +33,22 @@ init_fields(This) ->
 new(NumberOfEnemiesLeft, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when is_integer(NumberOfEnemiesLeft), (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, NumberOfEnemiesLeft, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, NumberOfEnemiesLeft, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when is_integer(NumberOfEnemiesLeft), (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
         'SequenceAI':'$init'(This, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput),
         init_fields(This),
-        put({This, numberOfLayersLeft}, NumberOfEnemiesLeft).
+        erlang:put({This, numberOfLayersLeft}, NumberOfEnemiesLeft).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        case ((get({This, '$class'})):getIndex(This) =:= 0) of
+        case ((erlang:get({This, '$class'})):getIndex(This) =:= 0) of
             true ->
-            case ((get({AllBinaryLayerManager, '$class'})):getSize(AllBinaryLayerManager) < get({This, numberOfLayersLeft})) of
+            case ((erlang:get({AllBinaryLayerManager, '$class'})):getSize(AllBinaryLayerManager) < erlang:get({This, numberOfLayersLeft})) of
                 true ->
-                (get({This, '$class'})):setIndex(This, 1);
+                (erlang:get({This, '$class'})):setIndex(This, 1);
                 false -> ok
             end;
             false -> ok

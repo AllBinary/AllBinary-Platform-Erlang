@@ -29,7 +29,7 @@
 -allbinary_implements(['UserEmailEventListenerInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, userInterface, undefined),
     ok.
 
@@ -37,28 +37,28 @@ init_fields(This) ->
 new(UserInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UserInterface),
     This.
 
 '$init'(This, UserInterface) ->
     init_fields(This),
-        put({This, userInterface}, UserInterface).
+        erlang:put({This, userInterface}, UserInterface).
 
 % throws Exception
 onEmailSendFailure(This, EmailEvent) ->
-        To = (get({get({This, userInterface}), '$class'})):getSecondaryEmail(get({This, userInterface})),
-        Email = 'BasicEmail':new((get({EmailEvent, '$class'})):getEmailInfo(EmailEvent), To),
-        (fun(Target_N66245) -> (get({Target_N66245, '$class'})):offer(Target_N66245, (get({Email, '$class'})):getEmail(Email)) end)('EmailQueueFactory':getInstance()).
+        To = (fun(Target_N66133) -> (erlang:get({Target_N66133, '$class'})):getSecondaryEmail(Target_N66133) end)(erlang:get({This, userInterface})),
+        Email = 'BasicEmail':new((erlang:get({EmailEvent, '$class'})):getEmailInfo(EmailEvent), To),
+        (fun(Target_N66245) -> (erlang:get({Target_N66245, '$class'})):offer(Target_N66245, (erlang:get({Email, '$class'})):getEmail(Email)) end)('EmailQueueFactory':getInstance()).
 
 % throws Exception
 onEmailSendRequest(This, EmailEvent) ->
-        case (fun(Target_N66364) -> (get({Target_N66364, '$class'})):contains(Target_N66364, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66364) -> (erlang:get({Target_N66364, '$class'})):contains(Target_N66364, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Add Email To Que For Sending: ", (get({EmailEvent, '$class'})):toString(EmailEvent)]), This, "onEmailSendRequest");
+            (fun(Target_N66423) -> (erlang:get({Target_N66423, '$class'})):putF(Target_N66423, allbinary_java:string_concat(["Add Email To Que For Sending: ", (erlang:get({EmailEvent, '$class'})):toString(EmailEvent)]), This, "onEmailSendRequest") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        To = (get({get({This, userInterface}), '$class'})):getMainEmail(get({This, userInterface})),
-        Email = 'BasicEmail':new((get({EmailEvent, '$class'})):getEmailInfo(EmailEvent), To),
-        (fun(Target_N66596) -> (get({Target_N66596, '$class'})):offer(Target_N66596, (get({Email, '$class'})):getEmail(Email)) end)('EmailQueueFactory':getInstance()).
+        To = (fun(Target_N66492) -> (erlang:get({Target_N66492, '$class'})):getMainEmail(Target_N66492) end)(erlang:get({This, userInterface})),
+        Email = 'BasicEmail':new((erlang:get({EmailEvent, '$class'})):getEmailInfo(EmailEvent), To),
+        (fun(Target_N66596) -> (erlang:get({Target_N66596, '$class'})):offer(Target_N66596, (erlang:get({Email, '$class'})):getEmail(Email)) end)('EmailQueueFactory':getInstance()).
 

@@ -35,13 +35,13 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, 'COPYRIGHT'}, "AllBinary Copyright (c) 2011"),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
-    put({This, color}, (get({get({This, basicColor}), '$class'})):intValue(get({This, basicColor}))),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, 'COPYRIGHT'}, "AllBinary Copyright (c) 2011"),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
+    erlang:put({This, color}, (fun(Target_N66246) -> (erlang:get({Target_N66246, '$class'})):intValue(Target_N66246) end)(erlang:get({This, basicColor}))),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     allbinary_java:init_field(This, 'COPYRIGHT_Y', 0),
     allbinary_java:init_field(This, beginWidth, 0),
     ok.
@@ -53,7 +53,7 @@ getInstance() ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -63,22 +63,22 @@ new() ->
         ok.
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, 'COPYRIGHT_Y'}, (2 * (get({Font, '$class'})):getHeight(Font))),
-        put({This, beginWidth}, (((get({Font, '$class'})):stringWidth(Font, get({This, 'COPYRIGHT'})) bsr 1))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, 'COPYRIGHT_Y'}, (2 * (erlang:get({Font, '$class'})):getHeight(Font))),
+        erlang:put({This, beginWidth}, (((erlang:get({Font, '$class'})):stringWidth(Font, erlang:get({This, 'COPYRIGHT'})) bsr 1))),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor),
-        put({This, color}, (get({BasicColor, '$class'})):intValue(BasicColor)).
+        erlang:put({This, basicColor}, BasicColor),
+        erlang:put({This, color}, (erlang:get({BasicColor, '$class'})):intValue(BasicColor)).
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({Graphics, '$class'})):setColor(Graphics, get({This, color})),
-        HalfWidth = (get({get({This, displayInfo}), '$class'})):getLastHalfWidth(get({This, displayInfo})),
-        Height = (get({get({This, displayInfo}), '$class'})):getLastHeight(get({This, displayInfo})),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'COPYRIGHT'}), (HalfWidth - get({This, beginWidth})), (Height - get({This, 'COPYRIGHT_Y'})), get({This, anchor})).
+        (fun(Target_N66821) -> (erlang:get({Target_N66821, '$class'})):process(Target_N66821, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, color})),
+        HalfWidth = (fun(Target_N66908) -> (erlang:get({Target_N66908, '$class'})):getLastHalfWidth(Target_N66908) end)(erlang:get({This, displayInfo})),
+        Height = (fun(Target_N66957) -> (erlang:get({Target_N66957, '$class'})):getLastHeight(Target_N66957) end)(erlang:get({This, displayInfo})),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'COPYRIGHT'}), (HalfWidth - erlang:get({This, beginWidth})), (Height - erlang:get({This, 'COPYRIGHT_Y'})), erlang:get({This, anchor})).
 

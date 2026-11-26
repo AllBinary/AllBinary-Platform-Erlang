@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,37 +43,37 @@ new() ->
 
 % throws Exception
 createTextNode(Document, Name, Text) when (is_list(Name) orelse Name =:= undefined), (is_list(Text) orelse Text =:= undefined) ->
-        NewValueNode = (get({Document, '$class'})):createElement(Document, Name),
-        NewValueTextNode = (get({Document, '$class'})):createTextNode(Document, Text),
-        (get({NewValueNode, '$class'})):appendChild(NewValueNode, NewValueTextNode),
+        NewValueNode = (erlang:get({Document, '$class'})):createElement(Document, Name),
+        NewValueTextNode = (erlang:get({Document, '$class'})):createTextNode(Document, Text),
+        (erlang:get({NewValueNode, '$class'})):appendChild(NewValueNode, NewValueTextNode),
         NewValueNode.
 
 % throws Exception
 createValueNode(Document, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('DomData', 'VALUE')), Text).
+        'ModDomHelper':createTextNode(Document, erlang:get(allbinary_java:static_key('DomData', 'VALUE')), Text).
 
 % throws Exception
 createNameNode(Document, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('DomData', 'NAME')), Text).
+        'ModDomHelper':createTextNode(Document, erlang:get(allbinary_java:static_key('DomData', 'NAME')), Text).
 
 % throws Exception
 createIndexNode(Document, Index) when is_integer(Index) ->
-        'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('DomData', 'INDEX')), (get({Index, '$class'})):toString(Index)).
+        'ModDomHelper':createTextNode(Document, erlang:get(allbinary_java:static_key('DomData', 'INDEX')), (erlang:get({Index, '$class'})):toString(Index)).
 
 % throws Exception
 createNameValueNodes(Document, ElementName, NameText, ValueText) when (is_list(ElementName) orelse ElementName =:= undefined), (is_list(NameText) orelse NameText =:= undefined), (is_list(ValueText) orelse ValueText =:= undefined) ->
-        NewNode = (get({Document, '$class'})):createElement(Document, ElementName),
-        (get({NewNode, '$class'})):appendChild(NewNode, 'ModDomHelper':createNameNode(Document, NameText)),
-        (get({NewNode, '$class'})):appendChild(NewNode, 'ModDomHelper':createValueNode(Document, ValueText)),
+        NewNode = (erlang:get({Document, '$class'})):createElement(Document, ElementName),
+        (erlang:get({NewNode, '$class'})):appendChild(NewNode, 'ModDomHelper':createNameNode(Document, NameText)),
+        (erlang:get({NewNode, '$class'})):appendChild(NewNode, 'ModDomHelper':createValueNode(Document, ValueText)),
         NewNode;
 % throws Exception
 createNameValueNodes(Document, RootNodeName, DuplicateNodeName, ValueVector) when (is_list(RootNodeName) orelse RootNodeName =:= undefined), (is_list(DuplicateNodeName) orelse DuplicateNodeName =:= undefined) ->
         StringUtil = 'StringUtil':getInstance(),
-        Node = (get({Document, '$class'})):createElement(Document, RootNodeName),
-        Size = (get({ValueVector, '$class'})):size(ValueVector),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, RootNodeName),
+        Size = (erlang:get({ValueVector, '$class'})):size(ValueVector),
         lists:foreach(fun(I) ->
-            Value = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({ValueVector, '$class'})):get(ValueVector, I)),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, DuplicateNodeName, Value))
+            Value = (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({ValueVector, '$class'})):get(ValueVector, I)),
+            (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, DuplicateNodeName, Value))
         end, lists:seq(0, Size - 1)),
         Node.
 
@@ -83,33 +83,33 @@ createNameValueNodes(Document, ElementNameAndNameText, ValueText) when (is_list(
         NewNode;
 % throws Exception
 createNameValueNodes(Document, RootNode, HashMap) when (is_list(RootNode) orelse RootNode =:= undefined) ->
-        Node = (get({Document, '$class'})):createElement(Document, RootNode),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, RootNode),
         'ModDomHelper':createNameValueNodes(Document, Node, HashMap);
 % throws Exception
 createNameValueNodes(Document, Node, HashMap) ->
         StringUtil = 'StringUtil':getInstance(),
-        KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        KeyArray = (get({KeySet, '$class'})):toArray(KeySet),
+        KeySet = (erlang:get({HashMap, '$class'})):keySet(HashMap),
+        KeyArray = (erlang:get({KeySet, '$class'})):toArray(KeySet),
         Size = array:size(KeyArray),
         lists:foreach(fun(I) ->
             ObjectKey = array:get(I, KeyArray),
             Name = ObjectKey,
-            AnyType = (get({HashMap, '$class'})):get(HashMap, ObjectKey),
+            AnyType = (erlang:get({HashMap, '$class'})):get(HashMap, ObjectKey),
             case (AnyType =:= undefined) of
                 true ->
-                put({local, value}, get({StringUtil, 'EMPTY_STRING'})),
-                (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})));
+                erlang:put({local, ?MODULE, 'N67460', value}, erlang:get({StringUtil, 'EMPTY_STRING'})),
+                (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, erlang:get({local, ?MODULE, 'N67460', value})));
                 false ->
                 case allbinary_java:instance_of(AnyType, 'String') of
                 true ->
-                put({local, value}, (get({StringUtil, '$class'})):getNonNull(StringUtil, AnyType)),
-                (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})));
+                erlang:put({local, ?MODULE, 'N67460', value}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, AnyType)),
+                (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, erlang:get({local, ?MODULE, 'N67460', value})));
                 false ->
                 case allbinary_java:instance_of(AnyType, 'HashMap') of
                 true ->
-                (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, HashMap));
+                (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, HashMap));
                 false ->
-                erlang:error({'Exception', allbinary_java:string_concat(["HashMap value is the wrong instance and is: ", 'ClassUtil':viewAll(AnyType, get({'CommonSeps':getInstance(), 'NEW_LINE'}))])})
+                erlang:error({'Exception', allbinary_java:string_concat(["HashMap value is the wrong instance and is: ", 'ClassUtil':viewAll(AnyType, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'}))])})
             end
             end
             end
@@ -119,16 +119,16 @@ createNameValueNodes(Document, Node, HashMap) ->
 % throws Exception
 createNameValueIndexNodes(Document, ElementNameAndNameText, Index, ValueText) when (is_list(ElementNameAndNameText) orelse ElementNameAndNameText =:= undefined), is_integer(Index), (is_list(ValueText) orelse ValueText =:= undefined) ->
         NewNode = 'ModDomHelper':createNameValueNodes(Document, ElementNameAndNameText, ValueText),
-        (get({NewNode, '$class'})):appendChild(NewNode, 'ModDomHelper':createIndexNode(Document, Index)),
+        (erlang:get({NewNode, '$class'})):appendChild(NewNode, 'ModDomHelper':createIndexNode(Document, Index)),
         NewNode;
 % throws Exception
 createNameValueIndexNodes(Document, RootNodeName, DuplicateNodeName, ValueVector) when (is_list(RootNodeName) orelse RootNodeName =:= undefined), (is_list(DuplicateNodeName) orelse DuplicateNodeName =:= undefined) ->
         StringUtil = 'StringUtil':getInstance(),
-        Node = (get({Document, '$class'})):createElement(Document, RootNodeName),
-        Size = (get({ValueVector, '$class'})):size(ValueVector),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, RootNodeName),
+        Size = (erlang:get({ValueVector, '$class'})):size(ValueVector),
         lists:foreach(fun(Index) ->
-            Value = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({ValueVector, '$class'})):get(ValueVector, Index)),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueIndexNodes(Document, DuplicateNodeName, Index, Value))
+            Value = (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({ValueVector, '$class'})):get(ValueVector, Index)),
+            (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueIndexNodes(Document, DuplicateNodeName, Index, Value))
         end, lists:seq(0, Size - 1)),
         Node.
 
@@ -138,19 +138,19 @@ createNameValueIndexNodes(Document, RootNodeName, DuplicateNodeName, ValueVector
 
 % throws Exception
 createNodeWithValueNodes(Document, RootNode, HashMap) when (is_list(RootNode) orelse RootNode =:= undefined) ->
-        Node = (get({Document, '$class'})):createElement(Document, RootNode),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, RootNode),
         'ModDomHelper':createNodeWithValueNodes(Document, Node, HashMap);
 % throws Exception
 createNodeWithValueNodes(Document, Node, HashMap) ->
         StringUtil = 'StringUtil':getInstance(),
-        KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        KeyArray = (get({KeySet, '$class'})):toArray(KeySet),
+        KeySet = (erlang:get({HashMap, '$class'})):keySet(HashMap),
+        KeyArray = (erlang:get({KeySet, '$class'})):toArray(KeySet),
         Size = array:size(KeyArray),
         lists:foreach(fun(I) ->
             Name = array:get(I, KeyArray),
-            AnyType = (get({HashMap, '$class'})):get(HashMap, Name),
-            Value = (get({StringUtil, '$class'})):getNonNull(StringUtil, AnyType),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createTextNode(Document, Name, Value))
+            AnyType = (erlang:get({HashMap, '$class'})):get(HashMap, Name),
+            Value = (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, AnyType),
+            (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createTextNode(Document, Name, Value))
         end, lists:seq(0, Size - 1)),
         Node.
 

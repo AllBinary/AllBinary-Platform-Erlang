@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'DisposalUtil':new()),
+    erlang:put({?MODULE, instance}, 'DisposalUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,12 +37,12 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DisposalUtil', instance)).
+        erlang:get(allbinary_java:static_key('DisposalUtil', instance)).
 
 dispose(This, Resource) ->
-        case (not (get({Resource, '$class'})):isDisposed(Resource)) of
+        case (not (erlang:get({Resource, '$class'})):isDisposed(Resource)) of
             true ->
-            (get({Resource, '$class'})):dispose(Resource);
+            (erlang:get({Resource, '$class'})):dispose(Resource);
             false -> ok
         end.
 

@@ -31,25 +31,25 @@ init_fields(This) ->
 new(HashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap),
     This.
 
 '$init'(This, HashMap) ->
     init_fields(This),
-        put({This, hashMap}, HashMap).
+        erlang:put({This, hashMap}, HashMap).
 
 getComponent(This) ->
         undefined.
 
 getName(This) ->
-        (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), get({'AdvertisementCampaignData':getInstance(), 'NAME'})).
+        (fun(Target_N65864) -> (erlang:get({Target_N65864, '$class'})):get(Target_N65864, erlang:get({'AdvertisementCampaignData':getInstance(), 'NAME'})) end)(erlang:get({This, hashMap})).
 
 setComponentName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), get(allbinary_java:static_key('DynamicObjectData', 'NAME')), Name).
+        (fun(Target_N65953) -> (erlang:get({Target_N65953, '$class'})):put(Target_N65953, erlang:get(allbinary_java:static_key('DynamicObjectData', 'NAME')), Name) end)(erlang:get({This, hashMap})).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), get({'AdvertisementCampaignData':getInstance(), 'NAME'}), Name).
+        (fun(Target_N66048) -> (erlang:get({Target_N66048, '$class'})):put(Target_N66048, erlang:get({'AdvertisementCampaignData':getInstance(), 'NAME'}), Name) end)(erlang:get({This, hashMap})).
 
 search(This, AdvertisementSearchInterface) ->
         undefined.

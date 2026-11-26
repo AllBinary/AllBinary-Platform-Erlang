@@ -27,30 +27,30 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, imageColorRangeResults}, 'ImageColorRangeResults':new()),
-        put({This, imageColorResults}, 'ImageColorResults':new()).
+        erlang:put({This, imageColorRangeResults}, 'ImageColorRangeResults':new()),
+        erlang:put({This, imageColorResults}, 'ImageColorResults':new()).
 
 getImageColorRangeResults(This) ->
-        get({This, imageColorRangeResults}).
+        erlang:get({This, imageColorRangeResults}).
 
 setImageColorRangeResults(This, ImageColorRangeResults) ->
-        put({This, imageColorRangeResults}, ImageColorRangeResults).
+        erlang:put({This, imageColorRangeResults}, ImageColorRangeResults).
 
 getAverageAmbientLevel(This) ->
-        get({This, averageAmbientLevel}).
+        erlang:get({This, averageAmbientLevel}).
 
 setAverageAmbientLevel(This, AverageAmbientLevel) when is_number(AverageAmbientLevel) ->
-        put({This, averageAmbientLevel}, AverageAmbientLevel).
+        erlang:put({This, averageAmbientLevel}, AverageAmbientLevel).
 
 getImageColorResults(This) ->
-        get({This, imageColorResults}).
+        erlang:get({This, imageColorResults}).
 
 setImageColorResults(This, ImageColorResults) ->
-        put({This, imageColorResults}, ImageColorResults).
+        erlang:put({This, imageColorResults}, ImageColorResults).
 

@@ -22,7 +22,7 @@
     apply('KeyValuePersistance', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'GAME_PERSISTANCE'}, 'GameConfigurationPersistanceSingleton':new()),
+    erlang:put({?MODULE, 'GAME_PERSISTANCE'}, 'GameConfigurationPersistanceSingleton':new()),
     ok.
 
 init_fields(This) ->
@@ -30,16 +30,16 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GameConfigurationPersistanceSingleton', 'GAME_PERSISTANCE')).
+        erlang:get(allbinary_java:static_key('GameConfigurationPersistanceSingleton', 'GAME_PERSISTANCE')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'KeyValuePersistance':'$init'(This, get({'GamePersistanceStrings':getInstance(), 'SAVED_GAME_CONFIGURATION_RECORD_ID'})),
+        'KeyValuePersistance':'$init'(This, erlang:get({'GamePersistanceStrings':getInstance(), 'SAVED_GAME_CONFIGURATION_RECORD_ID'})),
         init_fields(This).
 

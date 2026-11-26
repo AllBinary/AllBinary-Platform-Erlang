@@ -32,17 +32,17 @@ init_fields(This) ->
 new(ResourcePerMapCellType) when (is_tuple(ResourcePerMapCellType) orelse ResourcePerMapCellType =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ResourcePerMapCellType),
     This.
 
 '$init'(This, ResourcePerMapCellType) when (is_tuple(ResourcePerMapCellType) orelse ResourcePerMapCellType =:= undefined) ->
     init_fields(This),
-        put({This, resourcePerMapCellType}, ResourcePerMapCellType).
+        erlang:put({This, resourcePerMapCellType}, ResourcePerMapCellType).
 
 % throws Exception
 getInstance(This, GeographicMapInterface, I_column, I_row, Columns, Rows, Width, Height) when is_integer(I_column), is_integer(I_row), is_integer(Columns), is_integer(Rows), is_integer(Width), is_integer(Height) ->
-        TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        Resources = (array:get((get({TiledLayer, '$class'})):getCell(TiledLayer, I_column, I_row), get({This, resourcePerMapCellType})) + (fun(Target_N66010) -> (get({Target_N66010, '$class'})):getAbsoluteNextInt(Target_N66010, 1000) end)('MyRandomFactory':getInstance())),
+        TiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        Resources = (array:get((erlang:get({TiledLayer, '$class'})):getCell(TiledLayer, I_column, I_row), erlang:get({This, resourcePerMapCellType})) + (fun(Target_N66010) -> (erlang:get({Target_N66010, '$class'})):getAbsoluteNextInt(Target_N66010, 1000) end)('MyRandomFactory':getInstance())),
         'GeologicalGeographicMapCellPosition':new(I_column, I_row, Columns, Rows, Width, Height, 'GeologicalResource':new(Resources)).
 

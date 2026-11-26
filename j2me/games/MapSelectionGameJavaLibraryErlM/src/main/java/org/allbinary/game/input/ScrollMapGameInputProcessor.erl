@@ -29,12 +29,12 @@ init_fields(This) ->
 new(ScrollMapPlayerGameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ScrollMapPlayerGameInput),
     This.
 
 '$init'(This, ScrollMapPlayerGameInput) ->
     'GameInputProcessor':'$init'(This),
     init_fields(This),
-        put({This, scrollMapPlayerGameInput}, ScrollMapPlayerGameInput).
+        erlang:put({This, scrollMapPlayerGameInput}, ScrollMapPlayerGameInput).
 

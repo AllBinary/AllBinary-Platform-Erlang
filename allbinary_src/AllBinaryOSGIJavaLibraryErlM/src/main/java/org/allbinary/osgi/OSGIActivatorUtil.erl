@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,14 +40,14 @@ new() ->
 
 % throws Exception
 registerAsService(BundleContext, AnyType, ServiceName) when (is_list(ServiceName) orelse ServiceName =:= undefined) ->
-        'OSGIActivatorUtil':registerAsService(BundleContext, AnyType, ServiceName, (fun(Target_N65798) -> (get({Target_N65798, '$class'})):createHashtable(Target_N65798) end)('StdUtil':getInstance())).
+        'OSGIActivatorUtil':registerAsService(BundleContext, AnyType, ServiceName, (fun(Target_N65798) -> (erlang:get({Target_N65798, '$class'})):createHashtable(Target_N65798) end)('StdUtil':getInstance())).
 
 % throws Exception
 registerAsService(BundleContext, AnyType, ServiceName, Properties) when (is_list(ServiceName) orelse ServiceName =:= undefined) ->
-        ServiceRegistration = (get({BundleContext, '$class'})):registerService(BundleContext, ServiceName, AnyType, Properties),
-        put({local, serviceReference}, (get({ServiceRegistration, '$class'})):getReference(ServiceRegistration)),
-        put({local, serviceReference}, (get({BundleContext, '$class'})):getServiceReference(BundleContext, ServiceName)),
-        case (get({local, serviceReference}) =:= get({'NullServiceReferenceFactory':getInstance(), 'NULL_SERVICE_REFERENCE'})) of
+        ServiceRegistration = (erlang:get({BundleContext, '$class'})):registerService(BundleContext, ServiceName, AnyType, Properties),
+        erlang:put({local, ?MODULE, 'N65932', serviceReference}, (erlang:get({ServiceRegistration, '$class'})):getReference(ServiceRegistration)),
+        erlang:put({local, ?MODULE, 'N65932', serviceReference}, (erlang:get({BundleContext, '$class'})):getServiceReference(BundleContext, ServiceName)),
+        case (erlang:get({local, ?MODULE, 'N65932', serviceReference}) =:= erlang:get({'NullServiceReferenceFactory':getInstance(), 'NULL_SERVICE_REFERENCE'})) of
             true ->
             erlang:error({'Exception', "No Such Service Reference"});
             false -> ok

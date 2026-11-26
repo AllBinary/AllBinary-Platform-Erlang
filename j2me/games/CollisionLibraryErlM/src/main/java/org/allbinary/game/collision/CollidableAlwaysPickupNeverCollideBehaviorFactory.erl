@@ -22,17 +22,17 @@
     apply('CollidableBaseBehaviorFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'CollidableAlwaysPickupNeverCollideBehaviorFactory':new()),
+    erlang:put({?MODULE, instanceC}, 'CollidableAlwaysPickupNeverCollideBehaviorFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, instance}, 'CollidableAlwaysPickupNeverCollideBehavior':new()),
+    erlang:put({This, instance}, 'CollidableAlwaysPickupNeverCollideBehavior':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,8 +42,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CollidableAlwaysPickupNeverCollideBehaviorFactory', instanceC)).
+        erlang:get(allbinary_java:static_key('CollidableAlwaysPickupNeverCollideBehaviorFactory', instanceC)).
 
 createBehavior(This) ->
-        get({This, instance}).
+        erlang:get({This, instance}).
 

@@ -23,7 +23,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageRotationUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageRotationUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -31,12 +31,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageRotationUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageRotationUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,24 +47,24 @@ new() ->
 % throws Exception
 createRotatedImage(This, OriginalImage, RotationInDegrees) when is_integer(RotationInDegrees) ->
         try
-        Image = (fun(Target_N65860) -> (get({Target_N65860, '$class'})):getInstance(Target_N65860, (get({OriginalImage, '$class'})):getWidth(OriginalImage), (get({OriginalImage, '$class'})):getHeight(OriginalImage)) end)('ImageCreationUtil':getInstance()),
-        case (get({Image, '$class'})):isMutable(Image) of
+        Image = (fun(Target_N65860) -> (erlang:get({Target_N65860, '$class'})):getInstance(Target_N65860, (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage), (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage)) end)('ImageCreationUtil':getInstance()),
+        case (erlang:get({Image, '$class'})):isMutable(Image) of
             true ->
-            put({local, originalPlayNImage}, undefined),
-            case (get({OriginalImage, '$class'})):isMutable(OriginalImage) of
+            erlang:put({local, ?MODULE, 'N65834', originalPlayNImage}, undefined),
+            case (erlang:get({OriginalImage, '$class'})):isMutable(OriginalImage) of
                 true ->
-                put({local, originalHTMLImage}, OriginalImage),
-                put({local, originalPlayNImage}, (get({get({local, originalHTMLImage}), '$class'})):getImage(get({local, originalHTMLImage})));
+                erlang:put({local, ?MODULE, 'N65834', originalHTMLImage}, OriginalImage),
+                erlang:put({local, ?MODULE, 'N65834', originalPlayNImage}, (fun(Target_N66265) -> (erlang:get({Target_N66265, '$class'})):getImage(Target_N66265) end)(erlang:get({local, ?MODULE, 'N65834', originalHTMLImage})));
                 false ->
-                put({local, originalHTMLImage}, OriginalImage),
-                put({local, originalPlayNImage}, (get({get({local, originalHTMLImage}), '$class'})):getImage(get({local, originalHTMLImage})))
+                erlang:put({local, ?MODULE, 'N65834', originalHTMLImage}, OriginalImage),
+                erlang:put({local, ?MODULE, 'N65834', originalPlayNImage}, (fun(Target_N66139) -> (erlang:get({Target_N66139, '$class'})):getImage(Target_N66139) end)(erlang:get({local, ?MODULE, 'N65834', originalHTMLImage})))
             end,
             HtmlImage = Image,
-            CanvasImage = (get({HtmlImage, '$class'})):getImage(HtmlImage),
-            CanvasSurface = (get({HtmlImage, '$class'})):getCanvasSurface(HtmlImage, CanvasImage),
-            (get({CanvasSurface, '$class'})):translate(CanvasSurface, ((get({get({local, originalPlayNImage}), '$class'})):width(get({local, originalPlayNImage})) / 2), ((get({get({local, originalPlayNImage}), '$class'})):height(get({local, originalPlayNImage})) / 2)),
-            (get({CanvasSurface, '$class'})):rotate(CanvasSurface, float(((RotationInDegrees) * math:pi() / 180))),
-            (get({CanvasSurface, '$class'})):drawImage(CanvasSurface, get({local, originalPlayNImage}), ((-(get({get({local, originalPlayNImage}), '$class'})):width(get({local, originalPlayNImage}))) / 2), ((-(get({get({local, originalPlayNImage}), '$class'})):height(get({local, originalPlayNImage}))) / 2)),
+            CanvasImage = (erlang:get({HtmlImage, '$class'})):getImage(HtmlImage),
+            CanvasSurface = (erlang:get({HtmlImage, '$class'})):getCanvasSurface(HtmlImage, CanvasImage),
+            (erlang:get({CanvasSurface, '$class'})):translate(CanvasSurface, allbinary_java:divide((fun(Target_N66512) -> (erlang:get({Target_N66512, '$class'})):width(Target_N66512) end)(erlang:get({local, ?MODULE, 'N65834', originalPlayNImage})), 2), allbinary_java:divide((fun(Target_N66537) -> (erlang:get({Target_N66537, '$class'})):height(Target_N66537) end)(erlang:get({local, ?MODULE, 'N65834', originalPlayNImage})), 2)),
+            (erlang:get({CanvasSurface, '$class'})):rotate(CanvasSurface, float(((RotationInDegrees) * math:pi() / 180))),
+            (erlang:get({CanvasSurface, '$class'})):drawImage(CanvasSurface, erlang:get({local, ?MODULE, 'N65834', originalPlayNImage}), allbinary_java:divide((-(fun(Target_N66655) -> (erlang:get({Target_N66655, '$class'})):width(Target_N66655) end)(erlang:get({local, ?MODULE, 'N65834', originalPlayNImage}))), 2), allbinary_java:divide((-(fun(Target_N66685) -> (erlang:get({Target_N66685, '$class'})):height(Target_N66685) end)(erlang:get({local, ?MODULE, 'N65834', originalPlayNImage}))), 2)),
             throw({'$return', Image});
             false ->
             erlang:error({'Exception', "Not Mutable"})

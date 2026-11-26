@@ -21,18 +21,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'RandomRotationFactory':new()),
+    erlang:put({?MODULE, instance}, 'RandomRotationFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
-    put({This, angleFactory}, 'AngleFactory':getInstance()),
+    erlang:put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
+    erlang:put({This, angleFactory}, 'AngleFactory':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,15 +41,15 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RandomRotationFactory', instance)).
+        erlang:get(allbinary_java:static_key('RandomRotationFactory', instance)).
 
 % throws Exception
 getInstanceList(This, Vector, HowMuch) when is_integer(HowMuch) ->
         GraphicsPipe = 'BasicGraphicsPipeline':new(Vector),
-        (get({GraphicsPipe, '$class'})):createMatrix(GraphicsPipe),
-        (get({GraphicsPipe, '$class'})):rotateToAngle(GraphicsPipe, (get({get({This, angleFactory}), '$class'})):getAt(get({This, angleFactory}), (get({This, '$class'})):getNextRandomAngle(This, HowMuch))),
-        (get({GraphicsPipe, '$class'})):getMatrix(GraphicsPipe).
+        (erlang:get({GraphicsPipe, '$class'})):createMatrix(GraphicsPipe),
+        (erlang:get({GraphicsPipe, '$class'})):rotateToAngle(GraphicsPipe, (fun(Target_N65972) -> (erlang:get({Target_N65972, '$class'})):getAt(Target_N65972, (erlang:get({This, '$class'})):getNextRandomAngle(This, HowMuch)) end)(erlang:get({This, angleFactory}))),
+        (erlang:get({GraphicsPipe, '$class'})):getMatrix(GraphicsPipe).
 
 getNextRandomAngle(This, HowMuch) when is_integer(HowMuch) ->
-        (get({get({This, myRandomFactory}), '$class'})):getNextInt(get({This, myRandomFactory}), (HowMuch * 10)).
+        (fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):getNextInt(Target_N66116, (HowMuch * 10)) end)(erlang:get({This, myRandomFactory})).
 

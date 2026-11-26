@@ -20,7 +20,7 @@
 -allbinary_implements(['EventListenerInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_EVENT_LISTENER'}, 'NullEventListener':new()),
+    erlang:put({?MODULE, 'NULL_EVENT_LISTENER'}, 'NullEventListener':new()),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

@@ -23,14 +23,14 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
     ok.
 
 
 new(AnyType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
     This.
 
@@ -39,8 +39,8 @@ new(AnyType) ->
         init_fields(This).
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor).
+        erlang:put({This, basicColor}, BasicColor).
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 

@@ -28,51 +28,51 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'NotificationUtil':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'NotificationUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, notificationManager}, (fun(Target_N65936) -> (get({Target_N65936, '$class'})):getSystemService(Target_N65936, get(allbinary_java:static_key('Context', 'NOTIFICATION_SERVICE'))) end)((fun(Target_N65943) -> (get({Target_N65943, '$class'})):getContext(Target_N65943) end)('ResourceUtil':getInstance()))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, notificationManager}, (fun(Target_N65936) -> (erlang:get({Target_N65936, '$class'})):getSystemService(Target_N65936, erlang:get(allbinary_java:static_key('Context', 'NOTIFICATION_SERVICE'))) end)((fun(Target_N65943) -> (erlang:get({Target_N65943, '$class'})):getContext(Target_N65943) end)('ResourceUtil':getInstance()))),
     allbinary_java:init_field(This, notificationBuilder, undefined),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NotificationUtil', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('NotificationUtil', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        SDK_VERSION = (fun(Target_N66125) -> (get({Target_N66125, '$class'})):getVersion(Target_N66125) end)('AndroidInfoFactory':getInstance()),
+        SDK_VERSION = (fun(Target_N66125) -> (erlang:get({Target_N66125, '$class'})):getVersion(Target_N66125) end)('AndroidInfoFactory':getInstance()),
         case (SDK_VERSION > 22) of
             true ->
-            put({This, notificationBuilder}, 'NotificationBuilderAPI23':new());
+            erlang:put({This, notificationBuilder}, 'NotificationBuilderAPI23':new());
             false ->
-            put({This, notificationBuilder}, get(allbinary_java:static_key('NotificationBuilder', 'NULL_NOTIFICATION_BUILDER')))
+            erlang:put({This, notificationBuilder}, erlang:get(allbinary_java:static_key('NotificationBuilder', 'NULL_NOTIFICATION_BUILDER')))
         end.
 
 notify(This, Command, Resource, Message) when (is_list(Resource) orelse Resource =:= undefined), (is_list(Message) orelse Message =:= undefined) ->
         try
-        Context = (fun(Target_N66304) -> (get({Target_N66304, '$class'})):getContext(Target_N66304) end)('ResourceUtil':getInstance()),
-        Intent = (fun(Target_N66362) -> (get({Target_N66362, '$class'})):getIntent(Target_N66362, Command) end)('CommandUriAction':getInstance()),
-        Integer = (fun(Target_N66431) -> (get({Target_N66431, '$class'})):getResourceId(Target_N66431, Resource) end)('ResourceUtil':getInstance()),
+        Context = (fun(Target_N66304) -> (erlang:get({Target_N66304, '$class'})):getContext(Target_N66304) end)('ResourceUtil':getInstance()),
+        Intent = (fun(Target_N66362) -> (erlang:get({Target_N66362, '$class'})):getIntent(Target_N66362, Command) end)('CommandUriAction':getInstance()),
+        Integer = (fun(Target_N66431) -> (erlang:get({Target_N66431, '$class'})):getResourceId(Target_N66431, Resource) end)('ResourceUtil':getInstance()),
         FLAG_IMMUTABLE = (1 bsl 26),
-        SDK_VERSION = (fun(Target_N66547) -> (get({Target_N66547, '$class'})):getVersion(Target_N66547) end)('AndroidInfoFactory':getInstance()),
+        SDK_VERSION = (fun(Target_N66547) -> (erlang:get({Target_N66547, '$class'})):getVersion(Target_N66547) end)('AndroidInfoFactory':getInstance()),
         PendingIntent = 'PendingIntent':getActivity(Context, 0, Intent, case (SDK_VERSION > 22) of true -> FLAG_IMMUTABLE; false -> 0 end),
-        case (get({This, notificationBuilder}) =:= undefined) of
+        case (erlang:get({This, notificationBuilder}) =:= undefined) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'NOT_IMPLEMENTED'})),
+            (fun(Target_N66769) -> (erlang:get({Target_N66769, '$class'})):putF(Target_N66769, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'NOT_IMPLEMENTED'})) end)(erlang:get({This, logUtil})),
             throw({'$return', ok});
             false -> ok
         end,
-        (get({get({This, notificationBuilder}), '$class'})):build(get({This, notificationBuilder}), Context, Command, Message, Integer, PendingIntent)
+        (fun(Target_N66836) -> (erlang:get({Target_N66836, '$class'})):build(Target_N66836, Context, Command, Message, Integer, PendingIntent) end)(erlang:get({This, notificationBuilder}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

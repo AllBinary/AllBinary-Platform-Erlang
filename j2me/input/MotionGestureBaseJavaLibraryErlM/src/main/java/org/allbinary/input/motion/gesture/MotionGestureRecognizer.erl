@@ -32,12 +32,12 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, j2seMath}, 'J2SEMath':getInstance()),
-    put({This, origin}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
-    put({This, previous}, get({This, origin})),
-    put({This, intermediate}, get({This, origin})),
-    put({This, line}, 'Line':new(get({This, origin}), get({This, origin}))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, j2seMath}, 'J2SEMath':getInstance()),
+    erlang:put({This, origin}, erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
+    erlang:put({This, previous}, erlang:get({This, origin})),
+    erlang:put({This, intermediate}, erlang:get({This, origin})),
+    erlang:put({This, line}, 'Line':new(erlang:get({This, origin}), erlang:get({This, origin}))),
     allbinary_java:init_field(This, motionGesturesHandler, undefined),
     allbinary_java:init_field(This, movedMotionGesturesHandler, undefined),
     allbinary_java:init_field(This, scrolledMotionGesturesHandler, undefined),
@@ -48,151 +48,151 @@ init_fields(This) ->
 new(Id) when is_integer(Id) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Id),
     This.
 
 '$init'(This, Id) when is_integer(Id) ->
     init_fields(This),
-        put({This, motionEventCircularPool}, 'MotionEventCircularPool':createPool(Id)),
-        put({local, motionGesturesHandler}, 'BasicEventHandler':new()),
-        put({local, movedMotionGesturesHandler}, get({local, motionGesturesHandler})),
-        put({local, scrolledMotionGesturesHandler}, get({local, motionGesturesHandler})),
+        erlang:put({This, motionEventCircularPool}, 'MotionEventCircularPool':createPool(Id)),
+        erlang:put({local, ?MODULE, 'N66528', motionGesturesHandler}, 'BasicEventHandler':new()),
+        erlang:put({local, ?MODULE, 'N66528', movedMotionGesturesHandler}, erlang:get({local, ?MODULE, 'N66528', motionGesturesHandler})),
+        erlang:put({local, ?MODULE, 'N66528', scrolledMotionGesturesHandler}, erlang:get({local, ?MODULE, 'N66528', motionGesturesHandler})),
         try
-            put({local, motionGesturesHandler}, 'BasicMotionGesturesHandler':getInstance()),
-            put({local, movedMotionGesturesHandler}, 'MovedMotionGesturesHandler':getInstance()),
-            put({local, scrolledMotionGesturesHandler}, 'ScrolledMotionGesturesHandler':getInstance())
+            erlang:put({local, ?MODULE, 'N66528', motionGesturesHandler}, 'BasicMotionGesturesHandler':getInstance()),
+            erlang:put({local, ?MODULE, 'N66528', movedMotionGesturesHandler}, 'MovedMotionGesturesHandler':getInstance()),
+            erlang:put({local, ?MODULE, 'N66528', scrolledMotionGesturesHandler}, 'ScrolledMotionGesturesHandler':getInstance())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'CONSTRUCTOR'}), E)
+            (fun(Target_N66868) -> (erlang:get({Target_N66868, '$class'})):put(Target_N66868, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end,
-        put({This, motionGesturesHandler}, get({local, motionGesturesHandler})),
-        put({This, movedMotionGesturesHandler}, get({local, movedMotionGesturesHandler})),
-        put({This, scrolledMotionGesturesHandler}, get({local, scrolledMotionGesturesHandler})).
+        erlang:put({This, motionGesturesHandler}, erlang:get({local, ?MODULE, 'N66528', motionGesturesHandler})),
+        erlang:put({This, movedMotionGesturesHandler}, erlang:get({local, ?MODULE, 'N66528', movedMotionGesturesHandler})),
+        erlang:put({This, scrolledMotionGesturesHandler}, erlang:get({local, ?MODULE, 'N66528', scrolledMotionGesturesHandler})).
 
 % throws Exception
 processPressedMotionEvent(This, Current, DeviceId, Button) when is_integer(DeviceId), is_integer(Button) ->
-        put({This, intermediate}, get({This, origin})),
-        put({This, previous}, get({This, origin})),
-        Event = (get({get({This, motionEventCircularPool}), '$class'})):getInstance(get({This, motionEventCircularPool}), get({'TouchMotionGestureFactory':getInstance(), 'PRESSED'})),
-        (get({Event, '$class'})):setPreviousPoint(Event, get({This, previous})),
-        (get({Event, '$class'})):setCurrentPoint(Event, Current),
-        (get({get({This, motionGesturesHandler}), '$class'})):fireEvent(get({This, motionGesturesHandler}), Event),
+        erlang:put({This, intermediate}, erlang:get({This, origin})),
+        erlang:put({This, previous}, erlang:get({This, origin})),
+        Event = (fun(Target_N67181) -> (erlang:get({Target_N67181, '$class'})):getInstance(Target_N67181, erlang:get({'TouchMotionGestureFactory':getInstance(), 'PRESSED'})) end)(erlang:get({This, motionEventCircularPool})),
+        (erlang:get({Event, '$class'})):setPreviousPoint(Event, erlang:get({This, previous})),
+        (erlang:get({Event, '$class'})):setCurrentPoint(Event, Current),
+        (fun(Target_N67311) -> (erlang:get({Target_N67311, '$class'})):fireEvent(Target_N67311, Event) end)(erlang:get({This, motionGesturesHandler})),
         true.
 
 % throws Exception
 processReleasedMotionEvent(This, Current, DeviceId, Button) when is_integer(DeviceId), is_integer(Button) ->
-        Event = (get({get({This, motionEventCircularPool}), '$class'})):getInstance(get({This, motionEventCircularPool}), get({'TouchMotionGestureFactory':getInstance(), 'RELEASED'})),
-        (get({Event, '$class'})):setPreviousPoint(Event, get({This, previous})),
-        (get({Event, '$class'})):setCurrentPoint(Event, Current),
-        (get({get({This, motionGesturesHandler}), '$class'})):fireEvent(get({This, motionGesturesHandler}), Event),
+        Event = (fun(Target_N67476) -> (erlang:get({Target_N67476, '$class'})):getInstance(Target_N67476, erlang:get({'TouchMotionGestureFactory':getInstance(), 'RELEASED'})) end)(erlang:get({This, motionEventCircularPool})),
+        (erlang:get({Event, '$class'})):setPreviousPoint(Event, erlang:get({This, previous})),
+        (erlang:get({Event, '$class'})):setCurrentPoint(Event, Current),
+        (fun(Target_N67610) -> (erlang:get({Target_N67610, '$class'})):fireEvent(Target_N67610, Event) end)(erlang:get({This, motionGesturesHandler})),
         true.
 
 % throws Exception
 processDraggedMotionEvent(This, Current, DeviceId, ButtonMask) when is_integer(DeviceId), is_integer(ButtonMask) ->
         try
-        case ((get({This, previous}) =:= get({This, origin})) orelse (get({This, intermediate}) =:= get({This, origin}))) of
+        case ((erlang:get({This, previous}) =:= erlang:get({This, origin})) orelse (erlang:get({This, intermediate}) =:= erlang:get({This, origin}))) of
             true ->
-            put({This, previous}, Current),
-            put({This, intermediate}, Current),
+            erlang:put({This, previous}, Current),
+            erlang:put({This, intermediate}, Current),
             throw({'$return', ok});
             false -> ok
         end,
-        (get({get({This, line}), '$class'})):setP1(get({This, line}), get({This, previous})),
-        (get({get({This, line}), '$class'})):setP2(get({This, line}), Current),
-        MinimumMotionGesture = (fun(Target_N67977) -> (get({Target_N67977, '$class'})):getMinimumMotionGesture(Target_N67977) end)('MotionGestureConfigurationFactory':getInstance()),
-        case (((get({get({This, j2seMath}), '$class'})):abs(get({This, j2seMath}), float((get({get({This, line}), '$class'})):getDeltaX(get({This, line})))) < MinimumMotionGesture) andalso ((get({get({This, j2seMath}), '$class'})):abs(get({This, j2seMath}), float((get({get({This, line}), '$class'})):getDeltaY(get({This, line})))) < MinimumMotionGesture)) of
+        (fun(Target_N67898) -> (erlang:get({Target_N67898, '$class'})):setP1(Target_N67898, erlang:get({This, previous})) end)(erlang:get({This, line})),
+        (fun(Target_N67935) -> (erlang:get({Target_N67935, '$class'})):setP2(Target_N67935, Current) end)(erlang:get({This, line})),
+        MinimumMotionGesture = (fun(Target_N67977) -> (erlang:get({Target_N67977, '$class'})):getMinimumMotionGesture(Target_N67977) end)('MotionGestureConfigurationFactory':getInstance()),
+        case (((fun(Target_N68028) -> (erlang:get({Target_N68028, '$class'})):abs(Target_N68028, float((fun(Target_N68051) -> (erlang:get({Target_N68051, '$class'})):getDeltaX(Target_N68051) end)(erlang:get({This, line})))) end)(erlang:get({This, j2seMath})) < MinimumMotionGesture) andalso ((fun(Target_N68090) -> (erlang:get({Target_N68090, '$class'})):abs(Target_N68090, float((fun(Target_N68113) -> (erlang:get({Target_N68113, '$class'})):getDeltaY(Target_N68113) end)(erlang:get({This, line})))) end)(erlang:get({This, j2seMath})) < MinimumMotionGesture)) of
             true ->
-            put({This, intermediate}, Current),
+            erlang:put({This, intermediate}, Current),
             throw({'$return', ok});
             false -> ok
         end,
-        Gradient = (get({get({This, line}), '$class'})):getGradient(get({This, line})),
-        AbsGradient = float((get({get({This, j2seMath}), '$class'})):abs(get({This, j2seMath}), Gradient)),
+        Gradient = (fun(Target_N68199) -> (erlang:get({Target_N68199, '$class'})):getGradient(Target_N68199) end)(erlang:get({This, line})),
+        AbsGradient = float((fun(Target_N68244) -> (erlang:get({Target_N68244, '$class'})):abs(Target_N68244, Gradient) end)(erlang:get({This, j2seMath}))),
         Conf = 'MotionGestureConfigurationFactory':getInstance(),
         TouchMotionGestureFactory = 'TouchMotionGestureFactory':getInstance(),
-        put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'NO_MOTION'})),
-        put({local, diagonalToleranceHigher}, 12.0),
-        put({local, diagonalToleranceLower}, 12.0),
-        case (get({Conf, '$class'})):isDiagonalMotionGestureAllowed(Conf) of
+        erlang:put({local, ?MODULE, 'N67749', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'NO_MOTION'})),
+        erlang:put({local, ?MODULE, 'N67749', diagonalToleranceHigher}, 12.0),
+        erlang:put({local, ?MODULE, 'N67749', diagonalToleranceLower}, 12.0),
+        case (erlang:get({Conf, '$class'})):isDiagonalMotionGestureAllowed(Conf) of
             true ->
-            put({local, diagonalToleranceHigher}, float(((90 - (get({Conf, '$class'})):getDiagonalTolerance(Conf))))),
-            put({local, diagonalToleranceLower}, float((get({Conf, '$class'})):getDiagonalTolerance(Conf)));
+            erlang:put({local, ?MODULE, 'N67749', diagonalToleranceHigher}, float(((90 - (erlang:get({Conf, '$class'})):getDiagonalTolerance(Conf))))),
+            erlang:put({local, ?MODULE, 'N67749', diagonalToleranceLower}, float((erlang:get({Conf, '$class'})):getDiagonalTolerance(Conf)));
             false -> ok
         end,
-        case (AbsGradient > math:tan(((get({local, diagonalToleranceHigher})) * math:pi() / 180))) of
+        case (AbsGradient > math:tan(((erlang:get({local, ?MODULE, 'N67749', diagonalToleranceHigher})) * math:pi() / 180))) of
             true ->
-            case ((get({get({This, line}), '$class'})):getDeltaY(get({This, line})) > 0) of
+            case ((fun(Target_N69171) -> (erlang:get({Target_N69171, '$class'})):getDeltaY(Target_N69171) end)(erlang:get({This, line})) > 0) of
                 true ->
-                put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'UP'}));
+                erlang:put({local, ?MODULE, 'N67749', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'UP'}));
                 false ->
-                put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'DOWN'}))
+                erlang:put({local, ?MODULE, 'N67749', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'DOWN'}))
             end;
             false ->
-            case (AbsGradient < math:tan(((get({local, diagonalToleranceLower})) * math:pi() / 180))) of
+            case (AbsGradient < math:tan(((erlang:get({local, ?MODULE, 'N67749', diagonalToleranceLower})) * math:pi() / 180))) of
                 true ->
-                case ((get({get({This, line}), '$class'})):getDeltaX(get({This, line})) > 0) of
+                case ((fun(Target_N69045) -> (erlang:get({Target_N69045, '$class'})):getDeltaX(Target_N69045) end)(erlang:get({This, line})) > 0) of
                     true ->
-                    put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'LEFT'}));
+                    erlang:put({local, ?MODULE, 'N67749', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'LEFT'}));
                     false ->
-                    put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'RIGHT'}))
+                    erlang:put({local, ?MODULE, 'N67749', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'RIGHT'}))
                 end;
                 false ->
                 case (Gradient > 0.0) of
                     true ->
-                    case ((get({get({This, line}), '$class'})):getDeltaX(get({This, line})) > 0) of
+                    case ((fun(Target_N68911) -> (erlang:get({Target_N68911, '$class'})):getDeltaX(Target_N68911) end)(erlang:get({This, line})) > 0) of
                         true ->
-                        put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'DIAGONAL_UP_LEFT'}));
+                        erlang:put({local, ?MODULE, 'N67749', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'DIAGONAL_UP_LEFT'}));
                         false ->
-                        put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'DIAGONAL_DOWN_RIGHT'}))
+                        erlang:put({local, ?MODULE, 'N67749', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'DIAGONAL_DOWN_RIGHT'}))
                     end;
                     false ->
-                    case ((get({get({This, line}), '$class'})):getDeltaX(get({This, line})) > 0) of
+                    case ((fun(Target_N68784) -> (erlang:get({Target_N68784, '$class'})):getDeltaX(Target_N68784) end)(erlang:get({This, line})) > 0) of
                         true ->
-                        put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'DIAGONAL_DOWN_LEFT'}));
+                        erlang:put({local, ?MODULE, 'N67749', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'DIAGONAL_DOWN_LEFT'}));
                         false ->
-                        put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'DIAGONAL_UP_RIGHT'}))
+                        erlang:put({local, ?MODULE, 'N67749', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'DIAGONAL_UP_RIGHT'}))
                     end
                 end
             end
         end,
-        put({This, previous}, Current),
-        put({This, intermediate}, Current),
-        Event = (get({get({This, motionEventCircularPool}), '$class'})):getInstance(get({This, motionEventCircularPool}), get({local, newMotionGesture})),
-        (get({Event, '$class'})):setPreviousPoint(Event, get({This, previous})),
-        (get({Event, '$class'})):setCurrentPoint(Event, Current),
-        (get({get({This, motionGesturesHandler}), '$class'})):fireEvent(get({This, motionGesturesHandler}), Event),
+        erlang:put({This, previous}, Current),
+        erlang:put({This, intermediate}, Current),
+        Event = (fun(Target_N69353) -> (erlang:get({Target_N69353, '$class'})):getInstance(Target_N69353, erlang:get({local, ?MODULE, 'N67749', newMotionGesture})) end)(erlang:get({This, motionEventCircularPool})),
+        (erlang:get({Event, '$class'})):setPreviousPoint(Event, erlang:get({This, previous})),
+        (erlang:get({Event, '$class'})):setCurrentPoint(Event, Current),
+        (fun(Target_N69467) -> (erlang:get({Target_N69467, '$class'})):fireEvent(Target_N69467, Event) end)(erlang:get({This, motionGesturesHandler})),
         ok
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 processMovedMotionEvent(This, Current, DeviceId, Button) when is_integer(DeviceId), is_integer(Button) ->
-        Event = (get({get({This, motionEventCircularPool}), '$class'})):getInstance(get({This, motionEventCircularPool}), get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})),
-        (get({Event, '$class'})):setPreviousPoint(Event, get({This, previous})),
-        (get({Event, '$class'})):setCurrentPoint(Event, Current),
-        (get({get({This, movedMotionGesturesHandler}), '$class'})):fireEvent(get({This, movedMotionGesturesHandler}), Event),
+        Event = (fun(Target_N69631) -> (erlang:get({Target_N69631, '$class'})):getInstance(Target_N69631, erlang:get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})) end)(erlang:get({This, motionEventCircularPool})),
+        (erlang:get({Event, '$class'})):setPreviousPoint(Event, erlang:get({This, previous})),
+        (erlang:get({Event, '$class'})):setCurrentPoint(Event, Current),
+        (fun(Target_N69765) -> (erlang:get({Target_N69765, '$class'})):fireEvent(Target_N69765, Event) end)(erlang:get({This, movedMotionGesturesHandler})),
         true.
 
 % throws Exception
 processScrolledMotionEvent(This, Current, DeviceId, Button) when is_integer(DeviceId), is_integer(Button) ->
         TouchMotionGestureFactory = 'TouchMotionGestureFactory':getInstance(),
-        put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'NO_MOTION'})),
+        erlang:put({local, ?MODULE, 'N69904', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'NO_MOTION'})),
         case (Button > 0) of
             true ->
-            put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'SCROLL_UP'}));
+            erlang:put({local, ?MODULE, 'N69904', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'SCROLL_UP'}));
             false ->
             case (Button < 0) of
             true ->
-            put({local, newMotionGesture}, get({TouchMotionGestureFactory, 'SCROLL_DOWN'}));
+            erlang:put({local, ?MODULE, 'N69904', newMotionGesture}, erlang:get({TouchMotionGestureFactory, 'SCROLL_DOWN'}));
             false -> ok
         end
         end,
-        Event = (get({get({This, motionEventCircularPool}), '$class'})):getInstance(get({This, motionEventCircularPool}), get({local, newMotionGesture})),
-        (get({Event, '$class'})):setPreviousPoint(Event, get({This, previous})),
-        (get({Event, '$class'})):setCurrentPoint(Event, Current),
-        (get({get({This, scrolledMotionGesturesHandler}), '$class'})):fireEvent(get({This, scrolledMotionGesturesHandler}), Event),
+        Event = (fun(Target_N70153) -> (erlang:get({Target_N70153, '$class'})):getInstance(Target_N70153, erlang:get({local, ?MODULE, 'N69904', newMotionGesture})) end)(erlang:get({This, motionEventCircularPool})),
+        (erlang:get({Event, '$class'})):setPreviousPoint(Event, erlang:get({This, previous})),
+        (erlang:get({Event, '$class'})):setCurrentPoint(Event, Current),
+        (fun(Target_N70267) -> (erlang:get({Target_N70267, '$class'})):fireEvent(Target_N70267, Event) end)(erlang:get({This, scrolledMotionGesturesHandler})),
         true.
 
 getMotionGesturesHandler(This) ->
-        get({This, motionGesturesHandler}).
+        erlang:get({This, motionGesturesHandler}).
 

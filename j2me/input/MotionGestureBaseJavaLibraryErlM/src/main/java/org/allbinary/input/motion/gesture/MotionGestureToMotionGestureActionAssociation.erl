@@ -28,37 +28,37 @@ init_fields(This) ->
 new(List, CommandAction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, List, CommandAction),
     This.
 
 '$init'(This, List, CommandAction) ->
     init_fields(This),
-        put({This, list}, List),
-        put({This, motionGestureAction}, CommandAction).
+        erlang:put({This, list}, List),
+        erlang:put({This, motionGestureAction}, CommandAction).
 
 getMotionGesture(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 
 setMotionGestures(This, List) ->
-        put({This, list}, List).
+        erlang:put({This, list}, List).
 
 getCommandAction(This) ->
-        get({This, motionGestureAction}).
+        erlang:get({This, motionGestureAction}).
 
 setMotionGestureAction(This, CommandAction) ->
-        put({This, motionGestureAction}, CommandAction).
+        erlang:put({This, motionGestureAction}, CommandAction).
 
 isMotionGestureArrayEquals(This, AList) ->
         try
-        Size = (get({AList, '$class'})):size(AList),
-        case ((get({get({This, list}), '$class'})):size(get({This, list})) =/= Size) of
+        Size = (erlang:get({AList, '$class'})):size(AList),
+        case ((fun(Target_N66112) -> (erlang:get({Target_N66112, '$class'})):size(Target_N66112) end)(erlang:get({This, list})) =/= Size) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
         lists:foreach(fun(I) ->
-            case (array:get(I, get({AList, objectArray})) =/= array:get(I, get({get({This, list}), objectArray}))) of
+            case (array:get(I, erlang:get({AList, objectArray})) =/= array:get(I, erlang:get({erlang:get({This, list}), objectArray}))) of
                 true ->
                 throw({'$return', false});
                 false -> ok

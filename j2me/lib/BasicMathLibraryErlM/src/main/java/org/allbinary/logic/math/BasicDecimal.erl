@@ -18,107 +18,107 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'ZERO_BIGDECIMAL'}, 'BasicDecimal':new(0)),
+    erlang:put({?MODULE, 'ZERO_BIGDECIMAL'}, 'BasicDecimal':new(0)),
     ok.
 
 init_fields(This) ->
     allbinary_java:init_field(This, units, 0),
     allbinary_java:init_field(This, scaled, 0),
-    put({This, factor}, get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_FACTOR'})),
-    put({This, factorValue}, get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_VALUE'})),
+    erlang:put({This, factor}, erlang:get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_FACTOR'})),
+    erlang:put({This, factorValue}, erlang:get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_VALUE'})),
     ok.
 
 
 createBigDecimal(BigDecimal) ->
-        'BasicDecimal':new((get({BigDecimal, '$class'})):getUnscaled(BigDecimal)).
+        'BasicDecimal':new((erlang:get({BigDecimal, '$class'})):getUnscaled(BigDecimal)).
 
 new(Units) when is_integer(Units) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Units),
     This.
 
 '$init'(This, Units) when is_integer(Units) ->
     init_fields(This),
-        put({This, units}, Units),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, Units),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 setint(This, Value) when is_integer(Value) ->
-        put({This, units}, Value),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, Value),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 setlong(This, Value) when is_integer(Value) ->
-        put({This, units}, Value),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, Value),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 set(This, BigDecimal) ->
-        put({This, units}, (get({BigDecimal, '$class'})):getUnscaled(BigDecimal)),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({BigDecimal, '$class'})):getUnscaled(BigDecimal)),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 addint(This, Value) when is_integer(Value) ->
-        put({This, units}, (get({This, units}) + Value)),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) + Value)),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 addlong(This, Value) when is_integer(Value) ->
-        put({This, units}, (get({This, units}) + Value)),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) + Value)),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 add(This, BigDecimal) ->
-        put({This, units}, (get({This, units}) + (get({BigDecimal, '$class'})):getUnscaled(BigDecimal))),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) + (erlang:get({BigDecimal, '$class'})):getUnscaled(BigDecimal))),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 subtractint(This, Value) when is_integer(Value) ->
-        put({This, units}, (get({This, units}) - Value)),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) - Value)),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 subtractlong(This, Value) when is_integer(Value) ->
-        put({This, units}, (get({This, units}) - Value)),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) - Value)),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 subtract(This, BigDecimal) ->
-        put({This, units}, (get({This, units}) - (get({BigDecimal, '$class'})):getUnscaled(BigDecimal))),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) - (erlang:get({BigDecimal, '$class'})):getUnscaled(BigDecimal))),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 multiplyint(This, Value) when is_integer(Value) ->
-        put({This, units}, (get({This, units}) * Value)),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) * Value)),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 multiplylong(This, Value) when is_integer(Value) ->
-        put({This, units}, (get({This, units}) * Value)),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) * Value)),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 multiply(This, BigDecimal) ->
-        put({This, units}, (get({This, units}) * (get({BigDecimal, '$class'})):getUnscaled(BigDecimal))),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) * (erlang:get({BigDecimal, '$class'})):getUnscaled(BigDecimal))),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 divideint(This, Value) when is_integer(Value) ->
-        put({This, units}, (get({This, units}) div Value)),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) div Value)),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 dividelong(This, Value) when is_integer(Value) ->
-        put({This, units}, (get({This, units}) div Value)),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, (erlang:get({This, units}) div Value)),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 divide(This, BigDecimal) ->
-        put({This, units}, (get({This, units}) / (get({BigDecimal, '$class'})):getUnscaled(BigDecimal))),
-        (get({This, '$class'})):updateScaled(This).
+        erlang:put({This, units}, allbinary_java:divide(erlang:get({This, units}), (erlang:get({BigDecimal, '$class'})):getUnscaled(BigDecimal))),
+        (erlang:get({This, '$class'})):updateScaled(This).
 
 getUnscaled(This) ->
-        get({This, units}).
+        erlang:get({This, units}).
 
 updateScaled(This) ->
-        put({This, scaled}, ((get({This, units}) div get({This, factorValue})))).
+        erlang:put({This, scaled}, ((erlang:get({This, units}) div erlang:get({This, factorValue})))).
 
 getScaled(This) ->
-        get({This, scaled}).
+        erlang:get({This, scaled}).
 
 toString(This) ->
-        allbinary_java:to_string(get({This, units})).
+        allbinary_java:to_string(erlang:get({This, units})).
 
 getScaledFactor(This) ->
-        get({This, factor}).
+        erlang:get({This, factor}).
 
 getScaledFactorValue(This) ->
-        get({This, factorValue}).
+        erlang:get({This, factorValue}).
 

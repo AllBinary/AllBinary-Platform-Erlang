@@ -25,21 +25,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, diagonalMotionGestureAllowed}, true),
-    put({This, diagonalTolerance}, 7),
-    put({This, minimumMotionGesture}, 9),
-    put({This, button}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, color}, get({'BasicColorFactory':getInstance(), 'BLUE'})),
-    put({This, executingActions}, true),
-    put({This, mouseButtonMask}, 0),
-    put({This, activeCommands}, 'BasicArrayListD':new()),
+    erlang:put({This, diagonalMotionGestureAllowed}, true),
+    erlang:put({This, diagonalTolerance}, 7),
+    erlang:put({This, minimumMotionGesture}, 9),
+    erlang:put({This, button}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, color}, erlang:get({'BasicColorFactory':getInstance(), 'BLUE'})),
+    erlang:put({This, executingActions}, true),
+    erlang:put({This, mouseButtonMask}, 0),
+    erlang:put({This, activeCommands}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,53 +48,53 @@ new() ->
         ok.
 
 addMotionGestureAction(This, List, CommandAction) ->
-        (get({get({This, activeCommands}), '$class'})):add(get({This, activeCommands}), 'MotionGestureToMotionGestureActionAssociation':new(List, CommandAction)).
+        (fun(Target_N66131) -> (erlang:get({Target_N66131, '$class'})):add(Target_N66131, 'MotionGestureToMotionGestureActionAssociation':new(List, CommandAction)) end)(erlang:get({This, activeCommands})).
 
 clearMotionGestureAction(This) ->
-        (get({get({This, activeCommands}), '$class'})):clear(get({This, activeCommands})).
+        (fun(Target_N66254) -> (erlang:get({Target_N66254, '$class'})):clear(Target_N66254) end)(erlang:get({This, activeCommands})).
 
 getAssociateCommandActionsList(This) ->
-        get({This, activeCommands}).
+        erlang:get({This, activeCommands}).
 
 isDiagonalMotionGestureAllowed(This) ->
-        get({This, diagonalMotionGestureAllowed}).
+        erlang:get({This, diagonalMotionGestureAllowed}).
 
 isExecutingActionsAllowed(This) ->
-        get({This, executingActions}).
+        erlang:get({This, executingActions}).
 
 setExecutingActionsAllowed(This, ExecutingActionAllowed) when is_boolean(ExecutingActionAllowed) ->
-        put({This, executingActions}, ExecutingActionAllowed).
+        erlang:put({This, executingActions}, ExecutingActionAllowed).
 
 setDiagonalMotionGestureAllowed(This, DiagonalMotionGestureAllowed) when is_boolean(DiagonalMotionGestureAllowed) ->
-        put({This, diagonalMotionGestureAllowed}, DiagonalMotionGestureAllowed).
+        erlang:put({This, diagonalMotionGestureAllowed}, DiagonalMotionGestureAllowed).
 
 getDiagonalTolerance(This) ->
-        get({This, diagonalTolerance}).
+        erlang:get({This, diagonalTolerance}).
 
 setDiagonalTolerance(This, DiagonalTolerance) when is_integer(DiagonalTolerance) ->
-        put({This, diagonalTolerance}, DiagonalTolerance).
+        erlang:put({This, diagonalTolerance}, DiagonalTolerance).
 
 getMinimumMotionGesture(This) ->
-        get({This, minimumMotionGesture}).
+        erlang:get({This, minimumMotionGesture}).
 
 setMinimumMotionGesture(This, MinimumMotionGesture) when is_integer(MinimumMotionGesture) ->
-        put({This, minimumMotionGesture}, MinimumMotionGesture).
+        erlang:put({This, minimumMotionGesture}, MinimumMotionGesture).
 
 getButton(This) ->
-        get({This, button}).
+        erlang:get({This, button}).
 
 setButton(This, Button) when (is_list(Button) orelse Button =:= undefined) ->
-        put({This, button}, Button).
+        erlang:put({This, button}, Button).
 
 getColor(This) ->
-        get({This, color}).
+        erlang:get({This, color}).
 
 setColor(This, Color) ->
-        put({This, color}, Color).
+        erlang:put({This, color}, Color).
 
 getMouseButtonMask(This) ->
-        get({This, mouseButtonMask}).
+        erlang:get({This, mouseButtonMask}).
 
 setMouseButtonMask(This, MouseButtonMask) when is_integer(MouseButtonMask) ->
-        put({This, mouseButtonMask}, MouseButtonMask).
+        erlang:put({This, mouseButtonMask}, MouseButtonMask).
 

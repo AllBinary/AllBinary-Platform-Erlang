@@ -22,19 +22,19 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, anyType, undefined),
-    put({This, 'METHOD_CALL_GET_HOST_NAME'}, "getHostName"),
-    put({This, 'METHOD_CALL_ADD_USERS'}, "addUsers"),
-    put({This, 'METHOD_CALL_ADD_DATABASES'}, "addDatabases"),
-    put({This, 'METHOD_CALL_ADD_TABLES'}, "addTables"),
-    put({This, 'METHOD_CALL_TEMP_MAIN_PATH'}, "useTemporaryMainPath"),
-    put({This, 'METHOD_CALL_MAIN_PATH'}, "useNormalMainPath"),
+    erlang:put({This, 'METHOD_CALL_GET_HOST_NAME'}, "getHostName"),
+    erlang:put({This, 'METHOD_CALL_ADD_USERS'}, "addUsers"),
+    erlang:put({This, 'METHOD_CALL_ADD_DATABASES'}, "addDatabases"),
+    erlang:put({This, 'METHOD_CALL_ADD_TABLES'}, "addTables"),
+    erlang:put({This, 'METHOD_CALL_TEMP_MAIN_PATH'}, "useTemporaryMainPath"),
+    erlang:put({This, 'METHOD_CALL_MAIN_PATH'}, "useNormalMainPath"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,7 +45,7 @@ new() ->
 new(DbConnectionInfo) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DbConnectionInfo),
     This.
 
@@ -54,17 +54,17 @@ new(DbConnectionInfo) ->
         ok.
 
 setHelper(This, AnyType) ->
-        put({This, anyType}, AnyType).
+        erlang:put({This, anyType}, AnyType).
 
 getHelper(This) ->
-        get({This, anyType}).
+        erlang:get({This, anyType}).
 
 getHostName(This) ->
         try
         try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = 'Class':getMethod(DynamicClass, get({This, 'METHOD_CALL_GET_HOST_NAME'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
+            DynamicClass = erlang:get({erlang:get({This, anyType}), '$class'}),
+            Method = 'Class':getMethod(DynamicClass, erlang:get({This, 'METHOD_CALL_GET_HOST_NAME'}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, erlang:get({This, anyType}), undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', undefined})
@@ -74,10 +74,10 @@ getHostName(This) ->
 addUsers(This) ->
         try
         try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = 'Class':getMethod(DynamicClass, get({This, 'METHOD_CALL_ADD_USERS'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            throw({'$return', (get({Result, '$class'})):booleanValue(Result)})
+            DynamicClass = erlang:get({erlang:get({This, anyType}), '$class'}),
+            Method = 'Class':getMethod(DynamicClass, erlang:get({This, 'METHOD_CALL_ADD_USERS'}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, erlang:get({This, anyType}), undefined),
+            throw({'$return', (erlang:get({Result, '$class'})):booleanValue(Result)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', false})
         end
@@ -86,10 +86,10 @@ addUsers(This) ->
 addDatabases(This) ->
         try
         try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = 'Class':getMethod(DynamicClass, get({This, 'METHOD_CALL_ADD_DATABASES'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            throw({'$return', (get({Result, '$class'})):booleanValue(Result)})
+            DynamicClass = erlang:get({erlang:get({This, anyType}), '$class'}),
+            Method = 'Class':getMethod(DynamicClass, erlang:get({This, 'METHOD_CALL_ADD_DATABASES'}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, erlang:get({This, anyType}), undefined),
+            throw({'$return', (erlang:get({Result, '$class'})):booleanValue(Result)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', false})
         end
@@ -98,10 +98,10 @@ addDatabases(This) ->
 addTables(This) ->
         try
         try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = 'Class':getMethod(DynamicClass, get({This, 'METHOD_CALL_ADD_TABLES'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            throw({'$return', (get({Result, '$class'})):booleanValue(Result)})
+            DynamicClass = erlang:get({erlang:get({This, anyType}), '$class'}),
+            Method = 'Class':getMethod(DynamicClass, erlang:get({This, 'METHOD_CALL_ADD_TABLES'}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, erlang:get({This, anyType}), undefined),
+            throw({'$return', (erlang:get({Result, '$class'})):booleanValue(Result)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', false})
         end
@@ -110,10 +110,10 @@ addTables(This) ->
 useTemporaryMainPath(This) ->
         try
         try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = 'Class':getMethod(DynamicClass, get({This, 'METHOD_CALL_TEMP_MAIN_PATH'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            throw({'$return', (get({Result, '$class'})):booleanValue(Result)})
+            DynamicClass = erlang:get({erlang:get({This, anyType}), '$class'}),
+            Method = 'Class':getMethod(DynamicClass, erlang:get({This, 'METHOD_CALL_TEMP_MAIN_PATH'}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, erlang:get({This, anyType}), undefined),
+            throw({'$return', (erlang:get({Result, '$class'})):booleanValue(Result)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', false})
         end
@@ -122,10 +122,10 @@ useTemporaryMainPath(This) ->
 useNormalMainPath(This) ->
         try
         try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = 'Class':getMethod(DynamicClass, get({This, 'METHOD_CALL_MAIN_PATH'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            throw({'$return', (get({Result, '$class'})):booleanValue(Result)})
+            DynamicClass = erlang:get({erlang:get({This, anyType}), '$class'}),
+            Method = 'Class':getMethod(DynamicClass, erlang:get({This, 'METHOD_CALL_MAIN_PATH'}), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, erlang:get({This, anyType}), undefined),
+            throw({'$return', (erlang:get({Result, '$class'})):booleanValue(Result)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', false})
         end

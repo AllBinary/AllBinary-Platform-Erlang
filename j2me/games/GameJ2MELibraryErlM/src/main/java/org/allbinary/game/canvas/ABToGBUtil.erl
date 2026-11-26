@@ -21,18 +21,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ABToGBUtil':new()),
+    erlang:put({?MODULE, instance}, 'ABToGBUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, abCanvas}, get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
-    put({This, allBinaryGameLayerManager}, 'AllBinaryGameLayerManager':getNullInstance()),
+    erlang:put({This, abCanvas}, erlang:get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))),
+    erlang:put({This, allBinaryGameLayerManager}, 'AllBinaryGameLayerManager':getNullInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,5 +41,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ABToGBUtil', instance)).
+        erlang:get(allbinary_java:static_key('ABToGBUtil', instance)).
 

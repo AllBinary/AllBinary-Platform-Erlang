@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'FileFactory':new((fun(Target_N65698) -> (get({Target_N65698, '$class'})):getContext(Target_N65698) end)('ResourceUtil':getInstance()))),
+    erlang:put({?MODULE, 'SINGLETON'}, 'FileFactory':new((fun(Target_N65698) -> (erlang:get({Target_N65698, '$class'})):getContext(Target_N65698) end)('ResourceUtil':getInstance()))),
     ok.
 
 init_fields(This) ->
@@ -32,22 +32,22 @@ init_fields(This) ->
 new(Context) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Context),
     This.
 
 '$init'(This, Context) ->
     init_fields(This),
-        put({This, context}, Context).
+        erlang:put({This, context}, Context).
 
 getInstance() ->
-        get(allbinary_java:static_key('FileFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('FileFactory', 'SINGLETON')).
 
 % throws Exception
 isFile(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
         try
-            (get({get({This, context}), '$class'})):openFileInput(get({This, context}), Path),
+            (fun(Target_N65912) -> (erlang:get({Target_N65912, '$class'})):openFileInput(Target_N65912, Path) end)(erlang:get({This, context})),
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', false})
@@ -55,7 +55,7 @@ isFile(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getContext(This) ->
-        get({This, context}).
+        erlang:get({This, context}).
 
 % throws Exception
 getFile(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->

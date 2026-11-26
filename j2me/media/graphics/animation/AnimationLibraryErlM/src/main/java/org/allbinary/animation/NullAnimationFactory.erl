@@ -23,22 +23,22 @@
 -allbinary_implements(['AnimationInterfaceFactoryInterface', 'ProceduralAnimationInterfaceFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_NOT_FOR_USE_ANIMATION_FACTORY'}, 'NullAnimationFactory':new()),
-    put({?MODULE, 'NULL_ANIMATION_FACTORY'}, 'NullAnimationFactory':new()),
+    erlang:put({?MODULE, 'NULL_NOT_FOR_USE_ANIMATION_FACTORY'}, 'NullAnimationFactory':new()),
+    erlang:put({?MODULE, 'NULL_ANIMATION_FACTORY'}, 'NullAnimationFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NULL_ANIMATION'}, 'Animation':new() % Java anonymous class body: implement it as a module
+    erlang:put({This, 'NULL_ANIMATION'}, 'Animation':new() % Java anonymous class body: implement it as a module
 %         ok % paintXY
 ),
-    put({This, 'EMPTY_ARRAY'}, array:new(0, {default, undefined})),
+    erlang:put({This, 'EMPTY_ARRAY'}, array:new(0, {default, undefined})),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,14 +47,14 @@ new() ->
         ok.
 
 getFactoryInstance() ->
-        get(allbinary_java:static_key('NullAnimationFactory', 'NULL_ANIMATION_FACTORY')).
+        erlang:get(allbinary_java:static_key('NullAnimationFactory', 'NULL_ANIMATION_FACTORY')).
 
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        get({This, 'NULL_ANIMATION'}).
+        erlang:get({This, 'NULL_ANIMATION'}).
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->
-        get({This, 'NULL_ANIMATION'}).
+        erlang:get({This, 'NULL_ANIMATION'}).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

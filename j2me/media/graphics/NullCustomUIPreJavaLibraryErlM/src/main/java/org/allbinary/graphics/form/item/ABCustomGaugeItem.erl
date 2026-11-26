@@ -13,7 +13,7 @@
     apply('ABCustomItem', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_GAUGE_ITEM'}, 'ABCustomGaugeItem':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 1, 0, get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'}))),
+    erlang:put({?MODULE, 'NULL_GAUGE_ITEM'}, 'ABCustomGaugeItem':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 1, 0, erlang:get({'BasicColorFactory':getInstance(), 'BLACK'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}))),
     ok.
 
 init_fields(This) ->
@@ -23,7 +23,7 @@ init_fields(This) ->
 new(Label, MaxValue, InitialValue, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), is_integer(MaxValue), is_integer(InitialValue) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Label, MaxValue, InitialValue, BackgroundBasicColor, ForegroundBasicColor),
     This.
 

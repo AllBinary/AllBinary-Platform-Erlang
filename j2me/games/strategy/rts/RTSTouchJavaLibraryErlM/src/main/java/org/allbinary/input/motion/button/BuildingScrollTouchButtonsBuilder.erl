@@ -26,13 +26,13 @@
     apply('BaseTouchInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,19 +44,19 @@ new() ->
 getList(This) ->
         try
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+            (fun(Target_N65778) -> (erlang:get({Target_N65778, '$class'})):putF(Target_N65778, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
             List = 'BasicArrayListD':new(),
             TouchButtonLocationHelper = 'TouchButtonLocationHelper':new(),
             CommonButtons = 'CommonButtons':getInstance(),
             BasicTouchButtonCellPositionFactory = 'BasicTouchButtonCellPositionFactory':new(),
-            LEFT = 'TouchButton':createButton(get({'BasicTouchInputFactory':getInstance(), 'LEFT'}), 'TouchButtonStrafeLeftResource':getInstance(), get({CommonButtons, 'NORMAL_BUTTON'}), get({BasicTouchButtonCellPositionFactory, 'TOP_LEFT'}), (get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper), (get({TouchButtonLocationHelper, '$class'})):getRowsRemainderHalf(TouchButtonLocationHelper)),
-            RIGHT = 'TouchButton':createButton(get({'BasicTouchInputFactory':getInstance(), 'RIGHT'}), 'TouchButtonStrafeRightResource':getInstance(), get({CommonButtons, 'NORMAL_BUTTON'}), get({BasicTouchButtonCellPositionFactory, 'TOP_RIGHT'}), (get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper), (get({TouchButtonLocationHelper, '$class'})):getRowsRemainderHalf(TouchButtonLocationHelper)),
-            (get({List, '$class'})):add(List, LEFT),
-            (get({List, '$class'})):add(List, RIGHT),
+            LEFT = 'TouchButton':createButton(erlang:get({'BasicTouchInputFactory':getInstance(), 'LEFT'}), 'TouchButtonStrafeLeftResource':getInstance(), erlang:get({CommonButtons, 'NORMAL_BUTTON'}), erlang:get({BasicTouchButtonCellPositionFactory, 'TOP_LEFT'}), (erlang:get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper), (erlang:get({TouchButtonLocationHelper, '$class'})):getRowsRemainderHalf(TouchButtonLocationHelper)),
+            RIGHT = 'TouchButton':createButton(erlang:get({'BasicTouchInputFactory':getInstance(), 'RIGHT'}), 'TouchButtonStrafeRightResource':getInstance(), erlang:get({CommonButtons, 'NORMAL_BUTTON'}), erlang:get({BasicTouchButtonCellPositionFactory, 'TOP_RIGHT'}), (erlang:get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper), (erlang:get({TouchButtonLocationHelper, '$class'})):getRowsRemainderHalf(TouchButtonLocationHelper)),
+            (erlang:get({List, '$class'})):add(List, LEFT),
+            (erlang:get({List, '$class'})):add(List, RIGHT),
             throw({'$return', List})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E),
-            throw({'$return', (fun(Target_N66502) -> (get({Target_N66502, '$class'})):getImmutableInstance(Target_N66502) end)('BasicArrayListUtil':getInstance())})
+            (fun(Target_N66427) -> (erlang:get({Target_N66427, '$class'})):put(Target_N66427, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil})),
+            throw({'$return', (fun(Target_N66502) -> (erlang:get({Target_N66502, '$class'})):getImmutableInstance(Target_N66502) end)('BasicArrayListUtil':getInstance())})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -23,15 +23,15 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, id}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, serverList}, 'BasicArrayListD':new()),
+    erlang:put({This, id}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, serverList}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,33 +40,33 @@ new() ->
         ok.
 
 getLicenseId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 
 getServer(This, Index) when is_integer(Index) ->
-        (get({get({This, serverList}), '$class'})):get(get({This, serverList}), Index).
+        (fun(Target_N65879) -> (erlang:get({Target_N65879, '$class'})):get(Target_N65879, Index) end)(erlang:get({This, serverList})).
 
 getNumberOfServers(This) ->
-        (get({get({This, serverList}), '$class'})):size(get({This, serverList})).
+        (fun(Target_N65968) -> (erlang:get({Target_N65968, '$class'})):size(Target_N65968) end)(erlang:get({This, serverList})).
 
 setLicenseId(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, id}, Value).
+        erlang:put({This, id}, Value).
 
 clearServers(This) ->
-        (get({get({This, serverList}), '$class'})):clear(get({This, serverList})).
+        (fun(Target_N66090) -> (erlang:get({Target_N66090, '$class'})):clear(Target_N66090) end)(erlang:get({This, serverList})).
 
 setServer(This, Value, Index) when (is_list(Value) orelse Value =:= undefined), is_integer(Index) ->
-        (get({get({This, serverList}), '$class'})):addAt(get({This, serverList}), Index, Value).
+        (fun(Target_N66138) -> (erlang:get({Target_N66138, '$class'})):addAt(Target_N66138, Index, Value) end)(erlang:get({This, serverList})).
 
 addServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        (get({get({This, serverList}), '$class'})):add(get({This, serverList}), Value).
+        (fun(Target_N66238) -> (erlang:get({Target_N66238, '$class'})):add(Target_N66238, Value) end)(erlang:get({This, serverList})).
 
 getServerList(This) ->
-        get({This, serverList}).
+        erlang:get({This, serverList}).
 
 setServerList(This, Servers) ->
         case ('DebugFactory':getInstance() =:= 'NoDebug':getInstance()) of
             true ->
-            put({This, serverList}, Servers);
+            erlang:put({This, serverList}, Servers);
             false -> ok
         end.
 

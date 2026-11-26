@@ -18,14 +18,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ShapeTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'ShapeTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'KEY_LINE'}, "line"),
-    put({This, 'KEY_CIRCLE'}, "circle"),
-    put({This, 'KEY_RECTANGLE'}, "rectangle"),
-    put({This, 'KEY_RECT'}, "rect"),
+    erlang:put({This, 'KEY_LINE'}, "line"),
+    erlang:put({This, 'KEY_CIRCLE'}, "circle"),
+    erlang:put({This, 'KEY_RECTANGLE'}, "rectangle"),
+    erlang:put({This, 'KEY_RECT'}, "rect"),
     allbinary_java:init_field(This, 'LINE', undefined),
     allbinary_java:init_field(This, 'CIRCLE', undefined),
     allbinary_java:init_field(This, 'RECTANGLE', undefined),
@@ -33,18 +33,18 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ShapeTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('ShapeTypeFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, 'LINE'}, 'ShapeType':new(get({This, 'KEY_LINE'}))),
-        put({This, 'CIRCLE'}, 'ShapeType':new(get({This, 'KEY_CIRCLE'}))),
-        put({This, 'RECTANGLE'}, 'ShapeType':new(get({This, 'KEY_RECTANGLE'}))).
+        erlang:put({This, 'LINE'}, 'ShapeType':new(erlang:get({This, 'KEY_LINE'}))),
+        erlang:put({This, 'CIRCLE'}, 'ShapeType':new(erlang:get({This, 'KEY_CIRCLE'}))),
+        erlang:put({This, 'RECTANGLE'}, 'ShapeType':new(erlang:get({This, 'KEY_RECTANGLE'}))).
 

@@ -18,19 +18,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ItemColorFactory':new()),
+    erlang:put({?MODULE, instance}, 'ItemColorFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'INVERT_PAINT'}, 16#FF000000),
-    put({This, 'PAINT'}, 16#FFe07718),
-    put({This, 'TEXT_FIELD_NO_FOCUS'}, 16#7F7F7F),
+    erlang:put({This, 'INVERT_PAINT'}, 16#FF000000),
+    erlang:put({This, 'PAINT'}, 16#FFe07718),
+    erlang:put({This, 'TEXT_FIELD_NO_FOCUS'}, 16#7F7F7F),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,5 +39,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ItemColorFactory', instance)).
+        erlang:get(allbinary_java:static_key('ItemColorFactory', instance)).
 

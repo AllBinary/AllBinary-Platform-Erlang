@@ -18,26 +18,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AudioContentTypeDataFactory':new()),
+    erlang:put({?MODULE, instance}, 'AudioContentTypeDataFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'MIME_AUDIO_TONE'}, 'AudioContentTypeData':new("audio/x-tone-seq")),
-    put({This, 'MIME_AUDIO_AMR'}, 'AudioContentTypeData':new("audio/amr")),
-    put({This, 'MIME_AUDIO_AMR_WB'}, 'AudioContentTypeData':new("audio/amr-wb")),
-    put({This, 'MIME_AUDIO_WAV'}, 'AudioContentTypeData':new("audio/x-wav")),
-    put({This, 'MIME_AUDIO_MIDI'}, 'AudioContentTypeData':new("audio/midi")),
-    put({This, 'MIME_AUDIO_SP_MIDI'}, 'AudioContentTypeData':new("audio/sp-midi")),
+    erlang:put({This, 'MIME_AUDIO_TONE'}, 'AudioContentTypeData':new("audio/x-tone-seq")),
+    erlang:put({This, 'MIME_AUDIO_AMR'}, 'AudioContentTypeData':new("audio/amr")),
+    erlang:put({This, 'MIME_AUDIO_AMR_WB'}, 'AudioContentTypeData':new("audio/amr-wb")),
+    erlang:put({This, 'MIME_AUDIO_WAV'}, 'AudioContentTypeData':new("audio/x-wav")),
+    erlang:put({This, 'MIME_AUDIO_MIDI'}, 'AudioContentTypeData':new("audio/midi")),
+    erlang:put({This, 'MIME_AUDIO_SP_MIDI'}, 'AudioContentTypeData':new("audio/sp-midi")),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AudioContentTypeDataFactory', instance)).
+        erlang:get(allbinary_java:static_key('AudioContentTypeDataFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

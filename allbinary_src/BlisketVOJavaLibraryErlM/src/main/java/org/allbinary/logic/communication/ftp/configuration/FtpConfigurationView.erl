@@ -34,36 +34,36 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        (get({This, '$class'})):setFtpConfigurationInterface(This, 'FtpConfiguration':new()),
-        ChileNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        Server = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('FtpConfigurationData', 'SERVER')), ChileNodeList),
-        (fun(Target_N66000) -> (get({Target_N66000, '$class'})):setServer(Target_N66000, Server) end)((get({This, '$class'})):getFtpConfigurationInterface(This)),
-        UserName = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('FtpConfigurationData', 'USERNAME')), ChileNodeList),
-        (fun(Target_N66104) -> (get({Target_N66104, '$class'})):setUserName(Target_N66104, UserName) end)((get({This, '$class'})):getFtpConfigurationInterface(This)),
-        Password = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('FtpConfigurationData', 'PASSWORD')), ChileNodeList),
-        (fun(Target_N66208) -> (get({Target_N66208, '$class'})):setPassword(Target_N66208, Password) end)((get({This, '$class'})):getFtpConfigurationInterface(This)),
-        Path = 'DomNodeHelper':getTextNodeValue(get(allbinary_java:static_key('FtpConfigurationData', 'PATH')), ChileNodeList),
-        (fun(Target_N66312) -> (get({Target_N66312, '$class'})):setPath(Target_N66312, Path) end)((get({This, '$class'})):getFtpConfigurationInterface(This))
+        (erlang:get({This, '$class'})):setFtpConfigurationInterface(This, 'FtpConfiguration':new()),
+        ChileNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
+        Server = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('FtpConfigurationData', 'SERVER')), ChileNodeList),
+        (fun(Target_N66000) -> (erlang:get({Target_N66000, '$class'})):setServer(Target_N66000, Server) end)((erlang:get({This, '$class'})):getFtpConfigurationInterface(This)),
+        UserName = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('FtpConfigurationData', 'USERNAME')), ChileNodeList),
+        (fun(Target_N66104) -> (erlang:get({Target_N66104, '$class'})):setUserName(Target_N66104, UserName) end)((erlang:get({This, '$class'})):getFtpConfigurationInterface(This)),
+        Password = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('FtpConfigurationData', 'PASSWORD')), ChileNodeList),
+        (fun(Target_N66208) -> (erlang:get({Target_N66208, '$class'})):setPassword(Target_N66208, Password) end)((erlang:get({This, '$class'})):getFtpConfigurationInterface(This)),
+        Path = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('FtpConfigurationData', 'PATH')), ChileNodeList),
+        (fun(Target_N66312) -> (erlang:get({Target_N66312, '$class'})):setPath(Target_N66312, Path) end)((erlang:get({This, '$class'})):getFtpConfigurationInterface(This))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 % throws Exception
 toXmlNode(This, Document) ->
-        FtpConfigurationMapping = 'FtpConfigurationMapping':new((get({This, '$class'})):getFtpConfigurationInterface(This)),
-        HashMap = (get({FtpConfigurationMapping, '$class'})):toHashMap(FtpConfigurationMapping),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('FtpConfigurationData', 'NAME')), HashMap),
+        FtpConfigurationMapping = 'FtpConfigurationMapping':new((erlang:get({This, '$class'})):getFtpConfigurationInterface(This)),
+        HashMap = (erlang:get({FtpConfigurationMapping, '$class'})):toHashMap(FtpConfigurationMapping),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('FtpConfigurationData', 'NAME')), HashMap),
         Node.
 
 getFtpConfigurationInterface(This) ->
-        get({This, ftpConfigurationInterface}).
+        erlang:get({This, ftpConfigurationInterface}).
 
 setFtpConfigurationInterface(This, FtpConfigurationInterface) ->
-        put({This, ftpConfigurationInterface}, FtpConfigurationInterface).
+        erlang:put({This, ftpConfigurationInterface}, FtpConfigurationInterface).
 

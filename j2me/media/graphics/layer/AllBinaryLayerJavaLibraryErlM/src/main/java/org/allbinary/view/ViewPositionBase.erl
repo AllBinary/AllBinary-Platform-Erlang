@@ -23,7 +23,7 @@
     apply('GPoint', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_VIEW_POSITION'}, 'ViewPositionBase':new(0, 0, 0)),
+    erlang:put({?MODULE, 'NULL_VIEW_POSITION'}, 'ViewPositionBase':new(0, 0, 0)),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, X, Y, Z),
     This.
 
@@ -42,13 +42,13 @@ new(X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         init_fields(This).
 
 getX2(This) ->
-        (get({This, '$class'})):getX(This).
+        (erlang:get({This, '$class'})):getX(This).
 
 getY2(This) ->
-        (get({This, '$class'})):getY(This).
+        (erlang:get({This, '$class'})):getY(This).
 
 getZ2(This) ->
-        (get({This, '$class'})):getZ(This).
+        (erlang:get({This, '$class'})):getZ(This).
 
 setAllbinaryLayer(This, AllbinaryLayer) ->
         ok.

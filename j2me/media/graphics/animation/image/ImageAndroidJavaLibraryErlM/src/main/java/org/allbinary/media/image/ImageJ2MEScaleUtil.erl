@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageJ2MEScaleUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageJ2MEScaleUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -28,12 +28,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageJ2MEScaleUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageJ2MEScaleUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,13 +43,14 @@ new() ->
 
 % throws Exception
 scaleArray(This, Images, Width, Height) when (is_tuple(Images) orelse Images =:= undefined), is_integer(Width), is_integer(Height) ->
+        erlang:put({local, ?MODULE, 'N65763', images}, Images),
         lists:foreach(fun(Index) ->
-            Image = array:get(Index, Images),
-            array:set(Index, (fun(Target_N65853) -> (get({Target_N65853, '$class'})):createImage2(Target_N65853, 'GameFeatureImageCacheFactory':getInstance(), Image, (float(Width) / 2.0), float((get({Image, '$class'})):getWidth(Image)), float(Height), float((get({Image, '$class'})):getHeight(Image)), false) end)('ImageScaleUtil':getInstance()), Images)
-        end, lists:seq(0, array:size(Images) - 1)),
-        Images.
+            Image = array:get(Index, erlang:get({local, ?MODULE, 'N65763', images})),
+            erlang:put({local, ?MODULE, 'N65763', images}, array:set(Index, (fun(Target_N65853) -> (erlang:get({Target_N65853, '$class'})):createImage2(Target_N65853, 'GameFeatureImageCacheFactory':getInstance(), Image, (float(Width) / 2.0), float((erlang:get({Image, '$class'})):getWidth(Image)), float(Height), float((erlang:get({Image, '$class'})):getHeight(Image)), false) end)('ImageScaleUtil':getInstance()), erlang:get({local, ?MODULE, 'N65763', images})))
+        end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N65763', images})) - 1)),
+        erlang:get({local, ?MODULE, 'N65763', images}).
 
 % throws Exception
 scale(This, Image, Width, Height) when is_integer(Width), is_integer(Height) ->
-        (fun(Target_N66185) -> (get({Target_N66185, '$class'})):createImage2(Target_N66185, 'GameFeatureImageCacheFactory':getInstance(), Image, float(Width), float((get({Image, '$class'})):getWidth(Image)), float(Height), float((get({Image, '$class'})):getHeight(Image)), false) end)('ImageScaleUtil':getInstance()).
+        (fun(Target_N66185) -> (erlang:get({Target_N66185, '$class'})):createImage2(Target_N66185, 'GameFeatureImageCacheFactory':getInstance(), Image, float(Width), float((erlang:get({Image, '$class'})):getWidth(Image)), float(Height), float((erlang:get({Image, '$class'})):getHeight(Image)), false) end)('ImageScaleUtil':getInstance()).
 

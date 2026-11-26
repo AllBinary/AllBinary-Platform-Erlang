@@ -33,34 +33,34 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
         'User':'$init'(This),
         init_fields(This),
-        put({This, subscription}, 'Subscription':new()).
+        erlang:put({This, subscription}, 'Subscription':new()).
 
 new(UserHashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UserHashMap),
     This.
 
 '$init'(This, UserHashMap) ->
         'User':'$init'(This, UserHashMap),
         init_fields(This),
-        put({This, subscription}, 'Subscription':new()).
+        erlang:put({This, subscription}, 'Subscription':new()).
 
 validateSession(This, WeblisketSession) ->
         'User':validateSession(This, WeblisketSession),
-        (get({This, '$class'})):updateSession(This, WeblisketSession).
+        (erlang:get({This, '$class'})):updateSession(This, WeblisketSession).
 
 updateSession(This, WeblisketSession) ->
-        (get({WeblisketSession, '$class'})):setStoreName(WeblisketSession, (get({This, '$class'})):getPermissions(This)).
+        (erlang:get({WeblisketSession, '$class'})):setStoreName(WeblisketSession, (erlang:get({This, '$class'})):getPermissions(This)).
 
 isSessionValid(This) ->
-        (get({get({This, subscription}), '$class'})):isSubscribed(get({This, subscription})).
+        (fun(Target_N66135) -> (erlang:get({Target_N66135, '$class'})):isSubscribed(Target_N66135) end)(erlang:get({This, subscription})).
 

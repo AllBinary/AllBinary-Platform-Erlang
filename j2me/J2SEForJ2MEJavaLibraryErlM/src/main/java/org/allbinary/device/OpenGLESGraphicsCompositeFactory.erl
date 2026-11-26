@@ -18,17 +18,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLESGraphicsCompositeFactory':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLESGraphicsCompositeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, openGLESGraphicsFactory}, 'OpenGLESGraphicsFactory':new()),
+    erlang:put({This, openGLESGraphicsFactory}, 'OpenGLESGraphicsFactory':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,11 +37,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLESGraphicsCompositeFactory', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLESGraphicsCompositeFactory', instance)).
 
 set(This, OpenGLESGraphicsFactory) ->
-        put({This, openGLESGraphicsFactory}, OpenGLESGraphicsFactory).
+        erlang:put({This, openGLESGraphicsFactory}, OpenGLESGraphicsFactory).
 
 get(This) ->
-        get({This, openGLESGraphicsFactory}).
+        erlang:get({This, openGLESGraphicsFactory}).
 

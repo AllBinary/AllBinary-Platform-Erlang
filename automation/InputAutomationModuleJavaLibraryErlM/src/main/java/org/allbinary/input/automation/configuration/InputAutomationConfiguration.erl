@@ -36,11 +36,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'FILENAME'}, "InputAutomationConfig.xml"),
+    erlang:put({?MODULE, 'FILENAME'}, "InputAutomationConfig.xml"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, installed, false),
     allbinary_java:init_field(This, inputAutomationModuleConfigurationList, undefined),
     ok.
@@ -49,7 +49,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -58,26 +58,26 @@ new() ->
         ok.
 
 getFile() ->
-        'JavaFile':new(get(allbinary_java:static_key('InputAutomationConfiguration', 'FILENAME'))).
+        'JavaFile':new(erlang:get(allbinary_java:static_key('InputAutomationConfiguration', 'FILENAME'))).
 
 isInstalled(This) ->
-        get({This, installed}).
+        erlang:get({This, installed}).
 
 setInstalled(This, Installed) when is_boolean(Installed) ->
-        put({This, installed}, Installed),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Installed: ", Installed]), This, "setIntalled").
+        erlang:put({This, installed}, Installed),
+        (fun(Target_N66532) -> (erlang:get({Target_N66532, '$class'})):putF(Target_N66532, allbinary_java:string_concat(["Installed: ", Installed]), This, "setIntalled") end)(erlang:get({This, logUtil})).
 
 getInputAutomationModuleConfigurationList(This) ->
-        get({This, inputAutomationModuleConfigurationList}).
+        erlang:get({This, inputAutomationModuleConfigurationList}).
 
 % throws Exception
 save(This) ->
         Document = 'DomDocumentHelper':create(),
-        File = 'JavaFile':new(get(allbinary_java:static_key('InputAutomationConfiguration', 'FILENAME'))),
-        (fun(Target_N66779) -> (get({Target_N66779, '$class'})):copy(Target_N66779, 'AbPath':new((get({File, '$class'})):getAbsolutePath(File), get({'StringUtil':getInstance(), 'EMPTY_STRING'})), 'AbPath':new(allbinary_java:string_concat([(get({File, '$class'})):getAbsolutePath(File), ".bak.xml"]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)('FileUtil':getInstance()),
+        File = 'JavaFile':new(erlang:get(allbinary_java:static_key('InputAutomationConfiguration', 'FILENAME'))),
+        (fun(Target_N66779) -> (erlang:get({Target_N66779, '$class'})):copy(Target_N66779, 'AbPath':new((erlang:get({File, '$class'})):getAbsolutePath(File), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})), 'AbPath':new(allbinary_java:string_concat([(erlang:get({File, '$class'})):getAbsolutePath(File), ".bak.xml"]), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)('FileUtil':getInstance()),
         JaxbContext = 'JAXBContext':newInstance('InputAutomationConfiguration'),
-        Marshaller = (get({JaxbContext, '$class'})):createMarshaller(JaxbContext),
-        (get({Marshaller, '$class'})):setProperty(Marshaller, get(allbinary_java:static_key('Marshaller', 'JAXB_FORMATTED_OUTPUT')), true),
-        (get({Marshaller, '$class'})):marshal(Marshaller, This, Document),
+        Marshaller = (erlang:get({JaxbContext, '$class'})):createMarshaller(JaxbContext),
+        (erlang:get({Marshaller, '$class'})):setProperty(Marshaller, erlang:get(allbinary_java:static_key('Marshaller', 'JAXB_FORMATTED_OUTPUT')), true),
+        (erlang:get({Marshaller, '$class'})):marshal(Marshaller, This, Document),
         'DomDocumentFileHelper':save('FileWrapperUtil':wrapFile(File), Document).
 

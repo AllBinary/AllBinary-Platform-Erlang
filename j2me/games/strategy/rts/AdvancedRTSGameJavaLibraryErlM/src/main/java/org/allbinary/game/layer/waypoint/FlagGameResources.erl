@@ -25,25 +25,25 @@
     apply('BasicGameResources', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'ICON'}, "_icon"),
-    put({?MODULE, 'BUILD'}, "_build"),
-    put({?MODULE, 'DESTROY'}, "_destroy"),
-    put({?MODULE, 'ICON_BUILD'}, allbinary_java:string_concat(["_icon", get(allbinary_java:static_key('FlagGameResources', 'BUILD'))])),
+    erlang:put({?MODULE, 'ICON'}, "_icon"),
+    erlang:put({?MODULE, 'BUILD'}, "_build"),
+    erlang:put({?MODULE, 'DESTROY'}, "_destroy"),
+    erlang:put({?MODULE, 'ICON_BUILD'}, allbinary_java:string_concat(["_icon", erlang:get(allbinary_java:static_key('FlagGameResources', 'BUILD'))])),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, 'RESOURCE_ICON_ANIMATION'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, 'RESOURCE_ICON_BUILD'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, 'RESOURCE_ICON'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, 'ICON_SIZE'}, "_64_by_64.png"),
+    erlang:put({This, 'NAME'}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, 'RESOURCE_ICON_ANIMATION'}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, 'RESOURCE_ICON_BUILD'}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, 'RESOURCE_ICON'}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, 'ICON_SIZE'}, "_64_by_64.png"),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -55,29 +55,29 @@ new() ->
 % throws Exception
 append(This, ROOT, SizeString) when (is_list(ROOT) orelse ROOT =:= undefined), (is_list(SizeString) orelse SizeString =:= undefined) ->
         'BasicGameResources':append(This, ROOT, SizeString),
-        String = (fun(Target_N66221) -> (get({Target_N66221, '$class'})):getName(Target_N66221) end)('GameGraphicsResourceUtil':getInstance()),
-        (fun(Target_N66264) -> (get({Target_N66264, '$class'})):delete(Target_N66264, 0, (fun(Target_N66293) -> (get({Target_N66293, '$class'})):length(Target_N66293) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N66323) -> (get({Target_N66323, '$class'})):append(Target_N66323, ROOT) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N66362) -> (get({Target_N66362, '$class'})):append(Target_N66362, get(allbinary_java:static_key('FlagGameResources', 'DESTROY'))) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N66409) -> (get({Target_N66409, '$class'})):append(Target_N66409, String) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N66448) -> (get({Target_N66448, '$class'})):append(Target_N66448, SizeString) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        put({This, 'RESOURCE_DESTROY'}, (fun(Target_N66502) -> (get({Target_N66502, '$class'})):toString(Target_N66502) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))),
-        (fun(Target_N66531) -> (get({Target_N66531, '$class'})):delete(Target_N66531, 0, (fun(Target_N66560) -> (get({Target_N66560, '$class'})):length(Target_N66560) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N66590) -> (get({Target_N66590, '$class'})):append(Target_N66590, get(allbinary_java:static_key('FlagGameResources', 'ICON'))) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N66637) -> (get({Target_N66637, '$class'})):append(Target_N66637, ROOT) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        put({This, 'RESOURCE_ICON_ANIMATION'}, (fun(Target_N66691) -> (get({Target_N66691, '$class'})):toString(Target_N66691) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))),
-        (fun(Target_N66720) -> (get({Target_N66720, '$class'})):delete(Target_N66720, 0, (fun(Target_N66749) -> (get({Target_N66749, '$class'})):length(Target_N66749) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N66779) -> (get({Target_N66779, '$class'})):append(Target_N66779, ROOT) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N66818) -> (get({Target_N66818, '$class'})):append(Target_N66818, get(allbinary_java:static_key('FlagGameResources', 'ICON'))) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N66865) -> (get({Target_N66865, '$class'})):append(Target_N66865, String) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N66904) -> (get({Target_N66904, '$class'})):append(Target_N66904, get({This, 'ICON_SIZE'})) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        put({This, 'RESOURCE_ICON'}, (fun(Target_N66961) -> (get({Target_N66961, '$class'})):toString(Target_N66961) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))),
-        (fun(Target_N66990) -> (get({Target_N66990, '$class'})):delete(Target_N66990, 0, (fun(Target_N67019) -> (get({Target_N67019, '$class'})):length(Target_N67019) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer)))) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N67049) -> (get({Target_N67049, '$class'})):append(Target_N67049, ROOT) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N67088) -> (get({Target_N67088, '$class'})):append(Target_N67088, get(allbinary_java:static_key('FlagGameResources', 'ICON_BUILD'))) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N67135) -> (get({Target_N67135, '$class'})):append(Target_N67135, String) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        (fun(Target_N67174) -> (get({Target_N67174, '$class'})):append(Target_N67174, get({This, 'ICON_SIZE'})) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
-        put({This, 'RESOURCE_ICON_BUILD'}, (fun(Target_N67231) -> (get({Target_N67231, '$class'})):toString(Target_N67231) end)(get(allbinary_java:static_key('BasicGameResources', stringBuffer))));
+        String = (fun(Target_N66221) -> (erlang:get({Target_N66221, '$class'})):getName(Target_N66221) end)('GameGraphicsResourceUtil':getInstance()),
+        (fun(Target_N66264) -> (erlang:get({Target_N66264, '$class'})):delete(Target_N66264, 0, (fun(Target_N66293) -> (erlang:get({Target_N66293, '$class'})):length(Target_N66293) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer)))) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66323) -> (erlang:get({Target_N66323, '$class'})):append(Target_N66323, ROOT) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66362) -> (erlang:get({Target_N66362, '$class'})):append(Target_N66362, erlang:get(allbinary_java:static_key('FlagGameResources', 'DESTROY'))) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66409) -> (erlang:get({Target_N66409, '$class'})):append(Target_N66409, String) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66448) -> (erlang:get({Target_N66448, '$class'})):append(Target_N66448, SizeString) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        erlang:put({This, 'RESOURCE_DESTROY'}, (fun(Target_N66502) -> (erlang:get({Target_N66502, '$class'})):toString(Target_N66502) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer)))),
+        (fun(Target_N66531) -> (erlang:get({Target_N66531, '$class'})):delete(Target_N66531, 0, (fun(Target_N66560) -> (erlang:get({Target_N66560, '$class'})):length(Target_N66560) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer)))) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66590) -> (erlang:get({Target_N66590, '$class'})):append(Target_N66590, erlang:get(allbinary_java:static_key('FlagGameResources', 'ICON'))) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66637) -> (erlang:get({Target_N66637, '$class'})):append(Target_N66637, ROOT) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        erlang:put({This, 'RESOURCE_ICON_ANIMATION'}, (fun(Target_N66691) -> (erlang:get({Target_N66691, '$class'})):toString(Target_N66691) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer)))),
+        (fun(Target_N66720) -> (erlang:get({Target_N66720, '$class'})):delete(Target_N66720, 0, (fun(Target_N66749) -> (erlang:get({Target_N66749, '$class'})):length(Target_N66749) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer)))) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66779) -> (erlang:get({Target_N66779, '$class'})):append(Target_N66779, ROOT) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66818) -> (erlang:get({Target_N66818, '$class'})):append(Target_N66818, erlang:get(allbinary_java:static_key('FlagGameResources', 'ICON'))) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66865) -> (erlang:get({Target_N66865, '$class'})):append(Target_N66865, String) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N66904) -> (erlang:get({Target_N66904, '$class'})):append(Target_N66904, erlang:get({This, 'ICON_SIZE'})) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        erlang:put({This, 'RESOURCE_ICON'}, (fun(Target_N66961) -> (erlang:get({Target_N66961, '$class'})):toString(Target_N66961) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer)))),
+        (fun(Target_N66990) -> (erlang:get({Target_N66990, '$class'})):delete(Target_N66990, 0, (fun(Target_N67019) -> (erlang:get({Target_N67019, '$class'})):length(Target_N67019) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer)))) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N67049) -> (erlang:get({Target_N67049, '$class'})):append(Target_N67049, ROOT) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N67088) -> (erlang:get({Target_N67088, '$class'})):append(Target_N67088, erlang:get(allbinary_java:static_key('FlagGameResources', 'ICON_BUILD'))) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N67135) -> (erlang:get({Target_N67135, '$class'})):append(Target_N67135, String) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        (fun(Target_N67174) -> (erlang:get({Target_N67174, '$class'})):append(Target_N67174, erlang:get({This, 'ICON_SIZE'})) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))),
+        erlang:put({This, 'RESOURCE_ICON_BUILD'}, (fun(Target_N67231) -> (erlang:get({Target_N67231, '$class'})):toString(Target_N67231) end)(erlang:get(allbinary_java:static_key('BasicGameResources', stringBuffer))));
 append(This, Argument1, Argument2) ->
     'BasicGameResources':append(This, Argument1, Argument2).
 

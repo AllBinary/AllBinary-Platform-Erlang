@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,14 +42,14 @@ new() ->
 % throws Exception
 processAt(This, AllBinaryLayerManager, LayerInterface, Index) when is_integer(Index) ->
         ArtificialIntelligenceCompositeInterface = LayerInterface,
-        (fun(Target_N65768) -> (get({Target_N65768, '$class'})):processAI(Target_N65768, AllBinaryLayerManager) end)((get({ArtificialIntelligenceCompositeInterface, '$class'})):getArtificialIntelligenceInterface(ArtificialIntelligenceCompositeInterface));
+        (fun(Target_N65768) -> (erlang:get({Target_N65768, '$class'})):processAI(Target_N65768, AllBinaryLayerManager) end)((erlang:get({ArtificialIntelligenceCompositeInterface, '$class'})):getArtificialIntelligenceInterface(ArtificialIntelligenceCompositeInterface));
 processAt(This, Argument1, Argument2, Argument3) ->
     'LayerProcessor':processAt(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 isProcessorLayer(This, LayerInterface) ->
         try
-        case (get({LayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(LayerInterface) of
+        case (erlang:get({LayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(LayerInterface) of
             true ->
             throw({'$return', true});
             false ->

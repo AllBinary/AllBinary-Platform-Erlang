@@ -38,63 +38,63 @@
     apply('CustomTextBox', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'DISPLAY_COMMAND'}, 'Command':new("Register", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
-    put({?MODULE, 'SUBMIT_COMMAND'}, 'Command':new("Submit", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
+    erlang:put({?MODULE, 'DISPLAY_COMMAND'}, 'Command':new("Register", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
+    erlang:put({?MODULE, 'SUBMIT_COMMAND'}, 'Command':new("Submit", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Command', 'SCREEN')), 3)),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, pleaseWaitPaintable}, 'SimpleTextPaintable':new(get({get({This, commonStrings}), 'PLEASE_WAIT'}), get({'BasicColorFactory':getInstance(), 'WHITE'}))),
-    put({This, paintable}, 'NullPaintable':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, pleaseWaitPaintable}, 'SimpleTextPaintable':new(erlang:get({erlang:get({This, commonStrings}), 'PLEASE_WAIT'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}))),
+    erlang:put({This, paintable}, 'NullPaintable':getInstance()),
     ok.
 
 
 new(CmdListener, BackgrounBasicColor, ForegroundBasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CmdListener, BackgrounBasicColor, ForegroundBasicColor),
     This.
 
 '$init'(This, CmdListener, BackgrounBasicColor, ForegroundBasicColor) ->
-        'CustomTextBox':'$init'(This, CmdListener, "Enter Registration Code:", get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 60, get(allbinary_java:static_key('TextField', 'ANY')), 'Font':getDefaultFont(), BackgrounBasicColor, ForegroundBasicColor),
+        'CustomTextBox':'$init'(This, CmdListener, "Enter Registration Code:", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 60, erlang:get(allbinary_java:static_key('TextField', 'ANY')), 'Font':getDefaultFont(), BackgrounBasicColor, ForegroundBasicColor),
         init_fields(This).
 
 initCommands(This, CmdListener) ->
-        (get({This, '$class'})):removeAllCommands(This),
-        (get({This, '$class'})):addCommand(This, get({'GameCommandsFactory':getInstance(), 'CLOSE_AND_SHOW_GAME_CANVAS'})),
-        (get({This, '$class'})):addCommand(This, get({'GameCommandsFactory':getInstance(), 'TOGGLE_KEYBOARD'})),
-        (get({This, '$class'})):addCommand(This, get(allbinary_java:static_key('LicenseRegistrationTextBox', 'SUBMIT_COMMAND'))),
-        (get({This, '$class'})):setCommandListener(This, CmdListener).
+        (erlang:get({This, '$class'})):removeAllCommands(This),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({'GameCommandsFactory':getInstance(), 'CLOSE_AND_SHOW_GAME_CANVAS'})),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({'GameCommandsFactory':getInstance(), 'TOGGLE_KEYBOARD'})),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get(allbinary_java:static_key('LicenseRegistrationTextBox', 'SUBMIT_COMMAND'))),
+        (erlang:get({This, '$class'})):setCommandListener(This, CmdListener).
 
 open(This) ->
         try
             VirtualKeyboardEventHandler = 'VirtualKeyboardEventHandler':getInstance(),
-            (get({VirtualKeyboardEventHandler, '$class'})):fireEvent(VirtualKeyboardEventHandler, get({VirtualKeyboardEventHandler, 'SHOW_EVENT'}))
+            (erlang:get({VirtualKeyboardEventHandler, '$class'})):fireEvent(VirtualKeyboardEventHandler, erlang:get({VirtualKeyboardEventHandler, 'SHOW_EVENT'}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "open", E)
+            (fun(Target_N66942) -> (erlang:get({Target_N66942, '$class'})):put(Target_N66942, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "open", E) end)(erlang:get({This, logUtil}))
         end,
         'CustomTextBox':open(This),
-        put({This, paintable}, 'NullPaintable':getInstance()),
-        (get({This, '$class'})):repaint(This).
+        erlang:put({This, paintable}, 'NullPaintable':getInstance()),
+        (erlang:get({This, '$class'})):repaint(This).
 
 % throws Exception
 close(This) ->
         try
             VirtualKeyboardEventHandler = 'VirtualKeyboardEventHandler':getInstance(),
-            (get({VirtualKeyboardEventHandler, '$class'})):fireEvent(VirtualKeyboardEventHandler, get({VirtualKeyboardEventHandler, 'HIDE_EVENT'}))
+            (erlang:get({VirtualKeyboardEventHandler, '$class'})):fireEvent(VirtualKeyboardEventHandler, erlang:get({VirtualKeyboardEventHandler, 'HIDE_EVENT'}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "open", E)
+            (fun(Target_N67214) -> (erlang:get({Target_N67214, '$class'})):put(Target_N67214, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "open", E) end)(erlang:get({This, logUtil}))
         end,
-        put({This, paintable}, get({This, pleaseWaitPaintable})),
-        (get({This, '$class'})):repaint(This),
+        erlang:put({This, paintable}, erlang:get({This, pleaseWaitPaintable})),
+        (erlang:get({This, '$class'})):repaint(This),
         'CustomTextBox':close(This).
 
 paint(This, Graphics) ->
         'CustomTextBox':paint(This, Graphics),
-        (get({get({This, paintable}), '$class'})):paint(get({This, paintable}), Graphics).
+        (fun(Target_N67416) -> (erlang:get({Target_N67416, '$class'})):paint(Target_N67416, Graphics) end)(erlang:get({This, paintable})).
 
 submit(This) ->
-        CommandListener = (get({This, '$class'})):getCustomCommandListener(This),
-        (get({CommandListener, '$class'})):commandAction(CommandListener, get(allbinary_java:static_key('LicenseRegistrationTextBox', 'SUBMIT_COMMAND')), This).
+        CommandListener = (erlang:get({This, '$class'})):getCustomCommandListener(This),
+        (erlang:get({CommandListener, '$class'})):commandAction(CommandListener, erlang:get(allbinary_java:static_key('LicenseRegistrationTextBox', 'SUBMIT_COMMAND')), This).
 

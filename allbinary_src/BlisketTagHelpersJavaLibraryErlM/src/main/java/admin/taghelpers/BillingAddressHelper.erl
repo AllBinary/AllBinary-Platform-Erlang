@@ -38,8 +38,8 @@
     apply('Table', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, stringUtil}, 'StringUtil':getInstance()),
     allbinary_java:init_field(This, weblisketSession, undefined),
     allbinary_java:init_field(This, request, undefined),
     allbinary_java:init_field(This, userName, undefined),
@@ -51,42 +51,42 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     'Table':'$init'(This),
     init_fields(This),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)),
-        put({This, portion}, 'Portion':new(HashMap)),
-        (get({This, '$class'})):getAddressForm(This).
+        erlang:put({This, request}, (erlang:get({PageContext, '$class'})):getRequest(PageContext)),
+        erlang:put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)),
+        erlang:put({This, portion}, 'Portion':new(HashMap)),
+        (erlang:get({This, '$class'})):getAddressForm(This).
 
 getAddressForm(This) ->
-        put({This, userName}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('UserData', 'USERNAME')))),
-        case (get({This, userName}) =:= undefined) of
+        erlang:put({This, userName}, (fun(Target_N66660) -> (erlang:get({Target_N66660, '$class'})):getParameter(Target_N66660, erlang:get(allbinary_java:static_key('UserData', 'USERNAME'))) end)(erlang:get({This, request}))),
+        case (erlang:get({This, userName}) =:= undefined) of
             true ->
-            put({This, userName}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('WeblisketSessionData', 'REMOVABLEUSERNAME'))));
+            erlang:put({This, userName}, (fun(Target_N66745) -> (erlang:get({Target_N66745, '$class'})):getParameter(Target_N66745, erlang:get(allbinary_java:static_key('WeblisketSessionData', 'REMOVABLEUSERNAME'))) end)(erlang:get({This, request})));
             false -> ok
         end,
-        put({This, streetAddress}, 'StreetAddress':new(get({This, request}))).
+        erlang:put({This, streetAddress}, 'StreetAddress':new(erlang:get({This, request}))).
 
 drop(This) ->
         try
         try
-            Success = (fun(Target_N66878) -> (get({Target_N66878, '$class'})):drop(Target_N66878) end)('BillingAddressesEntity':new(get({get({This, stringUtil}), 'EMPTY_STRING'}))),
-            case (fun(Target_N66939) -> (get({Target_N66939, '$class'})):contains(Target_N66939, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Success = (fun(Target_N66878) -> (erlang:get({Target_N66878, '$class'})):drop(Target_N66878) end)('BillingAddressesEntity':new(erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'}))),
+            case (fun(Target_N66939) -> (erlang:get({Target_N66939, '$class'})):contains(Target_N66939, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, get({get({This, commonStrings}), 'DROP'}));
+                (fun(Target_N66998) -> (erlang:get({Target_N66998, '$class'})):putF(Target_N66998, Success, This, erlang:get({erlang:get({This, commonStrings}), 'DROP'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to drop Admin table",
-            case (fun(Target_N67112) -> (get({Target_N67112, '$class'})):contains(Target_N67112, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67112) -> (erlang:get({Target_N67112, '$class'})):contains(Target_N67112, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'DROP'}), E);
+                (fun(Target_N67171) -> (erlang:get({Target_N67171, '$class'})):put(Target_N67171, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'DROP'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -96,18 +96,18 @@ drop(This) ->
 create(This) ->
         try
         try
-            Success = (fun(Target_N67329) -> (get({Target_N67329, '$class'})):createTable(Target_N67329) end)('BillingAddressesEntity':new(get({get({This, stringUtil}), 'EMPTY_STRING'}))),
-            case (fun(Target_N67390) -> (get({Target_N67390, '$class'})):contains(Target_N67390, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Success = (fun(Target_N67329) -> (erlang:get({Target_N67329, '$class'})):createTable(Target_N67329) end)('BillingAddressesEntity':new(erlang:get({erlang:get({This, stringUtil}), 'EMPTY_STRING'}))),
+            case (fun(Target_N67390) -> (erlang:get({Target_N67390, '$class'})):contains(Target_N67390, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "create()");
+                (fun(Target_N67449) -> (erlang:get({Target_N67449, '$class'})):putF(Target_N67449, Success, This, "create()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to create user table",
-            case (fun(Target_N67548) -> (get({Target_N67548, '$class'})):contains(Target_N67548, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67548) -> (erlang:get({Target_N67548, '$class'})):contains(Target_N67548, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "create()", E);
+                (fun(Target_N67607) -> (erlang:get({Target_N67607, '$class'})):put(Target_N67607, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "create()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -118,19 +118,19 @@ restore(This) ->
         try
         try
             Success = "Restore Successful",
-            BillingAddressesEntity = 'BillingAddressesEntity':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            Result = (fun(Target_N67868) -> (get({Target_N67868, '$class'})):restoreTable(Target_N67868, BillingAddressesEntity, get({This, portion})) end)('AbSqlTableUtil':getInstance()),
-            case (fun(Target_N67933) -> (get({Target_N67933, '$class'})):contains(Target_N67933, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            BillingAddressesEntity = 'BillingAddressesEntity':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            Result = (fun(Target_N67868) -> (erlang:get({Target_N67868, '$class'})):restoreTable(Target_N67868, BillingAddressesEntity, erlang:get({This, portion})) end)('AbSqlTableUtil':getInstance()),
+            case (fun(Target_N67933) -> (erlang:get({Target_N67933, '$class'})):contains(Target_N67933, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "restore()");
+                (fun(Target_N67992) -> (erlang:get({Target_N67992, '$class'})):putF(Target_N67992, Success, This, "restore()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to restore backup",
-            case (fun(Target_N68091) -> (get({Target_N68091, '$class'})):contains(Target_N68091, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68091) -> (erlang:get({Target_N68091, '$class'})):contains(Target_N68091, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "restore()", E);
+                (fun(Target_N68150) -> (erlang:get({Target_N68150, '$class'})):put(Target_N68150, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "restore()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -141,18 +141,18 @@ backup(This) ->
         try
         try
             Success = "Backup Successful",
-            Result = (fun(Target_N68338) -> (get({Target_N68338, '$class'})):backupTable(Target_N68338, 'BillingAddressesEntity':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)('AbSqlTableUtil':getInstance()),
-            case (fun(Target_N68423) -> (get({Target_N68423, '$class'})):contains(Target_N68423, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Result = (fun(Target_N68338) -> (erlang:get({Target_N68338, '$class'})):backupTable(Target_N68338, 'BillingAddressesEntity':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)('AbSqlTableUtil':getInstance()),
+            case (fun(Target_N68423) -> (erlang:get({Target_N68423, '$class'})):contains(Target_N68423, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "backup()");
+                (fun(Target_N68482) -> (erlang:get({Target_N68482, '$class'})):putF(Target_N68482, Success, This, "backup()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to make backup",
-            case (fun(Target_N68581) -> (get({Target_N68581, '$class'})):contains(Target_N68581, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68581) -> (erlang:get({Target_N68581, '$class'})):contains(Target_N68581, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E);
+                (fun(Target_N68640) -> (erlang:get({Target_N68640, '$class'})):put(Target_N68640, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -163,18 +163,18 @@ insert(This) ->
         try
         try
             Success = "Successfully Added Billing Address",
-            (fun(Target_N68806) -> (get({Target_N68806, '$class'})):add(Target_N68806, get({This, streetAddress})) end)((fun(Target_N68813) -> (get({Target_N68813, '$class'})):getInstance(Target_N68813, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('BillingAddressesEntityFactory':getInstance())),
-            case (fun(Target_N68878) -> (get({Target_N68878, '$class'})):contains(Target_N68878, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (fun(Target_N68806) -> (erlang:get({Target_N68806, '$class'})):add(Target_N68806, erlang:get({This, streetAddress})) end)((fun(Target_N68813) -> (erlang:get({Target_N68813, '$class'})):getInstance(Target_N68813, (fun(Target_N68838) -> (erlang:get({Target_N68838, '$class'})):getUserName(Target_N68838) end)(erlang:get({This, weblisketSession}))) end)('BillingAddressesEntityFactory':getInstance())),
+            case (fun(Target_N68878) -> (erlang:get({Target_N68878, '$class'})):contains(Target_N68878, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "add()");
+                (fun(Target_N68937) -> (erlang:get({Target_N68937, '$class'})):putF(Target_N68937, Success, This, "add()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to add Billing Address",
-            case (fun(Target_N69036) -> (get({Target_N69036, '$class'})):contains(Target_N69036, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69036) -> (erlang:get({Target_N69036, '$class'})):contains(Target_N69036, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "add()", E);
+                (fun(Target_N69095) -> (erlang:get({Target_N69095, '$class'})):put(Target_N69095, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "add()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -185,18 +185,18 @@ update(This) ->
         try
         try
             Success = "Successfully Updated Billing Address",
-            (fun(Target_N69261) -> (get({Target_N69261, '$class'})):update(Target_N69261, get({This, streetAddress})) end)((fun(Target_N69268) -> (get({Target_N69268, '$class'})):getInstance(Target_N69268, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('BillingAddressesEntityFactory':getInstance())),
-            case (fun(Target_N69333) -> (get({Target_N69333, '$class'})):contains(Target_N69333, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (fun(Target_N69261) -> (erlang:get({Target_N69261, '$class'})):update(Target_N69261, erlang:get({This, streetAddress})) end)((fun(Target_N69268) -> (erlang:get({Target_N69268, '$class'})):getInstance(Target_N69268, (fun(Target_N69293) -> (erlang:get({Target_N69293, '$class'})):getUserName(Target_N69293) end)(erlang:get({This, weblisketSession}))) end)('BillingAddressesEntityFactory':getInstance())),
+            case (fun(Target_N69333) -> (erlang:get({Target_N69333, '$class'})):contains(Target_N69333, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Successfull update of a user Billing Address table", This, "update()");
+                (fun(Target_N69392) -> (erlang:get({Target_N69392, '$class'})):putF(Target_N69392, "Successfull update of a user Billing Address table", This, "update()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed update of a User Billing Address Table",
-            case (fun(Target_N69487) -> (get({Target_N69487, '$class'})):contains(Target_N69487, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69487) -> (erlang:get({Target_N69487, '$class'})):contains(Target_N69487, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
+                (fun(Target_N69546) -> (erlang:get({Target_N69546, '$class'})):put(Target_N69546, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -207,19 +207,19 @@ setToShippingAddress(This) ->
         try
         try
             ShippingAddressesEntityFactory = 'ShippingAddressesEntityFactory':getInstance(),
-            StreetAddress = (fun(Target_N69732) -> (get({Target_N69732, '$class'})):getDefault(Target_N69732) end)((get({ShippingAddressesEntityFactory, '$class'})):getInstance(ShippingAddressesEntityFactory, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession})))),
+            StreetAddress = (fun(Target_N69732) -> (erlang:get({Target_N69732, '$class'})):getDefault(Target_N69732) end)((erlang:get({ShippingAddressesEntityFactory, '$class'})):getInstance(ShippingAddressesEntityFactory, (fun(Target_N69756) -> (erlang:get({Target_N69756, '$class'})):getUserName(Target_N69756) end)(erlang:get({This, weblisketSession})))),
             case (StreetAddress =/= undefined) of
                 true ->
-                (fun(Target_N69836) -> (get({Target_N69836, '$class'})):add(Target_N69836, StreetAddress) end)((get({ShippingAddressesEntityFactory, '$class'})):getInstance(ShippingAddressesEntityFactory, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))));
+                (fun(Target_N69836) -> (erlang:get({Target_N69836, '$class'})):add(Target_N69836, StreetAddress) end)((erlang:get({ShippingAddressesEntityFactory, '$class'})):getInstance(ShippingAddressesEntityFactory, (fun(Target_N69860) -> (erlang:get({Target_N69860, '$class'})):getUserName(Target_N69860) end)(erlang:get({This, weblisketSession}))));
                 false ->
                 throw({'$return', "No Shipping Address"})
             end,
-            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+            throw({'$return', erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to Set Billing address to Shipping Address",
-            case (fun(Target_N69971) -> (get({Target_N69971, '$class'})):contains(Target_N69971, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69971) -> (erlang:get({Target_N69971, '$class'})):contains(Target_N69971, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setToShippingAddress()", E);
+                (fun(Target_N70030) -> (erlang:get({Target_N70030, '$class'})):put(Target_N70030, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "setToShippingAddress()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -230,18 +230,18 @@ delete(This) ->
         try
         try
             Success = "Successfully Removed Billing Address",
-            (fun(Target_N70196) -> (get({Target_N70196, '$class'})):remove(Target_N70196, (get({get({This, streetAddress}), '$class'})):getId(get({This, streetAddress}))) end)((fun(Target_N70203) -> (get({Target_N70203, '$class'})):getInstance(Target_N70203, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('BillingAddressesEntityFactory':getInstance())),
-            case (fun(Target_N70291) -> (get({Target_N70291, '$class'})):contains(Target_N70291, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (fun(Target_N70196) -> (erlang:get({Target_N70196, '$class'})):remove(Target_N70196, (fun(Target_N70264) -> (erlang:get({Target_N70264, '$class'})):getId(Target_N70264) end)(erlang:get({This, streetAddress}))) end)((fun(Target_N70203) -> (erlang:get({Target_N70203, '$class'})):getInstance(Target_N70203, (fun(Target_N70228) -> (erlang:get({Target_N70228, '$class'})):getUserName(Target_N70228) end)(erlang:get({This, weblisketSession}))) end)('BillingAddressesEntityFactory':getInstance())),
+            case (fun(Target_N70291) -> (erlang:get({Target_N70291, '$class'})):contains(Target_N70291, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
+                (fun(Target_N70350) -> (erlang:get({Target_N70350, '$class'})):putF(Target_N70350, Success, This, "delete()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to remove Billing Address",
-            case (fun(Target_N70449) -> (get({Target_N70449, '$class'})):contains(Target_N70449, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70449) -> (erlang:get({Target_N70449, '$class'})):contains(Target_N70449, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
+                (fun(Target_N70508) -> (erlang:get({Target_N70508, '$class'})):put(Target_N70508, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -252,18 +252,18 @@ set(This) ->
         try
         try
             Success = "Successfully Set Billing Address",
-            (fun(Target_N70674) -> (get({Target_N70674, '$class'})):setDefault(Target_N70674, (get({get({This, streetAddress}), '$class'})):getId(get({This, streetAddress}))) end)((fun(Target_N70681) -> (get({Target_N70681, '$class'})):getInstance(Target_N70681, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))) end)('BillingAddressesEntityFactory':getInstance())),
-            case (fun(Target_N70754) -> (get({Target_N70754, '$class'})):contains(Target_N70754, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (fun(Target_N70674) -> (erlang:get({Target_N70674, '$class'})):setDefault(Target_N70674, (fun(Target_N70729) -> (erlang:get({Target_N70729, '$class'})):getId(Target_N70729) end)(erlang:get({This, streetAddress}))) end)((fun(Target_N70681) -> (erlang:get({Target_N70681, '$class'})):getInstance(Target_N70681, (fun(Target_N70706) -> (erlang:get({Target_N70706, '$class'})):getUserName(Target_N70706) end)(erlang:get({This, weblisketSession}))) end)('BillingAddressesEntityFactory':getInstance())),
+            case (fun(Target_N70754) -> (erlang:get({Target_N70754, '$class'})):contains(Target_N70754, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "set()");
+                (fun(Target_N70813) -> (erlang:get({Target_N70813, '$class'})):putF(Target_N70813, Success, This, "set()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to set billing Address",
-            case (fun(Target_N70912) -> (get({Target_N70912, '$class'})):contains(Target_N70912, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N70912) -> (erlang:get({Target_N70912, '$class'})):contains(Target_N70912, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "set()", E);
+                (fun(Target_N70971) -> (erlang:get({Target_N70971, '$class'})):put(Target_N70971, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "set()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})

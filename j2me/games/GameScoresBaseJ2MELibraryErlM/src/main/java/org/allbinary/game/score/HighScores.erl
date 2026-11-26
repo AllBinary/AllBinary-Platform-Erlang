@@ -25,10 +25,10 @@
 -allbinary_implements(['HighScoresInterface']).
 
 init_fields(This) ->
-    put({This, orderedHighScoresList}, 'BasicArrayListD':new()),
+    erlang:put({This, orderedHighScoresList}, 'BasicArrayListD':new()),
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, heading, undefined),
-    put({This, columnOneHeading}, "Name"),
+    erlang:put({This, columnOneHeading}, "Name"),
     allbinary_java:init_field(This, columnTwoHeading, undefined),
     ok.
 
@@ -36,39 +36,39 @@ init_fields(This) ->
 new(Name, Heading, ColumnTwoHeading) when (is_list(Name) orelse Name =:= undefined), (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Heading, ColumnTwoHeading),
     This.
 
 '$init'(This, Name, Heading, ColumnTwoHeading) when (is_list(Name) orelse Name =:= undefined), (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name),
-        put({This, heading}, Heading),
-        put({This, columnTwoHeading}, ColumnTwoHeading).
+        erlang:put({This, name}, Name),
+        erlang:put({This, heading}, Heading),
+        erlang:put({This, columnTwoHeading}, ColumnTwoHeading).
 
 setList(This, OrderedHighScoresList) ->
-        put({This, orderedHighScoresList}, OrderedHighScoresList).
+        erlang:put({This, orderedHighScoresList}, OrderedHighScoresList).
 
 getList(This) ->
-        get({This, orderedHighScoresList}).
+        erlang:get({This, orderedHighScoresList}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getTotal(This) ->
-        (fun(Target_N66255) -> (get({Target_N66255, '$class'})):size(Target_N66255) end)((get({This, '$class'})):getList(This)).
+        (fun(Target_N66255) -> (erlang:get({Target_N66255, '$class'})):size(Target_N66255) end)((erlang:get({This, '$class'})):getList(This)).
 
 addHighScore(This, NewHighScore) ->
-        (get({get({This, orderedHighScoresList}), '$class'})):add(get({This, orderedHighScoresList}), NewHighScore).
+        (fun(Target_N66315) -> (erlang:get({Target_N66315, '$class'})):add(Target_N66315, NewHighScore) end)(erlang:get({This, orderedHighScoresList})).
 
 getHeading(This) ->
-        get({This, heading}).
+        erlang:get({This, heading}).
 
 getColumnOneHeading(This) ->
-        get({This, columnOneHeading}).
+        erlang:get({This, columnOneHeading}).
 
 getColumnTwoHeading(This) ->
-        get({This, columnTwoHeading}).
+        erlang:get({This, columnTwoHeading}).
 
 % throws Exception
 isBestScore(This, NewHighScore) ->
@@ -76,10 +76,10 @@ isBestScore(This, NewHighScore) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "HighScores: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, heading})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'TOTAL_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({This, orderedHighScoresList}), '$class'})):size(get({This, orderedHighScoresList}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "HighScores: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, heading})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonLabels':getInstance(), 'TOTAL_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N66842) -> (erlang:get({Target_N66842, '$class'})):size(Target_N66842) end)(erlang:get({This, orderedHighScoresList}))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -19,18 +19,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, 'MAX'}, 5000000),
-    put({This, extension}, "log"),
-    put({This, backupFileExt}, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([get({'AbPathData':getInstance(), 'EXTENSION_SEP'}), "bak"]), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), "txt"])),
-    put({This, 'ALLBINARY'}, "allbinary"),
-    put({This, 'NAME'}, "LOG_NAME"),
-    put({This, 'DESCRIPTION'}, "LOG_DESCRIPTION"),
+    erlang:put({This, 'MAX'}, 5000000),
+    erlang:put({This, extension}, "log"),
+    erlang:put({This, backupFileExt}, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat([erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'}), "bak"]), erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), "txt"])),
+    erlang:put({This, 'ALLBINARY'}, "allbinary"),
+    erlang:put({This, 'NAME'}, "LOG_NAME"),
+    erlang:put({This, 'DESCRIPTION'}, "LOG_DESCRIPTION"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

@@ -32,7 +32,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, pageContext, undefined),
     allbinary_java:init_field(This, requestMapInterface, undefined),
     allbinary_java:init_field(This, page, undefined),
@@ -44,67 +44,67 @@ init_fields(This) ->
 new(ParentHelperTag, Page, Command, ParamVector, PageContext) when (is_list(Page) orelse Page =:= undefined), (is_list(Command) orelse Command =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ParentHelperTag, Page, Command, ParamVector, PageContext),
     This.
 
 '$init'(This, ParentHelperTag, Page, Command, ParamVector, PageContext) when (is_list(Page) orelse Page =:= undefined), (is_list(Command) orelse Command =:= undefined) ->
     init_fields(This),
-        put({This, pageContext}, PageContext),
-        put({This, page}, Page),
-        put({This, command}, Command),
-        put({This, paramVector}, ParamVector),
-        put({This, requestMapInterface}, (fun(Target_N66341) -> (get({Target_N66341, '$class'})):getRequestMapInterface(Target_N66341, ParentHelperTag) end)('InventoryItemViewParentTagHelper':getInstance())).
+        erlang:put({This, pageContext}, PageContext),
+        erlang:put({This, page}, Page),
+        erlang:put({This, command}, Command),
+        erlang:put({This, paramVector}, ParamVector),
+        erlang:put({This, requestMapInterface}, (fun(Target_N66341) -> (erlang:get({Target_N66341, '$class'})):getRequestMapInterface(Target_N66341, ParentHelperTag) end)('InventoryItemViewParentTagHelper':getInstance())).
 
 % throws Exception
 forward(This) ->
         try
-            case (get({This, '$class'})):shouldForward(This) of
+            case (erlang:get({This, '$class'})):shouldForward(This) of
                 true ->
-                Params = (get({This, '$class'})):getParams(This),
+                Params = (erlang:get({This, '$class'})):getParams(This),
                 StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, page})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, Params),
-                (get({get({This, pageContext}), '$class'})):forward(get({This, pageContext}), (get({StringBuffer, '$class'})):toString(StringBuffer));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, page})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Params),
+                (fun(Target_N66671) -> (erlang:get({Target_N66671, '$class'})):forward(Target_N66671, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)) end)(erlang:get({This, pageContext}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (fun(Target_N66778) -> (get({Target_N66778, '$class'})):contains(Target_N66778, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66778) -> (erlang:get({Target_N66778, '$class'})):contains(Target_N66778, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "forward()", E);
+                (fun(Target_N66837) -> (erlang:get({Target_N66837, '$class'})):put(Target_N66837, erlang:get({CommonStrings, 'EXCEPTION'}), This, "forward()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end
         end.
 
 getParams(This) ->
         CommonSeps = 'CommonSeps':getInstance(),
-        AMP = get({CommonSeps, 'AMPERSAND'}),
-        QUESTION = get({CommonSeps, 'QUESTION'}),
-        EQUALS = get({CommonSeps, 'EQUALS'}),
-        HashMap = (get({get({This, requestMapInterface}), '$class'})):getRequestHashMap(get({This, requestMapInterface})),
+        AMP = erlang:get({CommonSeps, 'AMPERSAND'}),
+        QUESTION = erlang:get({CommonSeps, 'QUESTION'}),
+        EQUALS = erlang:get({CommonSeps, 'EQUALS'}),
+        HashMap = (fun(Target_N67170) -> (erlang:get({Target_N67170, '$class'})):getRequestHashMap(Target_N67170) end)(erlang:get({This, requestMapInterface})),
         StringBuffer = 'StringMaker':new(),
-        Size = (get({get({This, paramVector}), '$class'})):size(get({This, paramVector})),
+        Size = (fun(Target_N67255) -> (erlang:get({Target_N67255, '$class'})):size(Target_N67255) end)(erlang:get({This, paramVector})),
         lists:foreach(fun(Index) ->
-            Key = (get({get({This, paramVector}), '$class'})):get(get({This, paramVector}), Index),
-            Value = (get({HashMap, '$class'})):get(HashMap, Key),
+            Key = (fun(Target_N67308) -> (erlang:get({Target_N67308, '$class'})):get(Target_N67308, Index) end)(erlang:get({This, paramVector})),
+            Value = (erlang:get({HashMap, '$class'})):get(HashMap, Key),
             case (Index =/= 0) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, AMP);
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, AMP);
                 false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, QUESTION)
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, QUESTION)
             end,
-            (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-            (get({StringBuffer, '$class'})):append(StringBuffer, EQUALS),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Value)
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Key),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, EQUALS),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Value)
         end, lists:seq(0, Size - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 shouldForward(This) ->
         try
-        HashMap = (get({get({This, requestMapInterface}), '$class'})):getRequestHashMap(get({This, requestMapInterface})),
-        RequestCommand = (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))),
-        case ((fun(Target_N67873) -> (get({Target_N67873, '$class'})):isEmpty(Target_N67873, get({This, command})) end)('StringValidationUtil':getInstance()) orelse (((not (fun(Target_N67922) -> (get({Target_N67922, '$class'})):isEmpty(Target_N67922, RequestCommand) end)('StringValidationUtil':getInstance())) andalso ((get({get({This, command}), '$class'})):compareTo(get({This, command}), RequestCommand) =:= 0)))) of
+        HashMap = (fun(Target_N67757) -> (erlang:get({Target_N67757, '$class'})):getRequestHashMap(Target_N67757) end)(erlang:get({This, requestMapInterface})),
+        RequestCommand = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('GLOBALS2', 'ADMINCOMMAND'))),
+        case ((fun(Target_N67873) -> (erlang:get({Target_N67873, '$class'})):isEmpty(Target_N67873, erlang:get({This, command})) end)('StringValidationUtil':getInstance()) orelse (((not (fun(Target_N67922) -> (erlang:get({Target_N67922, '$class'})):isEmpty(Target_N67922, RequestCommand) end)('StringValidationUtil':getInstance())) andalso ((fun(Target_N67962) -> (erlang:get({Target_N67962, '$class'})):compareTo(Target_N67962, RequestCommand) end)(erlang:get({This, command})) =:= 0)))) of
             true ->
             throw({'$return', true});
             false -> ok

@@ -22,8 +22,8 @@
 -allbinary_implements(['ProceduralAnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, vectorExplosionGenerator}, 'VectorExplosionGenerator':getInstance()),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
+    erlang:put({This, vectorExplosionGenerator}, 'VectorExplosionGenerator':getInstance()),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
     allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
 
@@ -31,26 +31,26 @@ init_fields(This) ->
 new(BasicColor, AnimationBehaviorFactory) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColor, AnimationBehaviorFactory),
     This.
 
 '$init'(This, BasicColor, AnimationBehaviorFactory) ->
     init_fields(This),
-        put({This, animationBehaviorFactory}, AnimationBehaviorFactory),
-        (get({This, '$class'})):setBasicColorP(This, BasicColor).
+        erlang:put({This, animationBehaviorFactory}, AnimationBehaviorFactory),
+        (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor).
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->
         VectorRotationAnimationInterface = AnimationInterface,
-        Frame = (get({VectorRotationAnimationInterface, '$class'})):getFrame(VectorRotationAnimationInterface),
-        FramePoints = (get({VectorRotationAnimationInterface, '$class'})):getPoints(VectorRotationAnimationInterface, Frame),
-        Points = (get({get({This, vectorExplosionGenerator}), '$class'})):getInstance(get({This, vectorExplosionGenerator}), FramePoints, 6, get({get({This, vectorExplosionGenerator}), 'ROTATION'})),
-        'VectorRotationAnimation':new(Points, (get({This, '$class'})):getBasicColorP(This), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory}))).
+        Frame = (erlang:get({VectorRotationAnimationInterface, '$class'})):getFrame(VectorRotationAnimationInterface),
+        FramePoints = (erlang:get({VectorRotationAnimationInterface, '$class'})):getPoints(VectorRotationAnimationInterface, Frame),
+        Points = (fun(Target_N66111) -> (erlang:get({Target_N66111, '$class'})):getInstance(Target_N66111, FramePoints, 6, erlang:get({erlang:get({This, vectorExplosionGenerator}), 'ROTATION'})) end)(erlang:get({This, vectorExplosionGenerator})),
+        'VectorRotationAnimation':new(Points, (erlang:get({This, '$class'})):getBasicColorP(This), (fun(Target_N66226) -> (erlang:get({Target_N66226, '$class'})):getOrCreateInstance(Target_N66226) end)(erlang:get({This, animationBehaviorFactory}))).
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor).
+        erlang:put({This, basicColor}, BasicColor).
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 

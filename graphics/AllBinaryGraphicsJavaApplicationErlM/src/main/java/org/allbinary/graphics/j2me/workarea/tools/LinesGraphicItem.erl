@@ -46,26 +46,26 @@
 -allbinary_implements(['GraphicItemInterface']).
 
 static_init() ->
-    put({?MODULE, 'RECT'}, "rect"),
-    put({?MODULE, 'ARC'}, "arc"),
-    put({?MODULE, 'STRING'}, "string"),
-    put({?MODULE, 'CHAR'}, "char"),
-    put({?MODULE, 'IMAGE'}, "image"),
-    put({?MODULE, item}, 0),
-    put({?MODULE, 'NAME'}, "Line Tool"),
+    erlang:put({?MODULE, 'RECT'}, "rect"),
+    erlang:put({?MODULE, 'ARC'}, "arc"),
+    erlang:put({?MODULE, 'STRING'}, "string"),
+    erlang:put({?MODULE, 'CHAR'}, "char"),
+    erlang:put({?MODULE, 'IMAGE'}, "image"),
+    erlang:put({?MODULE, item}, 0),
+    erlang:put({?MODULE, 'NAME'}, "Line Tool"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
     allbinary_java:init_field(This, treeNode, undefined),
     allbinary_java:init_field(This, pointTreeNodeVector, undefined),
     allbinary_java:init_field(This, currentMousePoint, undefined),
     allbinary_java:init_field(This, fulcrumPoint, undefined),
-    put({This, active}, false),
-    put({This, theta}, 0.0),
-    put({This, color}, 'Color':new((fun(Target_N66885) -> (get({Target_N66885, '$class'})):intValue(Target_N66885) end)(get({'BasicColorFactory':getInstance(), 'WHITE'})))),
+    erlang:put({This, active}, false),
+    erlang:put({This, theta}, 0.0),
+    erlang:put({This, color}, 'Color':new((fun(Target_N66885) -> (erlang:get({Target_N66885, '$class'})):intValue(Target_N66885) end)(erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})))),
     allbinary_java:init_field(This, points, undefined),
     ok.
 
@@ -73,43 +73,43 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, points}, 'Points':new()),
+        erlang:put({This, points}, 'Points':new()),
         try
-            (get({This, '$class'})):init(This),
-            put({This, active}, true)
+            (erlang:get({This, '$class'})):init(This),
+            erlang:put({This, active}, true)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
+            (fun(Target_N67066) -> (erlang:get({Target_N67066, '$class'})):put(Target_N67066, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 new(LinesNode) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LinesNode),
     This.
 
 '$init'(This, LinesNode) ->
     init_fields(This),
-        put({This, points}, 'Points':new()),
-        (get({This, '$class'})):init(This),
-        put({This, active}, false),
-        LineNodes = (fun(Target_N67269) -> (get({Target_N67269, '$class'})):getWithoutTextNodes(Target_N67269, (get({LinesNode, '$class'})):getChildNodes(LinesNode)) end)('DomHelper':getInstance()),
-        NumberOfLines = (get({LineNodes, '$class'})):size(LineNodes),
+        erlang:put({This, points}, 'Points':new()),
+        (erlang:get({This, '$class'})):init(This),
+        erlang:put({This, active}, false),
+        LineNodes = (fun(Target_N67269) -> (erlang:get({Target_N67269, '$class'})):getWithoutTextNodes(Target_N67269, (erlang:get({LinesNode, '$class'})):getChildNodes(LinesNode)) end)('DomHelper':getInstance()),
+        NumberOfLines = (erlang:get({LineNodes, '$class'})):size(LineNodes),
         lists:foreach(fun(Index) ->
-            LineNode = (get({LineNodes, '$class'})):get(LineNodes, Index),
-            PointNodes = (fun(Target_N67452) -> (get({Target_N67452, '$class'})):getWithoutTextNodes(Target_N67452, (get({LineNode, '$class'})):getChildNodes(LineNode)) end)('DomHelper':getInstance()),
-            PointOneNode = (fun(Target_N67522) -> (get({Target_N67522, '$class'})):searchNodeList(Target_N67522, get({'PointsDomUtil':getInstance(), 'POINTONE'}), PointNodes) end)('DomHelper':getInstance()),
-            (get({This, '$class'})):addPoint(This, (get({PointOneNode, '$class'})):getChildNodes(PointOneNode)),
+            LineNode = (erlang:get({LineNodes, '$class'})):get(LineNodes, Index),
+            PointNodes = (fun(Target_N67452) -> (erlang:get({Target_N67452, '$class'})):getWithoutTextNodes(Target_N67452, (erlang:get({LineNode, '$class'})):getChildNodes(LineNode)) end)('DomHelper':getInstance()),
+            PointOneNode = (fun(Target_N67522) -> (erlang:get({Target_N67522, '$class'})):searchNodeList(Target_N67522, erlang:get({'PointsDomUtil':getInstance(), 'POINTONE'}), PointNodes) end)('DomHelper':getInstance()),
+            (erlang:get({This, '$class'})):addPoint(This, (erlang:get({PointOneNode, '$class'})):getChildNodes(PointOneNode)),
             case (Index =:= (NumberOfLines - 1)) of
                 true ->
-                PointTwoNode = (fun(Target_N67680) -> (get({Target_N67680, '$class'})):searchNodeList(Target_N67680, get({'PointsDomUtil':getInstance(), 'POINTTWO'}), PointNodes) end)('DomHelper':getInstance()),
-                (get({This, '$class'})):addPoint(This, (get({PointTwoNode, '$class'})):getChildNodes(PointTwoNode));
+                PointTwoNode = (fun(Target_N67680) -> (erlang:get({Target_N67680, '$class'})):searchNodeList(Target_N67680, erlang:get({'PointsDomUtil':getInstance(), 'POINTTWO'}), PointNodes) end)('DomHelper':getInstance()),
+                (erlang:get({This, '$class'})):addPoint(This, (erlang:get({PointTwoNode, '$class'})):getChildNodes(PointTwoNode));
                 false -> ok
             end
         end, lists:seq(0, NumberOfLines - 1)),
@@ -121,119 +121,119 @@ new(LinesNode) ->
 
 % throws Exception
 init(This) ->
-        put({This, treeNode}, 'DefaultMutableTreeNode':new((get({'PointsDomUtil':getInstance(), 'LINES'}) + get(allbinary_java:static_key('LinesGraphicItem', item))))),
-        put(allbinary_java:static_key('LinesGraphicItem', item), get(allbinary_java:static_key('LinesGraphicItem', item)) + 1),
-        (get({get({This, points}), '$class'})):init(get({This, points})),
-        put({This, pointTreeNodeVector}, 'BasicArrayListD':new()),
-        put({This, fulcrumPoint}, (fun(Target_N68140) -> (get({Target_N68140, '$class'})):createXY(Target_N68140, 0, 0) end)('PointFactory':getInstance())).
+        erlang:put({This, treeNode}, 'DefaultMutableTreeNode':new((erlang:get({'PointsDomUtil':getInstance(), 'LINES'}) + erlang:get(allbinary_java:static_key('LinesGraphicItem', item))))),
+        erlang:put(allbinary_java:static_key('LinesGraphicItem', item), erlang:get(allbinary_java:static_key('LinesGraphicItem', item)) + 1),
+        (fun(Target_N68070) -> (erlang:get({Target_N68070, '$class'})):init(Target_N68070) end)(erlang:get({This, points})),
+        erlang:put({This, pointTreeNodeVector}, 'BasicArrayListD':new()),
+        erlang:put({This, fulcrumPoint}, (fun(Target_N68140) -> (erlang:get({Target_N68140, '$class'})):createXY(Target_N68140, 0, 0) end)('PointFactory':getInstance())).
 
 % throws Exception
 translate(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N68216) -> (get({Target_N68216, '$class'})):setStatus(Target_N68216, allbinary_java:string_concat(["Translating: ", (get({get({This, points}), '$class'})):getPoints(get({This, points}))])) end)('StatusFactory':getInstance()),
-        BasicGraphicsPipeline = 'BasicGraphicsPipeline':new((get({get({This, points}), '$class'})):getPoints(get({This, points}))),
-        (get({BasicGraphicsPipeline, '$class'})):translate(BasicGraphicsPipeline, X, Y),
-        put({This, points}, 'Points':new()),
-        (get({get({This, points}), '$class'})):addPoints(get({This, points}), (get({BasicGraphicsPipeline, '$class'})):getMatrix(BasicGraphicsPipeline)).
+        (fun(Target_N68216) -> (erlang:get({Target_N68216, '$class'})):setStatus(Target_N68216, allbinary_java:string_concat(["Translating: ", (fun(Target_N68249) -> (erlang:get({Target_N68249, '$class'})):getPoints(Target_N68249) end)(erlang:get({This, points}))])) end)('StatusFactory':getInstance()),
+        BasicGraphicsPipeline = 'BasicGraphicsPipeline':new((fun(Target_N68296) -> (erlang:get({Target_N68296, '$class'})):getPoints(Target_N68296) end)(erlang:get({This, points}))),
+        (erlang:get({BasicGraphicsPipeline, '$class'})):translate(BasicGraphicsPipeline, X, Y),
+        erlang:put({This, points}, 'Points':new()),
+        (fun(Target_N68407) -> (erlang:get({Target_N68407, '$class'})):addPoints(Target_N68407, (erlang:get({BasicGraphicsPipeline, '$class'})):getMatrix(BasicGraphicsPipeline)) end)(erlang:get({This, points})).
 
 setRotate(This, Theta) when is_number(Theta) ->
-        put({local, theta}, Theta),
-        (fun Loop() -> case (get({local, theta}) > (2 * get(allbinary_java:static_key('Math', 'PI')))) of true ->
-            put({local, theta}, (get({local, theta}) - (2 * get(allbinary_java:static_key('Math', 'PI'))))),
+        erlang:put({local, ?MODULE, 'N68503', theta}, Theta),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N68503', theta}) > (2 * erlang:get(allbinary_java:static_key('Math', 'PI')))) of true ->
+            erlang:put({local, ?MODULE, 'N68503', theta}, (erlang:get({local, ?MODULE, 'N68503', theta}) - (2 * erlang:get(allbinary_java:static_key('Math', 'PI'))))),
             Loop();
         false -> ok end end)(),
-        (fun Loop() -> case (get({local, theta}) < 0.0) of true ->
-            put({local, theta}, (get({local, theta}) + (2 * get(allbinary_java:static_key('Math', 'PI'))))),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N68503', theta}) < 0.0) of true ->
+            erlang:put({local, ?MODULE, 'N68503', theta}, (erlang:get({local, ?MODULE, 'N68503', theta}) + (2 * erlang:get(allbinary_java:static_key('Math', 'PI'))))),
             Loop();
         false -> ok end end)(),
-        put({This, theta}, get({local, theta})).
+        erlang:put({This, theta}, erlang:get({local, ?MODULE, 'N68503', theta})).
 
 addRotate(This, Theta) when is_number(Theta) ->
-        (get({This, '$class'})):setRotate(This, (get({This, theta}) + Theta)).
+        (erlang:get({This, '$class'})):setRotate(This, (erlang:get({This, theta}) + Theta)).
 
 setAngle(This, Angle) when is_number(Angle) ->
-        (get({This, '$class'})):setRotate(This, ((Angle) * math:pi() / 180)).
+        (erlang:get({This, '$class'})):setRotate(This, ((Angle) * math:pi() / 180)).
 
 addAngle(This, Angle) when is_number(Angle) ->
-        (get({This, '$class'})):setRotate(This, (get({This, theta}) + ((Angle) * math:pi() / 180))).
+        (erlang:get({This, '$class'})):setRotate(This, (erlang:get({This, theta}) + ((Angle) * math:pi() / 180))).
 
 getTreeNode(This) ->
-        get({This, treeNode}).
+        erlang:get({This, treeNode}).
 
 getName(This) ->
-        get(allbinary_java:static_key('LinesGraphicItem', 'NAME')).
+        erlang:get(allbinary_java:static_key('LinesGraphicItem', 'NAME')).
 
 getStaticName() ->
-        get(allbinary_java:static_key('LinesGraphicItem', 'NAME')).
+        erlang:get(allbinary_java:static_key('LinesGraphicItem', 'NAME')).
 
 % throws Exception
 addPoint(This, PointNodes) ->
-        List = (fun(Target_N69226) -> (get({Target_N69226, '$class'})):getWithoutTextNodes(Target_N69226, PointNodes) end)('DomHelper':getInstance()),
-        XNode = (fun(Target_N69288) -> (get({Target_N69288, '$class'})):searchNodeList(Target_N69288, get({'PositionStrings':getInstance(), 'X'}), List) end)('DomHelper':getInstance()),
-        XTextNode = (get({XNode, '$class'})):getFirstChild(XNode),
-        XInteger = (get({XTextNode, '$class'})):getNodeValue(XTextNode),
-        YNode = (fun(Target_N69475) -> (get({Target_N69475, '$class'})):searchNodeList(Target_N69475, get({'PositionStrings':getInstance(), 'Y'}), List) end)('DomHelper':getInstance()),
-        YTextNode = (get({YNode, '$class'})):getFirstChild(YNode),
-        YInteger = (get({YTextNode, '$class'})):getNodeValue(YTextNode),
-        Point = (fun(Target_N69662) -> (get({Target_N69662, '$class'})):createXY(Target_N69662, (get({XInteger, '$class'})):intValue(XInteger), (get({YInteger, '$class'})):intValue(YInteger)) end)('PointFactory':getInstance()),
-        (get({This, '$class'})):addPoint(This, Point)
+        List = (fun(Target_N69226) -> (erlang:get({Target_N69226, '$class'})):getWithoutTextNodes(Target_N69226, PointNodes) end)('DomHelper':getInstance()),
+        XNode = (fun(Target_N69288) -> (erlang:get({Target_N69288, '$class'})):searchNodeList(Target_N69288, erlang:get({'PositionStrings':getInstance(), 'X'}), List) end)('DomHelper':getInstance()),
+        XTextNode = (erlang:get({XNode, '$class'})):getFirstChild(XNode),
+        XInteger = (erlang:get({XTextNode, '$class'})):getNodeValue(XTextNode),
+        YNode = (fun(Target_N69475) -> (erlang:get({Target_N69475, '$class'})):searchNodeList(Target_N69475, erlang:get({'PositionStrings':getInstance(), 'Y'}), List) end)('DomHelper':getInstance()),
+        YTextNode = (erlang:get({YNode, '$class'})):getFirstChild(YNode),
+        YInteger = (erlang:get({YTextNode, '$class'})):getNodeValue(YTextNode),
+        Point = (fun(Target_N69662) -> (erlang:get({Target_N69662, '$class'})):createXY(Target_N69662, (erlang:get({XInteger, '$class'})):intValue(XInteger), (erlang:get({YInteger, '$class'})):intValue(YInteger)) end)('PointFactory':getInstance()),
+        (erlang:get({This, '$class'})):addPoint(This, Point)
 % unreachable Java overload addPoint(GPoint point) has the same guards as an earlier clause
 .
 
 % throws Exception
 addPoint__LNodeList_2(This, PointNodes) ->
-        List = (fun(Target_N69226) -> (get({Target_N69226, '$class'})):getWithoutTextNodes(Target_N69226, PointNodes) end)('DomHelper':getInstance()),
-        XNode = (fun(Target_N69288) -> (get({Target_N69288, '$class'})):searchNodeList(Target_N69288, get({'PositionStrings':getInstance(), 'X'}), List) end)('DomHelper':getInstance()),
-        XTextNode = (get({XNode, '$class'})):getFirstChild(XNode),
-        XInteger = (get({XTextNode, '$class'})):getNodeValue(XTextNode),
-        YNode = (fun(Target_N69475) -> (get({Target_N69475, '$class'})):searchNodeList(Target_N69475, get({'PositionStrings':getInstance(), 'Y'}), List) end)('DomHelper':getInstance()),
-        YTextNode = (get({YNode, '$class'})):getFirstChild(YNode),
-        YInteger = (get({YTextNode, '$class'})):getNodeValue(YTextNode),
-        Point = (fun(Target_N69662) -> (get({Target_N69662, '$class'})):createXY(Target_N69662, (get({XInteger, '$class'})):intValue(XInteger), (get({YInteger, '$class'})):intValue(YInteger)) end)('PointFactory':getInstance()),
-        (get({This, '$class'})):addPoint(This, Point).
+        List = (fun(Target_N69226) -> (erlang:get({Target_N69226, '$class'})):getWithoutTextNodes(Target_N69226, PointNodes) end)('DomHelper':getInstance()),
+        XNode = (fun(Target_N69288) -> (erlang:get({Target_N69288, '$class'})):searchNodeList(Target_N69288, erlang:get({'PositionStrings':getInstance(), 'X'}), List) end)('DomHelper':getInstance()),
+        XTextNode = (erlang:get({XNode, '$class'})):getFirstChild(XNode),
+        XInteger = (erlang:get({XTextNode, '$class'})):getNodeValue(XTextNode),
+        YNode = (fun(Target_N69475) -> (erlang:get({Target_N69475, '$class'})):searchNodeList(Target_N69475, erlang:get({'PositionStrings':getInstance(), 'Y'}), List) end)('DomHelper':getInstance()),
+        YTextNode = (erlang:get({YNode, '$class'})):getFirstChild(YNode),
+        YInteger = (erlang:get({YTextNode, '$class'})):getNodeValue(YTextNode),
+        Point = (fun(Target_N69662) -> (erlang:get({Target_N69662, '$class'})):createXY(Target_N69662, (erlang:get({XInteger, '$class'})):intValue(XInteger), (erlang:get({YInteger, '$class'})):intValue(YInteger)) end)('PointFactory':getInstance()),
+        (erlang:get({This, '$class'})):addPoint(This, Point).
 
 addPoint__LGPoint_2(This, Point) ->
-        (fun(Target_N69826) -> (get({Target_N69826, '$class'})):add(Target_N69826, Point) end)((get({get({This, points}), '$class'})):getPoints(get({This, points}))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({Point, '$class'})):toString(Point), This, "addPoint"),
-        (get({get({This, pointTreeNodeVector}), '$class'})):add(get({This, pointTreeNodeVector}), 'DefaultMutableTreeNode':new((get({Point, '$class'})):toString(Point))),
-        (get({get({This, treeNode}), '$class'})):add(get({This, treeNode}), (get({get({This, pointTreeNodeVector}), '$class'})):get(get({This, pointTreeNodeVector}), ((get({get({This, pointTreeNodeVector}), '$class'})):size(get({This, pointTreeNodeVector})) - 1))).
+        (fun(Target_N69826) -> (erlang:get({Target_N69826, '$class'})):add(Target_N69826, Point) end)((fun(Target_N69833) -> (erlang:get({Target_N69833, '$class'})):getPoints(Target_N69833) end)(erlang:get({This, points}))),
+        (fun(Target_N69868) -> (erlang:get({Target_N69868, '$class'})):putF(Target_N69868, (erlang:get({Point, '$class'})):toString(Point), This, "addPoint") end)(erlang:get({This, logUtil})),
+        (fun(Target_N69917) -> (erlang:get({Target_N69917, '$class'})):add(Target_N69917, 'DefaultMutableTreeNode':new((erlang:get({Point, '$class'})):toString(Point))) end)(erlang:get({This, pointTreeNodeVector})),
+        (fun(Target_N69974) -> (erlang:get({Target_N69974, '$class'})):add(Target_N69974, (fun(Target_N69997) -> (erlang:get({Target_N69997, '$class'})):get(Target_N69997, ((fun(Target_N70021) -> (erlang:get({Target_N70021, '$class'})):size(Target_N70021) end)(erlang:get({This, pointTreeNodeVector})) - 1)) end)(erlang:get({This, pointTreeNodeVector}))) end)(erlang:get({This, treeNode})).
 
 
 removePoint(This) ->
-        put({local, point}, undefined),
-        case ((get({get({This, points}), '$class'})):getSize(get({This, points})) > 0) of
+        erlang:put({local, ?MODULE, 'N70100', point}, undefined),
+        case ((fun(Target_N70145) -> (erlang:get({Target_N70145, '$class'})):getSize(Target_N70145) end)(erlang:get({This, points})) > 0) of
             true ->
-            LastPoint = ((get({get({This, points}), '$class'})):getSize(get({This, points})) - 1),
-            put({local, point}, (fun(Target_N70243) -> (get({Target_N70243, '$class'})):removeAt(Target_N70243, LastPoint) end)((get({get({This, points}), '$class'})):getPoints(get({This, points})))),
-            Index = ((get({get({This, pointTreeNodeVector}), '$class'})):size(get({This, pointTreeNodeVector})) - 1),
+            LastPoint = ((fun(Target_N70189) -> (erlang:get({Target_N70189, '$class'})):getSize(Target_N70189) end)(erlang:get({This, points})) - 1),
+            erlang:put({local, ?MODULE, 'N70100', point}, (fun(Target_N70243) -> (erlang:get({Target_N70243, '$class'})):removeAt(Target_N70243, LastPoint) end)((fun(Target_N70250) -> (erlang:get({Target_N70250, '$class'})):getPoints(Target_N70250) end)(erlang:get({This, points})))),
+            Index = ((fun(Target_N70307) -> (erlang:get({Target_N70307, '$class'})):size(Target_N70307) end)(erlang:get({This, pointTreeNodeVector})) - 1),
             case (Index > 0) of
                 true ->
-                (get({get({This, treeNode}), '$class'})):remove(get({This, treeNode}), (get({get({This, pointTreeNodeVector}), '$class'})):get(get({This, pointTreeNodeVector}), Index)),
-                (get({get({This, pointTreeNodeVector}), '$class'})):remove(get({This, pointTreeNodeVector}), Index);
+                (fun(Target_N70371) -> (erlang:get({Target_N70371, '$class'})):remove(Target_N70371, (fun(Target_N70394) -> (erlang:get({Target_N70394, '$class'})):get(Target_N70394, Index) end)(erlang:get({This, pointTreeNodeVector}))) end)(erlang:get({This, treeNode})),
+                (fun(Target_N70439) -> (erlang:get({Target_N70439, '$class'})):remove(Target_N70439, Index) end)(erlang:get({This, pointTreeNodeVector}));
                 false -> ok
             end;
             false -> ok
         end,
-        get({local, point}).
+        erlang:get({local, ?MODULE, 'N70100', point}).
 
 isActive(This) ->
-        get({This, active}).
+        erlang:get({This, active}).
 
 deactivate(This) ->
-        put({This, active}, false).
+        erlang:put({This, active}, false).
 
 activate(This) ->
-        put({This, active}, true).
+        erlang:put({This, active}, true).
 
 % throws Exception
 duplicatePoints(This, List) ->
-        Size = (get({List, '$class'})):size(List),
+        Size = (erlang:get({List, '$class'})):size(List),
         lists:foreach(fun(Index) ->
-            Point = (get({List, '$class'})):get(List, Index),
+            Point = (erlang:get({List, '$class'})):get(List, Index),
             case (Point =/= undefined) of
                 true ->
-                (fun(Target_N70801) -> (get({Target_N70801, '$class'})):add(Target_N70801, (fun(Target_N70829) -> (get({Target_N70829, '$class'})):createXY(Target_N70829, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) end)('PointFactory':getInstance())) end)((get({get({This, points}), '$class'})):getPoints(get({This, points}))),
-                (get({get({This, pointTreeNodeVector}), '$class'})):add(get({This, pointTreeNodeVector}), 'DefaultMutableTreeNode':new((get({Point, '$class'})):toString(Point))),
-                (get({get({This, treeNode}), '$class'})):add(get({This, treeNode}), (get({get({This, pointTreeNodeVector}), '$class'})):get(get({This, pointTreeNodeVector}), ((get({get({This, pointTreeNodeVector}), '$class'})):size(get({This, pointTreeNodeVector})) - 1)));
+                (fun(Target_N70801) -> (erlang:get({Target_N70801, '$class'})):add(Target_N70801, (fun(Target_N70829) -> (erlang:get({Target_N70829, '$class'})):createXY(Target_N70829, (erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point)) end)('PointFactory':getInstance())) end)((fun(Target_N70808) -> (erlang:get({Target_N70808, '$class'})):getPoints(Target_N70808) end)(erlang:get({This, points}))),
+                (fun(Target_N70894) -> (erlang:get({Target_N70894, '$class'})):add(Target_N70894, 'DefaultMutableTreeNode':new((erlang:get({Point, '$class'})):toString(Point))) end)(erlang:get({This, pointTreeNodeVector})),
+                (fun(Target_N70951) -> (erlang:get({Target_N70951, '$class'})):add(Target_N70951, (fun(Target_N70974) -> (erlang:get({Target_N70974, '$class'})):get(Target_N70974, ((fun(Target_N70998) -> (erlang:get({Target_N70998, '$class'})):size(Target_N70998) end)(erlang:get({This, pointTreeNodeVector})) - 1)) end)(erlang:get({This, pointTreeNodeVector}))) end)(erlang:get({This, treeNode}));
                 false -> ok
             end
         end, lists:seq(0, Size - 1)).
@@ -241,86 +241,86 @@ duplicatePoints(This, List) ->
 % throws Exception
 duplicate(This) ->
         LinesGraphicItem = 'LinesGraphicItem':new(),
-        (get({LinesGraphicItem, '$class'})):duplicatePoints(LinesGraphicItem, (get({get({This, points}), '$class'})):getPoints(get({This, points}))),
-        (get({LinesGraphicItem, '$class'})):deactivate(LinesGraphicItem),
+        (erlang:get({LinesGraphicItem, '$class'})):duplicatePoints(LinesGraphicItem, (fun(Target_N71220) -> (erlang:get({Target_N71220, '$class'})):getPoints(Target_N71220) end)(erlang:get({This, points}))),
+        (erlang:get({LinesGraphicItem, '$class'})):deactivate(LinesGraphicItem),
         LinesGraphicItem.
 
 getAngle(This) ->
-        ((get({This, theta})) * 180 / math:pi()).
+        ((erlang:get({This, theta})) * 180 / math:pi()).
 
 setFulcrumPoint(This, Point) ->
-        put({This, fulcrumPoint}, Point).
+        erlang:put({This, fulcrumPoint}, Point).
 
 paint(This, G, CanvasAngle, Dimension, X, Y) when is_integer(X), is_integer(Y) ->
         try
             Graphics = G,
-            (get({Graphics, '$class'})):setColor(Graphics, (get({This, '$class'})):getColor(This)),
-            (get({Graphics, '$class'})):setStroke(Graphics, 'BasicStroke':new(X)),
-            case ((get({This, '$class'})):isActive(This) andalso (get({This, currentMousePoint}) =/= undefined)) of
+            (erlang:get({Graphics, '$class'})):setColor(Graphics, (erlang:get({This, '$class'})):getColor(This)),
+            (erlang:get({Graphics, '$class'})):setStroke(Graphics, 'BasicStroke':new(X)),
+            case ((erlang:get({This, '$class'})):isActive(This) andalso (erlang:get({This, currentMousePoint}) =/= undefined)) of
                 true ->
-                (fun(Target_N71626) -> (get({Target_N71626, '$class'})):add(Target_N71626, get({This, currentMousePoint})) end)((get({get({This, points}), '$class'})):getPoints(get({This, points})));
+                (fun(Target_N71626) -> (erlang:get({Target_N71626, '$class'})):add(Target_N71626, erlang:get({This, currentMousePoint})) end)((fun(Target_N71633) -> (erlang:get({Target_N71633, '$class'})):getPoints(Target_N71633) end)(erlang:get({This, points})));
                 false -> ok
             end,
-            TempPointVector = (fun(Target_N71682) -> (get({Target_N71682, '$class'})):doTransforms(Target_N71682, (get({get({This, points}), '$class'})):getPoints(get({This, points})), CanvasAngle, (fun(Target_N71734) -> (get({Target_N71734, '$class'})):createXY(Target_N71734, (get({Dimension, '$class'})):getWidth(Dimension), (get({Dimension, '$class'})):getHeight(Dimension)) end)('PointFactory':getInstance())) end)('PointsUtil':getInstance()),
-            case ((get({This, '$class'})):isActive(This) andalso (get({This, currentMousePoint}) =/= undefined)) of
+            TempPointVector = (fun(Target_N71682) -> (erlang:get({Target_N71682, '$class'})):doTransforms(Target_N71682, (fun(Target_N71707) -> (erlang:get({Target_N71707, '$class'})):getPoints(Target_N71707) end)(erlang:get({This, points})), CanvasAngle, (fun(Target_N71734) -> (erlang:get({Target_N71734, '$class'})):createXY(Target_N71734, (erlang:get({Dimension, '$class'})):getWidth(Dimension), (erlang:get({Dimension, '$class'})):getHeight(Dimension)) end)('PointFactory':getInstance())) end)('PointsUtil':getInstance()),
+            case ((erlang:get({This, '$class'})):isActive(This) andalso (erlang:get({This, currentMousePoint}) =/= undefined)) of
                 true ->
-                put({This, currentMousePoint}, (fun(Target_N71875) -> (get({Target_N71875, '$class'})):removeAt(Target_N71875, ((get({get({This, points}), '$class'})):getSize(get({This, points})) - 1)) end)((get({get({This, points}), '$class'})):getPoints(get({This, points}))));
+                erlang:put({This, currentMousePoint}, (fun(Target_N71875) -> (erlang:get({Target_N71875, '$class'})):removeAt(Target_N71875, ((fun(Target_N71907) -> (erlang:get({Target_N71907, '$class'})):getSize(Target_N71907) end)(erlang:get({This, points})) - 1)) end)((fun(Target_N71882) -> (erlang:get({Target_N71882, '$class'})):getPoints(Target_N71882) end)(erlang:get({This, points}))));
                 false -> ok
             end,
-            Size = (get({TempPointVector, '$class'})):size(TempPointVector),
-            put({local, firstPoint}, undefined),
+            Size = (erlang:get({TempPointVector, '$class'})):size(TempPointVector),
+            erlang:put({local, ?MODULE, 'N71440', firstPoint}, undefined),
             case (Size > 0) of
                 true ->
-                put({local, firstPoint}, (get({TempPointVector, '$class'})):get(TempPointVector, 0));
+                erlang:put({local, ?MODULE, 'N71440', firstPoint}, (erlang:get({TempPointVector, '$class'})):get(TempPointVector, 0));
                 false -> ok
             end,
             lists:foreach(fun(Index) ->
-                SecondPoint = (get({TempPointVector, '$class'})):get(TempPointVector, Index),
-                (get({Graphics, '$class'})):drawLine(Graphics, ((((get({get({local, firstPoint}), '$class'})):getX(get({local, firstPoint})) * X)) - ((X div 4))), ((((get({get({local, firstPoint}), '$class'})):getY(get({local, firstPoint})) * Y)) - ((Y div 4))), ((((get({SecondPoint, '$class'})):getX(SecondPoint) * X)) - ((X div 4))), ((((get({SecondPoint, '$class'})):getY(SecondPoint) * Y)) - ((Y div 4)))),
-                put({local, firstPoint}, SecondPoint)
+                SecondPoint = (erlang:get({TempPointVector, '$class'})):get(TempPointVector, Index),
+                (erlang:get({Graphics, '$class'})):drawLine(Graphics, ((((fun(Target_N72201) -> (erlang:get({Target_N72201, '$class'})):getX(Target_N72201) end)(erlang:get({local, ?MODULE, 'N71440', firstPoint})) * X)) - ((X div 4))), ((((fun(Target_N72260) -> (erlang:get({Target_N72260, '$class'})):getY(Target_N72260) end)(erlang:get({local, ?MODULE, 'N71440', firstPoint})) * Y)) - ((Y div 4))), ((((erlang:get({SecondPoint, '$class'})):getX(SecondPoint) * X)) - ((X div 4))), ((((erlang:get({SecondPoint, '$class'})):getY(SecondPoint) * Y)) - ((Y div 4)))),
+                erlang:put({local, ?MODULE, 'N71440', firstPoint}, SecondPoint)
             end, lists:seq(1, Size - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E)
+            (fun(Target_N72535) -> (erlang:get({Target_N72535, '$class'})):put(Target_N72535, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 toDom(This, CanvasDom) ->
-        (fun(Target_N72722) -> (get({Target_N72722, '$class'})):toDom(Target_N72722, CanvasDom, (get({get({This, points}), '$class'})):getPoints(get({This, points}))) end)('PointsDomUtil':getInstance()).
+        (fun(Target_N72722) -> (erlang:get({Target_N72722, '$class'})):toDom(Target_N72722, CanvasDom, (fun(Target_N72755) -> (erlang:get({Target_N72755, '$class'})):getPoints(Target_N72755) end)(erlang:get({This, points}))) end)('PointsDomUtil':getInstance()).
 
 isValid(This) ->
-        (get({get({This, points}), '$class'})):isValid(get({This, points})).
+        (fun(Target_N72841) -> (erlang:get({Target_N72841, '$class'})):isValid(Target_N72841) end)(erlang:get({This, points})).
 
 getPointsInterface(This) ->
-        get({This, points}).
+        erlang:get({This, points}).
 
 setPointsInterface(This, Points) ->
-        put({This, points}, Points).
+        erlang:put({This, points}, Points).
 
 getColor(This) ->
-        get({This, color}).
+        erlang:get({This, color}).
 
 setColor(This, Color) ->
-        put({This, color}, Color).
+        erlang:put({This, color}, Color).
 
 mouseClicked(This, MouseEvent, X, Y) when is_integer(X), is_integer(Y) ->
         try
-            MousePoint = (fun(Target_N73142) -> (get({Target_N73142, '$class'})):createXY(Target_N73142, get({(get({MouseEvent, '$class'})):getPoint(MouseEvent), x}), get({(get({MouseEvent, '$class'})):getPoint(MouseEvent), y})) end)('PointFactory':getInstance()),
-            case ((((get({MouseEvent, '$class'})):getModifiers(MouseEvent) band get({MouseEvent, 'BUTTON1_MASK'}))) =:= get({MouseEvent, 'BUTTON1_MASK'})) of
+            MousePoint = (fun(Target_N73142) -> (erlang:get({Target_N73142, '$class'})):createXY(Target_N73142, erlang:get({(erlang:get({MouseEvent, '$class'})):getPoint(MouseEvent), x}), erlang:get({(erlang:get({MouseEvent, '$class'})):getPoint(MouseEvent), y})) end)('PointFactory':getInstance()),
+            case ((((erlang:get({MouseEvent, '$class'})):getModifiers(MouseEvent) band erlang:get({MouseEvent, 'BUTTON1_MASK'}))) =:= erlang:get({MouseEvent, 'BUTTON1_MASK'})) of
                 true ->
-                Point = (fun(Target_N73437) -> (get({Target_N73437, '$class'})):createXY(Target_N73437, ((get({MousePoint, '$class'})):getX(MousePoint) / X), ((get({MousePoint, '$class'})):getY(MousePoint) / Y)) end)('PointFactory':getInstance()),
-                (fun(Target_N73541) -> (get({Target_N73541, '$class'})):setStatus(Target_N73541, allbinary_java:string_concat(["Line Point Added: ", (get({Point, '$class'})):toString(Point)])) end)('StatusFactory':getInstance()),
-                (get({This, '$class'})):addPoint(This, Point);
+                Point = (fun(Target_N73437) -> (erlang:get({Target_N73437, '$class'})):createXY(Target_N73437, allbinary_java:divide((erlang:get({MousePoint, '$class'})):getX(MousePoint), X), allbinary_java:divide((erlang:get({MousePoint, '$class'})):getY(MousePoint), Y)) end)('PointFactory':getInstance()),
+                (fun(Target_N73541) -> (erlang:get({Target_N73541, '$class'})):setStatus(Target_N73541, allbinary_java:string_concat(["Line Point Added: ", (erlang:get({Point, '$class'})):toString(Point)])) end)('StatusFactory':getInstance()),
+                (erlang:get({This, '$class'})):addPoint(This, Point);
                 false ->
-                case ((((get({MouseEvent, '$class'})):getModifiers(MouseEvent) band get({MouseEvent, 'BUTTON3_MASK'}))) =:= get({MouseEvent, 'BUTTON3_MASK'})) of
+                case ((((erlang:get({MouseEvent, '$class'})):getModifiers(MouseEvent) band erlang:get({MouseEvent, 'BUTTON3_MASK'}))) =:= erlang:get({MouseEvent, 'BUTTON3_MASK'})) of
                 true ->
-                (fun(Target_N73371) -> (get({Target_N73371, '$class'})):setStatus(Target_N73371, "Line Point Removed") end)('StatusFactory':getInstance()),
-                (get({This, '$class'})):removePoint(This);
+                (fun(Target_N73371) -> (erlang:get({Target_N73371, '$class'})):setStatus(Target_N73371, "Line Point Removed") end)('StatusFactory':getInstance()),
+                (erlang:get({This, '$class'})):removePoint(This);
                 false -> ok
             end
             end,
-            put({This, currentMousePoint}, MousePoint)
+            erlang:put({This, currentMousePoint}, MousePoint)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E)
+            (fun(Target_N73666) -> (erlang:get({Target_N73666, '$class'})):put(Target_N73666, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E) end)(erlang:get({This, logUtil}))
         end.
 
 mouseEntered(This, MouseEvent) ->
@@ -340,36 +340,36 @@ mouseDragged(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(X
 
 mouseMoved(This, MouseEvent, X, Y) when is_integer(X), is_integer(Y) ->
         try
-            MousePoint = (fun(Target_N74122) -> (get({Target_N74122, '$class'})):createXY(Target_N74122, get({(get({MouseEvent, '$class'})):getPoint(MouseEvent), x}), get({(get({MouseEvent, '$class'})):getPoint(MouseEvent), y})) end)('PointFactory':getInstance()),
-            Point = (fun(Target_N74224) -> (get({Target_N74224, '$class'})):createXY(Target_N74224, ((get({MousePoint, '$class'})):getX(MousePoint) / X), ((get({MousePoint, '$class'})):getY(MousePoint) / Y)) end)('PointFactory':getInstance()),
-            put({This, currentMousePoint}, Point)
+            MousePoint = (fun(Target_N74122) -> (erlang:get({Target_N74122, '$class'})):createXY(Target_N74122, erlang:get({(erlang:get({MouseEvent, '$class'})):getPoint(MouseEvent), x}), erlang:get({(erlang:get({MouseEvent, '$class'})):getPoint(MouseEvent), y})) end)('PointFactory':getInstance()),
+            Point = (fun(Target_N74224) -> (erlang:get({Target_N74224, '$class'})):createXY(Target_N74224, allbinary_java:divide((erlang:get({MousePoint, '$class'})):getX(MousePoint), X), allbinary_java:divide((erlang:get({MousePoint, '$class'})):getY(MousePoint), Y)) end)('PointFactory':getInstance()),
+            erlang:put({This, currentMousePoint}, Point)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E)
+            (fun(Target_N74368) -> (erlang:get({Target_N74368, '$class'})):put(Target_N74368, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E) end)(erlang:get({This, logUtil}))
         end.
 
 keyPressed(This, KeyEvent) ->
         try
-            KeyCode = (get({KeyEvent, '$class'})):getKeyCode(KeyEvent),
-            case (KeyCode =:= get({KeyEvent, 'VK_ESCAPE'})) of
+            KeyCode = (erlang:get({KeyEvent, '$class'})):getKeyCode(KeyEvent),
+            case (KeyCode =:= erlang:get({KeyEvent, 'VK_ESCAPE'})) of
                 true ->
-                (fun(Target_N74879) -> (get({Target_N74879, '$class'})):setStatus(Target_N74879, "Deactivated") end)('StatusFactory':getInstance()),
-                (get({This, '$class'})):deactivate(This);
+                (fun(Target_N74879) -> (erlang:get({Target_N74879, '$class'})):setStatus(Target_N74879, "Deactivated") end)('StatusFactory':getInstance()),
+                (erlang:get({This, '$class'})):deactivate(This);
                 false ->
-                case (KeyCode =:= get({KeyEvent, 'VK_UP'})) of
+                case (KeyCode =:= erlang:get({KeyEvent, 'VK_UP'})) of
                 true ->
-                (get({This, '$class'})):translate(This, 0, (-1));
+                (erlang:get({This, '$class'})):translate(This, 0, (-1));
                 false ->
-                case (KeyCode =:= get({KeyEvent, 'VK_DOWN'})) of
+                case (KeyCode =:= erlang:get({KeyEvent, 'VK_DOWN'})) of
                 true ->
-                (get({This, '$class'})):translate(This, 0, 1);
+                (erlang:get({This, '$class'})):translate(This, 0, 1);
                 false ->
-                case (KeyCode =:= get({KeyEvent, 'VK_LEFT'})) of
+                case (KeyCode =:= erlang:get({KeyEvent, 'VK_LEFT'})) of
                 true ->
-                (get({This, '$class'})):translate(This, (-1), 0);
+                (erlang:get({This, '$class'})):translate(This, (-1), 0);
                 false ->
-                case (KeyCode =:= get({KeyEvent, 'VK_RIGHT'})) of
+                case (KeyCode =:= erlang:get({KeyEvent, 'VK_RIGHT'})) of
                 true ->
-                (get({This, '$class'})):translate(This, 1, 0);
+                (erlang:get({This, '$class'})):translate(This, 1, 0);
                 false -> ok
             end
             end
@@ -377,7 +377,7 @@ keyPressed(This, KeyEvent) ->
             end
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, gameInputStrings}), 'KEY_PRESSED'}), E)
+            (fun(Target_N74944) -> (erlang:get({Target_N74944, '$class'})):put(Target_N74944, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, gameInputStrings}), 'KEY_PRESSED'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 keyReleased(This, KeyEvent) ->

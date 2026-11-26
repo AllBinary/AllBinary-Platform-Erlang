@@ -28,14 +28,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, vector}, 'BasicArrayListD':new()),
+    erlang:put({This, vector}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,57 +46,57 @@ new() ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        NodeList = (get({Node, '$class'})):getChildNodes(Node),
+        NodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
         lists:foreach(fun(Index) ->
-            ChildNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N66078) -> (get({Target_N66078, '$class'})):compareTo(Target_N66078, get(allbinary_java:static_key('ImageActionScriptOutputData', 'TYPE'))) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
+            ChildNode = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            case ((fun(Target_N66078) -> (erlang:get({Target_N66078, '$class'})):compareTo(Target_N66078, erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'TYPE'))) end)((erlang:get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
                 true ->
                 NextImageTypeString = 'DomNodeHelper':getTextNodeValue(ChildNode),
-                (fun(Target_N66218) -> (get({Target_N66218, '$class'})):add(Target_N66218, 'InputImageType':getInstance(NextImageTypeString)) end)((get({This, '$class'})):getVector(This));
+                (fun(Target_N66218) -> (erlang:get({Target_N66218, '$class'})):add(Target_N66218, 'InputImageType':getInstance(NextImageTypeString)) end)((erlang:get({This, '$class'})):getVector(This));
                 false ->
                 erlang:error({'Exception', "ImageTypes Unknown Node"})
             end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)).
+        end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1)).
 
 valueOf(AnyType) when (is_tuple(AnyType) orelse AnyType =:= undefined) ->
         ImageTypes = 'ImageTypes':new(),
         lists:foreach(fun(Index) ->
             ImageType = 'InputImageType':getInstance(array:get(Index, AnyType)),
-            (fun(Target_N66526) -> (get({Target_N66526, '$class'})):add(Target_N66526, ImageType) end)((get({ImageTypes, '$class'})):getVector(ImageTypes))
+            (fun(Target_N66526) -> (erlang:get({Target_N66526, '$class'})):add(Target_N66526, ImageType) end)((erlang:get({ImageTypes, '$class'})):getVector(ImageTypes))
         end, lists:seq(0, array:size(AnyType) - 1)),
         ImageTypes.
 
 getVector(This) ->
-        get({This, vector}).
+        erlang:get({This, vector}).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        NewNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('ImageActionScriptOutputData', 'TYPES'))),
-        Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
+        NewNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'TYPES'))),
+        Size = (fun(Target_N66843) -> (erlang:get({Target_N66843, '$class'})):size(Target_N66843) end)(erlang:get({This, vector})),
         lists:foreach(fun(Index) ->
-            ImageType = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),
-            (get({NewNode, '$class'})):appendChild(NewNode, 'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('ImageActionScriptOutputData', 'TYPE')), (get({ImageType, '$class'})):getName(ImageType)))
+            ImageType = (fun(Target_N66896) -> (erlang:get({Target_N66896, '$class'})):get(Target_N66896, Index) end)(erlang:get({This, vector})),
+            (erlang:get({NewNode, '$class'})):appendChild(NewNode, 'ModDomHelper':createTextNode(Document, erlang:get(allbinary_java:static_key('ImageActionScriptOutputData', 'TYPE')), (erlang:get({ImageType, '$class'})):getName(ImageType)))
         end, lists:seq(0, Size - 1)),
         NewNode.
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "ImageTypes: "),
-        Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "ImageTypes: "),
+        Size = (fun(Target_N67263) -> (erlang:get({Target_N67263, '$class'})):size(Target_N67263) end)(erlang:get({This, vector})),
         lists:foreach(fun(Index) ->
-            ImageType = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({ImageType, '$class'})):getName(ImageType)),
+            ImageType = (fun(Target_N67316) -> (erlang:get({Target_N67316, '$class'})):get(Target_N67316, Index) end)(erlang:get({This, vector})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({ImageType, '$class'})):getName(ImageType)),
             case (Index < (Size - 1)) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, ", ");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, ", ");
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

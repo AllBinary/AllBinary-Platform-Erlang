@@ -36,7 +36,7 @@ init_fields(This) ->
 new(GameKeyEventList, GameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameKeyEventList, GameCanvas),
     This.
 
@@ -46,13 +46,13 @@ new(GameKeyEventList, GameCanvas) ->
 
 % throws Exception
 processInputList(This) ->
-        List = (get({This, '$class'})):getGameKeyEventList(This),
-        Size = (get({List, '$class'})):size(List),
-        put({local, gameKeyEvent}, undefined),
+        List = (erlang:get({This, '$class'})):getGameKeyEventList(This),
+        Size = (erlang:get({List, '$class'})):size(List),
+        erlang:put({local, ?MODULE, 'N65921', gameKeyEvent}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, gameKeyEvent}, array:get(Index, get({List, objectArray}))),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66121) -> (get({Target_N66121, '$class'})):toString(Target_N66121) end)((fun(Target_N66128) -> (get({Target_N66128, '$class'})):append(Target_N66128, (fun(Target_N66164) -> (get({Target_N66164, '$class'})):toString(Target_N66164, get({local, gameKeyEvent})) end)('StringUtil':getInstance())) end)((fun(Target_N66135) -> (get({Target_N66135, '$class'})):append(Target_N66135, "Start GameKey: ") end)('StringMaker':new()))), This, get({'GameInputStrings':getInstance(), 'PROCESS_INPUT'}))
+            erlang:put({local, ?MODULE, 'N65921', gameKeyEvent}, array:get(Index, erlang:get({List, objectArray}))),
+            (fun(Target_N66101) -> (erlang:get({Target_N66101, '$class'})):putF(Target_N66101, (fun(Target_N66121) -> (erlang:get({Target_N66121, '$class'})):toString(Target_N66121) end)((fun(Target_N66128) -> (erlang:get({Target_N66128, '$class'})):append(Target_N66128, (fun(Target_N66164) -> (erlang:get({Target_N66164, '$class'})):toString(Target_N66164, erlang:get({local, ?MODULE, 'N65921', gameKeyEvent})) end)('StringUtil':getInstance())) end)((fun(Target_N66135) -> (erlang:get({Target_N66135, '$class'})):append(Target_N66135, "Start GameKey: ") end)('StringMaker':new()))), This, erlang:get({'GameInputStrings':getInstance(), 'PROCESS_INPUT'})) end)(erlang:get({This, logUtil}))
         end, lists:seq(0, Size - 1)),
-        (fun(Target_N66301) -> (get({Target_N66301, '$class'})):commandAction(Target_N66301, get({'GameCommandsFactory':getInstance(), 'START_COMMAND'}), get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))) end)((fun(Target_N66308) -> (get({Target_N66308, '$class'})):getCustomCommandListener(Target_N66308) end)((get({This, '$class'})):getCanvas(This))),
+        (fun(Target_N66301) -> (erlang:get({Target_N66301, '$class'})):commandAction(Target_N66301, erlang:get({'GameCommandsFactory':getInstance(), 'START_COMMAND'}), erlang:get(allbinary_java:static_key('NullCanvas', 'NULL_CANVAS'))) end)((fun(Target_N66308) -> (erlang:get({Target_N66308, '$class'})):getCustomCommandListener(Target_N66308) end)((erlang:get({This, '$class'})):getCanvas(This))),
         Size.
 

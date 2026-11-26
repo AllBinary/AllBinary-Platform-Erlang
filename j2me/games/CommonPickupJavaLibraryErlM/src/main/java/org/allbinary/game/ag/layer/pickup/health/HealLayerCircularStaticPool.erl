@@ -33,7 +33,7 @@ init_fields(This) ->
 new(AllbinaryLayerFactoryInterface, Total) when is_integer(Total) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AllbinaryLayerFactoryInterface, Total),
     This.
 
@@ -44,8 +44,8 @@ new(AllbinaryLayerFactoryInterface, Total) when is_integer(Total) ->
 
 % throws Exception
 visit(This, SourceLayerInterface) ->
-        HealLayer = (get({This, '$class'})):getNextInstance(This),
+        HealLayer = (erlang:get({This, '$class'})):getNextInstance(This),
         HealthInterfaceCompositeInterface = SourceLayerInterface,
-        HealthInterface = (get({HealthInterfaceCompositeInterface, '$class'})):getHealthInterface(HealthInterfaceCompositeInterface),
-        (get({HealLayer, '$class'})):visit(HealLayer, HealthInterface).
+        HealthInterface = (erlang:get({HealthInterfaceCompositeInterface, '$class'})):getHealthInterface(HealthInterfaceCompositeInterface),
+        (erlang:get({HealLayer, '$class'})):visit(HealLayer, HealthInterface).
 

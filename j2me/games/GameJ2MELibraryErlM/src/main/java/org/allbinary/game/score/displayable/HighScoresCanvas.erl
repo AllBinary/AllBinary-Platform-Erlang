@@ -51,143 +51,143 @@
     apply('GameCommandCanvas', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "HighScoresCanvas"),
+    erlang:put({?MODULE, 'NAME'}, "HighScoresCanvas"),
     ok.
 
 init_fields(This) ->
-    put({This, paintable}, 'NullPaintable':getInstance()),
-    put({This, highScoreCommandsFactory}, 'HighScoreCommandsFactory':getInstance()),
-    put({This, waitPaintable}, 'SimpleTextPaintable':new(get({get({This, commonStrings}), 'PLEASE_WAIT_FOR_SERVER'}), get({'BasicColorFactory':getInstance(), 'WHITE'}))),
+    erlang:put({This, paintable}, 'NullPaintable':getInstance()),
+    erlang:put({This, highScoreCommandsFactory}, 'HighScoreCommandsFactory':getInstance()),
+    erlang:put({This, waitPaintable}, 'SimpleTextPaintable':new(erlang:get({erlang:get({This, commonStrings}), 'PLEASE_WAIT_FOR_SERVER'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}))),
     allbinary_java:init_field(This, highScoresPaintable, undefined),
     allbinary_java:init_field(This, highScoresFactoryInterface, undefined),
     allbinary_java:init_field(This, colorFillPaintable, undefined),
-    put({This, highScoresHelper}, 'HighScoresHelperBase':new()),
+    erlang:put({This, highScoresHelper}, 'HighScoresHelperBase':new()),
     allbinary_java:init_field(This, gameInfo, undefined),
     allbinary_java:init_field(This, highScoresCanvasInputProcessor, undefined),
-    put({This, currentCommand}, array:get(0, get({get({This, highScoreCommandsFactory}), 'HIGH_SCORE_COMMANDS'}))),
-    put({This, hasPainted}, false),
+    erlang:put({This, currentCommand}, array:get(0, erlang:get({erlang:get({This, highScoreCommandsFactory}), 'HIGH_SCORE_COMMANDS'}))),
+    erlang:put({This, hasPainted}, false),
     ok.
 
 
 new(CommandListener, AllBinaryGameLayerManager, GameInfo, Paintable, HighScoresFactoryInterface, HighScoresCanvasInputProcessorFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CommandListener, AllBinaryGameLayerManager, GameInfo, Paintable, HighScoresFactoryInterface, HighScoresCanvasInputProcessorFactoryInterface),
     This.
 
 '$init'(This, CommandListener, AllBinaryGameLayerManager, GameInfo, Paintable, HighScoresFactoryInterface, HighScoresCanvasInputProcessorFactoryInterface) ->
-        'GameCommandCanvas':'$init'(This, CommandListener, get(allbinary_java:static_key('HighScoresCanvas', 'NAME')), (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
+        'GameCommandCanvas':'$init'(This, CommandListener, erlang:get(allbinary_java:static_key('HighScoresCanvas', 'NAME')), (erlang:get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), (erlang:get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
         init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, highScoresPaintable}, Paintable),
-        put({This, highScoresFactoryInterface}, HighScoresFactoryInterface),
-        put({This, highScoresCanvasInputProcessor}, (get({HighScoresCanvasInputProcessorFactoryInterface, '$class'})):getInstance(HighScoresCanvasInputProcessorFactoryInterface, This)),
-        put({This, gameInfo}, GameInfo),
-        (get({get({This, waitPaintable}), '$class'})):setBasicColorP(get({This, waitPaintable}), (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)),
-        (fun(Target_N67236) -> (get({Target_N67236, '$class'})):setBasicColorP(Target_N67236, (get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)) end)((get({This, '$class'})):getHighScoresPaintable(This)),
-        put({This, colorFillPaintable}, (fun(Target_N67293) -> (get({Target_N67293, '$class'})):getInstance(Target_N67293, (get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), false) end)('ColorFillPaintableFactory':getInstance())),
-        case (array:size((get({get({This, highScoresHelper}), '$class'})):getHighScoresArray(get({This, highScoresHelper}))) =:= array:size(get({'NoHighScoresFactory':getInstance(), 'NO_HIGH_SCORES'}))) of
+        (fun(Target_N66997) -> (erlang:get({Target_N66997, '$class'})):putF(Target_N66997, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, highScoresPaintable}, Paintable),
+        erlang:put({This, highScoresFactoryInterface}, HighScoresFactoryInterface),
+        erlang:put({This, highScoresCanvasInputProcessor}, (erlang:get({HighScoresCanvasInputProcessorFactoryInterface, '$class'})):getInstance(HighScoresCanvasInputProcessorFactoryInterface, This)),
+        erlang:put({This, gameInfo}, GameInfo),
+        (fun(Target_N67190) -> (erlang:get({Target_N67190, '$class'})):setBasicColorP(Target_N67190, (erlang:get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)) end)(erlang:get({This, waitPaintable})),
+        (fun(Target_N67236) -> (erlang:get({Target_N67236, '$class'})):setBasicColorP(Target_N67236, (erlang:get({AllBinaryGameLayerManager, '$class'})):getForegroundBasicColor(AllBinaryGameLayerManager)) end)((erlang:get({This, '$class'})):getHighScoresPaintable(This)),
+        erlang:put({This, colorFillPaintable}, (fun(Target_N67293) -> (erlang:get({Target_N67293, '$class'})):getInstance(Target_N67293, (erlang:get({AllBinaryGameLayerManager, '$class'})):getBackgroundBasicColor(AllBinaryGameLayerManager), false) end)('ColorFillPaintableFactory':getInstance())),
+        case (array:size((fun(Target_N67356) -> (erlang:get({Target_N67356, '$class'})):getHighScoresArray(Target_N67356) end)(erlang:get({This, highScoresHelper}))) =:= array:size(erlang:get({'NoHighScoresFactory':getInstance(), 'NO_HIGH_SCORES'}))) of
             true ->
-            (get({This, '$class'})):setPaintable(This, get({This, waitPaintable}));
+            (erlang:get({This, '$class'})):setPaintable(This, erlang:get({This, waitPaintable}));
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Show HighScores that are already loaded", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            (get({This, '$class'})):updateCommand(This, get({This, currentCommand})),
-            (get({This, '$class'})):setPaintable(This, (get({This, '$class'})):getHighScoresPaintable(This))
+            (fun(Target_N67417) -> (erlang:get({Target_N67417, '$class'})):putF(Target_N67417, "Show HighScores that are already loaded", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):updateCommand(This, erlang:get({This, currentCommand})),
+            (erlang:get({This, '$class'})):setPaintable(This, (erlang:get({This, '$class'})):getHighScoresPaintable(This))
         end,
-        (fun(Target_N67570) -> (get({Target_N67570, '$class'})):runTask(Target_N67570, 'HighScoreRunnable':new(This)) end)('SecondaryThreadPool':getInstance()).
+        (fun(Target_N67570) -> (erlang:get({Target_N67570, '$class'})):runTask(Target_N67570, 'HighScoreRunnable':new(This)) end)('SecondaryThreadPool':getInstance()).
 
 initCommands(This, CmdListener) ->
-        (get({This, '$class'})):removeAllCommands(This),
-        (get({This, '$class'})):addCommand(This, get({'GameCommandsFactory':getInstance(), 'CLOSE_AND_SHOW_GAME_CANVAS'})),
-        (get({This, '$class'})):setCommandListener(This, CmdListener).
+        (erlang:get({This, '$class'})):removeAllCommands(This),
+        (erlang:get({This, '$class'})):addCommand(This, erlang:get({'GameCommandsFactory':getInstance(), 'CLOSE_AND_SHOW_GAME_CANVAS'})),
+        (erlang:get({This, '$class'})):setCommandListener(This, CmdListener).
 
 open(This) ->
         'GameCommandCanvas':open(This),
-        (get({get({This, highScoresCanvasInputProcessor}), '$class'})):open(get({This, highScoresCanvasInputProcessor})).
+        (fun(Target_N67957) -> (erlang:get({Target_N67957, '$class'})):open(Target_N67957) end)(erlang:get({This, highScoresCanvasInputProcessor})).
 
 % throws Exception
 close(This) ->
         'GameCommandCanvas':close(This),
-        (get({get({This, highScoresCanvasInputProcessor}), '$class'})):close(get({This, highScoresCanvasInputProcessor})).
+        (fun(Target_N68031) -> (erlang:get({Target_N68031, '$class'})):close(Target_N68031) end)(erlang:get({This, highScoresCanvasInputProcessor})).
 
 paint(This, Graphics) ->
-        (get({get({This, colorFillPaintable}), '$class'})):paint(get({This, colorFillPaintable}), Graphics),
-        (get({get({This, paintable}), '$class'})):paint(get({This, paintable}), Graphics),
-        case (get({This, waitPaintable}) =/= get({This, paintable})) of
+        (fun(Target_N68101) -> (erlang:get({Target_N68101, '$class'})):paint(Target_N68101, Graphics) end)(erlang:get({This, colorFillPaintable})),
+        (fun(Target_N68135) -> (erlang:get({Target_N68135, '$class'})):paint(Target_N68135, Graphics) end)(erlang:get({This, paintable})),
+        case (erlang:get({This, waitPaintable}) =/= erlang:get({This, paintable})) of
             true ->
-            (get({get({This, highScoresCanvasInputProcessor}), '$class'})):paint(get({This, highScoresCanvasInputProcessor}), Graphics);
+            (fun(Target_N68204) -> (erlang:get({Target_N68204, '$class'})):paint(Target_N68204, Graphics) end)(erlang:get({This, highScoresCanvasInputProcessor}));
             false -> ok
         end,
         'GameCommandCanvas':paint(This, Graphics),
-        put({This, hasPainted}, true).
+        erlang:put({This, hasPainted}, true).
 
 executeUpdate(This) ->
         try
-            (get({get({This, highScoresFactoryInterface}), '$class'})):fetchHighScores(get({This, highScoresFactoryInterface}), (get({This, '$class'})):getGameInfo(This), This)
+            (fun(Target_N68355) -> (erlang:get({Target_N68355, '$class'})):fetchHighScores(Target_N68355, (erlang:get({This, '$class'})):getGameInfo(This), This) end)(erlang:get({This, highScoresFactoryInterface}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'UPDATE'}), E)
+            (fun(Target_N68407) -> (erlang:get({Target_N68407, '$class'})):put(Target_N68407, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'UPDATE'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getHighScoresPaintable(This) ->
-        get({This, highScoresPaintable}).
+        erlang:get({This, highScoresPaintable}).
 
 setHighScoresArray(This, HighScoresArray) when (is_tuple(HighScoresArray) orelse HighScoresArray =:= undefined) ->
         try
             case (HighScoresArray =/= undefined) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68685) -> (get({Target_N68685, '$class'})):toString(Target_N68685) end)((fun(Target_N68692) -> (get({Target_N68692, '$class'})):appendint(Target_N68692, array:size(HighScoresArray)) end)((fun(Target_N68699) -> (get({Target_N68699, '$class'})):append(Target_N68699, get({get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, "setHighScoresArray");
+                (fun(Target_N68665) -> (erlang:get({Target_N68665, '$class'})):putF(Target_N68665, (fun(Target_N68685) -> (erlang:get({Target_N68685, '$class'})):toString(Target_N68685) end)((fun(Target_N68692) -> (erlang:get({Target_N68692, '$class'})):appendint(Target_N68692, array:size(HighScoresArray)) end)((fun(Target_N68699) -> (erlang:get({Target_N68699, '$class'})):append(Target_N68699, erlang:get({erlang:get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, "setHighScoresArray") end)(erlang:get({This, logUtil}));
                 false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "setHighScoresArray")
+                (fun(Target_N68606) -> (erlang:get({Target_N68606, '$class'})):putF(Target_N68606, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "setHighScoresArray") end)(erlang:get({This, logUtil}))
             end,
-            (get({get({This, highScoresHelper}), '$class'})):setHighScoresArray(get({This, highScoresHelper}), HighScoresArray),
-            (get({This, '$class'})):updateCommand(This, get({This, currentCommand})),
-            (get({This, '$class'})):setPaintable(This, (get({This, '$class'})):getHighScoresPaintable(This))
+            (fun(Target_N68778) -> (erlang:get({Target_N68778, '$class'})):setHighScoresArray(Target_N68778, HighScoresArray) end)(erlang:get({This, highScoresHelper})),
+            (erlang:get({This, '$class'})):updateCommand(This, erlang:get({This, currentCommand})),
+            (erlang:get({This, '$class'})):setPaintable(This, (erlang:get({This, '$class'})):getHighScoresPaintable(This))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'UPDATE'}), E)
+            (fun(Target_N68882) -> (erlang:get({Target_N68882, '$class'})):put(Target_N68882, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'UPDATE'}), E) end)(erlang:get({This, logUtil}))
         end;
 setHighScoresArray(This, Argument1) ->
     'GameCommandCanvas':setHighScoresArray(This, Argument1).
 
 % throws Exception
 updateCommand(This, Command) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69067) -> (get({Target_N69067, '$class'})):toString(Target_N69067) end)((fun(Target_N69074) -> (get({Target_N69074, '$class'})):append(Target_N69074, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), Command)) end)((fun(Target_N69081) -> (get({Target_N69081, '$class'})):append(Target_N69081, get({get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'UPDATE'})),
+        (fun(Target_N69047) -> (erlang:get({Target_N69047, '$class'})):putF(Target_N69047, (fun(Target_N69067) -> (erlang:get({Target_N69067, '$class'})):toString(Target_N69067) end)((fun(Target_N69074) -> (erlang:get({Target_N69074, '$class'})):append(Target_N69074, (fun(Target_N69125) -> (erlang:get({Target_N69125, '$class'})):toString(Target_N69125, Command) end)(erlang:get({This, stringUtil}))) end)((fun(Target_N69081) -> (erlang:get({Target_N69081, '$class'})):append(Target_N69081, erlang:get({erlang:get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'UPDATE'})) end)(erlang:get({This, logUtil})),
         GameCommandsFactory = 'GameCommandsFactory':getInstance(),
-        case (get({get({This, highScoreCommandsFactory}), '$class'})):isHighScoreCommand(get({This, highScoreCommandsFactory}), Command) of
+        case (fun(Target_N69236) -> (erlang:get({Target_N69236, '$class'})):isHighScoreCommand(Target_N69236, Command) end)(erlang:get({This, highScoreCommandsFactory})) of
             true ->
-            Index = (get({get({This, highScoreCommandsFactory}), '$class'})):getIndex(get({This, highScoreCommandsFactory}), Command),
-            put({local, nextIndex}, (Index + 1)),
-            HighScoresArray = (get({get({This, highScoresHelper}), '$class'})):getHighScoresArray(get({This, highScoresHelper})),
-            case (get({local, nextIndex}) >= array:size(HighScoresArray)) of
+            Index = (fun(Target_N69289) -> (erlang:get({Target_N69289, '$class'})):getIndex(Target_N69289, Command) end)(erlang:get({This, highScoreCommandsFactory})),
+            erlang:put({local, ?MODULE, 'N69036', nextIndex}, (Index + 1)),
+            HighScoresArray = (fun(Target_N69393) -> (erlang:get({Target_N69393, '$class'})):getHighScoresArray(Target_N69393) end)(erlang:get({This, highScoresHelper})),
+            case (erlang:get({local, ?MODULE, 'N69036', nextIndex}) >= array:size(HighScoresArray)) of
                 true ->
-                put({local, nextIndex}, 0);
+                erlang:put({local, ?MODULE, 'N69036', nextIndex}, 0);
                 false -> ok
             end,
             case (array:size(HighScoresArray) > 0) of
                 true ->
-                (fun(Target_N69579) -> (get({Target_N69579, '$class'})):setHighScores(Target_N69579, array:get(Index, HighScoresArray)) end)((get({This, '$class'})):getHighScoresPaintable(This));
+                (fun(Target_N69579) -> (erlang:get({Target_N69579, '$class'})):setHighScores(Target_N69579, array:get(Index, HighScoresArray)) end)((erlang:get({This, '$class'})):getHighScoresPaintable(This));
                 false ->
-                (fun(Target_N69530) -> (get({Target_N69530, '$class'})):setHighScores(Target_N69530, 'NullHighScoresSingletonFactory':getInstance()) end)((get({This, '$class'})):getHighScoresPaintable(This))
+                (fun(Target_N69530) -> (erlang:get({Target_N69530, '$class'})):setHighScores(Target_N69530, 'NullHighScoresSingletonFactory':getInstance()) end)((erlang:get({This, '$class'})):getHighScoresPaintable(This))
             end,
-            case (Index =/= get({local, nextIndex})) of
+            case (Index =/= erlang:get({local, ?MODULE, 'N69036', nextIndex})) of
                 true ->
-                (get({This, '$class'})):removeAllCommands(This),
-                (get({This, '$class'})):addCommand(This, get({GameCommandsFactory, 'CLOSE_AND_SHOW_GAME_CANVAS'})),
-                (get({This, '$class'})):addCommand(This, array:get(get({local, nextIndex}), get({get({This, highScoreCommandsFactory}), 'HIGH_SCORE_COMMANDS'})));
+                (erlang:get({This, '$class'})):removeAllCommands(This),
+                (erlang:get({This, '$class'})):addCommand(This, erlang:get({GameCommandsFactory, 'CLOSE_AND_SHOW_GAME_CANVAS'})),
+                (erlang:get({This, '$class'})):addCommand(This, array:get(erlang:get({local, ?MODULE, 'N69036', nextIndex}), erlang:get({erlang:get({This, highScoreCommandsFactory}), 'HIGH_SCORE_COMMANDS'})));
                 false -> ok
             end;
             false -> ok
         end,
-        put({This, currentCommand}, Command),
-        (get({This, '$class'})):close(This),
+        erlang:put({This, currentCommand}, Command),
+        (erlang:get({This, '$class'})):close(This),
         'GameCommandCanvas':initMenu(This),
-        (get({This, '$class'})):open(This),
-        (get({get({This, repaintBehavior}), '$class'})):onChangeRepaint(get({This, repaintBehavior}), This).
+        (erlang:get({This, '$class'})):open(This),
+        (fun(Target_N69834) -> (erlang:get({Target_N69834, '$class'})):onChangeRepaint(Target_N69834, This) end)(erlang:get({This, repaintBehavior})).
 
 getGameInfo(This) ->
-        get({This, gameInfo}).
+        erlang:get({This, gameInfo}).
 
 setPaintable(This, Paintable) ->
-        put({This, paintable}, Paintable),
-        (get({get({This, repaintBehavior}), '$class'})):onChangeRepaint(get({This, repaintBehavior}), This).
+        erlang:put({This, paintable}, Paintable),
+        (fun(Target_N69999) -> (erlang:get({Target_N69999, '$class'})):onChangeRepaint(Target_N69999, This) end)(erlang:get({This, repaintBehavior})).
 

@@ -28,11 +28,11 @@ init_fields(This) ->
 new(Before, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Before, Name, Value, After),
     This.
 
 '$init'(This, Before, Name, Value, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Name) orelse Name =:= undefined), (is_list(Value) orelse Value =:= undefined), (is_list(After) orelse After =:= undefined) ->
-        'HtmlValueInput':'$init'(This, Before, get({'HtmlInputData':getInstance(), 'SUBMIT'}), Name, Value, After),
+        'HtmlValueInput':'$init'(This, Before, erlang:get({'HtmlInputData':getInstance(), 'SUBMIT'}), Name, Value, After),
         init_fields(This).
 

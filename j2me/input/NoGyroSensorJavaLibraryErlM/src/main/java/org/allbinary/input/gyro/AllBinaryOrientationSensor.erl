@@ -26,21 +26,21 @@
     apply('AllBinarySensor', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_ALLBINARY_ORIENTATION_SENSOR'}, 'AllBinaryOrientationSensor':new()),
+    erlang:put({?MODULE, 'NULL_ALLBINARY_ORIENTATION_SENSOR'}, 'AllBinaryOrientationSensor':new()),
     ok.
 
 init_fields(This) ->
-    put({This, listener}, 'NoCompleteMotionGestureInputEventListener':getInstance()),
+    erlang:put({This, listener}, 'NoCompleteMotionGestureInputEventListener':getInstance()),
     ok.
 
 
 setListener(This, CompleteMotionGestureInputEventListenerInterface) ->
-        put({This, listener}, CompleteMotionGestureInputEventListenerInterface).
+        erlang:put({This, listener}, CompleteMotionGestureInputEventListenerInterface).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,5 +51,5 @@ new() ->
 
 % throws Exception
 getOrientation(This) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 

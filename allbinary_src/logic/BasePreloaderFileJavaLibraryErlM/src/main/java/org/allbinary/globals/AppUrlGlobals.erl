@@ -23,17 +23,17 @@
     apply('UrlGlobalsInterface', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_APP_URL_GLOBALS'}, 'AppUrlGlobals':new()),
+    erlang:put({?MODULE, 'NULL_APP_URL_GLOBALS'}, 'AppUrlGlobals':new()),
     ok.
 
 init_fields(This) ->
-    put({This, path}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, path}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,22 +46,22 @@ isTestingMode(This) ->
         false.
 
 getWebappPath(This) ->
-        get({This, path}).
+        erlang:get({This, path}).
 
 setWebappPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-        put({This, path}, Path),
-        case (not (lists:suffix("\\", get({This, path})) orelse lists:suffix("/", get({This, path})))) of
+        erlang:put({This, path}, Path),
+        case (not (lists:suffix("\\", erlang:get({This, path})) orelse lists:suffix("/", erlang:get({This, path})))) of
             true ->
-            put({This, path}, allbinary_java:string_concat([get({This, path}), "\\"]));
+            erlang:put({This, path}, allbinary_java:string_concat([erlang:get({This, path}), "\\"]));
             false -> ok
         end;
 setWebappPath(This, Argument1) ->
     'UrlGlobalsInterface':setWebappPath(This, Argument1).
 
 getTestHtmlPath(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 % throws Exception
 getMainPath(This) ->
-        get({This, path}).
+        erlang:get({This, path}).
 

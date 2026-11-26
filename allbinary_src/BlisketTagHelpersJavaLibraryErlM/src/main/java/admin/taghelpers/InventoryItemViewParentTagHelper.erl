@@ -25,7 +25,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'InventoryItemViewParentTagHelper':new()),
+    erlang:put({?MODULE, instance}, 'InventoryItemViewParentTagHelper':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,23 +43,23 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('InventoryItemViewParentTagHelper', instance)).
+        erlang:get(allbinary_java:static_key('InventoryItemViewParentTagHelper', instance)).
 
 % throws Exception
 getInventoryItemView(This, InventoryTag) ->
         try
         case (InventoryTag =/= undefined) of
             true ->
-            (get({This, '$class'})):checkForValidationViewHelper(This, (get({InventoryTag, '$class'})):getHelper(InventoryTag)),
-            ValidationViewHelper = (get({InventoryTag, '$class'})):getHelper(InventoryTag),
-            ViewObject = (get({ValidationViewHelper, '$class'})):getViewObject(ValidationViewHelper),
-            case ((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get(allbinary_java:static_key('InventoryItemView', 'TYPE_ID'))) of
+            (erlang:get({This, '$class'})):checkForValidationViewHelper(This, (erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag)),
+            ValidationViewHelper = (erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag),
+            ViewObject = (erlang:get({ValidationViewHelper, '$class'})):getViewObject(ValidationViewHelper),
+            case ((erlang:get({ViewObject, '$class'})):getTypeId(ViewObject) =/= erlang:get(allbinary_java:static_key('InventoryItemView', 'TYPE_ID'))) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "InventoryItemView and not: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({(get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
-                erlang:error({'Exception', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "InventoryItemView and not: "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({(erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
+                erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
                 false -> ok
             end,
             throw({'$return', ViewObject});
@@ -73,16 +73,16 @@ getDownloadableInventoryItemView(This, InventoryTag) ->
         try
         case (InventoryTag =/= undefined) of
             true ->
-            (get({This, '$class'})):checkForValidationViewHelper(This, (get({InventoryTag, '$class'})):getHelper(InventoryTag)),
-            ValidationViewHelper = (get({InventoryTag, '$class'})):getHelper(InventoryTag),
-            ViewObject = (get({ValidationViewHelper, '$class'})):getViewObject(ValidationViewHelper),
-            case ((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get(allbinary_java:static_key('DownloadableInventoryItemView', 'TYPE_ID'))) of
+            (erlang:get({This, '$class'})):checkForValidationViewHelper(This, (erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag)),
+            ValidationViewHelper = (erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag),
+            ViewObject = (erlang:get({ValidationViewHelper, '$class'})):getViewObject(ValidationViewHelper),
+            case ((erlang:get({ViewObject, '$class'})):getTypeId(ViewObject) =/= erlang:get(allbinary_java:static_key('DownloadableInventoryItemView', 'TYPE_ID'))) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "DownloadableInventoryItemView and not: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({(get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
-                erlang:error({'Exception', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "DownloadableInventoryItemView and not: "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({(erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
+                erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
                 false -> ok
             end,
             throw({'$return', ViewObject});
@@ -96,16 +96,16 @@ getRequestMapInterface(This, InventoryTag) ->
         try
         case (InventoryTag =/= undefined) of
             true ->
-            (get({This, '$class'})):checkForValidationViewHelper(This, (get({InventoryTag, '$class'})):getHelper(InventoryTag)),
-            ValidationViewHelper = (get({InventoryTag, '$class'})):getHelper(InventoryTag),
-            ViewObject = (get({ValidationViewHelper, '$class'})):getViewObject(ValidationViewHelper),
-            case (((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get(allbinary_java:static_key('InventoryItemView', 'TYPE_ID'))) andalso ((get({ViewObject, '$class'})):getTypeId(ViewObject) =/= get(allbinary_java:static_key('DownloadableInventoryItemView', 'TYPE_ID')))) of
+            (erlang:get({This, '$class'})):checkForValidationViewHelper(This, (erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag)),
+            ValidationViewHelper = (erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag),
+            ViewObject = (erlang:get({ValidationViewHelper, '$class'})):getViewObject(ValidationViewHelper),
+            case (((erlang:get({ViewObject, '$class'})):getTypeId(ViewObject) =/= erlang:get(allbinary_java:static_key('InventoryItemView', 'TYPE_ID'))) andalso ((erlang:get({ViewObject, '$class'})):getTypeId(ViewObject) =/= erlang:get(allbinary_java:static_key('DownloadableInventoryItemView', 'TYPE_ID')))) of
                 true ->
                 StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "specific TYPE_ID and not: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({(get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
-                erlang:error({'Exception', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "specific TYPE_ID and not: "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({(erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
+                erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
                 false -> ok
             end,
             throw({'$return', ViewObject});
@@ -119,11 +119,11 @@ checkForValidationViewHelper(This, HelperObject) ->
         case (not allbinary_java:instance_of(HelperObject, 'ValidationViewHelper')) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "ValidationViewHelper"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "and not: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({HelperObject, '$class'}))),
-            erlang:error({'Exception', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "ValidationViewHelper"),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "and not: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({HelperObject, '$class'}))),
+            erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
             false -> ok
         end.
 

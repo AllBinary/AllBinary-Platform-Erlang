@@ -23,7 +23,7 @@
     apply('BaseChangedGameFeatureListener', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, gameFeatureListener}, 'ChangedGameFeatureListener':new()),
+    erlang:put({?MODULE, gameFeatureListener}, 'ChangedGameFeatureListener':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,8 +42,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ChangedGameFeatureListener', gameFeatureListener)).
+        erlang:get(allbinary_java:static_key('ChangedGameFeatureListener', gameFeatureListener)).
 
 isChangedGameConfiguration(This, GameConfiguration) ->
-        (get({get({This, list}), '$class'})):contains(get({This, list}), GameConfiguration).
+        (fun(Target_N65744) -> (erlang:get({Target_N65744, '$class'})):contains(Target_N65744, GameConfiguration) end)(erlang:get({This, list})).
 

@@ -26,15 +26,15 @@
 -allbinary_implements(['ResourceRelativeRelationshipFactoryInterface']).
 
 init_fields(This) ->
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
-    put({This, hashtable}, (fun(Target_N65813) -> (get({Target_N65813, '$class'})):createHashtable(Target_N65813) end)('StdUtil':getInstance())),
+    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, hashtable}, (fun(Target_N65813) -> (erlang:get({Target_N65813, '$class'})):createHashtable(Target_N65813) end)('StdUtil':getInstance())),
     allbinary_java:init_field(This, initialized, false),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,15 +44,15 @@ new() ->
 
 % throws Exception
 init(This, Level) when is_integer(Level) ->
-        (get({This, '$class'})):setInitialized(This, true).
+        (erlang:get({This, '$class'})):setInitialized(This, true).
 
 % throws Exception
 getResourceRelativeRelationshipList(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
         try
-        ListCanBeNull = (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), Resource),
+        ListCanBeNull = (fun(Target_N66008) -> (erlang:get({Target_N66008, '$class'})):get(Target_N66008, Resource) end)(erlang:get({This, hashtable})),
         case (ListCanBeNull =:= undefined) of
             true ->
-            throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))});
+            throw({'$return', (fun(Target_N66081) -> (erlang:get({Target_N66081, '$class'})):getImmutableInstance(Target_N66081) end)(erlang:get({This, basicArrayListUtil}))});
             false -> ok
         end,
         ListCanBeNull
@@ -60,14 +60,14 @@ getResourceRelativeRelationshipList(This, Resource) when (is_list(Resource) orel
 
 % throws Exception
 addResourceRelativeRelationship(This, Resource, HardPoint) when (is_list(Resource) orelse Resource =:= undefined) ->
-        put({local, list}, (get({This, '$class'})):getResourceRelativeRelationshipList(This, Resource)),
-        case (get({local, list}) =:= (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))) of
+        erlang:put({local, ?MODULE, 'N66192', list}, (erlang:get({This, '$class'})):getResourceRelativeRelationshipList(This, Resource)),
+        case (erlang:get({local, ?MODULE, 'N66192', list}) =:= (fun(Target_N66264) -> (erlang:get({Target_N66264, '$class'})):getImmutableInstance(Target_N66264) end)(erlang:get({This, basicArrayListUtil}))) of
             true ->
-            put({local, list}, 'BasicArrayListD':new());
+            erlang:put({local, ?MODULE, 'N66192', list}, 'BasicArrayListD':new());
             false -> ok
         end,
-        (get({get({local, list}), '$class'})):add(get({local, list}), HardPoint),
-        (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), Resource, get({local, list})).
+        (fun(Target_N66324) -> (erlang:get({Target_N66324, '$class'})):add(Target_N66324, HardPoint) end)(erlang:get({local, ?MODULE, 'N66192', list})),
+        (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):put(Target_N66355, Resource, erlang:get({local, ?MODULE, 'N66192', list})) end)(erlang:get({This, hashtable})).
 
 isLoadingLevel(This, Level) when is_integer(Level) ->
         false.
@@ -76,8 +76,8 @@ isFeature(This) ->
         false.
 
 setInitialized(This, Initialized) when is_boolean(Initialized) ->
-        put({This, initialized}, Initialized).
+        erlang:put({This, initialized}, Initialized).
 
 isInitialized(This) ->
-        get({This, initialized}).
+        erlang:get({This, initialized}).
 

@@ -25,8 +25,8 @@
 -allbinary_implements(['TagHelperFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.CustomLoaderHelper"),
-    put({?MODULE, 'FACTORYNAME'}, "CustomLoaderHelperFactory"),
+    erlang:put({?MODULE, 'CLASSNAME'}, "admin.taghelpers.CustomLoaderHelper"),
+    erlang:put({?MODULE, 'FACTORYNAME'}, "CustomLoaderHelperFactory"),
     ok.
 
 init_fields(This) ->
@@ -36,7 +36,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,9 +47,9 @@ new() ->
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
         AbeClientInformation = 'ServiceClientInformationInterfaceFactory':getInstance(),
-        'HelperFactory':getInstance__LAbeClientInformationInterface_2LJString_2LJString_2LHashMap_2LPageContext_2(AbeClientInformation, get(allbinary_java:static_key('CustomLoaderHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('CustomLoaderHelperFactory', 'CLASSNAME')), HashMap, PageContext).
+        'HelperFactory':getInstance__LAbeClientInformationInterface_2LJString_2LJString_2LHashMap_2LPageContext_2(AbeClientInformation, erlang:get(allbinary_java:static_key('CustomLoaderHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('CustomLoaderHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 
 % throws LicensingException
 getInstance(This, AbeClientInformation) ->
-        'HelperFactory':getInstance(AbeClientInformation, get(allbinary_java:static_key('CustomLoaderHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('CustomLoaderHelperFactory', 'CLASSNAME'))).
+        'HelperFactory':getInstance(AbeClientInformation, erlang:get(allbinary_java:static_key('CustomLoaderHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('CustomLoaderHelperFactory', 'CLASSNAME'))).
 

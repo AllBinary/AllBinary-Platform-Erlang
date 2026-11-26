@@ -26,7 +26,7 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, eventHandler}, 'BuildingEventHandler':new()),
+    erlang:put({?MODULE, eventHandler}, 'BuildingEventHandler':new()),
     ok.
 
 init_fields(This) ->
@@ -36,7 +36,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,10 +46,10 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('BuildingEventHandler', eventHandler)).
+        erlang:get(allbinary_java:static_key('BuildingEventHandler', eventHandler)).
 
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         BuildingEventListenerInterface = (EventListenerInterface),
-        (get({BuildingEventListenerInterface, '$class'})):onBuildingEvent(BuildingEventListenerInterface, EventObject).
+        (erlang:get({BuildingEventListenerInterface, '$class'})):onBuildingEvent(BuildingEventListenerInterface, EventObject).
 

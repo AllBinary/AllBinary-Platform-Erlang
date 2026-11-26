@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,27 +46,27 @@ new() ->
 doStartTag(This) ->
         try
         try
-            (get({This, '$class'})):setName(This, "Basic Payment View"),
-            (get({This, '$class'})):setObjectFile(This, "views.generic.payment.ValidationView"),
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+            (erlang:get({This, '$class'})):setName(This, "Basic Payment View"),
+            (erlang:get({This, '$class'})):setObjectFile(This, "views.generic.payment.ValidationView"),
+            case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                 true ->
-                case ((((fun(Target_N65874) -> (get({Target_N65874, '$class'})):compareTo(Target_N65874, get(allbinary_java:static_key('PaymentData', 'VIEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N65921) -> (get({Target_N65921, '$class'})):compareTo(Target_N65921, get(allbinary_java:static_key('PaymentData', 'CHANGE'))) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N65969) -> (get({Target_N65969, '$class'})):compareTo(Target_N65969, get(allbinary_java:static_key('PaymentData', 'ADDNEW'))) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
+                case ((((fun(Target_N65874) -> (erlang:get({Target_N65874, '$class'})):compareTo(Target_N65874, erlang:get(allbinary_java:static_key('PaymentData', 'VIEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N65921) -> (erlang:get({Target_N65921, '$class'})):compareTo(Target_N65921, erlang:get(allbinary_java:static_key('PaymentData', 'CHANGE'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N65969) -> (erlang:get({Target_N65969, '$class'})):compareTo(Target_N65969, erlang:get(allbinary_java:static_key('PaymentData', 'ADDNEW'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0)) of
                     true ->
                     ok;
                     false ->
-                    case ((fun(Target_N66020) -> (get({Target_N66020, '$class'})):compareTo(Target_N66020, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66020) -> (erlang:get({Target_N66020, '$class'})):compareTo(Target_N66020, erlang:get({erlang:get({This, commonStrings}), 'INSERT'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
                     ok;
                     false ->
-                    case ((fun(Target_N66073) -> (get({Target_N66073, '$class'})):compareTo(Target_N66073, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66073) -> (erlang:get({Target_N66073, '$class'})):compareTo(Target_N66073, erlang:get({erlang:get({This, commonStrings}), 'DELETE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
+                    throw({'$return', erlang:get({This, 'EVAL_BODY_INCLUDE'})});
                     false ->
-                    case ((fun(Target_N66126) -> (get({Target_N66126, '$class'})):compareTo(Target_N66126, get(allbinary_java:static_key('PaymentData', 'SELECT'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N66126) -> (erlang:get({Target_N66126, '$class'})):compareTo(Target_N66126, erlang:get(allbinary_java:static_key('PaymentData', 'SELECT'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                     true ->
-                    throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
+                    throw({'$return', erlang:get({This, 'EVAL_BODY_INCLUDE'})});
                     false ->
-                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+                    erlang:error({'Exception', allbinary_java:string_concat(["No Such View Command: ", (erlang:get({This, '$class'})):getCommand(This)])})
                 end
                 end
                 end
@@ -76,8 +76,8 @@ doStartTag(This) ->
             end,
             erlang:error({'Exception', "Command Null"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('StoreValidationTransformTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

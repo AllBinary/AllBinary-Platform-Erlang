@@ -32,21 +32,21 @@ init_fields(This) ->
 new(ContextConfigurationInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ContextConfigurationInterface),
     This.
 
 '$init'(This, ContextConfigurationInterface) ->
     init_fields(This),
-        put({This, contextConfigurationInterface}, ContextConfigurationInterface).
+        erlang:put({This, contextConfigurationInterface}, ContextConfigurationInterface).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N65843) -> (get({Target_N65843, '$class'})):createHashMap(Target_N65843) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N65843) -> (erlang:get({Target_N65843, '$class'})):createHashMap(Target_N65843) end)('StdUtil':getInstance()),
         HashMap.
 
 % throws Exception
 getKey(This) ->
-        get({'ContextConfigurationData':getInstance(), 'NAME'}).
+        erlang:get({'ContextConfigurationData':getInstance(), 'NAME'}).
 
 % throws Exception
 toVector(This) ->

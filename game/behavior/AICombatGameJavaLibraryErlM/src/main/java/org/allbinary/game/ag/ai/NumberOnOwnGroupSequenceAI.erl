@@ -35,25 +35,25 @@ init_fields(This) ->
 new(NumberOnSameTeam, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tuple(NumberOnSameTeam) orelse NumberOnSameTeam =:= undefined), (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, NumberOnSameTeam, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, NumberOnSameTeam, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput) when (is_tuple(NumberOnSameTeam) orelse NumberOnSameTeam =:= undefined), (is_tuple(ArtificialIntelligenceInterface) orelse ArtificialIntelligenceInterface =:= undefined) ->
         'SequenceAI':'$init'(This, ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput),
         init_fields(This),
-        put({This, numberOnSameTeam}, NumberOnSameTeam).
+        erlang:put({This, numberOnSameTeam}, NumberOnSameTeam).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        LayerInterface = (get({This, '$class'})):getOwnerLayerInterface(This),
-        Index = (get({This, '$class'})):getIndex(This),
-        case (array:size(get({This, numberOnSameTeam})) > Index) of
+        LayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
+        Index = (erlang:get({This, '$class'})):getIndex(This),
+        case (array:size(erlang:get({This, numberOnSameTeam})) > Index) of
             true ->
-            Size = (fun(Target_N66122) -> (get({Target_N66122, '$class'})):getGroupSizeFromInterface(Target_N66122, LayerInterface) end)('GroupLayerManagerListener':getInstance()),
-            case ((fun(Target_N66176) -> (get({Target_N66176, '$class'})):intValue(Target_N66176) end)(array:get(Index, get({This, numberOnSameTeam}))) > Size) of
+            Size = (fun(Target_N66122) -> (erlang:get({Target_N66122, '$class'})):getGroupSizeFromInterface(Target_N66122, LayerInterface) end)('GroupLayerManagerListener':getInstance()),
+            case ((fun(Target_N66176) -> (erlang:get({Target_N66176, '$class'})):intValue(Target_N66176) end)(array:get(Index, erlang:get({This, numberOnSameTeam}))) > Size) of
                 true ->
-                (get({This, '$class'})):next(This);
+                (erlang:get({This, '$class'})):next(This);
                 false -> ok
             end;
             false -> ok

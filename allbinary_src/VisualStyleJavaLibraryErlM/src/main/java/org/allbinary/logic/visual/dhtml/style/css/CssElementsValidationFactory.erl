@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,13 +41,13 @@ new() ->
 % throws Exception
 getInstance(CssElementStyleNodeList) ->
         Styles = 'BasicArrayListD':new(),
-        Size = (get({CssElementStyleNodeList, '$class'})):size(CssElementStyleNodeList),
-        put({local, cssElementStyleNode}, undefined),
-        put({local, cssValidationInterface}, undefined),
+        Size = (erlang:get({CssElementStyleNodeList, '$class'})):size(CssElementStyleNodeList),
+        erlang:put({local, ?MODULE, 'N65771', cssElementStyleNode}, undefined),
+        erlang:put({local, ?MODULE, 'N65771', cssValidationInterface}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, cssElementStyleNode}, (get({CssElementStyleNodeList, '$class'})):get(CssElementStyleNodeList, Index)),
-            put({local, cssValidationInterface}, 'CssElementValidationFactory':getInstance(get({local, cssElementStyleNode}))),
-            (get({Styles, '$class'})):add(Styles, get({local, cssValidationInterface}))
+            erlang:put({local, ?MODULE, 'N65771', cssElementStyleNode}, (erlang:get({CssElementStyleNodeList, '$class'})):get(CssElementStyleNodeList, Index)),
+            erlang:put({local, ?MODULE, 'N65771', cssValidationInterface}, 'CssElementValidationFactory':getInstance(erlang:get({local, ?MODULE, 'N65771', cssElementStyleNode}))),
+            (erlang:get({Styles, '$class'})):add(Styles, erlang:get({local, ?MODULE, 'N65771', cssValidationInterface}))
         end, lists:seq(0, Size - 1)),
         Styles
 % unreachable Java overload getInstance(HashMap hashMap) has the same guards as an earlier clause
@@ -56,13 +56,13 @@ getInstance(CssElementStyleNodeList) ->
 % throws Exception
 getInstance__LBasicArrayList_2(CssElementStyleNodeList) ->
         Styles = 'BasicArrayListD':new(),
-        Size = (get({CssElementStyleNodeList, '$class'})):size(CssElementStyleNodeList),
-        put({local, cssElementStyleNode}, undefined),
-        put({local, cssValidationInterface}, undefined),
+        Size = (erlang:get({CssElementStyleNodeList, '$class'})):size(CssElementStyleNodeList),
+        erlang:put({local, ?MODULE, 'N65771', cssElementStyleNode}, undefined),
+        erlang:put({local, ?MODULE, 'N65771', cssValidationInterface}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, cssElementStyleNode}, (get({CssElementStyleNodeList, '$class'})):get(CssElementStyleNodeList, Index)),
-            put({local, cssValidationInterface}, 'CssElementValidationFactory':getInstance(get({local, cssElementStyleNode}))),
-            (get({Styles, '$class'})):add(Styles, get({local, cssValidationInterface}))
+            erlang:put({local, ?MODULE, 'N65771', cssElementStyleNode}, (erlang:get({CssElementStyleNodeList, '$class'})):get(CssElementStyleNodeList, Index)),
+            erlang:put({local, ?MODULE, 'N65771', cssValidationInterface}, 'CssElementValidationFactory':getInstance(erlang:get({local, ?MODULE, 'N65771', cssElementStyleNode}))),
+            (erlang:get({Styles, '$class'})):add(Styles, erlang:get({local, ?MODULE, 'N65771', cssValidationInterface}))
         end, lists:seq(0, Size - 1)),
         Styles.
 

@@ -28,22 +28,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbeFactory':new()),
+    erlang:put({?MODULE, instance}, 'AbeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, useCustomLoader}, false),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, useCustomLoader}, false),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbeFactory', instance)).
+        erlang:get(allbinary_java:static_key('AbeFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -55,11 +55,11 @@ new() ->
 getInstance(This, AbeClientInformation, ClassName) when (is_list(ClassName) orelse ClassName =:= undefined) ->
         try
         try
-            throw({'$return', (fun(Target_N66164) -> (get({Target_N66164, '$class'})):newInstance(Target_N66164) end)((get({This, '$class'})):getClass(This, AbeClientInformation, ClassName))})
+            throw({'$return', (fun(Target_N66164) -> (erlang:get({Target_N66164, '$class'})):newInstance(Target_N66164) end)((erlang:get({This, '$class'})):getClass(This, AbeClientInformation, ClassName))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66222) -> (get({Target_N66222, '$class'})):contains(Target_N66222, get({'LogConfigTypeFactory':getInstance(), 'LOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66222) -> (erlang:get({Target_N66222, '$class'})):contains(Target_N66222, erlang:get({'LogConfigTypeFactory':getInstance(), 'LOADERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Failure for: ", ClassName]), This, "getInstance(classname)", E);
+                (fun(Target_N66281) -> (erlang:get({Target_N66281, '$class'})):put(Target_N66281, allbinary_java:string_concat(["Failure for: ", ClassName]), This, "getInstance(classname)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -69,29 +69,29 @@ getInstance(This, AbeClientInformation, ClassName) when (is_list(ClassName) orel
 % throws LicensingException
 getInstance(This, AbeClientInformation, ClassName, Classes, Params) when (is_list(ClassName) orelse ClassName =:= undefined), (is_tuple(Classes) orelse Classes =:= undefined), (is_tuple(Params) orelse Params =:= undefined) ->
         try
-        put({local, constructor}, undefined),
+        erlang:put({local, ?MODULE, 'N66616', constructor}, undefined),
         try
             Parent = 'WebappClassLoaderInfo':getLoader(),
-            case get({This, useCustomLoader}) of
+            case erlang:get({This, useCustomLoader}) of
                 true ->
-                Loader = 'AbeClassLoader':new(Parent, (fun(Target_N66896) -> (get({Target_N66896, '$class'})):getKey(Target_N66896, AbeClientInformation, ClassName) end)('AbKeys':getInstance())),
-                put({local, myClass}, (get({Loader, '$class'})):loadClass(Loader, ClassName)),
-                put({local, constructor}, 'Class':getConstructor(get({local, myClass}), Classes)),
-                throw({'$return', (get({get({local, constructor}), '$class'})):newInstance(get({local, constructor}), Params)});
+                Loader = 'AbeClassLoader':new(Parent, (fun(Target_N66896) -> (erlang:get({Target_N66896, '$class'})):getKey(Target_N66896, AbeClientInformation, ClassName) end)('AbKeys':getInstance())),
+                erlang:put({local, ?MODULE, 'N66616', myClass}, (erlang:get({Loader, '$class'})):loadClass(Loader, ClassName)),
+                erlang:put({local, ?MODULE, 'N66616', constructor}, 'Class':getConstructor(erlang:get({local, ?MODULE, 'N66616', myClass}), Classes)),
+                throw({'$return', (fun(Target_N67058) -> (erlang:get({Target_N67058, '$class'})):newInstance(Target_N67058, Params) end)(erlang:get({local, ?MODULE, 'N66616', constructor}))});
                 false ->
-                put({local, myClass}, (get({Parent, '$class'})):loadClass(Parent, ClassName)),
-                put({local, constructor}, 'Class':getConstructor(get({local, myClass}), Classes)),
-                throw({'$return', (get({get({local, constructor}), '$class'})):newInstance(get({local, constructor}), Params)})
+                erlang:put({local, ?MODULE, 'N66616', myClass}, (erlang:get({Parent, '$class'})):loadClass(Parent, ClassName)),
+                erlang:put({local, ?MODULE, 'N66616', constructor}, 'Class':getConstructor(erlang:get({local, ?MODULE, 'N66616', myClass}), Classes)),
+                throw({'$return', (fun(Target_N66829) -> (erlang:get({Target_N66829, '$class'})):newInstance(Target_N66829, Params) end)(erlang:get({local, ?MODULE, 'N66616', constructor}))})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67108) -> (get({Target_N67108, '$class'})):contains(Target_N67108, get({'LogConfigTypeFactory':getInstance(), 'LOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67108) -> (erlang:get({Target_N67108, '$class'})):contains(Target_N67108, erlang:get({'LogConfigTypeFactory':getInstance(), 'LOADERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Failure for: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), ClassName),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({'CommonSeps':getInstance(), 'SPACE'})),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), 'ConstructorUtil':view(get({local, constructor}), get({'CommonSeps':getInstance(), 'NEW_LINE'}))),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, "getInstance(className,params)", E);
+                erlang:put({local, ?MODULE, 'N66616', stringBuffer}, 'StringMaker':new()),
+                (fun(Target_N67206) -> (erlang:get({Target_N67206, '$class'})):append(Target_N67206, "Failure for: ") end)(erlang:get({local, ?MODULE, 'N66616', stringBuffer})),
+                (fun(Target_N67233) -> (erlang:get({Target_N67233, '$class'})):append(Target_N67233, ClassName) end)(erlang:get({local, ?MODULE, 'N66616', stringBuffer})),
+                (fun(Target_N67264) -> (erlang:get({Target_N67264, '$class'})):append(Target_N67264, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)(erlang:get({local, ?MODULE, 'N66616', stringBuffer})),
+                (fun(Target_N67311) -> (erlang:get({Target_N67311, '$class'})):append(Target_N67311, 'ConstructorUtil':view(erlang:get({local, ?MODULE, 'N66616', constructor}), erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'}))) end)(erlang:get({local, ?MODULE, 'N66616', stringBuffer})),
+                (fun(Target_N67385) -> (erlang:get({Target_N67385, '$class'})):put(Target_N67385, (fun(Target_N67405) -> (erlang:get({Target_N67405, '$class'})):toString(Target_N67405) end)(erlang:get({local, ?MODULE, 'N66616', stringBuffer})), This, "getInstance(className,params)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -103,19 +103,19 @@ getClass(This, AbeClientInformation, ClassName) when (is_list(ClassName) orelse 
         try
         try
             Parent = 'WebappClassLoaderInfo':getLoader(),
-            case get({This, useCustomLoader}) of
+            case erlang:get({This, useCustomLoader}) of
                 true ->
-                Loader = 'AbeClassLoader':new(Parent, (fun(Target_N68156) -> (get({Target_N68156, '$class'})):getKey(Target_N68156, AbeClientInformation, ClassName) end)('AbKeys':getInstance())),
-                put({local, c}, (get({Loader, '$class'})):loadClass(Loader, ClassName)),
-                throw({'$return', get({local, c})});
+                Loader = 'AbeClassLoader':new(Parent, (fun(Target_N68156) -> (erlang:get({Target_N68156, '$class'})):getKey(Target_N68156, AbeClientInformation, ClassName) end)('AbKeys':getInstance())),
+                erlang:put({local, ?MODULE, 'N67973', c}, (erlang:get({Loader, '$class'})):loadClass(Loader, ClassName)),
+                throw({'$return', erlang:get({local, ?MODULE, 'N67973', c})});
                 false ->
-                put({local, c}, (get({Parent, '$class'})):loadClass(Parent, ClassName)),
-                throw({'$return', get({local, c})})
+                erlang:put({local, ?MODULE, 'N67973', c}, (erlang:get({Parent, '$class'})):loadClass(Parent, ClassName)),
+                throw({'$return', erlang:get({local, ?MODULE, 'N67973', c})})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68305) -> (get({Target_N68305, '$class'})):contains(Target_N68305, get({'LogConfigTypeFactory':getInstance(), 'LOADERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N68305) -> (erlang:get({Target_N68305, '$class'})):contains(Target_N68305, erlang:get({'LogConfigTypeFactory':getInstance(), 'LOADERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat(["Failure for: ", ClassName]), This, "getClass(className)", E);
+                (fun(Target_N68364) -> (erlang:get({Target_N68364, '$class'})):put(Target_N68364, allbinary_java:string_concat(["Failure for: ", ClassName]), This, "getClass(className)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

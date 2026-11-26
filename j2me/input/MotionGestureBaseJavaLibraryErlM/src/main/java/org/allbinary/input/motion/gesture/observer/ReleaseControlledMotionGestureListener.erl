@@ -30,11 +30,11 @@
 -allbinary_implements(['MotionGestureEventListener']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, currentMotionGesture}, get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})),
-    put({This, isMouseGestureOccurring}, false),
-    put({This, motionGestureCollection}, 'BasicArrayListD':new()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, currentMotionGesture}, erlang:get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})),
+    erlang:put({This, isMouseGestureOccurring}, false),
+    erlang:put({This, motionGestureCollection}, 'BasicArrayListD':new()),
     allbinary_java:init_field(This, signed, undefined),
     ok.
 
@@ -42,46 +42,46 @@ init_fields(This) ->
 new(Signed) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Signed),
     This.
 
 '$init'(This, Signed) ->
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, signed}, Signed).
+        (fun(Target_N66185) -> (erlang:get({Target_N66185, '$class'})):putF(Target_N66185, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        erlang:put({This, signed}, Signed).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This).
+        'ForcedLogUtil':log(erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This).
 
 onUpMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onDownMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onLeftMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onRightMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onDiagonalDownRightMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onDiagonalDownLeftMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onDiagonalUpRightMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onDiagonalUpLeftMotionGestureEvent(This, Ev) ->
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onPressedMotionGestureEvent(This, Ev) ->
-        put({This, isMouseGestureOccurring}, true),
-        put({This, currentMotionGesture}, get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})),
-        (get({This, '$class'})):onMotionGestureEvent(This, Ev).
+        erlang:put({This, isMouseGestureOccurring}, true),
+        erlang:put({This, currentMotionGesture}, erlang:get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'})),
+        (erlang:get({This, '$class'})):onMotionGestureEvent(This, Ev).
 
 onScrolledMotionGestureEvent(This, MotionGestureEvent) ->
         ok.
@@ -89,39 +89,39 @@ onScrolledMotionGestureEvent(This, MotionGestureEvent) ->
 released(This, Ev) ->
         try
         try
-            case (get({This, isMouseGestureOccurring}) =:= false) of
+            case (erlang:get({This, isMouseGestureOccurring}) =:= false) of
                 true ->
                 throw({'$return', ok});
                 false -> ok
             end,
-            put({This, isMouseGestureOccurring}, false),
-            (get({get({This, signed}), '$class'})):onMotionGestureCompleted(get({This, signed}), get({This, motionGestureCollection})),
-            (get({get({This, motionGestureCollection}), '$class'})):clear(get({This, motionGestureCollection}))
+            erlang:put({This, isMouseGestureOccurring}, false),
+            (fun(Target_N67340) -> (erlang:get({Target_N67340, '$class'})):onMotionGestureCompleted(Target_N67340, erlang:get({This, motionGestureCollection})) end)(erlang:get({This, signed})),
+            (fun(Target_N67381) -> (erlang:get({Target_N67381, '$class'})):clear(Target_N67381) end)(erlang:get({This, motionGestureCollection}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (fun(Target_N67440) -> (get({Target_N67440, '$class'})):toString(Target_N67440) end)((fun(Target_N67447) -> (get({Target_N67447, '$class'})):append(Target_N67447, (fun(Target_N67498) -> (get({Target_N67498, '$class'})):toString(Target_N67498, (get({Ev, '$class'})):getMotionGesture(Ev)) end)('StringUtil':getInstance())) end)((fun(Target_N67454) -> (get({Target_N67454, '$class'})):append(Target_N67454, get({get({This, commonStrings}), 'EXCEPTION_LABEL'})) end)('StringMaker':new()))), This, "release", E)
+            (fun(Target_N67420) -> (erlang:get({Target_N67420, '$class'})):put(Target_N67420, (fun(Target_N67440) -> (erlang:get({Target_N67440, '$class'})):toString(Target_N67440) end)((fun(Target_N67447) -> (erlang:get({Target_N67447, '$class'})):append(Target_N67447, (fun(Target_N67498) -> (erlang:get({Target_N67498, '$class'})):toString(Target_N67498, (erlang:get({Ev, '$class'})):getMotionGesture(Ev)) end)('StringUtil':getInstance())) end)((fun(Target_N67454) -> (erlang:get({Target_N67454, '$class'})):append(Target_N67454, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'})) end)('StringMaker':new()))), This, "release", E) end)(erlang:get({This, logUtil}))
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 onMotionGestureEvent(This, Ev) ->
         try
-        case (get({This, isMouseGestureOccurring}) =:= false) of
+        case (erlang:get({This, isMouseGestureOccurring}) =:= false) of
             true ->
             throw({'$return', ok});
             false -> ok
         end,
-        MotionGestureInput = (get({Ev, '$class'})):getMotionGesture(Ev),
-        case (MotionGestureInput =:= get({'TouchMotionGestureFactory':getInstance(), 'PRESSED'})) of
+        MotionGestureInput = (erlang:get({Ev, '$class'})):getMotionGesture(Ev),
+        case (MotionGestureInput =:= erlang:get({'TouchMotionGestureFactory':getInstance(), 'PRESSED'})) of
             true ->
-            (get({This, '$class'})):onPressedMotionGestureEvent(This, Ev);
+            (erlang:get({This, '$class'})):onPressedMotionGestureEvent(This, Ev);
             false ->
-            case (MotionGestureInput =:= get({'TouchMotionGestureFactory':getInstance(), 'RELEASED'})) of
+            case (MotionGestureInput =:= erlang:get({'TouchMotionGestureFactory':getInstance(), 'RELEASED'})) of
             true ->
-            (get({This, '$class'})):released(This, Ev);
+            (erlang:get({This, '$class'})):released(This, Ev);
             false ->
-            case (get({This, currentMotionGesture}) =/= MotionGestureInput) of
+            case (erlang:get({This, currentMotionGesture}) =/= MotionGestureInput) of
                 true ->
-                put({This, currentMotionGesture}, MotionGestureInput),
-                (get({get({This, motionGestureCollection}), '$class'})):add(get({This, motionGestureCollection}), (get({Ev, '$class'})):getMotionGesture(Ev));
+                erlang:put({This, currentMotionGesture}, MotionGestureInput),
+                (fun(Target_N67862) -> (erlang:get({Target_N67862, '$class'})):add(Target_N67862, (erlang:get({Ev, '$class'})):getMotionGesture(Ev)) end)(erlang:get({This, motionGestureCollection}));
                 false -> ok
             end
         end

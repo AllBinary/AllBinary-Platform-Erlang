@@ -30,89 +30,89 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, map, undefined),
-    put({This, 'KEY'}, "Key: "),
-    put({This, 'VALUE'}, " Value: "),
+    erlang:put({This, 'KEY'}, "Key: "),
+    erlang:put({This, 'VALUE'}, " Value: "),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New RequestParams Size: 0", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        (fun(Target_N66048) -> (erlang:get({Target_N66048, '$class'})):putF(Target_N66048, "New RequestParams Size: 0", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})).
 
 new(Request) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Request),
     This.
 
 '$init'(This, Request) ->
     init_fields(This),
-        put({This, map}, (get({Request, '$class'})):getParameterMap(Request)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["RequestParams Size: ", (fun(Target_N66186) -> (get({Target_N66186, '$class'})):size(Target_N66186) end)((fun(Target_N66193) -> (get({Target_N66193, '$class'})):keySet(Target_N66193) end)((get({This, '$class'})):getMap(This)))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}))
+        erlang:put({This, map}, (erlang:get({Request, '$class'})):getParameterMap(Request)),
+        (fun(Target_N66158) -> (erlang:get({Target_N66158, '$class'})):putF(Target_N66158, allbinary_java:string_concat(["RequestParams Size: ", (fun(Target_N66186) -> (erlang:get({Target_N66186, '$class'})):size(Target_N66186) end)((fun(Target_N66193) -> (erlang:get({Target_N66193, '$class'})):keySet(Target_N66193) end)((erlang:get({This, '$class'})):getMap(This)))]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 setMap(This, Map) ->
-        put({This, map}, Map).
+        erlang:put({This, map}, Map).
 
 getMap(This) ->
-        get({This, map}).
+        erlang:get({This, map}).
 
 toXmlNode(This, Document) ->
         try
         try
-            Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('RequestData', 'REQUEST'))),
+            Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('RequestData', 'REQUEST'))),
             StringBuffer = 'StringMaker':new(),
-            Keys = (get({get({This, map}), '$class'})):keySet(get({This, map})),
-            KeyArray = (get({Keys, '$class'})):toArray(Keys),
+            Keys = (fun(Target_N66786) -> (erlang:get({Target_N66786, '$class'})):keySet(Target_N66786) end)(erlang:get({This, map})),
+            KeyArray = (erlang:get({Keys, '$class'})):toArray(Keys),
             Size = array:size(KeyArray),
             lists:foreach(fun(I) ->
                 Key = array:get(I, KeyArray),
-                Values = (get({get({This, map}), '$class'})):get(get({This, map}), Key),
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'KEY'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'VALUE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, array:get(0, Values)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "toXmlNode(document)"),
-                (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('RequestData', 'PARAMETER')), allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values))))
+                Values = (fun(Target_N67003) -> (erlang:get({Target_N67003, '$class'})):get(Target_N67003, Key) end)(erlang:get({This, map})),
+                (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'KEY'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Key),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'VALUE'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, array:get(0, Values)),
+                (fun(Target_N67252) -> (erlang:get({Target_N67252, '$class'})):putF(Target_N67252, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "toXmlNode(document)") end)(erlang:get({This, logUtil})),
+                (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('RequestData', 'PARAMETER')), allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values))))
             end, lists:seq(0, Size - 1)),
             throw({'$return', Node})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode(document)", E),
+            (fun(Target_N67511) -> (erlang:get({Target_N67511, '$class'})):put(Target_N67511, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode(document)", E) end)(erlang:get({This, logUtil})),
             throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 toHashMap(This) ->
-        HashMap = (fun(Target_N67662) -> (get({Target_N67662, '$class'})):createHashMap(Target_N67662) end)('StdUtil':getInstance()),
-        Keys = (get({get({This, map}), '$class'})):keySet(get({This, map})),
-        KeyArray = (get({Keys, '$class'})):toArray(Keys),
+        HashMap = (fun(Target_N67662) -> (erlang:get({Target_N67662, '$class'})):createHashMap(Target_N67662) end)('StdUtil':getInstance()),
+        Keys = (fun(Target_N67713) -> (erlang:get({Target_N67713, '$class'})):keySet(Target_N67713) end)(erlang:get({This, map})),
+        KeyArray = (erlang:get({Keys, '$class'})):toArray(Keys),
         Size = array:size(KeyArray),
         StringBuffer = 'StringMaker':new(),
         lists:foreach(fun(I) ->
             Key = array:get(I, KeyArray),
-            Values = (get({get({This, map}), '$class'})):get(get({This, map}), Key),
-            (get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values)))
+            Values = (fun(Target_N67955) -> (erlang:get({Target_N67955, '$class'})):get(Target_N67955, Key) end)(erlang:get({This, map})),
+            (erlang:get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values)))
         end, lists:seq(0, Size - 1)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "RequestParams: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, map}), '$class'})):toString(get({This, map}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\ntoHashMap: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({HashMap, '$class'})):toString(HashMap)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "toHashMap()"),
+        (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "RequestParams: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68257) -> (erlang:get({Target_N68257, '$class'})):toString(Target_N68257) end)(erlang:get({This, map}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\ntoHashMap: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({HashMap, '$class'})):toString(HashMap)),
+        (fun(Target_N68348) -> (erlang:get({Target_N68348, '$class'})):putF(Target_N68348, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "toHashMap()") end)(erlang:get({This, logUtil})),
         HashMap.
 

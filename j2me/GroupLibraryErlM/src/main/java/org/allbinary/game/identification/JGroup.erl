@@ -23,40 +23,40 @@
 -allbinary_implements(['GroupInterface']).
 
 init_fields(This) ->
-    put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, name}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     allbinary_java:init_field(This, teamId, 0),
-    put({This, string}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, string}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
 new(TeamName, TeamId) when (is_list(TeamName) orelse TeamName =:= undefined), is_integer(TeamId) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TeamName, TeamId),
     This.
 
 '$init'(This, TeamName, TeamId) when (is_list(TeamName) orelse TeamName =:= undefined), is_integer(TeamId) ->
     init_fields(This),
-        put({This, teamId}, TeamId),
-        (get({This, '$class'})):setName(This, TeamName).
+        erlang:put({This, teamId}, TeamId),
+        (erlang:get({This, '$class'})):setName(This, TeamName).
 
 getGroupName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name),
+        erlang:put({This, name}, Name),
         GroupCommonFactory = 'GroupCommonFactory':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({GroupCommonFactory, 'GROUP_NAME_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, name})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({GroupCommonFactory, 'ID_LABEL'})),
-        (get({StringBuffer, '$class'})):appendshort(StringBuffer, get({This, teamId})),
-        put({This, string}, (get({StringBuffer, '$class'})):toString(StringBuffer)).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({GroupCommonFactory, 'GROUP_NAME_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, name})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({GroupCommonFactory, 'ID_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendshort(StringBuffer, erlang:get({This, teamId})),
+        erlang:put({This, string}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)).
 
 getGroupId(This) ->
-        get({This, teamId}).
+        erlang:get({This, teamId}).
 
 toString(This) ->
-        get({This, string}).
+        erlang:get({This, string}).
 

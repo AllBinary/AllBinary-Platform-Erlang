@@ -24,45 +24,45 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'DEVICE_ID'}, 0),
-    put({This, motionRecognizer}, 'AllMotionRecognizer':new()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'DEVICE_ID'}, 0),
+    erlang:put({This, motionRecognizer}, 'AllMotionRecognizer':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        MotionGesturesHandler = (fun(Target_N65937) -> (get({Target_N65937, '$class'})):getMotionGesturesHandler(Target_N65937) end)((get({get({This, motionRecognizer}), '$class'})):getMotionGestureRecognizer(get({This, motionRecognizer}))),
-        (get({MotionGesturesHandler, '$class'})):addListenerInterface(MotionGesturesHandler, 'GameMotionGestureListener':new('MotionGestureReceiveInterfaceFactory':getInstance())).
+        MotionGesturesHandler = (fun(Target_N65937) -> (erlang:get({Target_N65937, '$class'})):getMotionGesturesHandler(Target_N65937) end)((fun(Target_N65944) -> (erlang:get({Target_N65944, '$class'})):getMotionGestureRecognizer(Target_N65944) end)(erlang:get({This, motionRecognizer}))),
+        (erlang:get({MotionGesturesHandler, '$class'})):addListenerInterface(MotionGesturesHandler, 'GameMotionGestureListener':new('MotionGestureReceiveInterfaceFactory':getInstance())).
 
 pointerDragged(This, X, Y) when is_integer(X), is_integer(Y) ->
         try
-            (get({get({This, motionRecognizer}), '$class'})):processDraggedMotionEvent(get({This, motionRecognizer}), X, Y, get({This, 'DEVICE_ID'}), 0)
+            (fun(Target_N66067) -> (erlang:get({Target_N66067, '$class'})):processDraggedMotionEvent(Target_N66067, X, Y, erlang:get({This, 'DEVICE_ID'}), 0) end)(erlang:get({This, motionRecognizer}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "pointerDragged", E)
+            (fun(Target_N66183) -> (erlang:get({Target_N66183, '$class'})):put(Target_N66183, erlang:get({CommonStrings, 'EXCEPTION'}), This, "pointerDragged", E) end)(erlang:get({This, logUtil}))
         end.
 
 pointerPressed(This, X, Y) when is_integer(X), is_integer(Y) ->
         try
-            (get({get({This, motionRecognizer}), '$class'})):processStartMotionEvent(get({This, motionRecognizer}), X, Y, get({This, 'DEVICE_ID'}), 0)
+            (fun(Target_N66324) -> (erlang:get({Target_N66324, '$class'})):processStartMotionEvent(Target_N66324, X, Y, erlang:get({This, 'DEVICE_ID'}), 0) end)(erlang:get({This, motionRecognizer}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "pointerPressed", E)
+            (fun(Target_N66440) -> (erlang:get({Target_N66440, '$class'})):put(Target_N66440, erlang:get({CommonStrings, 'EXCEPTION'}), This, "pointerPressed", E) end)(erlang:get({This, logUtil}))
         end.
 
 pointerReleased(This, X, Y) when is_integer(X), is_integer(Y) ->
         try
-            (get({get({This, motionRecognizer}), '$class'})):processEndMotionEvent(get({This, motionRecognizer}), X, Y, get({This, 'DEVICE_ID'}), 0)
+            (fun(Target_N66581) -> (erlang:get({Target_N66581, '$class'})):processEndMotionEvent(Target_N66581, X, Y, erlang:get({This, 'DEVICE_ID'}), 0) end)(erlang:get({This, motionRecognizer}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "pointerReleased", E)
+            (fun(Target_N66697) -> (erlang:get({Target_N66697, '$class'})):put(Target_N66697, erlang:get({CommonStrings, 'EXCEPTION'}), This, "pointerReleased", E) end)(erlang:get({This, logUtil}))
         end.
 

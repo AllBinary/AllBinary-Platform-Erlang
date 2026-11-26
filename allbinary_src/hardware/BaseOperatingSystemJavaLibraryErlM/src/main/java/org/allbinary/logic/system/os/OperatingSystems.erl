@@ -18,29 +18,29 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OperatingSystems':new()),
+    erlang:put({?MODULE, instance}, 'OperatingSystems':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'LINUX'}, "Linux"),
-    put({This, 'WINDOWS'}, "Windows"),
-    put({This, 'SOLARIS'}, "Solaris"),
-    put({This, 'WINDOWS2000'}, "Windows 2000"),
-    put({This, 'WINDOWS_NT'}, "Windows NT"),
-    put({This, 'WINDOWS_10'}, "Windows 10"),
-    put({This, 'WINDOWS_11'}, "Windows 11"),
-    put({This, 'WINDOWS_VISTA'}, "Windows Vista"),
-    put({This, 'WINDOWS_XP'}, "Windows XP"),
-    put({This, 'ANDROID'}, get({This, 'LINUX'})),
-    put({This, 'HARMONY'}, "HarmonyOS"),
-    put({This, unknownSpecificOSAllowed}, true),
+    erlang:put({This, 'LINUX'}, "Linux"),
+    erlang:put({This, 'WINDOWS'}, "Windows"),
+    erlang:put({This, 'SOLARIS'}, "Solaris"),
+    erlang:put({This, 'WINDOWS2000'}, "Windows 2000"),
+    erlang:put({This, 'WINDOWS_NT'}, "Windows NT"),
+    erlang:put({This, 'WINDOWS_10'}, "Windows 10"),
+    erlang:put({This, 'WINDOWS_11'}, "Windows 11"),
+    erlang:put({This, 'WINDOWS_VISTA'}, "Windows Vista"),
+    erlang:put({This, 'WINDOWS_XP'}, "Windows XP"),
+    erlang:put({This, 'ANDROID'}, erlang:get({This, 'LINUX'})),
+    erlang:put({This, 'HARMONY'}, "HarmonyOS"),
+    erlang:put({This, unknownSpecificOSAllowed}, true),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,11 +49,11 @@ new() ->
         ok.
 
 isUnknownSpecificOSAllowed(This) ->
-        get({This, unknownSpecificOSAllowed}).
+        erlang:get({This, unknownSpecificOSAllowed}).
 
 setUnknownSpecificOSAllowed(This, AUnknownSpecificOSAllowed) when is_boolean(AUnknownSpecificOSAllowed) ->
-        put({This, unknownSpecificOSAllowed}, AUnknownSpecificOSAllowed).
+        erlang:put({This, unknownSpecificOSAllowed}, AUnknownSpecificOSAllowed).
 
 getInstance() ->
-        get(allbinary_java:static_key('OperatingSystems', instance)).
+        erlang:get(allbinary_java:static_key('OperatingSystems', instance)).
 

@@ -22,17 +22,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'DisposalUtil':new()),
+    erlang:put({?MODULE, instance}, 'DisposalUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,7 +41,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DisposalUtil', instance)).
+        erlang:get(allbinary_java:static_key('DisposalUtil', instance)).
 
 disposeImage(This, Image) ->
         try
@@ -50,20 +50,20 @@ disposeImage(This, Image) ->
             throw({'$return', ok});
             false -> ok
         end,
-        case (get({Image, '$class'})):isMutable(Image) of
+        case (erlang:get({Image, '$class'})):isMutable(Image) of
             true ->
             MutableImage = Image,
-            (get({This, '$class'})):disposeResource(This, (get({MutableImage, '$class'})):getImage(MutableImage));
+            (erlang:get({This, '$class'})):disposeResource(This, (erlang:get({MutableImage, '$class'})):getImage(MutableImage));
             false ->
             ok
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 disposeResource(This, Resource) ->
-        case (not (get({Resource, '$class'})):isDisposed(Resource)) of
+        case (not (erlang:get({Resource, '$class'})):isDisposed(Resource)) of
             true ->
-            io:format("~ts~n", [allbinary_java:to_string(get({get({This, commonStrings}), 'CLOSE'}))]),
-            (get({Resource, '$class'})):dispose(Resource);
+            io:format("~ts~n", [allbinary_java:to_string(erlang:get({erlang:get({This, commonStrings}), 'CLOSE'}))]),
+            (erlang:get({Resource, '$class'})):dispose(Resource);
             false -> ok
         end.
 

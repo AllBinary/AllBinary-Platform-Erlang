@@ -32,7 +32,7 @@ init_fields(This) ->
 new(Points) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Points),
     This.
 
@@ -43,15 +43,15 @@ new(Points) ->
 % throws Exception
 rotateTheta(This, ATheta) when is_number(ATheta) ->
         NewVector = 'BasicArrayListD':new(),
-        Size = (get({get({This, pointBasicArrayList}), '$class'})):size(get({This, pointBasicArrayList})),
+        Size = (fun(Target_N65814) -> (erlang:get({Target_N65814, '$class'})):size(Target_N65814) end)(erlang:get({This, pointBasicArrayList})),
         lists:foreach(fun(Index) ->
-            SecondPoint = (get({get({This, pointBasicArrayList}), '$class'})):get(get({This, pointBasicArrayList}), Index),
-            SecondX = ((((get({SecondPoint, '$class'})):getX(SecondPoint) * math:cos(ATheta))) - (((get({SecondPoint, '$class'})):getY(SecondPoint) * math:sin(ATheta)))),
-            SecondY = ((((get({SecondPoint, '$class'})):getX(SecondPoint) * math:sin(ATheta))) + (((get({SecondPoint, '$class'})):getY(SecondPoint) * math:cos(ATheta)))),
-            Point = (fun(Target_N66194) -> (get({Target_N66194, '$class'})):createXY(Target_N66194, (trunc(SecondX)), (trunc(SecondY))) end)('PointFactory':getInstance()),
-            (get({NewVector, '$class'})):add(NewVector, Point)
+            SecondPoint = (fun(Target_N65867) -> (erlang:get({Target_N65867, '$class'})):get(Target_N65867, Index) end)(erlang:get({This, pointBasicArrayList})),
+            SecondX = ((((erlang:get({SecondPoint, '$class'})):getX(SecondPoint) * math:cos(ATheta))) - (((erlang:get({SecondPoint, '$class'})):getY(SecondPoint) * math:sin(ATheta)))),
+            SecondY = ((((erlang:get({SecondPoint, '$class'})):getX(SecondPoint) * math:sin(ATheta))) + (((erlang:get({SecondPoint, '$class'})):getY(SecondPoint) * math:cos(ATheta)))),
+            Point = (fun(Target_N66194) -> (erlang:get({Target_N66194, '$class'})):createXY(Target_N66194, (trunc(SecondX)), (trunc(SecondY))) end)('PointFactory':getInstance()),
+            (erlang:get({NewVector, '$class'})):add(NewVector, Point)
         end, lists:seq(0, Size - 1)),
-        put({This, pointBasicArrayList}, NewVector);
+        erlang:put({This, pointBasicArrayList}, NewVector);
 rotateTheta(This, Argument1) ->
     'BasicGraphicsPipeline':rotateTheta(This, Argument1).
 

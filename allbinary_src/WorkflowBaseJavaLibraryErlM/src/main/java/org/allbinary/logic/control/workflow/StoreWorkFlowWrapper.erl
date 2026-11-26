@@ -27,14 +27,14 @@
     apply('WorkFlowWrapper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(AnyType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
     This.
 
@@ -46,16 +46,16 @@ new(AnyType) ->
 getStoreName(This) ->
         try
         try
-            HelperClass = get({(get({This, '$class'})):getWorkFlowObject(This), '$class'}),
+            HelperClass = erlang:get({(erlang:get({This, '$class'})):getWorkFlowObject(This), '$class'}),
             Method = 'Class':getMethod(HelperClass, "getStoreName", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, (get({This, '$class'})):getWorkFlowObject(This), undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, (erlang:get({This, '$class'})):getWorkFlowObject(This), undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Reflection Exception",
-            case (fun(Target_N66127) -> (get({Target_N66127, '$class'})):contains(Target_N66127, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66127) -> (erlang:get({Target_N66127, '$class'})):contains(Target_N66127, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getStoreName()", E);
+                (fun(Target_N66236) -> (erlang:get({Target_N66236, '$class'})):put(Target_N66236, erlang:get({CommonStrings, 'EXCEPTION'}), This, "getStoreName()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error({'Exception', Error})

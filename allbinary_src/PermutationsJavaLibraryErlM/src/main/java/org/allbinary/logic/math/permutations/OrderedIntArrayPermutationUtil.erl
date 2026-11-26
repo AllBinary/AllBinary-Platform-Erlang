@@ -20,22 +20,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OrderedIntArrayPermutationUtil':new()),
+    erlang:put({?MODULE, instance}, 'OrderedIntArrayPermutationUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'TOTAL_ITERATIONS_TABLE'}, "Total Iterations: "),
-    put({This, 'FINISHED'}, "\nFINISHED"),
+    erlang:put({This, 'TOTAL_ITERATIONS_TABLE'}, "Total Iterations: "),
+    erlang:put({This, 'FINISHED'}, "\nFINISHED"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OrderedIntArrayPermutationUtil', instance)).
+        erlang:get(allbinary_java:static_key('OrderedIntArrayPermutationUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,61 +45,62 @@ new() ->
 
 getNext(This, Data) when (is_tuple(Data) orelse Data =:= undefined) ->
         Length = array:size(Data),
-        put({local, i}, (Length - 1)),
-        (fun Loop() -> case (array:get((get({local, i}) - 1), Data) >= array:get(get({local, i}), Data)) of true ->
-            put({local, i}, (get({local, i}) - 1)),
+        erlang:put({local, ?MODULE, 'N65855', i}, (Length - 1)),
+        (fun Loop() -> case (array:get((erlang:get({local, ?MODULE, 'N65855', i}) - 1), Data) >= array:get(erlang:get({local, ?MODULE, 'N65855', i}), Data)) of true ->
+            erlang:put({local, ?MODULE, 'N65855', i}, (erlang:get({local, ?MODULE, 'N65855', i}) - 1)),
             Loop();
         false -> ok end end)(),
-        put({local, j}, Length),
-        (fun Loop() -> case (array:get((get({local, j}) - 1), Data) =< array:get((get({local, i}) - 1), Data)) of true ->
-            put({local, j}, (get({local, j}) - 1)),
+        erlang:put({local, ?MODULE, 'N65855', j}, Length),
+        (fun Loop() -> case (array:get((erlang:get({local, ?MODULE, 'N65855', j}) - 1), Data) =< array:get((erlang:get({local, ?MODULE, 'N65855', i}) - 1), Data)) of true ->
+            erlang:put({local, ?MODULE, 'N65855', j}, (erlang:get({local, ?MODULE, 'N65855', j}) - 1)),
             Loop();
         false -> ok end end)(),
-        (get({This, '$class'})):swap(This, Data, (get({local, i}) - 1), (get({local, j}) - 1)),
-        put({local, i}, get({local, i}) + 1),
-        put({local, j}, Length),
-        (fun Loop() -> case (get({local, i}) < get({local, j})) of true ->
-            (get({This, '$class'})):swap(This, Data, (get({local, i}) - 1), (get({local, j}) - 1)),
-            put({local, i}, get({local, i}) + 1),
-            put({local, j}, get({local, j}) - 1),
+        (erlang:get({This, '$class'})):swap(This, Data, (erlang:get({local, ?MODULE, 'N65855', i}) - 1), (erlang:get({local, ?MODULE, 'N65855', j}) - 1)),
+        erlang:put({local, ?MODULE, 'N65855', i}, erlang:get({local, ?MODULE, 'N65855', i}) + 1),
+        erlang:put({local, ?MODULE, 'N65855', j}, Length),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N65855', i}) < erlang:get({local, ?MODULE, 'N65855', j})) of true ->
+            (erlang:get({This, '$class'})):swap(This, Data, (erlang:get({local, ?MODULE, 'N65855', i}) - 1), (erlang:get({local, ?MODULE, 'N65855', j}) - 1)),
+            erlang:put({local, ?MODULE, 'N65855', i}, erlang:get({local, ?MODULE, 'N65855', i}) + 1),
+            erlang:put({local, ?MODULE, 'N65855', j}, erlang:get({local, ?MODULE, 'N65855', j}) - 1),
             Loop();
         false -> ok end end)().
 
 swap(This, Data, A, B) when (is_tuple(Data) orelse Data =:= undefined), is_integer(A), is_integer(B) ->
-        Temp = array:get(A, Data),
-        array:set(A, array:get(B, Data), Data),
-        array:set(B, Temp, Data).
+        erlang:put({local, ?MODULE, 'N66446', data}, Data),
+        Temp = array:get(A, erlang:get({local, ?MODULE, 'N66446', data})),
+        erlang:put({local, ?MODULE, 'N66446', data}, array:set(A, array:get(B, erlang:get({local, ?MODULE, 'N66446', data})), erlang:get({local, ?MODULE, 'N66446', data}))),
+        erlang:put({local, ?MODULE, 'N66446', data}, array:set(B, Temp, erlang:get({local, ?MODULE, 'N66446', data}))).
 
 factorial(This, DataLength) when is_integer(DataLength) ->
-        put({local, temp}, 1),
+        erlang:put({local, ?MODULE, 'N66647', temp}, 1),
         case (DataLength > 1) of
             true ->
             lists:foreach(fun(I) ->
-                put({local, temp}, (get({local, temp}) * I))
+                erlang:put({local, ?MODULE, 'N66647', temp}, (erlang:get({local, ?MODULE, 'N66647', temp}) * I))
             end, lists:seq(1, DataLength));
             false -> ok
         end,
-        get({local, temp}).
+        erlang:get({local, ?MODULE, 'N66647', temp}).
 
 generate(This, Data, Visitor) when (is_tuple(Data) orelse Data =:= undefined) ->
-        Iterations = (get({This, '$class'})):factorial(This, array:size(Data)),
-        io:format("~ts", [allbinary_java:to_string(get({This, 'TOTAL_ITERATIONS_TABLE'}))]),
+        Iterations = (erlang:get({This, '$class'})):factorial(This, array:size(Data)),
+        io:format("~ts", [allbinary_java:to_string(erlang:get({This, 'TOTAL_ITERATIONS_TABLE'}))]),
         io:format("~ts~n", [allbinary_java:to_string(Iterations)]),
         lists:foreach(fun(Count) ->
-            (get({This, '$class'})):getNext(This, Data),
-            (get({Visitor, '$class'})):visit(Visitor, This)
+            (erlang:get({This, '$class'})):getNext(This, Data),
+            (erlang:get({Visitor, '$class'})):visit(Visitor, This)
         end, lists:seq(0, (Iterations - 1) - 1)),
-        io:format("~ts~n", [allbinary_java:to_string(get({This, 'FINISHED'}))]).
+        io:format("~ts~n", [allbinary_java:to_string(erlang:get({This, 'FINISHED'}))]).
 
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         TOTAL = 3,
-        Data = array:new(TOTAL, {default, 0}),
+        erlang:put({local, ?MODULE, 'N67229', data}, array:new(TOTAL, {default, 0})),
         lists:foreach(fun(I) ->
-            array:set(I, I, Data)
+            erlang:put({local, ?MODULE, 'N67229', data}, array:set(I, I, erlang:get({local, ?MODULE, 'N67229', data})))
         end, lists:seq(0, TOTAL - 1)),
-        PermutationVisitor = 'IntPermutationVisitor':new(Data),
+        PermutationVisitor = 'IntPermutationVisitor':new(erlang:get({local, ?MODULE, 'N67229', data})),
         ORIGINAL_DATA_LABEL = "Original Data: ",
         io:format("~ts", [allbinary_java:to_string(ORIGINAL_DATA_LABEL)]),
-        (get({PermutationVisitor, '$class'})):print(PermutationVisitor, Data, 'StringMaker':new()),
-        (fun(Target_N67624) -> (get({Target_N67624, '$class'})):generate(Target_N67624, Data, PermutationVisitor) end)('OrderedIntArrayPermutationUtil':getInstance()).
+        (erlang:get({PermutationVisitor, '$class'})):print(PermutationVisitor, erlang:get({local, ?MODULE, 'N67229', data}), 'StringMaker':new()),
+        (fun(Target_N67624) -> (erlang:get({Target_N67624, '$class'})):generate(Target_N67624, erlang:get({local, ?MODULE, 'N67229', data}), PermutationVisitor) end)('OrderedIntArrayPermutationUtil':getInstance()).
 

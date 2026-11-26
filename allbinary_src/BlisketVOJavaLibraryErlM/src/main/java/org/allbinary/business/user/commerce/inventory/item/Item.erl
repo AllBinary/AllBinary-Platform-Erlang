@@ -46,99 +46,99 @@ init_fields(This) ->
 new(ItemHashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ItemHashMap),
     This.
 
 '$init'(This, ItemHashMap) ->
         'BasicItem':'$init'(This, ItemHashMap),
         init_fields(This),
-        (get({This, '$class'})):setData(This, ItemHashMap).
+        (erlang:get({This, '$class'})):setData(This, ItemHashMap).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'BasicItem':'$init'(This),
     init_fields(This),
-        EMPTY = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        put({This, group}, EMPTY),
-        put({This, tax}, EMPTY),
-        put({This, shippingType}, EMPTY),
-        put({This, shippingCost}, EMPTY),
-        put({This, shippingAddress}, 'StreetAddress':new()).
+        EMPTY = erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
+        erlang:put({This, group}, EMPTY),
+        erlang:put({This, tax}, EMPTY),
+        erlang:put({This, shippingType}, EMPTY),
+        erlang:put({This, shippingCost}, EMPTY),
+        erlang:put({This, shippingAddress}, 'StreetAddress':new()).
 
 setData(This, ItemHashMap) ->
-        put({This, group}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('ShippingMethodData', 'GROUP')))),
-        put({This, tax}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('OrderHistoryData', 'TAX')))),
-        put({This, shippingType}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('ShippingMethodData', 'NAME')))),
-        put({This, shippingCost}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('ShippingMethodData', 'COST')))),
-        put({This, shippedDate}, (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATE')))),
-        (get({ItemHashMap, '$class'})):put(ItemHashMap, get(allbinary_java:static_key('StreetAddressData', 'NAME')), (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('ShippingAddressData', 'NAME')))),
-        (get({ItemHashMap, '$class'})):put(ItemHashMap, get(allbinary_java:static_key('StreetAddressData', 'STREET')), (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('ShippingAddressData', 'STREET')))),
-        (get({ItemHashMap, '$class'})):put(ItemHashMap, get(allbinary_java:static_key('StreetAddressData', 'CITY')), (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('ShippingAddressData', 'CITY')))),
-        (get({ItemHashMap, '$class'})):put(ItemHashMap, get(allbinary_java:static_key('StreetAddressData', 'STATE')), (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('ShippingAddressData', 'STATE')))),
-        (get({ItemHashMap, '$class'})):put(ItemHashMap, get(allbinary_java:static_key('StreetAddressData', 'CODE')), (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('ShippingAddressData', 'CODE')))),
-        (get({ItemHashMap, '$class'})):put(ItemHashMap, get(allbinary_java:static_key('StreetAddressData', 'COUNTRY')), (get({ItemHashMap, '$class'})):get(ItemHashMap, get(allbinary_java:static_key('ShippingAddressData', 'COUNTRY')))),
-        put({This, shippingAddress}, 'StreetAddress':new(ItemHashMap)).
+        erlang:put({This, group}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('ShippingMethodData', 'GROUP')))),
+        erlang:put({This, tax}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'TAX')))),
+        erlang:put({This, shippingType}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('ShippingMethodData', 'NAME')))),
+        erlang:put({This, shippingCost}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('ShippingMethodData', 'COST')))),
+        erlang:put({This, shippedDate}, (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATE')))),
+        (erlang:get({ItemHashMap, '$class'})):put(ItemHashMap, erlang:get(allbinary_java:static_key('StreetAddressData', 'NAME')), (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'NAME')))),
+        (erlang:get({ItemHashMap, '$class'})):put(ItemHashMap, erlang:get(allbinary_java:static_key('StreetAddressData', 'STREET')), (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'STREET')))),
+        (erlang:get({ItemHashMap, '$class'})):put(ItemHashMap, erlang:get(allbinary_java:static_key('StreetAddressData', 'CITY')), (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'CITY')))),
+        (erlang:get({ItemHashMap, '$class'})):put(ItemHashMap, erlang:get(allbinary_java:static_key('StreetAddressData', 'STATE')), (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'STATE')))),
+        (erlang:get({ItemHashMap, '$class'})):put(ItemHashMap, erlang:get(allbinary_java:static_key('StreetAddressData', 'CODE')), (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'CODE')))),
+        (erlang:get({ItemHashMap, '$class'})):put(ItemHashMap, erlang:get(allbinary_java:static_key('StreetAddressData', 'COUNTRY')), (erlang:get({ItemHashMap, '$class'})):get(ItemHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'COUNTRY')))),
+        erlang:put({This, shippingAddress}, 'StreetAddress':new(ItemHashMap)).
 
 setGroup(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, group}, Value);
+        erlang:put({This, group}, Value);
 setGroup(This, Argument1) ->
     'BasicItem':setGroup(This, Argument1).
 
 setTax(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, tax}, Value);
+        erlang:put({This, tax}, Value);
 setTax(This, Argument1) ->
     'BasicItem':setTax(This, Argument1).
 
 setShippingType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, shippingType}, Value);
+        erlang:put({This, shippingType}, Value);
 setShippingType(This, Argument1) ->
     'BasicItem':setShippingType(This, Argument1).
 
 setShippingCost(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, shippingCost}, Value);
+        erlang:put({This, shippingCost}, Value);
 setShippingCost(This, Argument1) ->
     'BasicItem':setShippingCost(This, Argument1).
 
 setShippingAddress(This, Value) ->
-        put({This, shippingAddress}, Value).
+        erlang:put({This, shippingAddress}, Value).
 
 setSpecial(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special}, Value);
+        erlang:put({This, special}, Value);
 setSpecial(This, Argument1) ->
     'BasicItem':setSpecial(This, Argument1).
 
 getGroup(This) ->
-        get({This, group}).
+        erlang:get({This, group}).
 
 getTax(This) ->
-        get({This, tax}).
+        erlang:get({This, tax}).
 
 getShippingType(This) ->
-        get({This, shippingType}).
+        erlang:get({This, shippingType}).
 
 getShippingCost(This) ->
-        get({This, shippingCost}).
+        erlang:get({This, shippingCost}).
 
 getShippingAddress(This) ->
-        get({This, shippingAddress}).
+        erlang:get({This, shippingAddress}).
 
 getSpecial(This) ->
-        get({This, special}).
+        erlang:get({This, special}).
 
 toHashMap(This) ->
         HashMap = 'BasicItem':toHashMap(This),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('ShippingMethodData', 'GROUP')), get({This, group})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'TAX')), get({This, tax})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('ShippingMethodData', 'NAME')), get({This, shippingType})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('ShippingMethodData', 'COST')), get({This, shippingCost})),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATE')), get({This, shippedDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'SPECIAL'}), get({This, special})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('ShippingMethodData', 'GROUP')), erlang:get({This, group})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'TAX')), erlang:get({This, tax})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('ShippingMethodData', 'NAME')), erlang:get({This, shippingType})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('ShippingMethodData', 'COST')), erlang:get({This, shippingCost})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATE')), erlang:get({This, shippedDate})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'EntryData':getInstance(), 'SPECIAL'}), erlang:get({This, special})),
         HashMap.
 

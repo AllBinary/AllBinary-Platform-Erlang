@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,5 +38,5 @@ new() ->
 
 
 getDefault(This) ->
-        (fun(Target_N65644) -> (get({Target_N65644, '$class'})):getInputMapping(Target_N65644) end)('DesktopDefaultGameInputMapping':new()).
+        (fun(Target_N65644) -> (erlang:get({Target_N65644, '$class'})):getInputMapping(Target_N65644) end)('DesktopDefaultGameInputMapping':new()).
 

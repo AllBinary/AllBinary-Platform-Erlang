@@ -28,15 +28,15 @@
     apply('Visitor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'TRUE'}, get({'BooleanFactory':getInstance(), 'TRUE'})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'TRUE'}, erlang:get({'BooleanFactory':getInstance(), 'TRUE'})),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,10 +48,10 @@ new() ->
 visit(This, AnyType) ->
         try
             BasicAI = AnyType,
-            (get({BasicAI, '$class'})):processKeyAI(BasicAI, get(allbinary_java:static_key('Canvas', 'UP')))
+            (erlang:get({BasicAI, '$class'})):processKeyAI(BasicAI, erlang:get(allbinary_java:static_key('Canvas', 'UP')))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'VISIT'}), E)
+            (fun(Target_N66077) -> (erlang:get({Target_N66077, '$class'})):put(Target_N66077, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'VISIT'}), E) end)(erlang:get({This, logUtil}))
         end,
-        get({This, 'TRUE'}).
+        erlang:get({This, 'TRUE'}).
 

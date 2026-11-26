@@ -40,7 +40,7 @@
     apply('Validation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, cssStyleElementVector, undefined),
     ok.
 
@@ -48,26 +48,26 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'Validation':'$init'(This),
     init_fields(This),
-        put({This, cssStyleElementVector}, 'BasicArrayListD':new()).
+        erlang:put({This, cssStyleElementVector}, 'BasicArrayListD':new()).
 
 new(Document) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Document),
     This.
 
 '$init'(This, Document) ->
     'Validation':'$init'(This),
     init_fields(This),
-        put({This, cssStyleElementVector}, (fun(Target_N66330) -> (get({Target_N66330, '$class'})):getInstance(Target_N66330, Document) end)('StylesValidationFactory':getInstance()))
+        erlang:put({This, cssStyleElementVector}, (fun(Target_N66330) -> (erlang:get({Target_N66330, '$class'})):getInstance(Target_N66330, Document) end)('StylesValidationFactory':getInstance()))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
@@ -75,31 +75,31 @@ new(Document) ->
 isValid(This) ->
         try
         try
-            put({local, isValid}, true),
-            case (fun(Target_N66574) -> (get({Target_N66574, '$class'})):contains(Target_N66574, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({local, ?MODULE, 'N66512', isValid}, true),
+            case (fun(Target_N66574) -> (erlang:get({Target_N66574, '$class'})):contains(Target_N66574, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N66633) -> (erlang:get({Target_N66633, '$class'})):putF(Target_N66633, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            Size = (get({get({This, cssStyleElementVector}), '$class'})):size(get({This, cssStyleElementVector})),
+            Size = (fun(Target_N66711) -> (erlang:get({Target_N66711, '$class'})):size(Target_N66711) end)(erlang:get({This, cssStyleElementVector})),
             lists:foreach(fun(I) ->
-                StyleValidationInterface = (get({get({This, cssStyleElementVector}), '$class'})):get(get({This, cssStyleElementVector}), I),
-                case (not (fun(Target_N66826) -> (get({Target_N66826, '$class'})):booleanValue(Target_N66826) end)((get({StyleValidationInterface, '$class'})):isValid(StyleValidationInterface))) of
+                StyleValidationInterface = (fun(Target_N66764) -> (erlang:get({Target_N66764, '$class'})):get(Target_N66764, I) end)(erlang:get({This, cssStyleElementVector})),
+                case (not (fun(Target_N66826) -> (erlang:get({Target_N66826, '$class'})):booleanValue(Target_N66826) end)((erlang:get({StyleValidationInterface, '$class'})):isValid(StyleValidationInterface))) of
                     true ->
-                    put({local, isValid}, false);
+                    erlang:put({local, ?MODULE, 'N66512', isValid}, false);
                     false -> ok
                 end
             end, lists:seq(0, Size - 1)),
-            case (fun(Target_N66961) -> (get({Target_N66961, '$class'})):contains(Target_N66961, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66961) -> (erlang:get({Target_N66961, '$class'})):contains(Target_N66961, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["End: ", get({local, isValid})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N67020) -> (erlang:get({Target_N67020, '$class'})):putF(Target_N67020, allbinary_java:string_concat(["End: ", erlang:get({local, ?MODULE, 'N66512', isValid})]), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', get({local, isValid})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N66512', isValid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67112) -> (get({Target_N67112, '$class'})):contains(Target_N67112, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67112) -> (erlang:get({Target_N67112, '$class'})):contains(Target_N67112, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N67171) -> (erlang:get({Target_N67171, '$class'})):put(Target_N67171, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -110,11 +110,11 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67385) -> (get({Target_N67385, '$class'})):contains(Target_N67385, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67385) -> (erlang:get({Target_N67385, '$class'})):contains(Target_N67385, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N67444) -> (erlang:get({Target_N67444, '$class'})):put(Target_N67444, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})
@@ -129,13 +129,13 @@ toValidationInfoNode(This, Document) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'StylesData':getInstance(), 'NAME'})),
-        StyleNode = (get({Document, '$class'})):createElement(Document, get({'StyleData':getInstance(), 'NAME'})),
-        (get({Node, '$class'})):appendChild(Node, StyleNode),
-        Size = (get({get({This, cssStyleElementVector}), '$class'})):size(get({This, cssStyleElementVector})),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'StylesData':getInstance(), 'NAME'})),
+        StyleNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'StyleData':getInstance(), 'NAME'})),
+        (erlang:get({Node, '$class'})):appendChild(Node, StyleNode),
+        Size = (fun(Target_N67825) -> (erlang:get({Target_N67825, '$class'})):size(Target_N67825) end)(erlang:get({This, cssStyleElementVector})),
         lists:foreach(fun(I) ->
-            StyleDomNodeInterface = (get({get({This, cssStyleElementVector}), '$class'})):get(get({This, cssStyleElementVector}), I),
-            (get({StyleNode, '$class'})):appendChild(StyleNode, (get({StyleDomNodeInterface, '$class'})):toXmlNode(StyleDomNodeInterface, Document))
+            StyleDomNodeInterface = (fun(Target_N67878) -> (erlang:get({Target_N67878, '$class'})):get(Target_N67878, I) end)(erlang:get({This, cssStyleElementVector})),
+            (erlang:get({StyleNode, '$class'})):appendChild(StyleNode, (erlang:get({StyleDomNodeInterface, '$class'})):toXmlNode(StyleDomNodeInterface, Document))
         end, lists:seq(0, Size - 1)),
         Node.
 

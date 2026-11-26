@@ -36,19 +36,19 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, captureWorker}, 'ScreenCaptureImagesWorker':new()),
-        put({This, changedPixelsImageComparisonResultsWorker}, 'SaveImageComparisonWorker':new()),
-        put({This, saveMotionRectanglesAsImagesWorker}, 'SaveMotionRectanglesResultsWorker':new()),
-        put({This, moveMouseToFirstMotionRectanglesResultsWorker}, 'TestInputForMotionRectanglesResultsWorker':new()),
-        (get({get({This, motionRectanglesWorker}), '$class'})):addListenerInterface(get({This, motionRectanglesWorker}), get({This, saveMotionRectanglesAsImagesWorker})),
-        (get({get({This, motionRectanglesWorker}), '$class'})):addListenerInterface(get({This, motionRectanglesWorker}), get({This, moveMouseToFirstMotionRectanglesResultsWorker})),
-        (get({get({This, imageComparisonWorker}), '$class'})):addListenerInterface(get({This, imageComparisonWorker}), get({This, changedPixelsImageComparisonResultsWorker})),
-        (get({get({This, imageComparisonWorker}), '$class'})):addListenerInterface(get({This, imageComparisonWorker}), get({This, motionRectanglesWorker})),
-        (get({get({This, captureWorker}), '$class'})):addListenerInterface(get({This, captureWorker}), get({This, imageComparisonWorker})).
+        erlang:put({This, captureWorker}, 'ScreenCaptureImagesWorker':new()),
+        erlang:put({This, changedPixelsImageComparisonResultsWorker}, 'SaveImageComparisonWorker':new()),
+        erlang:put({This, saveMotionRectanglesAsImagesWorker}, 'SaveMotionRectanglesResultsWorker':new()),
+        erlang:put({This, moveMouseToFirstMotionRectanglesResultsWorker}, 'TestInputForMotionRectanglesResultsWorker':new()),
+        (fun(Target_N66141) -> (erlang:get({Target_N66141, '$class'})):addListenerInterface(Target_N66141, erlang:get({This, saveMotionRectanglesAsImagesWorker})) end)(erlang:get({This, motionRectanglesWorker})),
+        (fun(Target_N66178) -> (erlang:get({Target_N66178, '$class'})):addListenerInterface(Target_N66178, erlang:get({This, moveMouseToFirstMotionRectanglesResultsWorker})) end)(erlang:get({This, motionRectanglesWorker})),
+        (fun(Target_N66215) -> (erlang:get({Target_N66215, '$class'})):addListenerInterface(Target_N66215, erlang:get({This, changedPixelsImageComparisonResultsWorker})) end)(erlang:get({This, imageComparisonWorker})),
+        (fun(Target_N66252) -> (erlang:get({Target_N66252, '$class'})):addListenerInterface(Target_N66252, erlang:get({This, motionRectanglesWorker})) end)(erlang:get({This, imageComparisonWorker})),
+        (fun(Target_N66289) -> (erlang:get({Target_N66289, '$class'})):addListenerInterface(Target_N66289, erlang:get({This, imageComparisonWorker})) end)(erlang:get({This, captureWorker})).
 

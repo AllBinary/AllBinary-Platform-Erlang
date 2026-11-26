@@ -23,41 +23,41 @@
 -allbinary_implements(['ProceduralAnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, framePoints}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})),
+    erlang:put({This, framePoints}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})),
     allbinary_java:init_field(This, vectorInfo, undefined),
     allbinary_java:init_field(This, basicColor, undefined),
     allbinary_java:init_field(This, vectorAnimationFactoryInterface, undefined),
-    put({This, vectorExplosionGenerator}, 'VectorExplosionGenerator':getInstance()),
+    erlang:put({This, vectorExplosionGenerator}, 'VectorExplosionGenerator':getInstance()),
     ok.
 
 
 new(VectorInfo, BasicColor, VectorAnimationFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, VectorInfo, BasicColor, VectorAnimationFactoryInterface),
     This.
 
 '$init'(This, VectorInfo, BasicColor, VectorAnimationFactoryInterface) ->
     init_fields(This),
-        put({This, vectorInfo}, VectorInfo),
-        put({This, basicColor}, BasicColor),
-        put({This, vectorAnimationFactoryInterface}, VectorAnimationFactoryInterface),
-        (get({This, '$class'})):init(This).
+        erlang:put({This, vectorInfo}, VectorInfo),
+        erlang:put({This, basicColor}, BasicColor),
+        erlang:put({This, vectorAnimationFactoryInterface}, VectorAnimationFactoryInterface),
+        (erlang:get({This, '$class'})):init(This).
 
 % throws Exception
 init(This) ->
-        put({This, framePoints}, (fun(Target_N66036) -> (get({Target_N66036, '$class'})):getInstance(Target_N66036, get({This, vectorInfo})) end)('VectorRotationGenerator':getInstance())).
+        erlang:put({This, framePoints}, (fun(Target_N66036) -> (erlang:get({Target_N66036, '$class'})):getInstance(Target_N66036, erlang:get({This, vectorInfo})) end)('VectorRotationGenerator':getInstance())).
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->
-        put({local, frame}, 0),
+        erlang:put({local, ?MODULE, 'N66154', frame}, 0),
         case (AnimationInterface =/= undefined) of
             true ->
             RotationAnimationInterface = AnimationInterface,
-            put({local, frame}, (get({RotationAnimationInterface, '$class'})):getFrame(RotationAnimationInterface));
+            erlang:put({local, ?MODULE, 'N66154', frame}, (erlang:get({RotationAnimationInterface, '$class'})):getFrame(RotationAnimationInterface));
             false -> ok
         end,
-        Points = (get({get({This, vectorExplosionGenerator}), '$class'})):getInstance(get({This, vectorExplosionGenerator}), array:get(get({local, frame}), get({This, framePoints})), 6, get({get({This, vectorExplosionGenerator}), 'ROTATION'})),
-        (get({get({This, vectorAnimationFactoryInterface}), '$class'})):getInstance(get({This, vectorAnimationFactoryInterface}), Points, get({This, basicColor})).
+        Points = (fun(Target_N66307) -> (erlang:get({Target_N66307, '$class'})):getInstance(Target_N66307, array:get(erlang:get({local, ?MODULE, 'N66154', frame}), erlang:get({This, framePoints})), 6, erlang:get({erlang:get({This, vectorExplosionGenerator}), 'ROTATION'})) end)(erlang:get({This, vectorExplosionGenerator})),
+        (fun(Target_N66405) -> (erlang:get({Target_N66405, '$class'})):getInstance(Target_N66405, Points, erlang:get({This, basicColor})) end)(erlang:get({This, vectorAnimationFactoryInterface})).
 

@@ -31,16 +31,16 @@ init_fields(This) ->
 new(ThemeInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ThemeInterface),
     This.
 
 '$init'(This, ThemeInterface) ->
     init_fields(This),
-        put({This, themeInterface}, ThemeInterface).
+        erlang:put({This, themeInterface}, ThemeInterface).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'ThemeData':getInstance(), 'NAME'}), (get({get({This, themeInterface}), '$class'})):toHashMap(get({This, themeInterface}))),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get({'ThemeData':getInstance(), 'NAME'}), (fun(Target_N65898) -> (erlang:get({Target_N65898, '$class'})):toHashMap(Target_N65898) end)(erlang:get({This, themeInterface}))),
         Node.
 

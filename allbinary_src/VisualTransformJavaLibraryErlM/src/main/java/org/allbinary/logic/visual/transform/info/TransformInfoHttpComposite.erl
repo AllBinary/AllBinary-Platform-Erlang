@@ -25,8 +25,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, transformInfoInterface, undefined),
     ok.
 
@@ -34,29 +34,29 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
     init_fields(This),
-        case (fun(Target_N65974) -> (get({Target_N65974, '$class'})):contains(Target_N65974, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N65974) -> (erlang:get({Target_N65974, '$class'})):contains(Target_N65974, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66033) -> (erlang:get({Target_N66033, '$class'})):putF(Target_N66033, allbinary_java:string_concat(["View Name: ", (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, transformInfoInterface}, TransformInfoInterface).
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface).
 
 % throws Exception
 getTransformInfoInterface(This) ->
-        get({This, transformInfoInterface}).
+        erlang:get({This, transformInfoInterface}).
 
 getWeblisketSession(This) ->
-        'WeblisketSession':new((get({This, '$class'})):getPropertiesHashMap(This), (get({This, '$class'})):getPageContext(This)).
+        'WeblisketSession':new((erlang:get({This, '$class'})):getPropertiesHashMap(This), (erlang:get({This, '$class'})):getPageContext(This)).
 
 getPageContext(This) ->
-        (get({get({This, transformInfoInterface}), '$class'})):getPageContext(get({This, transformInfoInterface})).
+        (fun(Target_N66327) -> (erlang:get({Target_N66327, '$class'})):getPageContext(Target_N66327) end)(erlang:get({This, transformInfoInterface})).
 
 getPropertiesHashMap(This) ->
-        (get({get({This, transformInfoInterface}), '$class'})):getPropertiesHashMap(get({This, transformInfoInterface})).
+        (fun(Target_N66380) -> (erlang:get({Target_N66380, '$class'})):getPropertiesHashMap(Target_N66380) end)(erlang:get({This, transformInfoInterface})).
 

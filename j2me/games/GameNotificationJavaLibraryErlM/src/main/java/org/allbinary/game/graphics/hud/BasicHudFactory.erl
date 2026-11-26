@@ -18,30 +18,30 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BasicHudFactory':new()),
+    erlang:put({?MODULE, instance}, 'BasicHudFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'DIRECTION_EXCEPTION'}, "Only Horizontal Direction is Allowed Currently"),
-    put({This, 'VERTICAL'}, 0),
-    put({This, 'HORIZONTAL'}, 1),
-    put({This, 'BOTTOMLEFT'}, 0),
-    put({This, 'BOTTOMRIGHT'}, 1),
-    put({This, 'TOPLEFT'}, 2),
-    put({This, 'TOPRIGHT'}, 3),
-    put({This, 'BOTTOMCENTER'}, 4),
-    put({This, 'TOPCENTER'}, 5),
-    put({This, 'ABSOLUTE'}, 6),
+    erlang:put({This, 'DIRECTION_EXCEPTION'}, "Only Horizontal Direction is Allowed Currently"),
+    erlang:put({This, 'VERTICAL'}, 0),
+    erlang:put({This, 'HORIZONTAL'}, 1),
+    erlang:put({This, 'BOTTOMLEFT'}, 0),
+    erlang:put({This, 'BOTTOMRIGHT'}, 1),
+    erlang:put({This, 'TOPLEFT'}, 2),
+    erlang:put({This, 'TOPRIGHT'}, 3),
+    erlang:put({This, 'BOTTOMCENTER'}, 4),
+    erlang:put({This, 'TOPCENTER'}, 5),
+    erlang:put({This, 'ABSOLUTE'}, 6),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BasicHudFactory', instance)).
+        erlang:get(allbinary_java:static_key('BasicHudFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

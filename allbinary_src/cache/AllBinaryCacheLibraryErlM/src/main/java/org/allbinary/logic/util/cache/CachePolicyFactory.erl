@@ -18,23 +18,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CachePolicyFactory':new()),
+    erlang:put({?MODULE, instance}, 'CachePolicyFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "lru"),
-    put({This, 'MAX_TIME_THOUSAND_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), 'Long':'MAX_VALUE'(), 1000)),
-    put({This, 'THIRTY_MINUTES_TEN_THOUSAND_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), ((1000 * 60) * 30), 10000)),
-    put({This, 'THIRTY_MINUTES_FIFTY_THOUSAND_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), ((1000 * 60) * 30), 100000)),
-    put({This, 'ONE_MINUTE_FIVE_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), ((1000 * 60) * 1), 5)),
-    put({This, 'ONE_MINUTE_TEN_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), ((1000 * 60) * 1), 10)),
-    put({This, 'ONE_MINUTE_ONE_HUNDRED_MAX'}, 'CachePolicy':new(get({This, 'NAME'}), ((1000 * 60) * 1), 100)),
+    erlang:put({This, 'NAME'}, "lru"),
+    erlang:put({This, 'MAX_TIME_THOUSAND_MAX'}, 'CachePolicy':new(erlang:get({This, 'NAME'}), 'Long':'MAX_VALUE'(), 1000)),
+    erlang:put({This, 'THIRTY_MINUTES_TEN_THOUSAND_MAX'}, 'CachePolicy':new(erlang:get({This, 'NAME'}), ((1000 * 60) * 30), 10000)),
+    erlang:put({This, 'THIRTY_MINUTES_FIFTY_THOUSAND_MAX'}, 'CachePolicy':new(erlang:get({This, 'NAME'}), ((1000 * 60) * 30), 100000)),
+    erlang:put({This, 'ONE_MINUTE_FIVE_MAX'}, 'CachePolicy':new(erlang:get({This, 'NAME'}), ((1000 * 60) * 1), 5)),
+    erlang:put({This, 'ONE_MINUTE_TEN_MAX'}, 'CachePolicy':new(erlang:get({This, 'NAME'}), ((1000 * 60) * 1), 10)),
+    erlang:put({This, 'ONE_MINUTE_ONE_HUNDRED_MAX'}, 'CachePolicy':new(erlang:get({This, 'NAME'}), ((1000 * 60) * 1), 100)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,5 +43,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CachePolicyFactory', instance)).
+        erlang:get(allbinary_java:static_key('CachePolicyFactory', instance)).
 

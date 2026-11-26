@@ -39,20 +39,20 @@
 -allbinary_implements(['UpdateMyFontInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, canvasStrings}, 'CanvasStrings':getInstance()),
-    put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
-    put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
-    put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, canvasStrings}, 'CanvasStrings':getInstance()),
+    erlang:put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
+    erlang:put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
     allbinary_java:init_field(This, location, 0),
     allbinary_java:init_field(This, direction, 0),
     allbinary_java:init_field(This, bufferZone, 0),
-    put({This, hudGraphicsPosition}, get(allbinary_java:static_key('HudGraphicsPosition', 'NULL_HUD_GRAPHICS_POSITION'))),
+    erlang:put({This, hudGraphicsPosition}, erlang:get(allbinary_java:static_key('HudGraphicsPosition', 'NULL_HUD_GRAPHICS_POSITION'))),
     allbinary_java:init_field(This, x, 0),
     allbinary_java:init_field(This, y, 0),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'BLACK'})),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'BLACK'})),
     allbinary_java:init_field(This, color, 0),
     allbinary_java:init_field(This, updateMaxWidth, 0),
     allbinary_java:init_field(This, updateMaxHeight, 0),
@@ -63,83 +63,83 @@ init_fields(This) ->
 new(Location, Direction, BufferZone, BasicColor) when is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Location, Direction, BufferZone, BasicColor),
     This.
 
 '$init'(This, Location, Direction, BufferZone, BasicColor) when is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
     init_fields(This),
-        (get({This, '$class'})):setLocation(This, Location),
-        (get({This, '$class'})):setDirection(This, Direction),
-        (get({This, '$class'})):setBufferZone(This, BufferZone),
-        (get({This, '$class'})):onDisplayChangeEvent(This, get({'DisplayInfoSingleton':getInstance(), displayChangeEvent})),
-        (get({This, '$class'})):setBasicColorP(This, BasicColor),
-        put({This, color}, (get({BasicColor, '$class'})):intValue(BasicColor)).
+        (erlang:get({This, '$class'})):setLocation(This, Location),
+        (erlang:get({This, '$class'})):setDirection(This, Direction),
+        (erlang:get({This, '$class'})):setBufferZone(This, BufferZone),
+        (erlang:get({This, '$class'})):onDisplayChangeEvent(This, erlang:get({'DisplayInfoSingleton':getInstance(), displayChangeEvent})),
+        (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor),
+        erlang:put({This, color}, (erlang:get({BasicColor, '$class'})):intValue(BasicColor)).
 
 updateMeasurement(This, Graphics) ->
         try
-            put({This, hudGraphicsPosition}, (get({This, '$class'})):getHudGraphicsPositionWH(This, (get({get({This, displayInfo}), '$class'})):getLastWidth(get({This, displayInfo})), (get({get({This, displayInfo}), '$class'})):getLastHeight(get({This, displayInfo})), get({This, updateMaxWidth}), get({This, updateMaxHeight}))),
-            put({This, x}, (fun(Target_N67252) -> (get({Target_N67252, '$class'})):getX(Target_N67252) end)((get({get({This, hudGraphicsPosition}), '$class'})):getPoint(get({This, hudGraphicsPosition})))),
-            (get({This, '$class'})):setY(This, (fun(Target_N67296) -> (get({Target_N67296, '$class'})):getY(Target_N67296) end)((get({get({This, hudGraphicsPosition}), '$class'})):getPoint(get({This, hudGraphicsPosition}))))
+            erlang:put({This, hudGraphicsPosition}, (erlang:get({This, '$class'})):getHudGraphicsPositionWH(This, (fun(Target_N67166) -> (erlang:get({Target_N67166, '$class'})):getLastWidth(Target_N67166) end)(erlang:get({This, displayInfo})), (fun(Target_N67185) -> (erlang:get({Target_N67185, '$class'})):getLastHeight(Target_N67185) end)(erlang:get({This, displayInfo})), erlang:get({This, updateMaxWidth}), erlang:get({This, updateMaxHeight}))),
+            erlang:put({This, x}, (fun(Target_N67252) -> (erlang:get({Target_N67252, '$class'})):getX(Target_N67252) end)((fun(Target_N67259) -> (erlang:get({Target_N67259, '$class'})):getPoint(Target_N67259) end)(erlang:get({This, hudGraphicsPosition})))),
+            (erlang:get({This, '$class'})):setY(This, (fun(Target_N67296) -> (erlang:get({Target_N67296, '$class'})):getY(Target_N67296) end)((fun(Target_N67303) -> (erlang:get({Target_N67303, '$class'})):getPoint(Target_N67303) end)(erlang:get({This, hudGraphicsPosition}))))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({get({This, canvasStrings}), 'ON_DISPLAY_CHANGE_EVENT'}), E)
+            (fun(Target_N67391) -> (erlang:get({Target_N67391, '$class'})):put(Target_N67391, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({erlang:get({This, canvasStrings}), 'ON_DISPLAY_CHANGE_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end,
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 getLocation(This) ->
-        get({This, location}).
+        erlang:get({This, location}).
 
 getDirection(This) ->
-        get({This, direction}).
+        erlang:get({This, direction}).
 
 % throws Exception
 getHudGraphicsPositionWH(This, Width, Height, MaxWidth, MaxHeight) when is_integer(Width), is_integer(Height), is_integer(MaxWidth), is_integer(MaxHeight) ->
-        put({local, x}, 0),
-        put({local, y}, 0),
-        put({local, anchor}, 0),
+        erlang:put({local, ?MODULE, 'N67655', x}, 0),
+        erlang:put({local, ?MODULE, 'N67655', y}, 0),
+        erlang:put({local, ?MODULE, 'N67655', anchor}, 0),
         BasicHudFactory = 'BasicHudFactory':getInstance(),
-        case (get({BasicHudFactory, 'BOTTOMLEFT'}) =:= (get({This, '$class'})):getLocation(This)) of
+        case (erlang:get({BasicHudFactory, 'BOTTOMLEFT'}) =:= (erlang:get({This, '$class'})):getLocation(This)) of
             true ->
-            put({local, x}, (get({This, bufferZone}) + 2)),
-            put({local, y}, ((Height - MaxHeight) - get({This, bufferZone}))),
-            put({local, anchor}, (get(allbinary_java:static_key('Graphics', 'BOTTOM')) band get(allbinary_java:static_key('Graphics', 'LEFT'))));
+            erlang:put({local, ?MODULE, 'N67655', x}, (erlang:get({This, bufferZone}) + 2)),
+            erlang:put({local, ?MODULE, 'N67655', y}, ((Height - MaxHeight) - erlang:get({This, bufferZone}))),
+            erlang:put({local, ?MODULE, 'N67655', anchor}, (erlang:get(allbinary_java:static_key('Graphics', 'BOTTOM')) band erlang:get(allbinary_java:static_key('Graphics', 'LEFT'))));
             false ->
-            case (get({BasicHudFactory, 'BOTTOMRIGHT'}) =:= (get({This, '$class'})):getLocation(This)) of
+            case (erlang:get({BasicHudFactory, 'BOTTOMRIGHT'}) =:= (erlang:get({This, '$class'})):getLocation(This)) of
             true ->
-            put({local, x}, (Width - MaxWidth)),
-            put({local, y}, ((Height - MaxHeight) - get({This, bufferZone}))),
-            put({local, anchor}, (get(allbinary_java:static_key('Graphics', 'BOTTOM')) band get(allbinary_java:static_key('Graphics', 'RIGHT'))));
+            erlang:put({local, ?MODULE, 'N67655', x}, (Width - MaxWidth)),
+            erlang:put({local, ?MODULE, 'N67655', y}, ((Height - MaxHeight) - erlang:get({This, bufferZone}))),
+            erlang:put({local, ?MODULE, 'N67655', anchor}, (erlang:get(allbinary_java:static_key('Graphics', 'BOTTOM')) band erlang:get(allbinary_java:static_key('Graphics', 'RIGHT'))));
             false ->
-            case (get({BasicHudFactory, 'TOPLEFT'}) =:= (get({This, '$class'})):getLocation(This)) of
+            case (erlang:get({BasicHudFactory, 'TOPLEFT'}) =:= (erlang:get({This, '$class'})):getLocation(This)) of
             true ->
-            put({local, x}, (get({This, bufferZone}) + 2)),
-            put({local, y}, (get({This, bufferZone}) + 5)),
-            put({local, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT')));
+            erlang:put({local, ?MODULE, 'N67655', x}, (erlang:get({This, bufferZone}) + 2)),
+            erlang:put({local, ?MODULE, 'N67655', y}, (erlang:get({This, bufferZone}) + 5)),
+            erlang:put({local, ?MODULE, 'N67655', anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT')));
             false ->
-            case (get({BasicHudFactory, 'TOPRIGHT'}) =:= (get({This, '$class'})):getLocation(This)) of
+            case (erlang:get({BasicHudFactory, 'TOPRIGHT'}) =:= (erlang:get({This, '$class'})):getLocation(This)) of
             true ->
-            put({local, x}, (Width - MaxWidth)),
-            put({local, y}, (get({This, bufferZone}) + 5)),
-            put({local, anchor}, (get(allbinary_java:static_key('Graphics', 'TOP')) band get(allbinary_java:static_key('Graphics', 'RIGHT'))));
+            erlang:put({local, ?MODULE, 'N67655', x}, (Width - MaxWidth)),
+            erlang:put({local, ?MODULE, 'N67655', y}, (erlang:get({This, bufferZone}) + 5)),
+            erlang:put({local, ?MODULE, 'N67655', anchor}, (erlang:get(allbinary_java:static_key('Graphics', 'TOP')) band erlang:get(allbinary_java:static_key('Graphics', 'RIGHT'))));
             false ->
-            case (get({BasicHudFactory, 'TOPCENTER'}) =:= (get({This, '$class'})):getLocation(This)) of
+            case (erlang:get({BasicHudFactory, 'TOPCENTER'}) =:= (erlang:get({This, '$class'})):getLocation(This)) of
             true ->
-            put({local, x}, ((((Width - MaxWidth)) div 2))),
-            put({local, y}, (get({This, bufferZone}) + 5)),
-            put({local, anchor}, (get(allbinary_java:static_key('Graphics', 'TOP')) band get(allbinary_java:static_key('Graphics', 'HCENTER'))));
+            erlang:put({local, ?MODULE, 'N67655', x}, ((((Width - MaxWidth)) div 2))),
+            erlang:put({local, ?MODULE, 'N67655', y}, (erlang:get({This, bufferZone}) + 5)),
+            erlang:put({local, ?MODULE, 'N67655', anchor}, (erlang:get(allbinary_java:static_key('Graphics', 'TOP')) band erlang:get(allbinary_java:static_key('Graphics', 'HCENTER'))));
             false ->
-            case (get({BasicHudFactory, 'BOTTOMCENTER'}) =:= (get({This, '$class'})):getLocation(This)) of
+            case (erlang:get({BasicHudFactory, 'BOTTOMCENTER'}) =:= (erlang:get({This, '$class'})):getLocation(This)) of
             true ->
-            put({local, x}, ((((Width - MaxWidth)) div 2))),
-            put({local, y}, ((Height - MaxHeight) - get({This, bufferZone}))),
-            put({local, anchor}, (get(allbinary_java:static_key('Graphics', 'BOTTOM')) band get(allbinary_java:static_key('Graphics', 'HCENTER'))));
+            erlang:put({local, ?MODULE, 'N67655', x}, ((((Width - MaxWidth)) div 2))),
+            erlang:put({local, ?MODULE, 'N67655', y}, ((Height - MaxHeight) - erlang:get({This, bufferZone}))),
+            erlang:put({local, ?MODULE, 'N67655', anchor}, (erlang:get(allbinary_java:static_key('Graphics', 'BOTTOM')) band erlang:get(allbinary_java:static_key('Graphics', 'HCENTER'))));
             false ->
-            case (get({BasicHudFactory, 'ABSOLUTE'}) =:= (get({This, '$class'})):getLocation(This)) of
+            case (erlang:get({BasicHudFactory, 'ABSOLUTE'}) =:= (erlang:get({This, '$class'})):getLocation(This)) of
             true ->
-            put({local, x}, MaxHeight),
-            put({local, y}, MaxWidth),
-            put({local, anchor}, 0);
+            erlang:put({local, ?MODULE, 'N67655', x}, MaxHeight),
+            erlang:put({local, ?MODULE, 'N67655', y}, MaxWidth),
+            erlang:put({local, ?MODULE, 'N67655', anchor}, 0);
             false -> ok
         end
         end
@@ -148,88 +148,88 @@ getHudGraphicsPositionWH(This, Width, Height, MaxWidth, MaxHeight) when is_integ
         end
         end
         end,
-        'HudGraphicsPosition':new((get({This, '$class'})):getPoint(This, get({local, x}), get({local, y})), get({local, anchor})).
+        'HudGraphicsPosition':new((erlang:get({This, '$class'})):getPoint(This, erlang:get({local, ?MODULE, 'N67655', x}), erlang:get({local, ?MODULE, 'N67655', y})), erlang:get({local, ?MODULE, 'N67655', anchor})).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onDisplayChangeEvent(This, DisplayChangeEvent) ->
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})).
+        erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})).
 
 getPoint(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N69379) -> (get({Target_N69379, '$class'})):createXY(Target_N69379, X, Y) end)('PointFactory':getInstance()).
+        (fun(Target_N69379) -> (erlang:get({Target_N69379, '$class'})):createXY(Target_N69379, X, Y) end)('PointFactory':getInstance()).
 
 getBufferZone(This) ->
-        get({This, bufferZone}).
+        erlang:get({This, bufferZone}).
 
 setBufferZone(This, BufferZone) when is_integer(BufferZone) ->
-        put({This, bufferZone}, BufferZone).
+        erlang:put({This, bufferZone}, BufferZone).
 
 setLocation(This, Location) when is_integer(Location) ->
-        put({This, location}, Location).
+        erlang:put({This, location}, Location).
 
 setDirection(This, Direction) when is_integer(Direction) ->
-        put({This, direction}, Direction).
+        erlang:put({This, direction}, Direction).
 
 getHudGraphicsPosition(This) ->
-        get({This, hudGraphicsPosition}).
+        erlang:get({This, hudGraphicsPosition}).
 
 getColor(This) ->
-        get({This, color}).
+        erlang:get({This, color}).
 
 getX(This) ->
-        get({This, x}).
+        erlang:get({This, x}).
 
 setX(This, X) when is_integer(X) ->
-        put({This, x}, X).
+        erlang:put({This, x}, X).
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor).
+        erlang:put({This, basicColor}, BasicColor).
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 
 setY(This, Y) when is_integer(Y) ->
-        put({This, y}, Y).
+        erlang:put({This, y}, Y).
 
 getY(This) ->
-        get({This, y}).
+        erlang:get({This, y}).
 
 paintSSO(This, Graphics, String, String2, Offset) when (is_list(String) orelse String =:= undefined), (is_list(String2) orelse String2 =:= undefined), is_integer(Offset) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This)),
-        (get({Graphics, '$class'})):drawString(Graphics, String, get({This, x}), (get({This, '$class'})):getY(This), (get({get({This, hudGraphicsPosition}), '$class'})):getAnchor(get({This, hudGraphicsPosition}))),
-        (get({Graphics, '$class'})):drawString(Graphics, String2, (get({This, x}) + Offset), (get({This, '$class'})):getY(This), (get({get({This, hudGraphicsPosition}), '$class'})):getAnchor(get({This, hudGraphicsPosition}))).
+        (fun(Target_N70225) -> (erlang:get({Target_N70225, '$class'})):process(Target_N70225, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N70259) -> (erlang:get({Target_N70259, '$class'})):setBasicColorP(Target_N70259, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This)) end)(erlang:get({This, basicSetColorUtil})),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, String, erlang:get({This, x}), (erlang:get({This, '$class'})):getY(This), (fun(Target_N70359) -> (erlang:get({Target_N70359, '$class'})):getAnchor(Target_N70359) end)(erlang:get({This, hudGraphicsPosition}))),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, String2, (erlang:get({This, x}) + Offset), (erlang:get({This, '$class'})):getY(This), (fun(Target_N70452) -> (erlang:get({Target_N70452, '$class'})):getAnchor(Target_N70452) end)(erlang:get({This, hudGraphicsPosition}))).
 
 paintSSOO(This, Graphics, String, String2, Offset, Offset2) when (is_list(String) orelse String =:= undefined), (is_list(String2) orelse String2 =:= undefined), is_integer(Offset), is_integer(Offset2) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({Graphics, '$class'})):setColor(Graphics, (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):drawString(Graphics, String, (get({This, x}) + Offset), (get({This, '$class'})):getY(This), (get({get({This, hudGraphicsPosition}), '$class'})):getAnchor(get({This, hudGraphicsPosition}))),
-        (get({Graphics, '$class'})):drawString(Graphics, String2, (get({This, x}) + Offset2), (get({This, '$class'})):getY(This), (get({get({This, hudGraphicsPosition}), '$class'})):getAnchor(get({This, hudGraphicsPosition}))).
+        (fun(Target_N70597) -> (erlang:get({Target_N70597, '$class'})):process(Target_N70597, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (erlang:get({This, '$class'})):getColor(This)),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, String, (erlang:get({This, x}) + Offset), (erlang:get({This, '$class'})):getY(This), (fun(Target_N70733) -> (erlang:get({Target_N70733, '$class'})):getAnchor(Target_N70733) end)(erlang:get({This, hudGraphicsPosition}))),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, String2, (erlang:get({This, x}) + Offset2), (erlang:get({This, '$class'})):getY(This), (fun(Target_N70826) -> (erlang:get({Target_N70826, '$class'})):getAnchor(Target_N70826) end)(erlang:get({This, hudGraphicsPosition}))).
 
 paintDXY(This, Graphics, CharArray, Offset, Len, CharArray2, Offset2, Len2, XOffset, XOffset2) when (is_tuple(CharArray) orelse CharArray =:= undefined), is_integer(Offset), is_integer(Len), (is_tuple(CharArray2) orelse CharArray2 =:= undefined), is_integer(Offset2), is_integer(Len2), is_integer(XOffset), is_integer(XOffset2) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This)),
-        Y = (get({This, '$class'})):getY(This),
-        (get({Graphics, '$class'})):drawChars(Graphics, CharArray, Offset, Len, (get({This, x}) + XOffset), Y, (get({get({This, hudGraphicsPosition}), '$class'})):getAnchor(get({This, hudGraphicsPosition}))),
-        (get({Graphics, '$class'})):drawChars(Graphics, CharArray2, Offset2, Len2, (get({This, x}) + XOffset2), Y, (get({get({This, hudGraphicsPosition}), '$class'})):getAnchor(get({This, hudGraphicsPosition}))).
+        (fun(Target_N70991) -> (erlang:get({Target_N70991, '$class'})):process(Target_N70991, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N71025) -> (erlang:get({Target_N71025, '$class'})):setBasicColorP(Target_N71025, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This)) end)(erlang:get({This, basicSetColorUtil})),
+        Y = (erlang:get({This, '$class'})):getY(This),
+        (erlang:get({Graphics, '$class'})):drawChars(Graphics, CharArray, Offset, Len, (erlang:get({This, x}) + XOffset), Y, (fun(Target_N71192) -> (erlang:get({Target_N71192, '$class'})):getAnchor(Target_N71192) end)(erlang:get({This, hudGraphicsPosition}))),
+        (erlang:get({Graphics, '$class'})):drawChars(Graphics, CharArray2, Offset2, Len2, (erlang:get({This, x}) + XOffset2), Y, (fun(Target_N71298) -> (erlang:get({Target_N71298, '$class'})):getAnchor(Target_N71298) end)(erlang:get({This, hudGraphicsPosition}))).
 
 paintDX(This, Graphics, CharArray, Offset, Len, CharArray2, Offset2, Len2, XOffset) when (is_tuple(CharArray) orelse CharArray =:= undefined), is_integer(Offset), is_integer(Len), (is_tuple(CharArray2) orelse CharArray2 =:= undefined), is_integer(Offset2), is_integer(Len2), is_integer(XOffset) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This)),
-        Y = (get({This, '$class'})):getY(This),
-        (get({Graphics, '$class'})):drawChars(Graphics, CharArray, Offset, Len, get({This, x}), Y, (get({get({This, hudGraphicsPosition}), '$class'})):getAnchor(get({This, hudGraphicsPosition}))),
-        (get({Graphics, '$class'})):drawChars(Graphics, CharArray2, Offset2, Len2, (get({This, x}) + XOffset), Y, (get({get({This, hudGraphicsPosition}), '$class'})):getAnchor(get({This, hudGraphicsPosition}))).
+        (fun(Target_N71545) -> (erlang:get({Target_N71545, '$class'})):process(Target_N71545, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N71579) -> (erlang:get({Target_N71579, '$class'})):setBasicColorP(Target_N71579, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This)) end)(erlang:get({This, basicSetColorUtil})),
+        Y = (erlang:get({This, '$class'})):getY(This),
+        (erlang:get({Graphics, '$class'})):drawChars(Graphics, CharArray, Offset, Len, erlang:get({This, x}), Y, (fun(Target_N71733) -> (erlang:get({Target_N71733, '$class'})):getAnchor(Target_N71733) end)(erlang:get({This, hudGraphicsPosition}))),
+        (erlang:get({Graphics, '$class'})):drawChars(Graphics, CharArray2, Offset2, Len2, (erlang:get({This, x}) + XOffset), Y, (fun(Target_N71839) -> (erlang:get({Target_N71839, '$class'})):getAnchor(Target_N71839) end)(erlang:get({This, hudGraphicsPosition}))).
 
 paintOffsetAndLength(This, Graphics, CharArray, Offset, Len) when (is_tuple(CharArray) orelse CharArray =:= undefined), is_integer(Offset), is_integer(Len) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This)),
-        Y = (get({This, '$class'})):getY(This),
-        (get({Graphics, '$class'})):drawChars(Graphics, CharArray, Offset, Len, get({This, x}), Y, (get({get({This, hudGraphicsPosition}), '$class'})):getAnchor(get({This, hudGraphicsPosition}))).
+        (fun(Target_N72066) -> (erlang:get({Target_N72066, '$class'})):process(Target_N72066, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N72100) -> (erlang:get({Target_N72100, '$class'})):setBasicColorP(Target_N72100, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This)) end)(erlang:get({This, basicSetColorUtil})),
+        Y = (erlang:get({This, '$class'})):getY(This),
+        (erlang:get({Graphics, '$class'})):drawChars(Graphics, CharArray, Offset, Len, erlang:get({This, x}), Y, (fun(Target_N72254) -> (erlang:get({Target_N72254, '$class'})):getAnchor(Target_N72254) end)(erlang:get({This, hudGraphicsPosition}))).
 
 paintString(This, Graphics, String) when (is_list(String) orelse String =:= undefined) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This)),
-        Y = ((get({This, '$class'})):getY(This) + get({This, offsetY})),
-        (get({Graphics, '$class'})):drawString(Graphics, String, get({This, x}), Y, (get({get({This, hudGraphicsPosition}), '$class'})):getAnchor(get({This, hudGraphicsPosition}))).
+        (fun(Target_N72422) -> (erlang:get({Target_N72422, '$class'})):process(Target_N72422, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N72456) -> (erlang:get({Target_N72456, '$class'})):setBasicColorP(Target_N72456, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This)) end)(erlang:get({This, basicSetColorUtil})),
+        Y = ((erlang:get({This, '$class'})):getY(This) + erlang:get({This, offsetY})),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, String, erlang:get({This, x}), Y, (fun(Target_N72610) -> (erlang:get({Target_N72610, '$class'})):getAnchor(Target_N72610) end)(erlang:get({This, hudGraphicsPosition}))).
 

@@ -31,17 +31,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AuthenticationHelperUtil':new()),
+    erlang:put({?MODULE, instance}, 'AuthenticationHelperUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,34 +50,34 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AuthenticationHelperUtil', instance)).
+        erlang:get(allbinary_java:static_key('AuthenticationHelperUtil', instance)).
 
 % throws Exception
 isAuthorized(This, AuthenticationHelper, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         try
-        case (fun(Target_N66183) -> (get({Target_N66183, '$class'})):contains(Target_N66183, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66183) -> (erlang:get({Target_N66183, '$class'})):contains(Target_N66183, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'START'}), FilePath]), This, "isAuthorized()");
+            (fun(Target_N66242) -> (erlang:get({Target_N66242, '$class'})):putF(Target_N66242, allbinary_java:string_concat([erlang:get({'CommonLabels':getInstance(), 'START'}), FilePath]), This, "isAuthorized()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        EndIndex = (fun(Target_N66323) -> (get({Target_N66323, '$class'})):getLastSeparatorIndex(Target_N66323, FilePath) end)('HttpRequestUtil':getInstance()),
-        FullPath = 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getWebappPath(), string:slice(FilePath, 0, (EndIndex) - (0))]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        EndIndex = (fun(Target_N66323) -> (erlang:get({Target_N66323, '$class'})):getLastSeparatorIndex(Target_N66323, FilePath) end)('HttpRequestUtil':getInstance()),
+        FullPath = 'AbPath':new(allbinary_java:string_concat(['URLGLOBALS':getWebappPath(), string:slice(FilePath, 0, (EndIndex) - (0))]), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         DownloadFilePermissions = 'HttpFilePermissions':new(FullPath),
-        UserRoles = (get({DownloadFilePermissions, '$class'})):getUserRoles(DownloadFilePermissions),
-        UserRole = (get({AuthenticationHelper, '$class'})):getRole(AuthenticationHelper),
-        BasicUserRole = (get({UserRole, '$class'})):getBasicUserRole(UserRole),
-        case (get({UserRoles, '$class'})):contains(UserRoles, BasicUserRole) of
+        UserRoles = (erlang:get({DownloadFilePermissions, '$class'})):getUserRoles(DownloadFilePermissions),
+        UserRole = (erlang:get({AuthenticationHelper, '$class'})):getRole(AuthenticationHelper),
+        BasicUserRole = (erlang:get({UserRole, '$class'})):getBasicUserRole(UserRole),
+        case (erlang:get({UserRoles, '$class'})):contains(UserRoles, BasicUserRole) of
             true ->
-            case (fun(Target_N66840) -> (get({Target_N66840, '$class'})):contains(Target_N66840, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66840) -> (erlang:get({Target_N66840, '$class'})):contains(Target_N66840, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Authorized", This, "isAuthorized()");
+                (fun(Target_N66899) -> (erlang:get({Target_N66899, '$class'})):putF(Target_N66899, "Authorized", This, "isAuthorized()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', true});
             false ->
-            case (fun(Target_N66705) -> (get({Target_N66705, '$class'})):contains(Target_N66705, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66705) -> (erlang:get({Target_N66705, '$class'})):contains(Target_N66705, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Not Authorized: ", (get({BasicUserRole, '$class'})):toString(BasicUserRole)]), This, "isAuthorized()");
+                (fun(Target_N66764) -> (erlang:get({Target_N66764, '$class'})):putF(Target_N66764, allbinary_java:string_concat(["Not Authorized: ", (erlang:get({BasicUserRole, '$class'})):toString(BasicUserRole)]), This, "isAuthorized()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})

@@ -33,103 +33,103 @@
     apply('OpenGLESImage', Function, Arguments).
 
 init_fields(This) ->
-    put({This, glUtil}, 'GLUtil':getInstance()),
-    put({This, textureVertexFloatBuffer}, (fun(Target_N65957) -> (get({Target_N65957, '$class'})):asFloatBuffer(Target_N65957) end)((fun(Target_N65964) -> (get({Target_N65964, '$class'})):order(Target_N65964, 'ByteOrder':nativeOrder()) end)('ByteBuffer':allocateDirect(((4 * 4) * 2))))),
-    put({This, regionRectangleFloatArray}, array:from_list([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])),
-    put({This, regionRectangleVertexFloatBuffer}, (fun(Target_N66967) -> (get({Target_N66967, '$class'})):asFloatBuffer(Target_N66967) end)((fun(Target_N66974) -> (get({Target_N66974, '$class'})):order(Target_N66974, 'ByteOrder':nativeOrder()) end)('ByteBuffer':allocateDirect(((4 * 4) * 3))))),
-    put({This, regionTextureRectangleFloatArray}, array:new(8, {default, 0.0})),
-    put({This, regionTextureVertexFloatBuffer}, (fun(Target_N67131) -> (get({Target_N67131, '$class'})):asFloatBuffer(Target_N67131) end)((fun(Target_N67138) -> (get({Target_N67138, '$class'})):order(Target_N67138, 'ByteOrder':nativeOrder()) end)('ByteBuffer':allocateDirect(((4 * 4) * 2))))),
+    erlang:put({This, glUtil}, 'GLUtil':getInstance()),
+    erlang:put({This, textureVertexFloatBuffer}, (fun(Target_N65957) -> (erlang:get({Target_N65957, '$class'})):asFloatBuffer(Target_N65957) end)((fun(Target_N65964) -> (erlang:get({Target_N65964, '$class'})):order(Target_N65964, 'ByteOrder':nativeOrder()) end)('ByteBuffer':allocateDirect(((4 * 4) * 2))))),
+    erlang:put({This, regionRectangleFloatArray}, array:from_list([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])),
+    erlang:put({This, regionRectangleVertexFloatBuffer}, (fun(Target_N66967) -> (erlang:get({Target_N66967, '$class'})):asFloatBuffer(Target_N66967) end)((fun(Target_N66974) -> (erlang:get({Target_N66974, '$class'})):order(Target_N66974, 'ByteOrder':nativeOrder()) end)('ByteBuffer':allocateDirect(((4 * 4) * 3))))),
+    erlang:put({This, regionTextureRectangleFloatArray}, array:new(8, {default, 0.0})),
+    erlang:put({This, regionTextureVertexFloatBuffer}, (fun(Target_N67131) -> (erlang:get({Target_N67131, '$class'})):asFloatBuffer(Target_N67131) end)((fun(Target_N67138) -> (erlang:get({Target_N67138, '$class'})):order(Target_N67138, 'ByteOrder':nativeOrder()) end)('ByteBuffer':allocateDirect(((4 * 4) * 2))))),
     ok.
 
 
 new(Image, BitmapFactory, TextureFactory) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, BitmapFactory, TextureFactory),
     This.
 
 '$init'(This, Image, BitmapFactory, TextureFactory) ->
         'OpenGLESImage':'$init'(This, Image, BitmapFactory, TextureFactory),
         init_fields(This),
-        (get({This, '$class'})):initVertices(This),
-        (get({get({This, regionRectangleVertexFloatBuffer}), '$class'})):put(get({This, regionRectangleVertexFloatBuffer}), get({This, regionRectangleFloatArray})),
-        (get({get({This, regionTextureVertexFloatBuffer}), '$class'})):put(get({This, regionTextureVertexFloatBuffer}), get({This, regionTextureRectangleFloatArray})).
+        (erlang:get({This, '$class'})):initVertices(This),
+        (fun(Target_N66106) -> (erlang:get({Target_N66106, '$class'})):put(Target_N66106, erlang:get({This, regionRectangleFloatArray})) end)(erlang:get({This, regionRectangleVertexFloatBuffer})),
+        (fun(Target_N66143) -> (erlang:get({Target_N66143, '$class'})):put(Target_N66143, erlang:get({This, regionTextureRectangleFloatArray})) end)(erlang:get({This, regionTextureVertexFloatBuffer})).
 
 initVertices(This) ->
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 0.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 1.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 1.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 1.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 0.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 0.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 1.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 0.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):rewind(get({This, textureVertexFloatBuffer})).
+        (fun(Target_N66277) -> (erlang:get({Target_N66277, '$class'})):put(Target_N66277, 0.0) end)(erlang:get({This, textureVertexFloatBuffer})),
+        (fun(Target_N66307) -> (erlang:get({Target_N66307, '$class'})):put(Target_N66307, 1.0) end)(erlang:get({This, textureVertexFloatBuffer})),
+        (fun(Target_N66337) -> (erlang:get({Target_N66337, '$class'})):put(Target_N66337, 1.0) end)(erlang:get({This, textureVertexFloatBuffer})),
+        (fun(Target_N66367) -> (erlang:get({Target_N66367, '$class'})):put(Target_N66367, 1.0) end)(erlang:get({This, textureVertexFloatBuffer})),
+        (fun(Target_N66397) -> (erlang:get({Target_N66397, '$class'})):put(Target_N66397, 0.0) end)(erlang:get({This, textureVertexFloatBuffer})),
+        (fun(Target_N66427) -> (erlang:get({Target_N66427, '$class'})):put(Target_N66427, 0.0) end)(erlang:get({This, textureVertexFloatBuffer})),
+        (fun(Target_N66457) -> (erlang:get({Target_N66457, '$class'})):put(Target_N66457, 1.0) end)(erlang:get({This, textureVertexFloatBuffer})),
+        (fun(Target_N66487) -> (erlang:get({Target_N66487, '$class'})):put(Target_N66487, 0.0) end)(erlang:get({This, textureVertexFloatBuffer})),
+        (fun(Target_N66517) -> (erlang:get({Target_N66517, '$class'})):rewind(Target_N66517) end)(erlang:get({This, textureVertexFloatBuffer})).
 
 set(This, Gl) ->
         Gl10 = Gl,
         case 'OpenGLESImage':initTexture(This, Gl10) of
             true ->
-            (get({get({This, textureFactory}), '$class'})):load(get({This, textureFactory}), Gl10, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), 0, This, 0, true),
-            (get({Gl10, '$class'})):glDisable(Gl10, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
-            (fun(Target_N66761) -> (get({Target_N66761, '$class'})):logError(Target_N66761, Gl10, This) end)('OpenGLLogUtil':getInstance());
+            (fun(Target_N66653) -> (erlang:get({Target_N66653, '$class'})):load(Target_N66653, Gl10, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), 0, This, 0, true) end)(erlang:get({This, textureFactory})),
+            (erlang:get({Gl10, '$class'})):glDisable(Gl10, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
+            (fun(Target_N66761) -> (erlang:get({Target_N66761, '$class'})):logError(Target_N66761, Gl10, This) end)('OpenGLLogUtil':getInstance());
             false -> ok
         end.
 
 drawRegion(This, Gl, ViewHeight, X_src, Y_src, Width, Height, X, Y, Z) when is_integer(ViewHeight), is_number(X_src), is_number(Y_src), is_number(Width), is_number(Height), is_integer(X), is_integer(Y), is_integer(Z) ->
-        put({This, regionRectangleFloatArray}, array:set(0, float(X), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(7, float((ViewHeight - Y)), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(1, (array:get(7, get({This, regionRectangleFloatArray})) - Height), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(3, (float(X) + Width), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(4, array:get(1, get({This, regionRectangleFloatArray})), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(6, float(X), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(9, array:get(3, get({This, regionRectangleFloatArray})), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(10, array:get(7, get({This, regionRectangleFloatArray})), get({This, regionRectangleFloatArray}))),
-        put({This, regionTextureRectangleFloatArray}, array:set(0, (X_src / (get({This, '$class'})):getWidth(This)), get({This, regionTextureRectangleFloatArray}))),
-        put({This, regionTextureRectangleFloatArray}, array:set(1, (((Y_src + Height)) / (get({This, '$class'})):getHeight(This)), get({This, regionTextureRectangleFloatArray}))),
-        put({This, regionTextureRectangleFloatArray}, array:set(2, (((X_src + Width)) / (get({This, '$class'})):getWidth(This)), get({This, regionTextureRectangleFloatArray}))),
-        put({This, regionTextureRectangleFloatArray}, array:set(3, array:get(1, get({This, regionTextureRectangleFloatArray})), get({This, regionTextureRectangleFloatArray}))),
-        put({This, regionTextureRectangleFloatArray}, array:set(4, array:get(0, get({This, regionTextureRectangleFloatArray})), get({This, regionTextureRectangleFloatArray}))),
-        put({This, regionTextureRectangleFloatArray}, array:set(5, (Y_src / (get({This, '$class'})):getHeight(This)), get({This, regionTextureRectangleFloatArray}))),
-        put({This, regionTextureRectangleFloatArray}, array:set(6, array:get(2, get({This, regionTextureRectangleFloatArray})), get({This, regionTextureRectangleFloatArray}))),
-        put({This, regionTextureRectangleFloatArray}, array:set(7, array:get(5, get({This, regionTextureRectangleFloatArray})), get({This, regionTextureRectangleFloatArray}))),
-        (get({get({This, glUtil}), '$class'})):position(get({This, glUtil}), get({This, regionRectangleVertexFloatBuffer}), 0),
-        (get({Gl, '$class'})):glVertexPointer(Gl, 3, get(allbinary_java:static_key('GL10', 'GL_FLOAT')), 0, get({This, regionRectangleVertexFloatBuffer})),
-        (get({Gl, '$class'})):glEnableClientState(Gl, get(allbinary_java:static_key('GL10', 'GL_VERTEX_ARRAY'))),
-        (get({Gl, '$class'})):glEnable(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
-        (get({Gl, '$class'})):glBindTexture(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), get({get({This, openGLESImageProperties}), textureID})),
-        (get({Gl, '$class'})):glEnableClientState(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_COORD_ARRAY'))),
-        (get({get({This, glUtil}), '$class'})):position(get({This, glUtil}), get({This, regionTextureVertexFloatBuffer}), 0),
-        (get({Gl, '$class'})):glTexCoordPointer(Gl, 2, get(allbinary_java:static_key('GL10', 'GL_FLOAT')), 0, get({This, regionTextureVertexFloatBuffer})),
-        (get({Gl, '$class'})):glDrawArrays(Gl, get(allbinary_java:static_key('GL10', 'GL_TRIANGLE_STRIP')), 0, 4),
-        (get({Gl, '$class'})):glDisableClientState(Gl, get(allbinary_java:static_key('GL10', 'GL_VERTEX_ARRAY'))),
-        (get({Gl, '$class'})):glDisableClientState(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_COORD_ARRAY'))),
-        (get({Gl, '$class'})):glDisable(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')));
+        erlang:put({This, regionRectangleFloatArray}, array:set(0, float(X), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(7, float((ViewHeight - Y)), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(1, (array:get(7, erlang:get({This, regionRectangleFloatArray})) - Height), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(3, (float(X) + Width), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(4, array:get(1, erlang:get({This, regionRectangleFloatArray})), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(6, float(X), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(9, array:get(3, erlang:get({This, regionRectangleFloatArray})), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(10, array:get(7, erlang:get({This, regionRectangleFloatArray})), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionTextureRectangleFloatArray}, array:set(0, (X_src / (erlang:get({This, '$class'})):getWidth(This)), erlang:get({This, regionTextureRectangleFloatArray}))),
+        erlang:put({This, regionTextureRectangleFloatArray}, array:set(1, (((Y_src + Height)) / (erlang:get({This, '$class'})):getHeight(This)), erlang:get({This, regionTextureRectangleFloatArray}))),
+        erlang:put({This, regionTextureRectangleFloatArray}, array:set(2, (((X_src + Width)) / (erlang:get({This, '$class'})):getWidth(This)), erlang:get({This, regionTextureRectangleFloatArray}))),
+        erlang:put({This, regionTextureRectangleFloatArray}, array:set(3, array:get(1, erlang:get({This, regionTextureRectangleFloatArray})), erlang:get({This, regionTextureRectangleFloatArray}))),
+        erlang:put({This, regionTextureRectangleFloatArray}, array:set(4, array:get(0, erlang:get({This, regionTextureRectangleFloatArray})), erlang:get({This, regionTextureRectangleFloatArray}))),
+        erlang:put({This, regionTextureRectangleFloatArray}, array:set(5, (Y_src / (erlang:get({This, '$class'})):getHeight(This)), erlang:get({This, regionTextureRectangleFloatArray}))),
+        erlang:put({This, regionTextureRectangleFloatArray}, array:set(6, array:get(2, erlang:get({This, regionTextureRectangleFloatArray})), erlang:get({This, regionTextureRectangleFloatArray}))),
+        erlang:put({This, regionTextureRectangleFloatArray}, array:set(7, array:get(5, erlang:get({This, regionTextureRectangleFloatArray})), erlang:get({This, regionTextureRectangleFloatArray}))),
+        (fun(Target_N68042) -> (erlang:get({Target_N68042, '$class'})):position(Target_N68042, erlang:get({This, regionRectangleVertexFloatBuffer}), 0) end)(erlang:get({This, glUtil})),
+        (erlang:get({Gl, '$class'})):glVertexPointer(Gl, 3, erlang:get(allbinary_java:static_key('GL10', 'GL_FLOAT')), 0, erlang:get({This, regionRectangleVertexFloatBuffer})),
+        (erlang:get({Gl, '$class'})):glEnableClientState(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_VERTEX_ARRAY'))),
+        (erlang:get({Gl, '$class'})):glEnable(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
+        (erlang:get({Gl, '$class'})):glBindTexture(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), erlang:get({erlang:get({This, openGLESImageProperties}), textureID})),
+        (erlang:get({Gl, '$class'})):glEnableClientState(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_COORD_ARRAY'))),
+        (fun(Target_N68320) -> (erlang:get({Target_N68320, '$class'})):position(Target_N68320, erlang:get({This, regionTextureVertexFloatBuffer}), 0) end)(erlang:get({This, glUtil})),
+        (erlang:get({Gl, '$class'})):glTexCoordPointer(Gl, 2, erlang:get(allbinary_java:static_key('GL10', 'GL_FLOAT')), 0, erlang:get({This, regionTextureVertexFloatBuffer})),
+        (erlang:get({Gl, '$class'})):glDrawArrays(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TRIANGLE_STRIP')), 0, 4),
+        (erlang:get({Gl, '$class'})):glDisableClientState(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_VERTEX_ARRAY'))),
+        (erlang:get({Gl, '$class'})):glDisableClientState(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_COORD_ARRAY'))),
+        (erlang:get({Gl, '$class'})):glDisable(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')));
 drawRegion(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8, Argument9) ->
     'OpenGLESImage':drawRegion(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8, Argument9).
 
 draw(This, Gl, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        put({This, regionRectangleFloatArray}, array:set(0, float(X), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(7, float((((fun(Target_N68879) -> (get({Target_N68879, '$class'})):getLastHeight(Target_N68879) end)('DisplayInfoSingleton':getInstance()) - Y))), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(1, (array:get(7, get({This, regionRectangleFloatArray})) - (get({This, '$class'})):getHeight(This)), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(3, float(((X + (get({This, '$class'})):getWidth(This)))), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(4, array:get(1, get({This, regionRectangleFloatArray})), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(6, float(X), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(9, array:get(3, get({This, regionRectangleFloatArray})), get({This, regionRectangleFloatArray}))),
-        put({This, regionRectangleFloatArray}, array:set(10, array:get(7, get({This, regionRectangleFloatArray})), get({This, regionRectangleFloatArray}))),
-        (get({get({This, glUtil}), '$class'})):position(get({This, glUtil}), get({This, regionRectangleVertexFloatBuffer}), 0),
-        (get({Gl, '$class'})):glVertexPointer(Gl, 3, get(allbinary_java:static_key('GL10', 'GL_FLOAT')), 0, get({This, regionRectangleVertexFloatBuffer})),
-        (get({Gl, '$class'})):glEnableClientState(Gl, get(allbinary_java:static_key('GL10', 'GL_VERTEX_ARRAY'))),
-        (get({Gl, '$class'})):glEnable(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
-        (get({Gl, '$class'})):glBindTexture(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), get({get({This, openGLESImageProperties}), textureID})),
-        (get({Gl, '$class'})):glEnableClientState(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_COORD_ARRAY'))),
-        (get({get({This, glUtil}), '$class'})):position(get({This, glUtil}), get({This, textureVertexFloatBuffer}), 0),
-        (get({Gl, '$class'})):glTexCoordPointer(Gl, 2, get(allbinary_java:static_key('GL10', 'GL_FLOAT')), 0, get({This, textureVertexFloatBuffer})),
-        (get({Gl, '$class'})):glDrawArrays(Gl, get(allbinary_java:static_key('GL10', 'GL_TRIANGLE_STRIP')), 0, 4),
-        (get({Gl, '$class'})):glDisableClientState(Gl, get(allbinary_java:static_key('GL10', 'GL_VERTEX_ARRAY'))),
-        (get({Gl, '$class'})):glDisableClientState(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_COORD_ARRAY'))),
-        (get({Gl, '$class'})):glDisable(Gl, get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')));
+        erlang:put({This, regionRectangleFloatArray}, array:set(0, float(X), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(7, float((((fun(Target_N68879) -> (erlang:get({Target_N68879, '$class'})):getLastHeight(Target_N68879) end)('DisplayInfoSingleton':getInstance()) - Y))), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(1, (array:get(7, erlang:get({This, regionRectangleFloatArray})) - (erlang:get({This, '$class'})):getHeight(This)), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(3, float(((X + (erlang:get({This, '$class'})):getWidth(This)))), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(4, array:get(1, erlang:get({This, regionRectangleFloatArray})), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(6, float(X), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(9, array:get(3, erlang:get({This, regionRectangleFloatArray})), erlang:get({This, regionRectangleFloatArray}))),
+        erlang:put({This, regionRectangleFloatArray}, array:set(10, array:get(7, erlang:get({This, regionRectangleFloatArray})), erlang:get({This, regionRectangleFloatArray}))),
+        (fun(Target_N69231) -> (erlang:get({Target_N69231, '$class'})):position(Target_N69231, erlang:get({This, regionRectangleVertexFloatBuffer}), 0) end)(erlang:get({This, glUtil})),
+        (erlang:get({Gl, '$class'})):glVertexPointer(Gl, 3, erlang:get(allbinary_java:static_key('GL10', 'GL_FLOAT')), 0, erlang:get({This, regionRectangleVertexFloatBuffer})),
+        (erlang:get({Gl, '$class'})):glEnableClientState(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_VERTEX_ARRAY'))),
+        (erlang:get({Gl, '$class'})):glEnable(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
+        (erlang:get({Gl, '$class'})):glBindTexture(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), erlang:get({erlang:get({This, openGLESImageProperties}), textureID})),
+        (erlang:get({Gl, '$class'})):glEnableClientState(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_COORD_ARRAY'))),
+        (fun(Target_N69509) -> (erlang:get({Target_N69509, '$class'})):position(Target_N69509, erlang:get({This, textureVertexFloatBuffer}), 0) end)(erlang:get({This, glUtil})),
+        (erlang:get({Gl, '$class'})):glTexCoordPointer(Gl, 2, erlang:get(allbinary_java:static_key('GL10', 'GL_FLOAT')), 0, erlang:get({This, textureVertexFloatBuffer})),
+        (erlang:get({Gl, '$class'})):glDrawArrays(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TRIANGLE_STRIP')), 0, 4),
+        (erlang:get({Gl, '$class'})):glDisableClientState(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_VERTEX_ARRAY'))),
+        (erlang:get({Gl, '$class'})):glDisableClientState(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_COORD_ARRAY'))),
+        (erlang:get({Gl, '$class'})):glDisable(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')));
 draw(This, Argument1, Argument2, Argument3, Argument4) ->
     'OpenGLESImage':draw(This, Argument1, Argument2, Argument3, Argument4).
 

@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'CountedPickedUpLayerInterfaceFactoryPool':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'CountedPickedUpLayerInterfaceFactoryPool':new()),
     ok.
 
 init_fields(This) ->
@@ -31,20 +31,20 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, list}, 'BasicArrayListD':new()).
+        erlang:put({This, list}, 'BasicArrayListD':new()).
 
 getList(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 
 getInstance() ->
-        get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactoryPool', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactoryPool', 'SINGLETON')).
 
 init() ->
-        put(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactoryPool', 'SINGLETON'), 'CountedPickedUpLayerInterfaceFactoryPool':new()).
+        erlang:put(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactoryPool', 'SINGLETON'), 'CountedPickedUpLayerInterfaceFactoryPool':new()).
 

@@ -39,7 +39,7 @@ init_fields(This) ->
 
 % throws Exception
 createFactory(Image, Width, Height, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height) ->
-        'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N65956) -> (get({Target_N65956, '$class'})):getGameControlFidelity(Target_N65956) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false);
+        'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, trunc((allbinary_java:divide(erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N65956) -> (erlang:get({Target_N65956, '$class'})):getGameControlFidelity(Target_N65956) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false);
 createFactory(Argument1, Argument2, Argument3, Argument4) ->
     'BaseImageAnimationFactory':createFactory(Argument1, Argument2, Argument3, Argument4).
 
@@ -51,14 +51,14 @@ createFactoryA(Argument1, Argument2, Argument3, Argument4, Argument5) ->
 
 % throws Exception
 createFactoryU(Image, AnimationBehaviorFactory) ->
-        AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N66462) -> (get({Target_N66462, '$class'})):getGameControlFidelity(Target_N66462) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false),
-        (get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, (-((get({Image, '$class'})):getWidth(Image) bsr 2)), (-((get({Image, '$class'})):getHeight(Image) bsr 2))),
+        AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image), trunc((allbinary_java:divide(erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N66462) -> (erlang:get({Target_N66462, '$class'})):getGameControlFidelity(Target_N66462) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false),
+        (erlang:get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, (-((erlang:get({Image, '$class'})):getWidth(Image) bsr 2)), (-((erlang:get({Image, '$class'})):getHeight(Image) bsr 2))),
         AndroidImageRotationAnimationFactory.
 
 % throws Exception
 createFactoryDXYU(Image, Dx, Dy, AnimationBehaviorFactory) when is_integer(Dx), is_integer(Dy) ->
-        AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N66831) -> (get({Target_N66831, '$class'})):getGameControlFidelity(Target_N66831) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false),
-        (get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, Dx, Dy),
+        AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image), trunc((allbinary_java:divide(erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N66831) -> (erlang:get({Target_N66831, '$class'})):getGameControlFidelity(Target_N66831) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false),
+        (erlang:get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, Dx, Dy),
         AndroidImageRotationAnimationFactory;
 createFactoryDXYU(Argument1, Argument2, Argument3, Argument4) ->
     'BaseImageAnimationFactory':createFactoryDXYU(Argument1, Argument2, Argument3, Argument4).
@@ -66,56 +66,56 @@ createFactoryDXYU(Argument1, Argument2, Argument3, Argument4) ->
 % throws Exception
 createFactoryADXY(Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
         AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),
-        (get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, Dx, Dy),
+        (erlang:get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, Dx, Dy),
         AndroidImageRotationAnimationFactory;
 createFactoryADXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8) ->
     'BaseImageAnimationFactory':createFactoryADXY(Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8).
 
 init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        put({get({This, animationFactoryInitializationVisitor}), dx}, Dx),
-        put({get({This, animationFactoryInitializationVisitor}), dy}, Dy),
-        put({get({This, animationFactoryInitializationVisitor}), originalDx}, Dx),
-        put({get({This, animationFactoryInitializationVisitor}), originalDy}, Dy);
+        erlang:put({erlang:get({This, animationFactoryInitializationVisitor}), dx}, Dx),
+        erlang:put({erlang:get({This, animationFactoryInitializationVisitor}), dy}, Dy),
+        erlang:put({erlang:get({This, animationFactoryInitializationVisitor}), originalDx}, Dx),
+        erlang:put({erlang:get({This, animationFactoryInitializationVisitor}), originalDy}, Dy);
 init(This, Argument1, Argument2) ->
     'BaseImageAnimationFactory':init(This, Argument1, Argument2).
 
 new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),
     This.
 
 '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
         'BaseImageAnimationFactory':'$init'(This, Image, 'PrimitiveIntUtil':getArrayInstance(), Width, Height, 0, 0, AnimationBehaviorFactory),
         init_fields(This),
-        put({This, angleIncrement}, AngleIncrement),
-        put({This, resizeCanvasForRotation}, ResizeCanvasForRotation).
+        erlang:put({This, angleIncrement}, AngleIncrement),
+        erlang:put({This, resizeCanvasForRotation}, ResizeCanvasForRotation).
 
 % throws Exception
 getCanvasImage(This) ->
         try
         Features = 'Features':getInstance(),
-        case (get({This, resizeCanvasForRotation}) andalso (not (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})))) of
+        case (erlang:get({This, resizeCanvasForRotation}) andalso (not (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})))) of
             true ->
-            throw({'$return', (fun(Target_N68154) -> (get({Target_N68154, '$class'})):createImageScale(Target_N68154, (get({This, '$class'})):getImage(This), 1.44, false) end)('ImageCopyUtil':getInstance())});
+            throw({'$return', (fun(Target_N68154) -> (erlang:get({Target_N68154, '$class'})):createImageScale(Target_N68154, (erlang:get({This, '$class'})):getImage(This), 1.44, false) end)('ImageCopyUtil':getInstance())});
             false ->
-            throw({'$return', (get({This, '$class'})):getImage(This)})
+            throw({'$return', (erlang:get({This, '$class'})):getImage(This)})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         try
-        CanvasImage = (get({This, '$class'})):getCanvasImage(This),
-        ScaledImage = (get({get({This, animationFactoryImageScaleUtil}), '$class'})):createImage(get({This, animationFactoryImageScaleUtil}), CanvasImage, get({get({This, animationFactoryInitializationVisitor}), width}), get({get({This, animationFactoryInitializationVisitor}), height}), get({get({This, scaleProperties}), scaleWidth}), get({get({This, scaleProperties}), scaleHeight})),
-        CopyOfScaledImage = (fun(Target_N68448) -> (get({Target_N68448, '$class'})):createImage(Target_N68448, ScaledImage) end)('ImageCopyUtil':getInstance()),
-        case ((get({get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (get({get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
+        CanvasImage = (erlang:get({This, '$class'})):getCanvasImage(This),
+        ScaledImage = (fun(Target_N68308) -> (erlang:get({Target_N68308, '$class'})):createImage(Target_N68308, CanvasImage, erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+        CopyOfScaledImage = (fun(Target_N68448) -> (erlang:get({Target_N68448, '$class'})):createImage(Target_N68448, ScaledImage) end)('ImageCopyUtil':getInstance()),
+        case ((erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
             true ->
-            (get({get({This, animationFactoryImageScaleUtil}), '$class'})):processAdjust(get({This, animationFactoryImageScaleUtil}), This),
-            throw({'$return', 'AllBinaryAdjustedAndroidImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance(get({This, angleIncrement})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), get({get({This, animationFactoryInitializationVisitor}), dx}), get({get({This, animationFactoryInitializationVisitor}), dy}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))});
+            (fun(Target_N68694) -> (erlang:get({Target_N68694, '$class'})):processAdjust(Target_N68694, This) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+            throw({'$return', 'AllBinaryAdjustedAndroidImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N68848) -> (erlang:get({Target_N68848, '$class'})):getOrCreateInstance(Target_N68848) end)(erlang:get({This, animationBehaviorFactory})))});
             false ->
-            throw({'$return', 'AllBinaryFlickerAndroidImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance(get({This, angleIncrement})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
+            throw({'$return', 'AllBinaryFlickerAndroidImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N68658) -> (erlang:get({Target_N68658, '$class'})):getOrCreateInstance(Target_N68658) end)(erlang:get({This, animationBehaviorFactory})))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getInstance(This, Argument1) ->

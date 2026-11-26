@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,9 +41,9 @@ getInstance() ->
         KeyArray = 'KeySingletonFactory':getArray(),
         lists:foreach(fun(Index) ->
             NextKey = array:get(Index, KeyArray),
-            KeyStroke = 'KeyStroke':getKeyStroke((get({NextKey, '$class'})):intValue(NextKey), 0),
+            KeyStroke = 'KeyStroke':getKeyStroke((erlang:get({NextKey, '$class'})):intValue(NextKey), 0),
             KeyChar = 'KeyStrokeMap':getChar(KeyStroke),
-            (get({DefaultComboBoxModel, '$class'})):addElement(DefaultComboBoxModel, allbinary_java:to_string(KeyChar))
+            (erlang:get({DefaultComboBoxModel, '$class'})):addElement(DefaultComboBoxModel, allbinary_java:to_string(KeyChar))
         end, lists:seq(0, array:size(KeyArray) - 1)),
         DefaultComboBoxModel.
 

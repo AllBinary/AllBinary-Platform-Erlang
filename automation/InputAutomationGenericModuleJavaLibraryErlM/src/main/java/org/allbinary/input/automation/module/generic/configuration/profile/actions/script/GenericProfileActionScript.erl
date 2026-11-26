@@ -40,12 +40,12 @@
     apply('DefaultMutableTreeNode', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "Root"),
+    erlang:put({?MODULE, 'NAME'}, "Root"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, genericProfileActionJPanel, undefined),
     allbinary_java:init_field(This, profileActionConditionInterfaceVector, undefined),
     ok.
@@ -54,27 +54,27 @@ init_fields(This) ->
 new(GenericProfileActionJPanel, Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GenericProfileActionJPanel, Node),
     This.
 
 '$init'(This, GenericProfileActionJPanel, Node) ->
-        'DefaultMutableTreeNode':'$init'(This, get(allbinary_java:static_key('GenericProfileActionScript', 'NAME'))),
+        'DefaultMutableTreeNode':'$init'(This, erlang:get(allbinary_java:static_key('GenericProfileActionScript', 'NAME'))),
         init_fields(This),
-        put({This, genericProfileActionJPanel}, GenericProfileActionJPanel),
-        (get({This, '$class'})):setProfileActionConditionInterfaceVector(This, 'BasicArrayListD':new()),
-        ActionScriptNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('GenericProfileActionData', 'SCRIPT')), (get({Node, '$class'})):getChildNodes(Node)),
+        erlang:put({This, genericProfileActionJPanel}, GenericProfileActionJPanel),
+        (erlang:get({This, '$class'})):setProfileActionConditionInterfaceVector(This, 'BasicArrayListD':new()),
+        ActionScriptNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('GenericProfileActionData', 'SCRIPT')), (erlang:get({Node, '$class'})):getChildNodes(Node)),
         case (ActionScriptNode =/= undefined) of
             true ->
-            NodeList = (get({ActionScriptNode, '$class'})):getChildNodes(ActionScriptNode),
+            NodeList = (erlang:get({ActionScriptNode, '$class'})):getChildNodes(ActionScriptNode),
             lists:foreach(fun(Index) ->
-                ActionConditionNode = (get({NodeList, '$class'})):item(NodeList, Index),
-                case ((get({ActionConditionNode, '$class'})):getNodeType(ActionConditionNode) =:= get(allbinary_java:static_key('Node', 'ELEMENT_NODE'))) of
+                ActionConditionNode = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+                case ((erlang:get({ActionConditionNode, '$class'})):getNodeType(ActionConditionNode) =:= erlang:get(allbinary_java:static_key('Node', 'ELEMENT_NODE'))) of
                     true ->
-                    (get({This, '$class'})):addCondition(This, 'ProfileActionScriptConditionFactory':getInstance(ActionConditionNode));
+                    (erlang:get({This, '$class'})):addCondition(This, 'ProfileActionScriptConditionFactory':getInstance(ActionConditionNode));
                     false -> ok
                 end
-            end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1));
+            end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1));
             false ->
             erlang:error({'Exception', "Profile Action Script Node Null"})
         end.
@@ -82,45 +82,45 @@ new(GenericProfileActionJPanel, Node) ->
 new(GenericProfileActionJPanel) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GenericProfileActionJPanel),
     This.
 
 '$init'(This, GenericProfileActionJPanel) ->
     'DefaultMutableTreeNode':'$init'(This),
     init_fields(This),
-        put({This, genericProfileActionJPanel}, GenericProfileActionJPanel),
-        (get({This, '$class'})):setProfileActionConditionInterfaceVector(This, 'BasicArrayListD':new()).
+        erlang:put({This, genericProfileActionJPanel}, GenericProfileActionJPanel),
+        (erlang:get({This, '$class'})):setProfileActionConditionInterfaceVector(This, 'BasicArrayListD':new()).
 
 addCondition(This, ProfileActionScriptNodeInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "addCondition"),
-        (fun(Target_N67092) -> (get({Target_N67092, '$class'})):add(Target_N67092, ProfileActionScriptNodeInterface) end)((get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
-        (get({This, '$class'})):add(This, ProfileActionScriptNodeInterface).
+        (fun(Target_N67040) -> (erlang:get({Target_N67040, '$class'})):putF(Target_N67040, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "addCondition") end)(erlang:get({This, logUtil})),
+        (fun(Target_N67092) -> (erlang:get({Target_N67092, '$class'})):add(Target_N67092, ProfileActionScriptNodeInterface) end)((erlang:get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
+        (erlang:get({This, '$class'})):add(This, ProfileActionScriptNodeInterface).
 
 removeCondition(This, ProfileActionScriptNodeInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "removeCondition"),
-        (fun(Target_N67249) -> (get({Target_N67249, '$class'})):remove(Target_N67249, ProfileActionScriptNodeInterface) end)((get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
-        (get({This, '$class'})):remove(This, ProfileActionScriptNodeInterface).
+        (fun(Target_N67197) -> (erlang:get({Target_N67197, '$class'})):putF(Target_N67197, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "removeCondition") end)(erlang:get({This, logUtil})),
+        (fun(Target_N67249) -> (erlang:get({Target_N67249, '$class'})):remove(Target_N67249, ProfileActionScriptNodeInterface) end)((erlang:get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
+        (erlang:get({This, '$class'})):remove(This, ProfileActionScriptNodeInterface).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N67362) -> (get({Target_N67362, '$class'})):createHashMap(Target_N67362) end)('StdUtil':getInstance()),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
+        HashMap = (fun(Target_N67362) -> (erlang:get({Target_N67362, '$class'})):createHashMap(Target_N67362) end)('StdUtil':getInstance()),
+        (fun(Target_N67405) -> (erlang:get({Target_N67405, '$class'})):putF(Target_N67405, allbinary_java:string_concat(["HashMap: ", (erlang:get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()") end)(erlang:get({This, logUtil})),
         HashMap.
 
 getProfileActionConditionInterfaceVector(This) ->
-        get({This, profileActionConditionInterfaceVector}).
+        erlang:get({This, profileActionConditionInterfaceVector}).
 
 setProfileActionConditionInterfaceVector(This, ProfileActionConditionInterfaceVector) ->
-        put({This, profileActionConditionInterfaceVector}, ProfileActionConditionInterfaceVector).
+        erlang:put({This, profileActionConditionInterfaceVector}, ProfileActionConditionInterfaceVector).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('GenericProfileActionData', 'SCRIPT'))),
-        Vector = (get({This, '$class'})):getProfileActionConditionInterfaceVector(This),
-        Size = (get({Vector, '$class'})):size(Vector),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('GenericProfileActionData', 'SCRIPT'))),
+        Vector = (erlang:get({This, '$class'})):getProfileActionConditionInterfaceVector(This),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            ProfileActionConditionInterface = (get({Vector, '$class'})):get(Vector, Index),
-            (get({Node, '$class'})):appendChild(Node, (get({ProfileActionConditionInterface, '$class'})):toXmlNode(ProfileActionConditionInterface, Document))
+            ProfileActionConditionInterface = (erlang:get({Vector, '$class'})):get(Vector, Index),
+            (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({ProfileActionConditionInterface, '$class'})):toXmlNode(ProfileActionConditionInterface, Document))
         end, lists:seq(0, Size - 1)),
         Node.
 

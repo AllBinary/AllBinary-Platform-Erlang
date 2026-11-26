@@ -23,19 +23,19 @@
     apply('StreetAddressesEntity', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'TABLENAME'}, "billing"),
+    erlang:put({This, 'TABLENAME'}, "billing"),
     ok.
 
 
 new(UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UserName),
     This.
 
 '$init'(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
         'StreetAddressesEntity':'$init'(This, UserName),
         init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, 'TABLENAME'})).
+        (erlang:get({This, '$class'})):setTableName(This, erlang:get({This, 'TABLENAME'})).
 

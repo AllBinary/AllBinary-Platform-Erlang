@@ -38,170 +38,170 @@
 -allbinary_implements(['CategoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'NOT_ROOT'}, "This is not the root so it has no file path."),
+    erlang:put({?MODULE, 'NOT_ROOT'}, "This is not the root so it has no file path."),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, categoryHierarchyInterface, undefined),
     allbinary_java:init_field(This, categoryPropertiesInterface, undefined),
-    put({This, childCategoryVector}, 'BasicArrayListD':new()),
-    put({This, typeVector}, 'BasicArrayListD':new()),
-    put({This, 'PROPERTIES'}, 1),
-    put({This, 'CATEGORY'}, 0),
+    erlang:put({This, childCategoryVector}, 'BasicArrayListD':new()),
+    erlang:put({This, typeVector}, 'BasicArrayListD':new()),
+    erlang:put({This, 'PROPERTIES'}, 1),
+    erlang:put({This, 'CATEGORY'}, 0),
     ok.
 
 
 new(CategoryPropertiesFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryPropertiesFactoryInterface),
     This.
 
 '$init'(This, CategoryPropertiesFactoryInterface) ->
     init_fields(This),
-        case (fun(Target_N66537) -> (get({Target_N66537, '$class'})):contains(Target_N66537, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66537) -> (erlang:get({Target_N66537, '$class'})):contains(Target_N66537, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, "Category(CategoryPropertiesFactoryInterface)");
+            (fun(Target_N66596) -> (erlang:get({Target_N66596, '$class'})):putF(Target_N66596, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), This, "Category(CategoryPropertiesFactoryInterface)") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, categoryPropertiesInterface}, (get({CategoryPropertiesFactoryInterface, '$class'})):getInstance(CategoryPropertiesFactoryInterface)),
-        put({This, categoryHierarchyInterface}, 'CategoryHierarchy':new(This, This)),
-        (get({This, '$class'})):log(This).
+        erlang:put({This, categoryPropertiesInterface}, (erlang:get({CategoryPropertiesFactoryInterface, '$class'})):getInstance(CategoryPropertiesFactoryInterface)),
+        erlang:put({This, categoryHierarchyInterface}, 'CategoryHierarchy':new(This, This)),
+        (erlang:get({This, '$class'})):log(This).
 
 new(CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryPropertiesFactoryInterface, Level),
     This.
 
 '$init'(This, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
     init_fields(This),
-        put({This, categoryPropertiesInterface}, (get({CategoryPropertiesFactoryInterface, '$class'})):getInstance(CategoryPropertiesFactoryInterface)),
-        put({This, categoryHierarchyInterface}, 'CategoryHierarchy':new(This, This, Level)),
-        (get({This, '$class'})):log(This).
+        erlang:put({This, categoryPropertiesInterface}, (erlang:get({CategoryPropertiesFactoryInterface, '$class'})):getInstance(CategoryPropertiesFactoryInterface)),
+        erlang:put({This, categoryHierarchyInterface}, 'CategoryHierarchy':new(This, This, Level)),
+        (erlang:get({This, '$class'})):log(This).
 
 new(RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
     This.
 
 '$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
     init_fields(This),
-        put({This, categoryPropertiesInterface}, (get({CategoryPropertiesFactoryInterface, '$class'})):getInstance(CategoryPropertiesFactoryInterface)),
-        put({This, categoryHierarchyInterface}, 'CategoryHierarchy':new(RootCategoryInterface, ParentCategoryInterface)),
-        (get({This, '$class'})):log(This).
+        erlang:put({This, categoryPropertiesInterface}, (erlang:get({CategoryPropertiesFactoryInterface, '$class'})):getInstance(CategoryPropertiesFactoryInterface)),
+        erlang:put({This, categoryHierarchyInterface}, 'CategoryHierarchy':new(RootCategoryInterface, ParentCategoryInterface)),
+        (erlang:get({This, '$class'})):log(This).
 
 % throws Exception
 getKey(This) ->
-        (get({get({This, categoryPropertiesInterface}), '$class'})):getKey(get({This, categoryPropertiesInterface})).
+        (fun(Target_N67207) -> (erlang:get({Target_N67207, '$class'})):getKey(Target_N67207) end)(erlang:get({This, categoryPropertiesInterface})).
 
 % throws Exception
 getRootFilePath(This) ->
-        put({local, rootAbPath}, 'AbPath':new(get(allbinary_java:static_key('Category', 'NOT_ROOT')), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        CategoryInterface = (get({get({This, categoryHierarchyInterface}), '$class'})):getRoot(get({This, categoryHierarchyInterface})),
-        case (fun(Target_N67433) -> (get({Target_N67433, '$class'})):isRoot(Target_N67433) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface)) of
+        erlang:put({local, ?MODULE, 'N67302', rootAbPath}, 'AbPath':new(erlang:get(allbinary_java:static_key('Category', 'NOT_ROOT')), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+        CategoryInterface = (fun(Target_N67395) -> (erlang:get({Target_N67395, '$class'})):getRoot(Target_N67395) end)(erlang:get({This, categoryHierarchyInterface})),
+        case (fun(Target_N67433) -> (erlang:get({Target_N67433, '$class'})):isRoot(Target_N67433) end)((erlang:get({CategoryInterface, '$class'})):getProperties(CategoryInterface)) of
             true ->
-            RootCategoryPropertiesInterface = (get({CategoryInterface, '$class'})):getProperties(CategoryInterface),
-            put({local, rootAbPath}, (get({RootCategoryPropertiesInterface, '$class'})):getRootFilePath(RootCategoryPropertiesInterface));
+            RootCategoryPropertiesInterface = (erlang:get({CategoryInterface, '$class'})):getProperties(CategoryInterface),
+            erlang:put({local, ?MODULE, 'N67302', rootAbPath}, (erlang:get({RootCategoryPropertiesInterface, '$class'})):getRootFilePath(RootCategoryPropertiesInterface));
             false -> ok
         end,
-        get({local, rootAbPath}).
+        erlang:get({local, ?MODULE, 'N67302', rootAbPath}).
 
 % throws Exception
 getFilePath(This) ->
-        'AbPath':new(allbinary_java:string_concat([(fun(Target_N67626) -> (get({Target_N67626, '$class'})):toString(Target_N67626) end)((get({This, '$class'})):getRootFilePath(This)), (fun(Target_N67645) -> (get({Target_N67645, '$class'})):toString(Target_N67645) end)((fun(Target_N67652) -> (get({Target_N67652, '$class'})):getPath(Target_N67652, (get({This, '$class'})):getHierarchy(This)) end)((get({This, '$class'})):getProperties(This)))]), (fun(Target_N67687) -> (get({Target_N67687, '$class'})):getFileName(Target_N67687) end)((get({This, '$class'})):getProperties(This))).
+        'AbPath':new(allbinary_java:string_concat([(fun(Target_N67626) -> (erlang:get({Target_N67626, '$class'})):toString(Target_N67626) end)((erlang:get({This, '$class'})):getRootFilePath(This)), (fun(Target_N67645) -> (erlang:get({Target_N67645, '$class'})):toString(Target_N67645) end)((fun(Target_N67652) -> (erlang:get({Target_N67652, '$class'})):getPath(Target_N67652, (erlang:get({This, '$class'})):getHierarchy(This)) end)((erlang:get({This, '$class'})):getProperties(This)))]), (fun(Target_N67687) -> (erlang:get({Target_N67687, '$class'})):getFileName(Target_N67687) end)((erlang:get({This, '$class'})):getProperties(This))).
 
 % throws Exception
 getWebAppPath(This) ->
-        CategoryInterface = (get({get({This, categoryHierarchyInterface}), '$class'})):getRoot(get({This, categoryHierarchyInterface})),
-        (fun(Target_N67799) -> (get({Target_N67799, '$class'})):getWebAppPath(Target_N67799) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface)).
+        CategoryInterface = (fun(Target_N67761) -> (erlang:get({Target_N67761, '$class'})):getRoot(Target_N67761) end)(erlang:get({This, categoryHierarchyInterface})),
+        (fun(Target_N67799) -> (erlang:get({Target_N67799, '$class'})):getWebAppPath(Target_N67799) end)((erlang:get({CategoryInterface, '$class'})):getProperties(CategoryInterface)).
 
 % throws Exception
 getPath(This) ->
-        (get({get({This, categoryPropertiesInterface}), '$class'})):getPath(get({This, categoryPropertiesInterface}), get({This, categoryHierarchyInterface})).
+        (fun(Target_N67868) -> (erlang:get({Target_N67868, '$class'})):getPath(Target_N67868, erlang:get({This, categoryHierarchyInterface})) end)(erlang:get({This, categoryPropertiesInterface})).
 
 addChildProperty(This, CategoryPropertiesInterface) ->
-        (get({get({This, typeVector}), '$class'})):add(get({This, typeVector}), get({This, 'PROPERTIES'})),
-        (get({get({This, childCategoryVector}), '$class'})):add(get({This, childCategoryVector}), CategoryPropertiesInterface).
+        (fun(Target_N67946) -> (erlang:get({Target_N67946, '$class'})):add(Target_N67946, erlang:get({This, 'PROPERTIES'})) end)(erlang:get({This, typeVector})),
+        (fun(Target_N67983) -> (erlang:get({Target_N67983, '$class'})):add(Target_N67983, CategoryPropertiesInterface) end)(erlang:get({This, childCategoryVector})).
 
 addChild(This, CategoryInterface) ->
-        (get({This, '$class'})):removeDuplicateChild(This, CategoryInterface),
-        case (fun(Target_N68097) -> (get({Target_N68097, '$class'})):contains(Target_N68097, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        (erlang:get({This, '$class'})):removeDuplicateChild(This, CategoryInterface),
+        case (fun(Target_N68097) -> (erlang:get({Target_N68097, '$class'})):contains(Target_N68097, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "adding", This, "addChild");
+            (fun(Target_N68156) -> (erlang:get({Target_N68156, '$class'})):putF(Target_N68156, "adding", This, "addChild") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        ChildCategoryHierarchyInterface = (get({CategoryInterface, '$class'})):getHierarchy(CategoryInterface),
-        (get({ChildCategoryHierarchyInterface, '$class'})):setParent(ChildCategoryHierarchyInterface, This),
-        (get({ChildCategoryHierarchyInterface, '$class'})):setRoot(ChildCategoryHierarchyInterface, (fun(Target_N68286) -> (get({Target_N68286, '$class'})):getRoot(Target_N68286) end)((get({This, '$class'})):getHierarchy(This))),
-        (get({CategoryInterface, '$class'})):setHierarchy(CategoryInterface, ChildCategoryHierarchyInterface),
-        (get({get({This, typeVector}), '$class'})):add(get({This, typeVector}), get({This, 'CATEGORY'})),
-        (get({get({This, childCategoryVector}), '$class'})):add(get({This, childCategoryVector}), CategoryInterface).
+        ChildCategoryHierarchyInterface = (erlang:get({CategoryInterface, '$class'})):getHierarchy(CategoryInterface),
+        (erlang:get({ChildCategoryHierarchyInterface, '$class'})):setParent(ChildCategoryHierarchyInterface, This),
+        (erlang:get({ChildCategoryHierarchyInterface, '$class'})):setRoot(ChildCategoryHierarchyInterface, (fun(Target_N68286) -> (erlang:get({Target_N68286, '$class'})):getRoot(Target_N68286) end)((erlang:get({This, '$class'})):getHierarchy(This))),
+        (erlang:get({CategoryInterface, '$class'})):setHierarchy(CategoryInterface, ChildCategoryHierarchyInterface),
+        (fun(Target_N68342) -> (erlang:get({Target_N68342, '$class'})):add(Target_N68342, erlang:get({This, 'CATEGORY'})) end)(erlang:get({This, typeVector})),
+        (fun(Target_N68379) -> (erlang:get({Target_N68379, '$class'})):add(Target_N68379, CategoryInterface) end)(erlang:get({This, childCategoryVector})).
 
 getChildNodes(This) ->
-        get({This, childCategoryVector}).
+        erlang:get({This, childCategoryVector}).
 
 removeChild(This, CategoryInterface) ->
         RemovalVector = 'BasicArrayListD':new(),
-        put({local, bool_return}, false),
-        Size = (get({get({This, childCategoryVector}), '$class'})):size(get({This, childCategoryVector})),
+        erlang:put({local, ?MODULE, 'N68497', bool_return}, false),
+        Size = (fun(Target_N68596) -> (erlang:get({Target_N68596, '$class'})):size(Target_N68596) end)(erlang:get({This, childCategoryVector})),
         lists:foreach(fun(Index) ->
-            case (get({This, 'CATEGORY'}) =:= (get({get({This, typeVector}), '$class'})):get(get({This, typeVector}), Index)) of
+            case (erlang:get({This, 'CATEGORY'}) =:= (fun(Target_N68653) -> (erlang:get({Target_N68653, '$class'})):get(Target_N68653, Index) end)(erlang:get({This, typeVector}))) of
                 true ->
-                AnyType = (get({get({This, childCategoryVector}), '$class'})):get(get({This, childCategoryVector}), Index),
+                AnyType = (fun(Target_N68700) -> (erlang:get({Target_N68700, '$class'})):get(Target_N68700, Index) end)(erlang:get({This, childCategoryVector})),
                 CurrentCategoryInterface = AnyType,
-                case ((fun(Target_N68800) -> (get({Target_N68800, '$class'})):compareTo(Target_N68800, (fun(Target_N68833) -> (get({Target_N68833, '$class'})):getValue(Target_N68833) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) end)((fun(Target_N68807) -> (get({Target_N68807, '$class'})):getValue(Target_N68807) end)((get({CurrentCategoryInterface, '$class'})):getProperties(CurrentCategoryInterface))) =:= 0) of
+                case ((fun(Target_N68800) -> (erlang:get({Target_N68800, '$class'})):compareTo(Target_N68800, (fun(Target_N68833) -> (erlang:get({Target_N68833, '$class'})):getValue(Target_N68833) end)((erlang:get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) end)((fun(Target_N68807) -> (erlang:get({Target_N68807, '$class'})):getValue(Target_N68807) end)((erlang:get({CurrentCategoryInterface, '$class'})):getProperties(CurrentCategoryInterface))) =:= 0) of
                     true ->
-                    (get({RemovalVector, '$class'})):add(RemovalVector, CurrentCategoryInterface),
-                    put({local, bool_return}, true);
+                    (erlang:get({RemovalVector, '$class'})):add(RemovalVector, CurrentCategoryInterface),
+                    erlang:put({local, ?MODULE, 'N68497', bool_return}, true);
                     false -> ok
                 end;
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):removal(This, RemovalVector),
-        get({local, bool_return}).
+        (erlang:get({This, '$class'})):removal(This, RemovalVector),
+        erlang:get({local, ?MODULE, 'N68497', bool_return}).
 
 removal(This, RemovalVector) ->
-        RemovalSize = (get({RemovalVector, '$class'})):size(RemovalVector),
+        RemovalSize = (erlang:get({RemovalVector, '$class'})):size(RemovalVector),
         lists:foreach(fun(Index) ->
-            AnyType = (get({RemovalVector, '$class'})):get(RemovalVector, Index),
-            ObjectIndex = (get({get({This, childCategoryVector}), '$class'})):indexOf(get({This, childCategoryVector}), AnyType),
-            (get({get({This, typeVector}), '$class'})):remove(get({This, typeVector}), ObjectIndex),
-            (get({get({This, childCategoryVector}), '$class'})):remove(get({This, childCategoryVector}), ObjectIndex)
+            AnyType = (erlang:get({RemovalVector, '$class'})):get(RemovalVector, Index),
+            ObjectIndex = (fun(Target_N69204) -> (erlang:get({Target_N69204, '$class'})):indexOf(Target_N69204, AnyType) end)(erlang:get({This, childCategoryVector})),
+            (fun(Target_N69249) -> (erlang:get({Target_N69249, '$class'})):remove(Target_N69249, ObjectIndex) end)(erlang:get({This, typeVector})),
+            (fun(Target_N69283) -> (erlang:get({Target_N69283, '$class'})):remove(Target_N69283, ObjectIndex) end)(erlang:get({This, childCategoryVector}))
         end, lists:seq(0, RemovalSize - 1)).
 
 removeDuplicateChild(This, CategoryInterface) ->
         RemovalVector = 'BasicArrayListD':new(),
-        put({local, bool_return}, false),
-        Size = (get({get({This, childCategoryVector}), '$class'})):size(get({This, childCategoryVector})),
+        erlang:put({local, ?MODULE, 'N69421', bool_return}, false),
+        Size = (fun(Target_N69520) -> (erlang:get({Target_N69520, '$class'})):size(Target_N69520) end)(erlang:get({This, childCategoryVector})),
         try lists:foreach(fun(Index) ->
-            AnyType = (get({get({This, childCategoryVector}), '$class'})):get(get({This, childCategoryVector}), Index),
-            case (get({This, 'PROPERTIES'}) =:= (get({get({This, typeVector}), '$class'})):get(get({This, typeVector}), Index)) of
+            AnyType = (fun(Target_N69570) -> (erlang:get({Target_N69570, '$class'})):get(Target_N69570, Index) end)(erlang:get({This, childCategoryVector})),
+            case (erlang:get({This, 'PROPERTIES'}) =:= (fun(Target_N69634) -> (erlang:get({Target_N69634, '$class'})):get(Target_N69634, Index) end)(erlang:get({This, typeVector}))) of
                 true ->
-                put({local, categoryPropertiesInterface}, AnyType),
-                case ((fun(Target_N69997) -> (get({Target_N69997, '$class'})):compareTo(Target_N69997, (get({get({local, categoryPropertiesInterface}), '$class'})):getValue(get({local, categoryPropertiesInterface}))) end)((fun(Target_N70004) -> (get({Target_N70004, '$class'})):getValue(Target_N70004) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) =:= 0) of
+                erlang:put({local, ?MODULE, 'N69421', categoryPropertiesInterface}, AnyType),
+                case ((fun(Target_N69997) -> (erlang:get({Target_N69997, '$class'})):compareTo(Target_N69997, (fun(Target_N70030) -> (erlang:get({Target_N70030, '$class'})):getValue(Target_N70030) end)(erlang:get({local, ?MODULE, 'N69421', categoryPropertiesInterface}))) end)((fun(Target_N70004) -> (erlang:get({Target_N70004, '$class'})):getValue(Target_N70004) end)((erlang:get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) =:= 0) of
                     true ->
-                    (get({RemovalVector, '$class'})):add(RemovalVector, get({local, categoryPropertiesInterface})),
-                    put({local, bool_return}, true),
+                    (erlang:get({RemovalVector, '$class'})):add(RemovalVector, erlang:get({local, ?MODULE, 'N69421', categoryPropertiesInterface})),
+                    erlang:put({local, ?MODULE, 'N69421', bool_return}, true),
                     throw('$break');
                     false -> ok
                 end;
                 false ->
-                case (get({This, 'CATEGORY'}) =:= (get({get({This, typeVector}), '$class'})):get(get({This, typeVector}), Index)) of
+                case (erlang:get({This, 'CATEGORY'}) =:= (fun(Target_N69683) -> (erlang:get({Target_N69683, '$class'})):get(Target_N69683, Index) end)(erlang:get({This, typeVector}))) of
                 true ->
                 ExistingCategoryInterface = AnyType,
-                put({local, categoryPropertiesInterface}, (get({ExistingCategoryInterface, '$class'})):getProperties(ExistingCategoryInterface)),
-                case ((fun(Target_N69816) -> (get({Target_N69816, '$class'})):compareTo(Target_N69816, (get({get({local, categoryPropertiesInterface}), '$class'})):getValue(get({local, categoryPropertiesInterface}))) end)((fun(Target_N69823) -> (get({Target_N69823, '$class'})):getValue(Target_N69823) end)((get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) =:= 0) of
+                erlang:put({local, ?MODULE, 'N69421', categoryPropertiesInterface}, (erlang:get({ExistingCategoryInterface, '$class'})):getProperties(ExistingCategoryInterface)),
+                case ((fun(Target_N69816) -> (erlang:get({Target_N69816, '$class'})):compareTo(Target_N69816, (fun(Target_N69849) -> (erlang:get({Target_N69849, '$class'})):getValue(Target_N69849) end)(erlang:get({local, ?MODULE, 'N69421', categoryPropertiesInterface}))) end)((fun(Target_N69823) -> (erlang:get({Target_N69823, '$class'})):getValue(Target_N69823) end)((erlang:get({CategoryInterface, '$class'})):getProperties(CategoryInterface))) =:= 0) of
                     true ->
-                    (get({RemovalVector, '$class'})):add(RemovalVector, ExistingCategoryInterface),
-                    put({local, bool_return}, true),
+                    (erlang:get({RemovalVector, '$class'})):add(RemovalVector, ExistingCategoryInterface),
+                    erlang:put({local, ?MODULE, 'N69421', bool_return}, true),
                     throw('$break');
                     false -> ok
                 end;
@@ -209,18 +209,18 @@ removeDuplicateChild(This, CategoryInterface) ->
             end
             end
         end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
-        (get({This, '$class'})):removal(This, RemovalVector),
-        get({local, bool_return}).
+        (erlang:get({This, '$class'})):removal(This, RemovalVector),
+        erlang:get({local, ?MODULE, 'N69421', bool_return}).
 
 % throws Exception
 isLeaf(This) ->
         try
-        case (get({This, childCategoryVector}) =:= undefined) of
+        case (erlang:get({This, childCategoryVector}) =:= undefined) of
             true ->
             erlang:error({'Exception', "Category Error"});
             false -> ok
         end,
-        case ((get({get({This, childCategoryVector}), '$class'})):size(get({This, childCategoryVector})) =:= 0) of
+        case ((fun(Target_N70333) -> (erlang:get({Target_N70333, '$class'})):size(Target_N70333) end)(erlang:get({This, childCategoryVector})) =:= 0) of
             true ->
             throw({'$return', true});
             false ->
@@ -229,41 +229,41 @@ isLeaf(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getProperties(This) ->
-        get({This, categoryPropertiesInterface}).
+        erlang:get({This, categoryPropertiesInterface}).
 
 setProperties(This, CategoryPropertiesInterface) ->
-        put({This, categoryPropertiesInterface}, CategoryPropertiesInterface).
+        erlang:put({This, categoryPropertiesInterface}, CategoryPropertiesInterface).
 
 getHierarchy(This) ->
-        get({This, categoryHierarchyInterface}).
+        erlang:get({This, categoryHierarchyInterface}).
 
 setHierarchy(This, CategoryHierarchyInterface) ->
-        put({This, categoryHierarchyInterface}, CategoryHierarchyInterface).
+        erlang:put({This, categoryHierarchyInterface}, CategoryHierarchyInterface).
 
 % throws Exception
 isValid(This) ->
         try
-        case (not (fun(Target_N70668) -> (get({Target_N70668, '$class'})):booleanValue(Target_N70668) end)((get({get({This, categoryPropertiesInterface}), '$class'})):isValid(get({This, categoryPropertiesInterface})))) of
+        case (not (fun(Target_N70668) -> (erlang:get({Target_N70668, '$class'})):booleanValue(Target_N70668) end)((fun(Target_N70675) -> (erlang:get({Target_N70675, '$class'})):isValid(Target_N70675) end)(erlang:get({This, categoryPropertiesInterface})))) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        Size = (get({get({This, childCategoryVector}), '$class'})):size(get({This, childCategoryVector})),
+        Size = (fun(Target_N70742) -> (erlang:get({Target_N70742, '$class'})):size(Target_N70742) end)(erlang:get({This, childCategoryVector})),
         lists:foreach(fun(Index) ->
-            AnyType = (get({get({This, childCategoryVector}), '$class'})):get(get({This, childCategoryVector}), Index),
-            case (get({This, 'PROPERTIES'}) =:= (get({get({This, typeVector}), '$class'})):get(get({This, typeVector}), Index)) of
+            AnyType = (fun(Target_N70792) -> (erlang:get({Target_N70792, '$class'})):get(Target_N70792, Index) end)(erlang:get({This, childCategoryVector})),
+            case (erlang:get({This, 'PROPERTIES'}) =:= (fun(Target_N70856) -> (erlang:get({Target_N70856, '$class'})):get(Target_N70856, Index) end)(erlang:get({This, typeVector}))) of
                 true ->
                 CategoryPropertiesInterface = AnyType,
-                case (not (fun(Target_N71110) -> (get({Target_N71110, '$class'})):booleanValue(Target_N71110) end)((get({CategoryPropertiesInterface, '$class'})):isValid(CategoryPropertiesInterface))) of
+                case (not (fun(Target_N71110) -> (erlang:get({Target_N71110, '$class'})):booleanValue(Target_N71110) end)((erlang:get({CategoryPropertiesInterface, '$class'})):isValid(CategoryPropertiesInterface))) of
                     true ->
                     throw({'$return', false});
                     false -> ok
                 end;
                 false ->
-                case (get({This, 'CATEGORY'}) =:= (get({get({This, typeVector}), '$class'})):get(get({This, typeVector}), Index)) of
+                case (erlang:get({This, 'CATEGORY'}) =:= (fun(Target_N70905) -> (erlang:get({Target_N70905, '$class'})):get(Target_N70905, Index) end)(erlang:get({This, typeVector}))) of
                 true ->
                 CategoryInterface = AnyType,
-                case (not (fun(Target_N70995) -> (get({Target_N70995, '$class'})):booleanValue(Target_N70995) end)((get({CategoryInterface, '$class'})):isValid(CategoryInterface))) of
+                case (not (fun(Target_N70995) -> (erlang:get({Target_N70995, '$class'})):booleanValue(Target_N70995) end)((erlang:get({CategoryInterface, '$class'})):isValid(CategoryInterface))) of
                     true ->
                     throw({'$return', false});
                     false -> ok
@@ -289,27 +289,27 @@ validationInfo(This) ->
 
 % throws Exception
 toHashMap(This) ->
-        CategoryHashMap = (get({get({This, categoryPropertiesInterface}), '$class'})):toHashMap(get({This, categoryPropertiesInterface})),
+        CategoryHashMap = (fun(Target_N71472) -> (erlang:get({Target_N71472, '$class'})):toHashMap(Target_N71472) end)(erlang:get({This, categoryPropertiesInterface})),
         CategoryHashMap.
 
 % throws Exception
 toVector(This) ->
-        CategoryVector = (get({get({This, categoryPropertiesInterface}), '$class'})):toVector(get({This, categoryPropertiesInterface})),
-        (get({CategoryVector, '$class'})):add(CategoryVector, get({This, childCategoryVector})),
+        CategoryVector = (fun(Target_N71571) -> (erlang:get({Target_N71571, '$class'})):toVector(Target_N71571) end)(erlang:get({This, categoryPropertiesInterface})),
+        (erlang:get({CategoryVector, '$class'})):add(CategoryVector, erlang:get({This, childCategoryVector})),
         CategoryVector.
 
 % throws Exception
 log(This) ->
-        case (fun(Target_N71696) -> (get({Target_N71696, '$class'})):contains(Target_N71696, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N71696) -> (erlang:get({Target_N71696, '$class'})):contains(Target_N71696, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Category Name: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, categoryPropertiesInterface}), '$class'})):getValue(get({This, categoryPropertiesInterface}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "\nPath = "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71907) -> (get({Target_N71907, '$class'})):toString(Target_N71907) end)((get({This, '$class'})):getPath(This))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "\nFile Path: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71976) -> (get({Target_N71976, '$class'})):toString(Target_N71976) end)((get({This, '$class'})):getFilePath(This))),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "log()");
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Category Name: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71838) -> (erlang:get({Target_N71838, '$class'})):getValue(Target_N71838) end)(erlang:get({This, categoryPropertiesInterface}))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\nPath = "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71907) -> (erlang:get({Target_N71907, '$class'})):toString(Target_N71907) end)((erlang:get({This, '$class'})):getPath(This))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\nFile Path: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71976) -> (erlang:get({Target_N71976, '$class'})):toString(Target_N71976) end)((erlang:get({This, '$class'})):getFilePath(This))),
+            (fun(Target_N72001) -> (erlang:get({Target_N72001, '$class'})):putF(Target_N72001, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "log()") end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 

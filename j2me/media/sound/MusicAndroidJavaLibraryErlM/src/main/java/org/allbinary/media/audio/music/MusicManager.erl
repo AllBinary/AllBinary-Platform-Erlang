@@ -23,22 +23,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, 'PLAY'}, "Play "),
-    put({This, 'FOR'}, " for: "),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, musicStrings}, 'MusicStrings':getInstance()),
-    put({This, commonStateStrings}, 'CommonStateStrings':getInstance()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
-    put({This, resourceUtil}, 'ResourceUtil':getInstance()),
-    put({This, androidServicesUtil}, 'AndroidServicesUtil':getInstance()),
-    put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(0)),
-    put({This, timeDelayHelper2}, 'TimeDelayHelper':new(1200)),
+    erlang:put({This, 'PLAY'}, "Play "),
+    erlang:put({This, 'FOR'}, " for: "),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, musicStrings}, 'MusicStrings':getInstance()),
+    erlang:put({This, commonStateStrings}, 'CommonStateStrings':getInstance()),
+    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, resourceUtil}, 'ResourceUtil':getInstance()),
+    erlang:put({This, androidServicesUtil}, 'AndroidServicesUtil':getInstance()),
+    erlang:put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
+    erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(0)),
+    erlang:put({This, timeDelayHelper2}, 'TimeDelayHelper':new(1200)),
     allbinary_java:init_field(This, songList, undefined),
-    put({This, currentSongSound}, 'NoSound':getInstance()),
-    put({This, nextSongSound}, 'NoSound':getInstance()),
-    put({This, leftVolume}, 100),
-    put({This, rightVolume}, 100),
+    erlang:put({This, currentSongSound}, 'NoSound':getInstance()),
+    erlang:put({This, nextSongSound}, 'NoSound':getInstance()),
+    erlang:put({This, leftVolume}, 100),
+    erlang:put({This, rightVolume}, 100),
     allbinary_java:init_field(This, musicServiceClass, undefined),
     allbinary_java:init_field(This, currentIntent, undefined),
     ok.
@@ -47,110 +47,110 @@ init_fields(This) ->
 new(MusicServiceClass, SongList) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MusicServiceClass, SongList),
     This.
 
 '$init'(This, MusicServiceClass, SongList) ->
     init_fields(This),
-        'PreLogUtil':put((get({get({This, commonStateStrings}), 'CONTEXT'}) + (get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil}))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, musicServiceClass}, MusicServiceClass),
-        put({This, currentIntent}, 'Intent':new((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil})), MusicServiceClass)),
-        put({This, songList}, SongList).
+        'PreLogUtil':put((erlang:get({erlang:get({This, commonStateStrings}), 'CONTEXT'}) + (fun(Target_N66878) -> (erlang:get({Target_N66878, '$class'})):getContext(Target_N66878) end)(erlang:get({This, resourceUtil}))), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})),
+        erlang:put({This, musicServiceClass}, MusicServiceClass),
+        erlang:put({This, currentIntent}, 'Intent':new((fun(Target_N66982) -> (erlang:get({Target_N66982, '$class'})):getContext(Target_N66982) end)(erlang:get({This, resourceUtil})), MusicServiceClass)),
+        erlang:put({This, songList}, SongList).
 
 nextSong(This, NextSongSound, LeftVolume, RightVolume) when is_integer(LeftVolume), is_integer(RightVolume) ->
-        put({local, nextSongSound}, NextSongSound),
-        case (get({local, nextSongSound}) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N67106', nextSongSound}, NextSongSound),
+        case (erlang:get({local, ?MODULE, 'N67106', nextSongSound}) =:= undefined) of
             true ->
-            put({local, nextSongSound}, 'NoSound':getInstance());
+            erlang:put({local, ?MODULE, 'N67106', nextSongSound}, 'NoSound':getInstance());
             false -> ok
         end,
-        put({This, nextSongSound}, get({local, nextSongSound})),
-        put({This, leftVolume}, LeftVolume),
-        put({This, rightVolume}, RightVolume),
-        (get({This, '$class'})):reset(This).
+        erlang:put({This, nextSongSound}, erlang:get({local, ?MODULE, 'N67106', nextSongSound})),
+        erlang:put({This, leftVolume}, LeftVolume),
+        erlang:put({This, rightVolume}, RightVolume),
+        (erlang:get({This, '$class'})):reset(This).
 
 reset(This) ->
-        put({get({This, timeDelayHelper}), delay}, 0).
+        erlang:put({erlang:get({This, timeDelayHelper}), delay}, 0).
 
 process(This) ->
         try
-        case ((get({get({This, songList}), '$class'})):size(get({This, songList})) =:= 0) of
+        case ((fun(Target_N67426) -> (erlang:get({Target_N67426, '$class'})):size(Target_N67426) end)(erlang:get({This, songList})) =:= 0) of
             true ->
             throw({'$return', ok});
             false -> ok
         end,
-        case (get({get({This, timeDelayHelper}), '$class'})):isTime(get({This, timeDelayHelper}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
+        case (fun(Target_N67464) -> (erlang:get({Target_N67464, '$class'})):isTime(Target_N67464, erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime})) end)(erlang:get({This, timeDelayHelper})) of
             true ->
-            (get({This, '$class'})):startNewSong(This),
+            (erlang:get({This, '$class'})):startNewSong(This),
             throw({'$return', ok});
             false -> ok
         end,
-        case (get({get({This, timeDelayHelper2}), '$class'})):isTime(get({This, timeDelayHelper2}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
+        case (fun(Target_N67534) -> (erlang:get({Target_N67534, '$class'})):isTime(Target_N67534, erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime})) end)(erlang:get({This, timeDelayHelper2})) of
             true ->
-            case (get({get({This, androidServicesUtil}), '$class'})):isServiceRunning(get({This, androidServicesUtil}), 'Class':getName(get({This, musicServiceClass}))) of
+            case (fun(Target_N67583) -> (erlang:get({Target_N67583, '$class'})):isServiceRunning(Target_N67583, 'Class':getName(erlang:get({This, musicServiceClass}))) end)(erlang:get({This, androidServicesUtil})) of
                 true ->
                 ok;
                 false ->
-                (get({This, '$class'})):startNewSong(This)
+                (erlang:get({This, '$class'})):startNewSong(This)
             end;
             false -> ok
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 show(This) ->
-        put({local, index}, (get({get({This, songList}), '$class'})):size(get({This, songList}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            Sound = (get({get({This, songList}), '$class'})):get(get({This, songList}), get({local, index})),
-            Duration = trunc((get({Sound, '$class'})):getDuration(Sound)),
-            'PreLogUtil':put((fun(Target_N67836) -> (get({Target_N67836, '$class'})):toString(Target_N67836) end)((fun(Target_N67843) -> (get({Target_N67843, '$class'})):appendlong(Target_N67843, Duration) end)((fun(Target_N67850) -> (get({Target_N67850, '$class'})):append(Target_N67850, get({This, 'FOR'})) end)((fun(Target_N67857) -> (get({Target_N67857, '$class'})):append(Target_N67857, (get({Sound, '$class'})):getResource(Sound)) end)((fun(Target_N67864) -> (get({Target_N67864, '$class'})):append(Target_N67864, get({This, 'PLAY'})) end)('StringMaker':new()))))), This, get({get({This, commonStrings}), 'PROCESS'})),
+        erlang:put({local, ?MODULE, 'N67670', index}, (fun(Target_N68005) -> (erlang:get({Target_N68005, '$class'})):size(Target_N68005) end)(erlang:get({This, songList}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N67670', index}, erlang:get({local, ?MODULE, 'N67670', index}) - 1), erlang:get({local, ?MODULE, 'N67670', index}) end >= 0) of true ->
+            Sound = (fun(Target_N67707) -> (erlang:get({Target_N67707, '$class'})):get(Target_N67707, erlang:get({local, ?MODULE, 'N67670', index})) end)(erlang:get({This, songList})),
+            Duration = trunc((erlang:get({Sound, '$class'})):getDuration(Sound)),
+            'PreLogUtil':put((fun(Target_N67836) -> (erlang:get({Target_N67836, '$class'})):toString(Target_N67836) end)((fun(Target_N67843) -> (erlang:get({Target_N67843, '$class'})):appendlong(Target_N67843, Duration) end)((fun(Target_N67850) -> (erlang:get({Target_N67850, '$class'})):append(Target_N67850, erlang:get({This, 'FOR'})) end)((fun(Target_N67857) -> (erlang:get({Target_N67857, '$class'})):append(Target_N67857, (erlang:get({Sound, '$class'})):getResource(Sound)) end)((fun(Target_N67864) -> (erlang:get({Target_N67864, '$class'})):append(Target_N67864, erlang:get({This, 'PLAY'})) end)('StringMaker':new()))))), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'})),
             Loop();
         false -> ok end end)().
 
 startNewSong(This) ->
         try
-            (fun(Target_N68073) -> (get({Target_N68073, '$class'})):stopService(Target_N68073, get({This, currentIntent})) end)((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil}))),
-            case (get({This, nextSongSound}) =:= 'NoSound':getInstance()) of
+            (fun(Target_N68073) -> (erlang:get({Target_N68073, '$class'})):stopService(Target_N68073, erlang:get({This, currentIntent})) end)((fun(Target_N68080) -> (erlang:get({Target_N68080, '$class'})):getContext(Target_N68080) end)(erlang:get({This, resourceUtil}))),
+            case (erlang:get({This, nextSongSound}) =:= 'NoSound':getInstance()) of
                 true ->
-                put({This, currentSongSound}, (get({get({This, basicArrayListUtil}), '$class'})):getRandom(get({This, basicArrayListUtil}), get({This, songList})));
+                erlang:put({This, currentSongSound}, (fun(Target_N68254) -> (erlang:get({Target_N68254, '$class'})):getRandom(Target_N68254, erlang:get({This, songList})) end)(erlang:get({This, basicArrayListUtil})));
                 false ->
-                put({This, currentSongSound}, get({This, nextSongSound})),
-                put({This, nextSongSound}, 'NoSound':getInstance())
+                erlang:put({This, currentSongSound}, erlang:get({This, nextSongSound})),
+                erlang:put({This, nextSongSound}, 'NoSound':getInstance())
             end,
-            Duration = trunc((get({get({This, currentSongSound}), '$class'})):getDuration(get({This, currentSongSound}))),
-            'PreLogUtil':put((fun(Target_N68378) -> (get({Target_N68378, '$class'})):toString(Target_N68378) end)((fun(Target_N68385) -> (get({Target_N68385, '$class'})):appendlong(Target_N68385, Duration) end)((fun(Target_N68392) -> (get({Target_N68392, '$class'})):append(Target_N68392, get({This, 'FOR'})) end)((fun(Target_N68399) -> (get({Target_N68399, '$class'})):append(Target_N68399, (get({get({This, currentSongSound}), '$class'})):getResource(get({This, currentSongSound}))) end)((fun(Target_N68406) -> (get({Target_N68406, '$class'})):append(Target_N68406, get({This, 'PLAY'})) end)('StringMaker':new()))))), This, get({get({This, commonStrings}), 'PROCESS'})),
-            put({get({This, timeDelayHelper}), delay}, Duration),
-            (get({get({This, currentIntent}), '$class'})):putExtra(get({This, currentIntent}), get({get({This, musicStrings}), 'SONG_EXTRA'}), (fun(Target_N68606) -> (get({Target_N68606, '$class'})):intValue(Target_N68606) end)((get({get({This, resourceUtil}), '$class'})):getResourceId(get({This, resourceUtil}), (get({get({This, currentSongSound}), '$class'})):getResource(get({This, currentSongSound}))))),
-            (get({get({This, currentIntent}), '$class'})):putExtra(get({This, currentIntent}), get({get({This, musicStrings}), 'LEFT_VOLUME'}), get({This, leftVolume})),
-            (get({get({This, currentIntent}), '$class'})):putExtra(get({This, currentIntent}), get({get({This, musicStrings}), 'RIGHT_VOLUME'}), get({This, rightVolume})),
-            (fun(Target_N68773) -> (get({Target_N68773, '$class'})):startService(Target_N68773, get({This, currentIntent})) end)((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil})))
+            Duration = trunc((fun(Target_N68322) -> (erlang:get({Target_N68322, '$class'})):getDuration(Target_N68322) end)(erlang:get({This, currentSongSound}))),
+            'PreLogUtil':put((fun(Target_N68378) -> (erlang:get({Target_N68378, '$class'})):toString(Target_N68378) end)((fun(Target_N68385) -> (erlang:get({Target_N68385, '$class'})):appendlong(Target_N68385, Duration) end)((fun(Target_N68392) -> (erlang:get({Target_N68392, '$class'})):append(Target_N68392, erlang:get({This, 'FOR'})) end)((fun(Target_N68399) -> (erlang:get({Target_N68399, '$class'})):append(Target_N68399, (fun(Target_N68442) -> (erlang:get({Target_N68442, '$class'})):getResource(Target_N68442) end)(erlang:get({This, currentSongSound}))) end)((fun(Target_N68406) -> (erlang:get({Target_N68406, '$class'})):append(Target_N68406, erlang:get({This, 'PLAY'})) end)('StringMaker':new()))))), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'})),
+            erlang:put({erlang:get({This, timeDelayHelper}), delay}, Duration),
+            (fun(Target_N68567) -> (erlang:get({Target_N68567, '$class'})):putExtra(Target_N68567, erlang:get({erlang:get({This, musicStrings}), 'SONG_EXTRA'}), (fun(Target_N68606) -> (erlang:get({Target_N68606, '$class'})):intValue(Target_N68606) end)((fun(Target_N68613) -> (erlang:get({Target_N68613, '$class'})):getResourceId(Target_N68613, (fun(Target_N68633) -> (erlang:get({Target_N68633, '$class'})):getResource(Target_N68633) end)(erlang:get({This, currentSongSound}))) end)(erlang:get({This, resourceUtil})))) end)(erlang:get({This, currentIntent})),
+            (fun(Target_N68661) -> (erlang:get({Target_N68661, '$class'})):putExtra(Target_N68661, erlang:get({erlang:get({This, musicStrings}), 'LEFT_VOLUME'}), erlang:get({This, leftVolume})) end)(erlang:get({This, currentIntent})),
+            (fun(Target_N68717) -> (erlang:get({Target_N68717, '$class'})):putExtra(Target_N68717, erlang:get({erlang:get({This, musicStrings}), 'RIGHT_VOLUME'}), erlang:get({This, rightVolume})) end)(erlang:get({This, currentIntent})),
+            (fun(Target_N68773) -> (erlang:get({Target_N68773, '$class'})):startService(Target_N68773, erlang:get({This, currentIntent})) end)((fun(Target_N68780) -> (erlang:get({Target_N68780, '$class'})):getContext(Target_N68780) end)(erlang:get({This, resourceUtil})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, resource}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            case (get({This, currentSongSound}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N68054', resource}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            case (erlang:get({This, currentSongSound}) =/= undefined) of
                 true ->
-                put({local, resource}, (get({get({This, currentSongSound}), '$class'})):getResource(get({This, currentSongSound})));
+                erlang:put({local, ?MODULE, 'N68054', resource}, (fun(Target_N68924) -> (erlang:get({Target_N68924, '$class'})):getResource(Target_N68924) end)(erlang:get({This, currentSongSound})));
                 false -> ok
             end,
-            'PreLogUtil':putOE(allbinary_java:string_concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), get({local, resource})]), This, get({get({This, commonStrings}), 'PROCESS'}), E)
+            'PreLogUtil':putOE(allbinary_java:string_concat([erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'}), erlang:get({local, ?MODULE, 'N68054', resource})]), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E)
         end.
 
 % throws Exception
 stop(This) ->
-        (fun(Target_N69083) -> (get({Target_N69083, '$class'})):stopService(Target_N69083, get({This, currentIntent})) end)((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil}))).
+        (fun(Target_N69083) -> (erlang:get({Target_N69083, '$class'})):stopService(Target_N69083, erlang:get({This, currentIntent})) end)((fun(Target_N69090) -> (erlang:get({Target_N69090, '$class'})):getContext(Target_N69090) end)(erlang:get({This, resourceUtil}))).
 
 pause(Activity, MusicServiceClass) ->
         CommonStateStrings = 'CommonStateStrings':getInstance(),
         MusicPauseIntent = 'Intent':new(Activity, MusicServiceClass),
-        (get({MusicPauseIntent, '$class'})):putExtra(MusicPauseIntent, get({CommonStateStrings, 'ON_START_COMMAND'}), 1),
-        (get({Activity, '$class'})):startService(Activity, MusicPauseIntent).
+        (erlang:get({MusicPauseIntent, '$class'})):putExtra(MusicPauseIntent, erlang:get({CommonStateStrings, 'ON_START_COMMAND'}), 1),
+        (erlang:get({Activity, '$class'})):startService(Activity, MusicPauseIntent).
 
 resume(Activity, MusicServiceClass) ->
-        case (fun(Target_N69442) -> (get({Target_N69442, '$class'})):isServiceRunning(Target_N69442, 'Class':getName(MusicServiceClass)) end)('AndroidServicesUtil':getInstance()) of
+        case (fun(Target_N69442) -> (erlang:get({Target_N69442, '$class'})):isServiceRunning(Target_N69442, 'Class':getName(MusicServiceClass)) end)('AndroidServicesUtil':getInstance()) of
             true ->
             CommonStateStrings = 'CommonStateStrings':getInstance(),
             MusicResumeIntent = 'Intent':new(Activity, MusicServiceClass),
-            (get({MusicResumeIntent, '$class'})):putExtra(MusicResumeIntent, get({CommonStateStrings, 'ON_START_COMMAND'}), 2),
-            (get({Activity, '$class'})):startService(Activity, MusicResumeIntent);
+            (erlang:get({MusicResumeIntent, '$class'})):putExtra(MusicResumeIntent, erlang:get({CommonStateStrings, 'ON_START_COMMAND'}), 2),
+            (erlang:get({Activity, '$class'})):startService(Activity, MusicResumeIntent);
             false -> ok
         end.
 

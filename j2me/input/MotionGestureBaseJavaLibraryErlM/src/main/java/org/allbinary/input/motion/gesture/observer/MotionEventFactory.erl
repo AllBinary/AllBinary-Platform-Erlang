@@ -26,7 +26,7 @@
 -allbinary_implements(['AllBinaryEventObjectFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, index}, 0),
+    erlang:put({?MODULE, index}, 0),
     ok.
 
 init_fields(This) ->
@@ -38,25 +38,25 @@ init_fields(This) ->
 new(Source, Id) when is_integer(Id) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Source, Id),
     This.
 
 '$init'(This, Source, Id) when is_integer(Id) ->
     init_fields(This),
-        put({This, source}, Source),
-        put({This, id}, Id),
-        put(allbinary_java:static_key('MotionEventFactory', index), (fun(Target_N65993) -> (get({Target_N65993, '$class'})):getId(Target_N65993) end)(get({'TouchMotionGestureFactory':getInstance(), 'LAST_MOTION'}))).
+        erlang:put({This, source}, Source),
+        erlang:put({This, id}, Id),
+        erlang:put(allbinary_java:static_key('MotionEventFactory', index), (fun(Target_N65993) -> (erlang:get({Target_N65993, '$class'})):getId(Target_N65993) end)(erlang:get({'TouchMotionGestureFactory':getInstance(), 'LAST_MOTION'}))).
 
 getInstance(This) ->
         try
         InputFactory = 'InputFactory':getInstance(),
-        Input = (get({InputFactory, '$class'})):getInstanceById(InputFactory, allbinary_java:first(get(allbinary_java:static_key('MotionEventFactory', index)), put(allbinary_java:static_key('MotionEventFactory', index), get(allbinary_java:static_key('MotionEventFactory', index)) + 1))),
-        case (Input =:= get({InputFactory, 'NO_INPUT'})) of
+        Input = (erlang:get({InputFactory, '$class'})):getInstanceById(InputFactory, allbinary_java:first(erlang:get(allbinary_java:static_key('MotionEventFactory', index)), erlang:put(allbinary_java:static_key('MotionEventFactory', index), erlang:get(allbinary_java:static_key('MotionEventFactory', index)) + 1))),
+        case (Input =:= erlang:get({InputFactory, 'NO_INPUT'})) of
             true ->
-            throw({'$return', 'MotionGestureEvent':new(get({This, source}), get({This, id}), get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'}))});
+            throw({'$return', 'MotionGestureEvent':new(erlang:get({This, source}), erlang:get({This, id}), erlang:get({'TouchMotionGestureFactory':getInstance(), 'NO_MOTION'}))});
             false ->
-            throw({'$return', 'MotionGestureEvent':new(get({This, source}), get({This, id}), Input)})
+            throw({'$return', 'MotionGestureEvent':new(erlang:get({This, source}), erlang:get({This, id}), Input)})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -23,7 +23,7 @@
     apply('BaseMenuBehavior', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'InGameMenuBehavior':new()),
+    erlang:put({?MODULE, instanceC}, 'InGameMenuBehavior':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,27 +42,27 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('InGameMenuBehavior', instanceC)).
+        erlang:get(allbinary_java:static_key('InGameMenuBehavior', instanceC)).
 
 % throws Exception
 onDisplayChangeEvent(This, AllBinaryGameCanvas, DisplayChangeEvent) ->
-        (get({AllBinaryGameCanvas, '$class'})):updateMenuFromEvent(AllBinaryGameCanvas, DisplayChangeEvent).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):updateMenuFromEvent(AllBinaryGameCanvas, DisplayChangeEvent).
 
 initSpecialPaint(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):setNonBotPaintableP(AllBinaryGameCanvas, 'GameCanvasNonBotPaintable':new(AllBinaryGameCanvas)).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):setNonBotPaintableP(AllBinaryGameCanvas, 'GameCanvasNonBotPaintable':new(AllBinaryGameCanvas)).
 
 % throws Exception
 initMenu(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):initMenu2(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):initMenu2(AllBinaryGameCanvas).
 
 % throws Exception
 updateMenu(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):initMenu2(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):initMenu2(AllBinaryGameCanvas).
 
 % throws Exception
 popupMenu(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):popupMenu2(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):popupMenu2(AllBinaryGameCanvas).
 
 closeMenu(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):closeMenu2(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):closeMenu2(AllBinaryGameCanvas).
 

@@ -25,7 +25,7 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, resourceLoadingLevel}, get({'ResourceLoadingLevelFactory':getInstance(), 'LEVEL'})),
+    erlang:put({This, resourceLoadingLevel}, erlang:get({'ResourceLoadingLevelFactory':getInstance(), 'LEVEL'})),
     allbinary_java:init_field(This, level, 0),
     ok.
 
@@ -33,7 +33,7 @@ init_fields(This) ->
 new(AnyType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
     This.
 
@@ -42,18 +42,18 @@ new(AnyType) ->
         init_fields(This).
 
 setLevel(This, Level) when is_integer(Level) ->
-        put({This, level}, Level),
-        put({This, resourceLoadingLevel}, get({'ResourceLoadingLevelFactory':getInstance(), 'LEVEL'}));
+        erlang:put({This, level}, Level),
+        erlang:put({This, resourceLoadingLevel}, erlang:get({'ResourceLoadingLevelFactory':getInstance(), 'LEVEL'}));
 setLevel(This, Argument1) ->
     'AllBinaryEventObject':setLevel(This, Argument1).
 
 getLevel(This) ->
-        get({This, level}).
+        erlang:get({This, level}).
 
 setResourceLoadingLevel(This, ResourceLoadingLevel) ->
-        put({This, resourceLoadingLevel}, ResourceLoadingLevel),
-        put({This, level}, (get({get({This, resourceLoadingLevel}), '$class'})):getLevel(get({This, resourceLoadingLevel}))).
+        erlang:put({This, resourceLoadingLevel}, ResourceLoadingLevel),
+        erlang:put({This, level}, (fun(Target_N66040) -> (erlang:get({Target_N66040, '$class'})):getLevel(Target_N66040) end)(erlang:get({This, resourceLoadingLevel}))).
 
 getResourceLoadingLevel(This) ->
-        get({This, resourceLoadingLevel}).
+        erlang:get({This, resourceLoadingLevel}).
 

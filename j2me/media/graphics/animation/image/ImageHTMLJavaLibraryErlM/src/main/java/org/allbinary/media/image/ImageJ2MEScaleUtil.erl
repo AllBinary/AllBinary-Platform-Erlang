@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageJ2MEScaleUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageJ2MEScaleUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -27,12 +27,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageJ2MEScaleUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageJ2MEScaleUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,13 +42,13 @@ new() ->
 
 % throws Exception
 scaleArray(This, Images, Width, Height) when (is_tuple(Images) orelse Images =:= undefined), is_integer(Width), is_integer(Height) ->
-        ScaledImages = array:new(array:size(Images), {default, undefined}),
-        put({local, index}, array:size(Images)),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            array:set(get({local, index}), (get({This, '$class'})):scale(This, array:get(get({local, index}), Images), Width, Height), ScaledImages),
+        erlang:put({local, ?MODULE, 'N65738', scaledImages}, array:new(array:size(Images), {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65738', index}, array:size(Images)),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N65738', index}, erlang:get({local, ?MODULE, 'N65738', index}) - 1), erlang:get({local, ?MODULE, 'N65738', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N65738', scaledImages}, array:set(erlang:get({local, ?MODULE, 'N65738', index}), (erlang:get({This, '$class'})):scale(This, array:get(erlang:get({local, ?MODULE, 'N65738', index}), Images), Width, Height), erlang:get({local, ?MODULE, 'N65738', scaledImages}))),
             Loop();
         false -> ok end end)(),
-        ScaledImages.
+        erlang:get({local, ?MODULE, 'N65738', scaledImages}).
 
 % throws Exception
 scale(This, Image, Width, Height) when is_integer(Width), is_integer(Height) ->

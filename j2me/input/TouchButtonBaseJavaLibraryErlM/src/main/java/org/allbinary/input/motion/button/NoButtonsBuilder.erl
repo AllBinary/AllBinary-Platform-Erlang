@@ -25,13 +25,13 @@
     apply('BaseTouchInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,12 +43,12 @@ new() ->
 getList(This) ->
         try
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            List = (fun(Target_N65835) -> (get({Target_N65835, '$class'})):getImmutableInstance(Target_N65835) end)('BasicArrayListUtil':getInstance()),
+            (fun(Target_N65753) -> (erlang:get({Target_N65753, '$class'})):putF(Target_N65753, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+            List = (fun(Target_N65835) -> (erlang:get({Target_N65835, '$class'})):getImmutableInstance(Target_N65835) end)('BasicArrayListUtil':getInstance()),
             throw({'$return', List})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'GET_LIST'}), E),
-            throw({'$return', (fun(Target_N65977) -> (get({Target_N65977, '$class'})):getImmutableInstance(Target_N65977) end)('BasicArrayListUtil':getInstance())})
+            (fun(Target_N65902) -> (erlang:get({Target_N65902, '$class'})):put(Target_N65902, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'GET_LIST'}), E) end)(erlang:get({This, logUtil})),
+            throw({'$return', (fun(Target_N65977) -> (erlang:get({Target_N65977, '$class'})):getImmutableInstance(Target_N65977) end)('BasicArrayListUtil':getInstance())})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

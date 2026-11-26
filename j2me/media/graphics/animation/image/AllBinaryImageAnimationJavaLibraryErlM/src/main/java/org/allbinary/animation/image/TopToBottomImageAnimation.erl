@@ -28,56 +28,56 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, currentHeight, 0),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(Image, SequenceArray, AnimationBehavior) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, SequenceArray, AnimationBehavior),
     This.
 
 '$init'(This, Image, SequenceArray, AnimationBehavior) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined) ->
         'ImageSegmentAnimation':'$init'(This, Image, SequenceArray, AnimationBehavior),
         init_fields(This),
-        put({This, currentHeight}, 0),
-        case (array:get(0, (get({This, '$class'})):getSequence(This)) =:= (-1)) of
+        erlang:put({This, currentHeight}, 0),
+        case (array:get(0, (erlang:get({This, '$class'})):getSequence(This)) =:= (-1)) of
             true ->
-            (get({This, '$class'})):setFrame(This, ((get({This, '$class'})):getSize(This) - 1));
+            (erlang:get({This, '$class'})):setFrame(This, ((erlang:get({This, '$class'})):getSize(This) - 1));
             false -> ok
         end.
 
 nextFrame(This) ->
-        case (array:get(0, (get({This, '$class'})):getSequence(This)) =:= (-1)) of
+        case (array:get(0, (erlang:get({This, '$class'})):getSequence(This)) =:= (-1)) of
             true ->
             'ImageSegmentAnimation':previousFrame(This);
             false ->
             'ImageSegmentAnimation':nextFrame(This)
         end,
-        (get({This, '$class'})):update(This).
+        (erlang:get({This, '$class'})):update(This).
 
 previousFrame(This) ->
-        case (array:get(0, (get({This, '$class'})):getSequence(This)) =:= (-1)) of
+        case (array:get(0, (erlang:get({This, '$class'})):getSequence(This)) =:= (-1)) of
             true ->
             'ImageSegmentAnimation':nextFrame(This);
             false ->
             'ImageSegmentAnimation':previousFrame(This)
         end,
-        (get({This, '$class'})):update(This).
+        (erlang:get({This, '$class'})):update(This).
 
 setFrame(This, Index) when is_integer(Index) ->
         'ImageSegmentAnimation':setFrame(This, Index),
-        (get({This, '$class'})):update(This);
+        (erlang:get({This, '$class'})):update(This);
 setFrame(This, Argument1) ->
     'ImageSegmentAnimation':setFrame(This, Argument1).
 
 update(This) ->
-        put({This, currentHeight}, (((get({This, '$class'})):getDrawHeight(This) * (get({This, '$class'})):getFrame(This)) / (get({This, '$class'})):getSize(This))).
+        erlang:put({This, currentHeight}, allbinary_java:divide(((erlang:get({This, '$class'})):getDrawHeight(This) * (erlang:get({This, '$class'})):getFrame(This)), (erlang:get({This, '$class'})):getSize(This))).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawRegion(Graphics, (get({This, '$class'})):getImage(This), (get({This, '$class'})):getStartX(This), (get({This, '$class'})):getStartY(This), (get({This, '$class'})):getDrawWidth(This), get({This, currentHeight}), get(allbinary_java:static_key('Sprite', 'TRANS_NONE')), X, Y, get({This, anchor}));
+        (erlang:get({Graphics, '$class'})):drawRegion(Graphics, (erlang:get({This, '$class'})):getImage(This), (erlang:get({This, '$class'})):getStartX(This), (erlang:get({This, '$class'})):getStartY(This), (erlang:get({This, '$class'})):getDrawWidth(This), erlang:get({This, currentHeight}), erlang:get(allbinary_java:static_key('Sprite', 'TRANS_NONE')), X, Y, erlang:get({This, anchor}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'ImageSegmentAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

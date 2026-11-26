@@ -39,26 +39,26 @@ init_fields(This) ->
 new(StoreFrontInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface),
     This.
 
 '$init'(This, StoreFrontInterface) ->
     init_fields(This),
-        put({This, storeFrontAdvertisementsStatisticsInterface}, 'StoreFrontAdvertisementsStatistics':new(StoreFrontInterface)),
-        put({This, storeFrontUsersStatisticsInterface}, 'StoreFrontUsersStatistics':new(StoreFrontInterface)),
-        put({This, storeFrontInventoryStatisticsInterface}, 'StoreFrontInventoryStatistics':new(StoreFrontInterface)),
-        put({This, storeFrontOrderHistoryStatisticsInterface}, 'StoreFrontOrdersHistoryStatistics':new(StoreFrontInterface)).
+        erlang:put({This, storeFrontAdvertisementsStatisticsInterface}, 'StoreFrontAdvertisementsStatistics':new(StoreFrontInterface)),
+        erlang:put({This, storeFrontUsersStatisticsInterface}, 'StoreFrontUsersStatistics':new(StoreFrontInterface)),
+        erlang:put({This, storeFrontInventoryStatisticsInterface}, 'StoreFrontInventoryStatistics':new(StoreFrontInterface)),
+        erlang:put({This, storeFrontOrderHistoryStatisticsInterface}, 'StoreFrontOrdersHistoryStatistics':new(StoreFrontInterface)).
 
 getAdvertisements(This) ->
-        get({This, storeFrontAdvertisementsStatisticsInterface}).
+        erlang:get({This, storeFrontAdvertisementsStatisticsInterface}).
 
 getUsers(This) ->
-        get({This, storeFrontUsersStatisticsInterface}).
+        erlang:get({This, storeFrontUsersStatisticsInterface}).
 
 getInventory(This) ->
-        get({This, storeFrontInventoryStatisticsInterface}).
+        erlang:get({This, storeFrontInventoryStatisticsInterface}).
 
 getOrders(This) ->
-        get({This, storeFrontOrderHistoryStatisticsInterface}).
+        erlang:get({This, storeFrontOrderHistoryStatisticsInterface}).
 

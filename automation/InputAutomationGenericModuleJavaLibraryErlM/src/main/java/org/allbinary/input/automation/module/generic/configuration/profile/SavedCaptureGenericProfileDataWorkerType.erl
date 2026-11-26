@@ -23,7 +23,7 @@
     apply('GenericProfileDataWorkerType', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SAVED_CAPTURE'}, 'SavedCaptureGenericProfileDataWorkerType':new(allbinary_java:string_concat(["Saved ", (fun(Target_N65689) -> (get({Target_N65689, '$class'})):getName(Target_N65689) end)(get(allbinary_java:static_key('InputImageType', 'CAPTURE')))]), "c:\\share\\captures\\2\\", 100)),
+    erlang:put({?MODULE, 'SAVED_CAPTURE'}, 'SavedCaptureGenericProfileDataWorkerType':new(allbinary_java:string_concat(["Saved ", (fun(Target_N65689) -> (erlang:get({Target_N65689, '$class'})):getName(Target_N65689) end)(erlang:get(allbinary_java:static_key('InputImageType', 'CAPTURE')))]), "c:\\share\\captures\\2\\", 100)),
     ok.
 
 init_fields(This) ->
@@ -35,29 +35,29 @@ init_fields(This) ->
 new(Name, Path, LastFrame) when (is_list(Name) orelse Name =:= undefined), (is_list(Path) orelse Path =:= undefined), is_integer(LastFrame) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Path, LastFrame),
     This.
 
 '$init'(This, Name, Path, LastFrame) when (is_list(Name) orelse Name =:= undefined), (is_list(Path) orelse Path =:= undefined), is_integer(LastFrame) ->
         'GenericProfileDataWorkerType':'$init'(This, Name),
         init_fields(This),
-        (get({This, '$class'})):setPath(This, Path),
-        (get({This, '$class'})):setLastFrame(This, LastFrame).
+        (erlang:get({This, '$class'})):setPath(This, Path),
+        (erlang:get({This, '$class'})):setLastFrame(This, LastFrame).
 
 getPath(This) ->
-        get({This, path}).
+        erlang:get({This, path}).
 
 setPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-        put({This, path}, Path);
+        erlang:put({This, path}, Path);
 setPath(This, Argument1) ->
     'GenericProfileDataWorkerType':setPath(This, Argument1).
 
 getLastFrame(This) ->
-        get({This, lastFrame}).
+        erlang:get({This, lastFrame}).
 
 setLastFrame(This, LastFrame) when is_integer(LastFrame) ->
-        put({This, lastFrame}, LastFrame);
+        erlang:put({This, lastFrame}, LastFrame);
 setLastFrame(This, Argument1) ->
     'GenericProfileDataWorkerType':setLastFrame(This, Argument1).
 

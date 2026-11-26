@@ -48,50 +48,50 @@
     apply('WaypointBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
     allbinary_java:init_field(This, ownerLayer, undefined),
-    put({This, endList}, (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))),
-    put({This, paths}, get({get({This, basicArrayListUtil}), 'NULL_ARRAY_OF_ARRAY'})),
+    erlang:put({This, endList}, (fun(Target_N66633) -> (erlang:get({Target_N66633, '$class'})):getImmutableInstance(Target_N66633) end)(erlang:get({This, basicArrayListUtil}))),
+    erlang:put({This, paths}, erlang:get({erlang:get({This, basicArrayListUtil}), 'NULL_ARRAY_OF_ARRAY'})),
     ok.
 
 
 new(OwnerLayer, Sound) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, OwnerLayer, Sound),
     This.
 
 '$init'(This, OwnerLayer, Sound) ->
         'WaypointBase':'$init'(This, Sound),
         init_fields(This),
-        put({This, ownerLayer}, OwnerLayer).
+        erlang:put({This, ownerLayer}, OwnerLayer).
 
 % throws Exception
 setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
         'WaypointBase':setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager),
         GeographicMapCompositeInterface = AllBinaryGameLayerManager,
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        case (get({This, paths}) =/= get({get({This, basicArrayListUtil}), 'NULL_ARRAY_OF_ARRAY'})) of
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        TiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        case (erlang:get({This, paths}) =/= erlang:get({erlang:get({This, basicArrayListUtil}), 'NULL_ARRAY_OF_ARRAY'})) of
             true ->
             erlang:error({'RuntimeException'});
             false -> ok
         end,
-        put({This, endList}, (get({get({This, ownerLayer}), '$class'})):getEndGeographicMapCellPositionList(get({This, ownerLayer}))),
-        put({This, paths}, array:new((get({TiledLayer, '$class'})):getColumns(TiledLayer), {default, array:new((get({TiledLayer, '$class'})):getRows(TiledLayer), {default, undefined})})),
-        (get({This, '$class'})):clearPaths(This).
+        erlang:put({This, endList}, (fun(Target_N67134) -> (erlang:get({Target_N67134, '$class'})):getEndGeographicMapCellPositionList(Target_N67134) end)(erlang:get({This, ownerLayer}))),
+        erlang:put({This, paths}, array:new((erlang:get({TiledLayer, '$class'})):getColumns(TiledLayer), {default, array:new((erlang:get({TiledLayer, '$class'})):getRows(TiledLayer), {default, undefined})})),
+        (erlang:get({This, '$class'})):clearPaths(This).
 
 releaseCachedPaths(This) ->
-        put({local, columnIndex}, array:size(get({This, paths}))),
-        (fun Loop() -> case (begin put({local, columnIndex}, get({local, columnIndex}) - 1), get({local, columnIndex}) end >= 0) of true ->
-            put({local, rowIndex}, array:size(get({This, paths}))),
-            (fun Loop() -> case (begin put({local, rowIndex}, get({local, rowIndex}) - 1), get({local, rowIndex}) end >= 0) of true ->
-                PathsList = array:get(get({local, rowIndex}), array:get(get({local, columnIndex}), get({This, paths}))),
-                case (PathsList =/= (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))) of
+        erlang:put({local, ?MODULE, 'N67311', columnIndex}, array:size(erlang:get({This, paths}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N67311', columnIndex}, erlang:get({local, ?MODULE, 'N67311', columnIndex}) - 1), erlang:get({local, ?MODULE, 'N67311', columnIndex}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N67311', rowIndex}, array:size(erlang:get({This, paths}))),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N67311', rowIndex}, erlang:get({local, ?MODULE, 'N67311', rowIndex}) - 1), erlang:get({local, ?MODULE, 'N67311', rowIndex}) end >= 0) of true ->
+                PathsList = array:get(erlang:get({local, ?MODULE, 'N67311', rowIndex}), array:get(erlang:get({local, ?MODULE, 'N67311', columnIndex}), erlang:get({This, paths}))),
+                case (PathsList =/= (fun(Target_N67419) -> (erlang:get({Target_N67419, '$class'})):getImmutableInstance(Target_N67419) end)(erlang:get({This, basicArrayListUtil}))) of
                     true ->
-                    (fun(Target_N67447) -> (get({Target_N67447, '$class'})):release(Target_N67447, PathsList) end)('BasicGeographicMapExtractedPathsCacheFactory':getInstance());
+                    (fun(Target_N67447) -> (erlang:get({Target_N67447, '$class'})):release(Target_N67447, PathsList) end)('BasicGeographicMapExtractedPathsCacheFactory':getInstance());
                     false -> ok
                 end,
                 Loop();
@@ -101,71 +101,71 @@ releaseCachedPaths(This) ->
 
 % throws Exception
 getPathsListFromCacheOnly(This, GeographicMapCellPosition) ->
-        array:get((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition), array:get((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), get({This, paths}))).
+        array:get((erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition), array:get((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), erlang:get({This, paths}))).
 
 % throws Exception
 getPathsListRunnable(This, GeographicMapCellPosition) ->
-        put({local, pathsList}, array:get((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition), array:get((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), get({This, paths})))),
-        case (get({local, pathsList}) =:= (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))) of
+        erlang:put({local, ?MODULE, 'N67769', pathsList}, array:get((erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition), array:get((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), erlang:get({This, paths})))),
+        case (erlang:get({local, ?MODULE, 'N67769', pathsList}) =:= (fun(Target_N67870) -> (erlang:get({Target_N67870, '$class'})):getImmutableInstance(Target_N67870) end)(erlang:get({This, basicArrayListUtil}))) of
             true ->
-            put({local, pathsList}, (get({This, '$class'})):createPaths(This, GeographicMapCellPosition)),
-            put({This, paths}, array:set((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), array:set((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition), get({local, pathsList}), array:get((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), get({This, paths}))), get({This, paths})));
+            erlang:put({local, ?MODULE, 'N67769', pathsList}, (erlang:get({This, '$class'})):createPaths(This, GeographicMapCellPosition)),
+            erlang:put({This, paths}, array:set((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), array:set((erlang:get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition), erlang:get({local, ?MODULE, 'N67769', pathsList}), array:get((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), erlang:get({This, paths}))), erlang:get({This, paths})));
             false -> ok
         end,
-        get({local, pathsList}).
+        erlang:get({local, ?MODULE, 'N67769', pathsList}).
 
 getEndGeographicMapCellPosition(This, StartGeographicMapCellPosition) ->
-        put({local, endGeographicMapCellPosition}, (get({get({This, basicArrayListUtil}), '$class'})):getRandom(get({This, basicArrayListUtil}), get({This, endList}))),
-        case (StartGeographicMapCellPosition =:= get({local, endGeographicMapCellPosition})) of
+        erlang:put({local, ?MODULE, 'N68088', endGeographicMapCellPosition}, (fun(Target_N68110) -> (erlang:get({Target_N68110, '$class'})):getRandom(Target_N68110, erlang:get({This, endList})) end)(erlang:get({This, basicArrayListUtil}))),
+        case (StartGeographicMapCellPosition =:= erlang:get({local, ?MODULE, 'N68088', endGeographicMapCellPosition})) of
             true ->
             try lists:foreach(fun(Index) ->
-                put({local, endGeographicMapCellPosition}, (get({get({This, endList}), '$class'})):get(get({This, endList}), Index)),
-                case (StartGeographicMapCellPosition =/= get({local, endGeographicMapCellPosition})) of
+                erlang:put({local, ?MODULE, 'N68088', endGeographicMapCellPosition}, (fun(Target_N68223) -> (erlang:get({Target_N68223, '$class'})):get(Target_N68223, Index) end)(erlang:get({This, endList}))),
+                case (StartGeographicMapCellPosition =/= erlang:get({local, ?MODULE, 'N68088', endGeographicMapCellPosition})) of
                     true ->
                     throw('$break');
                     false -> ok
                 end
-            end, lists:seq(((get({get({This, endList}), '$class'})):size(get({This, endList})) - 1), 0, -1)) catch throw:'$break' -> ok end;
+            end, lists:seq(((fun(Target_N68332) -> (erlang:get({Target_N68332, '$class'})):size(Target_N68332) end)(erlang:get({This, endList})) - 1), 0, -1)) catch throw:'$break' -> ok end;
             false -> ok
         end,
-        get({local, endGeographicMapCellPosition}).
+        erlang:get({local, ?MODULE, 'N68088', endGeographicMapCellPosition}).
 
 % throws Exception
 createPaths(This, StartGeographicMapCellPosition) ->
         try
-        case ((get({get({This, endList}), '$class'})):size(get({This, endList})) =:= 0) of
+        case ((fun(Target_N68468) -> (erlang:get({Target_N68468, '$class'})):size(Target_N68468) end)(erlang:get({This, endList})) =:= 0) of
             true ->
-            throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))});
+            throw({'$return', (fun(Target_N68500) -> (erlang:get({Target_N68500, '$class'})):getImmutableInstance(Target_N68500) end)(erlang:get({This, basicArrayListUtil}))});
             false -> ok
         end,
-        EndGeographicMapCellPosition = (get({This, '$class'})):getEndGeographicMapCellPosition(This, StartGeographicMapCellPosition),
+        EndGeographicMapCellPosition = (erlang:get({This, '$class'})):getEndGeographicMapCellPosition(This, StartGeographicMapCellPosition),
         case (EndGeographicMapCellPosition =:= undefined) of
             true ->
-            throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))});
+            throw({'$return', (fun(Target_N68610) -> (erlang:get({Target_N68610, '$class'})):getImmutableInstance(Target_N68610) end)(erlang:get({This, basicArrayListUtil}))});
             false -> ok
         end,
         case (StartGeographicMapCellPosition =:= EndGeographicMapCellPosition) of
             true ->
-            case (get({get({This, ownerLayer}), '$class'})):shouldHandleStartSameAsEnd(get({This, ownerLayer})) of
+            case (fun(Target_N68669) -> (erlang:get({Target_N68669, '$class'})):shouldHandleStartSameAsEnd(Target_N68669) end)(erlang:get({This, ownerLayer})) of
                 true ->
-                throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))});
+                throw({'$return', (fun(Target_N68754) -> (erlang:get({Target_N68754, '$class'})):getImmutableInstance(Target_N68754) end)(erlang:get({This, basicArrayListUtil}))});
                 false ->
-                erlang:error({'Exception', allbinary_java:string_concat(["Start should not be End: ", (get({get({This, endList}), '$class'})):size(get({This, endList}))])})
+                erlang:error({'Exception', allbinary_java:string_concat(["Start should not be End: ", (fun(Target_N68717) -> (erlang:get({Target_N68717, '$class'})):size(Target_N68717) end)(erlang:get({This, endList}))])})
             end;
             false -> ok
         end,
-        GeographicMapCompositeInterface = get({This, allBinaryGameLayerManagerP}),
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        GeographicMapCompositeInterface = erlang:get({This, allBinaryGameLayerManagerP}),
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
         RaceTrackGeographicMap = GeographicMapInterface,
-        RaceTrackGeographicMapCellTypeFactory = (get({RaceTrackGeographicMap, '$class'})):getGeographicMapCellTypeFactory(RaceTrackGeographicMap),
-        CustomMapGenerator = (get({RaceTrackGeographicMap, '$class'})):getCustomMapGenerator(RaceTrackGeographicMap),
-        (get({CustomMapGenerator, '$class'})):copyMapIntoCustomMap(CustomMapGenerator),
-        CustomMapArray = (get({CustomMapGenerator, '$class'})):getCustomMapArray(CustomMapGenerator),
-        array:set((get({StartGeographicMapCellPosition, '$class'})):getRow(StartGeographicMapCellPosition), array:set((get({StartGeographicMapCellPosition, '$class'})):getColumn(StartGeographicMapCellPosition), (get({RaceTrackGeographicMapCellTypeFactory, '$class'})):getStartType(RaceTrackGeographicMapCellTypeFactory), array:get((get({StartGeographicMapCellPosition, '$class'})):getRow(StartGeographicMapCellPosition), CustomMapArray)), CustomMapArray),
-        array:set((get({EndGeographicMapCellPosition, '$class'})):getRow(EndGeographicMapCellPosition), array:set((get({EndGeographicMapCellPosition, '$class'})):getColumn(EndGeographicMapCellPosition), (get({RaceTrackGeographicMapCellTypeFactory, '$class'})):getEndType(RaceTrackGeographicMapCellTypeFactory), array:get((get({EndGeographicMapCellPosition, '$class'})):getRow(EndGeographicMapCellPosition), CustomMapArray)), CustomMapArray),
-        PathFindingInfo = (fun(Target_N69317) -> (get({Target_N69317, '$class'})):getInstancePathFindingInfo(Target_N69317, RaceTrackGeographicMap, CustomMapArray) end)('PathFindingInfoFactory':getInstance()),
-        List = (fun(Target_N69394) -> (get({Target_N69394, '$class'})):getInstanceNoCache(Target_N69394, GeographicMapInterface, PathFindingInfo, 2) end)('PathGenerator':getInstance()),
-        case ((get({List, '$class'})):size(List) < 1) of
+        RaceTrackGeographicMapCellTypeFactory = (erlang:get({RaceTrackGeographicMap, '$class'})):getGeographicMapCellTypeFactory(RaceTrackGeographicMap),
+        CustomMapGenerator = (erlang:get({RaceTrackGeographicMap, '$class'})):getCustomMapGenerator(RaceTrackGeographicMap),
+        (erlang:get({CustomMapGenerator, '$class'})):copyMapIntoCustomMap(CustomMapGenerator),
+        erlang:put({local, ?MODULE, 'N68453', customMapArray}, (erlang:get({CustomMapGenerator, '$class'})):getCustomMapArray(CustomMapGenerator)),
+        erlang:put({local, ?MODULE, 'N68453', customMapArray}, array:set((erlang:get({StartGeographicMapCellPosition, '$class'})):getRow(StartGeographicMapCellPosition), array:set((erlang:get({StartGeographicMapCellPosition, '$class'})):getColumn(StartGeographicMapCellPosition), (erlang:get({RaceTrackGeographicMapCellTypeFactory, '$class'})):getStartType(RaceTrackGeographicMapCellTypeFactory), array:get((erlang:get({StartGeographicMapCellPosition, '$class'})):getRow(StartGeographicMapCellPosition), erlang:get({local, ?MODULE, 'N68453', customMapArray}))), erlang:get({local, ?MODULE, 'N68453', customMapArray}))),
+        erlang:put({local, ?MODULE, 'N68453', customMapArray}, array:set((erlang:get({EndGeographicMapCellPosition, '$class'})):getRow(EndGeographicMapCellPosition), array:set((erlang:get({EndGeographicMapCellPosition, '$class'})):getColumn(EndGeographicMapCellPosition), (erlang:get({RaceTrackGeographicMapCellTypeFactory, '$class'})):getEndType(RaceTrackGeographicMapCellTypeFactory), array:get((erlang:get({EndGeographicMapCellPosition, '$class'})):getRow(EndGeographicMapCellPosition), erlang:get({local, ?MODULE, 'N68453', customMapArray}))), erlang:get({local, ?MODULE, 'N68453', customMapArray}))),
+        PathFindingInfo = (fun(Target_N69317) -> (erlang:get({Target_N69317, '$class'})):getInstancePathFindingInfo(Target_N69317, RaceTrackGeographicMap, erlang:get({local, ?MODULE, 'N68453', customMapArray})) end)('PathFindingInfoFactory':getInstance()),
+        List = (fun(Target_N69394) -> (erlang:get({Target_N69394, '$class'})):getInstanceNoCache(Target_N69394, GeographicMapInterface, PathFindingInfo, 2) end)('PathGenerator':getInstance()),
+        case ((erlang:get({List, '$class'})):size(List) < 1) of
             true ->
             erlang:error({'Exception', "Path may have been cleared by clearing caching"});
             false -> ok
@@ -174,47 +174,47 @@ createPaths(This, StartGeographicMapCellPosition) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 % throws Exception
 onBuildingEvent(This, Event) ->
-        (get({This, '$class'})):clearPaths(This).
+        (erlang:get({This, '$class'})):clearPaths(This).
 
 clearPaths(This) ->
-        put({local, columnIndex}, array:size(get({This, paths}))),
-        (fun Loop() -> case (begin put({local, columnIndex}, get({local, columnIndex}) - 1), get({local, columnIndex}) end >= 0) of true ->
-            put({local, rowIndex}, array:size(get({This, paths}))),
-            (fun Loop() -> case (begin put({local, rowIndex}, get({local, rowIndex}) - 1), get({local, rowIndex}) end >= 0) of true ->
-                put({This, paths}, array:set(get({local, columnIndex}), array:set(get({local, rowIndex}), (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil})), array:get(get({local, columnIndex}), get({This, paths}))), get({This, paths}))),
+        erlang:put({local, ?MODULE, 'N69810', columnIndex}, array:size(erlang:get({This, paths}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N69810', columnIndex}, erlang:get({local, ?MODULE, 'N69810', columnIndex}) - 1), erlang:get({local, ?MODULE, 'N69810', columnIndex}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N69810', rowIndex}, array:size(erlang:get({This, paths}))),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N69810', rowIndex}, erlang:get({local, ?MODULE, 'N69810', rowIndex}) - 1), erlang:get({local, ?MODULE, 'N69810', rowIndex}) end >= 0) of true ->
+                erlang:put({This, paths}, array:set(erlang:get({local, ?MODULE, 'N69810', columnIndex}), array:set(erlang:get({local, ?MODULE, 'N69810', rowIndex}), (fun(Target_N69876) -> (erlang:get({Target_N69876, '$class'})):getImmutableInstance(Target_N69876) end)(erlang:get({This, basicArrayListUtil})), array:get(erlang:get({local, ?MODULE, 'N69810', columnIndex}), erlang:get({This, paths}))), erlang:get({This, paths}))),
                 Loop();
             false -> ok end end)(),
             Loop();
         false -> ok end end)().
 
 reset(This) ->
-        (fun(Target_N70057) -> (get({Target_N70057, '$class'})):clear(Target_N70057) end)((get({This, '$class'})):getConnectedWaypointList(This)),
-        (get({This, '$class'})):releaseCachedPaths(This).
+        (fun(Target_N70057) -> (erlang:get({Target_N70057, '$class'})):clear(Target_N70057) end)((erlang:get({This, '$class'})):getConnectedWaypointList(This)),
+        (erlang:get({This, '$class'})):releaseCachedPaths(This).
 
 % throws Exception
 visit(This, UnitLayer) ->
         try
-        case (array:get(0, (get({UnitLayer, '$class'})):getGroupInterface(UnitLayer)) =/= array:get(0, (get({get({This, ownerLayer}), '$class'})):getGroupInterface(get({This, ownerLayer})))) of
+        case (array:get(0, (erlang:get({UnitLayer, '$class'})):getGroupInterface(UnitLayer)) =/= array:get(0, (fun(Target_N70166) -> (erlang:get({Target_N70166, '$class'})):getGroupInterface(Target_N70166) end)(erlang:get({This, ownerLayer})))) of
             true ->
             throw({'$return', ok});
             false -> ok
         end,
-        Size = (fun(Target_N70220) -> (get({Target_N70220, '$class'})):size(Target_N70220) end)((get({This, '$class'})):getConnectedWaypointList(This)),
+        Size = (fun(Target_N70220) -> (erlang:get({Target_N70220, '$class'})):size(Target_N70220) end)((erlang:get({This, '$class'})):getConnectedWaypointList(This)),
         case (Size > 0) of
             true ->
-            UnitWaypointBehavior = (get({UnitLayer, '$class'})):getWaypointBehavior(UnitLayer),
-            try (fun Loop() -> case ((fun(Target_N70572) -> (get({Target_N70572, '$class'})):size(Target_N70572) end)((get({This, '$class'})):getConnectedWaypointList(This)) > 0) of true ->
-                RtsLayer = (fun(Target_N70367) -> (get({Target_N70367, '$class'})):get(Target_N70367, 0) end)((get({This, '$class'})):getConnectedWaypointList(This)),
-                case (get({RtsLayer, '$class'})):isDestroyed(RtsLayer) of
+            UnitWaypointBehavior = (erlang:get({UnitLayer, '$class'})):getWaypointBehavior(UnitLayer),
+            try (fun Loop() -> case ((fun(Target_N70572) -> (erlang:get({Target_N70572, '$class'})):size(Target_N70572) end)((erlang:get({This, '$class'})):getConnectedWaypointList(This)) > 0) of true ->
+                RtsLayer = (fun(Target_N70367) -> (erlang:get({Target_N70367, '$class'})):get(Target_N70367, 0) end)((erlang:get({This, '$class'})):getConnectedWaypointList(This)),
+                case (erlang:get({RtsLayer, '$class'})):isDestroyed(RtsLayer) of
                     true ->
-                    (fun(Target_N70532) -> (get({Target_N70532, '$class'})):remove(Target_N70532, RtsLayer) end)((get({This, '$class'})):getConnectedWaypointList(This));
+                    (fun(Target_N70532) -> (erlang:get({Target_N70532, '$class'})):remove(Target_N70532, RtsLayer) end)((erlang:get({This, '$class'})):getConnectedWaypointList(This));
                     false ->
-                    (get({UnitLayer, '$class'})):handleCost(UnitLayer, get({This, ownerLayer})),
-                    (get({UnitWaypointBehavior, '$class'})):insertWaypoint(UnitWaypointBehavior, 0, RtsLayer),
+                    (erlang:get({UnitLayer, '$class'})):handleCost(UnitLayer, erlang:get({This, ownerLayer})),
+                    (erlang:get({UnitWaypointBehavior, '$class'})):insertWaypoint(UnitWaypointBehavior, 0, RtsLayer),
                     throw('$break')
                 end,
                 Loop();

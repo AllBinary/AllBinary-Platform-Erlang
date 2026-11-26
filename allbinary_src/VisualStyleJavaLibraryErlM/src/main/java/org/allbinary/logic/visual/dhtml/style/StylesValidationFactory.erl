@@ -33,21 +33,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StylesValidationFactory':new()),
+    erlang:put({?MODULE, instance}, 'StylesValidationFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StylesValidationFactory', instance)).
+        erlang:get(allbinary_java:static_key('StylesValidationFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -59,39 +59,39 @@ new() ->
 getInstance(This, Document) ->
         try
         CommonStrings = 'CommonStrings':getInstance(),
-        NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'StylesData':getInstance(), 'NAME'})),
-        case (fun(Target_N66400) -> (get({Target_N66400, '$class'})):contains(Target_N66400, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        NodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get({'StylesData':getInstance(), 'NAME'})),
+        case (fun(Target_N66400) -> (erlang:get({Target_N66400, '$class'})):contains(Target_N66400, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Style Present: ", 'XmlDocumentHelper':toString(Document)]), This, get({CommonStrings, 'GET_INSTANCE'}));
+            (fun(Target_N66459) -> (erlang:get({Target_N66459, '$class'})):putF(Target_N66459, allbinary_java:string_concat(["Style Present: ", 'XmlDocumentHelper':toString(Document)]), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        case (fun(Target_N66543) -> (get({Target_N66543, '$class'})):contains(Target_N66543, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66543) -> (erlang:get({Target_N66543, '$class'})):contains(Target_N66543, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Styles Present: ", (get({NodeList, '$class'})):getLength(NodeList)]), This, get({CommonStrings, 'GET_INSTANCE'}));
+            (fun(Target_N66602) -> (erlang:get({Target_N66602, '$class'})):putF(Target_N66602, allbinary_java:string_concat(["Styles Present: ", (erlang:get({NodeList, '$class'})):getLength(NodeList)]), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         lists:foreach(fun(Index) ->
-            StylesNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            StyleNodeList = 'DomSearchHelper':getAllNodes(get({'StyleData':getInstance(), 'NAME'}), (get({StylesNode, '$class'})):getChildNodes(StylesNode)),
-            case (fun(Target_N66827) -> (get({Target_N66827, '$class'})):contains(Target_N66827, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            StylesNode = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            StyleNodeList = 'DomSearchHelper':getAllNodes(erlang:get({'StyleData':getInstance(), 'NAME'}), (erlang:get({StylesNode, '$class'})):getChildNodes(StylesNode)),
+            case (fun(Target_N66827) -> (erlang:get({Target_N66827, '$class'})):contains(Target_N66827, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Style Nodes Present: ", (get({StyleNodeList, '$class'})):size(StyleNodeList)]), This, get({CommonStrings, 'GET_INSTANCE'}));
+                (fun(Target_N66886) -> (erlang:get({Target_N66886, '$class'})):putF(Target_N66886, allbinary_java:string_concat(["Number Of Style Nodes Present: ", (erlang:get({StyleNodeList, '$class'})):size(StyleNodeList)]), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             lists:foreach(fun(StyleNodesIndex) ->
-                StyleNode = (get({StyleNodeList, '$class'})):get(StyleNodeList, StyleNodesIndex),
-                CssElementStyleNodeList = 'DomSearchHelper':getAllNodes(get({'CssElementData':getInstance(), 'NAME'}), (get({StyleNode, '$class'})):getChildNodes(StyleNode)),
-                case (fun(Target_N67127) -> (get({Target_N67127, '$class'})):contains(Target_N67127, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                StyleNode = (erlang:get({StyleNodeList, '$class'})):get(StyleNodeList, StyleNodesIndex),
+                CssElementStyleNodeList = 'DomSearchHelper':getAllNodes(erlang:get({'CssElementData':getInstance(), 'NAME'}), (erlang:get({StyleNode, '$class'})):getChildNodes(StyleNode)),
+                case (fun(Target_N67127) -> (erlang:get({Target_N67127, '$class'})):contains(Target_N67127, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Element Nodes Present: ", (get({CssElementStyleNodeList, '$class'})):size(CssElementStyleNodeList)]), This, get({CommonStrings, 'GET_INSTANCE'}));
+                    (fun(Target_N67186) -> (erlang:get({Target_N67186, '$class'})):putF(Target_N67186, allbinary_java:string_concat(["Number Of Element Nodes Present: ", (erlang:get({CssElementStyleNodeList, '$class'})):size(CssElementStyleNodeList)]), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
                 throw({'$return', 'CssElementsValidationFactory':getInstance__LBasicArrayList_2(CssElementStyleNodeList)})
-            end, lists:seq(0, (get({StyleNodeList, '$class'})):size(StyleNodeList) - 1))
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)),
-        case (fun(Target_N67438) -> (get({Target_N67438, '$class'})):contains(Target_N67438, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            end, lists:seq(0, (erlang:get({StyleNodeList, '$class'})):size(StyleNodeList) - 1))
+        end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1)),
+        case (fun(Target_N67438) -> (erlang:get({Target_N67438, '$class'})):contains(Target_N67438, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "No Style Present", This, get({CommonStrings, 'GET_INSTANCE'}));
+            (fun(Target_N67497) -> (erlang:get({Target_N67497, '$class'})):putF(Target_N67497, "No Style Present", This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         'BasicArrayListD':new()
@@ -99,6 +99,6 @@ getInstance(This, Document) ->
 
 % throws Exception
 getInstance(HashMap) ->
-        StylesDocument = (get({HashMap, '$class'})):get(HashMap, get(allbinary_java:static_key('NameSpaceRequestParamData', 'DOCUMENT'))),
-        (fun(Target_N67704) -> (get({Target_N67704, '$class'})):getInstance(Target_N67704, StylesDocument) end)('StylesValidationFactory':getInstance()).
+        StylesDocument = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get(allbinary_java:static_key('NameSpaceRequestParamData', 'DOCUMENT'))),
+        (fun(Target_N67704) -> (erlang:get({Target_N67704, '$class'})):getInstance(Target_N67704, StylesDocument) end)('StylesValidationFactory':getInstance()).
 

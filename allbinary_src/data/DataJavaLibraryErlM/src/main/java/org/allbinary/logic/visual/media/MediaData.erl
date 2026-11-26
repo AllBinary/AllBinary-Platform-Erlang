@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, hashMap}, (fun(Target_N65652) -> (get({Target_N65652, '$class'})):createHashMap(Target_N65652) end)('StdUtil':getInstance())),
+    erlang:put({?MODULE, hashMap}, (fun(Target_N65652) -> (erlang:get({Target_N65652, '$class'})):createHashMap(Target_N65652) end)('StdUtil':getInstance())),
     ok.
 
 init_fields(This) ->
@@ -33,29 +33,29 @@ init_fields(This) ->
 new(A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, A_Name),
     This.
 
 '$init'(This, A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
     init_fields(This),
-        put({This, name}, A_Name),
-        put({This, extension}, allbinary_java:string_concat([".", get({This, name})])),
-        put({This, type}, get({'MediaTypeData':getInstance(), 'NOT_RESIZABLE_MEDIA'})),
-        (fun(Target_N65904) -> (get({Target_N65904, '$class'})):put(Target_N65904, A_Name, This) end)(get(allbinary_java:static_key('MediaData', hashMap))).
+        erlang:put({This, name}, A_Name),
+        erlang:put({This, extension}, allbinary_java:string_concat([".", erlang:get({This, name})])),
+        erlang:put({This, type}, erlang:get({'MediaTypeData':getInstance(), 'NOT_RESIZABLE_MEDIA'})),
+        (fun(Target_N65904) -> (erlang:get({Target_N65904, '$class'})):put(Target_N65904, A_Name, This) end)(erlang:get(allbinary_java:static_key('MediaData', hashMap))).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getType(This) ->
-        get({This, type}).
+        erlang:get({This, type}).
 
 getExtension(This) ->
-        get({This, extension}).
+        erlang:get({This, extension}).
 
 isConvertableTo(This, MediaData) ->
         try
-        case ((This =:= get({'MediaDataFactory':getInstance(), 'GIF'})) andalso (MediaData =:= get({'MediaDataFactory':getInstance(), 'JPG'}))) of
+        case ((This =:= erlang:get({'MediaDataFactory':getInstance(), 'GIF'})) andalso (MediaData =:= erlang:get({'MediaDataFactory':getInstance(), 'JPG'}))) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -64,12 +64,12 @@ isConvertableTo(This, MediaData) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toString(This) ->
-        (get({This, '$class'})):getName(This).
+        (erlang:get({This, '$class'})):getName(This).
 
 % throws Exception
 get(A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
         try
-        MediaData = (fun(Target_N66326) -> (get({Target_N66326, '$class'})):get(Target_N66326, A_Name) end)(get(allbinary_java:static_key('MediaData', hashMap))),
+        MediaData = (fun(Target_N66326) -> (erlang:get({Target_N66326, '$class'})):get(Target_N66326, A_Name) end)(erlang:get(allbinary_java:static_key('MediaData', hashMap))),
         case (MediaData =/= undefined) of
             true ->
             throw({'$return', MediaData});
@@ -79,8 +79,8 @@ get(A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getDefault() ->
-        get({'MediaDataFactory':getInstance(), 'JPG'}).
+        erlang:get({'MediaDataFactory':getInstance(), 'JPG'}).
 
 toHashMap() ->
-        get(allbinary_java:static_key('MediaData', hashMap)).
+        erlang:get(allbinary_java:static_key('MediaData', hashMap)).
 

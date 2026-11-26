@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, hashtable}, (fun(Target_N65692) -> (get({Target_N65692, '$class'})):createHashtable(Target_N65692) end)('StdUtil':getInstance())),
+    erlang:put({?MODULE, hashtable}, (fun(Target_N65692) -> (erlang:get({Target_N65692, '$class'})):createHashtable(Target_N65692) end)('StdUtil':getInstance())),
     ok.
 
 init_fields(This) ->
@@ -32,25 +32,25 @@ init_fields(This) ->
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This.
 
 '$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name),
+        erlang:put({This, name}, Name),
         'Feature':add(Name, This),
-        (fun(Target_N65857) -> (get({Target_N65857, '$class'})):add(Target_N65857, This) end)('ChangedGameFeatureListener':getInstance()).
+        (fun(Target_N65857) -> (erlang:get({Target_N65857, '$class'})):add(Target_N65857, This) end)('ChangedGameFeatureListener':getInstance()).
 
 getInstance(Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (fun(Target_N65936) -> (get({Target_N65936, '$class'})):get(Target_N65936, Name) end)(get(allbinary_java:static_key('Feature', hashtable))).
+        (fun(Target_N65936) -> (erlang:get({Target_N65936, '$class'})):get(Target_N65936, Name) end)(erlang:get(allbinary_java:static_key('Feature', hashtable))).
 
 add(Name, GameFeature) when (is_list(Name) orelse Name =:= undefined) ->
-        (fun(Target_N66038) -> (get({Target_N66038, '$class'})):put(Target_N66038, Name, GameFeature) end)(get(allbinary_java:static_key('Feature', hashtable))).
+        (fun(Target_N66038) -> (erlang:get({Target_N66038, '$class'})):put(Target_N66038, Name, GameFeature) end)(erlang:get(allbinary_java:static_key('Feature', hashtable))).
 
 toString(This) ->
-        (get({This, '$class'})):getName(This).
+        (erlang:get({This, '$class'})):getName(This).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 

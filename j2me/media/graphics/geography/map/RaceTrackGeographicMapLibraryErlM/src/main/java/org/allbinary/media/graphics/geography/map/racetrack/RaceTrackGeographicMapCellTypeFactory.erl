@@ -24,12 +24,12 @@
     apply('GeographicMapCellTypeFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'RaceTrackGeographicMapCellTypeFactory':new()),
+    erlang:put({?MODULE, instanceC}, 'RaceTrackGeographicMapCellTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EMPTY_CELL_TYPE'}, 'GeographicMapCellType':new(0, (-1))),
-    put({This, 'EASY_CELL_TYPE'}, get({This, 'EMPTY_CELL_TYPE'})),
+    erlang:put({This, 'EMPTY_CELL_TYPE'}, 'GeographicMapCellType':new(0, (-1))),
+    erlang:put({This, 'EASY_CELL_TYPE'}, erlang:get({This, 'EMPTY_CELL_TYPE'})),
     allbinary_java:init_field(This, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE', undefined),
     allbinary_java:init_field(This, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE', undefined),
     allbinary_java:init_field(This, 'TOP_LEFT_TURN_ROAD_CELL_TYPE', undefined),
@@ -38,17 +38,17 @@ init_fields(This) ->
     allbinary_java:init_field(This, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE', undefined),
     allbinary_java:init_field(This, 'START_LINE_ROAD_CELL_TYPE', undefined),
     allbinary_java:init_field(This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE', undefined),
-    put({This, 'FINISH_LINE_ROAD_CELL_TYPE'}, get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'))),
+    erlang:put({This, 'FINISH_LINE_ROAD_CELL_TYPE'}, erlang:get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'))),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RaceTrackGeographicMapCellTypeFactory', instanceC)).
+        erlang:get(allbinary_java:static_key('RaceTrackGeographicMapCellTypeFactory', instanceC)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -56,27 +56,27 @@ new() ->
     'GeographicMapCellTypeFactory':'$init'(This),
     init_fields(This),
         RaceTrackGeographicMapCellTypes = 'RaceTrackGeographicMapCellTypes':getInstance(),
-        put({This, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE'}, get({RaceTrackGeographicMapCellTypes, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE'})),
-        put({This, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE'}, get({RaceTrackGeographicMapCellTypes, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE'})),
-        put({This, 'TOP_LEFT_TURN_ROAD_CELL_TYPE'}, get({RaceTrackGeographicMapCellTypes, 'TOP_LEFT_TURN_ROAD_CELL_TYPE'})),
-        put({This, 'TOP_RIGHT_TURN_ROAD_CELL_TYPE'}, get({RaceTrackGeographicMapCellTypes, 'TOP_RIGHT_TURN_ROAD_CELL_TYPE'})),
-        put({This, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'}, get({RaceTrackGeographicMapCellTypes, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'})),
-        put({This, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'}, get({RaceTrackGeographicMapCellTypes, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'})),
-        put({This, 'START_LINE_ROAD_CELL_TYPE'}, get({RaceTrackGeographicMapCellTypes, 'START_LINE_ROAD_CELL_TYPE'})),
-        put({This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE'}, get({RaceTrackGeographicMapCellTypes, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE'})).
+        erlang:put({This, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE'}, erlang:get({RaceTrackGeographicMapCellTypes, 'BOTTOM_LEFT_TURN_ROAD_CELL_TYPE'})),
+        erlang:put({This, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE'}, erlang:get({RaceTrackGeographicMapCellTypes, 'BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE'})),
+        erlang:put({This, 'TOP_LEFT_TURN_ROAD_CELL_TYPE'}, erlang:get({RaceTrackGeographicMapCellTypes, 'TOP_LEFT_TURN_ROAD_CELL_TYPE'})),
+        erlang:put({This, 'TOP_RIGHT_TURN_ROAD_CELL_TYPE'}, erlang:get({RaceTrackGeographicMapCellTypes, 'TOP_RIGHT_TURN_ROAD_CELL_TYPE'})),
+        erlang:put({This, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'}, erlang:get({RaceTrackGeographicMapCellTypes, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'})),
+        erlang:put({This, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'}, erlang:get({RaceTrackGeographicMapCellTypes, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'})),
+        erlang:put({This, 'START_LINE_ROAD_CELL_TYPE'}, erlang:get({RaceTrackGeographicMapCellTypes, 'START_LINE_ROAD_CELL_TYPE'})),
+        erlang:put({This, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE'}, erlang:get({RaceTrackGeographicMapCellTypes, 'DEFAULT_FINISH_LINE_ROAD_CELL_TYPE'})).
 
 getStartType(This) ->
-        (get({get({This, 'START_LINE_ROAD_CELL_TYPE'}), '$class'})):getType(get({This, 'START_LINE_ROAD_CELL_TYPE'})).
+        (fun(Target_N66581) -> (erlang:get({Target_N66581, '$class'})):getType(Target_N66581) end)(erlang:get({This, 'START_LINE_ROAD_CELL_TYPE'})).
 
 getEndType(This) ->
-        (get({get({This, 'FINISH_LINE_ROAD_CELL_TYPE'}), '$class'})):getType(get({This, 'FINISH_LINE_ROAD_CELL_TYPE'})).
+        (fun(Target_N66641) -> (erlang:get({Target_N66641, '$class'})):getType(Target_N66641) end)(erlang:get({This, 'FINISH_LINE_ROAD_CELL_TYPE'})).
 
 getEmptyType(This) ->
-        (get({get({This, 'EMPTY_CELL_TYPE'}), '$class'})):getType(get({This, 'EMPTY_CELL_TYPE'})).
+        (fun(Target_N66701) -> (erlang:get({Target_N66701, '$class'})):getType(Target_N66701) end)(erlang:get({This, 'EMPTY_CELL_TYPE'})).
 
 isPath(This, CellType) ->
         try
-        case ((CellType =/= get({This, 'EMPTY_CELL_TYPE'})) andalso (CellType =/= get({This, 'EASY_CELL_TYPE'}))) of
+        case ((CellType =/= erlang:get({This, 'EMPTY_CELL_TYPE'})) andalso (CellType =/= erlang:get({This, 'EASY_CELL_TYPE'}))) of
             true ->
             throw({'$return', true});
             false -> ok

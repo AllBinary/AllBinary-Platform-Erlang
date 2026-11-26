@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageCreationUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageCreationUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -28,12 +28,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageCreationUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageCreationUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,11 +43,11 @@ new() ->
 
 % throws Exception
 createImageWH(This, Width, Height) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N65785) -> (get({Target_N65785, '$class'})):get(Target_N65785, atom_to_list(get({This, '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
+        Image = (fun(Target_N65785) -> (erlang:get({Target_N65785, '$class'})):get(Target_N65785, atom_to_list(erlang:get({This, '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
         Image.
 
 % throws Exception
 createImage(This, Width, Height, MaxScaleX, MaxScaleY) when is_integer(Width), is_integer(Height), is_number(MaxScaleX), is_number(MaxScaleY) ->
-        Image = (fun(Target_N65977) -> (get({Target_N65977, '$class'})):get(Target_N65977, atom_to_list(get({This, '$class'})), (trunc(((float(Width) * MaxScaleX))) + 1), (trunc(((float(Height) * MaxScaleY))) + 1)) end)('GameFeatureImageCacheFactory':getInstance()),
+        Image = (fun(Target_N65977) -> (erlang:get({Target_N65977, '$class'})):get(Target_N65977, atom_to_list(erlang:get({This, '$class'})), (trunc(((float(Width) * MaxScaleX))) + 1), (trunc(((float(Height) * MaxScaleY))) + 1)) end)('GameFeatureImageCacheFactory':getInstance()),
         Image.
 

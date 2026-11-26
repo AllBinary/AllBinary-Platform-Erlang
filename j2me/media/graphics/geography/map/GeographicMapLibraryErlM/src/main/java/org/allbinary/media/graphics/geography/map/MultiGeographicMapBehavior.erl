@@ -23,7 +23,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -33,13 +33,14 @@ new() ->
 
 % throws Exception
 getCellTypeAt(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
+        erlang:put({local, ?MODULE, 'N65599', geographicMapCellTypeArray}, GeographicMapCellTypeArray),
         Size = array:size(GeographicMapInterfaceArray),
-        put({local, cellType}, get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'))),
-        put({local, index}, Size),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, cellType}, (fun(Target_N65719) -> (get({Target_N65719, '$class'})):getCellTypeAt(Target_N65719, GeographicMapCellPosition) end)(array:get(get({local, index}), GeographicMapInterfaceArray))),
-            array:set(get({local, index}), get({local, cellType}), GeographicMapCellTypeArray),
+        erlang:put({local, ?MODULE, 'N65599', cellType}, erlang:get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'))),
+        erlang:put({local, ?MODULE, 'N65599', index}, Size),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N65599', index}, erlang:get({local, ?MODULE, 'N65599', index}) - 1), erlang:get({local, ?MODULE, 'N65599', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N65599', cellType}, (fun(Target_N65719) -> (erlang:get({Target_N65719, '$class'})):getCellTypeAt(Target_N65719, GeographicMapCellPosition) end)(array:get(erlang:get({local, ?MODULE, 'N65599', index}), GeographicMapInterfaceArray))),
+            erlang:put({local, ?MODULE, 'N65599', geographicMapCellTypeArray}, array:set(erlang:get({local, ?MODULE, 'N65599', index}), erlang:get({local, ?MODULE, 'N65599', cellType}), erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray}))),
             Loop();
         false -> ok end end)(),
-        GeographicMapCellTypeArray.
+        erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray}).
 

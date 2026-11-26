@@ -32,29 +32,29 @@ init_fields(This) ->
 new(Rectangle) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Rectangle),
     This.
 
 '$init'(This, Rectangle) ->
     init_fields(This),
-        (get({This, '$class'})):setRectangle(This, Rectangle),
-        (get({This, '$class'})):setPixelDeltaVector(This, 'BasicArrayListD':new()).
+        (erlang:get({This, '$class'})):setRectangle(This, Rectangle),
+        (erlang:get({This, '$class'})):setPixelDeltaVector(This, 'BasicArrayListD':new()).
 
 getRectangle(This) ->
-        get({This, rectangle}).
+        erlang:get({This, rectangle}).
 
 setRectangle(This, Rectangle) ->
-        put({This, rectangle}, Rectangle).
+        erlang:put({This, rectangle}, Rectangle).
 
 getPixelDeltaVector(This) ->
-        get({This, pixelDeltaVector}).
+        erlang:get({This, pixelDeltaVector}).
 
 setPixelDeltaVector(This, PixelDeltaVector) ->
-        put({This, pixelDeltaVector}, PixelDeltaVector).
+        erlang:put({This, pixelDeltaVector}, PixelDeltaVector).
 
 clone(This) ->
-        MotionRectangle = 'MotionRectangle':new((fun(Target_N66123) -> (get({Target_N66123, '$class'})):clone(Target_N66123) end)((get({This, '$class'})):getRectangle(This))),
-        (get({MotionRectangle, '$class'})):setPixelDeltaVector(MotionRectangle, (fun(Target_N66192) -> (get({Target_N66192, '$class'})):clone(Target_N66192) end)((get({This, '$class'})):getPixelDeltaVector(This))),
+        MotionRectangle = 'MotionRectangle':new((fun(Target_N66123) -> (erlang:get({Target_N66123, '$class'})):clone(Target_N66123) end)((erlang:get({This, '$class'})):getRectangle(This))),
+        (erlang:get({MotionRectangle, '$class'})):setPixelDeltaVector(MotionRectangle, (fun(Target_N66192) -> (erlang:get({Target_N66192, '$class'})):clone(Target_N66192) end)((erlang:get({This, '$class'})):getPixelDeltaVector(This))),
         MotionRectangle.
 

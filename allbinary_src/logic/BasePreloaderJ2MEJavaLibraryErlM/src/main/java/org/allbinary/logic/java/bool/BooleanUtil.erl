@@ -21,21 +21,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BooleanUtil':new()),
+    erlang:put({?MODULE, instance}, 'BooleanUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, tsUtil}, 'TsUtil':getInstance()),
+    erlang:put({This, tsUtil}, 'TsUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BooleanUtil', instance)).
+        erlang:get(allbinary_java:static_key('BooleanUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,17 +48,17 @@ getFromString(This, BooleanString) when (is_list(BooleanString) orelse BooleanSt
         try
         StringValidationUtil = 'StringValidationUtil':getInstance(),
         BooleanFactory = 'BooleanFactory':getInstance(),
-        case (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, BooleanString) of
+        case (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, BooleanString) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
         BooleanStringLowerCase = string:lowercase(BooleanString),
-        case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), BooleanStringLowerCase, get({BooleanFactory, 'TRUE_STRING'})) =:= 0) of
+        case ((fun(Target_N66055) -> (erlang:get({Target_N66055, '$class'})):compareTo(Target_N66055, BooleanStringLowerCase, erlang:get({BooleanFactory, 'TRUE_STRING'})) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
             throw({'$return', true});
             false ->
-            case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), BooleanStringLowerCase, get({BooleanFactory, 'FALSE_STRING'})) =:= 0) of
+            case ((fun(Target_N66113) -> (erlang:get({Target_N66113, '$class'})):compareTo(Target_N66113, BooleanStringLowerCase, erlang:get({BooleanFactory, 'FALSE_STRING'})) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
             throw({'$return', false});
             false ->
@@ -72,7 +72,7 @@ isStringBoolean(This, BooleanString) when (is_list(BooleanString) orelse Boolean
         try
         BooleanFactory = 'BooleanFactory':getInstance(),
         BooleanStringLowerCase = string:lowercase(BooleanString),
-        case (((get({BooleanStringLowerCase, '$class'})):compareTo(BooleanStringLowerCase, get({BooleanFactory, 'TRUE_STRING'})) =:= 0) orelse ((get({BooleanStringLowerCase, '$class'})):compareTo(BooleanStringLowerCase, get({BooleanFactory, 'FALSE_STRING'})) =:= 0)) of
+        case (((erlang:get({BooleanStringLowerCase, '$class'})):compareTo(BooleanStringLowerCase, erlang:get({BooleanFactory, 'TRUE_STRING'})) =:= 0) orelse ((erlang:get({BooleanStringLowerCase, '$class'})):compareTo(BooleanStringLowerCase, erlang:get({BooleanFactory, 'FALSE_STRING'})) =:= 0)) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -84,7 +84,7 @@ toStringFromBooleanArray(This, BooleanArray) when (is_tuple(BooleanArray) orelse
         StringMaker = 'StringMaker':new(),
         Size = array:size(BooleanArray),
         lists:foreach(fun(Index) ->
-            (get({StringMaker, '$class'})):appendboolean(StringMaker, array:get(Index, BooleanArray))
+            (erlang:get({StringMaker, '$class'})):appendboolean(StringMaker, array:get(Index, BooleanArray))
         end, lists:seq(0, Size - 1)),
-        (get({StringMaker, '$class'})):toString(StringMaker).
+        (erlang:get({StringMaker, '$class'})):toString(StringMaker).
 

@@ -14,38 +14,38 @@
     apply('HighScoresBase', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, abeClientInformation, undefined),
-    put({This, highScoresArray}, array:new(1, {default, undefined})),
-    put({This, 'TOP'}, "Top"),
-    put({This, 'SCORES'}, "Scores"),
-    put({This, 'PERSONAL_HIGH_SCORES'}, "Personal Top Scores"),
-    put({This, 'FETCH'}, "fetchHighScores"),
+    erlang:put({This, highScoresArray}, array:new(1, {default, undefined})),
+    erlang:put({This, 'TOP'}, "Top"),
+    erlang:put({This, 'SCORES'}, "Scores"),
+    erlang:put({This, 'PERSONAL_HIGH_SCORES'}, "Personal Top Scores"),
+    erlang:put({This, 'FETCH'}, "fetchHighScores"),
     ok.
 
 
 new(AbeClientInformation, SoftwareInformation) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, SoftwareInformation),
     This.
 
 '$init'(This, AbeClientInformation, SoftwareInformation) ->
     'HighScoresBase':'$init'(This),
     init_fields(This),
-        put({This, abeClientInformation}, AbeClientInformation).
+        erlang:put({This, abeClientInformation}, AbeClientInformation).
 
 fetchHighScores(This, GameInfo, HighScoresResultsListener) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Getting Local HighScores", This, get({This, 'FETCH'})),
-        (get({This, '$class'})):fetchHighScoresPreload(This, GameInfo, HighScoresResultsListener, true).
+        (fun(Target_N66130) -> (erlang:get({Target_N66130, '$class'})):putF(Target_N66130, "Getting Local HighScores", This, erlang:get({This, 'FETCH'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):fetchHighScoresPreload(This, GameInfo, HighScoresResultsListener, true).
 
 fetchHighScoresPreload(This, GameInfo, HighScoresResultsListener, Preload) when is_boolean(Preload) ->
         try
-            put({This, highScoresArray}, array:set(0, 'RecordStoreHighScores':getInstance(get({This, abeClientInformation}), GameInfo, get({This, 'TOP'}), get({This, 'PERSONAL_HIGH_SCORES'}), get({This, 'SCORES'}), 'ScoreComparator':new(true)), get({This, highScoresArray}))),
-            (get({HighScoresResultsListener, '$class'})):setHighScoresArray(HighScoresResultsListener, get({This, highScoresArray}))
+            erlang:put({This, highScoresArray}, array:set(0, 'RecordStoreHighScores':getInstance(erlang:get({This, abeClientInformation}), GameInfo, erlang:get({This, 'TOP'}), erlang:get({This, 'PERSONAL_HIGH_SCORES'}), erlang:get({This, 'SCORES'}), 'ScoreComparator':new(true)), erlang:get({This, highScoresArray}))),
+            (erlang:get({HighScoresResultsListener, '$class'})):setHighScoresArray(HighScoresResultsListener, erlang:get({This, highScoresArray}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'FETCH'}), E)
+            (fun(Target_N66475) -> (erlang:get({Target_N66475, '$class'})):put(Target_N66475, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({This, 'FETCH'}), E) end)(erlang:get({This, logUtil}))
         end;
 fetchHighScoresPreload(This, Argument1, Argument2, Argument3) ->
     'HighScoresBase':fetchHighScoresPreload(This, Argument1, Argument2, Argument3).

@@ -48,90 +48,90 @@ init_fields(This) ->
 new(AName, ADescription, APath, AFileName) when (is_list(AName) orelse AName =:= undefined), (is_list(ADescription) orelse ADescription =:= undefined), (is_list(APath) orelse APath =:= undefined), (is_list(AFileName) orelse AFileName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AName, ADescription, APath, AFileName),
     This.
 
 '$init'(This, AName, ADescription, APath, AFileName) when (is_list(AName) orelse AName =:= undefined), (is_list(ADescription) orelse ADescription =:= undefined), (is_list(APath) orelse APath =:= undefined), (is_list(AFileName) orelse AFileName =:= undefined) ->
     init_fields(This),
-        put({This, isEnabled}, false),
-        put({This, name}, AName),
-        put({This, description}, ADescription),
-        put({This, path}, APath),
-        put({This, fileName}, AFileName).
+        erlang:put({This, isEnabled}, false),
+        erlang:put({This, name}, AName),
+        erlang:put({This, description}, ADescription),
+        erlang:put({This, path}, APath),
+        erlang:put({This, fileName}, AFileName).
 
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        EnabledValueNode = 'DomSearchHelper':getNode(get({'EntryData':getInstance(), 'ENABLE'}), (get({Node, '$class'})):getChildNodes(Node)),
+        EnabledValueNode = 'DomSearchHelper':getNode(erlang:get({'EntryData':getInstance(), 'ENABLE'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
         IsEnabledString = 'DomNodeHelper':getTextNodeValue(EnabledValueNode),
-        put({This, isEnabled}, (fun(Target_N66759) -> (get({Target_N66759, '$class'})):getFromString(Target_N66759, IsEnabledString) end)('BooleanUtil':getInstance())),
+        erlang:put({This, isEnabled}, (fun(Target_N66759) -> (erlang:get({Target_N66759, '$class'})):getFromString(Target_N66759, IsEnabledString) end)('BooleanUtil':getInstance())),
         LogConfigData = 'LogConfigData':getInstance(),
-        NameValueNode = 'DomSearchHelper':getNode(get({LogConfigData, 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, name}, 'DomNodeHelper':getTextNodeValue(NameValueNode)),
-        DescriptionValueNode = 'DomSearchHelper':getNode(get({LogConfigData, 'DESCRIPTION'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, description}, 'DomNodeHelper':getTextNodeValue(DescriptionValueNode)),
-        FileValueNode = 'DomSearchHelper':getNode(get({LogConfigData, 'FILE'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, fileName}, 'DomNodeHelper':getTextNodeValue(FileValueNode)).
+        NameValueNode = 'DomSearchHelper':getNode(erlang:get({LogConfigData, 'NAME'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
+        erlang:put({This, name}, 'DomNodeHelper':getTextNodeValue(NameValueNode)),
+        DescriptionValueNode = 'DomSearchHelper':getNode(erlang:get({LogConfigData, 'DESCRIPTION'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
+        erlang:put({This, description}, 'DomNodeHelper':getTextNodeValue(DescriptionValueNode)),
+        FileValueNode = 'DomSearchHelper':getNode(erlang:get({LogConfigData, 'FILE'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
+        erlang:put({This, fileName}, 'DomNodeHelper':getTextNodeValue(FileValueNode)).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 isEnabled(This) ->
-        get({This, isEnabled}).
+        erlang:get({This, isEnabled}).
 
 enable(This) ->
-        put({This, isEnabled}, true).
+        erlang:put({This, isEnabled}, true).
 
 disable(This) ->
-        put({This, isEnabled}, false).
+        erlang:put({This, isEnabled}, false).
 
 getDescription(This) ->
-        get({This, description}).
+        erlang:get({This, description}).
 
 getFileName(This) ->
-        get({This, fileName}).
+        erlang:get({This, fileName}).
 
 setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value).
+        erlang:put({This, name}, Value).
 
 setDescription(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, description}, Value).
+        erlang:put({This, description}, Value).
 
 setPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, path}, Value).
+        erlang:put({This, path}, Value).
 
 setFileName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, fileName}, Value).
+        erlang:put({This, fileName}, Value).
 
 % throws Exception
 getDoc(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getFileName(This)),
-        File = 'AbFile':createAbFile((get({StringBuffer, '$class'})):toString(StringBuffer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getWebappPath()),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'PATH_GLOBALS':getInstance(), 'INIT_PATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getFileName(This)),
+        File = 'AbFile':createAbFile((erlang:get({StringBuffer, '$class'})):toString(StringBuffer)),
         Document = 'DomDocumentHelper':create('AbFileLocalInputStream':new(File)),
         Document.
 
 % throws Exception
 getTypeVector(This) ->
         LogKeyVector = 'BasicArrayListD':new(),
-        Document = (get({This, '$class'})):getDoc(This),
-        LogConfigTypesNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'LogConfigTypesData':getInstance(), 'NAME'})),
-        LogConfigTypesNode = (get({LogConfigTypesNodeList, '$class'})):item(LogConfigTypesNodeList, 0),
-        LogConfigTypeNodeVector = 'DomSearchHelper':getAllNodes(get({'LogConfigTypeData':getInstance(), 'NAME'}), (get({LogConfigTypesNode, '$class'})):getChildNodes(LogConfigTypesNode)),
-        Size = (get({LogConfigTypeNodeVector, '$class'})):size(LogConfigTypeNodeVector),
+        Document = (erlang:get({This, '$class'})):getDoc(This),
+        LogConfigTypesNodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get({'LogConfigTypesData':getInstance(), 'NAME'})),
+        LogConfigTypesNode = (erlang:get({LogConfigTypesNodeList, '$class'})):item(LogConfigTypesNodeList, 0),
+        LogConfigTypeNodeVector = 'DomSearchHelper':getAllNodes(erlang:get({'LogConfigTypeData':getInstance(), 'NAME'}), (erlang:get({LogConfigTypesNode, '$class'})):getChildNodes(LogConfigTypesNode)),
+        Size = (erlang:get({LogConfigTypeNodeVector, '$class'})):size(LogConfigTypeNodeVector),
         lists:foreach(fun(I) ->
-            Node = (get({LogConfigTypeNodeVector, '$class'})):get(LogConfigTypeNodeVector, I),
+            Node = (erlang:get({LogConfigTypeNodeVector, '$class'})):get(LogConfigTypeNodeVector, I),
             LogType = 'LogConfigTypes':getInstance(Node),
-            (get({LogKeyVector, '$class'})):add(LogKeyVector, LogType)
+            (erlang:get({LogKeyVector, '$class'})):add(LogKeyVector, LogType)
         end, lists:seq(0, Size - 1)),
         LogKeyVector.
 

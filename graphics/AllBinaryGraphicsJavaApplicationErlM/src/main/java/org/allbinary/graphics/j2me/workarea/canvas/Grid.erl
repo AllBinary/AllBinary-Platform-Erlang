@@ -20,17 +20,17 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, grid, undefined),
-    put({This, isGridOn}, true),
-    put({This, isGridPossible}, false),
-    put({This, zoom}, 3),
-    put({This, isChanged}, true),
+    erlang:put({This, isGridOn}, true),
+    erlang:put({This, isGridPossible}, false),
+    erlang:put({This, zoom}, 3),
+    erlang:put({This, isChanged}, true),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,39 +41,39 @@ new() ->
 new(Grid) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Grid),
     This.
 
 '$init'(This, Grid) ->
     init_fields(This),
-        put({This, grid}, get({Grid, grid})),
-        (get({This, '$class'})):showGrid(This, get({Grid, isGridOn})),
-        put({This, isGridPossible}, get({Grid, isGridPossible})),
-        (get({This, '$class'})):setZoom(This, (get({Grid, '$class'})):getZoom(Grid)).
+        erlang:put({This, grid}, erlang:get({Grid, grid})),
+        (erlang:get({This, '$class'})):showGrid(This, erlang:get({Grid, isGridOn})),
+        erlang:put({This, isGridPossible}, erlang:get({Grid, isGridPossible})),
+        (erlang:get({This, '$class'})):setZoom(This, (erlang:get({Grid, '$class'})):getZoom(Grid)).
 
 isGridOn(This) ->
-        get({This, isGridOn}).
+        erlang:get({This, isGridOn}).
 
 isGridPossible(This) ->
-        get({This, isGridPossible}).
+        erlang:get({This, isGridPossible}).
 
 getGrid(This) ->
-        get({This, grid}).
+        erlang:get({This, grid}).
 
 getZoom(This) ->
-        get({This, zoom}).
+        erlang:get({This, zoom}).
 
 showGrid(This, Value) when is_boolean(Value) ->
-        put({This, isGridOn}, Value).
+        erlang:put({This, isGridOn}, Value).
 
 setZoom(This, Zoom) when is_integer(Zoom) ->
-        put({local, zoom}, Zoom),
-        put({This, zoom}, get({local, zoom})),
-        case (get({This, zoom}) < 1) of
+        erlang:put({local, ?MODULE, 'N66209', zoom}, Zoom),
+        erlang:put({This, zoom}, erlang:get({local, ?MODULE, 'N66209', zoom})),
+        case (erlang:get({This, zoom}) < 1) of
             true ->
-            put({local, zoom}, 1);
+            erlang:put({local, ?MODULE, 'N66209', zoom}, 1);
             false -> ok
         end,
-        put({This, isChanged}, true).
+        erlang:put({This, isChanged}, true).
 

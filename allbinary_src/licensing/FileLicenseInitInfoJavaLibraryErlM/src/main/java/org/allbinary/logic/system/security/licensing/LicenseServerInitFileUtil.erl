@@ -29,15 +29,15 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'NULL_OUTPUT_STREAM'}, 'SimpleFileUtil':nullOutputStream()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, 'NULL_OUTPUT_STREAM'}, 'SimpleFileUtil':nullOutputStream()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,45 +47,45 @@ new() ->
 
 init(This) ->
         try
-            FilePath = get({'LicenseInitInfoUtil':getInstance(), 'INITFILENAME'}),
-            (fun(Target_N66144) -> (get({Target_N66144, '$class'})):setFilePath(Target_N66144, get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)('LicenseInitInfoUtil':getInstance()),
-            case (fun(Target_N66199) -> (get({Target_N66199, '$class'})):isFile(Target_N66199, FilePath) end)('FileFactory':getInstance()) of
+            FilePath = erlang:get({'LicenseInitInfoUtil':getInstance(), 'INITFILENAME'}),
+            (fun(Target_N66144) -> (erlang:get({Target_N66144, '$class'})):setFilePath(Target_N66144, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)('LicenseInitInfoUtil':getInstance()),
+            case (fun(Target_N66199) -> (erlang:get({Target_N66199, '$class'})):isFile(Target_N66199, FilePath) end)('FileFactory':getInstance()) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Using Existing License File", This, get({get({This, commonStrings}), 'INIT'}));
+                (fun(Target_N66264) -> (erlang:get({Target_N66264, '$class'})):putF(Target_N66264, "Using Existing License File", This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil}));
                 false ->
-                (get({This, '$class'})):write(This)
+                (erlang:get({This, '$class'})):write(This)
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E)
+            (fun(Target_N66335) -> (erlang:get({Target_N66335, '$class'})):put(Target_N66335, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 write(This) ->
-        put({local, fileOutputStream}, get({This, 'NULL_OUTPUT_STREAM'})),
+        erlang:put({local, ?MODULE, 'N66450', fileOutputStream}, erlang:get({This, 'NULL_OUTPUT_STREAM'})),
         try
             ResourceUtil = 'ResourceUtil':getInstance(),
-            FilePath = get({'LicenseInitInfoUtil':getInstance(), 'INITFILENAME'}),
-            InputStream = (get({ResourceUtil, '$class'})):getResourceAsStream(ResourceUtil, FilePath),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Writing Default License File", This, get({get({This, commonStrings}), 'INIT'})),
+            FilePath = erlang:get({'LicenseInitInfoUtil':getInstance(), 'INITFILENAME'}),
+            InputStream = (erlang:get({ResourceUtil, '$class'})):getResourceAsStream(ResourceUtil, FilePath),
+            (fun(Target_N66722) -> (erlang:get({Target_N66722, '$class'})):putF(Target_N66722, "Writing Default License File", This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
             FileStreamFactory = 'FileStreamFactory':getInstance(),
-            put({local, fileOutputStream}, (get({FileStreamFactory, '$class'})):getFileOutputStreamInstance(FileStreamFactory, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), FilePath)),
-            put({local, b}, 0),
-            put({local, index}, 0),
+            erlang:put({local, ?MODULE, 'N66450', fileOutputStream}, (erlang:get({FileStreamFactory, '$class'})):getFileOutputStreamInstance(FileStreamFactory, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), FilePath)),
+            erlang:put({local, ?MODULE, 'N66450', b}, 0),
+            erlang:put({local, ?MODULE, 'N66450', index}, 0),
             try (fun Loop() -> case true of true ->
-                put({local, b}, (get({InputStream, '$class'})):read(InputStream)),
-                case (get({local, b}) =:= (-1)) of
+                erlang:put({local, ?MODULE, 'N66450', b}, (erlang:get({InputStream, '$class'})):read(InputStream)),
+                case (erlang:get({local, ?MODULE, 'N66450', b}) =:= (-1)) of
                     true ->
                     throw('$break');
                     false -> ok
                 end,
-                (get({get({local, fileOutputStream}), '$class'})):write(get({local, fileOutputStream}), get({local, b})),
-                put({local, index}, get({local, index}) + 1),
+                (fun(Target_N67019) -> (erlang:get({Target_N67019, '$class'})):write(Target_N67019, erlang:get({local, ?MODULE, 'N66450', b})) end)(erlang:get({local, ?MODULE, 'N66450', fileOutputStream})),
+                erlang:put({local, ?MODULE, 'N66450', index}, erlang:get({local, ?MODULE, 'N66450', index}) + 1),
                 Loop();
             false -> ok end end)() catch throw:'$break' -> ok end,
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Wrote Bytes: ", get({local, index})]), This, get({get({This, commonStrings}), 'INIT'})),
-            (get({get({local, fileOutputStream}), '$class'})):flush(get({local, fileOutputStream}))
+            (fun(Target_N67074) -> (erlang:get({Target_N67074, '$class'})):putF(Target_N67074, allbinary_java:string_concat(["Wrote Bytes: ", erlang:get({local, ?MODULE, 'N66450', index})]), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N67139) -> (erlang:get({Target_N67139, '$class'})):flush(Target_N67139) end)(erlang:get({local, ?MODULE, 'N66450', fileOutputStream}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E)
+            (fun(Target_N67171) -> (erlang:get({Target_N67171, '$class'})):put(Target_N67171, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}), E) end)(erlang:get({This, logUtil}))
         after
-            (fun(Target_N66507) -> (get({Target_N66507, '$class'})):close(Target_N66507, get({local, fileOutputStream})) end)('StreamUtil':getInstance())
+            (fun(Target_N66507) -> (erlang:get({Target_N66507, '$class'})):close(Target_N66507, erlang:get({local, ?MODULE, 'N66450', fileOutputStream})) end)('StreamUtil':getInstance())
         end.
 

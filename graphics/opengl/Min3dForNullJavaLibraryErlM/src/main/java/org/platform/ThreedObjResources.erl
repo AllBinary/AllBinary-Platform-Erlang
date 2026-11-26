@@ -20,17 +20,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ThreedObjResources':new()),
+    erlang:put({?MODULE, instance}, 'ThreedObjResources':new()),
     ok.
 
 init_fields(This) ->
-    put({This, hashtable}, (fun(Target_N65754) -> (get({Target_N65754, '$class'})):createHashtable(Target_N65754) end)('StdUtil':getInstance())),
+    erlang:put({This, hashtable}, (fun(Target_N65754) -> (erlang:get({Target_N65754, '$class'})):createHashtable(Target_N65754) end)('StdUtil':getInstance())),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,11 +39,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ThreedObjResources', instance)).
+        erlang:get(allbinary_java:static_key('ThreedObjResources', instance)).
 
 get(This, ResourceName) when (is_list(ResourceName) orelse ResourceName =:= undefined) ->
         try
-        ResourceName2 = (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), ResourceName),
+        ResourceName2 = (fun(Target_N65841) -> (erlang:get({Target_N65841, '$class'})):get(Target_N65841, ResourceName) end)(erlang:get({This, hashtable})),
         case (ResourceName2 =/= undefined) of
             true ->
             throw({'$return', ResourceName2});

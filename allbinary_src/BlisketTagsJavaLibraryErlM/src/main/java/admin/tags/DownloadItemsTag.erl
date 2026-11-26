@@ -34,29 +34,29 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'TableTag':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'DownloadItemsHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'DownloadItemsRequestHelperFactory':new()).
+        (erlang:get({This, '$class'})):setTagHelperFactory(This, 'DownloadItemsHelperFactory':new()),
+        (erlang:get({This, '$class'})):setTagRequestHelperFactory(This, 'DownloadItemsRequestHelperFactory':new()).
 
 % throws JspTagException
 doStartTag(This) ->
         try
         try
-            case (get({This, '$class'})):isEnabled(This) of
+            case (erlang:get({This, '$class'})):isEnabled(This) of
                 true ->
-                case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+                case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                     true ->
-                    case (((((fun(Target_N65907) -> (get({Target_N65907, '$class'})):compareTo(Target_N65907, get(allbinary_java:static_key('GLOBALS2', 'BACKUP'))) end)((get({This, '$class'})):getCommand(This)) =/= 0) andalso ((fun(Target_N65954) -> (get({Target_N65954, '$class'})):compareTo(Target_N65954, get(allbinary_java:static_key('GLOBALS2', 'RESTORE'))) end)((get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66002) -> (get({Target_N66002, '$class'})):compareTo(Target_N66002, get({get({This, commonStrings}), 'CREATE'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66053) -> (get({Target_N66053, '$class'})):compareTo(Target_N66053, get({get({This, commonStrings}), 'DROP'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) of
+                    case (((((fun(Target_N65907) -> (erlang:get({Target_N65907, '$class'})):compareTo(Target_N65907, erlang:get(allbinary_java:static_key('GLOBALS2', 'BACKUP'))) end)((erlang:get({This, '$class'})):getCommand(This)) =/= 0) andalso ((fun(Target_N65954) -> (erlang:get({Target_N65954, '$class'})):compareTo(Target_N65954, erlang:get(allbinary_java:static_key('GLOBALS2', 'RESTORE'))) end)((erlang:get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66002) -> (erlang:get({Target_N66002, '$class'})):compareTo(Target_N66002, erlang:get({erlang:get({This, commonStrings}), 'CREATE'})) end)((erlang:get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66053) -> (erlang:get({Target_N66053, '$class'})):compareTo(Target_N66053, erlang:get({erlang:get({This, commonStrings}), 'DROP'})) end)((erlang:get({This, '$class'})):getCommand(This)) =/= 0)) of
                         true ->
-                        ParentTag = (get({This, '$class'})):getParent(This),
-                        (fun(Target_N66146) -> (get({Target_N66146, '$class'})):isValid(Target_N66146, This, ParentTag) end)('ParentInventoryTagHelper':getInstance()),
-                        (fun(Target_N66188) -> (get({Target_N66188, '$class'})):put(Target_N66188, get(allbinary_java:static_key('AbTagData', 'PARENT')), ParentTag) end)((get({This, '$class'})):getPropertiesHashMap(This));
+                        ParentTag = (erlang:get({This, '$class'})):getParent(This),
+                        (fun(Target_N66146) -> (erlang:get({Target_N66146, '$class'})):isValid(Target_N66146, This, ParentTag) end)('ParentInventoryTagHelper':getInstance()),
+                        (fun(Target_N66188) -> (erlang:get({Target_N66188, '$class'})):put(Target_N66188, erlang:get(allbinary_java:static_key('AbTagData', 'PARENT')), ParentTag) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This));
                         false -> ok
                     end,
                     throw({'$return', 'TableTag':doStartTag(This)});
@@ -64,10 +64,10 @@ doStartTag(This) ->
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, pointArray}, array:new(3000, {default, array:new(3000, {default, undefined})})),
+    erlang:put({?MODULE, pointArray}, array:new(3000, {default, array:new(3000, {default, undefined})})),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,12 +38,12 @@ new() ->
         ok.
 
 getInstance(X, Y) when is_integer(X), is_integer(Y) ->
-        put({local, point}, array:get(Y, array:get(X, get(allbinary_java:static_key('PointFactory', pointArray))))),
-        case (get({local, point}) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N65692', point}, array:get(Y, array:get(X, erlang:get(allbinary_java:static_key('PointFactory', pointArray))))),
+        case (erlang:get({local, ?MODULE, 'N65692', point}) =:= undefined) of
             true ->
-            put(allbinary_java:static_key('PointFactory', pointArray), array:set(X, array:set(Y, 'Point':new(X, Y), array:get(X, get(allbinary_java:static_key('PointFactory', pointArray)))), get(allbinary_java:static_key('PointFactory', pointArray)))),
-            put({local, point}, array:get(Y, array:get(X, get(allbinary_java:static_key('PointFactory', pointArray)))));
+            erlang:put(allbinary_java:static_key('PointFactory', pointArray), array:set(X, array:set(Y, 'Point':new(X, Y), array:get(X, erlang:get(allbinary_java:static_key('PointFactory', pointArray)))), erlang:get(allbinary_java:static_key('PointFactory', pointArray)))),
+            erlang:put({local, ?MODULE, 'N65692', point}, array:get(Y, array:get(X, erlang:get(allbinary_java:static_key('PointFactory', pointArray)))));
             false -> ok
         end,
-        get({local, point}).
+        erlang:get({local, ?MODULE, 'N65692', point}).
 

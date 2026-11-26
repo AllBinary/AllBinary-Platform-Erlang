@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AnimationFrameToImageUtil':new()),
+    erlang:put({?MODULE, instance}, 'AnimationFrameToImageUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,23 +39,23 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)).
+        erlang:get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)).
 
 % throws Exception
 getInstanceTranslate(This, Width, Height, AnimationInterface) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N65776) -> (get({Target_N65776, '$class'})):get(Target_N65776, atom_to_list(get({get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)), '$class'})), ((((Width * 3)) bsr 1)), ((((Height * 3)) bsr 1))) end)('GameFeatureImageCacheFactory':getInstance()),
-        Graphics = (get({Image, '$class'})):getGraphics(Image),
+        Image = (fun(Target_N65776) -> (erlang:get({Target_N65776, '$class'})):get(Target_N65776, atom_to_list(erlang:get({erlang:get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)), '$class'})), ((((Width * 3)) bsr 1)), ((((Height * 3)) bsr 1))) end)('GameFeatureImageCacheFactory':getInstance()),
+        Graphics = (erlang:get({Image, '$class'})):getGraphics(Image),
         TranlateX = ((Width bsr 2)),
         TranlateY = ((Height bsr 2)),
-        (get({Graphics, '$class'})):translate(Graphics, TranlateX, TranlateY),
-        (get({AnimationInterface, '$class'})):paintXY(AnimationInterface, Graphics, 0, 0),
-        (get({Graphics, '$class'})):translate(Graphics, (-TranlateX), (-TranlateY)),
+        (erlang:get({Graphics, '$class'})):translate(Graphics, TranlateX, TranlateY),
+        (erlang:get({AnimationInterface, '$class'})):paintXY(AnimationInterface, Graphics, 0, 0),
+        (erlang:get({Graphics, '$class'})):translate(Graphics, (-TranlateX), (-TranlateY)),
         Image.
 
 % throws Exception
 getInstanceWH(This, Width, Height, AnimationInterface) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N66287) -> (get({Target_N66287, '$class'})):get(Target_N66287, atom_to_list(get({get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
-        Graphics = (get({Image, '$class'})):getGraphics(Image),
-        (get({AnimationInterface, '$class'})):paintXY(AnimationInterface, Graphics, 0, 0),
+        Image = (fun(Target_N66287) -> (erlang:get({Target_N66287, '$class'})):get(Target_N66287, atom_to_list(erlang:get({erlang:get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
+        Graphics = (erlang:get({Image, '$class'})):getGraphics(Image),
+        (erlang:get({AnimationInterface, '$class'})):paintXY(AnimationInterface, Graphics, 0, 0),
         Image.
 

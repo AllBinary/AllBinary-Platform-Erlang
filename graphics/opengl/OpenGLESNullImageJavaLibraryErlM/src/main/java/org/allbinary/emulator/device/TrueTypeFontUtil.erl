@@ -26,21 +26,21 @@
     apply('TrueTypeFontUtilBase', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'TrueTypeFontUtil':new()),
+    erlang:put({?MODULE, instance}, 'TrueTypeFontUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, fontImage}, get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))),
+    erlang:put({This, fontImage}, erlang:get(allbinary_java:static_key('OpenGLESImage', 'NULL_OPENGL_IMAGE'))),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TrueTypeFontUtil', instance)).
+        erlang:get(allbinary_java:static_key('TrueTypeFontUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

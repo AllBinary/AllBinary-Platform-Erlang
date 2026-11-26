@@ -32,7 +32,7 @@
     apply('TagHelper', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, request, undefined),
     allbinary_java:init_field(This, id, undefined),
     allbinary_java:init_field(This, groupId, undefined),
@@ -43,43 +43,43 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     'TagHelper':'$init'(This),
     init_fields(This),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        (get({This, '$class'})):getFormData(This).
+        erlang:put({This, request}, (erlang:get({PageContext, '$class'})):getRequest(PageContext)),
+        (erlang:get({This, '$class'})):getFormData(This).
 
 getFormData(This) ->
-        put({This, id}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('OrderData', 'ID')))),
-        put({This, groupId}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('ShippingMethodData', 'GROUP')))),
-        put({This, status}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('OrderHistoryData', 'STATUS')))).
+        erlang:put({This, id}, (fun(Target_N66277) -> (erlang:get({Target_N66277, '$class'})):getParameter(Target_N66277, erlang:get(allbinary_java:static_key('OrderData', 'ID'))) end)(erlang:get({This, request}))),
+        erlang:put({This, groupId}, (fun(Target_N66335) -> (erlang:get({Target_N66335, '$class'})):getParameter(Target_N66335, erlang:get(allbinary_java:static_key('ShippingMethodData', 'GROUP'))) end)(erlang:get({This, request}))),
+        erlang:put({This, status}, (fun(Target_N66393) -> (erlang:get({Target_N66393, '$class'})):getParameter(Target_N66393, erlang:get(allbinary_java:static_key('OrderHistoryData', 'STATUS'))) end)(erlang:get({This, request}))).
 
 setOrderStatus(This, NewStatus) when (is_list(NewStatus) orelse NewStatus =:= undefined) ->
-        put({local, newStatus}, NewStatus),
+        erlang:put({local, ?MODULE, 'N66450', newStatus}, NewStatus),
         try
         try
-            case (get({local, newStatus}) =:= undefined) of
+            case (erlang:get({local, ?MODULE, 'N66450', newStatus}) =:= undefined) of
                 true ->
-                put({local, newStatus}, get({This, status}));
+                erlang:put({local, ?MODULE, 'N66450', newStatus}, erlang:get({This, status}));
                 false -> ok
             end,
-            Success = allbinary_java:string_concat(["Status successfully set to: ", get({local, newStatus})]),
-            (fun(Target_N66561) -> (get({Target_N66561, '$class'})):setStatus(Target_N66561, get({This, id}), get({This, groupId}), get({local, newStatus})) end)('OrderItemsEntityFactory':getInstance()),
-            case (fun(Target_N66622) -> (get({Target_N66622, '$class'})):contains(Target_N66622, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Success = allbinary_java:string_concat(["Status successfully set to: ", erlang:get({local, ?MODULE, 'N66450', newStatus})]),
+            (fun(Target_N66561) -> (erlang:get({Target_N66561, '$class'})):setStatus(Target_N66561, erlang:get({This, id}), erlang:get({This, groupId}), erlang:get({local, ?MODULE, 'N66450', newStatus})) end)('OrderItemsEntityFactory':getInstance()),
+            case (fun(Target_N66622) -> (erlang:get({Target_N66622, '$class'})):contains(Target_N66622, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "setOrderStatus(newStatus)");
+                (fun(Target_N66681) -> (erlang:get({Target_N66681, '$class'})):putF(Target_N66681, Success, This, "setOrderStatus(newStatus)") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to view order table",
-            case (fun(Target_N66780) -> (get({Target_N66780, '$class'})):contains(Target_N66780, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66780) -> (erlang:get({Target_N66780, '$class'})):contains(Target_N66780, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setOrderStatus(newStatus)", E);
+                (fun(Target_N66839) -> (erlang:get({Target_N66839, '$class'})):put(Target_N66839, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "setOrderStatus(newStatus)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -91,19 +91,19 @@ setOrderStatus(This, Argument1) ->
 setOrderStatus(This) ->
         try
         try
-            Success = allbinary_java:string_concat(["Status successfully set to: ", get({This, status})]),
-            (fun(Target_N67041) -> (get({Target_N67041, '$class'})):setStatus(Target_N67041, get({This, id}), get({This, groupId}), get({This, status})) end)('OrderItemsEntityFactory':getInstance()),
-            case (fun(Target_N67105) -> (get({Target_N67105, '$class'})):contains(Target_N67105, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Success = allbinary_java:string_concat(["Status successfully set to: ", erlang:get({This, status})]),
+            (fun(Target_N67041) -> (erlang:get({Target_N67041, '$class'})):setStatus(Target_N67041, erlang:get({This, id}), erlang:get({This, groupId}), erlang:get({This, status})) end)('OrderItemsEntityFactory':getInstance()),
+            case (fun(Target_N67105) -> (erlang:get({Target_N67105, '$class'})):contains(Target_N67105, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "setOrderStatus(newStatus)");
+                (fun(Target_N67164) -> (erlang:get({Target_N67164, '$class'})):putF(Target_N67164, Success, This, "setOrderStatus(newStatus)") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to view order table",
-            case (fun(Target_N67263) -> (get({Target_N67263, '$class'})):contains(Target_N67263, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67263) -> (erlang:get({Target_N67263, '$class'})):contains(Target_N67263, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setOrderStatus(newStatus)", E);
+                (fun(Target_N67322) -> (erlang:get({Target_N67322, '$class'})):put(Target_N67322, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "setOrderStatus(newStatus)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})

@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TransactionTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'TransactionTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'SALE'}, 'TransactionType':new("Sale")),
-    put({This, 'CREDIT'}, 'TransactionType':new("Credit")),
-    put({This, 'AUTHORIZATION'}, 'TransactionType':new("Authorization")),
-    put({This, 'DELAYEDCAPTURE'}, 'TransactionType':new("Delayed Capture")),
-    put({This, 'VOID'}, 'TransactionType':new("Void")),
-    put({This, 'INQUIRY'}, 'TransactionType':new("Inquiry")),
+    erlang:put({This, 'SALE'}, 'TransactionType':new("Sale")),
+    erlang:put({This, 'CREDIT'}, 'TransactionType':new("Credit")),
+    erlang:put({This, 'AUTHORIZATION'}, 'TransactionType':new("Authorization")),
+    erlang:put({This, 'DELAYEDCAPTURE'}, 'TransactionType':new("Delayed Capture")),
+    erlang:put({This, 'VOID'}, 'TransactionType':new("Void")),
+    erlang:put({This, 'INQUIRY'}, 'TransactionType':new("Inquiry")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,5 +42,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TransactionTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('TransactionTypeFactory', instance)).
 

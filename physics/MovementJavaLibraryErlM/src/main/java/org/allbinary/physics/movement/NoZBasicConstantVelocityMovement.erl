@@ -32,58 +32,58 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, velocityProperties, undefined),
-    put({This, speedBasicDecimal}, get(allbinary_java:static_key('BasicDecimal', 'ZERO_BIGDECIMAL'))),
-    put({This, axisMathVectorUtil}, 'AxisMathVectorUtil':getInstance()),
+    erlang:put({This, speedBasicDecimal}, erlang:get(allbinary_java:static_key('BasicDecimal', 'ZERO_BIGDECIMAL'))),
+    erlang:put({This, axisMathVectorUtil}, 'AxisMathVectorUtil':getInstance()),
     ok.
 
 
 new(BasicDecimal, VelocityProperties) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicDecimal, VelocityProperties),
     This.
 
 '$init'(This, BasicDecimal, VelocityProperties) ->
     'Movement':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setSpeedBasicDecimal(This, BasicDecimal),
-        put({This, velocityProperties}, VelocityProperties).
+        (erlang:get({This, '$class'})):setSpeedBasicDecimal(This, BasicDecimal),
+        erlang:put({This, velocityProperties}, VelocityProperties).
 
 init(This, SpeedBasicDecimal, Angle, OtherAngle) when is_integer(Angle), is_integer(OtherAngle) ->
-        put({This, speedBasicDecimal}, SpeedBasicDecimal),
+        erlang:put({This, speedBasicDecimal}, SpeedBasicDecimal),
         AngleFactory = 'AngleFactory':getInstance(),
-        (get({get({This, velocityProperties}), '$class'})):setVelocityWithBigDecimal(get({This, velocityProperties}), SpeedBasicDecimal, (get({AngleFactory, '$class'})):getAt(AngleFactory, Angle), (get({AngleFactory, '$class'})):getAt(AngleFactory, OtherAngle));
+        (fun(Target_N66145) -> (erlang:get({Target_N66145, '$class'})):setVelocityWithBigDecimal(Target_N66145, SpeedBasicDecimal, (erlang:get({AngleFactory, '$class'})):getAt(AngleFactory, Angle), (erlang:get({AngleFactory, '$class'})):getAt(AngleFactory, OtherAngle)) end)(erlang:get({This, velocityProperties}));
 init(This, Argument1, Argument2, Argument3) ->
     'Movement':init(This, Argument1, Argument2, Argument3).
 
 moveOutsideRadius(This, Layer, Radius, Angle, OtherAngle) when is_integer(Radius), is_integer(Angle), is_integer(OtherAngle) ->
-        ScaleFactorValue = (get({get({This, speedBasicDecimal}), '$class'})):getScaledFactorValue(get({This, speedBasicDecimal})),
-        XVector = trunc((((get({get({This, axisMathVectorUtil}), '$class'})):calculateX(get({This, axisMathVectorUtil}), Radius, Angle) / ScaleFactorValue))),
-        YVector = trunc((((get({get({This, axisMathVectorUtil}), '$class'})):calculateY(get({This, axisMathVectorUtil}), Radius, Angle) / ScaleFactorValue))),
-        (get({Layer, '$class'})):moveDXYZ(Layer, XVector, YVector, 0);
+        ScaleFactorValue = (fun(Target_N66323) -> (erlang:get({Target_N66323, '$class'})):getScaledFactorValue(Target_N66323) end)(erlang:get({This, speedBasicDecimal})),
+        XVector = trunc((allbinary_java:divide((fun(Target_N66375) -> (erlang:get({Target_N66375, '$class'})):calculateX(Target_N66375, Radius, Angle) end)(erlang:get({This, axisMathVectorUtil})), ScaleFactorValue))),
+        YVector = trunc((allbinary_java:divide((fun(Target_N66461) -> (erlang:get({Target_N66461, '$class'})):calculateY(Target_N66461, Radius, Angle) end)(erlang:get({This, axisMathVectorUtil})), ScaleFactorValue))),
+        (erlang:get({Layer, '$class'})):moveDXYZ(Layer, XVector, YVector, 0);
 moveOutsideRadius(This, Argument1, Argument2, Argument3, Argument4) ->
     'Movement':moveOutsideRadius(This, Argument1, Argument2, Argument3, Argument4).
 
 % throws Exception
 process(This, Layer) ->
-        (get({Layer, '$class'})):moveDXYZ(Layer, (fun(Target_N66677) -> (get({Target_N66677, '$class'})):getScaled(Target_N66677) end)((get({get({This, velocityProperties}), '$class'})):getVelocityXBasicDecimalP(get({This, velocityProperties}))), (fun(Target_N66704) -> (get({Target_N66704, '$class'})):getScaled(Target_N66704) end)((get({get({This, velocityProperties}), '$class'})):getVelocityYBasicDecimalP(get({This, velocityProperties}))), 0).
+        (erlang:get({Layer, '$class'})):moveDXYZ(Layer, (fun(Target_N66677) -> (erlang:get({Target_N66677, '$class'})):getScaled(Target_N66677) end)((fun(Target_N66684) -> (erlang:get({Target_N66684, '$class'})):getVelocityXBasicDecimalP(Target_N66684) end)(erlang:get({This, velocityProperties}))), (fun(Target_N66704) -> (erlang:get({Target_N66704, '$class'})):getScaled(Target_N66704) end)((fun(Target_N66711) -> (erlang:get({Target_N66711, '$class'})):getVelocityYBasicDecimalP(Target_N66711) end)(erlang:get({This, velocityProperties}))), 0).
 
 toString(This) ->
-        (get({get({This, velocityProperties}), '$class'})):toString(get({This, velocityProperties})).
+        (fun(Target_N66808) -> (erlang:get({Target_N66808, '$class'})):toString(Target_N66808) end)(erlang:get({This, velocityProperties})).
 
 stop(This) ->
-        (get({get({This, velocityProperties}), '$class'})):zero(get({This, velocityProperties})).
+        (fun(Target_N66861) -> (erlang:get({Target_N66861, '$class'})):zero(Target_N66861) end)(erlang:get({This, velocityProperties})).
 
 getVelocityProperties(This) ->
-        get({This, velocityProperties}).
+        erlang:get({This, velocityProperties}).
 
 setVelocityProperties(This, VelocityProperties) ->
-        put({This, velocityProperties}, VelocityProperties).
+        erlang:put({This, velocityProperties}, VelocityProperties).
 
 setSpeedBasicDecimal(This, SpeedBasicDecimal) ->
-        put({This, speedBasicDecimal}, SpeedBasicDecimal).
+        erlang:put({This, speedBasicDecimal}, SpeedBasicDecimal).
 
 getSpeedBasicDecimal(This) ->
-        get({This, speedBasicDecimal}).
+        erlang:get({This, speedBasicDecimal}).
 

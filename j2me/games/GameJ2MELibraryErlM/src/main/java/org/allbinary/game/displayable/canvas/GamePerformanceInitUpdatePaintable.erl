@@ -33,18 +33,18 @@
     apply('InitUpdatePaintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, halfHeight}, (fun(Target_N65888) -> (get({Target_N65888, '$class'})):getLastHalfHeight(Target_N65888) end)('DisplayInfoSingleton':getInstance())),
-    put({This, yArray}, array:from_list([(get({This, halfHeight}) + 30), (get({This, halfHeight}) + 30), ((get({This, halfHeight}) + 30) + 15), ((get({This, halfHeight}) + 30) + 15), ((get({This, halfHeight}) + 30) + 30), ((get({This, halfHeight}) + 30) + 30), ((get({This, halfHeight}) + 30) + 45), ((get({This, halfHeight}) + 30) + 45)])),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, baseRefreshHelperCharArray}, array:new(0, {default, array:new(0, {default, 0})})),
+    erlang:put({This, halfHeight}, (fun(Target_N65888) -> (erlang:get({Target_N65888, '$class'})):getLastHalfHeight(Target_N65888) end)('DisplayInfoSingleton':getInstance())),
+    erlang:put({This, yArray}, array:from_list([(erlang:get({This, halfHeight}) + 30), (erlang:get({This, halfHeight}) + 30), ((erlang:get({This, halfHeight}) + 30) + 15), ((erlang:get({This, halfHeight}) + 30) + 15), ((erlang:get({This, halfHeight}) + 30) + 30), ((erlang:get({This, halfHeight}) + 30) + 30), ((erlang:get({This, halfHeight}) + 30) + 45), ((erlang:get({This, halfHeight}) + 30) + 45)])),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, baseRefreshHelperCharArray}, array:new(0, {default, array:new(0, {default, 0})})),
     allbinary_java:init_field(This, defaultStringWidth, 0),
-    put({This, 'RED'}, (fun(Target_N66655) -> (get({Target_N66655, '$class'})):intValue(Target_N66655) end)(get({'BasicColorFactory':getInstance(), 'RED'}))),
+    erlang:put({This, 'RED'}, (fun(Target_N66655) -> (erlang:get({Target_N66655, '$class'})):intValue(Target_N66655) end)(erlang:get({'BasicColorFactory':getInstance(), 'RED'}))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,30 +54,30 @@ new() ->
 
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, defaultStringWidth}, 'MyFontProcessor':defaultStringWidth(Font, 2)),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, defaultStringWidth}, 'MyFontProcessor':defaultStringWidth(Font, 2)),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 init(This) ->
         ok.
 
 update(This) ->
-        put({This, baseRefreshHelperCharArray}, (fun(Target_N66578) -> (get({Target_N66578, '$class'})):to2DCharArray(Target_N66578) end)('GameStatisticsFactory':getInstance())).
+        erlang:put({This, baseRefreshHelperCharArray}, (fun(Target_N66578) -> (erlang:get({Target_N66578, '$class'})):to2DCharArray(Target_N66578) end)('GameStatisticsFactory':getInstance())).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({Graphics, '$class'})):setColor(Graphics, get({This, 'RED'})),
-        put({local, charArray}, undefined),
-        put({local, charArray2}, undefined),
-        put({local, size2}, 0),
-        put({local, size3}, 0),
-        Size = (array:size(get({This, baseRefreshHelperCharArray})) - 2),
+        (fun(Target_N66709) -> (erlang:get({Target_N66709, '$class'})):process(Target_N66709, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, 'RED'})),
+        erlang:put({local, ?MODULE, 'N66698', charArray}, undefined),
+        erlang:put({local, ?MODULE, 'N66698', charArray2}, undefined),
+        erlang:put({local, ?MODULE, 'N66698', size2}, 0),
+        erlang:put({local, ?MODULE, 'N66698', size3}, 0),
+        Size = (array:size(erlang:get({This, baseRefreshHelperCharArray})) - 2),
         lists:foreach(fun(Index) ->
-            put({local, charArray}, array:get(Index, get({This, baseRefreshHelperCharArray}))),
-            put({local, charArray2}, array:get((Index + 1), get({This, baseRefreshHelperCharArray}))),
-            put({local, size2}, array:size(get({local, charArray}))),
-            put({local, size3}, array:size(get({local, charArray2}))),
-            (get({Graphics, '$class'})):drawChars(Graphics, get({local, charArray}), 0, get({local, size2}), 0, array:get(Index, get({This, yArray})), 0),
-            (get({Graphics, '$class'})):drawChars(Graphics, get({local, charArray2}), 0, get({local, size3}), (get({local, size2}) * get({This, defaultStringWidth})), array:get((Index + 1), get({This, yArray})), 0)
+            erlang:put({local, ?MODULE, 'N66698', charArray}, array:get(Index, erlang:get({This, baseRefreshHelperCharArray}))),
+            erlang:put({local, ?MODULE, 'N66698', charArray2}, array:get((Index + 1), erlang:get({This, baseRefreshHelperCharArray}))),
+            erlang:put({local, ?MODULE, 'N66698', size2}, array:size(erlang:get({local, ?MODULE, 'N66698', charArray}))),
+            erlang:put({local, ?MODULE, 'N66698', size3}, array:size(erlang:get({local, ?MODULE, 'N66698', charArray2}))),
+            (erlang:get({Graphics, '$class'})):drawChars(Graphics, erlang:get({local, ?MODULE, 'N66698', charArray}), 0, erlang:get({local, ?MODULE, 'N66698', size2}), 0, array:get(Index, erlang:get({This, yArray})), 0),
+            (erlang:get({Graphics, '$class'})):drawChars(Graphics, erlang:get({local, ?MODULE, 'N66698', charArray2}), 0, erlang:get({local, ?MODULE, 'N66698', size3}), (erlang:get({local, ?MODULE, 'N66698', size2}) * erlang:get({This, defaultStringWidth})), array:get((Index + 1), erlang:get({This, yArray})), 0)
         end, lists:seq(Size, 0, -2)).
 

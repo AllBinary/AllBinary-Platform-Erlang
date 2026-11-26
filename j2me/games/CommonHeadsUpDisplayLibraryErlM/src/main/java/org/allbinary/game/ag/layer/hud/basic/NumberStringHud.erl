@@ -47,67 +47,67 @@ init_fields(This) ->
 new(PrependString, Max, Location, Direction, BufferZone, BasicColor) when (is_list(PrependString) orelse PrependString =:= undefined), is_integer(Max), is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PrependString, Max, Location, Direction, BufferZone, BasicColor),
     This.
 
 '$init'(This, PrependString, Max, Location, Direction, BufferZone, BasicColor) when (is_list(PrependString) orelse PrependString =:= undefined), is_integer(Max), is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
         'BasicHud':'$init'(This, Location, Direction, BufferZone, BasicColor),
         init_fields(This),
-        put({This, prependString}, PrependString),
-        put({This, 'PREPEND_STRING'}, (get({PrependString, '$class'})):toCharArray(PrependString)),
-        put({This, valueString}, array:get(0, get({'PrimitiveLongSingleton':getInstance(), 'NUMBER_CHAR_ARRAYS'}))),
-        put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen((Max + 1))),
-        put({This, max}, Max),
-        put({This, value}, 0),
+        erlang:put({This, prependString}, PrependString),
+        erlang:put({This, 'PREPEND_STRING'}, (erlang:get({PrependString, '$class'})):toCharArray(PrependString)),
+        erlang:put({This, valueString}, array:get(0, erlang:get({'PrimitiveLongSingleton':getInstance(), 'NUMBER_CHAR_ARRAYS'}))),
+        erlang:put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen((Max + 1))),
+        erlang:put({This, max}, Max),
+        erlang:put({This, value}, 0),
         case (Direction =:= 0) of
             true ->
-            erlang:error({'RuntimeException', get({'BasicHudFactory':getInstance(), 'DIRECTION_EXCEPTION'})});
+            erlang:error({'RuntimeException', erlang:get({'BasicHudFactory':getInstance(), 'DIRECTION_EXCEPTION'})});
             false -> ok
         end.
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, offset}, ((get({Font, '$class'})):stringWidth(Font, get({This, prependString})) + 'MyFontProcessor':defaultCharWidth(Font))),
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, offset}, ((erlang:get({Font, '$class'})):stringWidth(Font, erlang:get({This, prependString})) + 'MyFontProcessor':defaultCharWidth(Font))),
         'BasicHud':updateMeasurement(This, Graphics).
 
 get(This) ->
-        get({This, value}).
+        erlang:get({This, value}).
 
 add(This, Value) when is_integer(Value) ->
-        (get({This, '$class'})):set(This, (get({This, value}) + Value));
+        (erlang:get({This, '$class'})):set(This, (erlang:get({This, value}) + Value));
 add(This, Argument1) ->
     'BasicHud':add(This, Argument1).
 
 set(This, Value) when is_integer(Value) ->
-        put({This, value}, Value),
-        case (get({This, value}) > get({This, max})) of
+        erlang:put({This, value}, Value),
+        case (erlang:get({This, value}) > erlang:get({This, max})) of
             true ->
-            put({This, value}, 0);
+            erlang:put({This, value}, 0);
             false -> ok
         end,
-        put({This, valueString}, (get({get({This, primitiveLongUtil}), '$class'})):getCharArray(get({This, primitiveLongUtil}), get({This, value}))),
-        put({This, valueTotalDigits}, (get({get({This, primitiveLongUtil}), '$class'})):getCurrentTotalDigits(get({This, primitiveLongUtil})));
+        erlang:put({This, valueString}, (fun(Target_N67104) -> (erlang:get({Target_N67104, '$class'})):getCharArray(Target_N67104, erlang:get({This, value})) end)(erlang:get({This, primitiveLongUtil}))),
+        erlang:put({This, valueTotalDigits}, (fun(Target_N67157) -> (erlang:get({Target_N67157, '$class'})):getCurrentTotalDigits(Target_N67157) end)(erlang:get({This, primitiveLongUtil})));
 set(This, Argument1) ->
     'BasicHud':set(This, Argument1).
 
 reduce(This, Value) when is_integer(Value) ->
-        (get({This, '$class'})):set(This, (get({This, value}) - Value));
+        (erlang:get({This, '$class'})):set(This, (erlang:get({This, value}) - Value));
 reduce(This, Argument1) ->
     'BasicHud':reduce(This, Argument1).
 
 paint(This, Graphics) ->
-        'BasicHud':paintDX(This, Graphics, get({This, 'PREPEND_STRING'}), 0, array:size(get({This, 'PREPEND_STRING'})), get({This, valueString}), 0, get({This, valueTotalDigits}), get({This, offset})).
+        'BasicHud':paintDX(This, Graphics, erlang:get({This, 'PREPEND_STRING'}), 0, array:size(erlang:get({This, 'PREPEND_STRING'})), erlang:get({This, valueString}), 0, erlang:get({This, valueTotalDigits}), erlang:get({This, offset})).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        CharArray = get({This, 'PREPEND_STRING'}),
-        Len = array:size(get({This, 'PREPEND_STRING'})),
-        CharArray2 = get({This, valueString}),
-        Len2 = get({This, valueTotalDigits}),
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This)),
-        (get({Graphics, '$class'})):drawChars(Graphics, CharArray, 0, Len, X, Y, 0),
-        (get({Graphics, '$class'})):drawChars(Graphics, CharArray2, 0, Len2, (X - get({This, offset})), Y, 0);
+        (fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):process(Target_N67483, Graphics) end)(erlang:get({This, myFontProcessor})),
+        CharArray = erlang:get({This, 'PREPEND_STRING'}),
+        Len = array:size(erlang:get({This, 'PREPEND_STRING'})),
+        CharArray2 = erlang:get({This, valueString}),
+        Len2 = erlang:get({This, valueTotalDigits}),
+        (fun(Target_N67679) -> (erlang:get({Target_N67679, '$class'})):setBasicColorP(Target_N67679, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This)) end)(erlang:get({This, basicSetColorUtil})),
+        (erlang:get({Graphics, '$class'})):drawChars(Graphics, CharArray, 0, Len, X, Y, 0),
+        (erlang:get({Graphics, '$class'})):drawChars(Graphics, CharArray2, 0, Len2, (X - erlang:get({This, offset})), Y, 0);
 paintXY(This, Argument1, Argument2, Argument3) ->
     'BasicHud':paintXY(This, Argument1, Argument2, Argument3).
 

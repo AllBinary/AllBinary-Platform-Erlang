@@ -29,20 +29,20 @@ init_fields(This) ->
     allbinary_java:init_field(This, modelViewProjection, undefined),
     allbinary_java:init_field(This, colorOpenGLProcessor, undefined),
     allbinary_java:init_field(This, vertexOpenGLProcessor, undefined),
-    put({This, useProgramShaderOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
-    put({This, shaderMatrixOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
-    put({This, colorEnableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
-    put({This, normalEnableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
-    put({This, vertexEnableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
-    put({This, textureEnableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
-    put({This, colorDisableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
-    put({This, normalDisableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
-    put({This, vertexDisableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
-    put({This, textureDisableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
-    put({This, uniformLightPositionOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
-    put({This, uniformLightColorOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
-    put({This, uniformCameraPositionOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
-    put({This, uniformTextureUnitOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
+    erlang:put({This, useProgramShaderOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
+    erlang:put({This, shaderMatrixOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
+    erlang:put({This, colorEnableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
+    erlang:put({This, normalEnableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
+    erlang:put({This, vertexEnableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
+    erlang:put({This, textureEnableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
+    erlang:put({This, colorDisableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
+    erlang:put({This, normalDisableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
+    erlang:put({This, vertexDisableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
+    erlang:put({This, textureDisableVertexAttribArrayOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()),
+    erlang:put({This, uniformLightPositionOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
+    erlang:put({This, uniformLightColorOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
+    erlang:put({This, uniformCameraPositionOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
+    erlang:put({This, uniformTextureUnitOpenGLProcessor}, 'NullOpenGLTextureProcessor':getInstance()),
     allbinary_java:init_field(This, programHandle, 0),
     ok.
 
@@ -50,21 +50,21 @@ init_fields(This) ->
 new(RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor) when (is_list(RequiresOpenGLVersion) orelse RequiresOpenGLVersion =:= undefined), (is_tuple(ShaderArray) orelse ShaderArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor),
     This.
 
 '$init'(This, RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor) when (is_list(RequiresOpenGLVersion) orelse RequiresOpenGLVersion =:= undefined), (is_tuple(ShaderArray) orelse ShaderArray =:= undefined) ->
     init_fields(This),
-        put({This, requiresOpenGLVersion}, RequiresOpenGLVersion),
-        put({This, shaderArray}, ShaderArray),
-        put({This, shaderInitializer}, ShaderInitializer),
-        put({This, compositeShaderUpdater}, CompositeShaderUpdater),
-        put({This, modelViewProjection}, ModelViewProjection),
-        put({This, colorOpenGLProcessor}, ColorOpenGLProcessor),
-        put({This, vertexOpenGLProcessor}, VertexOpenGLProcessor),
-        put({This, disableProgramShaderOpenGLProcessor}, DisableProgramShaderOpenGLProcessor).
+        erlang:put({This, requiresOpenGLVersion}, RequiresOpenGLVersion),
+        erlang:put({This, shaderArray}, ShaderArray),
+        erlang:put({This, shaderInitializer}, ShaderInitializer),
+        erlang:put({This, compositeShaderUpdater}, CompositeShaderUpdater),
+        erlang:put({This, modelViewProjection}, ModelViewProjection),
+        erlang:put({This, colorOpenGLProcessor}, ColorOpenGLProcessor),
+        erlang:put({This, vertexOpenGLProcessor}, VertexOpenGLProcessor),
+        erlang:put({This, disableProgramShaderOpenGLProcessor}, DisableProgramShaderOpenGLProcessor).
 
 init(This, Gl) ->
-        put({This, programHandle}, (get({get({This, shaderInitializer}), '$class'})):init(get({This, shaderInitializer}), Gl, get({This, shaderArray}), get({get({This, compositeShaderUpdater}), attributeArray}))).
+        erlang:put({This, programHandle}, (fun(Target_N67101) -> (erlang:get({Target_N67101, '$class'})):init(Target_N67101, Gl, erlang:get({This, shaderArray}), erlang:get({erlang:get({This, compositeShaderUpdater}), attributeArray})) end)(erlang:get({This, shaderInitializer}))).
 

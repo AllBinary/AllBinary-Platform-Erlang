@@ -20,33 +20,33 @@
     apply('AbSqlBean', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, sqlCommandLog}, 'StringMaker':new()),
-    put({This, 'GRANT_ALL'}, "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON "),
-    put({This, 'DOT_STAR'}, ".*"),
-    put({This, 'TO'}, " TO "),
-    put({This, 'AT_LOCALHOST'}, "@localhost"),
-    put({This, 'IDENTIFIED_BY'}, " IDENTIFIED BY '"),
-    put({This, 'WITH_GRANT_OPTION'}, "' WITH GRANT OPTION"),
-    put({This, 'FAILED'}, "Failed"),
-    put({This, 'GET_HOST_NAME'}, "getHostName()"),
-    put({This, 'METHOD_ADD_USER'}, "addUser()"),
-    put({This, 'METHOD_ADD_USERS'}, "addUsers()"),
-    put({This, 'METHOD_ADD_DB'}, "addDb()"),
-    put({This, 'METHOD_ADD_DATABASES'}, "addDatabases()"),
-    put({This, 'METHOD_ADD_TABLES'}, "addTables()"),
-    put({This, 'UNABLE_TO_CREATE_USER'}, "Unable to Create User: "),
-    put({This, 'UNABLE_TO_CREATE_DATABASE'}, "Unable to Create Database: "),
-    put({This, 'UNABLE_TO_CREATE_TABLES'}, "Unable to Create Tables"),
-    put({This, 'ADD_TABLES_RESULTS_LABEL'}, "Add Table Results: "),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, sqlCommandLog}, 'StringMaker':new()),
+    erlang:put({This, 'GRANT_ALL'}, "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON "),
+    erlang:put({This, 'DOT_STAR'}, ".*"),
+    erlang:put({This, 'TO'}, " TO "),
+    erlang:put({This, 'AT_LOCALHOST'}, "@localhost"),
+    erlang:put({This, 'IDENTIFIED_BY'}, " IDENTIFIED BY '"),
+    erlang:put({This, 'WITH_GRANT_OPTION'}, "' WITH GRANT OPTION"),
+    erlang:put({This, 'FAILED'}, "Failed"),
+    erlang:put({This, 'GET_HOST_NAME'}, "getHostName()"),
+    erlang:put({This, 'METHOD_ADD_USER'}, "addUser()"),
+    erlang:put({This, 'METHOD_ADD_USERS'}, "addUsers()"),
+    erlang:put({This, 'METHOD_ADD_DB'}, "addDb()"),
+    erlang:put({This, 'METHOD_ADD_DATABASES'}, "addDatabases()"),
+    erlang:put({This, 'METHOD_ADD_TABLES'}, "addTables()"),
+    erlang:put({This, 'UNABLE_TO_CREATE_USER'}, "Unable to Create User: "),
+    erlang:put({This, 'UNABLE_TO_CREATE_DATABASE'}, "Unable to Create Database: "),
+    erlang:put({This, 'UNABLE_TO_CREATE_TABLES'}, "Unable to Create Tables"),
+    erlang:put({This, 'ADD_TABLES_RESULTS_LABEL'}, "Add Table Results: "),
     ok.
 
 
 new(DatabaseConnectionInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DatabaseConnectionInfoInterface),
     This.
 
@@ -61,9 +61,9 @@ getHostName(This) ->
         try
         try
             Addr = 'InetAddress':getLocalHost(),
-            throw({'$return', (get({Addr, '$class'})):getHostName(Addr)})
+            throw({'$return', (erlang:get({Addr, '$class'})):getHostName(Addr)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({This, 'FAILED'}), This, get({This, 'GET_HOST_NAME'}), E),
+            (fun(Target_N66793) -> (erlang:get({Target_N66793, '$class'})):put(Target_N66793, erlang:get({This, 'FAILED'}), This, erlang:get({This, 'GET_HOST_NAME'}), E) end)(erlang:get({This, logUtil})),
             throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -71,18 +71,18 @@ getHostName(This) ->
 % throws Exception
 addDbUser(This, HostName, Db, UserName, Password) when (is_list(HostName) orelse HostName =:= undefined), (is_list(Db) orelse Db =:= undefined), (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'GRANT_ALL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Db),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'DOT_STAR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'TO'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, UserName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, HostName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IDENTIFIED_BY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Password),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'WITH_GRANT_OPTION'})),
-        SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
-        (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), SqlStatement),
-        (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), get({get({This, commonSeps}), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'GRANT_ALL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Db),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'DOT_STAR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'TO'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, UserName),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, HostName),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'IDENTIFIED_BY'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Password),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'WITH_GRANT_OPTION'})),
+        SqlStatement = (erlang:get({StringBuffer, '$class'})):toString(StringBuffer),
+        (fun(Target_N67291) -> (erlang:get({Target_N67291, '$class'})):append(Target_N67291, SqlStatement) end)(erlang:get({This, sqlCommandLog})),
+        (fun(Target_N67325) -> (erlang:get({Target_N67325, '$class'})):append(Target_N67325, erlang:get({erlang:get({This, commonSeps}), 'NEW_LINE'})) end)(erlang:get({This, sqlCommandLog})),
         'AbSqlBean':executeSQLStatement(This, SqlStatement),
         true;
 addDbUser(This, Argument1, Argument2, Argument3, Argument4) ->
@@ -91,16 +91,16 @@ addDbUser(This, Argument1, Argument2, Argument3, Argument4) ->
 addDbUser(This, Db, UserName, Password) when (is_list(Db) orelse Db =:= undefined), (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
         try
         try
-            (get({This, '$class'})):addDbUser(This, get({This, 'AT_LOCALHOST'}), Db, UserName, Password),
-            HostName = (get({This, '$class'})):getHostName(This),
+            (erlang:get({This, '$class'})):addDbUser(This, erlang:get({This, 'AT_LOCALHOST'}), Db, UserName, Password),
+            HostName = (erlang:get({This, '$class'})):getHostName(This),
             case (HostName =/= undefined) of
                 true ->
-                (get({This, '$class'})):addDbUser(This, HostName, Db, UserName, Password);
+                (erlang:get({This, '$class'})):addDbUser(This, HostName, Db, UserName, Password);
                 false -> ok
             end,
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'UNABLE_TO_CREATE_USER'}), UserName]), This, get({This, 'METHOD_ADD_USER'}), E),
+            (fun(Target_N67708) -> (erlang:get({Target_N67708, '$class'})):put(Target_N67708, allbinary_java:string_concat([erlang:get({This, 'UNABLE_TO_CREATE_USER'}), UserName]), This, erlang:get({This, 'METHOD_ADD_USER'}), E) end)(erlang:get({This, logUtil})),
             throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
@@ -110,13 +110,13 @@ addDbUser(This, Argument1, Argument2, Argument3) ->
 addDb(This, Db) when (is_list(Db) orelse Db =:= undefined) ->
         try
         try
-            SqlStatement = allbinary_java:string_concat([get({get({This, sqlStrings}), 'CREATE_DATABASE'}), Db]),
-            (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), SqlStatement),
-            (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), get({get({This, commonSeps}), 'NEW_LINE'})),
+            SqlStatement = allbinary_java:string_concat([erlang:get({erlang:get({This, sqlStrings}), 'CREATE_DATABASE'}), Db]),
+            (fun(Target_N67957) -> (erlang:get({Target_N67957, '$class'})):append(Target_N67957, SqlStatement) end)(erlang:get({This, sqlCommandLog})),
+            (fun(Target_N67991) -> (erlang:get({Target_N67991, '$class'})):append(Target_N67991, erlang:get({erlang:get({This, commonSeps}), 'NEW_LINE'})) end)(erlang:get({This, sqlCommandLog})),
             'AbSqlBean':executeSQLStatement(This, SqlStatement),
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), allbinary_java:string_concat([get({This, 'UNABLE_TO_CREATE_DATABASE'}), Db]), This, get({This, 'METHOD_ADD_DB'}), E),
+            (fun(Target_N68094) -> (erlang:get({Target_N68094, '$class'})):put(Target_N68094, allbinary_java:string_concat([erlang:get({This, 'UNABLE_TO_CREATE_DATABASE'}), Db]), This, erlang:get({This, 'METHOD_ADD_DB'}), E) end)(erlang:get({This, logUtil})),
             throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;

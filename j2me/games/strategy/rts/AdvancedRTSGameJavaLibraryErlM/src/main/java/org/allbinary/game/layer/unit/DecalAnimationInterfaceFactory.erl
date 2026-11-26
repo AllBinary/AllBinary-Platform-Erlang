@@ -24,7 +24,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'DecalAnimationInterfaceFactory':new()),
+    erlang:put({?MODULE, instance}, 'DecalAnimationInterfaceFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,16 +42,16 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DecalAnimationInterfaceFactory', instance)).
+        erlang:get(allbinary_java:static_key('DecalAnimationInterfaceFactory', instance)).
 
 % throws Exception
 getAnimationFactory(This, BasicGameResources, BasicColor) ->
-        put({local, animationInterfaceFactoryInterface}, undefined),
-        case (BasicColor =:= get({'BasicColorFactory':getInstance(), 'RED'})) of
+        erlang:put({local, ?MODULE, 'N65862', animationInterfaceFactoryInterface}, undefined),
+        case (BasicColor =:= erlang:get({'BasicColorFactory':getInstance(), 'RED'})) of
             true ->
-            put({local, animationInterfaceFactoryInterface}, (fun(Target_N65997) -> (get({Target_N65997, '$class'})):get(Target_N65997, get({BasicGameResources, 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()));
+            erlang:put({local, ?MODULE, 'N65862', animationInterfaceFactoryInterface}, (fun(Target_N65997) -> (erlang:get({Target_N65997, '$class'})):get(Target_N65997, erlang:get({BasicGameResources, 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()));
             false ->
-            put({local, animationInterfaceFactoryInterface}, 'NullRotationAnimationFactory':getFactoryInstance())
+            erlang:put({local, ?MODULE, 'N65862', animationInterfaceFactoryInterface}, 'NullRotationAnimationFactory':getFactoryInstance())
         end,
-        get({local, animationInterfaceFactoryInterface}).
+        erlang:get({local, ?MODULE, 'N65862', animationInterfaceFactoryInterface}).
 

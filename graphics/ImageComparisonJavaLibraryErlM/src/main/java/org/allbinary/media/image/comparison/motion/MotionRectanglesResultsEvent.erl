@@ -31,22 +31,22 @@ init_fields(This) ->
 new(AnyType, Frame, MotionRectangles) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, Frame, MotionRectangles),
     This.
 
 '$init'(This, AnyType, Frame, MotionRectangles) ->
         'AllBinaryEventObject':'$init'(This, AnyType),
         init_fields(This),
-        put({This, frame}, Frame),
-        (get({This, '$class'})):setMotionRectangles(This, MotionRectangles).
+        erlang:put({This, frame}, Frame),
+        (erlang:get({This, '$class'})):setMotionRectangles(This, MotionRectangles).
 
 getMotionRectangles(This) ->
-        get({This, motionRectangles}).
+        erlang:get({This, motionRectangles}).
 
 setMotionRectangles(This, MotionRectangles) ->
-        put({This, motionRectangles}, MotionRectangles).
+        erlang:put({This, motionRectangles}, MotionRectangles).
 
 getFrame(This) ->
-        get({This, frame}).
+        erlang:get({This, frame}).
 

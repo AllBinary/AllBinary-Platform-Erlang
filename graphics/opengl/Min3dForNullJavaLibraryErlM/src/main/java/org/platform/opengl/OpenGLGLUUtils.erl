@@ -10,7 +10,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLGLUUtils':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLGLUUtils':new()),
     ok.
 
 init_fields(This) ->
@@ -19,7 +19,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -28,7 +28,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLGLUUtils', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLGLUUtils', instance)).
 
 makeByteBuffer(This, Bmp, Flip) when is_boolean(Flip) ->
         erlang:error({'RuntimeException'}).

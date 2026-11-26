@@ -27,7 +27,7 @@
     apply('GameRunnable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, allBinaryGameCanvas, undefined),
     ok.
 
@@ -35,14 +35,14 @@ init_fields(This) ->
 new(AllBinaryGameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AllBinaryGameCanvas),
     This.
 
 '$init'(This, AllBinaryGameCanvas) ->
     'GameRunnable':'$init'(This),
     init_fields(This),
-        put({This, allBinaryGameCanvas}, AllBinaryGameCanvas).
+        erlang:put({This, allBinaryGameCanvas}, AllBinaryGameCanvas).
 
 run(This) ->
         ok.
@@ -51,14 +51,14 @@ run(This) ->
 processLoopSleep(This) ->
         try
             Features = 'Features':getInstance(),
-            IsOpenGL = (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
+            IsOpenGL = (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
             case IsOpenGL of
                 true ->
-                (get({get({This, allBinaryGameCanvas}), '$class'})):processSleep(get({This, allBinaryGameCanvas}));
+                (fun(Target_N66088) -> (erlang:get({Target_N66088, '$class'})):processSleep(Target_N66088) end)(erlang:get({This, allBinaryGameCanvas}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
+            (fun(Target_N66180) -> (erlang:get({Target_N66180, '$class'})):put(Target_N66180, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 

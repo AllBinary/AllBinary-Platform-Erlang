@@ -11,8 +11,8 @@
     apply('Provider', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, info}, "BouncyCastle Security Provider v1.41"),
-    put({?MODULE, 'PROVIDER_NAME'}, "BC"),
+    erlang:put({?MODULE, info}, "BouncyCastle Security Provider v1.41"),
+    erlang:put({?MODULE, 'PROVIDER_NAME'}, "BC"),
     ok.
 
 init_fields(This) ->
@@ -22,12 +22,12 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'Provider':'$init'(This, get(allbinary_java:static_key('BouncyCastleProvider', 'PROVIDER_NAME')), 1.41, get(allbinary_java:static_key('BouncyCastleProvider', info))),
+        'Provider':'$init'(This, erlang:get(allbinary_java:static_key('BouncyCastleProvider', 'PROVIDER_NAME')), 1.41, erlang:get(allbinary_java:static_key('BouncyCastleProvider', info))),
         init_fields(This).
 
 setParameter(This, ParameterName, Parameter) when (is_list(ParameterName) orelse ParameterName =:= undefined) ->

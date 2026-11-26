@@ -35,41 +35,41 @@ init_fields(This) ->
 new(Sprite, Image, AnimationBehavior) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Sprite, Image, AnimationBehavior),
     This.
 
 '$init'(This, Sprite, Image, AnimationBehavior) ->
-        'HackRotationSpriteIndexedAnimation':'$init'(This, Sprite, Image, 'AngleInfo':getInstance(trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (get({Sprite, '$class'})):getRawFrameCount(Sprite))))), AnimationBehavior),
+        'HackRotationSpriteIndexedAnimation':'$init'(This, Sprite, Image, 'AngleInfo':getInstance(trunc((allbinary_java:divide(erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (erlang:get({Sprite, '$class'})):getRawFrameCount(Sprite))))), AnimationBehavior),
         init_fields(This),
-        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), (get({get({This, sprite}), '$class'})):getFrame(get({This, sprite}))).
+        (fun(Target_N65898) -> (erlang:get({Target_N65898, '$class'})):adjustAngle(Target_N65898, (fun(Target_N65918) -> (erlang:get({Target_N65918, '$class'})):getFrame(Target_N65918) end)(erlang:get({This, sprite}))) end)(erlang:get({This, angleInfo})).
 
 nextRotation(This) ->
-        (get({get({This, sprite}), '$class'})):nextFrame(get({This, sprite})),
-        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), (get({get({This, sprite}), '$class'})):getFrame(get({This, sprite}))).
+        (fun(Target_N66048) -> (erlang:get({Target_N66048, '$class'})):nextFrame(Target_N66048) end)(erlang:get({This, sprite})),
+        (fun(Target_N66075) -> (erlang:get({Target_N66075, '$class'})):adjustAngle(Target_N66075, (fun(Target_N66095) -> (erlang:get({Target_N66095, '$class'})):getFrame(Target_N66095) end)(erlang:get({This, sprite}))) end)(erlang:get({This, angleInfo})).
 
 previousRotation(This) ->
-        (get({get({This, sprite}), '$class'})):prevFrame(get({This, sprite})),
-        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), (get({get({This, sprite}), '$class'})):getFrame(get({This, sprite}))).
+        (fun(Target_N66160) -> (erlang:get({Target_N66160, '$class'})):prevFrame(Target_N66160) end)(erlang:get({This, sprite})),
+        (fun(Target_N66187) -> (erlang:get({Target_N66187, '$class'})):adjustAngle(Target_N66187, (fun(Target_N66207) -> (erlang:get({Target_N66207, '$class'})):getFrame(Target_N66207) end)(erlang:get({This, sprite}))) end)(erlang:get({This, angleInfo})).
 
 setFrameByDirection(This, Direction) ->
-        Angle = (get({get({This, directionUtil}), '$class'})):getFrameAngle(get({This, directionUtil}), Direction),
-        (get({This, '$class'})):adjustFrameToAngle(This, Angle).
+        Angle = (fun(Target_N66276) -> (erlang:get({Target_N66276, '$class'})):getFrameAngle(Target_N66276, Direction) end)(erlang:get({This, directionUtil})),
+        (erlang:get({This, '$class'})):adjustFrameToAngle(This, Angle).
 
 setFrameToAngle(This, Angle) ->
-        (get({This, '$class'})):adjustFrameToAngle(This, Angle).
+        (erlang:get({This, '$class'})):adjustFrameToAngle(This, Angle).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (get({get({This, sprite}), '$class'})):setFrame(get({This, sprite}), Index),
-        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), (get({This, '$class'})):getFrame(This));
+        (fun(Target_N66493) -> (erlang:get({Target_N66493, '$class'})):setFrame(Target_N66493, Index) end)(erlang:get({This, sprite})),
+        (fun(Target_N66527) -> (erlang:get({Target_N66527, '$class'})):adjustAngle(Target_N66527, (erlang:get({This, '$class'})):getFrame(This)) end)(erlang:get({This, angleInfo}));
 setFrame(This, Argument1) ->
     'HackRotationSpriteIndexedAnimation':setFrame(This, Argument1).
 
 adjustFrameToAngle(This, Angle) ->
-        (get({This, '$class'})):adjustFrame(This, (get({Angle, '$class'})):getValue(Angle)).
+        (erlang:get({This, '$class'})):adjustFrame(This, (erlang:get({Angle, '$class'})):getValue(Angle)).
 
 adjustFrame(This, Angle) when is_integer(Angle) ->
-        (get({This, '$class'})):setFrame(This, (get({get({This, frameUtil}), '$class'})):getFrameForAngle(get({This, frameUtil}), Angle, trunc((fun(Target_N66749) -> (get({Target_N66749, '$class'})):getAngleIncrement(Target_N66749) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo}))))));
+        (erlang:get({This, '$class'})):setFrame(This, (fun(Target_N66718) -> (erlang:get({Target_N66718, '$class'})):getFrameForAngle(Target_N66718, Angle, trunc((fun(Target_N66749) -> (erlang:get({Target_N66749, '$class'})):getAngleIncrement(Target_N66749) end)((fun(Target_N66756) -> (erlang:get({Target_N66756, '$class'})):getAngleIncrementInfo(Target_N66756) end)(erlang:get({This, angleInfo}))))) end)(erlang:get({This, frameUtil})));
 adjustFrame(This, Argument1) ->
     'HackRotationSpriteIndexedAnimation':adjustFrame(This, Argument1).
 

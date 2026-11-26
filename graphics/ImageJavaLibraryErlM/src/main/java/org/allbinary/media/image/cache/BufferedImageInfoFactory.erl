@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, hashMap}, (fun(Target_N65682) -> (get({Target_N65682, '$class'})):createHashMap(Target_N65682) end)('StdUtil':getInstance())),
+    erlang:put({?MODULE, hashMap}, (fun(Target_N65682) -> (erlang:get({Target_N65682, '$class'})):createHashMap(Target_N65682) end)('StdUtil':getInstance())),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,16 +41,16 @@ new() ->
 
 getInstance(Width, Height, Type) when is_integer(Width), is_integer(Height), is_integer(Type) ->
         Stringbuffer = 'StringMaker':new(),
-        (get({Stringbuffer, '$class'})):appendint(Stringbuffer, Width),
-        (get({Stringbuffer, '$class'})):appendint(Stringbuffer, Height),
-        (get({Stringbuffer, '$class'})):appendint(Stringbuffer, Type),
-        Key = (get({Stringbuffer, '$class'})):toString(Stringbuffer),
-        put({local, bufferedImageInfo}, (fun(Target_N65936) -> (get({Target_N65936, '$class'})):get(Target_N65936, Key) end)(get(allbinary_java:static_key('BufferedImageInfoFactory', hashMap)))),
-        case (get({local, bufferedImageInfo}) =:= undefined) of
+        (erlang:get({Stringbuffer, '$class'})):appendint(Stringbuffer, Width),
+        (erlang:get({Stringbuffer, '$class'})):appendint(Stringbuffer, Height),
+        (erlang:get({Stringbuffer, '$class'})):appendint(Stringbuffer, Type),
+        Key = (erlang:get({Stringbuffer, '$class'})):toString(Stringbuffer),
+        erlang:put({local, ?MODULE, 'N65739', bufferedImageInfo}, (fun(Target_N65936) -> (erlang:get({Target_N65936, '$class'})):get(Target_N65936, Key) end)(erlang:get(allbinary_java:static_key('BufferedImageInfoFactory', hashMap)))),
+        case (erlang:get({local, ?MODULE, 'N65739', bufferedImageInfo}) =:= undefined) of
             true ->
-            put({local, bufferedImageInfo}, 'BufferedImageInfo':new(Width, Height, Type)),
-            (fun(Target_N66079) -> (get({Target_N66079, '$class'})):put(Target_N66079, Key, get({local, bufferedImageInfo})) end)(get(allbinary_java:static_key('BufferedImageInfoFactory', hashMap)));
+            erlang:put({local, ?MODULE, 'N65739', bufferedImageInfo}, 'BufferedImageInfo':new(Width, Height, Type)),
+            (fun(Target_N66079) -> (erlang:get({Target_N66079, '$class'})):put(Target_N66079, Key, erlang:get({local, ?MODULE, 'N65739', bufferedImageInfo})) end)(erlang:get(allbinary_java:static_key('BufferedImageInfoFactory', hashMap)));
             false -> ok
         end,
-        get({local, bufferedImageInfo}).
+        erlang:get({local, ?MODULE, 'N65739', bufferedImageInfo}).
 

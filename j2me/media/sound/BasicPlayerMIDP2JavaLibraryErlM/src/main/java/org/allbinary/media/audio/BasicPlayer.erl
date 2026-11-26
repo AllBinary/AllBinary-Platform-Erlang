@@ -30,11 +30,11 @@
 -allbinary_implements(['Player', 'TimeBaseInterface', 'Controllable2']).
 
 static_init() ->
-    put({?MODULE, 'CONTROL_TYPE'}, "ToneControl"),
+    erlang:put({?MODULE, 'CONTROL_TYPE'}, "ToneControl"),
     ok.
 
 init_fields(This) ->
-    put({This, listenersList}, 'BasicArrayListD':new()),
+    erlang:put({This, listenersList}, 'BasicArrayListD':new()),
     allbinary_java:init_field(This, timeBase, undefined),
     allbinary_java:init_field(This, stateP, 0),
     allbinary_java:init_field(This, loopCountP, 0),
@@ -44,17 +44,17 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({This, '$class'})):setLoopCount(This, 0),
-        (get({This, '$class'})):setState(This, get(allbinary_java:static_key('Player', 'UNREALIZED'))).
+        (erlang:get({This, '$class'})):setLoopCount(This, 0),
+        (erlang:get({This, '$class'})):setState(This, erlang:get(allbinary_java:static_key('Player', 'UNREALIZED'))).
 
 getContentType(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 getControl(This, ControlType) when (is_list(ControlType) orelse ControlType =:= undefined) ->
         'NullControl':new().
@@ -66,20 +66,20 @@ close(This) ->
         ok.
 
 addPlayerListener(This, PlayerListener) ->
-        case (not (get({get({This, listenersList}), '$class'})):contains(get({This, listenersList}), PlayerListener)) of
+        case (not (fun(Target_N66285) -> (erlang:get({Target_N66285, '$class'})):contains(Target_N66285, PlayerListener) end)(erlang:get({This, listenersList}))) of
             true ->
-            (get({get({This, listenersList}), '$class'})):add(get({This, listenersList}), PlayerListener);
+            (fun(Target_N66324) -> (erlang:get({Target_N66324, '$class'})):add(Target_N66324, PlayerListener) end)(erlang:get({This, listenersList}));
             false -> ok
         end.
 
 removePlayerListener(This, PlayerListener) ->
-        (get({get({This, listenersList}), '$class'})):remove(get({This, listenersList}), PlayerListener).
+        (fun(Target_N66410) -> (erlang:get({Target_N66410, '$class'})):remove(Target_N66410, PlayerListener) end)(erlang:get({This, listenersList})).
 
 getState(This) ->
-        get({This, stateP}).
+        erlang:get({This, stateP}).
 
 setState(This, State) when is_integer(State) ->
-        put({This, stateP}, State).
+        erlang:put({This, stateP}, State).
 
 getDuration(This) ->
         0.
@@ -88,10 +88,10 @@ getMediaTime(This) ->
         0.
 
 getTimeBase(This) ->
-        get({This, timeBase}).
+        erlang:get({This, timeBase}).
 
 setTimeBase(This, TimeBase) ->
-        put({This, timeBase}, TimeBase).
+        erlang:put({This, timeBase}, TimeBase).
 
 deallocate(This) ->
         ok.
@@ -105,10 +105,10 @@ realize(This) ->
         ok.
 
 setLoopCount(This, Count) when is_integer(Count) ->
-        put({This, loopCountP}, Count).
+        erlang:put({This, loopCountP}, Count).
 
 getLoopCount(This) ->
-        get({This, loopCountP}).
+        erlang:get({This, loopCountP}).
 
 % throws MediaException
 setMediaTime(This, Now) when is_integer(Now) ->
@@ -116,11 +116,11 @@ setMediaTime(This, Now) when is_integer(Now) ->
 
 % throws MediaException
 start(This) ->
-        (get({This, '$class'})):setState(This, get(allbinary_java:static_key('Player', 'STARTED'))).
+        (erlang:get({This, '$class'})):setState(This, erlang:get(allbinary_java:static_key('Player', 'STARTED'))).
 
 % throws MediaException
 stop(This) ->
-        (get({This, '$class'})):setState(This, get(allbinary_java:static_key('Player', 'PREFETCHED'))).
+        (erlang:get({This, '$class'})):setState(This, erlang:get(allbinary_java:static_key('Player', 'PREFETCHED'))).
 
 setVolume(This, LeftVolume, RightVolume) when is_integer(LeftVolume), is_integer(RightVolume) ->
         ok.

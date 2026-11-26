@@ -21,7 +21,7 @@
 -allbinary_implements(['HardwareComponentInterface']).
 
 static_init() ->
-    put({?MODULE, instance}, 'NoHardwareComponent':new()),
+    erlang:put({?MODULE, instance}, 'NoHardwareComponent':new()),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,7 +39,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NoHardwareComponent', instance)).
+        erlang:get(allbinary_java:static_key('NoHardwareComponent', instance)).
 
 compareTo(This, ComponentInterface) ->
         try
@@ -52,5 +52,5 @@ compareTo(This, ComponentInterface) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 toString(This) ->
-        get({'StringUtil':getInstance(), 'NULL_STRING'}).
+        erlang:get({'StringUtil':getInstance(), 'NULL_STRING'}).
 

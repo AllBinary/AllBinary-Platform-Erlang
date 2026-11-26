@@ -26,19 +26,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_GAME_NOTIFICATION_EVENT'}, 'GameNotificationEvent':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 0, get({'BasicColorFactory':getInstance(), 'RED'}), get({'BooleanFactory':getInstance(), 'FALSE'}))),
+    erlang:put({?MODULE, 'NULL_GAME_NOTIFICATION_EVENT'}, 'GameNotificationEvent':new(erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 0, erlang:get({'BasicColorFactory':getInstance(), 'RED'}), erlang:get({'BooleanFactory':getInstance(), 'FALSE'}))),
     ok.
 
 init_fields(This) ->
-    put({This, stringList}, 'BasicArrayListD':new()),
-    put({This, timeList}, 'BasicArrayListD':new()),
-    put({This, colorList}, 'BasicArrayListD':new()),
+    erlang:put({This, stringList}, 'BasicArrayListD':new()),
+    erlang:put({This, timeList}, 'BasicArrayListD':new()),
+    erlang:put({This, colorList}, 'BasicArrayListD':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,19 +47,19 @@ new() ->
 
 
 add(This, String, Seconds, BasicColor) when (is_list(String) orelse String =:= undefined) ->
-        case (not (get({get({This, stringList}), '$class'})):contains(get({This, stringList}), String)) of
+        case (not (fun(Target_N66164) -> (erlang:get({Target_N66164, '$class'})):contains(Target_N66164, String) end)(erlang:get({This, stringList}))) of
             true ->
-            (get({get({This, stringList}), '$class'})):add(get({This, stringList}), String),
-            (get({get({This, timeList}), '$class'})):add(get({This, timeList}), Seconds),
-            (get({get({This, colorList}), '$class'})):add(get({This, colorList}), BasicColor);
+            (fun(Target_N66203) -> (erlang:get({Target_N66203, '$class'})):add(Target_N66203, String) end)(erlang:get({This, stringList})),
+            (fun(Target_N66237) -> (erlang:get({Target_N66237, '$class'})):add(Target_N66237, Seconds) end)(erlang:get({This, timeList})),
+            (fun(Target_N66271) -> (erlang:get({Target_N66271, '$class'})):add(Target_N66271, BasicColor) end)(erlang:get({This, colorList}));
             false -> ok
         end.
 
 clear(This) ->
-        (get({get({This, stringList}), '$class'})):clear(get({This, stringList})),
-        (get({get({This, timeList}), '$class'})):clear(get({This, timeList})),
-        (get({get({This, colorList}), '$class'})):clear(get({This, colorList})).
+        (fun(Target_N66387) -> (erlang:get({Target_N66387, '$class'})):clear(Target_N66387) end)(erlang:get({This, stringList})),
+        (fun(Target_N66410) -> (erlang:get({Target_N66410, '$class'})):clear(Target_N66410) end)(erlang:get({This, timeList})),
+        (fun(Target_N66433) -> (erlang:get({Target_N66433, '$class'})):clear(Target_N66433) end)(erlang:get({This, colorList})).
 
 getSize(This) ->
-        (get({get({This, stringList}), '$class'})):size(get({This, stringList})).
+        (fun(Target_N66481) -> (erlang:get({Target_N66481, '$class'})):size(Target_N66481) end)(erlang:get({This, stringList})).
 

@@ -28,19 +28,19 @@
     apply('ActivityFractureUtilAPI1', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance5}, 'ActivityFractureUtilAPI5':new()),
+    erlang:put({?MODULE, instance5}, 'ActivityFractureUtilAPI5':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH'}, "android.hardware.touchscreen.multitouch"),
-    put({This, 'FEATURE_TOUCHSCREEN'}, "android.hardware.touchscreen"),
-    put({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT'}, "android.hardware.touchscreen.multitouch.distinct"),
+    erlang:put({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH'}, "android.hardware.touchscreen.multitouch"),
+    erlang:put({This, 'FEATURE_TOUCHSCREEN'}, "android.hardware.touchscreen"),
+    erlang:put({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT'}, "android.hardware.touchscreen.multitouch.distinct"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,29 +50,29 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ActivityFractureUtilAPI5', instance5)).
+        erlang:get(allbinary_java:static_key('ActivityFractureUtilAPI5', instance5)).
 
 process(This, Activity) ->
         TouchScreenFactory = 'TouchScreenFactory':getInstance(),
         TouchScreenTypeFactory = 'TouchScreenTypeFactory':getInstance(),
-        (get({TouchScreenFactory, '$class'})):setTouch(TouchScreenFactory, (get({This, '$class'})):isTouch(This, Activity)),
-        (get({TouchScreenFactory, '$class'})):setMultiTouch(TouchScreenFactory, (get({This, '$class'})):isMultiTouch(This, Activity)),
-        (get({TouchScreenFactory, '$class'})):setMultiTouchDistinct(TouchScreenFactory, (get({This, '$class'})):isMultiTouchDistinct(This, Activity)),
-        (get({TouchScreenTypeFactory, '$class'})):update(TouchScreenTypeFactory, Activity),
+        (erlang:get({TouchScreenFactory, '$class'})):setTouch(TouchScreenFactory, (erlang:get({This, '$class'})):isTouch(This, Activity)),
+        (erlang:get({TouchScreenFactory, '$class'})):setMultiTouch(TouchScreenFactory, (erlang:get({This, '$class'})):isMultiTouch(This, Activity)),
+        (erlang:get({TouchScreenFactory, '$class'})):setMultiTouchDistinct(TouchScreenFactory, (erlang:get({This, '$class'})):isMultiTouchDistinct(This, Activity)),
+        (erlang:get({TouchScreenTypeFactory, '$class'})):update(TouchScreenTypeFactory, Activity),
         CommonStrings = 'CommonStrings':getInstance(),
-        'PreLogUtil':put((get({TouchScreenFactory, '$class'})):toString(TouchScreenFactory), This, get({CommonStrings, 'PROCESS'})).
+        'PreLogUtil':put((erlang:get({TouchScreenFactory, '$class'})):toString(TouchScreenFactory), This, erlang:get({CommonStrings, 'PROCESS'})).
 
 isTouch(This, Activity) ->
-        (get({This, '$class'})):isFeature(This, Activity, get({This, 'FEATURE_TOUCHSCREEN'})).
+        (erlang:get({This, '$class'})):isFeature(This, Activity, erlang:get({This, 'FEATURE_TOUCHSCREEN'})).
 
 isMultiTouch(This, Activity) ->
-        (get({This, '$class'})):isFeature(This, Activity, get({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH'})).
+        (erlang:get({This, '$class'})):isFeature(This, Activity, erlang:get({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH'})).
 
 isMultiTouchDistinct(This, Activity) ->
-        (get({This, '$class'})):isFeature(This, Activity, get({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT'})).
+        (erlang:get({This, '$class'})):isFeature(This, Activity, erlang:get({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT'})).
 
 isFeature(This, Activity, Property) when (is_list(Property) orelse Property =:= undefined) ->
-        (fun(Target_N66730) -> (get({Target_N66730, '$class'})):hasSystemFeature(Target_N66730, Property) end)((get({Activity, '$class'})):getPackageManager(Activity));
+        (fun(Target_N66730) -> (erlang:get({Target_N66730, '$class'})):hasSystemFeature(Target_N66730, Property) end)((erlang:get({Activity, '$class'})):getPackageManager(Activity));
 isFeature(This, Argument1, Argument2) ->
     'ActivityFractureUtilAPI1':isFeature(This, Argument1, Argument2).
 

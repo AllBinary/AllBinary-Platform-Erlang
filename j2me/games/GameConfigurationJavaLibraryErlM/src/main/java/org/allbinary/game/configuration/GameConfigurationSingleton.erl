@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'GameConfigurationSingleton':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'GameConfigurationSingleton':new()),
     ok.
 
 init_fields(This) ->
@@ -32,29 +32,29 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GameConfigurationSingleton', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('GameConfigurationSingleton', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, list}, 'BasicArrayListD':new()),
-        put({This, hashtable}, (fun(Target_N65920) -> (get({Target_N65920, '$class'})):createHashtable(Target_N65920) end)('StdUtil':getInstance())).
+        erlang:put({This, list}, 'BasicArrayListD':new()),
+        erlang:put({This, hashtable}, (fun(Target_N65920) -> (erlang:get({Target_N65920, '$class'})):createHashtable(Target_N65920) end)('StdUtil':getInstance())).
 
 getInstanceByName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), Name).
+        (fun(Target_N65974) -> (erlang:get({Target_N65974, '$class'})):get(Target_N65974, Name) end)(erlang:get({This, hashtable})).
 
 getOptionsBasicArrayList(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 
 add(This, GameConfiguration) ->
-        (get({get({This, list}), '$class'})):add(get({This, list}), GameConfiguration).
+        (fun(Target_N66112) -> (erlang:get({Target_N66112, '$class'})):add(Target_N66112, GameConfiguration) end)(erlang:get({This, list})).
 
 getHashtable(This) ->
-        get({This, hashtable}).
+        erlang:get({This, hashtable}).
 

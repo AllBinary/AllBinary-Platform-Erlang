@@ -35,13 +35,13 @@ init_fields(This) ->
 new(Name, MappedName) when (is_list(Name) orelse Name =:= undefined), (is_list(MappedName) orelse MappedName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, MappedName),
     This;
 new(TransformInfoInterface, Mapping) when (is_list(Mapping) orelse Mapping =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface, Mapping),
     This.
 
@@ -55,13 +55,13 @@ new(TransformInfoInterface, Mapping) when (is_list(Mapping) orelse Mapping =:= u
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This;
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -77,16 +77,16 @@ new(TransformInfoInterface) ->
 % throws Exception
 toXmlNode(This, Document) ->
         TransformInfoData = 'TransformInfoData':getInstance(),
-        SubViewNode = (get({Document, '$class'})):createElement(Document, get({TransformInfoData, 'NAME'})),
-        ViewNameAttr = (get({Document, '$class'})):createAttribute(Document, get({TransformInfoData, 'NAME'})),
-        (get({ViewNameAttr, '$class'})):setValue(ViewNameAttr, (fun(Target_N66252) -> (get({Target_N66252, '$class'})):getName(Target_N66252) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-        ComponentNodeAttributes = (get({SubViewNode, '$class'})):getAttributes(SubViewNode),
-        (get({ComponentNodeAttributes, '$class'})):setNamedItem(ComponentNodeAttributes, ViewNameAttr),
-        case ((get({This, '$class'})):getMappedName(This) =/= undefined) of
+        SubViewNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({TransformInfoData, 'NAME'})),
+        ViewNameAttr = (erlang:get({Document, '$class'})):createAttribute(Document, erlang:get({TransformInfoData, 'NAME'})),
+        (erlang:get({ViewNameAttr, '$class'})):setValue(ViewNameAttr, (fun(Target_N66252) -> (erlang:get({Target_N66252, '$class'})):getName(Target_N66252) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This))),
+        ComponentNodeAttributes = (erlang:get({SubViewNode, '$class'})):getAttributes(SubViewNode),
+        (erlang:get({ComponentNodeAttributes, '$class'})):setNamedItem(ComponentNodeAttributes, ViewNameAttr),
+        case ((erlang:get({This, '$class'})):getMappedName(This) =/= undefined) of
             true ->
-            MappedNameAttr = (get({Document, '$class'})):createAttribute(Document, get({TransformInfoData, 'MAPPED'})),
-            (get({MappedNameAttr, '$class'})):setValue(MappedNameAttr, (get({This, '$class'})):getMappedName(This)),
-            (get({ComponentNodeAttributes, '$class'})):setNamedItem(ComponentNodeAttributes, MappedNameAttr);
+            MappedNameAttr = (erlang:get({Document, '$class'})):createAttribute(Document, erlang:get({TransformInfoData, 'MAPPED'})),
+            (erlang:get({MappedNameAttr, '$class'})):setValue(MappedNameAttr, (erlang:get({This, '$class'})):getMappedName(This)),
+            (erlang:get({ComponentNodeAttributes, '$class'})):setNamedItem(ComponentNodeAttributes, MappedNameAttr);
             false -> ok
         end,
         SubViewNode.

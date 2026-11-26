@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,24 +42,24 @@ new() ->
         ok.
 
 getPathLevel(CategoryPath) ->
-        Count = 'StringUtils':countMatches((get({CategoryPath, '$class'})):toString(CategoryPath), get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        Count = 'StringUtils':countMatches((erlang:get({CategoryPath, '$class'})):toString(CategoryPath), erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
         Count.
 
 getNameFromNode(Node) ->
         try
-        Attributes = (get({Node, '$class'})):getAttributes(Node),
-        AttrNode = (get({Attributes, '$class'})):getNamedItem(Attributes, get({'CategoryData':getInstance(), 'LABEL'})),
+        Attributes = (erlang:get({Node, '$class'})):getAttributes(Node),
+        AttrNode = (erlang:get({Attributes, '$class'})):getNamedItem(Attributes, erlang:get({'CategoryData':getInstance(), 'LABEL'})),
         case (AttrNode =/= undefined) of
             true ->
-            throw({'$return', (get({AttrNode, '$class'})):getValue(AttrNode)});
+            throw({'$return', (erlang:get({AttrNode, '$class'})):getValue(AttrNode)});
             false ->
-            LabelNode = 'DomSearchHelper':getNodeNoThrow(get({'CategoryData':getInstance(), 'LABEL'}), (get({Node, '$class'})):getChildNodes(Node)),
+            LabelNode = 'DomSearchHelper':getNodeNoThrow(erlang:get({'CategoryData':getInstance(), 'LABEL'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
             case (LabelNode =/= undefined) of
                 true ->
                 throw({'$return', 'DomNodeHelper':getTextNodeValue(LabelNode)});
                 false -> ok
             end
         end,
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'})
+        erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

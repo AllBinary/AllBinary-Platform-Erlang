@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_LAP_INFO'}, 'LapInfo':new((-1))),
+    erlang:put({?MODULE, 'NULL_LAP_INFO'}, 'LapInfo':new((-1))),
     ok.
 
 init_fields(This) ->
@@ -31,27 +31,27 @@ init_fields(This) ->
 new(TotalLaps) when is_integer(TotalLaps) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TotalLaps),
     This.
 
 '$init'(This, TotalLaps) when is_integer(TotalLaps) ->
     init_fields(This),
-        put({This, totalLaps}, TotalLaps),
-        put({This, numberOfLaps}, 1).
+        erlang:put({This, totalLaps}, TotalLaps),
+        erlang:put({This, numberOfLaps}, 1).
 
 add(This) ->
-        put({This, numberOfLaps}, get({This, numberOfLaps}) + 1).
+        erlang:put({This, numberOfLaps}, erlang:get({This, numberOfLaps}) + 1).
 
 getCurrentLap(This) ->
-        get({This, numberOfLaps}).
+        erlang:get({This, numberOfLaps}).
 
 getTotalLaps(This) ->
-        get({This, totalLaps}).
+        erlang:get({This, totalLaps}).
 
 isDone(This) ->
         try
-        case (get({This, numberOfLaps}) >= get({This, totalLaps})) of
+        case (erlang:get({This, numberOfLaps}) >= erlang:get({This, totalLaps})) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -61,11 +61,11 @@ isDone(This) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "isDone: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isDone(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " CurrentLap: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getCurrentLap(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Total Laps: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getTotalLaps(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "isDone: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isDone(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " CurrentLap: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getCurrentLap(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Total Laps: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getTotalLaps(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

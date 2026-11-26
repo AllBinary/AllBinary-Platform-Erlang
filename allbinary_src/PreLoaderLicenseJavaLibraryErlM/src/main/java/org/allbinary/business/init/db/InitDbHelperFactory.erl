@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "org.allbinary.business.installer.InitDbCrypted"),
+    erlang:put({?MODULE, 'CLASSNAME'}, "org.allbinary.business.installer.InitDbCrypted"),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,15 +41,15 @@ new() ->
 
 % throws LicensingException
 getInstance(AbeClientInformation, DatabaseConnectionInfoInterface) ->
-        Params = array:new(1, {default, undefined}),
-        Classes = array:new(1, {default, undefined}),
-        array:set(0, 'DatabaseConnectionInfoInterface', Classes),
-        array:set(0, DatabaseConnectionInfoInterface, Params),
-        AnyType = (fun(Target_N65986) -> (get({Target_N65986, '$class'})):getInstance(Target_N65986, AbeClientInformation, get(allbinary_java:static_key('InitDbHelperFactory', 'CLASSNAME')), Classes, Params) end)('AbeFactory':getInstance()),
+        erlang:put({local, ?MODULE, 'N65767', params}, array:new(1, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65767', classes}, array:new(1, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65767', classes}, array:set(0, 'DatabaseConnectionInfoInterface', erlang:get({local, ?MODULE, 'N65767', classes}))),
+        erlang:put({local, ?MODULE, 'N65767', params}, array:set(0, DatabaseConnectionInfoInterface, erlang:get({local, ?MODULE, 'N65767', params}))),
+        AnyType = (fun(Target_N65986) -> (erlang:get({Target_N65986, '$class'})):getInstance(Target_N65986, AbeClientInformation, erlang:get(allbinary_java:static_key('InitDbHelperFactory', 'CLASSNAME')), erlang:get({local, ?MODULE, 'N65767', classes}), erlang:get({local, ?MODULE, 'N65767', params})) end)('AbeFactory':getInstance()),
         AnyType.
 
 % throws LicensingException
 getInstance(AbeClientInformation) ->
-        AnyType = (fun(Target_N66177) -> (get({Target_N66177, '$class'})):getInstance(Target_N66177, AbeClientInformation, get(allbinary_java:static_key('InitDbHelperFactory', 'CLASSNAME')), undefined, undefined) end)('AbeFactory':getInstance()),
+        AnyType = (fun(Target_N66177) -> (erlang:get({Target_N66177, '$class'})):getInstance(Target_N66177, AbeClientInformation, erlang:get(allbinary_java:static_key('InitDbHelperFactory', 'CLASSNAME')), undefined, undefined) end)('AbeFactory':getInstance()),
         AnyType.
 

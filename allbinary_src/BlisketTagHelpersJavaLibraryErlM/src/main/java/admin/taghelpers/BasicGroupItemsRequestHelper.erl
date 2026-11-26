@@ -38,8 +38,8 @@
     apply('ModifyTable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, basicItemData}, 'BasicItemData':getInstance()),
     allbinary_java:init_field(This, request, undefined),
     allbinary_java:init_field(This, id, undefined),
     allbinary_java:init_field(This, itemOne, undefined),
@@ -60,81 +60,81 @@ init_fields(This) ->
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     'ModifyTable':'$init'(This),
     init_fields(This),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        (get({This, '$class'})):getFormData(This).
+        erlang:put({This, request}, (erlang:get({PageContext, '$class'})):getRequest(PageContext)),
+        (erlang:get({This, '$class'})):getFormData(This).
 
 getFormData(This) ->
-        put({This, id}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({get({This, basicItemData}), 'ID'}))),
-        put({This, itemOne}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_ONE')))),
-        put({This, itemTwo}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TWO')))),
-        put({This, itemThree}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_THREE')))),
-        put({This, itemFour}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FOUR')))),
-        put({This, itemFive}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FIVE')))),
-        put({This, itemSix}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SIX')))),
-        put({This, itemSeven}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SEVEN')))),
-        put({This, itemEight}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_EIGHT')))),
-        put({This, itemNine}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_NINE')))),
-        put({This, itemTen}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TEN')))),
-        put({This, timeEntered}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'EntryData':getInstance(), 'TIMECREATED'}))),
-        put({This, lastModified}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'EntryData':getInstance(), 'LASTMODIFIED'}))).
+        erlang:put({This, id}, (fun(Target_N66777) -> (erlang:get({Target_N66777, '$class'})):getParameter(Target_N66777, erlang:get({erlang:get({This, basicItemData}), 'ID'})) end)(erlang:get({This, request}))),
+        erlang:put({This, itemOne}, (fun(Target_N66835) -> (erlang:get({Target_N66835, '$class'})):getParameter(Target_N66835, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_ONE'))) end)(erlang:get({This, request}))),
+        erlang:put({This, itemTwo}, (fun(Target_N66893) -> (erlang:get({Target_N66893, '$class'})):getParameter(Target_N66893, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TWO'))) end)(erlang:get({This, request}))),
+        erlang:put({This, itemThree}, (fun(Target_N66951) -> (erlang:get({Target_N66951, '$class'})):getParameter(Target_N66951, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_THREE'))) end)(erlang:get({This, request}))),
+        erlang:put({This, itemFour}, (fun(Target_N67009) -> (erlang:get({Target_N67009, '$class'})):getParameter(Target_N67009, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FOUR'))) end)(erlang:get({This, request}))),
+        erlang:put({This, itemFive}, (fun(Target_N67067) -> (erlang:get({Target_N67067, '$class'})):getParameter(Target_N67067, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FIVE'))) end)(erlang:get({This, request}))),
+        erlang:put({This, itemSix}, (fun(Target_N67125) -> (erlang:get({Target_N67125, '$class'})):getParameter(Target_N67125, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SIX'))) end)(erlang:get({This, request}))),
+        erlang:put({This, itemSeven}, (fun(Target_N67183) -> (erlang:get({Target_N67183, '$class'})):getParameter(Target_N67183, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SEVEN'))) end)(erlang:get({This, request}))),
+        erlang:put({This, itemEight}, (fun(Target_N67241) -> (erlang:get({Target_N67241, '$class'})):getParameter(Target_N67241, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_EIGHT'))) end)(erlang:get({This, request}))),
+        erlang:put({This, itemNine}, (fun(Target_N67299) -> (erlang:get({Target_N67299, '$class'})):getParameter(Target_N67299, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_NINE'))) end)(erlang:get({This, request}))),
+        erlang:put({This, itemTen}, (fun(Target_N67357) -> (erlang:get({Target_N67357, '$class'})):getParameter(Target_N67357, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TEN'))) end)(erlang:get({This, request}))),
+        erlang:put({This, timeEntered}, (fun(Target_N67415) -> (erlang:get({Target_N67415, '$class'})):getParameter(Target_N67415, erlang:get({'EntryData':getInstance(), 'TIMECREATED'})) end)(erlang:get({This, request}))),
+        erlang:put({This, lastModified}, (fun(Target_N67481) -> (erlang:get({Target_N67481, '$class'})):getParameter(Target_N67481, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'})) end)(erlang:get({This, request}))).
 
 getHashMap(This) ->
-        Values = (fun(Target_N67565) -> (get({Target_N67565, '$class'})):createHashMap(Target_N67565) end)('StdUtil':getInstance()),
-        (get({Values, '$class'})):put(Values, get({get({This, basicItemData}), 'ID'}), get({This, id})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_ONE')), get({This, itemOne})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TWO')), get({This, itemTwo})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_THREE')), get({This, itemThree})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FOUR')), get({This, itemFour})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FIVE')), get({This, itemFive})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SIX')), get({This, itemSix})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SEVEN')), get({This, itemSeven})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_EIGHT')), get({This, itemEight})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_NINE')), get({This, itemNine})),
-        (get({Values, '$class'})):put(Values, get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TEN')), get({This, itemTen})),
+        Values = (fun(Target_N67565) -> (erlang:get({Target_N67565, '$class'})):createHashMap(Target_N67565) end)('StdUtil':getInstance()),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get({erlang:get({This, basicItemData}), 'ID'}), erlang:get({This, id})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_ONE')), erlang:get({This, itemOne})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TWO')), erlang:get({This, itemTwo})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_THREE')), erlang:get({This, itemThree})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FOUR')), erlang:get({This, itemFour})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_FIVE')), erlang:get({This, itemFive})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SIX')), erlang:get({This, itemSix})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_SEVEN')), erlang:get({This, itemSeven})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_EIGHT')), erlang:get({This, itemEight})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_NINE')), erlang:get({This, itemNine})),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get(allbinary_java:static_key('BasicGroupItemData', 'ITEM_TEN')), erlang:get({This, itemTen})),
         Calendar = 'JavaCalendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N68219) -> (get({Target_N68219, '$class'})):toString(Target_N68219) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
+        Time = allbinary_java:to_string((fun(Target_N68219) -> (erlang:get({Target_N68219, '$class'})):toString(Target_N68219) end)((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+        (erlang:get({Values, '$class'})):put(Values, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
         Values.
 
 insert(This) ->
         try
         try
             Calendar = 'JavaCalendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N68448) -> (get({Target_N68448, '$class'})):toString(Target_N68448) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
+            Time = allbinary_java:to_string((fun(Target_N68448) -> (erlang:get({Target_N68448, '$class'})):toString(Target_N68448) end)((erlang:get({Calendar, '$class'})):getTimeInMillis(Calendar))),
             Values = 'BasicArrayListD':new(),
-            (get({Values, '$class'})):add(Values, get({This, id})),
-            (get({Values, '$class'})):add(Values, get({This, itemOne})),
-            (get({Values, '$class'})):add(Values, get({This, itemTwo})),
-            (get({Values, '$class'})):add(Values, get({This, itemThree})),
-            (get({Values, '$class'})):add(Values, get({This, itemFour})),
-            (get({Values, '$class'})):add(Values, get({This, itemFive})),
-            (get({Values, '$class'})):add(Values, get({This, itemSix})),
-            (get({Values, '$class'})):add(Values, get({This, itemSeven})),
-            (get({Values, '$class'})):add(Values, get({This, itemEight})),
-            (get({Values, '$class'})):add(Values, get({This, itemNine})),
-            (get({Values, '$class'})):add(Values, get({This, itemTen})),
-            (get({Values, '$class'})):add(Values, Time),
-            (get({Values, '$class'})):add(Values, Time),
-            (fun(Target_N68983) -> (get({Target_N68983, '$class'})):insert(Target_N68983, Values) end)((fun(Target_N68990) -> (get({Target_N68990, '$class'})):getBasicGroupItemsEntityInstance(Target_N68990) end)('BasicGroupItemsEntityFactory':getInstance())),
-            Success = allbinary_java:string_concat([allbinary_java:string_concat(["Successfully inserted ", get({This, id})]), " into items table"]),
-            case (fun(Target_N69086) -> (get({Target_N69086, '$class'})):contains(Target_N69086, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, id})),
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemOne})),
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemTwo})),
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemThree})),
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemFour})),
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemFive})),
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemSix})),
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemSeven})),
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemEight})),
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemNine})),
+            (erlang:get({Values, '$class'})):add(Values, erlang:get({This, itemTen})),
+            (erlang:get({Values, '$class'})):add(Values, Time),
+            (erlang:get({Values, '$class'})):add(Values, Time),
+            (fun(Target_N68983) -> (erlang:get({Target_N68983, '$class'})):insert(Target_N68983, Values) end)((fun(Target_N68990) -> (erlang:get({Target_N68990, '$class'})):getBasicGroupItemsEntityInstance(Target_N68990) end)('BasicGroupItemsEntityFactory':getInstance())),
+            Success = allbinary_java:string_concat([allbinary_java:string_concat(["Successfully inserted ", erlang:get({This, id})]), " into items table"]),
+            case (fun(Target_N69086) -> (erlang:get({Target_N69086, '$class'})):contains(Target_N69086, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert()");
+                (fun(Target_N69145) -> (erlang:get({Target_N69145, '$class'})):putF(Target_N69145, Success, This, "insert()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = allbinary_java:string_concat([allbinary_java:string_concat(["Failed to insert ", get({This, id})]), " into items table"]),
-            case (fun(Target_N69269) -> (get({Target_N69269, '$class'})):contains(Target_N69269, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Error = allbinary_java:string_concat([allbinary_java:string_concat(["Failed to insert ", erlang:get({This, id})]), " into items table"]),
+            case (fun(Target_N69269) -> (erlang:get({Target_N69269, '$class'})):contains(Target_N69269, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "inserts()", E);
+                (fun(Target_N69328) -> (erlang:get({Target_N69328, '$class'})):put(Target_N69328, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "inserts()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -144,19 +144,19 @@ insert(This) ->
 delete(This) ->
         try
         try
-            (fun(Target_N69463) -> (get({Target_N69463, '$class'})):delete(Target_N69463, get({This, id})) end)((fun(Target_N69470) -> (get({Target_N69470, '$class'})):getBasicGroupItemsEntityInstance(Target_N69470) end)('BasicGroupItemsEntityFactory':getInstance())),
+            (fun(Target_N69463) -> (erlang:get({Target_N69463, '$class'})):delete(Target_N69463, erlang:get({This, id})) end)((fun(Target_N69470) -> (erlang:get({Target_N69470, '$class'})):getBasicGroupItemsEntityInstance(Target_N69470) end)('BasicGroupItemsEntityFactory':getInstance())),
             Success = "Successfully deleted",
-            case (fun(Target_N69544) -> (get({Target_N69544, '$class'})):contains(Target_N69544, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69544) -> (erlang:get({Target_N69544, '$class'})):contains(Target_N69544, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
+                (fun(Target_N69603) -> (erlang:get({Target_N69603, '$class'})):putF(Target_N69603, Success, This, "delete()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to delete",
-            case (fun(Target_N69702) -> (get({Target_N69702, '$class'})):contains(Target_N69702, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N69702) -> (erlang:get({Target_N69702, '$class'})):contains(Target_N69702, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
+                (fun(Target_N69761) -> (erlang:get({Target_N69761, '$class'})):put(Target_N69761, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -167,19 +167,19 @@ update(This) ->
         try
         try
             Success = "Update Pricing Successful",
-            Values = (get({This, '$class'})):getHashMap(This),
-            (fun(Target_N69965) -> (get({Target_N69965, '$class'})):update(Target_N69965, Values) end)((fun(Target_N69972) -> (get({Target_N69972, '$class'})):getBasicGroupItemsEntityInstance(Target_N69972) end)('BasicGroupItemsEntityFactory':getInstance())),
-            case (fun(Target_N70012) -> (get({Target_N70012, '$class'})):contains(Target_N70012, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Values = (erlang:get({This, '$class'})):getHashMap(This),
+            (fun(Target_N69965) -> (erlang:get({Target_N69965, '$class'})):update(Target_N69965, Values) end)((fun(Target_N69972) -> (erlang:get({Target_N69972, '$class'})):getBasicGroupItemsEntityInstance(Target_N69972) end)('BasicGroupItemsEntityFactory':getInstance())),
+            case (fun(Target_N70012) -> (erlang:get({Target_N70012, '$class'})):contains(Target_N70012, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70091) -> (get({Target_N70091, '$class'})):toString(Target_N70091) end)((fun(Target_N70098) -> (get({Target_N70098, '$class'})):append(Target_N70098, Success) end)((fun(Target_N70105) -> (get({Target_N70105, '$class'})):append(Target_N70105, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N70112) -> (get({Target_N70112, '$class'})):append(Target_N70112, get({This, id})) end)('StringMaker':new())))), This, "update()");
+                (fun(Target_N70071) -> (erlang:get({Target_N70071, '$class'})):putF(Target_N70071, (fun(Target_N70091) -> (erlang:get({Target_N70091, '$class'})):toString(Target_N70091) end)((fun(Target_N70098) -> (erlang:get({Target_N70098, '$class'})):append(Target_N70098, Success) end)((fun(Target_N70105) -> (erlang:get({Target_N70105, '$class'})):append(Target_N70105, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N70112) -> (erlang:get({Target_N70112, '$class'})):append(Target_N70112, erlang:get({This, id})) end)('StringMaker':new())))), This, "update()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Success})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = allbinary_java:string_concat(["Failed to update: ", get({This, id})]),
-            case (fun(Target_N70274) -> (get({Target_N70274, '$class'})):contains(Target_N70274, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            Error = allbinary_java:string_concat(["Failed to update: ", erlang:get({This, id})]),
+            case (fun(Target_N70274) -> (erlang:get({Target_N70274, '$class'})):contains(Target_N70274, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
+                (fun(Target_N70333) -> (erlang:get({Target_N70333, '$class'})):put(Target_N70333, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})

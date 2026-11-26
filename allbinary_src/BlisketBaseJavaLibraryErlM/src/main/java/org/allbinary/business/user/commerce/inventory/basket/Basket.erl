@@ -30,14 +30,14 @@
 -allbinary_implements(['BasketInterface', 'Serializable']).
 
 init_fields(This) ->
-    put({This, items}, (fun(Target_N65942) -> (get({Target_N65942, '$class'})):createHashMap(Target_N65942) end)('StdUtil':getInstance())),
+    erlang:put({This, items}, (fun(Target_N65942) -> (erlang:get({Target_N65942, '$class'})):createHashMap(Target_N65942) end)('StdUtil':getInstance())),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,79 +46,79 @@ new() ->
         ok.
 
 addItem(This, Id, Num) when (is_list(Id) orelse Id =:= undefined), (is_list(Num) orelse Num =:= undefined) ->
-        case (get({get({This, items}), '$class'})):containsKey(get({This, items}), Id) of
+        case (fun(Target_N66010) -> (erlang:get({Target_N66010, '$class'})):containsKey(Target_N66010, Id) end)(erlang:get({This, items})) of
             true ->
-            OldNumStr = allbinary_java:to_string((get({get({This, items}), '$class'})):get(get({This, items}), Id)),
+            OldNumStr = allbinary_java:to_string((fun(Target_N66121) -> (erlang:get({Target_N66121, '$class'})):get(Target_N66121, Id) end)(erlang:get({This, items}))),
             OldNumInt = allbinary_java:to_string(OldNumStr),
             NumInt = allbinary_java:to_string(Num),
-            NewNumInt = ((get({OldNumInt, '$class'})):intValue(OldNumInt) + (get({NumInt, '$class'})):intValue(NumInt)),
-            (get({get({This, items}), '$class'})):put(get({This, items}), Id, (get({NewNumInt, '$class'})):toString(NewNumInt));
+            NewNumInt = ((erlang:get({OldNumInt, '$class'})):intValue(OldNumInt) + (erlang:get({NumInt, '$class'})):intValue(NumInt)),
+            (fun(Target_N66368) -> (erlang:get({Target_N66368, '$class'})):put(Target_N66368, Id, (erlang:get({NewNumInt, '$class'})):toString(NewNumInt)) end)(erlang:get({This, items}));
             false ->
-            (get({get({This, items}), '$class'})):put(get({This, items}), Id, Num)
+            (fun(Target_N66048) -> (erlang:get({Target_N66048, '$class'})):put(Target_N66048, Id, Num) end)(erlang:get({This, items}))
         end.
 
 removeItem(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
-        (get({get({This, items}), '$class'})):remove(get({This, items}), Id).
+        (fun(Target_N66483) -> (erlang:get({Target_N66483, '$class'})):remove(Target_N66483, Id) end)(erlang:get({This, items})).
 
 adjustItem(This, Id, Num) when (is_list(Id) orelse Id =:= undefined), (is_list(Num) orelse Num =:= undefined) ->
-        case ((fun(Target_N66566) -> (get({Target_N66566, '$class'})):intValue(Target_N66566) end)(allbinary_java:to_string(Num)) > 0) of
+        case ((fun(Target_N66566) -> (erlang:get({Target_N66566, '$class'})):intValue(Target_N66566) end)(allbinary_java:to_string(Num)) > 0) of
             true ->
-            (get({get({This, items}), '$class'})):put(get({This, items}), Id, Num);
+            (fun(Target_N66655) -> (erlang:get({Target_N66655, '$class'})):put(Target_N66655, Id, Num) end)(erlang:get({This, items}));
             false ->
-            (get({get({This, items}), '$class'})):remove(get({This, items}), Id)
+            (fun(Target_N66614) -> (erlang:get({Target_N66614, '$class'})):remove(Target_N66614, Id) end)(erlang:get({This, items}))
         end.
 
 getTotalWeight(This) ->
-        ItemsAndNumberInBasket = (get({This, '$class'})):getItems(This),
+        ItemsAndNumberInBasket = (erlang:get({This, '$class'})):getItems(This),
         TotalWeight = 'Money':new(),
-        case ((get({ItemsAndNumberInBasket, '$class'})):size(ItemsAndNumberInBasket) > 0) of
+        case ((erlang:get({ItemsAndNumberInBasket, '$class'})):size(ItemsAndNumberInBasket) > 0) of
             true ->
-            Items = (get({ItemsAndNumberInBasket, '$class'})):keySet(ItemsAndNumberInBasket),
-            put({local, product}, undefined),
-            put({local, weightFloat}, undefined),
-            ItemArray = (get({Items, '$class'})):toArray(Items),
+            Items = (erlang:get({ItemsAndNumberInBasket, '$class'})):keySet(ItemsAndNumberInBasket),
+            erlang:put({local, ?MODULE, 'N66751', product}, undefined),
+            erlang:put({local, ?MODULE, 'N66751', weightFloat}, undefined),
+            ItemArray = (erlang:get({Items, '$class'})):toArray(Items),
             Size = array:size(ItemArray),
             lists:foreach(fun(Index) ->
-                put({local, product}, allbinary_java:to_string(array:get(Index, ItemArray))),
-                put({local, weightFloat}, (fun(Target_N67188) -> (get({Target_N67188, '$class'})):getWeight(Target_N67188, get({local, product})) end)('InventoryEntity':new())),
-                put({local, weightFloat}, ((fun(Target_N67255) -> (get({Target_N67255, '$class'})):floatValue(Target_N67255) end)((get({This, '$class'})):getNumberOf(This, get({local, product}))) * (get({get({local, weightFloat}), '$class'})):floatValue(get({local, weightFloat})))),
-                (get({TotalWeight, '$class'})):add(TotalWeight, (get({get({local, weightFloat}), '$class'})):toString(get({local, weightFloat})))
+                erlang:put({local, ?MODULE, 'N66751', product}, allbinary_java:to_string(array:get(Index, ItemArray))),
+                erlang:put({local, ?MODULE, 'N66751', weightFloat}, (fun(Target_N67188) -> (erlang:get({Target_N67188, '$class'})):getWeight(Target_N67188, erlang:get({local, ?MODULE, 'N66751', product})) end)('InventoryEntity':new())),
+                erlang:put({local, ?MODULE, 'N66751', weightFloat}, ((fun(Target_N67255) -> (erlang:get({Target_N67255, '$class'})):floatValue(Target_N67255) end)((erlang:get({This, '$class'})):getNumberOf(This, erlang:get({local, ?MODULE, 'N66751', product}))) * (fun(Target_N67282) -> (erlang:get({Target_N67282, '$class'})):floatValue(Target_N67282) end)(erlang:get({local, ?MODULE, 'N66751', weightFloat})))),
+                (erlang:get({TotalWeight, '$class'})):add(TotalWeight, (fun(Target_N67323) -> (erlang:get({Target_N67323, '$class'})):toString(Target_N67323) end)(erlang:get({local, ?MODULE, 'N66751', weightFloat})))
             end, lists:seq(0, Size - 1));
             false -> ok
         end,
-        (get({TotalWeight, '$class'})):toString(TotalWeight).
+        (erlang:get({TotalWeight, '$class'})):toString(TotalWeight).
 
 getNumberOfItems(This) ->
-        (get({get({This, items}), '$class'})):size(get({This, items})).
+        (fun(Target_N67477) -> (erlang:get({Target_N67477, '$class'})):size(Target_N67477) end)(erlang:get({This, items})).
 
 getIds(This) ->
-        Set = (get({get({This, items}), '$class'})):keySet(get({This, items})),
+        Set = (fun(Target_N67540) -> (erlang:get({Target_N67540, '$class'})):keySet(Target_N67540) end)(erlang:get({This, items})),
         Set.
 
 getItems(This) ->
-        get({This, items}).
+        erlang:get({This, items}).
 
 getNumberOf(This, Product) when (is_list(Product) orelse Product =:= undefined) ->
-        NumStr = (get({get({This, items}), '$class'})):get(get({This, items}), Product),
+        NumStr = (fun(Target_N67676) -> (erlang:get({Target_N67676, '$class'})):get(Target_N67676, Product) end)(erlang:get({This, items})),
         allbinary_java:to_string(NumStr).
 
 % throws MoneyException
 getSubTotal(This) ->
-        ItemsAndNumberInBasket = (get({This, '$class'})):getItems(This),
+        ItemsAndNumberInBasket = (erlang:get({This, '$class'})):getItems(This),
         SubTotal = 'Money':new(),
-        case ((get({ItemsAndNumberInBasket, '$class'})):size(ItemsAndNumberInBasket) > 0) of
+        case ((erlang:get({ItemsAndNumberInBasket, '$class'})):size(ItemsAndNumberInBasket) > 0) of
             true ->
-            Items = (get({ItemsAndNumberInBasket, '$class'})):keySet(ItemsAndNumberInBasket),
+            Items = (erlang:get({ItemsAndNumberInBasket, '$class'})):keySet(ItemsAndNumberInBasket),
             InventoryEntityFactory = 'InventoryEntityFactory':getInstance(),
-            InventoryEntity = (get({InventoryEntityFactory, '$class'})):getInventoryEntityInstance(InventoryEntityFactory),
-            ItemArray = (get({Items, '$class'})):toArray(Items),
+            InventoryEntity = (erlang:get({InventoryEntityFactory, '$class'})):getInventoryEntityInstance(InventoryEntityFactory),
+            ItemArray = (erlang:get({Items, '$class'})):toArray(Items),
             Size = array:size(ItemArray),
             lists:foreach(fun(Index) ->
                 Product = allbinary_java:to_string(array:get(Index, ItemArray)),
-                ItemInterface = (get({InventoryEntity, '$class'})):getItem(InventoryEntity, Product),
-                ProductTotal = (get({ItemInterface, '$class'})):getPrice(ItemInterface),
-                (get({ProductTotal, '$class'})):multiply(ProductTotal, (fun(Target_N68363) -> (get({Target_N68363, '$class'})):intValue(Target_N68363) end)((get({This, '$class'})):getNumberOf(This, Product))),
-                (get({SubTotal, '$class'})):add(SubTotal, (get({ProductTotal, '$class'})):toString(ProductTotal))
+                ItemInterface = (erlang:get({InventoryEntity, '$class'})):getItem(InventoryEntity, Product),
+                ProductTotal = (erlang:get({ItemInterface, '$class'})):getPrice(ItemInterface),
+                (erlang:get({ProductTotal, '$class'})):multiply(ProductTotal, (fun(Target_N68363) -> (erlang:get({Target_N68363, '$class'})):intValue(Target_N68363) end)((erlang:get({This, '$class'})):getNumberOf(This, Product))),
+                (erlang:get({SubTotal, '$class'})):add(SubTotal, (erlang:get({ProductTotal, '$class'})):toString(ProductTotal))
             end, lists:seq(0, Size - 1));
             false -> ok
         end,

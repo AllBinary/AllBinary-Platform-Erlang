@@ -20,7 +20,7 @@
 -allbinary_implements(['GameInitializationInterfaceFactoryInterface']).
 
 static_init() ->
-    put({?MODULE, 'NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY'}, 'BasicBuildGameInitializerFactory':new()),
+    erlang:put({?MODULE, 'NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY'}, 'BasicBuildGameInitializerFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,5 +38,5 @@ new() ->
 
 
 getInstance(This) ->
-        get(allbinary_java:static_key('BaseGameInitialization', 'NULL_BASE_GAME_INITIALIZATION')).
+        erlang:get(allbinary_java:static_key('BaseGameInitialization', 'NULL_BASE_GAME_INITIALIZATION')).
 

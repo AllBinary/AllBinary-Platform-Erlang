@@ -24,14 +24,14 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, inputToGameKeyMapping}, 'InputToGameKeyMapping':getNullInstance()),
+    erlang:put({This, inputToGameKeyMapping}, 'InputToGameKeyMapping':getNullInstance()),
     ok.
 
 
 new(AnyType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
     This.
 
@@ -40,8 +40,8 @@ new(AnyType) ->
         init_fields(This).
 
 setInputToGameKeyMapping(This, InputToGameKeyMapping) ->
-        put({This, inputToGameKeyMapping}, InputToGameKeyMapping).
+        erlang:put({This, inputToGameKeyMapping}, InputToGameKeyMapping).
 
 getInputToGameKeyMapping(This) ->
-        get({This, inputToGameKeyMapping}).
+        erlang:get({This, inputToGameKeyMapping}).
 

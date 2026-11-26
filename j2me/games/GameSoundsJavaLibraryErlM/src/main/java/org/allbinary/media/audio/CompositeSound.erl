@@ -28,7 +28,7 @@ init_fields(This) ->
 new(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Resource),
     This.
 
@@ -38,5 +38,5 @@ new(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
 
 % throws Exception
 init(This) ->
-        (get({This, '$class'})):setPlayerP(This, 'PlayerComposite':new('AllBinaryMediaManager':createPlayer((get({This, '$class'})):getResource(This)), 570)).
+        (erlang:get({This, '$class'})):setPlayerP(This, 'PlayerComposite':new('AllBinaryMediaManager':createPlayer((erlang:get({This, '$class'})):getResource(This)), 570)).
 

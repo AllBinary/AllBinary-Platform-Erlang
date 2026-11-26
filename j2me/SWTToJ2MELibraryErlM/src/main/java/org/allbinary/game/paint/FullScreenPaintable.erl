@@ -32,10 +32,10 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, 'FULLSCREEN_TEXT'}, "F11 - Toggle Fullscreen"),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, 'FULLSCREEN_TEXT'}, "F11 - Toggle Fullscreen"),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     allbinary_java:init_field(This, 'Y', 0),
     allbinary_java:init_field(This, beginWidth, 0),
     ok.
@@ -47,7 +47,7 @@ getInstance() ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -57,14 +57,14 @@ new() ->
         ok.
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, 'Y'}, (4 * (get({Font, '$class'})):getHeight(Font))),
-        put({This, beginWidth}, (((get({Font, '$class'})):stringWidth(Font, get({This, 'FULLSCREEN_TEXT'})) bsr 1))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, 'Y'}, (4 * (erlang:get({Font, '$class'})):getHeight(Font))),
+        erlang:put({This, beginWidth}, (((erlang:get({Font, '$class'})):stringWidth(Font, erlang:get({This, 'FULLSCREEN_TEXT'})) bsr 1))),
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        HalfWidth = (get({get({This, displayInfo}), '$class'})):getLastHalfWidth(get({This, displayInfo})),
-        Height = (get({get({This, displayInfo}), '$class'})):getLastHeight(get({This, displayInfo})),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'FULLSCREEN_TEXT'}), (HalfWidth - get({This, beginWidth})), (Height - get({This, 'Y'})), get({This, anchor})).
+        (fun(Target_N66400) -> (erlang:get({Target_N66400, '$class'})):process(Target_N66400, Graphics) end)(erlang:get({This, myFontProcessor})),
+        HalfWidth = (fun(Target_N66449) -> (erlang:get({Target_N66449, '$class'})):getLastHalfWidth(Target_N66449) end)(erlang:get({This, displayInfo})),
+        Height = (fun(Target_N66498) -> (erlang:get({Target_N66498, '$class'})):getLastHeight(Target_N66498) end)(erlang:get({This, displayInfo})),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'FULLSCREEN_TEXT'}), (HalfWidth - erlang:get({This, beginWidth})), (Height - erlang:get({This, 'Y'})), erlang:get({This, anchor})).
 

@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,8 +41,8 @@ new() ->
 
 % throws Exception
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
-        ArtificialIntelligenceInterface = array:new(2, {default, undefined}),
-        array:set(0, 'RandomPatrolAI':new(Hashtable, OwnerLayerInterface, GameInput), ArtificialIntelligenceInterface),
-        array:set(1, 'TimedFireAI':new(1800, OwnerLayerInterface, GameInput), ArtificialIntelligenceInterface),
-        'ArrayAI':new(ArtificialIntelligenceInterface, OwnerLayerInterface, GameInput).
+        erlang:put({local, ?MODULE, 'N65774', artificialIntelligenceInterface}, array:new(2, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65774', artificialIntelligenceInterface}, array:set(0, 'RandomPatrolAI':new(Hashtable, OwnerLayerInterface, GameInput), erlang:get({local, ?MODULE, 'N65774', artificialIntelligenceInterface}))),
+        erlang:put({local, ?MODULE, 'N65774', artificialIntelligenceInterface}, array:set(1, 'TimedFireAI':new(1800, OwnerLayerInterface, GameInput), erlang:get({local, ?MODULE, 'N65774', artificialIntelligenceInterface}))),
+        'ArrayAI':new(erlang:get({local, ?MODULE, 'N65774', artificialIntelligenceInterface}), OwnerLayerInterface, GameInput).
 

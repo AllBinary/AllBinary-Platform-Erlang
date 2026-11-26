@@ -43,7 +43,7 @@
     apply('HttpContextView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, newStoreFrontInterface, undefined),
     ok.
 
@@ -51,44 +51,44 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'HttpContextView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, newStoreFrontInterface}, 'StoreFront':new((fun(Target_N66356) -> (get({Target_N66356, '$class'})):getRequest(Target_N66356) end)((get({This, '$class'})):getPageContext(This)))),
-        case ((get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface})) =:= undefined) of
+        erlang:put({This, newStoreFrontInterface}, 'StoreFront':new((fun(Target_N66356) -> (erlang:get({Target_N66356, '$class'})):getRequest(Target_N66356) end)((erlang:get({This, '$class'})):getPageContext(This)))),
+        case ((fun(Target_N66404) -> (erlang:get({Target_N66404, '$class'})):getName(Target_N66404) end)(erlang:get({This, newStoreFrontInterface})) =:= undefined) of
             true ->
-            (get({get({This, newStoreFrontInterface}), '$class'})):setName(get({This, newStoreFrontInterface}), (fun(Target_N66450) -> (get({Target_N66450, '$class'})):getStoreName(Target_N66450) end)((get({This, '$class'})):getWeblisketSession(This)));
+            (fun(Target_N66430) -> (erlang:get({Target_N66430, '$class'})):setName(Target_N66430, (fun(Target_N66450) -> (erlang:get({Target_N66450, '$class'})):getStoreName(Target_N66450) end)((erlang:get({This, '$class'})):getWeblisketSession(This))) end)(erlang:get({This, newStoreFrontInterface}));
             false -> ok
         end.
 
 isValid(This) ->
         try
         try
-            put({local, valid}, true),
-            case ((get({get({This, newStoreFrontInterface}), '$class'})):isValid(get({This, newStoreFrontInterface})) =:= false) of
+            erlang:put({local, ?MODULE, 'N66522', valid}, true),
+            case ((fun(Target_N66588) -> (erlang:get({Target_N66588, '$class'})):isValid(Target_N66588) end)(erlang:get({This, newStoreFrontInterface})) =:= false) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N66522', valid}, false);
                 false -> ok
             end,
-            case ('StoreFrontFactory':getInstance((get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface}))) =/= undefined) of
+            case ('StoreFrontFactory':getInstance((fun(Target_N66689) -> (erlang:get({Target_N66689, '$class'})):getName(Target_N66689) end)(erlang:get({This, newStoreFrontInterface}))) =/= undefined) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N66522', valid}, false);
                 false -> ok
             end,
-            case (fun(Target_N66758) -> (get({Target_N66758, '$class'})):isFile(Target_N66758) end)('AbFile':createAbFileFromAbPath('AbPath':new((get({This, '$class'})):getStoreViewsPath(This), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))) of
+            case (fun(Target_N66758) -> (erlang:get({Target_N66758, '$class'})):isFile(Target_N66758) end)('AbFile':createAbFileFromAbPath('AbPath':new((erlang:get({This, '$class'})):getStoreViewsPath(This), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})))) of
                 true ->
-                put({local, valid}, false);
+                erlang:put({local, ?MODULE, 'N66522', valid}, false);
                 false -> ok
             end,
-            throw({'$return', get({local, valid})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N66522', valid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66903) -> (get({Target_N66903, '$class'})):contains(Target_N66903, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66903) -> (erlang:get({Target_N66903, '$class'})):contains(Target_N66903, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N66962) -> (erlang:get({Target_N66962, '$class'})):put(Target_N66962, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -98,35 +98,35 @@ isValid(This) ->
 % throws Exception
 getStoreViewsPath(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67239) -> (erlang:get({Target_N67239, '$class'})):getName(Target_N67239) end)(erlang:get({This, newStoreFrontInterface}))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            case ((get({get({This, newStoreFrontInterface}), '$class'})):isValid(get({This, newStoreFrontInterface})) =:= false) of
+            case ((fun(Target_N67376) -> (erlang:get({Target_N67376, '$class'})):isValid(Target_N67376) end)(erlang:get({This, newStoreFrontInterface})) =:= false) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, newStoreFrontInterface}), '$class'})):validationInfo(get({This, newStoreFrontInterface})));
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67437) -> (erlang:get({Target_N67437, '$class'})):validationInfo(Target_N67437) end)(erlang:get({This, newStoreFrontInterface})));
                 false -> ok
             end,
-            case ('StoreFrontFactory':getInstance((get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface}))) =/= undefined) of
+            case ('StoreFrontFactory':getInstance((fun(Target_N67486) -> (erlang:get({Target_N67486, '$class'})):getName(Target_N67486) end)(erlang:get({This, newStoreFrontInterface}))) =/= undefined) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Store name already used<br/>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Store name already used<br/>");
                 false -> ok
             end,
-            case (fun(Target_N67549) -> (get({Target_N67549, '$class'})):isFile(Target_N67549) end)('AbFile':createAbFileFromAbPath('AbPath':new((get({This, '$class'})):getStoreViewsPath(This), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))) of
+            case (fun(Target_N67549) -> (erlang:get({Target_N67549, '$class'})):isFile(Target_N67549) end)('AbFile':createAbFileFromAbPath('AbPath':new((erlang:get({This, '$class'})):getStoreViewsPath(This), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})))) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Store name clashes with template name<br/>");
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Store name clashes with template name<br/>");
                 false -> ok
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67696) -> (get({Target_N67696, '$class'})):contains(Target_N67696, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67696) -> (erlang:get({Target_N67696, '$class'})):contains(Target_N67696, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N67755) -> (erlang:get({Target_N67755, '$class'})):put(Target_N67755, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})
@@ -141,7 +141,7 @@ toValidationInfoNode(This, Document) ->
 
 % throws Exception
 view(This) ->
-        (fun(Target_N67957) -> (get({Target_N67957, '$class'})):view(Target_N67957, This) end)('ValidationOnlyTempUtil':getInstance()).
+        (fun(Target_N67957) -> (erlang:get({Target_N67957, '$class'})):view(Target_N67957, This) end)('ValidationOnlyTempUtil':getInstance()).
 
 % throws Exception
 getTransformInfoInterface(This) ->

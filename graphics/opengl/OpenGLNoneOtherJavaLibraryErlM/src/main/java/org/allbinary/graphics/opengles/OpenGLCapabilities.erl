@@ -19,32 +19,32 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLCapabilities':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLCapabilities':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'CUSTOM_GL_SURFACE_VIEW'}, true),
-    put({This, 'VERSION_1_0'}, "1.0"),
-    put({This, 'VERSION_1_1'}, "1.1"),
-    put({This, 'VERSION_2_0'}, "2.0"),
-    put({This, 'VERSION_3_0'}, "3.0"),
-    put({This, 'VERSION_3_1'}, "3.1"),
-    put({This, 'VERSION_3_2'}, "3.2"),
-    put({This, 'VERSION_HIGHER_THAN_EXISTS'}, "999.999"),
-    put({This, glVersion}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, shaderVersion}, 0),
-    put({This, glInstanceVersion}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, maxTextureSize}, 64),
+    erlang:put({This, 'CUSTOM_GL_SURFACE_VIEW'}, true),
+    erlang:put({This, 'VERSION_1_0'}, "1.0"),
+    erlang:put({This, 'VERSION_1_1'}, "1.1"),
+    erlang:put({This, 'VERSION_2_0'}, "2.0"),
+    erlang:put({This, 'VERSION_3_0'}, "3.0"),
+    erlang:put({This, 'VERSION_3_1'}, "3.1"),
+    erlang:put({This, 'VERSION_3_2'}, "3.2"),
+    erlang:put({This, 'VERSION_HIGHER_THAN_EXISTS'}, "999.999"),
+    erlang:put({This, glVersion}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, shaderVersion}, 0),
+    erlang:put({This, glInstanceVersion}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, maxTextureSize}, 64),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLCapabilities', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLCapabilities', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -62,7 +62,7 @@ isGlExtensionDrawTexture(This) ->
         false.
 
 getGlVersion(This) ->
-        get({This, glVersion}).
+        erlang:get({This, glVersion}).
 
 isVertexBufferObjectSupport(This) ->
         false.

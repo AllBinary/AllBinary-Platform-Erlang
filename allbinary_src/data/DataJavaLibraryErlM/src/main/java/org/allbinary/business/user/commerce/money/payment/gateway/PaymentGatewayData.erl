@@ -18,38 +18,38 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'CRYPTNUM'}, 5),
-    put({?MODULE, 'ID'}, 'PaymentGatewayData':new("PAYMENTGATEWAY_ID")),
-    put({?MODULE, 'NAME'}, 'PaymentGatewayData':new("PAYMENTGATEWAY_NAME")),
-    put({?MODULE, 'VALUE'}, 'PaymentGatewayData':new("PAYMENTGATEWAY_VALUE")),
-    put({?MODULE, 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'}, 'PaymentGatewayData':new("PAYMENTGATEWAY_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE")),
-    put({?MODULE, 'PAYMENTPROCESSORINTERFACEFACTORYINTERFACE'}, 'PaymentGatewayData':new("PAYMENTGATEWAY_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE")),
-    put({?MODULE, 'MODE'}, 'PaymentGatewayData':new("MODE")),
-    put({?MODULE, 'SERVERPROTOCOL'}, 'PaymentGatewayData':new("SERVERPROTOCOL")),
-    put({?MODULE, 'SERVER'}, 'PaymentGatewayData':new("SERVER")),
-    put({?MODULE, 'SERVERPORT'}, 'PaymentGatewayData':new("SERVERPORT")),
-    put({?MODULE, 'SERVERPATH'}, 'PaymentGatewayData':new("SERVERPATH")),
-    put({?MODULE, 'TESTPROTOCOL'}, 'PaymentGatewayData':new("TESTSERVERPROTOCOL")),
-    put({?MODULE, 'TESTSERVER'}, 'PaymentGatewayData':new("TESTSERVER")),
-    put({?MODULE, 'TESTPORT'}, 'PaymentGatewayData':new("TESTPORT")),
-    put({?MODULE, 'TESTPATH'}, 'PaymentGatewayData':new("TESTSERVERPATH")),
-    put({?MODULE, 'TIMEOUT'}, 'PaymentGatewayData':new("TIMEOUT")),
-    put({?MODULE, 'PROXYPROTOCOL'}, 'PaymentGatewayData':new("PROXYPROTOCOL")),
-    put({?MODULE, 'PROXYSERVER'}, 'PaymentGatewayData':new("PROXYSERVER")),
-    put({?MODULE, 'PROXYPATH'}, 'PaymentGatewayData':new("PROXYPATH")),
-    put({?MODULE, 'PROXYUSERNAME'}, 'PaymentGatewayData':new("PROXYUSERNAME")),
-    put({?MODULE, 'PROXYPASSWORD'}, 'PaymentGatewayData':new("PROXYPASSWORD")),
-    put({?MODULE, 'PROXYPORT'}, 'PaymentGatewayData':new("PROXYPORT")),
-    put({?MODULE, 'PROXYTIMEOUT'}, 'PaymentGatewayData':new("PROXYTIMEOUT")),
-    put({?MODULE, 'SPECIAL1'}, 'PaymentGatewayData':new("SPECIAL1")),
-    put({?MODULE, 'SPECIAL2'}, 'PaymentGatewayData':new("SPECIAL2")),
-    put({?MODULE, 'SPECIAL3'}, 'PaymentGatewayData':new("SPECIAL3")),
-    put({?MODULE, 'SPECIAL4'}, 'PaymentGatewayData':new("SPECIAL4")),
-    put({?MODULE, 'SPECIAL5'}, 'PaymentGatewayData':new("SPECIAL5")),
-    put({?MODULE, 'SPECIAL6'}, 'PaymentGatewayData':new("SPECIAL6")),
-    put({?MODULE, 'SPECIAL7'}, 'PaymentGatewayData':new("SPECIAL7")),
-    put({?MODULE, 'SPECIAL8'}, 'PaymentGatewayData':new("SPECIAL8")),
-    put({?MODULE, 'SPECIAL9'}, 'PaymentGatewayData':new("SPECIAL9")),
+    erlang:put({?MODULE, 'CRYPTNUM'}, 5),
+    erlang:put({?MODULE, 'ID'}, 'PaymentGatewayData':new("PAYMENTGATEWAY_ID")),
+    erlang:put({?MODULE, 'NAME'}, 'PaymentGatewayData':new("PAYMENTGATEWAY_NAME")),
+    erlang:put({?MODULE, 'VALUE'}, 'PaymentGatewayData':new("PAYMENTGATEWAY_VALUE")),
+    erlang:put({?MODULE, 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'}, 'PaymentGatewayData':new("PAYMENTGATEWAY_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE")),
+    erlang:put({?MODULE, 'PAYMENTPROCESSORINTERFACEFACTORYINTERFACE'}, 'PaymentGatewayData':new("PAYMENTGATEWAY_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE")),
+    erlang:put({?MODULE, 'MODE'}, 'PaymentGatewayData':new("MODE")),
+    erlang:put({?MODULE, 'SERVERPROTOCOL'}, 'PaymentGatewayData':new("SERVERPROTOCOL")),
+    erlang:put({?MODULE, 'SERVER'}, 'PaymentGatewayData':new("SERVER")),
+    erlang:put({?MODULE, 'SERVERPORT'}, 'PaymentGatewayData':new("SERVERPORT")),
+    erlang:put({?MODULE, 'SERVERPATH'}, 'PaymentGatewayData':new("SERVERPATH")),
+    erlang:put({?MODULE, 'TESTPROTOCOL'}, 'PaymentGatewayData':new("TESTSERVERPROTOCOL")),
+    erlang:put({?MODULE, 'TESTSERVER'}, 'PaymentGatewayData':new("TESTSERVER")),
+    erlang:put({?MODULE, 'TESTPORT'}, 'PaymentGatewayData':new("TESTPORT")),
+    erlang:put({?MODULE, 'TESTPATH'}, 'PaymentGatewayData':new("TESTSERVERPATH")),
+    erlang:put({?MODULE, 'TIMEOUT'}, 'PaymentGatewayData':new("TIMEOUT")),
+    erlang:put({?MODULE, 'PROXYPROTOCOL'}, 'PaymentGatewayData':new("PROXYPROTOCOL")),
+    erlang:put({?MODULE, 'PROXYSERVER'}, 'PaymentGatewayData':new("PROXYSERVER")),
+    erlang:put({?MODULE, 'PROXYPATH'}, 'PaymentGatewayData':new("PROXYPATH")),
+    erlang:put({?MODULE, 'PROXYUSERNAME'}, 'PaymentGatewayData':new("PROXYUSERNAME")),
+    erlang:put({?MODULE, 'PROXYPASSWORD'}, 'PaymentGatewayData':new("PROXYPASSWORD")),
+    erlang:put({?MODULE, 'PROXYPORT'}, 'PaymentGatewayData':new("PROXYPORT")),
+    erlang:put({?MODULE, 'PROXYTIMEOUT'}, 'PaymentGatewayData':new("PROXYTIMEOUT")),
+    erlang:put({?MODULE, 'SPECIAL1'}, 'PaymentGatewayData':new("SPECIAL1")),
+    erlang:put({?MODULE, 'SPECIAL2'}, 'PaymentGatewayData':new("SPECIAL2")),
+    erlang:put({?MODULE, 'SPECIAL3'}, 'PaymentGatewayData':new("SPECIAL3")),
+    erlang:put({?MODULE, 'SPECIAL4'}, 'PaymentGatewayData':new("SPECIAL4")),
+    erlang:put({?MODULE, 'SPECIAL5'}, 'PaymentGatewayData':new("SPECIAL5")),
+    erlang:put({?MODULE, 'SPECIAL6'}, 'PaymentGatewayData':new("SPECIAL6")),
+    erlang:put({?MODULE, 'SPECIAL7'}, 'PaymentGatewayData':new("SPECIAL7")),
+    erlang:put({?MODULE, 'SPECIAL8'}, 'PaymentGatewayData':new("SPECIAL8")),
+    erlang:put({?MODULE, 'SPECIAL9'}, 'PaymentGatewayData':new("SPECIAL9")),
     ok.
 
 init_fields(This) ->
@@ -60,14 +60,14 @@ init_fields(This) ->
 new(Value) when (is_list(Value) orelse Value =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Value),
     This.
 
 '$init'(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
     init_fields(This),
-        put({This, key}, Value).
+        erlang:put({This, key}, Value).
 
 toString(This) ->
-        get({This, key}).
+        erlang:get({This, key}).
 

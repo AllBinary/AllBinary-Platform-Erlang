@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, textureID}, (-1)),
-    put({This, scaleX}, 1.0),
-    put({This, scaleY}, 1.0),
-    put({This, scaleX2}, 1.0),
-    put({This, scaleY2}, 1.0),
+    erlang:put({This, textureID}, (-1)),
+    erlang:put({This, scaleX}, 1.0),
+    erlang:put({This, scaleY}, 1.0),
+    erlang:put({This, scaleX2}, 1.0),
+    erlang:put({This, scaleY2}, 1.0),
     allbinary_java:init_field(This, angle, 0),
-    put({This, redf}, 1.0),
-    put({This, greenf}, 1.0),
-    put({This, bluef}, 1.0),
+    erlang:put({This, redf}, 1.0),
+    erlang:put({This, greenf}, 1.0),
+    erlang:put({This, bluef}, 1.0),
     allbinary_java:init_field(This, alphaf, 0.0),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

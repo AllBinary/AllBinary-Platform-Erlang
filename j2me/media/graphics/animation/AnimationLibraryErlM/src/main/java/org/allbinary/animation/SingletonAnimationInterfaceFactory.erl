@@ -29,21 +29,21 @@ init_fields(This) ->
 new(AnimationInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface),
     This.
 
 '$init'(This, AnimationInterface) ->
     init_fields(This),
-        put({This, animationInterface}, AnimationInterface).
+        erlang:put({This, animationInterface}, AnimationInterface).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        get({This, animationInterface}).
+        erlang:get({This, animationInterface}).
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->
-        get({This, animationInterface}).
+        erlang:get({This, animationInterface}).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

@@ -18,18 +18,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ScaleFactorFactory':new()),
+    erlang:put({?MODULE, instance}, 'ScaleFactorFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'DEFAULT_SCALE_FACTOR'}, 10),
-    put({This, 'DEFAULT_SCALE_VALUE'}, 1024),
+    erlang:put({This, 'DEFAULT_SCALE_FACTOR'}, 10),
+    erlang:put({This, 'DEFAULT_SCALE_VALUE'}, 1024),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,5 +38,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ScaleFactorFactory', instance)).
+        erlang:get(allbinary_java:static_key('ScaleFactorFactory', instance)).
 

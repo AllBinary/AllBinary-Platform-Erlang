@@ -32,28 +32,28 @@
     apply('Waypoint2LogHelper', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'Waypoint2SelectedLogHelper':new()),
+    erlang:put({?MODULE, instanceC}, 'Waypoint2SelectedLogHelper':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, positionStrings}, 'PositionStrings':getInstance()),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, 'ENEMY_POSSIBLE_TARGET'}, " Enemy Possible Target: "),
-    put({This, 'CLOSE_RANGE'}, "closeRange: "),
-    put({This, 'SENSOR_RANGE'}, " sensorRange: "),
-    put({This, 'ONLY_TARGETS'}, " Only Targets: "),
-    put({This, 'SHORTER_THAN_CURRENT_TARGET_DISTANCE'}, " isShorterThanCurrentTargetDistance: "),
-    put({This, 'CURRENT_TARGET_DESTROYED'}, " isCurrentTargetDestroyed: "),
-    put({This, 'CURRENT_TARGET_NOT_AVAILABLE'}, " isCurrentTargetNotAvailable: "),
-    put({This, 'PROCESS_POSSIBLE_TARGET'}, "selected: processPossibleTarget1"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonSeps}, 'CommonSeps':getInstance()),
+    erlang:put({This, positionStrings}, 'PositionStrings':getInstance()),
+    erlang:put({This, stringUtil}, 'StringUtil':getInstance()),
+    erlang:put({This, 'ENEMY_POSSIBLE_TARGET'}, " Enemy Possible Target: "),
+    erlang:put({This, 'CLOSE_RANGE'}, "closeRange: "),
+    erlang:put({This, 'SENSOR_RANGE'}, " sensorRange: "),
+    erlang:put({This, 'ONLY_TARGETS'}, " Only Targets: "),
+    erlang:put({This, 'SHORTER_THAN_CURRENT_TARGET_DISTANCE'}, " isShorterThanCurrentTargetDistance: "),
+    erlang:put({This, 'CURRENT_TARGET_DESTROYED'}, " isCurrentTargetDestroyed: "),
+    erlang:put({This, 'CURRENT_TARGET_NOT_AVAILABLE'}, " isCurrentTargetNotAvailable: "),
+    erlang:put({This, 'PROCESS_POSSIBLE_TARGET'}, "selected: processPossibleTarget1"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -63,33 +63,33 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('Waypoint2SelectedLogHelper', instanceC)).
+        erlang:get(allbinary_java:static_key('Waypoint2SelectedLogHelper', instanceC)).
 
 initRange(This, AssociatedAdvancedRTSGameLayer, CloseRange, SensorRange) when is_integer(CloseRange), is_integer(SensorRange) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'CLOSE_RANGE'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, CloseRange),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'SENSOR_RANGE'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, SensorRange),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: initRange");
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'CLOSE_RANGE'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, CloseRange),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'SENSOR_RANGE'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, SensorRange),
+        (fun(Target_N66750) -> (erlang:get({Target_N66750, '$class'})):putF(Target_N66750, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: initRange") end)(erlang:get({This, logUtil}));
 initRange(This, Argument1, Argument2, Argument3) ->
     'Waypoint2LogHelper':initRange(This, Argument1, Argument2, Argument3).
 
 processPossibleTarget(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, LayerInterface, AnotherTargetDistance, IsShorterThanCurrentTargetDistance, IsCurrentTargetDestroyed) when is_integer(AnotherTargetDistance), is_boolean(IsShorterThanCurrentTargetDistance), is_boolean(IsCurrentTargetDestroyed) ->
-        case ((get({WaypointBehaviorBase, '$class'})):isWaypointListEmptyOrOnlyTargets(WaypointBehaviorBase) andalso (get({WaypointBehaviorBase, '$class'})):isInSensorRange(WaypointBehaviorBase, LayerInterface, AnotherTargetDistance)) of
+        case ((erlang:get({WaypointBehaviorBase, '$class'})):isWaypointListEmptyOrOnlyTargets(WaypointBehaviorBase) andalso (erlang:get({WaypointBehaviorBase, '$class'})):isInSensorRange(WaypointBehaviorBase, LayerInterface, AnotherTargetDistance)) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'ONLY_TARGETS'})),
-            (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({WaypointBehaviorBase, '$class'})):isWaypointListEmptyOrOnlyTargets(WaypointBehaviorBase)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'SHORTER_THAN_CURRENT_TARGET_DISTANCE'})),
-            (get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsShorterThanCurrentTargetDistance),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'CURRENT_TARGET_DESTROYED'})),
-            (get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsCurrentTargetDestroyed),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'CURRENT_TARGET_NOT_AVAILABLE'})),
-            (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (((get({WaypointBehaviorBase, '$class'})):getCurrentTargetLayerInterface(WaypointBehaviorBase) =:= undefined))),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'PROCESS_POSSIBLE_TARGET'}));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'ONLY_TARGETS'})),
+            (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({WaypointBehaviorBase, '$class'})):isWaypointListEmptyOrOnlyTargets(WaypointBehaviorBase)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'SHORTER_THAN_CURRENT_TARGET_DISTANCE'})),
+            (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsShorterThanCurrentTargetDistance),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'CURRENT_TARGET_DESTROYED'})),
+            (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsCurrentTargetDestroyed),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'CURRENT_TARGET_NOT_AVAILABLE'})),
+            (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (((erlang:get({WaypointBehaviorBase, '$class'})):getCurrentTargetLayerInterface(WaypointBehaviorBase) =:= undefined))),
+            (fun(Target_N67351) -> (erlang:get({Target_N67351, '$class'})):putF(Target_N67351, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({This, 'PROCESS_POSSIBLE_TARGET'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end;
 processPossibleTarget(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
@@ -97,170 +97,170 @@ processPossibleTarget(This, Argument1, Argument2, Argument3, Argument4, Argument
 
 processSetTarget(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({WaypointBehaviorBase, '$class'})):getCurrentTargetingStateString(WaypointBehaviorBase)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'ENEMY_POSSIBLE_TARGET'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({LayerInterface, '$class'})):getName(LayerInterface)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " anotherTargetDistance: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, AnotherTargetDistance),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processPossibleTarget2");
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({WaypointBehaviorBase, '$class'})):getCurrentTargetingStateString(WaypointBehaviorBase)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'ENEMY_POSSIBLE_TARGET'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({LayerInterface, '$class'})):getName(LayerInterface)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " anotherTargetDistance: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, AnotherTargetDistance),
+        (fun(Target_N67878) -> (erlang:get({Target_N67878, '$class'})):putF(Target_N67878, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processPossibleTarget2") end)(erlang:get({This, logUtil}));
 processSetTarget(This, Argument1, Argument2, Argument3, Argument4) ->
     'Waypoint2LogHelper':processSetTarget(This, Argument1, Argument2, Argument3, Argument4).
 
 processPossibleTargetCloser(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({WaypointBehaviorBase, '$class'})):getCurrentTargetingStateString(WaypointBehaviorBase)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'ENEMY_POSSIBLE_TARGET'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({LayerInterface, '$class'})):getName(LayerInterface)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " anotherTargetDistance: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, AnotherTargetDistance),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processPossibleTarget3");
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({WaypointBehaviorBase, '$class'})):getCurrentTargetingStateString(WaypointBehaviorBase)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'ENEMY_POSSIBLE_TARGET'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({LayerInterface, '$class'})):getName(LayerInterface)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " anotherTargetDistance: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, AnotherTargetDistance),
+        (fun(Target_N68355) -> (erlang:get({Target_N68355, '$class'})):putF(Target_N68355, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processPossibleTarget3") end)(erlang:get({This, logUtil}));
 processPossibleTargetCloser(This, Argument1, Argument2, Argument3, Argument4) ->
     'Waypoint2LogHelper':processPossibleTargetCloser(This, Argument1, Argument2, Argument3, Argument4).
 
 setTarget(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({WaypointBehaviorBase, '$class'})):getName(WaypointBehaviorBase)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " targeting: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({LayerInterface, '$class'})):getName(LayerInterface)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " at: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, AnotherTargetDistance),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " instead of: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({WaypointBehaviorBase, '$class'})):getCurrentTargetingStateString(WaypointBehaviorBase)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: setTarget");
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({WaypointBehaviorBase, '$class'})):getName(WaypointBehaviorBase)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " targeting: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({LayerInterface, '$class'})):getName(LayerInterface)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " at: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, AnotherTargetDistance),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " instead of: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({WaypointBehaviorBase, '$class'})):getCurrentTargetingStateString(WaypointBehaviorBase)),
+        (fun(Target_N68891) -> (erlang:get({Target_N68891, '$class'})):putF(Target_N68891, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: setTarget") end)(erlang:get({This, logUtil}));
 setTarget(This, Argument1, Argument2, Argument3, Argument4) ->
     'Waypoint2LogHelper':setTarget(This, Argument1, Argument2, Argument3, Argument4).
 
 setTargetPath(This, AssociatedAdvancedRTSGameLayer) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Target Destroyed", This, "selected: setTargetPath").
+        (fun(Target_N69071) -> (erlang:get({Target_N69071, '$class'})):putF(Target_N69071, "Target Destroyed", This, "selected: setTargetPath") end)(erlang:get({This, logUtil})).
 
 setTargetPathIgnoreNewPath(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Set Path To Target: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69300) -> (get({Target_N69300, '$class'})):getName(Target_N69300) end)((get({WaypointBehaviorBase, '$class'})):getCurrentTargetLayerInterface(WaypointBehaviorBase))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), (get({WaypointBehaviorBase, '$class'})):getCurrentTargetLayerInterface(WaypointBehaviorBase))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: setTargetPath").
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Set Path To Target: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69300) -> (erlang:get({Target_N69300, '$class'})):getName(Target_N69300) end)((erlang:get({WaypointBehaviorBase, '$class'})):getCurrentTargetLayerInterface(WaypointBehaviorBase))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69389) -> (erlang:get({Target_N69389, '$class'})):toString(Target_N69389, (erlang:get({WaypointBehaviorBase, '$class'})):getCurrentTargetLayerInterface(WaypointBehaviorBase)) end)(erlang:get({This, stringUtil}))),
+        (fun(Target_N69433) -> (erlang:get({Target_N69433, '$class'})):putF(Target_N69433, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: setTargetPath") end)(erlang:get({This, logUtil})).
 
 processWaypoint(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase, TargetLayer, Size) when is_integer(Size) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Size: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Size),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Waypoint: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({TargetLayer, '$class'})):getName(TargetLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Target: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), (get({WaypointBehaviorBase, '$class'})):getCurrentTargetLayerInterface(WaypointBehaviorBase))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " isTrackingWaypoint: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({WaypointBehaviorBase, '$class'})):isTrackingWaypoint(WaypointBehaviorBase)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " WaypointOverridesAttacking: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({WaypointBehaviorBase, '$class'})):isWaypointOverridesAttacking(WaypointBehaviorBase)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processWaypoint");
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Size: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Size),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Waypoint: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({TargetLayer, '$class'})):getName(TargetLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Target: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69822) -> (erlang:get({Target_N69822, '$class'})):toString(Target_N69822, (erlang:get({WaypointBehaviorBase, '$class'})):getCurrentTargetLayerInterface(WaypointBehaviorBase)) end)(erlang:get({This, stringUtil}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " isTrackingWaypoint: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({WaypointBehaviorBase, '$class'})):isTrackingWaypoint(WaypointBehaviorBase)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " WaypointOverridesAttacking: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({WaypointBehaviorBase, '$class'})):isWaypointOverridesAttacking(WaypointBehaviorBase)),
+        (fun(Target_N69998) -> (erlang:get({Target_N69998, '$class'})):putF(Target_N69998, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processWaypoint") end)(erlang:get({This, logUtil}));
 processWaypoint(This, Argument1, Argument2, Argument3, Argument4) ->
     'Waypoint2LogHelper':processWaypoint(This, Argument1, Argument2, Argument3, Argument4).
 
 processWaypointTracked(This, AssociatedAdvancedRTSGameLayer, WaypointBehaviorBase) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " currentPathGeographicMapCellPosition: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), (get({WaypointBehaviorBase, '$class'})):getCurrentPathGeographicMapCellPosition(WaypointBehaviorBase))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " nextUnvisitedPathGeographicMapCellPosition: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), (get({WaypointBehaviorBase, '$class'})):getNextUnvisitedPathGeographicMapCellPosition(WaypointBehaviorBase))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Tracked: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), (fun(Target_N70503) -> (get({Target_N70503, '$class'})):getTracked(Target_N70503) end)((get({WaypointBehaviorBase, '$class'})):getCurrentGeographicMapCellHistory(WaypointBehaviorBase)))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processWaypoint").
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " currentPathGeographicMapCellPosition: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70307) -> (erlang:get({Target_N70307, '$class'})):toString(Target_N70307, (erlang:get({WaypointBehaviorBase, '$class'})):getCurrentPathGeographicMapCellPosition(WaypointBehaviorBase)) end)(erlang:get({This, stringUtil}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " nextUnvisitedPathGeographicMapCellPosition: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70395) -> (erlang:get({Target_N70395, '$class'})):toString(Target_N70395, (erlang:get({WaypointBehaviorBase, '$class'})):getNextUnvisitedPathGeographicMapCellPosition(WaypointBehaviorBase)) end)(erlang:get({This, stringUtil}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Tracked: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70483) -> (erlang:get({Target_N70483, '$class'})):toString(Target_N70483, (fun(Target_N70503) -> (erlang:get({Target_N70503, '$class'})):getTracked(Target_N70503) end)((erlang:get({WaypointBehaviorBase, '$class'})):getCurrentGeographicMapCellHistory(WaypointBehaviorBase))) end)(erlang:get({This, stringUtil}))),
+        (fun(Target_N70535) -> (erlang:get({Target_N70535, '$class'})):putF(Target_N70535, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processWaypoint") end)(erlang:get({This, logUtil})).
 
 processWaypointTrackedVisit(This, AssociatedAdvancedRTSGameLayer, GeographicMapCellPosition) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Visited: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), GeographicMapCellPosition)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processWaypoint").
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Visited: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70800) -> (erlang:get({Target_N70800, '$class'})):toString(Target_N70800, GeographicMapCellPosition) end)(erlang:get({This, stringUtil}))),
+        (fun(Target_N70836) -> (erlang:get({Target_N70836, '$class'})):putF(Target_N70836, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processWaypoint") end)(erlang:get({This, logUtil})).
 
 processWaypointTrackedWithoutProgress(This, AssociatedAdvancedRTSGameLayer, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70992) -> (get({Target_N70992, '$class'})):toString(Target_N70992) end)((fun(Target_N70999) -> (get({Target_N70999, '$class'})):append(Target_N70999, Reason) end)((fun(Target_N71006) -> (get({Target_N71006, '$class'})):append(Target_N71006, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "turnTo");
+        (fun(Target_N70972) -> (erlang:get({Target_N70972, '$class'})):putF(Target_N70972, (fun(Target_N70992) -> (erlang:get({Target_N70992, '$class'})):toString(Target_N70992) end)((fun(Target_N70999) -> (erlang:get({Target_N70999, '$class'})):append(Target_N70999, Reason) end)((fun(Target_N71006) -> (erlang:get({Target_N71006, '$class'})):append(Target_N71006, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "turnTo") end)(erlang:get({This, logUtil}));
 processWaypointTrackedWithoutProgress(This, Argument1, Argument2) ->
     'Waypoint2LogHelper':processWaypointTrackedWithoutProgress(This, Argument1, Argument2).
 
 wander(This, AssociatedAdvancedRTSGameLayer) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer), This, "wander").
+        (fun(Target_N71158) -> (erlang:get({Target_N71158, '$class'})):putF(Target_N71158, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer), This, "wander") end)(erlang:get({This, logUtil})).
 
 targetDestroyed(This, AssociatedAdvancedRTSGameLayer) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N71290) -> (get({Target_N71290, '$class'})):toString(Target_N71290) end)((fun(Target_N71297) -> (get({Target_N71297, '$class'})):append(Target_N71297, " Target Destroyed") end)((fun(Target_N71304) -> (get({Target_N71304, '$class'})):append(Target_N71304, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "selected: processTargeting").
+        (fun(Target_N71270) -> (erlang:get({Target_N71270, '$class'})):putF(Target_N71270, (fun(Target_N71290) -> (erlang:get({Target_N71290, '$class'})):toString(Target_N71290) end)((fun(Target_N71297) -> (erlang:get({Target_N71297, '$class'})):append(Target_N71297, " Target Destroyed") end)((fun(Target_N71304) -> (erlang:get({Target_N71304, '$class'})):append(Target_N71304, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "selected: processTargeting") end)(erlang:get({This, logUtil})).
 
 processTargeting(This, AssociatedAdvancedRTSGameLayer, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, positionStrings}), 'DX_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Dx),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, positionStrings}), 'DY_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Dy),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processTargeting");
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, positionStrings}), 'DX_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Dx),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, positionStrings}), 'DY_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Dy),
+        (fun(Target_N71743) -> (erlang:get({Target_N71743, '$class'})):putF(Target_N71743, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processTargeting") end)(erlang:get({This, logUtil}));
 processTargeting(This, Argument1, Argument2, Argument3) ->
     'Waypoint2LogHelper':processTargeting(This, Argument1, Argument2, Argument3).
 
 processTargetingNonWayPoint(This, AssociatedAdvancedRTSGameLayer, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Targeting Non Waypoint "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, positionStrings}), 'DX_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Dx),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, positionStrings}), 'DY_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Dy),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processTargeting");
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Targeting Non Waypoint "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, positionStrings}), 'DX_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Dx),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, positionStrings}), 'DY_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Dy),
+        (fun(Target_N72195) -> (erlang:get({Target_N72195, '$class'})):putF(Target_N72195, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: processTargeting") end)(erlang:get({This, logUtil}));
 processTargetingNonWayPoint(This, Argument1, Argument2, Argument3) ->
     'Waypoint2LogHelper':processTargetingNonWayPoint(This, Argument1, Argument2, Argument3).
 
 removeWaypoint(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, WaypointLayer, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({UnitWaypointBehavior2, '$class'})):getName(UnitWaypointBehavior2)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " remove: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({WaypointLayer, '$class'})):getName(WaypointLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " because: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Reason),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: removeWaypoint");
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({UnitWaypointBehavior2, '$class'})):getName(UnitWaypointBehavior2)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " remove: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({WaypointLayer, '$class'})):getName(WaypointLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " because: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, Reason),
+        (fun(Target_N72637) -> (erlang:get({Target_N72637, '$class'})):putF(Target_N72637, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: removeWaypoint") end)(erlang:get({This, logUtil}));
 removeWaypoint(This, Argument1, Argument2, Argument3, Argument4) ->
     'Waypoint2LogHelper':removeWaypoint(This, Argument1, Argument2, Argument3, Argument4).
 
 removeWaypointList(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, List) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({UnitWaypointBehavior2, '$class'})):getName(UnitWaypointBehavior2)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Waypoints: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), List)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: removeWaypoint").
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({UnitWaypointBehavior2, '$class'})):getName(UnitWaypointBehavior2)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Waypoints: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73031) -> (erlang:get({Target_N73031, '$class'})):toString(Target_N73031, List) end)(erlang:get({This, stringUtil}))),
+        (fun(Target_N73067) -> (erlang:get({Target_N73067, '$class'})):putF(Target_N73067, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: removeWaypoint") end)(erlang:get({This, logUtil})).
 
 removeWaypointClear(This, AssociatedAdvancedRTSGameLayer) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N73247) -> (get({Target_N73247, '$class'})):toString(Target_N73247) end)((fun(Target_N73254) -> (get({Target_N73254, '$class'})):append(Target_N73254, " Clearing removed waypoint") end)((fun(Target_N73261) -> (get({Target_N73261, '$class'})):append(Target_N73261, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "selected: removeWaypoint").
+        (fun(Target_N73227) -> (erlang:get({Target_N73227, '$class'})):putF(Target_N73227, (fun(Target_N73247) -> (erlang:get({Target_N73247, '$class'})):toString(Target_N73247) end)((fun(Target_N73254) -> (erlang:get({Target_N73254, '$class'})):append(Target_N73254, " Clearing removed waypoint") end)((fun(Target_N73261) -> (erlang:get({Target_N73261, '$class'})):append(Target_N73261, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "selected: removeWaypoint") end)(erlang:get({This, logUtil})).
 
 clearTarget(This, AssociatedAdvancedRTSGameLayer) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N73405) -> (get({Target_N73405, '$class'})):toString(Target_N73405) end)((fun(Target_N73412) -> (get({Target_N73412, '$class'})):append(Target_N73412, " Cleared Target") end)((fun(Target_N73419) -> (get({Target_N73419, '$class'})):append(Target_N73419, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "selected: clearTarget").
+        (fun(Target_N73385) -> (erlang:get({Target_N73385, '$class'})):putF(Target_N73385, (fun(Target_N73405) -> (erlang:get({Target_N73405, '$class'})):toString(Target_N73405) end)((fun(Target_N73412) -> (erlang:get({Target_N73412, '$class'})):append(Target_N73412, " Cleared Target") end)((fun(Target_N73419) -> (erlang:get({Target_N73419, '$class'})):append(Target_N73419, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "selected: clearTarget") end)(erlang:get({This, logUtil})).
 
 addWaypointFromUser(This, AssociatedAdvancedRTSGameLayer, AdvancedRTSGameLayer) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Adding Waypoint to Selected: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AdvancedRTSGameLayer, '$class'})):getName(AdvancedRTSGameLayer)),
-        case ((get({AdvancedRTSGameLayer, '$class'})):getParentLayer(AdvancedRTSGameLayer) =/= undefined) of
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Adding Waypoint to Selected: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({AdvancedRTSGameLayer, '$class'})):getName(AdvancedRTSGameLayer)),
+        case ((erlang:get({AdvancedRTSGameLayer, '$class'})):getParentLayer(AdvancedRTSGameLayer) =/= undefined) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, " With Parent: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73774) -> (get({Target_N73774, '$class'})):getName(Target_N73774) end)((get({AdvancedRTSGameLayer, '$class'})):getParentLayer(AdvancedRTSGameLayer)));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " With Parent: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N73774) -> (erlang:get({Target_N73774, '$class'})):getName(Target_N73774) end)((erlang:get({AdvancedRTSGameLayer, '$class'})):getParentLayer(AdvancedRTSGameLayer)));
             false -> ok
         end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: onWaypointEvent").
+        (fun(Target_N73807) -> (erlang:get({Target_N73807, '$class'})):putF(Target_N73807, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: onWaypointEvent") end)(erlang:get({This, logUtil})).
 
 targetMovedSoRetarget(This, AssociatedAdvancedRTSGameLayer) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N73963) -> (get({Target_N73963, '$class'})):toString(Target_N73963) end)((fun(Target_N73970) -> (get({Target_N73970, '$class'})):append(Target_N73970, " - target moved so retargeting") end)((fun(Target_N73977) -> (get({Target_N73977, '$class'})):append(Target_N73977, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "turnTo").
+        (fun(Target_N73943) -> (erlang:get({Target_N73943, '$class'})):putF(Target_N73943, (fun(Target_N73963) -> (erlang:get({Target_N73963, '$class'})):toString(Target_N73963) end)((fun(Target_N73970) -> (erlang:get({Target_N73970, '$class'})):append(Target_N73970, " - target moved so retargeting") end)((fun(Target_N73977) -> (erlang:get({Target_N73977, '$class'})):append(Target_N73977, (erlang:get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "turnTo") end)(erlang:get({This, logUtil})).
 

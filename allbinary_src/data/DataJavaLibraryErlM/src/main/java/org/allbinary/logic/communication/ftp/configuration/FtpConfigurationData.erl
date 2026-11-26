@@ -18,11 +18,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "FTP_NAME"),
-    put({?MODULE, 'SERVER'}, "FTP_SERVER"),
-    put({?MODULE, 'PATH'}, "FTP_PATH"),
-    put({?MODULE, 'USERNAME'}, "FTP_USERNAME"),
-    put({?MODULE, 'PASSWORD'}, "FTP_PASSWORD"),
+    erlang:put({?MODULE, 'NAME'}, "FTP_NAME"),
+    erlang:put({?MODULE, 'SERVER'}, "FTP_SERVER"),
+    erlang:put({?MODULE, 'PATH'}, "FTP_PATH"),
+    erlang:put({?MODULE, 'USERNAME'}, "FTP_USERNAME"),
+    erlang:put({?MODULE, 'PASSWORD'}, "FTP_PASSWORD"),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

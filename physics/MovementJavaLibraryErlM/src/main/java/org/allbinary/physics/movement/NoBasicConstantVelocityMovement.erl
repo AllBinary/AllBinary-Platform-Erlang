@@ -31,12 +31,12 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'BasicConstantVelocityMovement':'$init'(This, get(allbinary_java:static_key('BasicDecimal', 'ZERO_BIGDECIMAL')), 'BasicVelocityProperties':new()),
+        'BasicConstantVelocityMovement':'$init'(This, erlang:get(allbinary_java:static_key('BasicDecimal', 'ZERO_BIGDECIMAL')), 'BasicVelocityProperties':new()),
         init_fields(This).
 
 % throws Exception

@@ -14,21 +14,21 @@
     apply('Canvas', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'NullDisplayable':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'NullDisplayable':new()),
     ok.
 
 init_fields(This) ->
-    put({This, baseGameStatistics}, 'GameStatisticsFactory':getInstance()),
+    erlang:put({This, baseGameStatistics}, 'GameStatisticsFactory':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NullDisplayable', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('NullDisplayable', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,5 +38,5 @@ new() ->
         ok.
 
 paint(This, Graphics) ->
-        (get({get({This, baseGameStatistics}), '$class'})):nextRefresh(get({This, baseGameStatistics})).
+        (fun(Target_N65886) -> (erlang:get({Target_N65886, '$class'})):nextRefresh(Target_N65886) end)(erlang:get({This, baseGameStatistics})).
 

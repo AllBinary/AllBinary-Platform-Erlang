@@ -23,23 +23,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageScaleUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageScaleUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, imageUtil}, 'ImageUtil':getInstance()),
-    put({This, imageJ2SEUtil}, 'ImageJ2SEUtil':getInstance()),
-    put({This, imageCreationUtil}, 'ImageCreationUtil':getInstance()),
+    erlang:put({This, imageUtil}, 'ImageUtil':getInstance()),
+    erlang:put({This, imageJ2SEUtil}, 'ImageJ2SEUtil':getInstance()),
+    erlang:put({This, imageCreationUtil}, 'ImageCreationUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageScaleUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageScaleUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,44 +49,45 @@ new() ->
 
 % throws Exception
 createImage2(This, ImageCache, OriginalImage, ScaleNominatorX, ScaleDenominatorX, ScaleNominatorY, ScaleDenominatorY, Cached) when is_number(ScaleNominatorX), is_number(ScaleDenominatorX), is_number(ScaleNominatorY), is_number(ScaleDenominatorY), is_boolean(Cached) ->
-        (get({This, '$class'})):createImage3(This, ImageCache, OriginalImage, ScaleNominatorX, ScaleDenominatorX, ScaleNominatorY, ScaleDenominatorY, Cached, true).
+        (erlang:get({This, '$class'})):createImage3(This, ImageCache, OriginalImage, ScaleNominatorX, ScaleDenominatorX, ScaleNominatorY, ScaleDenominatorY, Cached, true).
 
 % throws Exception
 createImage3(This, ImageCache, OriginalImage, ScaleNominatorX, ScaleDenominatorX, ScaleNominatorY, ScaleDenominatorY, Cached, Mutable) when is_number(ScaleNominatorX), is_number(ScaleDenominatorX), is_number(ScaleNominatorY), is_number(ScaleDenominatorY), is_boolean(Cached), is_boolean(Mutable) ->
-        Width = (get({OriginalImage, '$class'})):getWidth(OriginalImage),
-        Height = (get({OriginalImage, '$class'})):getHeight(OriginalImage),
+        Width = (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage),
+        Height = (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage),
         ScaleX = (ScaleNominatorX / ScaleDenominatorX),
         ScaleY = (ScaleNominatorY / ScaleDenominatorY),
-        put({local, image}, undefined),
+        erlang:put({local, ?MODULE, 'N66253', image}, undefined),
         case Cached of
             true ->
-            put({local, image}, (get({ImageCache, '$class'})):get(ImageCache, atom_to_list(get({This, '$class'})), trunc(((float(Width) * ScaleX))), trunc(((float(Height) * ScaleY)))));
+            erlang:put({local, ?MODULE, 'N66253', image}, (erlang:get({ImageCache, '$class'})):get(ImageCache, atom_to_list(erlang:get({This, '$class'})), trunc(((float(Width) * ScaleX))), trunc(((float(Height) * ScaleY)))));
             false ->
-            put({local, image}, (get({ImageCache, '$class'})):get(ImageCache, "createImage", trunc(((float(Width) * ScaleX))), trunc(((float(Height) * ScaleY)))))
+            erlang:put({local, ?MODULE, 'N66253', image}, (erlang:get({ImageCache, '$class'})):get(ImageCache, "createImage", trunc(((float(Width) * ScaleX))), trunc(((float(Height) * ScaleY)))))
         end,
-        (get({This, '$class'})):scale(This, OriginalImage, get({local, image}), ScaleX, ScaleY, true),
-        get({local, image}).
+        (erlang:get({This, '$class'})):scale(This, OriginalImage, erlang:get({local, ?MODULE, 'N66253', image}), ScaleX, ScaleY, true),
+        erlang:get({local, ?MODULE, 'N66253', image}).
 
 % throws Exception
 scale2(This, OriginalImage, OriginalImageArray, XimageToShowArray, Unused, ScaleX, ScaleY, MaxScaleX, MaxScaleY) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined), (is_tuple(XimageToShowArray) orelse XimageToShowArray =:= undefined), is_integer(Unused), is_number(ScaleX), is_number(ScaleY), is_number(MaxScaleX), is_number(MaxScaleY) ->
-        case (((MaxScaleX * (get({OriginalImage, '$class'})):getWidth(OriginalImage)) > (fun(Target_N67061) -> (get({Target_N67061, '$class'})):getWidth(Target_N67061) end)(array:get(0, OriginalImageArray))) orelse ((MaxScaleY * (get({OriginalImage, '$class'})):getHeight(OriginalImage)) > (fun(Target_N67119) -> (get({Target_N67119, '$class'})):getHeight(Target_N67119) end)(array:get(0, OriginalImageArray)))) of
+        erlang:put({local, ?MODULE, 'N67013', originalImageArray}, OriginalImageArray),
+        case (((MaxScaleX * (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage)) > (fun(Target_N67061) -> (erlang:get({Target_N67061, '$class'})):getWidth(Target_N67061) end)(array:get(0, erlang:get({local, ?MODULE, 'N67013', originalImageArray})))) orelse ((MaxScaleY * (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage)) > (fun(Target_N67119) -> (erlang:get({Target_N67119, '$class'})):getHeight(Target_N67119) end)(array:get(0, erlang:get({local, ?MODULE, 'N67013', originalImageArray}))))) of
             true ->
-            array:set(0, (get({get({This, imageCreationUtil}), '$class'})):createImage(get({This, imageCreationUtil}), (get({OriginalImage, '$class'})):getWidth(OriginalImage), (get({OriginalImage, '$class'})):getHeight(OriginalImage), MaxScaleX, MaxScaleY), OriginalImageArray);
+            erlang:put({local, ?MODULE, 'N67013', originalImageArray}, array:set(0, (fun(Target_N67173) -> (erlang:get({Target_N67173, '$class'})):createImage(Target_N67173, (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage), (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage), MaxScaleX, MaxScaleY) end)(erlang:get({This, imageCreationUtil})), erlang:get({local, ?MODULE, 'N67013', originalImageArray})));
             false -> ok
         end,
-        (get({This, '$class'})):scale(This, OriginalImage, array:get(0, OriginalImageArray), ScaleX, ScaleY, false).
+        (erlang:get({This, '$class'})):scale(This, OriginalImage, array:get(0, erlang:get({local, ?MODULE, 'N67013', originalImageArray})), ScaleX, ScaleY, false).
 
 scale(This, OriginalImage, NewMaxSizeImage, ScaleX, ScaleY, Clear) when is_number(ScaleX), is_number(ScaleY), is_boolean(Clear) ->
-        BufferedImage = (get({get({This, imageUtil}), '$class'})):getBufferedImage(get({This, imageUtil}), OriginalImage),
-        NewBufferedImage = (get({get({This, imageUtil}), '$class'})):getBufferedImage(get({This, imageUtil}), NewMaxSizeImage),
+        BufferedImage = (fun(Target_N67561) -> (erlang:get({Target_N67561, '$class'})):getBufferedImage(Target_N67561, OriginalImage) end)(erlang:get({This, imageUtil})),
+        NewBufferedImage = (fun(Target_N67625) -> (erlang:get({Target_N67625, '$class'})):getBufferedImage(Target_N67625, NewMaxSizeImage) end)(erlang:get({This, imageUtil})),
         At = 'AffineTransform':getScaleInstance(ScaleX, ScaleY),
-        G = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
+        G = (erlang:get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
         case Clear of
             true ->
-            (get({G, '$class'})):setBackground(G, get({get({This, imageJ2SEUtil}), 'TRANSPARENT_COLOR'})),
-            (get({G, '$class'})):clearRect(G, 0, 0, (get({NewBufferedImage, '$class'})):getWidth(NewBufferedImage), (get({NewBufferedImage, '$class'})):getHeight(NewBufferedImage));
+            (erlang:get({G, '$class'})):setBackground(G, erlang:get({erlang:get({This, imageJ2SEUtil}), 'TRANSPARENT_COLOR'})),
+            (erlang:get({G, '$class'})):clearRect(G, 0, 0, (erlang:get({NewBufferedImage, '$class'})):getWidth(NewBufferedImage), (erlang:get({NewBufferedImage, '$class'})):getHeight(NewBufferedImage));
             false -> ok
         end,
-        (get({G, '$class'})):drawRenderedImage(G, BufferedImage, At),
-        (get({G, '$class'})):dispose(G).
+        (erlang:get({G, '$class'})):drawRenderedImage(G, BufferedImage, At),
+        (erlang:get({G, '$class'})):dispose(G).
 

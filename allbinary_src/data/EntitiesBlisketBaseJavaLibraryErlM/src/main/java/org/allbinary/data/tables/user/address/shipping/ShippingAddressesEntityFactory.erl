@@ -23,21 +23,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ShippingAddressesEntityFactory':new()),
+    erlang:put({?MODULE, instance}, 'ShippingAddressesEntityFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ShippingAddressesEntityFactory', instance)).
+        erlang:get(allbinary_java:static_key('ShippingAddressesEntityFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,9 +51,9 @@ getInstance(This, UserName) when (is_list(UserName) orelse UserName =:= undefine
             throw({'$return', 'ShippingAddressesEntity':new(UserName)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            case (fun(Target_N66080) -> (get({Target_N66080, '$class'})):contains(Target_N66080, get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66080) -> (erlang:get({Target_N66080, '$class'})):contains(Target_N66080, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getShippingAddressesEntityInstance()", E);
+                (fun(Target_N66139) -> (erlang:get({Target_N66139, '$class'})):put(Target_N66139, erlang:get({CommonStrings, 'EXCEPTION'}), This, "getShippingAddressesEntityInstance()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})

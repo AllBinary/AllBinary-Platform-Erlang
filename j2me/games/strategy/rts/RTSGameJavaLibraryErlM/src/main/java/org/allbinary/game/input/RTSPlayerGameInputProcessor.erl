@@ -29,12 +29,12 @@ init_fields(This) ->
 new(RtsPlayerGameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RtsPlayerGameInput),
     This.
 
 '$init'(This, RtsPlayerGameInput) ->
     'GameInputProcessor':'$init'(This),
     init_fields(This),
-        put({This, rtsPlayerGameInput}, RtsPlayerGameInput).
+        erlang:put({This, rtsPlayerGameInput}, RtsPlayerGameInput).
 

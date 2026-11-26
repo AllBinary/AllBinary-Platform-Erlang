@@ -33,7 +33,7 @@ init_fields(This) ->
 new(Name) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name),
     This.
 
@@ -43,9 +43,9 @@ new(Name) when (is_list(Name) orelse Name =:= undefined) ->
 
 % throws FileNotFoundException
 createFromAbFile(File) ->
-        'AbFileInputStream':new((fun(Target_N65817) -> (get({Target_N65817, '$class'})):getPath(Target_N65817) end)('AbFileNativeUtil':get(File))).
+        'AbFileInputStream':new((fun(Target_N65817) -> (erlang:get({Target_N65817, '$class'})):getPath(Target_N65817) end)('AbFileNativeUtil':get(File))).
 
 % throws FileNotFoundException
 createFromFile(File) ->
-        'AbFileInputStream':new((get({File, '$class'})):getPath(File)).
+        'AbFileInputStream':new((erlang:get({File, '$class'})):getPath(File)).
 

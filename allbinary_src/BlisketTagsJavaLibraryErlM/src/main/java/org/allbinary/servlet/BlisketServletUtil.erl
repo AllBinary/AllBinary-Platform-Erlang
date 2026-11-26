@@ -23,7 +23,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BlisketServletUtil':new()),
+    erlang:put({?MODULE, instance}, 'BlisketServletUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,11 +41,11 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BlisketServletUtil', instance)).
+        erlang:get(allbinary_java:static_key('BlisketServletUtil', instance)).
 
 init(This, Request) ->
         UrlGlobals = 'AppUrlGlobals':new(),
-        (get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, (fun(Target_N65894) -> (get({Target_N65894, '$class'})):getRealPath(Target_N65894, get({'AbPathData':getInstance(), 'SEPARATOR'})) end)((get({Request, '$class'})):getServletContext(Request))),
+        (erlang:get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, (fun(Target_N65894) -> (erlang:get({Target_N65894, '$class'})):getRealPath(Target_N65894, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})) end)((erlang:get({Request, '$class'})):getServletContext(Request))),
         'URLGLOBALS':init(UrlGlobals),
-        'WebappClassLoaderInfo':setLoader((get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'}))).
+        'WebappClassLoaderInfo':setLoader((fun(Target_N66003) -> (erlang:get({Target_N66003, '$class'})):getClassLoader(Target_N66003) end)(erlang:get({This, '$class'}))).
 

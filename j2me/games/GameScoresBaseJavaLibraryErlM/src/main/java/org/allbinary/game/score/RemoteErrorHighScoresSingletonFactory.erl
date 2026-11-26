@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'HighScores':new(get({'CommonStrings':getInstance(), 'LOADING'}), "Remote High Scores Did Not Load", get({'CommonStrings':getInstance(), 'PERIODS'}))),
+    erlang:put({?MODULE, 'SINGLETON'}, 'HighScores':new(erlang:get({'CommonStrings':getInstance(), 'LOADING'}), "Remote High Scores Did Not Load", erlang:get({'CommonStrings':getInstance(), 'PERIODS'}))),
     ok.
 
 init_fields(This) ->
@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,5 +37,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RemoteErrorHighScoresSingletonFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('RemoteErrorHighScoresSingletonFactory', 'SINGLETON')).
 

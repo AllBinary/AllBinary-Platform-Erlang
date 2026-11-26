@@ -25,7 +25,7 @@
     apply('ActivityFractureUtil', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'ActivityFractureUtilAPI1':new()),
+    erlang:put({?MODULE, instance}, 'ActivityFractureUtilAPI1':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,12 +44,12 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ActivityFractureUtilAPI1', instance)).
+        erlang:get(allbinary_java:static_key('ActivityFractureUtilAPI1', instance)).
 
 % throws Exception
 process(This, Activity) ->
         ok.
 
 setFullScreen(This, Activity) ->
-        (fun(Target_N65848) -> (get({Target_N65848, '$class'})):setFlags(Target_N65848, get({get(allbinary_java:static_key('WindowManager', 'LayoutParams')), 'FLAG_FULLSCREEN'}), get({get(allbinary_java:static_key('WindowManager', 'LayoutParams')), 'FLAG_FULLSCREEN'})) end)((get({Activity, '$class'})):getWindow(Activity)).
+        (fun(Target_N65848) -> (erlang:get({Target_N65848, '$class'})):setFlags(Target_N65848, erlang:get({erlang:get(allbinary_java:static_key('WindowManager', 'LayoutParams')), 'FLAG_FULLSCREEN'}), erlang:get({erlang:get(allbinary_java:static_key('WindowManager', 'LayoutParams')), 'FLAG_FULLSCREEN'})) end)((erlang:get({Activity, '$class'})):getWindow(Activity)).
 

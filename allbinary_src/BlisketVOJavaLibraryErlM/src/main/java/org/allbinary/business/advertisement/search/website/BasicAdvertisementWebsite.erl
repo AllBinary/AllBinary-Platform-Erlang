@@ -27,14 +27,14 @@ init_fields(This) ->
 new(WebsiteId) when (is_list(WebsiteId) orelse WebsiteId =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, WebsiteId),
     This.
 
 '$init'(This, WebsiteId) when (is_list(WebsiteId) orelse WebsiteId =:= undefined) ->
     init_fields(This),
-        put({This, websiteId}, WebsiteId).
+        erlang:put({This, websiteId}, WebsiteId).
 
 toString(This) ->
-        get({This, websiteId}).
+        erlang:get({This, websiteId}).
 

@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,16 +46,16 @@ new() ->
 % throws Exception, LicensingException
 getInstance(Request, Response, ServletConfig, ServletContext) ->
         HttpRequest = Request,
-        RequestCommand = (get({HttpRequest, '$class'})):getPathInfo(HttpRequest),
-        Index = allbinary_java:index_of(RequestCommand, get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        RequestCommand = (erlang:get({HttpRequest, '$class'})):getPathInfo(HttpRequest),
+        Index = allbinary_java:index_of(RequestCommand, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
         StoreName = string:slice(RequestCommand, 0, (Index) - (0)),
         RequestName = string:slice(RequestCommand, Index, (string:length(RequestCommand)) - (Index)),
-        (fun(Target_N66206) -> (get({Target_N66206, '$class'})):get(Target_N66206, RequestName, StoreName) end)((fun(Target_N66213) -> (get({Target_N66213, '$class'})):create2(Target_N66213) end)('WorkFlowEntityFactory':getInstance())).
+        (fun(Target_N66206) -> (erlang:get({Target_N66206, '$class'})):get(Target_N66206, RequestName, StoreName) end)((fun(Target_N66213) -> (erlang:get({Target_N66213, '$class'})):create2(Target_N66213) end)('WorkFlowEntityFactory':getInstance())).
 
 % throws Exception, LicensingException
 getInstance(HashMap, PageContext) ->
-        WorkFlowName = (fun(Target_N66404) -> (get({Target_N66404, '$class'})):getParameter(Target_N66404, get({'WorkFlowData':getInstance(), 'NAME'})) end)((get({PageContext, '$class'})):getRequest(PageContext)),
+        WorkFlowName = (fun(Target_N66404) -> (erlang:get({Target_N66404, '$class'})):getParameter(Target_N66404, erlang:get({'WorkFlowData':getInstance(), 'NAME'})) end)((erlang:get({PageContext, '$class'})):getRequest(PageContext)),
         WeblisketSession = 'WeblisketSession':new(HashMap, PageContext),
-        StoreName = (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession),
-        (fun(Target_N66584) -> (get({Target_N66584, '$class'})):get(Target_N66584, WorkFlowName, StoreName) end)((fun(Target_N66591) -> (get({Target_N66591, '$class'})):create2(Target_N66591) end)('WorkFlowEntityFactory':getInstance())).
+        StoreName = (erlang:get({WeblisketSession, '$class'})):getStoreName(WeblisketSession),
+        (fun(Target_N66584) -> (erlang:get({Target_N66584, '$class'})):get(Target_N66584, WorkFlowName, StoreName) end)((fun(Target_N66591) -> (erlang:get({Target_N66591, '$class'})):create2(Target_N66591) end)('WorkFlowEntityFactory':getInstance())).
 

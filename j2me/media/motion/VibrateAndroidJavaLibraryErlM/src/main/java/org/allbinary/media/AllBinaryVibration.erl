@@ -26,18 +26,18 @@
     apply('AllBinaryVibrationME', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'VIBRATION'}, get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION'))),
+    erlang:put({?MODULE, 'VIBRATION'}, erlang:get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION'))),
     ok.
 
 init_fields(This) ->
-    put({This, vibrator}, (fun(Target_N65761) -> (get({Target_N65761, '$class'})):getSystemService(Target_N65761, get(allbinary_java:static_key('Context', 'VIBRATOR_SERVICE'))) end)((fun(Target_N65768) -> (get({Target_N65768, '$class'})):getContext(Target_N65768) end)('ResourceUtil':getInstance()))),
+    erlang:put({This, vibrator}, (fun(Target_N65761) -> (erlang:get({Target_N65761, '$class'})):getSystemService(Target_N65761, erlang:get(allbinary_java:static_key('Context', 'VIBRATOR_SERVICE'))) end)((fun(Target_N65768) -> (erlang:get({Target_N65768, '$class'})):getContext(Target_N65768) end)('ResourceUtil':getInstance()))),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,18 +47,18 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION')).
+        erlang:get(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION')).
 
 init() ->
-        case ((fun(Target_N65927) -> (get({Target_N65927, '$class'})):intValue(Target_N65927) end)((fun(Target_N65934) -> (get({Target_N65934, '$class'})):getValue(Target_N65934) end)(get({'GameConfigurationCentral':getInstance(), 'VIBRATION'}))) =:= 0) of
+        case ((fun(Target_N65927) -> (erlang:get({Target_N65927, '$class'})):intValue(Target_N65927) end)((fun(Target_N65934) -> (erlang:get({Target_N65934, '$class'})):getValue(Target_N65934) end)(erlang:get({'GameConfigurationCentral':getInstance(), 'VIBRATION'}))) =:= 0) of
             true ->
-            put(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION'), get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION')));
+            erlang:put(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION'), erlang:get(allbinary_java:static_key('AllBinaryNoVibration', 'NO_VIBRATION')));
             false ->
-            put(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION'), 'AllBinaryVibration':new())
+            erlang:put(allbinary_java:static_key('AllBinaryVibration', 'VIBRATION'), 'AllBinaryVibration':new())
         end.
 
 vibrate(This, Duration, Type, Volume) when is_integer(Duration), is_integer(Type), is_integer(Volume) ->
-        (get({get({This, vibrator}), '$class'})):vibrate(get({This, vibrator}), Duration);
+        (fun(Target_N66097) -> (erlang:get({Target_N66097, '$class'})):vibrate(Target_N66097, Duration) end)(erlang:get({This, vibrator}));
 vibrate(This, Argument1, Argument2, Argument3) ->
     'AllBinaryVibrationME':vibrate(This, Argument1, Argument2, Argument3).
 

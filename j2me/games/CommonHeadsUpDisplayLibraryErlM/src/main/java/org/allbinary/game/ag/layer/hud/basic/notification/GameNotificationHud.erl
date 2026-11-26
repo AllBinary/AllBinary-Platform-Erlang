@@ -34,19 +34,19 @@
     apply('BasicHud', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_GAME_NOTIFICATION'}, 'GameNotificationHud':new(get({'BasicHudFactory':getInstance(), 'TOPCENTER'}), get({'BasicHudFactory':getInstance(), 'HORIZONTAL'}), 0, get({'BasicColorFactory':getInstance(), 'RED'}))),
+    erlang:put({?MODULE, 'NULL_GAME_NOTIFICATION'}, 'GameNotificationHud':new(erlang:get({'BasicHudFactory':getInstance(), 'TOPCENTER'}), erlang:get({'BasicHudFactory':getInstance(), 'HORIZONTAL'}), 0, erlang:get({'BasicColorFactory':getInstance(), 'RED'}))),
     ok.
 
 init_fields(This) ->
-    put({This, 'METHOD_NAME'}, "onGameNotificationEvent"),
-    put({This, lastGameNotificationEvent}, get(allbinary_java:static_key('GameNotification', 'NULL_GAME_NOTIFICATION_EVENT'))),
+    erlang:put({This, 'METHOD_NAME'}, "onGameNotificationEvent"),
+    erlang:put({This, lastGameNotificationEvent}, erlang:get(allbinary_java:static_key('GameNotification', 'NULL_GAME_NOTIFICATION_EVENT'))),
     ok.
 
 
 new(Location, Direction, BufferZone, BasicColor) when is_integer(Location), is_integer(Direction), is_integer(BufferZone) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Location, Direction, BufferZone, BasicColor),
     This.
 
@@ -55,17 +55,17 @@ new(Location, Direction, BufferZone, BasicColor) when is_integer(Location), is_i
         init_fields(This).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 % throws Exception
 onGameNotificationEvent(This, GameNotificationEvent) ->
-        case (get({This, lastGameNotificationEvent}) =/= GameNotificationEvent) of
+        case (erlang:get({This, lastGameNotificationEvent}) =/= GameNotificationEvent) of
             true ->
-            put({This, lastGameNotificationEvent}, GameNotificationEvent),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({GameNotificationEvent, '$class'})):getString(GameNotificationEvent), This, get({This, 'METHOD_NAME'}));
+            erlang:put({This, lastGameNotificationEvent}, GameNotificationEvent),
+            (fun(Target_N66511) -> (erlang:get({Target_N66511, '$class'})):putF(Target_N66511, (erlang:get({GameNotificationEvent, '$class'})):getString(GameNotificationEvent), This, erlang:get({This, 'METHOD_NAME'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):add(This, (get({GameNotificationEvent, '$class'})):getString(GameNotificationEvent), (get({GameNotificationEvent, '$class'})):getSeconds(GameNotificationEvent), (get({GameNotificationEvent, '$class'})):getBasicColorP(GameNotificationEvent), (get({GameNotificationEvent, '$class'})):getPermanent(GameNotificationEvent)).
+        (erlang:get({This, '$class'})):add(This, (erlang:get({GameNotificationEvent, '$class'})):getString(GameNotificationEvent), (erlang:get({GameNotificationEvent, '$class'})):getSeconds(GameNotificationEvent), (erlang:get({GameNotificationEvent, '$class'})):getBasicColorP(GameNotificationEvent), (erlang:get({GameNotificationEvent, '$class'})):getPermanent(GameNotificationEvent)).
 
 add(This, String, Seconds, BasicColor, Permanent) when (is_list(String) orelse String =:= undefined) ->
         ok;

@@ -36,33 +36,33 @@ init_fields(This) ->
 new(AnimationInterface, OverlayAnimationInterface, CaptionDx, CaptionDy, Dx, Dy) when is_integer(CaptionDx), is_integer(CaptionDy), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, OverlayAnimationInterface, CaptionDx, CaptionDy, Dx, Dy),
     This.
 
 '$init'(This, AnimationInterface, OverlayAnimationInterface, CaptionDx, CaptionDy, Dx, Dy) when is_integer(CaptionDx), is_integer(CaptionDy), is_integer(Dx), is_integer(Dy) ->
     'Animation':'$init'(This),
     init_fields(This),
-        put({This, animationInterface}, AnimationInterface),
-        put({This, overlayAnimationInterface}, OverlayAnimationInterface),
-        put({This, captionDx}, CaptionDx),
-        put({This, captionDy}, CaptionDy),
-        put({This, dx}, Dx),
-        put({This, dy}, Dy).
+        erlang:put({This, animationInterface}, AnimationInterface),
+        erlang:put({This, overlayAnimationInterface}, OverlayAnimationInterface),
+        erlang:put({This, captionDx}, CaptionDx),
+        erlang:put({This, captionDy}, CaptionDy),
+        erlang:put({This, dx}, Dx),
+        erlang:put({This, dy}, Dy).
 
 % throws Exception
 nextFrame(This) ->
         ok.
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, (X + get({This, captionDx})), (Y + get({This, captionDy}))),
-        (get({get({This, overlayAnimationInterface}), '$class'})):paintXY(get({This, overlayAnimationInterface}), Graphics, ((X + get({This, captionDx})) + get({This, dx})), ((Y + get({This, captionDy})) + get({This, dy})));
+        (fun(Target_N66211) -> (erlang:get({Target_N66211, '$class'})):paintXY(Target_N66211, Graphics, (X + erlang:get({This, captionDx})), (Y + erlang:get({This, captionDy}))) end)(erlang:get({This, animationInterface})),
+        (fun(Target_N66293) -> (erlang:get({Target_N66293, '$class'})):paintXY(Target_N66293, Graphics, ((X + erlang:get({This, captionDx})) + erlang:get({This, dx})), ((Y + erlang:get({This, captionDy})) + erlang:get({This, dy}))) end)(erlang:get({This, overlayAnimationInterface}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'Animation':paintXY(This, Argument1, Argument2, Argument3).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({get({This, animationInterface}), '$class'})):paintThreedXYZ(get({This, animationInterface}), Graphics, (X + get({This, captionDx})), (Y + get({This, captionDy})), Z),
-        (get({get({This, overlayAnimationInterface}), '$class'})):paintThreedXYZ(get({This, overlayAnimationInterface}), Graphics, ((X + get({This, captionDx})) + get({This, dx})), ((Y + get({This, captionDy})) + get({This, dy})), Z);
+        (fun(Target_N66510) -> (erlang:get({Target_N66510, '$class'})):paintThreedXYZ(Target_N66510, Graphics, (X + erlang:get({This, captionDx})), (Y + erlang:get({This, captionDy})), Z) end)(erlang:get({This, animationInterface})),
+        (fun(Target_N66600) -> (erlang:get({Target_N66600, '$class'})):paintThreedXYZ(Target_N66600, Graphics, ((X + erlang:get({This, captionDx})) + erlang:get({This, dx})), ((Y + erlang:get({This, captionDy})) + erlang:get({This, dy})), Z) end)(erlang:get({This, overlayAnimationInterface}));
 paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
     'Animation':paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4).
 

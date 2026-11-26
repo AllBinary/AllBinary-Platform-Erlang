@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,14 +41,14 @@ new() ->
 process(AbeClientInformation, RegistrationId) when (is_list(RegistrationId) orelse RegistrationId =:= undefined) ->
         try
             CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':put(allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'START_LABEL'}), "License Registration"]), "LicenseRegistrationUtil", get({CommonStrings, 'PROCESS'})),
+            'PreLogUtil':put(allbinary_java:string_concat([erlang:get({'CommonLabels':getInstance(), 'START_LABEL'}), "License Registration"]), "LicenseRegistrationUtil", erlang:get({CommonStrings, 'PROCESS'})),
             RegistrationConfiguration = 'RegistrationConfiguration':getInstance(),
-            (get({RegistrationConfiguration, '$class'})):setRegistrationCode(RegistrationConfiguration, RegistrationId),
-            (get({RegistrationConfiguration, '$class'})):write(RegistrationConfiguration),
-            Hashtable = (get({AbeClientInformation, '$class'})):toHashtable(AbeClientInformation),
-            (get({Hashtable, '$class'})):put(Hashtable, get({'RegistrationConfiguration':getInstance(), 'NAME'}), RegistrationId),
-            (get({Hashtable, '$class'})):put(Hashtable, "message", (fun(Target_N66186) -> (get({Target_N66186, '$class'})):get(Target_N66186) end)('SpecialMessageUtil':getInstance())),
-            (fun(Target_N66216) -> (get({Target_N66216, '$class'})):get(Target_N66216, Hashtable) end)('XmlRpcRemoteLicenseRegistrationClient':new(AbeClientInformation))
+            (erlang:get({RegistrationConfiguration, '$class'})):setRegistrationCode(RegistrationConfiguration, RegistrationId),
+            (erlang:get({RegistrationConfiguration, '$class'})):write(RegistrationConfiguration),
+            Hashtable = (erlang:get({AbeClientInformation, '$class'})):toHashtable(AbeClientInformation),
+            (erlang:get({Hashtable, '$class'})):put(Hashtable, erlang:get({'RegistrationConfiguration':getInstance(), 'NAME'}), RegistrationId),
+            (erlang:get({Hashtable, '$class'})):put(Hashtable, "message", (fun(Target_N66186) -> (erlang:get({Target_N66186, '$class'})):get(Target_N66186) end)('SpecialMessageUtil':getInstance())),
+            (fun(Target_N66216) -> (erlang:get({Target_N66216, '$class'})):get(Target_N66216, Hashtable) end)('XmlRpcRemoteLicenseRegistrationClient':new(AbeClientInformation))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':putOE("License Registration Exception", "LicenseRegistrationUtil", "License Registration", E)
         end.

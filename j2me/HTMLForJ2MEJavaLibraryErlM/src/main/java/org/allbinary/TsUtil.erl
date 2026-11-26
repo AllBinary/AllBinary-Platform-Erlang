@@ -25,7 +25,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TsUtil':new()),
+    erlang:put({?MODULE, instance}, 'TsUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,7 +43,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TsUtil', instance)).
+        erlang:get(allbinary_java:static_key('TsUtil', instance)).
 
 longBitsToDouble(This, Bits) when is_integer(Bits) ->
         'Double':longBitsToDouble(Bits).
@@ -52,7 +52,7 @@ intBitsToFloat(This, Bits) when is_integer(Bits) ->
         'Float':intBitsToFloat(Bits).
 
 hashCode(This, AnyType) ->
-        (get({AnyType, '$class'})):hashCode(AnyType).
+        (erlang:get({AnyType, '$class'})):hashCode(AnyType).
 
 % throws InterruptedException
 waitFor(This, Any, TimeoutMillis) when is_integer(TimeoutMillis) ->
@@ -61,21 +61,21 @@ waitFor(This, Any, TimeoutMillis) when is_integer(TimeoutMillis) ->
 % throws RecordStoreNotOpenException, InvalidRecordIDException, RecordStoreException
 getRecord(This, AnyType, RecordId) when is_integer(RecordId) ->
         RecordStore = AnyType,
-        put({local, data}, undefined),
+        erlang:put({local, ?MODULE, 'N66182', data}, undefined),
         begin % synchronized
-            put({local, data}, array:new((get({RecordStore, '$class'})):getRecordSize(RecordStore, RecordId), {default, 0})),
-            (get({RecordStore, '$class'})):getRecord(RecordStore, RecordId, get({local, data}), 0)
+            erlang:put({local, ?MODULE, 'N66182', data}, array:new((erlang:get({RecordStore, '$class'})):getRecordSize(RecordStore, RecordId), {default, 0})),
+            (erlang:get({RecordStore, '$class'})):getRecord(RecordStore, RecordId, erlang:get({local, ?MODULE, 'N66182', data}), 0)
         end,
-        case (array:size(get({local, data})) < 1) of true -> get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'}); false -> get({local, data}) end.
+        case (array:size(erlang:get({local, ?MODULE, 'N66182', data})) < 1) of true -> erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'}); false -> erlang:get({local, ?MODULE, 'N66182', data}) end.
 
 compareTo(This, A, B) when (is_list(A) orelse A =:= undefined), (is_list(B) orelse B =:= undefined) ->
-        (get({A, '$class'})):compareTo(A, B).
+        (erlang:get({A, '$class'})):compareTo(A, B).
 
 equalIgnoreCase(This, A, B) when (is_list(A) orelse A =:= undefined), (is_list(B) orelse B =:= undefined) ->
         string:equal(A, B, true).
 
 equalsNotstring(This, AnyType, Object2) ->
-        (get({AnyType, '$class'})):equals(AnyType, Object2).
+        (erlang:get({AnyType, '$class'})):equals(AnyType, Object2).
 
 toNumberFromChar(This, Value) when is_integer(Value) ->
         Value.
@@ -84,7 +84,7 @@ toNumber(This, Value) when is_integer(Value) ->
         Value.
 
 getByteArray(This, String) when (is_list(String) orelse String =:= undefined) ->
-        (get({String, '$class'})):getBytes(String).
+        (erlang:get({String, '$class'})):getBytes(String).
 
 isItemListener(This, Owner) ->
         try

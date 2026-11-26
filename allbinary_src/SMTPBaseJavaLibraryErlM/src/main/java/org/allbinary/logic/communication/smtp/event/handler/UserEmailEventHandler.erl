@@ -34,49 +34,49 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, emailVector}, 'BasicArrayListD':new()).
+        erlang:put({This, emailVector}, 'BasicArrayListD':new()).
 
 % throws Exception
 receiveEmailInfo(This, UserEmailEventNameData, EmailInfo) ->
-        put({This, userEmailEventNameData}, UserEmailEventNameData),
-        put({This, emailInfo}, EmailInfo),
-        (get({This, '$class'})):fireEmailEvent(This).
+        erlang:put({This, userEmailEventNameData}, UserEmailEventNameData),
+        erlang:put({This, emailInfo}, EmailInfo),
+        (erlang:get({This, '$class'})):fireEmailEvent(This).
 
 addListener(This, Vector) ->
-        Size = (get({Vector, '$class'})):size(Vector),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            UserEmailEventListenerInterface = (get({Vector, '$class'})):get(Vector, Index),
-            (get({This, '$class'})):addListener(This, UserEmailEventListenerInterface)
+            UserEmailEventListenerInterface = (erlang:get({Vector, '$class'})):get(Vector, Index),
+            (erlang:get({This, '$class'})):addListener(This, UserEmailEventListenerInterface)
         end, lists:seq(0, Size - 1))
 % unreachable Java overload addListener(UserEmailEventListenerInterface emailEventListenerInterface) has the same guards as an earlier clause
 .
 
 addListener__LBasicArrayList_2(This, Vector) ->
-        Size = (get({Vector, '$class'})):size(Vector),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            UserEmailEventListenerInterface = (get({Vector, '$class'})):get(Vector, Index),
-            (get({This, '$class'})):addListener(This, UserEmailEventListenerInterface)
+            UserEmailEventListenerInterface = (erlang:get({Vector, '$class'})):get(Vector, Index),
+            (erlang:get({This, '$class'})):addListener(This, UserEmailEventListenerInterface)
         end, lists:seq(0, Size - 1)).
 
 addListener__LUserEmailEventListenerInterface_2(This, EmailEventListenerInterface) ->
-        (get({get({This, emailVector}), '$class'})):add(get({This, emailVector}), EmailEventListenerInterface).
+        (fun(Target_N66397) -> (erlang:get({Target_N66397, '$class'})):add(Target_N66397, EmailEventListenerInterface) end)(erlang:get({This, emailVector})).
 
 
 removeListener(This, EmailEventListenerInterface) ->
-        (get({get({This, emailVector}), '$class'})):remove(get({This, emailVector}), EmailEventListenerInterface).
+        (fun(Target_N66480) -> (erlang:get({Target_N66480, '$class'})):remove(Target_N66480, EmailEventListenerInterface) end)(erlang:get({This, emailVector})).
 
 % throws Exception
 fireEmailEvent(This) ->
-        EmailEvent = 'EmailEvent':new(This, get({This, userEmailEventNameData}), get({This, emailInfo}), 0),
-        Size = (get({get({This, emailVector}), '$class'})):size(get({This, emailVector})),
+        EmailEvent = 'EmailEvent':new(This, erlang:get({This, userEmailEventNameData}), erlang:get({This, emailInfo}), 0),
+        Size = (fun(Target_N66649) -> (erlang:get({Target_N66649, '$class'})):size(Target_N66649) end)(erlang:get({This, emailVector})),
         lists:foreach(fun(Index) ->
-            EmailEventListenerInterface = (get({get({This, emailVector}), '$class'})):get(get({This, emailVector}), Index),
-            (get({EmailEventListenerInterface, '$class'})):onEmailSendRequest(EmailEventListenerInterface, EmailEvent)
+            EmailEventListenerInterface = (fun(Target_N66702) -> (erlang:get({Target_N66702, '$class'})):get(Target_N66702, Index) end)(erlang:get({This, emailVector})),
+            (erlang:get({EmailEventListenerInterface, '$class'})):onEmailSendRequest(EmailEventListenerInterface, EmailEvent)
         end, lists:seq(0, Size - 1)).
 

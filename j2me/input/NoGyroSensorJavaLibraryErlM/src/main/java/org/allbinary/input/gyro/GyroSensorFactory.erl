@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, allBinaryGyroSensor}, get(allbinary_java:static_key('AllBinaryOrientationSensor', 'NULL_ALLBINARY_ORIENTATION_SENSOR'))),
+    erlang:put({?MODULE, allBinaryGyroSensor}, erlang:get(allbinary_java:static_key('AllBinaryOrientationSensor', 'NULL_ALLBINARY_ORIENTATION_SENSOR'))),
     ok.
 
 init_fields(This) ->
@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,8 +37,8 @@ new() ->
 
 % throws Exception
 init() ->
-        put(allbinary_java:static_key('GyroSensorFactory', allBinaryGyroSensor), 'NoGyroSensor':new()).
+        erlang:put(allbinary_java:static_key('GyroSensorFactory', allBinaryGyroSensor), 'NoGyroSensor':new()).
 
 getInstance() ->
-        get(allbinary_java:static_key('GyroSensorFactory', allBinaryGyroSensor)).
+        erlang:get(allbinary_java:static_key('GyroSensorFactory', allBinaryGyroSensor)).
 

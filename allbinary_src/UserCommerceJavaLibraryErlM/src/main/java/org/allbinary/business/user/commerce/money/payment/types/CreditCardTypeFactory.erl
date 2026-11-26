@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'CreditCardTypeFactory':new()),
+    erlang:put({?MODULE, instance}, 'CreditCardTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'VISA'}, 'CreditCardType':new("Visa")),
-    put({This, 'MASTERCARD'}, 'CreditCardType':new("MasterCard")),
-    put({This, 'DISCOVER'}, 'CreditCardType':new("Discover")),
-    put({This, 'AMERICANEXPRESS'}, 'CreditCardType':new("AMX")),
+    erlang:put({This, 'VISA'}, 'CreditCardType':new("Visa")),
+    erlang:put({This, 'MASTERCARD'}, 'CreditCardType':new("MasterCard")),
+    erlang:put({This, 'DISCOVER'}, 'CreditCardType':new("Discover")),
+    erlang:put({This, 'AMERICANEXPRESS'}, 'CreditCardType':new("AMX")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,5 +40,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CreditCardTypeFactory', instance)).
+        erlang:get(allbinary_java:static_key('CreditCardTypeFactory', instance)).
 

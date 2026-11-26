@@ -25,7 +25,7 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'DisplayChangeEventHandler':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'DisplayChangeEventHandler':new()),
     ok.
 
 init_fields(This) ->
@@ -33,12 +33,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DisplayChangeEventHandler', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('DisplayChangeEventHandler', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,5 +50,5 @@ new() ->
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         DisplayChangeEventListener = (EventListenerInterface),
-        (get({DisplayChangeEventListener, '$class'})):onDisplayChangeEvent(DisplayChangeEventListener, EventObject).
+        (erlang:get({DisplayChangeEventListener, '$class'})):onDisplayChangeEvent(DisplayChangeEventListener, EventObject).
 

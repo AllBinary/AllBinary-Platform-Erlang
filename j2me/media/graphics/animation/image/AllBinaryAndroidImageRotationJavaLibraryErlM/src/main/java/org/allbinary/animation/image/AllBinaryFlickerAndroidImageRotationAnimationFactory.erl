@@ -30,7 +30,7 @@
 -allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, image}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    erlang:put({This, image}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
     allbinary_java:init_field(This, angleIncrement, 0),
     allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
@@ -39,29 +39,29 @@ init_fields(This) ->
 new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory),
     This.
 
 '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement) ->
     init_fields(This),
-        (get({This, '$class'})):setImage(This, Image),
-        put({This, angleIncrement}, AngleIncrement),
-        put({This, animationBehaviorFactory}, AnimationBehaviorFactory).
+        (erlang:get({This, '$class'})):setImage(This, Image),
+        erlang:put({This, angleIncrement}, AngleIncrement),
+        erlang:put({This, animationBehaviorFactory}, AnimationBehaviorFactory).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        Image = (fun(Target_N66225) -> (get({Target_N66225, '$class'})):createImage(Target_N66225, (get({This, '$class'})):getImage(This)) end)('ImageCopyUtil':getInstance()),
-        'AllBinaryFlickerAndroidImageRotationAnimation':new((get({This, '$class'})):getImage(This), Image, 'AngleInfo':getInstance(get({This, angleIncrement})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory}))).
+        Image = (fun(Target_N66225) -> (erlang:get({Target_N66225, '$class'})):createImage(Target_N66225, (erlang:get({This, '$class'})):getImage(This)) end)('ImageCopyUtil':getInstance()),
+        'AllBinaryFlickerAndroidImageRotationAnimation':new((erlang:get({This, '$class'})):getImage(This), Image, 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N66368) -> (erlang:get({Target_N66368, '$class'})):getOrCreateInstance(Target_N66368) end)(erlang:get({This, animationBehaviorFactory}))).
 
 getAngleIncrement(This) ->
-        get({This, angleIncrement}).
+        erlang:get({This, angleIncrement}).
 
 setImage(This, Image) ->
-        put({This, image}, Image).
+        erlang:put({This, image}, Image).
 
 getImage(This) ->
-        get({This, image}).
+        erlang:get({This, image}).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

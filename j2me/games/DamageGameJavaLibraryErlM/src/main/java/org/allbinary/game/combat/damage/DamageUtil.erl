@@ -22,22 +22,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'DamageUtil':new()),
+    erlang:put({?MODULE, instance}, 'DamageUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'COLLIDE'}, "collide"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'COLLIDE'}, "collide"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DamageUtil', instance)).
+        erlang:get(allbinary_java:static_key('DamageUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,22 +47,22 @@ new() ->
 
 % throws Exception
 process(This, DamageableInterface, DamageableInterface2) ->
-        (get({DamageableInterface, '$class'})):damage(DamageableInterface, (get({DamageableInterface2, '$class'})):getDamage(DamageableInterface2, 0), 0).
+        (erlang:get({DamageableInterface, '$class'})):damage(DamageableInterface, (erlang:get({DamageableInterface2, '$class'})):getDamage(DamageableInterface2, 0), 0).
 
 % throws Exception
 debugDamage(This, CollidableInterfaceCompositeInterface1, CollidableInterfaceCompositeInterface) ->
         CollidableDestroyableDamageableLayer = CollidableInterfaceCompositeInterface,
-        Damage = (get({CollidableDestroyableDamageableLayer, '$class'})):getDamage(CollidableDestroyableDamageableLayer, 0),
+        Damage = (erlang:get({CollidableDestroyableDamageableLayer, '$class'})):getDamage(CollidableDestroyableDamageableLayer, 0),
         case (Damage > 20000) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Collision "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({CollidableInterfaceCompositeInterface1, '$class'})):toString(CollidableInterfaceCompositeInterface1)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " with: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({CollidableInterfaceCompositeInterface, '$class'})):toString(CollidableInterfaceCompositeInterface)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " damage: "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, Damage),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), CollidableInterfaceCompositeInterface1, get({This, 'COLLIDE'}));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Collision "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({CollidableInterfaceCompositeInterface1, '$class'})):toString(CollidableInterfaceCompositeInterface1)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " with: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({CollidableInterfaceCompositeInterface, '$class'})):toString(CollidableInterfaceCompositeInterface)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " damage: "),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Damage),
+            (fun(Target_N66434) -> (erlang:get({Target_N66434, '$class'})):putF(Target_N66434, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), CollidableInterfaceCompositeInterface1, erlang:get({This, 'COLLIDE'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 

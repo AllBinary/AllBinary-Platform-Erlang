@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,5 +38,5 @@ new() ->
         ok.
 
 getInstance(This) ->
-        'TerrainEvent':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'})).
+        'TerrainEvent':new(erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})).
 

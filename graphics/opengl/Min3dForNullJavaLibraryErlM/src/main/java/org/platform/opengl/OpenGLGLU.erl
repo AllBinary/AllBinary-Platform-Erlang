@@ -7,7 +7,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLGLU':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLGLU':new()),
     ok.
 
 init_fields(This) ->
@@ -16,7 +16,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -25,7 +25,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLGLU', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLGLU', instance)).
 
 gluLookAt(This, Gl, EyeX, EyeY, EyeZ, CenterX, CenterY, CenterZ, UpX, UpY, UpZ) when is_number(EyeX), is_number(EyeY), is_number(EyeZ), is_number(CenterX), is_number(CenterY), is_number(CenterZ), is_number(UpX), is_number(UpY), is_number(UpZ) ->
         erlang:error({'RuntimeException'}).

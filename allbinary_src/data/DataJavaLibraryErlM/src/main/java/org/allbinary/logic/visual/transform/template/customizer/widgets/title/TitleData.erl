@@ -18,24 +18,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TitleData':new()),
+    erlang:put({?MODULE, instance}, 'TitleData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "TITLE_NAME"),
-    put({This, 'TEXT'}, "TITLE_TEXT"),
-    put({This, 'VIEWNAMEKEY'}, "Title"),
-    put({This, 'MAXLEN'}, 255),
+    erlang:put({This, 'NAME'}, "TITLE_NAME"),
+    erlang:put({This, 'TEXT'}, "TITLE_TEXT"),
+    erlang:put({This, 'VIEWNAMEKEY'}, "Title"),
+    erlang:put({This, 'MAXLEN'}, 255),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TitleData', instance)).
+        erlang:get(allbinary_java:static_key('TitleData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

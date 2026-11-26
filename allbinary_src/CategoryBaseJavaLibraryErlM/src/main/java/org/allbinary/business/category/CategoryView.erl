@@ -32,7 +32,7 @@
 -allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, categoryInterface, undefined),
     ok.
 
@@ -40,45 +40,45 @@ init_fields(This) ->
 new(CategoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryInterface),
     This.
 
 '$init'(This, CategoryInterface) ->
     init_fields(This),
-        put({This, categoryInterface}, CategoryInterface).
+        erlang:put({This, categoryInterface}, CategoryInterface).
 
 getCategoryInterface(This) ->
-        get({This, categoryInterface}).
+        erlang:get({This, categoryInterface}).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'CategoryData':getInstance(), 'NAME'})),
-        ChildCategoryVector = (get({get({This, categoryInterface}), '$class'})):getChildNodes(get({This, categoryInterface})),
-        case (fun(Target_N66310) -> (get({Target_N66310, '$class'})):contains(Target_N66310, get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'CategoryData':getInstance(), 'NAME'})),
+        ChildCategoryVector = (fun(Target_N66268) -> (erlang:get({Target_N66268, '$class'})):getChildNodes(Target_N66268) end)(erlang:get({This, categoryInterface})),
+        case (fun(Target_N66310) -> (erlang:get({Target_N66310, '$class'})):contains(Target_N66310, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Children: ", (get({ChildCategoryVector, '$class'})):size(ChildCategoryVector)]), This, "toXmlNode");
+            (fun(Target_N66369) -> (erlang:get({Target_N66369, '$class'})):putF(Target_N66369, allbinary_java:string_concat(["Number Of Children: ", (erlang:get({ChildCategoryVector, '$class'})):size(ChildCategoryVector)]), This, "toXmlNode") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        Size = (get({ChildCategoryVector, '$class'})):size(ChildCategoryVector),
+        Size = (erlang:get({ChildCategoryVector, '$class'})):size(ChildCategoryVector),
         lists:foreach(fun(I) ->
-            AnyType = (get({ChildCategoryVector, '$class'})):get(ChildCategoryVector, I),
-            put({local, categoryPropertiesInterface}, undefined),
+            AnyType = (erlang:get({ChildCategoryVector, '$class'})):get(ChildCategoryVector, I),
+            erlang:put({local, ?MODULE, 'N66179', categoryPropertiesInterface}, undefined),
             case 'InterfaceUtil':isImplemented("CategoryPropertiesInterface", AnyType) of
                 true ->
-                put({local, categoryPropertiesInterface}, AnyType);
+                erlang:put({local, ?MODULE, 'N66179', categoryPropertiesInterface}, AnyType);
                 false ->
                 case 'InterfaceUtil':isImplemented("CategoryInterface", AnyType) of
                 true ->
                 CategoryInterface = AnyType,
-                put({local, categoryPropertiesInterface}, (get({CategoryInterface, '$class'})):getProperties(CategoryInterface));
+                erlang:put({local, ?MODULE, 'N66179', categoryPropertiesInterface}, (erlang:get({CategoryInterface, '$class'})):getProperties(CategoryInterface));
                 false ->
-                IsImpl = 'InterfaceUtil':viewAll(get({AnyType, '$class'}), get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+                IsImpl = 'InterfaceUtil':viewAll(erlang:get({AnyType, '$class'}), erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
                 erlang:error({'Exception', allbinary_java:string_concat([allbinary_java:string_concat(["CategoryView found unknown object.\n", "Show Testing:"]), IsImpl])})
             end
             end,
-            ChildCategoryNode = (fun(Target_N66912) -> (get({Target_N66912, '$class'})):toXmlNode(Target_N66912, Document) end)('CategoryPropertiesView':new(get({local, categoryPropertiesInterface}))),
-            (get({Node, '$class'})):appendChild(Node, ChildCategoryNode)
+            ChildCategoryNode = (fun(Target_N66912) -> (erlang:get({Target_N66912, '$class'})):toXmlNode(Target_N66912, Document) end)('CategoryPropertiesView':new(erlang:get({local, ?MODULE, 'N66179', categoryPropertiesInterface}))),
+            (erlang:get({Node, '$class'})):appendChild(Node, ChildCategoryNode)
         end, lists:seq(0, Size - 1)),
         Node.
 

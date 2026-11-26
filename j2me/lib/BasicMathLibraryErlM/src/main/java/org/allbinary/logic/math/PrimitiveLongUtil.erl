@@ -21,23 +21,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, powerOfTen, 0),
     allbinary_java:init_field(This, maxValue, 0),
     allbinary_java:init_field(This, maxDigits, 0),
     allbinary_java:init_field(This, charArray, undefined),
     allbinary_java:init_field(This, currentTotalDigits, 0),
-    put({This, primitiveLongSingleton}, 'PrimitiveLongSingleton':getInstance()),
+    erlang:put({This, primitiveLongSingleton}, 'PrimitiveLongSingleton':getInstance()),
     ok.
 
 
 createPowerOfTen(PowerOfTen) when is_integer(PowerOfTen) ->
-        PrimitiveLongUtil = 'PrimitiveLongUtil':new(PowerOfTen, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+        PrimitiveLongUtil = 'PrimitiveLongUtil':new(PowerOfTen, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
         case ((PowerOfTen rem 10) =/= 0) of
             true ->
             LogUtil = 'LogUtil':getInstance(),
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), PrimitiveLongUtil, get({CommonStrings, 'CONSTRUCTOR'}), {'Exception', "Max must be power of 10"});
+            (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({CommonStrings, 'EXCEPTION'}), PrimitiveLongUtil, erlang:get({CommonStrings, 'CONSTRUCTOR'}), {'Exception', "Max must be power of 10"});
             false -> ok
         end,
         PrimitiveLongUtil.
@@ -45,60 +45,60 @@ createPowerOfTen(PowerOfTen) when is_integer(PowerOfTen) ->
 new(PowerOfTen, Unused) when is_integer(PowerOfTen) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PowerOfTen, Unused),
     This.
 
 '$init'(This, PowerOfTen, Unused) when is_integer(PowerOfTen) ->
     init_fields(This),
-        put({This, maxDigits}, (fun(Target_N66299) -> (get({Target_N66299, '$class'})):getTotalDigits(Target_N66299, PowerOfTen) end)('MathUtil':getInstance())),
-        put({This, powerOfTen}, PowerOfTen),
-        put({This, maxValue}, (((PowerOfTen * 10)) - 1)),
-        put({This, charArray}, array:new(get({This, maxDigits}), {default, 0})).
+        erlang:put({This, maxDigits}, (fun(Target_N66299) -> (erlang:get({Target_N66299, '$class'})):getTotalDigits(Target_N66299, PowerOfTen) end)('MathUtil':getInstance())),
+        erlang:put({This, powerOfTen}, PowerOfTen),
+        erlang:put({This, maxValue}, (((PowerOfTen * 10)) - 1)),
+        erlang:put({This, charArray}, array:new(erlang:get({This, maxDigits}), {default, 0})).
 
 getCharArray(This, Value) when is_integer(Value) ->
         try
         case (Value < 10) of
             true ->
-            (get({This, '$class'})):setCurrentTotalDigits(This, 1),
-            throw({'$return', array:get(Value, get({get({This, primitiveLongSingleton}), 'NUMBER_CHAR_ARRAYS'}))});
+            (erlang:get({This, '$class'})):setCurrentTotalDigits(This, 1),
+            throw({'$return', array:get(Value, erlang:get({erlang:get({This, primitiveLongSingleton}), 'NUMBER_CHAR_ARRAYS'}))});
             false -> ok
         end,
-        case (Value > get({This, maxValue})) of
+        case (Value > erlang:get({This, maxValue})) of
             true ->
-            (get({This, '$class'})):setCurrentTotalDigits(This, 3),
-            throw({'$return', get({get({This, primitiveLongSingleton}), 'UNK'})});
+            (erlang:get({This, '$class'})):setCurrentTotalDigits(This, 3),
+            throw({'$return', erlang:get({erlang:get({This, primitiveLongSingleton}), 'UNK'})});
             false -> ok
         end,
-        put({local, index}, 0),
-        put({local, 'div'}, get({This, powerOfTen})),
-        put({local, lastValue}, 0),
-        (fun Loop() -> case (get({local, 'div'}) >= 1) of true ->
-            Digit = (((Value - get({local, lastValue}))) div get({local, 'div'})),
+        erlang:put({local, ?MODULE, 'N66507', index}, 0),
+        erlang:put({local, ?MODULE, 'N66507', 'div'}, erlang:get({This, powerOfTen})),
+        erlang:put({local, ?MODULE, 'N66507', lastValue}, 0),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66507', 'div'}) >= 1) of true ->
+            Digit = (((Value - erlang:get({local, ?MODULE, 'N66507', lastValue}))) div erlang:get({local, ?MODULE, 'N66507', 'div'})),
             case ((Digit >= 0) andalso (Digit < 10)) of
                 true ->
-                case ((Digit =:= 0) andalso (get({local, index}) =:= 0)) of
+                case ((Digit =:= 0) andalso (erlang:get({local, ?MODULE, 'N66507', index}) =:= 0)) of
                     true ->
                     ok;
                     false ->
-                    put({This, charArray}, array:set(allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1)), array:get(Digit, get({get({This, primitiveLongSingleton}), 'NUMBER_CHAR_ARRAY'})), get({This, charArray})))
+                    erlang:put({This, charArray}, array:set(allbinary_java:first(erlang:get({local, ?MODULE, 'N66507', index}), erlang:put({local, ?MODULE, 'N66507', index}, erlang:get({local, ?MODULE, 'N66507', index}) + 1)), array:get(Digit, erlang:get({erlang:get({This, primitiveLongSingleton}), 'NUMBER_CHAR_ARRAY'})), erlang:get({This, charArray})))
                 end,
-                put({local, lastValue}, (get({local, lastValue}) + (Digit * get({local, 'div'}))));
+                erlang:put({local, ?MODULE, 'N66507', lastValue}, (erlang:get({local, ?MODULE, 'N66507', lastValue}) + (Digit * erlang:get({local, ?MODULE, 'N66507', 'div'}))));
                 false -> ok
             end,
-            put({local, 'div'}, (get({local, 'div'}) div 10)),
+            erlang:put({local, ?MODULE, 'N66507', 'div'}, (erlang:get({local, ?MODULE, 'N66507', 'div'}) div 10)),
             Loop();
         false -> ok end end)(),
-        (get({This, '$class'})):setCurrentTotalDigits(This, get({local, index})),
-        get({This, charArray})
+        (erlang:get({This, '$class'})):setCurrentTotalDigits(This, erlang:get({local, ?MODULE, 'N66507', index})),
+        erlang:get({This, charArray})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setCurrentTotalDigits(This, CurrentTotalDigits) when is_integer(CurrentTotalDigits) ->
-        put({This, currentTotalDigits}, CurrentTotalDigits).
+        erlang:put({This, currentTotalDigits}, CurrentTotalDigits).
 
 getCurrentTotalDigits(This) ->
-        get({This, currentTotalDigits}).
+        erlang:get({This, currentTotalDigits}).
 
 getMaxDigits(This) ->
-        get({This, maxDigits}).
+        erlang:get({This, maxDigits}).
 

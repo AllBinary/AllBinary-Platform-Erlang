@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HttpRequestUtil':new()),
+    erlang:put({?MODULE, instance}, 'HttpRequestUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -27,12 +27,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HttpRequestUtil', instance)).
+        erlang:get(allbinary_java:static_key('HttpRequestUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,18 +41,18 @@ new() ->
         ok.
 
 getLastSeparatorIndex(This, RequestPath) when (is_list(RequestPath) orelse RequestPath =:= undefined) ->
-        put({local, beginIndex}, allbinary_java:last_index_of(RequestPath, get({'AbPathData':getInstance(), 'SEPARATOR'}))),
-        case (get({local, beginIndex}) < 0) of
+        erlang:put({local, ?MODULE, 'N65750', beginIndex}, allbinary_java:last_index_of(RequestPath, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'}))),
+        case (erlang:get({local, ?MODULE, 'N65750', beginIndex}) < 0) of
             true ->
-            put({local, beginIndex}, allbinary_java:last_index_of(RequestPath, "\\"));
+            erlang:put({local, ?MODULE, 'N65750', beginIndex}, allbinary_java:last_index_of(RequestPath, "\\"));
             false -> ok
         end,
-        get({local, beginIndex}).
+        erlang:get({local, ?MODULE, 'N65750', beginIndex}).
 
 % throws Exception
 generateFileName(This, RequestPath) when (is_list(RequestPath) orelse RequestPath =:= undefined) ->
         try
-        BeginIndex = (get({This, '$class'})):getLastSeparatorIndex(This, RequestPath),
+        BeginIndex = (erlang:get({This, '$class'})):getLastSeparatorIndex(This, RequestPath),
         case (BeginIndex < 0) of
             true ->
             throw({'$return', RequestPath});

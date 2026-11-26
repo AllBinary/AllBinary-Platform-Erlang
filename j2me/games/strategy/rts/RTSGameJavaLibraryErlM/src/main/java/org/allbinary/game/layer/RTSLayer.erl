@@ -73,19 +73,19 @@
     apply('MultiPlayerGameLayer', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, id}, 0),
-    put({?MODULE, 'MAIN_INDEX'}, 0),
-    put({?MODULE, 'SECONDARY_INDEX'}, 1),
+    erlang:put({?MODULE, id}, 0),
+    erlang:put({?MODULE, 'MAIN_INDEX'}, 0),
+    erlang:put({?MODULE, 'SECONDARY_INDEX'}, 1),
     ok.
 
 init_fields(This) ->
-    put({This, debug}, true),
-    put({This, showMoreCaptionStates}, get({This, debug})),
-    put({This, inputProcessorArray}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
-    put({This, rtsLayer2LogHelper}, 'RTSLayer2LogHelper':getInstance()),
-    put({This, waypointLogHelperP}, 'WaypointLogHelper':getInstance()),
-    put({This, waypoint2LogHelperP}, 'Waypoint2LogHelper':getInstance()),
-    put({This, waypointRunnableLogHelperP}, 'WaypointRunnableLogHelper':getInstance()),
+    erlang:put({This, debug}, true),
+    erlang:put({This, showMoreCaptionStates}, erlang:get({This, debug})),
+    erlang:put({This, inputProcessorArray}, array:new(erlang:get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
+    erlang:put({This, rtsLayer2LogHelper}, 'RTSLayer2LogHelper':getInstance()),
+    erlang:put({This, waypointLogHelperP}, 'WaypointLogHelper':getInstance()),
+    erlang:put({This, waypoint2LogHelperP}, 'Waypoint2LogHelper':getInstance()),
+    erlang:put({This, waypointRunnableLogHelperP}, 'WaypointRunnableLogHelper':getInstance()),
     allbinary_java:init_field(This, rtsFormInput, undefined),
     allbinary_java:init_field(This, verticleBuildAnimationInterface, undefined),
     allbinary_java:init_field(This, rangeAnimation, undefined),
@@ -93,28 +93,28 @@ init_fields(This) ->
     allbinary_java:init_field(This, sensorRangeAnimation, undefined),
     allbinary_java:init_field(This, initSensorRangeAnimation, undefined),
     allbinary_java:init_field(This, baseAnimationInterface, undefined),
-    put({This, buildFrameTimeHelper}, 'TimeDelayHelper':new(50)),
+    erlang:put({This, buildFrameTimeHelper}, 'TimeDelayHelper':new(50)),
     allbinary_java:init_field(This, buildAnimationInterface, undefined),
     allbinary_java:init_field(This, animationInterface, undefined),
     allbinary_java:init_field(This, initAnimationInterface, undefined),
     allbinary_java:init_field(This, indexedButShouldBeRotationAnimationInterface, undefined),
     allbinary_java:init_field(This, emptyAnimationInterface, undefined),
     allbinary_java:init_field(This, destroyAnimationInterface, undefined),
-    put({This, fireTimeHelper}, 'TimeDelayHelper':new(700)),
+    erlang:put({This, fireTimeHelper}, 'TimeDelayHelper':new(700)),
     allbinary_java:init_field(This, rootName, undefined),
-    put({This, hashtable}, (fun(Target_N68307) -> (get({Target_N68307, '$class'})):createHashtable(Target_N68307) end)('StdUtil':getInstance())),
-    put({This, 'BUILD_VALUE'}, 63),
+    erlang:put({This, hashtable}, (fun(Target_N68307) -> (erlang:get({Target_N68307, '$class'})):createHashtable(Target_N68307) end)('StdUtil':getInstance())),
+    erlang:put({This, 'BUILD_VALUE'}, 63),
     allbinary_java:init_field(This, geographicMapCellPositionAreaBase, undefined),
-    put({This, healthInterface}, get(allbinary_java:static_key('Health', 'NULL_HEALTH'))),
-    put({This, level}, 1),
-    put({This, maxLevel}, 1),
-    put({This, hackVerticleBuild}, get({This, 'BUILD_VALUE'})),
-    put({This, slightAngle}, 0),
+    erlang:put({This, healthInterface}, erlang:get(allbinary_java:static_key('Health', 'NULL_HEALTH'))),
+    erlang:put({This, level}, 1),
+    erlang:put({This, maxLevel}, 1),
+    erlang:put({This, hackVerticleBuild}, erlang:get({This, 'BUILD_VALUE'})),
+    erlang:put({This, slightAngle}, 0),
     allbinary_java:init_field(This, percentCompleteP, 0),
-    put({This, destroyed}, false),
-    put({This, selected}, false),
-    put({This, rtsLayerUtil}, 'RTSLayerUtil':getInstance()),
-    put({This, layerDistanceUtil}, 'LayerDistanceUtil':getInstance()),
+    erlang:put({This, destroyed}, false),
+    erlang:put({This, selected}, false),
+    erlang:put({This, rtsLayerUtil}, 'RTSLayerUtil':getInstance()),
+    erlang:put({This, layerDistanceUtil}, 'LayerDistanceUtil':getInstance()),
     ok.
 
 
@@ -122,100 +122,100 @@ init_fields(This) ->
 createSimulatedInstance(RemoteInfo) ->
         NullAnimationInterfaceFactoryInterface = 'NullAnimationFactory':getFactoryInstance(),
         NullIndexedAnimationInterfaceFactoryInterface = 'NullIndexedAnimationFactory':getFactoryInstance(),
-        'RTSLayer':new(get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), get({'GroupFactory':getInstance(), 'NULL_GROUP_ARRAY'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get(allbinary_java:static_key('Health', 'NULL_HEALTH')), 'NullRTSFormInputFactory':getInstance(), NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, 'NullIndexedAnimationFactory':getFactoryInstance(), get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), 0, 0, 'TileLayerPositionIntoViewPosition':new()).
+        'RTSLayer':new(erlang:get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), erlang:get({'GroupFactory':getInstance(), 'NULL_GROUP_ARRAY'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get(allbinary_java:static_key('Health', 'NULL_HEALTH')), 'NullRTSFormInputFactory':getInstance(), NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullAnimationInterfaceFactoryInterface, NullIndexedAnimationInterfaceFactoryInterface, 'NullIndexedAnimationFactory':getFactoryInstance(), erlang:get(allbinary_java:static_key('RectangleFactory', 'SINGLETON')), 0, 0, 'TileLayerPositionIntoViewPosition':new()).
 
 new(RemoteInfo, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, RemoteInfo, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition),
     This.
 
 '$init'(This, RemoteInfo, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
         'MultiPlayerGameLayer':'$init'(This, RemoteInfo, GroupInterface, Name, Rectangle, ViewPosition),
         init_fields(This),
-        (get({This, '$class'})):initInputProcessors(This),
-        put({This, rootName}, RootName),
-        put({This, healthInterface}, HealthInterface),
-        put({This, rtsFormInput}, RtsFormInput),
-        (get({This, '$class'})):setPosition(This, X, Y, get({This, z})),
-        put({This, verticleBuildAnimationInterface}, (get({VerticleBuildAnimationInterfaceFactoryInterface, '$class'})):getInstance(VerticleBuildAnimationInterfaceFactoryInterface, 0)),
-        put({This, buildAnimationInterface}, (get({BuildAnimationInterfaceFactoryInterface, '$class'})):getInstance(BuildAnimationInterfaceFactoryInterface, 0)),
-        put({This, baseAnimationInterface}, (get({BaseAnimationInterfaceFactoryInterface, '$class'})):getInstance(BaseAnimationInterfaceFactoryInterface, 0)),
-        put({This, emptyAnimationInterface}, (get({EmptyAnimationInterfaceFactoryInterface, '$class'})):getInstance(EmptyAnimationInterfaceFactoryInterface, 0)),
-        put({This, indexedButShouldBeRotationAnimationInterface}, (get({AnimationInterfaceFactoryInterface, '$class'})):getInstance(AnimationInterfaceFactoryInterface, 0)),
-        put({This, initAnimationInterface}, get({This, indexedButShouldBeRotationAnimationInterface})),
-        put({This, destroyAnimationInterface}, (get({ProceduralAnimationInterfaceFactoryInterface, '$class'})):getInstanceAnimation(ProceduralAnimationInterfaceFactoryInterface, get({This, indexedButShouldBeRotationAnimationInterface}))),
-        Animation = (fun(Target_N69380) -> (get({Target_N69380, '$class'})):getInstance(Target_N69380, 0) end)('NullAnimationFactory':getFactoryInstance()),
-        put({This, rangeAnimation}, Animation),
-        put({This, initRangeAnimation}, Animation),
-        put({This, sensorRangeAnimation}, Animation),
-        put({This, initSensorRangeAnimation}, Animation),
-        put({This, animationInterface}, get({This, initAnimationInterface})),
-        put({This, geographicMapCellPositionAreaBase}, 'GeographicMapCellPositionArea':new(This)).
+        (erlang:get({This, '$class'})):initInputProcessors(This),
+        erlang:put({This, rootName}, RootName),
+        erlang:put({This, healthInterface}, HealthInterface),
+        erlang:put({This, rtsFormInput}, RtsFormInput),
+        (erlang:get({This, '$class'})):setPosition(This, X, Y, erlang:get({This, z})),
+        erlang:put({This, verticleBuildAnimationInterface}, (erlang:get({VerticleBuildAnimationInterfaceFactoryInterface, '$class'})):getInstance(VerticleBuildAnimationInterfaceFactoryInterface, 0)),
+        erlang:put({This, buildAnimationInterface}, (erlang:get({BuildAnimationInterfaceFactoryInterface, '$class'})):getInstance(BuildAnimationInterfaceFactoryInterface, 0)),
+        erlang:put({This, baseAnimationInterface}, (erlang:get({BaseAnimationInterfaceFactoryInterface, '$class'})):getInstance(BaseAnimationInterfaceFactoryInterface, 0)),
+        erlang:put({This, emptyAnimationInterface}, (erlang:get({EmptyAnimationInterfaceFactoryInterface, '$class'})):getInstance(EmptyAnimationInterfaceFactoryInterface, 0)),
+        erlang:put({This, indexedButShouldBeRotationAnimationInterface}, (erlang:get({AnimationInterfaceFactoryInterface, '$class'})):getInstance(AnimationInterfaceFactoryInterface, 0)),
+        erlang:put({This, initAnimationInterface}, erlang:get({This, indexedButShouldBeRotationAnimationInterface})),
+        erlang:put({This, destroyAnimationInterface}, (erlang:get({ProceduralAnimationInterfaceFactoryInterface, '$class'})):getInstanceAnimation(ProceduralAnimationInterfaceFactoryInterface, erlang:get({This, indexedButShouldBeRotationAnimationInterface}))),
+        Animation = (fun(Target_N69380) -> (erlang:get({Target_N69380, '$class'})):getInstance(Target_N69380, 0) end)('NullAnimationFactory':getFactoryInstance()),
+        erlang:put({This, rangeAnimation}, Animation),
+        erlang:put({This, initRangeAnimation}, Animation),
+        erlang:put({This, sensorRangeAnimation}, Animation),
+        erlang:put({This, initSensorRangeAnimation}, Animation),
+        erlang:put({This, animationInterface}, erlang:get({This, initAnimationInterface})),
+        erlang:put({This, geographicMapCellPositionAreaBase}, 'GeographicMapCellPositionArea':new(This)).
 
 % throws Exception
 setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
         'MultiPlayerGameLayer':setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager),
-        GeographicMapCompositeInterface = get({This, allBinaryGameLayerManagerP}),
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        ViewPosition2 = (get({This, '$class'})):getViewPosition(This),
-        (get({ViewPosition2, '$class'})):setTiledLayer(ViewPosition2, TiledLayer),
-        (get({This, '$class'})):updateWaypointBehavior(This, GeographicMapInterface).
+        GeographicMapCompositeInterface = erlang:get({This, allBinaryGameLayerManagerP}),
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        TiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        ViewPosition2 = (erlang:get({This, '$class'})):getViewPosition(This),
+        (erlang:get({ViewPosition2, '$class'})):setTiledLayer(ViewPosition2, TiledLayer),
+        (erlang:get({This, '$class'})):updateWaypointBehavior(This, GeographicMapInterface).
 
 % throws Exception
 updateWaypointBehavior(This, GeographicMapInterface) ->
-        (get({get({This, geographicMapCellPositionAreaBase}), '$class'})):update(get({This, geographicMapCellPositionAreaBase}), GeographicMapInterface).
+        (fun(Target_N70408) -> (erlang:get({Target_N70408, '$class'})):update(Target_N70408, GeographicMapInterface) end)(erlang:get({This, geographicMapCellPositionAreaBase})).
 
 % throws Exception
 construct(This, RtsPlayerLayerInterface) ->
-        (fun(Target_N70505) -> (get({Target_N70505, '$class'})):addListener(Target_N70505, This) end)('ViewPositionEventHandler':getInstance()),
-        put({This, animationInterface}, get({This, buildAnimationInterface})),
-        put({This, hackVerticleBuild}, 0).
+        (fun(Target_N70505) -> (erlang:get({Target_N70505, '$class'})):addListener(Target_N70505, This) end)('ViewPositionEventHandler':getInstance()),
+        erlang:put({This, animationInterface}, erlang:get({This, buildAnimationInterface})),
+        erlang:put({This, hackVerticleBuild}, 0).
 
 select(This) ->
-        put({This, rangeAnimation}, get({This, initRangeAnimation})),
-        put({This, sensorRangeAnimation}, get({This, initSensorRangeAnimation})),
-        (get({This, '$class'})):setSelected(This, true).
+        erlang:put({This, rangeAnimation}, erlang:get({This, initRangeAnimation})),
+        erlang:put({This, sensorRangeAnimation}, erlang:get({This, initSensorRangeAnimation})),
+        (erlang:get({This, '$class'})):setSelected(This, true).
 
 deselect(This) ->
-        Animation = (fun(Target_N70797) -> (get({Target_N70797, '$class'})):getInstance(Target_N70797, 0) end)('NullAnimationFactory':getFactoryInstance()),
-        put({This, rangeAnimation}, Animation),
-        put({This, sensorRangeAnimation}, Animation),
-        (get({This, '$class'})):setSelected(This, false).
+        Animation = (fun(Target_N70797) -> (erlang:get({Target_N70797, '$class'})):getInstance(Target_N70797, 0) end)('NullAnimationFactory':getFactoryInstance()),
+        erlang:put({This, rangeAnimation}, Animation),
+        erlang:put({This, sensorRangeAnimation}, Animation),
+        (erlang:get({This, '$class'})):setSelected(This, false).
 
 setSelected(This, Selected) when is_boolean(Selected) ->
-        put({This, selected}, Selected);
+        erlang:put({This, selected}, Selected);
 setSelected(This, Argument1) ->
     'MultiPlayerGameLayer':setSelected(This, Argument1).
 
 isSelected(This) ->
-        get({This, selected}).
+        erlang:get({This, selected}).
 
 getPercentComplete(This) ->
-        get({This, percentCompleteP}).
+        erlang:get({This, percentCompleteP}).
 
 getScrollSelectionForm(This) ->
         'ScrollSelectionForm':getNullScrollSelectionForm().
 
 initInputProcessors(This) ->
-        'GameInputProcessorUtil':init(get({This, inputProcessorArray})).
+        'GameInputProcessorUtil':init(erlang:get({This, inputProcessorArray})).
 
 % throws Exception
 processBuiltTick(This, AllBinaryLayerManager) ->
-        put({This, animationInterface}, get({This, indexedButShouldBeRotationAnimationInterface})).
+        erlang:put({This, animationInterface}, erlang:get({This, indexedButShouldBeRotationAnimationInterface})).
 
 processTick(This, AllBinaryLayerManager) ->
         try
-            case (get({This, '$class'})):isCompleted(This) of
+            case (erlang:get({This, '$class'})):isCompleted(This) of
                 true ->
-                (get({This, '$class'})):processBuiltTick(This, AllBinaryLayerManager);
+                (erlang:get({This, '$class'})):processBuiltTick(This, AllBinaryLayerManager);
                 false ->
-                (get({This, '$class'})):build(This)
+                (erlang:get({This, '$class'})):build(This)
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "processTick", E)
+            (fun(Target_N71427) -> (erlang:get({Target_N71427, '$class'})):put(Target_N71427, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "processTick", E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
@@ -234,10 +234,10 @@ onMovementFound(This, TrackingEvent) ->
 
 paint(This, Graphics) ->
         'MultiPlayerGameLayer':paintFirst(This, Graphics),
-        ViewPosition = (get({This, '$class'})):getViewPosition(This),
-        ViewX = (get({ViewPosition, '$class'})):getX(ViewPosition),
-        ViewY = (get({ViewPosition, '$class'})):getY(ViewPosition),
-        (fun(Target_N71933) -> (get({Target_N71933, '$class'})):paintXY(Target_N71933, Graphics, ViewX, ViewY) end)((get({This, '$class'})):getAnimationInterface(This)).
+        ViewPosition = (erlang:get({This, '$class'})):getViewPosition(This),
+        ViewX = (erlang:get({ViewPosition, '$class'})):getX(ViewPosition),
+        ViewY = (erlang:get({ViewPosition, '$class'})):getY(ViewPosition),
+        (fun(Target_N71933) -> (erlang:get({Target_N71933, '$class'})):paintXY(Target_N71933, Graphics, ViewX, ViewY) end)((erlang:get({This, '$class'})):getAnimationInterface(This)).
 
 % throws Exception
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
@@ -246,17 +246,17 @@ damage(This, Argument1, Argument2) ->
     'MultiPlayerGameLayer':damage(This, Argument1, Argument2).
 
 getSourceId(This) ->
-        get(allbinary_java:static_key('RTSLayer', id)).
+        erlang:get(allbinary_java:static_key('RTSLayer', id)).
 
 downgrade(This) ->
-        (get({get({This, rtsLayerUtil}), '$class'})):downgrade(get({This, rtsLayerUtil}), This).
+        (fun(Target_N72239) -> (erlang:get({Target_N72239, '$class'})):downgrade(Target_N72239, This) end)(erlang:get({This, rtsLayerUtil})).
 
 upgrade(This) ->
-        (get({get({This, rtsLayerUtil}), '$class'})):upgrade(get({This, rtsLayerUtil}), This).
+        (fun(Target_N72304) -> (erlang:get({Target_N72304, '$class'})):upgrade(Target_N72304, This) end)(erlang:get({This, rtsLayerUtil})).
 
 isCompleted(This) ->
         try
-        case (get({This, hackVerticleBuild}) < get({This, 'BUILD_VALUE'})) of
+        case (erlang:get({This, hackVerticleBuild}) < erlang:get({This, 'BUILD_VALUE'})) of
             true ->
             throw({'$return', false});
             false ->
@@ -266,31 +266,31 @@ isCompleted(This) ->
 
 % throws Exception
 build(This) ->
-        case (get({get({This, buildFrameTimeHelper}), '$class'})):isTimeTNT(get({This, buildFrameTimeHelper})) of
+        case (fun(Target_N72467) -> (erlang:get({Target_N72467, '$class'})):isTimeTNT(Target_N72467) end)(erlang:get({This, buildFrameTimeHelper})) of
             true ->
-            put({This, animationInterface}, get({This, buildAnimationInterface})),
-            (get({get({This, verticleBuildAnimationInterface}), '$class'})):nextFrame(get({This, verticleBuildAnimationInterface})),
-            put({This, hackVerticleBuild}, get({This, hackVerticleBuild}) + 1);
+            erlang:put({This, animationInterface}, erlang:get({This, buildAnimationInterface})),
+            (fun(Target_N72525) -> (erlang:get({Target_N72525, '$class'})):nextFrame(Target_N72525) end)(erlang:get({This, verticleBuildAnimationInterface})),
+            erlang:put({This, hackVerticleBuild}, erlang:get({This, hackVerticleBuild}) + 1);
             false -> ok
         end,
-        put({This, percentCompleteP}, ((100 * get({This, hackVerticleBuild})) div get({This, 'BUILD_VALUE'}))),
-        (fun(Target_N72631) -> (get({Target_N72631, '$class'})):updateInfo(Target_N72631) end)((get({This, '$class'})):getHudPaintable(This)).
+        erlang:put({This, percentCompleteP}, ((100 * erlang:get({This, hackVerticleBuild})) div erlang:get({This, 'BUILD_VALUE'}))),
+        (fun(Target_N72631) -> (erlang:get({Target_N72631, '$class'})):updateInfo(Target_N72631) end)((erlang:get({This, '$class'})):getHudPaintable(This)).
 
 isSelfUpgradeable(This) ->
         true.
 
 getCost(This) ->
-        (get({get({This, rtsLayerUtil}), '$class'})):getCost(get({This, rtsLayerUtil}), This).
+        (fun(Target_N72735) -> (erlang:get({Target_N72735, '$class'})):getCost(Target_N72735, This) end)(erlang:get({This, rtsLayerUtil})).
 
 getDowngradeCost(This) ->
-        (get({get({This, rtsLayerUtil}), '$class'})):getDowngradeCost(get({This, rtsLayerUtil}), This).
+        (fun(Target_N72801) -> (erlang:get({Target_N72801, '$class'})):getDowngradeCost(Target_N72801, This) end)(erlang:get({This, rtsLayerUtil})).
 
 getUpgradeCost(This) ->
-        (get({get({This, rtsLayerUtil}), '$class'})):getUpgradeCost(get({This, rtsLayerUtil}), This).
+        (fun(Target_N72867) -> (erlang:get({Target_N72867, '$class'})):getUpgradeCost(Target_N72867, This) end)(erlang:get({This, rtsLayerUtil})).
 
 isUpgradeable(This) ->
         try
-        case ((get({This, '$class'})):getLevel(This) < (get({This, '$class'})):getMaxLevel(This)) of
+        case ((erlang:get({This, '$class'})):getLevel(This) < (erlang:get({This, '$class'})):getMaxLevel(This)) of
             true ->
             throw({'$return', true});
             false ->
@@ -300,7 +300,7 @@ isUpgradeable(This) ->
 
 isDowngradeable(This) ->
         try
-        case ((get({This, '$class'})):getLevel(This) > 1) of
+        case ((erlang:get({This, '$class'})):getLevel(This) > 1) of
             true ->
             throw({'$return', true});
             false ->
@@ -309,27 +309,27 @@ isDowngradeable(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getLevel(This) ->
-        get({This, level}).
+        erlang:get({This, level}).
 
 setLevel(This, Level) when is_integer(Level) ->
-        put({This, level}, Level);
+        erlang:put({This, level}, Level);
 setLevel(This, Argument1) ->
     'MultiPlayerGameLayer':setLevel(This, Argument1).
 
 getVerticleBuildAnimationInterface(This) ->
-        get({This, verticleBuildAnimationInterface}).
+        erlang:get({This, verticleBuildAnimationInterface}).
 
 getAnimationInterface(This) ->
-        get({This, animationInterface}).
+        erlang:get({This, animationInterface}).
 
 setAnimationInterface(This, AnimationInterface) ->
-        put({This, animationInterface}, AnimationInterface).
+        erlang:put({This, animationInterface}, AnimationInterface).
 
 % throws Exception
 setTarget(This, TargetGameLayer) ->
-        AnotherTargetDistance = (get({get({This, layerDistanceUtil}), '$class'})):getDistance(get({This, layerDistanceUtil}), This, TargetGameLayer),
-        WaypointBehaviorBase = (get({This, '$class'})):getWaypointBehavior(This),
-        (get({WaypointBehaviorBase, '$class'})):setTargetWithDistance(WaypointBehaviorBase, TargetGameLayer, AnotherTargetDistance).
+        AnotherTargetDistance = (fun(Target_N73498) -> (erlang:get({Target_N73498, '$class'})):getDistance(Target_N73498, This, TargetGameLayer) end)(erlang:get({This, layerDistanceUtil})),
+        WaypointBehaviorBase = (erlang:get({This, '$class'})):getWaypointBehavior(This),
+        (erlang:get({WaypointBehaviorBase, '$class'})):setTargetWithDistance(WaypointBehaviorBase, TargetGameLayer, AnotherTargetDistance).
 
 createHudPaintable(This) ->
         erlang:error({'RuntimeException'}).
@@ -338,43 +338,43 @@ getHudPaintable(This) ->
         erlang:error({'RuntimeException'}).
 
 getMaxLevel(This) ->
-        get({This, maxLevel}).
+        erlang:get({This, maxLevel}).
 
 setMaxLevel(This, MaxLevel) when is_integer(MaxLevel) ->
-        put({This, maxLevel}, MaxLevel);
+        erlang:put({This, maxLevel}, MaxLevel);
 setMaxLevel(This, Argument1) ->
     'MultiPlayerGameLayer':setMaxLevel(This, Argument1).
 
 getHealthInterface(This) ->
-        get({This, healthInterface}).
+        erlang:get({This, healthInterface}).
 
 setHealthInterface(This, HealthInterface) ->
-        put({This, healthInterface}, HealthInterface).
+        erlang:put({This, healthInterface}, HealthInterface).
 
 getRTSFormInput(This) ->
-        get({This, rtsFormInput}).
+        erlang:get({This, rtsFormInput}).
 
 % throws Exception
 isDestroyed(This) ->
-        get({This, destroyed}).
+        erlang:get({This, destroyed}).
 
 % throws Exception
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
-        put({This, destroyed}, Destroyed),
-        case (get({This, '$class'})):isDestroyed(This) of
+        erlang:put({This, destroyed}, Destroyed),
+        case (erlang:get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N74271) -> (get({Target_N74271, '$class'})):add(Target_N74271, This) end)('DestroyedLayerProcessor':getInstance()),
-            (fun(Target_N74309) -> (get({Target_N74309, '$class'})):removeListener(Target_N74309, This) end)('ViewPositionEventHandler':getInstance());
+            (fun(Target_N74271) -> (erlang:get({Target_N74271, '$class'})):add(Target_N74271, This) end)('DestroyedLayerProcessor':getInstance()),
+            (fun(Target_N74309) -> (erlang:get({Target_N74309, '$class'})):removeListener(Target_N74309, This) end)('ViewPositionEventHandler':getInstance());
             false -> ok
         end;
 setDestroyed(This, Argument1) ->
     'MultiPlayerGameLayer':setDestroyed(This, Argument1).
 
 getEndGeographicMapCellPositionList(This) ->
-        (get({get({This, geographicMapCellPositionAreaBase}), '$class'})):getOccupyingGeographicMapCellPositionList(get({This, geographicMapCellPositionAreaBase})).
+        (fun(Target_N74405) -> (erlang:get({Target_N74405, '$class'})):getOccupyingGeographicMapCellPositionList(Target_N74405) end)(erlang:get({This, geographicMapCellPositionAreaBase})).
 
 getGeographicMapCellPositionArea(This) ->
-        get({This, geographicMapCellPositionAreaBase}).
+        erlang:get({This, geographicMapCellPositionAreaBase}).
 
 shouldHandleStartSameAsEnd(This) ->
         true.
@@ -390,16 +390,16 @@ getParentLayer(This) ->
         erlang:error({'RuntimeException'}).
 
 getRTSLayer2LogHelper(This) ->
-        get({This, rtsLayer2LogHelper}).
+        erlang:get({This, rtsLayer2LogHelper}).
 
 getWaypointLogHelper(This) ->
-        get({This, waypointLogHelperP}).
+        erlang:get({This, waypointLogHelperP}).
 
 getWaypoint2LogHelper(This) ->
-        get({This, waypoint2LogHelperP}).
+        erlang:get({This, waypoint2LogHelperP}).
 
 getWaypointRunnableLogHelper(This) ->
-        get({This, waypointRunnableLogHelperP}).
+        erlang:get({This, waypointRunnableLogHelperP}).
 
 shouldAddWaypointFromBuilding(This) ->
         false.
@@ -408,7 +408,7 @@ getCaptionAnimationHelper(This) ->
         erlang:error({'RuntimeException'}).
 
 isShowMoreCaptionStates(This) ->
-        get({This, showMoreCaptionStates}).
+        erlang:get({This, showMoreCaptionStates}).
 
 % throws Exception
 init(This, GeographicMapCellHistory, GeographicMapCellPositionBasicArrayList) ->
@@ -475,7 +475,7 @@ getMaxStaticType() ->
 
 isRTSLayer(LayerInterface) ->
         try
-        case (((get({LayerInterface, '$class'})):getType(LayerInterface) >= 'RTSLayer':getMinStaticType()) andalso ((get({LayerInterface, '$class'})):getType(LayerInterface) =< 'RTSLayer':getMaxStaticType())) of
+        case (((erlang:get({LayerInterface, '$class'})):getType(LayerInterface) >= 'RTSLayer':getMinStaticType()) andalso ((erlang:get({LayerInterface, '$class'})):getType(LayerInterface) =< 'RTSLayer':getMaxStaticType())) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -490,16 +490,16 @@ implmentsGameInputInterface(This) ->
         true.
 
 getRootName(This) ->
-        get({This, rootName}).
+        erlang:get({This, rootName}).
 
 getRotationAnimationInterface(This) ->
-        get({This, indexedButShouldBeRotationAnimationInterface}).
+        erlang:get({This, indexedButShouldBeRotationAnimationInterface}).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (fun(Target_N76527) -> (get({Target_N76527, '$class'})):setFrame(Target_N76527, Index) end)((get({This, '$class'})):getRotationAnimationInterface(This));
+        (fun(Target_N76527) -> (erlang:get({Target_N76527, '$class'})):setFrame(Target_N76527, Index) end)((erlang:get({This, '$class'})):getRotationAnimationInterface(This));
 setFrame(This, Argument1) ->
     'MultiPlayerGameLayer':setFrame(This, Argument1).
 
 setRotationAnimationInterface(This, RotationAnimationInterface) ->
-        put({This, indexedButShouldBeRotationAnimationInterface}, RotationAnimationInterface).
+        erlang:put({This, indexedButShouldBeRotationAnimationInterface}, RotationAnimationInterface).
 

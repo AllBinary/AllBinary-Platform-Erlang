@@ -20,13 +20,13 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MathData':new()),
+    erlang:put({?MODULE, instance}, 'MathData':new()),
     ok.
 
 init_fields(This) ->
     allbinary_java:init_field(This, 'EQUALS', undefined),
-    put({This, 'PLUS'}, "+"),
-    put({This, 'GREATER_THAN'}, ">"),
+    erlang:put({This, 'PLUS'}, "+"),
+    erlang:put({This, 'GREATER_THAN'}, ">"),
     allbinary_java:init_field(This, 'MINUS', undefined),
     allbinary_java:init_field(This, 'DIVIDE', undefined),
     allbinary_java:init_field(This, 'MULTIPLY', undefined),
@@ -34,20 +34,20 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MathData', instance)).
+        erlang:get(allbinary_java:static_key('MathData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         CommonSeps = 'CommonSeps':getInstance(),
-        put({This, 'EQUALS'}, get({CommonSeps, 'EQUALS'})),
-        put({This, 'MINUS'}, get({CommonSeps, 'DASH'})),
-        put({This, 'DIVIDE'}, get({CommonSeps, 'FORWARD_SLASH'})),
-        put({This, 'MULTIPLY'}, get({'CommonPhoneStrings':getInstance(), 'STAR'})).
+        erlang:put({This, 'EQUALS'}, erlang:get({CommonSeps, 'EQUALS'})),
+        erlang:put({This, 'MINUS'}, erlang:get({CommonSeps, 'DASH'})),
+        erlang:put({This, 'DIVIDE'}, erlang:get({CommonSeps, 'FORWARD_SLASH'})),
+        erlang:put({This, 'MULTIPLY'}, erlang:get({'CommonPhoneStrings':getInstance(), 'STAR'})).
 

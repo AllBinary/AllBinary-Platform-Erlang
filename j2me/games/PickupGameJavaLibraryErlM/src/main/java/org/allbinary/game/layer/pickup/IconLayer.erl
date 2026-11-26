@@ -30,7 +30,7 @@
     apply('AllBinaryLayer', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NULL_ICON_LAYER'}, 'IconLayer':new((fun(Target_N65840) -> (get({Target_N65840, '$class'})):getInstance(Target_N65840, 0) end)('NullAnimationFactory':getFactoryInstance()), 0, 0)),
+    erlang:put({?MODULE, 'NULL_ICON_LAYER'}, 'IconLayer':new((fun(Target_N65840) -> (erlang:get({Target_N65840, '$class'})):getInstance(Target_N65840, 0) end)('NullAnimationFactory':getFactoryInstance()), 0, 0)),
     ok.
 
 init_fields(This) ->
@@ -41,21 +41,21 @@ init_fields(This) ->
 new(AnimationInterface, Width, Height) when is_integer(Width), is_integer(Height) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, Width, Height),
     This.
 
 '$init'(This, AnimationInterface, Width, Height) when is_integer(Width), is_integer(Height) ->
-        'AllBinaryLayer':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), Width, Height), 'ViewPosition':getInstanceD()),
+        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), Width, Height), 'ViewPosition':getInstanceD()),
         init_fields(This),
-        put({This, animationInterface}, AnimationInterface).
+        erlang:put({This, animationInterface}, AnimationInterface).
 
 paint(This, Graphics) ->
-        (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, get({This, x}), get({This, y})).
+        (fun(Target_N66136) -> (erlang:get({Target_N66136, '$class'})):paintXY(Target_N66136, Graphics, erlang:get({This, x}), erlang:get({This, y})) end)(erlang:get({This, animationInterface})).
 
 paintThreed(This, Graphics) ->
-        (get({get({This, animationInterface}), '$class'})):paintThreedXYZ(get({This, animationInterface}), Graphics, get({This, x}), get({This, y}), get({This, z})).
+        (fun(Target_N66248) -> (erlang:get({Target_N66248, '$class'})):paintThreedXYZ(Target_N66248, Graphics, erlang:get({This, x}), erlang:get({This, y}), erlang:get({This, z})) end)(erlang:get({This, animationInterface})).
 
 getAnimationInterface(This) ->
-        get({This, animationInterface}).
+        erlang:get({This, animationInterface}).
 

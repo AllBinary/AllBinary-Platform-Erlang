@@ -21,7 +21,7 @@
 -allbinary_implements(['LayerProcessorInterface']).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, layerManager, undefined),
     ok.
 
@@ -29,30 +29,30 @@ init_fields(This) ->
 new(LayerManager) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayerManager),
     This.
 
 '$init'(This, LayerManager) ->
     init_fields(This),
-        put({This, layerManager}, LayerManager).
+        erlang:put({This, layerManager}, LayerManager).
 
 % throws Exception
 processAt(This, AllBinaryLayerManager, LayerInterface, Index) when is_integer(Index) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 % throws Exception
 isProcessorLayer(This, LayerInterface) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 getLayerManager(This) ->
-        get({This, layerManager}).
+        erlang:get({This, layerManager}).
 
 % throws Exception
 process(This, AllBinaryLayerManager) ->
-        LayerManager = (get({This, '$class'})):getLayerManager(This),
-        Size = (get({LayerManager, '$class'})):getSize(LayerManager),
+        LayerManager = (erlang:get({This, '$class'})):getLayerManager(This),
+        Size = (erlang:get({LayerManager, '$class'})):getSize(LayerManager),
         lists:foreach(fun(Index) ->
-            (get({This, '$class'})):processAt(This, AllBinaryLayerManager, (get({LayerManager, '$class'})):getLayerAt(LayerManager, Index), Index)
+            (erlang:get({This, '$class'})):processAt(This, AllBinaryLayerManager, (erlang:get({LayerManager, '$class'})):getLayerAt(LayerManager, Index), Index)
         end, lists:seq(0, Size - 1)).
 

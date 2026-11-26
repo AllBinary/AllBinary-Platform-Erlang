@@ -22,18 +22,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ShaderUpdater':new()),
+    erlang:put({?MODULE, instance}, 'ShaderUpdater':new()),
     ok.
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, rendererStrings}, 'RendererStrings':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, rendererStrings}, 'RendererStrings':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,7 +42,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ShaderUpdater', instance)).
+        erlang:get(allbinary_java:static_key('ShaderUpdater', instance)).
 
 onSurfaceCreated(This, Gl, EglConfig) ->
         ok.

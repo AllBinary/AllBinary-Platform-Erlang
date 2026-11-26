@@ -25,80 +25,80 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, specialCharacters}, 'BasicArrayListD':new()),
+    erlang:put({This, specialCharacters}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "!"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "@"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), get({'CommonPhoneStrings':getInstance(), 'POUND'})),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "$"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "%"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "^"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), get({'CommonSeps':getInstance(), 'AMPERSAND'})),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), get({'CommonPhoneStrings':getInstance(), 'STAR'})),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "("),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), ")"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "-"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "_"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "+"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "="),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "\\"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "|"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), ","),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "<"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), ">"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "?"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "/"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "~"),
-        (get({get({This, specialCharacters}), '$class'})):add(get({This, specialCharacters}), "`").
+        (fun(Target_N65840) -> (erlang:get({Target_N65840, '$class'})):add(Target_N65840, "!") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N65870) -> (erlang:get({Target_N65870, '$class'})):add(Target_N65870, "@") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N65900) -> (erlang:get({Target_N65900, '$class'})):add(Target_N65900, erlang:get({'CommonPhoneStrings':getInstance(), 'POUND'})) end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N65950) -> (erlang:get({Target_N65950, '$class'})):add(Target_N65950, "$") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N65980) -> (erlang:get({Target_N65980, '$class'})):add(Target_N65980, "%") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66010) -> (erlang:get({Target_N66010, '$class'})):add(Target_N66010, "^") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66040) -> (erlang:get({Target_N66040, '$class'})):add(Target_N66040, erlang:get({'CommonSeps':getInstance(), 'AMPERSAND'})) end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66090) -> (erlang:get({Target_N66090, '$class'})):add(Target_N66090, erlang:get({'CommonPhoneStrings':getInstance(), 'STAR'})) end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66140) -> (erlang:get({Target_N66140, '$class'})):add(Target_N66140, "(") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66170) -> (erlang:get({Target_N66170, '$class'})):add(Target_N66170, ")") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66200) -> (erlang:get({Target_N66200, '$class'})):add(Target_N66200, "-") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66230) -> (erlang:get({Target_N66230, '$class'})):add(Target_N66230, "_") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66260) -> (erlang:get({Target_N66260, '$class'})):add(Target_N66260, "+") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66290) -> (erlang:get({Target_N66290, '$class'})):add(Target_N66290, "=") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66320) -> (erlang:get({Target_N66320, '$class'})):add(Target_N66320, "\\") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66350) -> (erlang:get({Target_N66350, '$class'})):add(Target_N66350, "|") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66380) -> (erlang:get({Target_N66380, '$class'})):add(Target_N66380, erlang:get({'AbPathData':getInstance(), 'EXTENSION_SEP'})) end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66430) -> (erlang:get({Target_N66430, '$class'})):add(Target_N66430, ",") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66460) -> (erlang:get({Target_N66460, '$class'})):add(Target_N66460, "<") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66490) -> (erlang:get({Target_N66490, '$class'})):add(Target_N66490, ">") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66520) -> (erlang:get({Target_N66520, '$class'})):add(Target_N66520, "?") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66550) -> (erlang:get({Target_N66550, '$class'})):add(Target_N66550, "/") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66580) -> (erlang:get({Target_N66580, '$class'})):add(Target_N66580, "~") end)(erlang:get({This, specialCharacters})),
+        (fun(Target_N66610) -> (erlang:get({Target_N66610, '$class'})):add(Target_N66610, "`") end)(erlang:get({This, specialCharacters})).
 
 % throws Exception
 getWhithoutDashesAndSkipNumberOnlyTokens(This, StringVector) ->
         try
         try
             HashSet = 'HashSet':new(),
-            put({local, index}, 0),
+            erlang:put({local, ?MODULE, 'N66651', index}, 0),
             CommonSeps = 'CommonSeps':getInstance(),
-            (fun Loop() -> case (get({local, index}) < (get({StringVector, '$class'})):size(StringVector)) of true ->
-                Keywords = (get({StringVector, '$class'})):get(StringVector, get({local, index})),
-                Tokenizer = 'Tokenizer':new(get({CommonSeps, 'COMMA'})),
-                KeywordVector = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, Keywords, 'BasicArrayListD':new()),
+            (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66651', index}) < (erlang:get({StringVector, '$class'})):size(StringVector)) of true ->
+                Keywords = (erlang:get({StringVector, '$class'})):get(StringVector, erlang:get({local, ?MODULE, 'N66651', index})),
+                Tokenizer = 'Tokenizer':new(erlang:get({CommonSeps, 'COMMA'})),
+                KeywordVector = (erlang:get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, Keywords, 'BasicArrayListD':new()),
                 lists:foreach(fun(ForIndex) ->
-                    put({local, cleanString}, (get({KeywordVector, '$class'})):get(KeywordVector, ForIndex)),
-                    put({local, cleanString}, string:trim(get({local, cleanString}))),
-                    case (allbinary_java:index_of(get({local, cleanString}), $-) =/= (-1)) of
+                    erlang:put({local, ?MODULE, 'N66651', cleanString}, (erlang:get({KeywordVector, '$class'})):get(KeywordVector, ForIndex)),
+                    erlang:put({local, ?MODULE, 'N66651', cleanString}, string:trim(erlang:get({local, ?MODULE, 'N66651', cleanString}))),
+                    case (allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66651', cleanString}), $-) =/= (-1)) of
                         true ->
-                        put({local, cleanString}, (fun(Target_N67136) -> (get({Target_N67136, '$class'})):all(Target_N67136, get({local, cleanString})) end)('Replace':new("-", get({CommonSeps, 'SPACE'}))));
+                        erlang:put({local, ?MODULE, 'N66651', cleanString}, (fun(Target_N67136) -> (erlang:get({Target_N67136, '$class'})):all(Target_N67136, erlang:get({local, ?MODULE, 'N66651', cleanString})) end)('Replace':new("-", erlang:get({CommonSeps, 'SPACE'}))));
                         false -> ok
                     end,
-                    (get({HashSet, '$class'})):add(HashSet, get({local, cleanString})),
-                    case (allbinary_java:index_of(get({local, cleanString}), $\s) =/= (-1)) of
+                    (erlang:get({HashSet, '$class'})):add(HashSet, erlang:get({local, ?MODULE, 'N66651', cleanString})),
+                    case (allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66651', cleanString}), $\s) =/= (-1)) of
                         true ->
-                        SpaceTokenizer = 'Tokenizer':new(get({CommonSeps, 'SPACE'})),
-                        SubKeywordVector = (get({SpaceTokenizer, '$class'})):getTokensFromString(SpaceTokenizer, get({local, cleanString}), 'BasicArrayListD':new()),
+                        SpaceTokenizer = 'Tokenizer':new(erlang:get({CommonSeps, 'SPACE'})),
+                        SubKeywordVector = (erlang:get({SpaceTokenizer, '$class'})):getTokensFromString(SpaceTokenizer, erlang:get({local, ?MODULE, 'N66651', cleanString}), 'BasicArrayListD':new()),
                         lists:foreach(fun(SpaceIndex) ->
-                            SubCleanString = (get({SubKeywordVector, '$class'})):get(SubKeywordVector, SpaceIndex),
-                            case ((not (get({This, '$class'})):isSpecialCharacter(This, SubCleanString)) andalso (not (get({This, '$class'})):numberOnly(This, SubCleanString))) of
+                            SubCleanString = (erlang:get({SubKeywordVector, '$class'})):get(SubKeywordVector, SpaceIndex),
+                            case ((not (erlang:get({This, '$class'})):isSpecialCharacter(This, SubCleanString)) andalso (not (erlang:get({This, '$class'})):numberOnly(This, SubCleanString))) of
                                 true ->
-                                (get({HashSet, '$class'})):add(HashSet, SubCleanString);
+                                (erlang:get({HashSet, '$class'})):add(HashSet, SubCleanString);
                                 false -> ok
                             end
-                        end, lists:seq(0, (get({SubKeywordVector, '$class'})):size(SubKeywordVector) - 1));
+                        end, lists:seq(0, (erlang:get({SubKeywordVector, '$class'})):size(SubKeywordVector) - 1));
                         false -> ok
                     end
-                end, lists:seq(0, (get({KeywordVector, '$class'})):size(KeywordVector) - 1)),
-                put({local, index}, get({local, index}) + 1),
+                end, lists:seq(0, (erlang:get({KeywordVector, '$class'})):size(KeywordVector) - 1)),
+                erlang:put({local, ?MODULE, 'N66651', index}, erlang:get({local, ?MODULE, 'N66651', index}) + 1),
                 Loop();
             false -> ok end end)(),
             throw({'$return', HashSet})
@@ -120,12 +120,12 @@ numberOnly(This, SubCleaningString) when (is_list(SubCleaningString) orelse SubC
 isSpecialCharacter(This, SubCleaningString) when (is_list(SubCleaningString) orelse SubCleaningString =:= undefined) ->
         try
         lists:foreach(fun(Index) ->
-            case ((get({SubCleaningString, '$class'})):compareTo(SubCleaningString, (get({get({This, specialCharacters}), '$class'})):get(get({This, specialCharacters}), Index)) =:= 0) of
+            case ((erlang:get({SubCleaningString, '$class'})):compareTo(SubCleaningString, (fun(Target_N68058) -> (erlang:get({Target_N68058, '$class'})):get(Target_N68058, Index) end)(erlang:get({This, specialCharacters}))) =:= 0) of
                 true ->
                 throw({'$return', true});
                 false -> ok
             end
-        end, lists:seq(0, (get({get({This, specialCharacters}), '$class'})):size(get({This, specialCharacters})) - 1)),
+        end, lists:seq(0, (fun(Target_N68127) -> (erlang:get({Target_N68127, '$class'})):size(Target_N68127) end)(erlang:get({This, specialCharacters})) - 1)),
         false
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

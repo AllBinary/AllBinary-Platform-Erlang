@@ -27,15 +27,15 @@
 -allbinary_implements(['OSGIServiceVisitorInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,26 +44,26 @@ new() ->
         ok.
 
 visit(This, AnyType) ->
-        (get({This, '$class'})):visit(This, AnyType)
+        (erlang:get({This, '$class'})):visit(This, AnyType)
 % unreachable Java overload visit(OSGIServiceInterface osgiServiceInterface) has the same guards as an earlier clause
 .
 
 visit__LAny_2(This, AnyType) ->
-        (get({This, '$class'})):visit(This, AnyType).
+        (erlang:get({This, '$class'})):visit(This, AnyType).
 
 visit__LOSGIServiceInterface_2(This, OsgiServiceInterface) ->
         try
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "visit"),
+            (fun(Target_N66046) -> (erlang:get({Target_N66046, '$class'})):putF(Target_N66046, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "visit") end)(erlang:get({This, logUtil})),
             InputAutomationRobotServiceInterface = OsgiServiceInterface,
-            InputRobotInterfaceArray = (get({InputAutomationRobotServiceInterface, '$class'})):getInputRobotInterfaceArray(InputAutomationRobotServiceInterface),
+            InputRobotInterfaceArray = (erlang:get({InputAutomationRobotServiceInterface, '$class'})):getInputRobotInterfaceArray(InputAutomationRobotServiceInterface),
             lists:foreach(fun(Index) ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Adding: ", (fun(Target_N66243) -> (get({Target_N66243, '$class'})):getName(Target_N66243) end)(array:get(Index, InputRobotInterfaceArray))]), This, "visit"),
-                (fun(Target_N66285) -> (get({Target_N66285, '$class'})):add(Target_N66285, array:get(Index, InputRobotInterfaceArray)) end)('InputRobotFactory':getInstance())
+                (fun(Target_N66215) -> (erlang:get({Target_N66215, '$class'})):putF(Target_N66215, allbinary_java:string_concat(["Adding: ", (fun(Target_N66243) -> (erlang:get({Target_N66243, '$class'})):getName(Target_N66243) end)(array:get(Index, InputRobotInterfaceArray))]), This, "visit") end)(erlang:get({This, logUtil})),
+                (fun(Target_N66285) -> (erlang:get({Target_N66285, '$class'})):add(Target_N66285, array:get(Index, InputRobotInterfaceArray)) end)('InputRobotFactory':getInstance())
             end, lists:seq(0, array:size(InputRobotInterfaceArray) - 1)),
             throw({'$return', true})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "visit", E),
+            (fun(Target_N66442) -> (erlang:get({Target_N66442, '$class'})):put(Target_N66442, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "visit", E) end)(erlang:get({This, logUtil})),
             throw({'$return', false})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

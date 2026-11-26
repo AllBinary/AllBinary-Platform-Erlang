@@ -45,17 +45,17 @@
     apply('AllBinaryLayer', Function, Arguments).
 
 init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
-    put({This, 'RED'}, get({'BasicColorFactory':getInstance(), 'RED'})),
-    put({This, paintable}, createPaintable()),
-    put({This, gameKeyEventList}, 'BasicArrayListD':new()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, basicSetColorUtil}, 'BasicColorSetUtil':getInstance()),
+    erlang:put({This, 'RED'}, erlang:get({'BasicColorFactory':getInstance(), 'RED'})),
+    erlang:put({This, paintable}, createPaintable()),
+    erlang:put({This, gameKeyEventList}, 'BasicArrayListD':new()),
     ok.
 
 
 createPaintable() ->
         try
-        case get(allbinary_java:static_key('SWTUtil', isSWT)) of
+        case erlang:get(allbinary_java:static_key('SWTUtil', isSWT)) of
             true ->
             throw({'$return', 'SWTBlackPaintable':new()});
             false -> ok
@@ -66,7 +66,7 @@ createPaintable() ->
 new(Name, LayerInfo, ViewPosition) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, LayerInfo, ViewPosition),
     This.
 
@@ -76,57 +76,57 @@ new(Name, LayerInfo, ViewPosition) when (is_list(Name) orelse Name =:= undefined
 
 % throws Exception
 set(This, Gl) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 move(This) ->
         ok.
 
 getGameKeyEventList(This) ->
-        get({This, gameKeyEventList}).
+        erlang:get({This, gameKeyEventList}).
 
 % throws Exception
 processInput(This, AllBinaryLayerManager) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 % throws Exception
 processTick(This, AllBinaryLayerManager) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 % throws Exception
 onViewPositionChangeEvent(This) ->
-        (get({This, '$class'})):onChangeEvent(This, get({This, viewPositionEvent})).
+        (erlang:get({This, '$class'})):onChangeEvent(This, erlang:get({This, viewPositionEvent})).
 
 % throws Exception
 onChangeEvent(This, LayerManagerEvent) ->
         case 'GameLayerUtil':isOnScreen(This) of
             true ->
-            (get({This, '$class'})):setVisible(This, true);
+            (erlang:get({This, '$class'})):setVisible(This, true);
             false ->
-            (get({This, '$class'})):setVisible(This, false)
+            (erlang:get({This, '$class'})):setVisible(This, false)
         end.
 
 paintFirst(This, Graphics) ->
-        (get({get({This, paintable}), '$class'})):paint(get({This, paintable}), Graphics).
+        (fun(Target_N67399) -> (erlang:get({Target_N67399, '$class'})):paint(Target_N67399, Graphics) end)(erlang:get({This, paintable})).
 
 paintDebug(This, Graphics) ->
-        ViewPosition = (get({This, '$class'})):getViewPosition(This),
-        ViewX = (get({ViewPosition, '$class'})):getX(ViewPosition),
-        ViewY = (get({ViewPosition, '$class'})):getY(ViewPosition),
-        (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP(get({This, basicSetColorUtil}), Graphics, get({This, 'RED'})),
-        (get({Graphics, '$class'})):drawRect(Graphics, ViewX, ViewY, (get({This, '$class'})):getWidth(This), (get({This, '$class'})):getHeight(This)).
+        ViewPosition = (erlang:get({This, '$class'})):getViewPosition(This),
+        ViewX = (erlang:get({ViewPosition, '$class'})):getX(ViewPosition),
+        ViewY = (erlang:get({ViewPosition, '$class'})):getY(ViewPosition),
+        (fun(Target_N67626) -> (erlang:get({Target_N67626, '$class'})):setBasicColorP(Target_N67626, Graphics, erlang:get({This, 'RED'})) end)(erlang:get({This, basicSetColorUtil})),
+        (erlang:get({Graphics, '$class'})):drawRect(Graphics, ViewX, ViewY, (erlang:get({This, '$class'})):getWidth(This), (erlang:get({This, '$class'})):getHeight(This)).
 
 setWidth(This, Width) when is_integer(Width) ->
         'AllBinaryLayer':setLayerWidth(This, Width),
-        (get({This, '$class'})):setHalfWidth(This, (Width bsr 1));
+        (erlang:get({This, '$class'})):setHalfWidth(This, (Width bsr 1));
 setWidth(This, Argument1) ->
     'AllBinaryLayer':setWidth(This, Argument1).
 
 setHeight(This, Height) when is_integer(Height) ->
         'AllBinaryLayer':setLayerHeight(This, Height),
-        (get({This, '$class'})):setHalfHeight(This, (Height bsr 1));
+        (erlang:get({This, '$class'})):setHalfHeight(This, (Height bsr 1));
 setHeight(This, Argument1) ->
     'AllBinaryLayer':setHeight(This, Argument1).
 

@@ -38,35 +38,35 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'BillingAddressView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-        put({This, value}, (fun(Target_N65972) -> (get({Target_N65972, '$class'})):getParameter(Target_N65972, get(allbinary_java:static_key('StreetAddressData', 'ID'))) end)((fun(Target_N65979) -> (get({Target_N65979, '$class'})):getRequest(Target_N65979) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)))).
+        HttpTransformInfoInterface = (erlang:get({This, '$class'})):getTransformInfoInterface(This),
+        erlang:put({This, value}, (fun(Target_N65972) -> (erlang:get({Target_N65972, '$class'})):getParameter(Target_N65972, erlang:get(allbinary_java:static_key('StreetAddressData', 'ID'))) end)((fun(Target_N65979) -> (erlang:get({Target_N65979, '$class'})):getRequest(Target_N65979) end)((erlang:get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)))).
 
 isValid(This) ->
         try
-        case ((fun(Target_N66085) -> (get({Target_N66085, '$class'})):getUserName(Target_N66085) end)((get({This, '$class'})):getWeblisketSession(This)) =/= undefined) of
+        case ((fun(Target_N66085) -> (erlang:get({Target_N66085, '$class'})):getUserName(Target_N66085) end)((erlang:get({This, '$class'})):getWeblisketSession(This)) =/= undefined) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        BillingAddressesEntity = 'BillingAddressesEntity':new((fun(Target_N66160) -> (get({Target_N66160, '$class'})):getUserName(Target_N66160) end)((get({This, '$class'})):getWeblisketSession(This))),
-        put({This, streetAddress}, (get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity, get({This, value}))),
-        case (get({This, streetAddress}) =:= undefined) of
+        BillingAddressesEntity = 'BillingAddressesEntity':new((fun(Target_N66160) -> (erlang:get({Target_N66160, '$class'})):getUserName(Target_N66160) end)((erlang:get({This, '$class'})):getWeblisketSession(This))),
+        erlang:put({This, streetAddress}, (erlang:get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity, erlang:get({This, value}))),
+        case (erlang:get({This, streetAddress}) =:= undefined) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        (get({get({This, streetAddress}), '$class'})):isValid(get({This, streetAddress}))
+        (fun(Target_N66315) -> (erlang:get({Target_N66315, '$class'})):isValid(Target_N66315) end)(erlang:get({This, streetAddress}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 validationInfo(This) ->
-        (get({get({This, streetAddress}), '$class'})):validationInfo(get({This, streetAddress})).
+        (fun(Target_N66368) -> (erlang:get({Target_N66368, '$class'})):validationInfo(Target_N66368) end)(erlang:get({This, streetAddress})).
 
 toValidationInfoDoc(This) ->
         undefined.

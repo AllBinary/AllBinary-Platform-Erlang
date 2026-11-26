@@ -23,7 +23,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -32,8 +32,8 @@ new() ->
 
 
 getInstanceMaxLevel(GameInfo, MaxLevel) when is_integer(MaxLevel) ->
-        'GameInfo':new((get({GameInfo, '$class'})):getGameType(GameInfo), (get({GameInfo, '$class'})):getGameMode(GameInfo), (get({GameInfo, '$class'})):getPlayerType(GameInfo), MaxLevel, (get({GameInfo, '$class'})):getCurrentLevel(GameInfo)).
+        'GameInfo':new((erlang:get({GameInfo, '$class'})):getGameType(GameInfo), (erlang:get({GameInfo, '$class'})):getGameMode(GameInfo), (erlang:get({GameInfo, '$class'})):getPlayerType(GameInfo), MaxLevel, (erlang:get({GameInfo, '$class'})):getCurrentLevel(GameInfo)).
 
 getInstance(GameInfo) ->
-        'GameInfo':new((get({GameInfo, '$class'})):getGameType(GameInfo), (get({GameInfo, '$class'})):getGameMode(GameInfo), (get({GameInfo, '$class'})):getPlayerType(GameInfo), (get({GameInfo, '$class'})):getHighestLevel(GameInfo), (get({GameInfo, '$class'})):getCurrentLevel(GameInfo)).
+        'GameInfo':new((erlang:get({GameInfo, '$class'})):getGameType(GameInfo), (erlang:get({GameInfo, '$class'})):getGameMode(GameInfo), (erlang:get({GameInfo, '$class'})):getPlayerType(GameInfo), (erlang:get({GameInfo, '$class'})):getHighestLevel(GameInfo), (erlang:get({GameInfo, '$class'})):getCurrentLevel(GameInfo)).
 

@@ -43,44 +43,44 @@ init_fields(This) ->
 new(GroupInterface, IsPrimaryWaypointCreator, ItemIndex) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), is_boolean(IsPrimaryWaypointCreator), (is_tuple(ItemIndex) orelse ItemIndex =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GroupInterface, IsPrimaryWaypointCreator, ItemIndex),
     This.
 
 '$init'(This, GroupInterface, IsPrimaryWaypointCreator, ItemIndex) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), is_boolean(IsPrimaryWaypointCreator), (is_tuple(ItemIndex) orelse ItemIndex =:= undefined) ->
         'RTSFormInput':'$init'(This, GroupInterface),
         init_fields(This),
-        put({This, itemIndex}, ItemIndex),
-        put({This, isPrimaryWaypointCreator}, IsPrimaryWaypointCreator),
-        put({This, rtsFormInputArray}, array:new(2, {default, undefined})),
-        put({This, rtsFormInputArray}, array:set(0, 'WaypointRTSFormInput':new(get({This, groupInterfaceArray}), IsPrimaryWaypointCreator), get({This, rtsFormInputArray}))),
-        put({This, rtsFormInputArray}, array:set(1, 'UnitRTSFormInput':new(get({This, groupInterfaceArray})), get({This, rtsFormInputArray}))).
+        erlang:put({This, itemIndex}, ItemIndex),
+        erlang:put({This, isPrimaryWaypointCreator}, IsPrimaryWaypointCreator),
+        erlang:put({This, rtsFormInputArray}, array:new(2, {default, undefined})),
+        erlang:put({This, rtsFormInputArray}, array:set(0, 'WaypointRTSFormInput':new(erlang:get({This, groupInterfaceArray}), IsPrimaryWaypointCreator), erlang:get({This, rtsFormInputArray}))),
+        erlang:put({This, rtsFormInputArray}, array:set(1, 'UnitRTSFormInput':new(erlang:get({This, groupInterfaceArray})), erlang:get({This, rtsFormInputArray}))).
 
 % throws Exception
 setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
         'RTSFormInput':setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager),
         GeographicMapCompositeInterface = AllBinaryGameLayerManager,
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        Size = array:size(get({This, rtsFormInputArray})),
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        Size = array:size(erlang:get({This, rtsFormInputArray})),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66615) -> (get({Target_N66615, '$class'})):setAllBinaryGameLayerManager(Target_N66615, AllBinaryGameLayerManager) end)(array:get(Index, get({This, rtsFormInputArray})))
+            (fun(Target_N66615) -> (erlang:get({Target_N66615, '$class'})):setAllBinaryGameLayerManager(Target_N66615, AllBinaryGameLayerManager) end)(array:get(Index, erlang:get({This, rtsFormInputArray})))
         end, lists:seq(0, Size - 1)).
 
 % throws Exception
 processAtPoint(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) ->
-        ScrollSelectionForm = (get({RtsPlayerLayerInterface, '$class'})):getCurrentScrollSelectionForm(RtsPlayerLayerInterface),
-        Index = (get({ScrollSelectionForm, '$class'})):getSelectedIndexForPoint(ScrollSelectionForm, Point),
-        case ((get({This, '$class'})):isStickyItemSelected(This) andalso (AssociatedRtsLayer =:= 'CollidableDestroyableDamageableLayer':getNullInstance())) of
+        ScrollSelectionForm = (erlang:get({RtsPlayerLayerInterface, '$class'})):getCurrentScrollSelectionForm(RtsPlayerLayerInterface),
+        Index = (erlang:get({ScrollSelectionForm, '$class'})):getSelectedIndexForPoint(ScrollSelectionForm, Point),
+        case ((erlang:get({This, '$class'})):isStickyItemSelected(This) andalso (AssociatedRtsLayer =:= 'CollidableDestroyableDamageableLayer':getNullInstance())) of
             true ->
-            case ((get({This, '$class'})):getSelectedStickyItemIndex(This) =< array:get(0, get({This, itemIndex}))) of
+            case ((erlang:get({This, '$class'})):getSelectedStickyItemIndex(This) =< array:get(0, erlang:get({This, itemIndex}))) of
                 true ->
-                (fun(Target_N67099) -> (get({Target_N67099, '$class'})):processAtPoint(Target_N67099, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) end)(array:get(0, get({This, rtsFormInputArray})));
+                (fun(Target_N67099) -> (erlang:get({Target_N67099, '$class'})):processAtPoint(Target_N67099, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) end)(array:get(0, erlang:get({This, rtsFormInputArray})));
                 false -> ok
             end;
             false ->
-            case (Index > array:get(0, get({This, itemIndex}))) of
+            case (Index > array:get(0, erlang:get({This, itemIndex}))) of
             true ->
-            (fun(Target_N66982) -> (get({Target_N66982, '$class'})):processAtPoint(Target_N66982, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) end)(array:get(1, get({This, rtsFormInputArray})));
+            (fun(Target_N66982) -> (erlang:get({Target_N66982, '$class'})):processAtPoint(Target_N66982, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) end)(array:get(1, erlang:get({This, rtsFormInputArray})));
             false -> ok
         end
         end.
@@ -88,18 +88,18 @@ processAtPoint(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, 
 % throws Exception
 processGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) when is_integer(Index) ->
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([(get({'CommonLabels':getInstance(), 'INDEX_LABEL'}) + Index), " > "]), array:get(0, get({This, itemIndex}))]), This, get({CommonStrings, 'PROCESS'})),
-        case ((get({This, '$class'})):isStickyItemSelected(This) andalso (AssociatedRtsLayer =:= 'CollidableDestroyableDamageableLayer':getNullInstance())) of
+        (fun(Target_N67350) -> (erlang:get({Target_N67350, '$class'})):putF(Target_N67350, allbinary_java:string_concat([allbinary_java:string_concat([(erlang:get({'CommonLabels':getInstance(), 'INDEX_LABEL'}) + Index), " > "]), array:get(0, erlang:get({This, itemIndex}))]), This, erlang:get({CommonStrings, 'PROCESS'})) end)(erlang:get({This, logUtil})),
+        case ((erlang:get({This, '$class'})):isStickyItemSelected(This) andalso (AssociatedRtsLayer =:= 'CollidableDestroyableDamageableLayer':getNullInstance())) of
             true ->
-            case ((get({This, '$class'})):getSelectedStickyItemIndex(This) =< array:get(0, get({This, itemIndex}))) of
+            case ((erlang:get({This, '$class'})):getSelectedStickyItemIndex(This) =< array:get(0, erlang:get({This, itemIndex}))) of
                 true ->
-                (fun(Target_N67682) -> (get({Target_N67682, '$class'})):processGameSpecific(Target_N67682, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) end)(array:get(0, get({This, rtsFormInputArray})));
+                (fun(Target_N67682) -> (erlang:get({Target_N67682, '$class'})):processGameSpecific(Target_N67682, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) end)(array:get(0, erlang:get({This, rtsFormInputArray})));
                 false -> ok
             end;
             false ->
-            case (Index > array:get(0, get({This, itemIndex}))) of
+            case (Index > array:get(0, erlang:get({This, itemIndex}))) of
             true ->
-            (fun(Target_N67557) -> (get({Target_N67557, '$class'})):processGameSpecific(Target_N67557, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) end)(array:get(1, get({This, rtsFormInputArray})));
+            (fun(Target_N67557) -> (erlang:get({Target_N67557, '$class'})):processGameSpecific(Target_N67557, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) end)(array:get(1, erlang:get({This, rtsFormInputArray})));
             false -> ok
         end
         end;
@@ -108,28 +108,28 @@ processGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5)
 
 % throws Exception
 processSticky(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) ->
-        (fun(Target_N67904) -> (get({Target_N67904, '$class'})):processSticky(Target_N67904, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) end)(array:get(0, get({This, rtsFormInputArray}))).
+        (fun(Target_N67904) -> (erlang:get({Target_N67904, '$class'})):processSticky(Target_N67904, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) end)(array:get(0, erlang:get({This, rtsFormInputArray}))).
 
 % throws Exception
 processStickyGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) when is_integer(Index) ->
-        (fun(Target_N68096) -> (get({Target_N68096, '$class'})):processStickyGameSpecific(Target_N68096, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) end)(array:get(0, get({This, rtsFormInputArray})));
+        (fun(Target_N68096) -> (erlang:get({Target_N68096, '$class'})):processStickyGameSpecific(Target_N68096, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) end)(array:get(0, erlang:get({This, rtsFormInputArray})));
 processStickyGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'RTSFormInput':processStickyGameSpecific(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 getSelectedStickyItemIndex(This) ->
-        (fun(Target_N68308) -> (get({Target_N68308, '$class'})):getSelectedStickyItemIndex(Target_N68308) end)(array:get(0, get({This, rtsFormInputArray}))).
+        (fun(Target_N68308) -> (erlang:get({Target_N68308, '$class'})):getSelectedStickyItemIndex(Target_N68308) end)(array:get(0, erlang:get({This, rtsFormInputArray}))).
 
 isStickyItemSelected(This) ->
-        (fun(Target_N68376) -> (get({Target_N68376, '$class'})):isStickyItemSelected(Target_N68376) end)(array:get(0, get({This, rtsFormInputArray}))).
+        (fun(Target_N68376) -> (erlang:get({Target_N68376, '$class'})):isStickyItemSelected(Target_N68376) end)(array:get(0, erlang:get({This, rtsFormInputArray}))).
 
 setStickyItemSelected(This, StickyItemSelected) when is_boolean(StickyItemSelected) ->
-        (fun(Target_N68448) -> (get({Target_N68448, '$class'})):setStickyItemSelected(Target_N68448, StickyItemSelected) end)(array:get(0, get({This, rtsFormInputArray})));
+        (fun(Target_N68448) -> (erlang:get({Target_N68448, '$class'})):setStickyItemSelected(Target_N68448, StickyItemSelected) end)(array:get(0, erlang:get({This, rtsFormInputArray})));
 setStickyItemSelected(This, Argument1) ->
     'RTSFormInput':setStickyItemSelected(This, Argument1).
 
 getSelectedStickyItem(This) ->
-        (fun(Target_N68546) -> (get({Target_N68546, '$class'})):getSelectedStickyItem(Target_N68546) end)(array:get(0, get({This, rtsFormInputArray}))).
+        (fun(Target_N68546) -> (erlang:get({Target_N68546, '$class'})):getSelectedStickyItem(Target_N68546) end)(array:get(0, erlang:get({This, rtsFormInputArray}))).
 
 setSelectedStickyItem(This, SelectedStickyItem) ->
-        (fun(Target_N68622) -> (get({Target_N68622, '$class'})):setSelectedStickyItem(Target_N68622, SelectedStickyItem) end)(array:get(0, get({This, rtsFormInputArray}))).
+        (fun(Target_N68622) -> (erlang:get({Target_N68622, '$class'})):setSelectedStickyItem(Target_N68622, SelectedStickyItem) end)(array:get(0, erlang:get({This, rtsFormInputArray}))).
 

@@ -41,7 +41,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,32 +51,32 @@ new() ->
 
 
 setPage(This, Page) when (is_list(Page) orelse Page =:= undefined) ->
-        put({This, page}, Page);
+        erlang:put({This, page}, Page);
 setPage(This, Argument1) ->
     'CustomTagSupport':setPage(This, Argument1).
 
 setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command);
+        erlang:put({This, command}, Command);
 setCommand(This, Argument1) ->
     'CustomTagSupport':setCommand(This, Argument1).
 
 setParamVector(This, ParamVector) ->
-        put({This, paramVector}, ParamVector).
+        erlang:put({This, paramVector}, ParamVector).
 
 % throws JspTagException
 doStartTag(This) ->
         try
         try
-            ParentTag = (get({This, '$class'})):getParent(This),
-            (fun(Target_N66254) -> (get({Target_N66254, '$class'})):isValid(Target_N66254, This, ParentTag) end)('ParentInventoryTagHelper':getInstance()),
-            HashMap = (fun(Target_N66304) -> (get({Target_N66304, '$class'})):createHashMap(Target_N66304) end)('StdUtil':getInstance()),
-            (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('AbTagData', 'PARENT')), ParentTag),
-            MultipartRequestParamForwardHelper = 'MultipartRequestParamForwardHelper':new(ParentTag, get({This, page}), get({This, command}), get({This, paramVector}), get({This, pageContext})),
-            (get({MultipartRequestParamForwardHelper, '$class'})):forward(MultipartRequestParamForwardHelper),
-            throw({'$return', get(allbinary_java:static_key('Tag', 'SKIP_BODY'))})
+            ParentTag = (erlang:get({This, '$class'})):getParent(This),
+            (fun(Target_N66254) -> (erlang:get({Target_N66254, '$class'})):isValid(Target_N66254, This, ParentTag) end)('ParentInventoryTagHelper':getInstance()),
+            HashMap = (fun(Target_N66304) -> (erlang:get({Target_N66304, '$class'})):createHashMap(Target_N66304) end)('StdUtil':getInstance()),
+            (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('AbTagData', 'PARENT')), ParentTag),
+            MultipartRequestParamForwardHelper = 'MultipartRequestParamForwardHelper':new(ParentTag, erlang:get({This, page}), erlang:get({This, command}), erlang:get({This, paramVector}), erlang:get({This, pageContext})),
+            (erlang:get({MultipartRequestParamForwardHelper, '$class'})):forward(MultipartRequestParamForwardHelper),
+            throw({'$return', erlang:get(allbinary_java:static_key('Tag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('Tag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('Tag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

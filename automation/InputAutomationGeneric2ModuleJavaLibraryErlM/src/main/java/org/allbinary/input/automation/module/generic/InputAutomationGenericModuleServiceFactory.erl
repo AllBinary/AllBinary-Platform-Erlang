@@ -25,18 +25,18 @@
     apply('InputAutomationModuleServiceFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, inputAutomationGenericModuleServiceFactory}, 'InputAutomationGenericModuleServiceFactory':new()),
+    erlang:put({?MODULE, inputAutomationGenericModuleServiceFactory}, 'InputAutomationGenericModuleServiceFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,13 +44,13 @@ new() ->
     'InputAutomationModuleServiceFactory':'$init'(This),
     init_fields(This),
         try
-            InputAutomationModuleInterfaceArray = array:new(1, {default, undefined}),
-            array:set(0, 'GenericModuleFactory':new(), InputAutomationModuleInterfaceArray),
-            (get({This, '$class'})):setInputAutomationModuleInterfaceArray(This, InputAutomationModuleInterfaceArray)
+            erlang:put({local, ?MODULE, 'N65810', inputAutomationModuleInterfaceArray}, array:new(1, {default, undefined})),
+            erlang:put({local, ?MODULE, 'N65810', inputAutomationModuleInterfaceArray}, array:set(0, 'GenericModuleFactory':new(), erlang:get({local, ?MODULE, 'N65810', inputAutomationModuleInterfaceArray}))),
+            (erlang:get({This, '$class'})):setInputAutomationModuleInterfaceArray(This, erlang:get({local, ?MODULE, 'N65810', inputAutomationModuleInterfaceArray}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
+            (fun(Target_N65959) -> (erlang:get({Target_N65959, '$class'})):put(Target_N65959, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 getInstance() ->
-        get(allbinary_java:static_key('InputAutomationGenericModuleServiceFactory', inputAutomationGenericModuleServiceFactory)).
+        erlang:get(allbinary_java:static_key('InputAutomationGenericModuleServiceFactory', inputAutomationGenericModuleServiceFactory)).
 

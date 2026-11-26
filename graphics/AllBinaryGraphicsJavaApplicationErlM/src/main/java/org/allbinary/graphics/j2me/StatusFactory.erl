@@ -19,19 +19,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'StatusFactory':new()),
+    erlang:put({?MODULE, instance}, 'StatusFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'SETSTATUS'}, "setStatus"),
-    put({This, 'STATUS_LABEL'}, "Status: "),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'SETSTATUS'}, "setStatus"),
+    erlang:put({This, 'STATUS_LABEL'}, "Status: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,12 +40,12 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('StatusFactory', instance)).
+        erlang:get(allbinary_java:static_key('StatusFactory', instance)).
 
 setStatusNoLog(This, Status) when (is_list(Status) orelse Status =:= undefined) ->
-        (fun(Target_N65867) -> (get({Target_N65867, '$class'})):setText(Target_N65867, Status) end)(get(allbinary_java:static_key('MyFrame', statusJLabel))).
+        (fun(Target_N65867) -> (erlang:get({Target_N65867, '$class'})):setText(Target_N65867, Status) end)(erlang:get(allbinary_java:static_key('MyFrame', statusJLabel))).
 
 setStatus(This, Status) when (is_list(Status) orelse Status =:= undefined) ->
-        (get({This, '$class'})):setStatusNoLog(This, Status),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'STATUS_LABEL'}), Status]), This, get({This, 'SETSTATUS'})).
+        (erlang:get({This, '$class'})):setStatusNoLog(This, Status),
+        (fun(Target_N65977) -> (erlang:get({Target_N65977, '$class'})):putF(Target_N65977, allbinary_java:string_concat([erlang:get({This, 'STATUS_LABEL'}), Status]), This, erlang:get({This, 'SETSTATUS'})) end)(erlang:get({This, logUtil})).
 

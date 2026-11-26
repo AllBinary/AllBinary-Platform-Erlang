@@ -37,8 +37,8 @@
     apply('BasicEventHandler', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, imageComparisonInfoVector, undefined),
     allbinary_java:init_field(This, index, 0),
     allbinary_java:init_field(This, running, false),
@@ -49,46 +49,46 @@ init_fields(This) ->
 new(ImageSearchConstraintsInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ImageSearchConstraintsInterface),
     This.
 
 '$init'(This, ImageSearchConstraintsInterface) ->
     'BasicEventHandler':'$init'(This),
     init_fields(This),
-        put({This, imageComparisonInfoVector}, 'BasicArrayListD':new()),
-        put({This, imageSearchConstraintsInterface}, ImageSearchConstraintsInterface).
+        erlang:put({This, imageComparisonInfoVector}, 'BasicArrayListD':new()),
+        erlang:put({This, imageSearchConstraintsInterface}, ImageSearchConstraintsInterface).
 
 onImageComparisonResultsEvent(This, ImageComparisonResultsEvent) ->
-        (get({get({This, imageComparisonInfoVector}), '$class'})):add(get({This, imageComparisonInfoVector}), (get({ImageComparisonResultsEvent, '$class'})):getImageComparisonResult(ImageComparisonResultsEvent)),
-        (get({This, '$class'})):run(This).
+        (fun(Target_N66329) -> (erlang:get({Target_N66329, '$class'})):add(Target_N66329, (erlang:get({ImageComparisonResultsEvent, '$class'})):getImageComparisonResult(ImageComparisonResultsEvent)) end)(erlang:get({This, imageComparisonInfoVector})),
+        (erlang:get({This, '$class'})):run(This).
 
 onEvent(This, AllBinaryEventObject) ->
-        (get({This, '$class'})):onImageComparisonResultsEvent(This, AllBinaryEventObject).
+        (erlang:get({This, '$class'})):onImageComparisonResultsEvent(This, AllBinaryEventObject).
 
 isRunning(This) ->
-        get({This, running}).
+        erlang:get({This, running}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running);
+        erlang:put({This, running}, Running);
 setRunning(This, Argument1) ->
     'BasicEventHandler':setRunning(This, Argument1).
 
 run(This) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, true),
+            (fun(Target_N66640) -> (erlang:get({Target_N66640, '$class'})):putF(Target_N66640, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):setRunning(This, true),
             TimeHelper = 'TimeDelayHelper':new(1000),
-            (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-            ImageComparisonInfo = (get({get({This, imageComparisonInfoVector}), '$class'})):get(get({This, imageComparisonInfoVector}), 0),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({ImageComparisonInfo, '$class'})):toString(ImageComparisonInfo), This, get({get({This, commonStrings}), 'RUN'})),
-            LatestBufferedImage = array:get(1, (get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo)),
-            (get({get({This, imageComparisonInfoVector}), '$class'})):remove(get({This, imageComparisonInfoVector}), ImageComparisonInfo),
-            put({This, index}, get({This, index}) + 1),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'ELAPSED'}) + (get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, false),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'RUN'}))
+            (erlang:get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
+            ImageComparisonInfo = (fun(Target_N66806) -> (erlang:get({Target_N66806, '$class'})):get(Target_N66806, 0) end)(erlang:get({This, imageComparisonInfoVector})),
+            (fun(Target_N66860) -> (erlang:get({Target_N66860, '$class'})):putF(Target_N66860, (erlang:get({ImageComparisonInfo, '$class'})):toString(ImageComparisonInfo), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+            LatestBufferedImage = array:get(1, (erlang:get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo)),
+            (fun(Target_N66975) -> (erlang:get({Target_N66975, '$class'})):remove(Target_N66975, ImageComparisonInfo) end)(erlang:get({This, imageComparisonInfoVector})),
+            erlang:put({This, index}, erlang:get({This, index}) + 1),
+            (fun(Target_N67033) -> (erlang:get({Target_N67033, '$class'})):putF(Target_N67033, (erlang:get({'CommonLabels':getInstance(), 'ELAPSED'}) + (erlang:get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):setRunning(This, false),
+            (fun(Target_N67148) -> (erlang:get({Target_N67148, '$class'})):putF(Target_N67148, erlang:get({erlang:get({This, commonStrings}), 'END'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
+            (fun(Target_N67227) -> (erlang:get({Target_N67227, '$class'})):put(Target_N67227, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 

@@ -40,56 +40,56 @@ init_fields(This) ->
 new(StoreFront, SearchParams, XslFile, ContentType, PropertiesHashMap, PageContext) when (is_list(XslFile) orelse XslFile =:= undefined), (is_list(ContentType) orelse ContentType =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFront, SearchParams, XslFile, ContentType, PropertiesHashMap, PageContext),
     This.
 
 '$init'(This, StoreFront, SearchParams, XslFile, ContentType, PropertiesHashMap, PageContext) when (is_list(XslFile) orelse XslFile =:= undefined), (is_list(ContentType) orelse ContentType =:= undefined) ->
         'AbContext':'$init'(This, PropertiesHashMap, PageContext),
         init_fields(This),
-        put({This, storeFront}, StoreFront),
-        put({This, searchParams}, SearchParams),
-        put({This, xslFile}, XslFile),
-        put({This, pageName}, get({This, pageName})),
-        put({This, contentType}, ContentType).
+        erlang:put({This, storeFront}, StoreFront),
+        erlang:put({This, searchParams}, SearchParams),
+        erlang:put({This, xslFile}, XslFile),
+        erlang:put({This, pageName}, erlang:get({This, pageName})),
+        erlang:put({This, contentType}, ContentType).
 
 setStoreFront(This, StoreFront) ->
-        put({This, storeFront}, StoreFront).
+        erlang:put({This, storeFront}, StoreFront).
 
 setParams(This, SearchParams) ->
-        put({This, searchParams}, SearchParams).
+        erlang:put({This, searchParams}, SearchParams).
 
 setXslFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, xslFile}, Value);
+        erlang:put({This, xslFile}, Value);
 setXslFile(This, Argument1) ->
     'AbContext':setXslFile(This, Argument1).
 
 setFileBaseName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, pageName}, Value);
+        erlang:put({This, pageName}, Value);
 setFileBaseName(This, Argument1) ->
     'AbContext':setFileBaseName(This, Argument1).
 
 setContentType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, contentType}, Value);
+        erlang:put({This, contentType}, Value);
 setContentType(This, Argument1) ->
     'AbContext':setContentType(This, Argument1).
 
 getStoreFront(This) ->
-        get({This, storeFront}).
+        erlang:get({This, storeFront}).
 
 getParams(This) ->
-        get({This, searchParams}).
+        erlang:get({This, searchParams}).
 
 getXslFile(This) ->
-        get({This, xslFile}).
+        erlang:get({This, xslFile}).
 
 getFileBaseName(This) ->
-        get({This, pageName}).
+        erlang:get({This, pageName}).
 
 getContentType(This) ->
-        get({This, contentType}).
+        erlang:get({This, contentType}).
 
 % throws Exception
 getFileBaseNameNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'FILENAME')), (get({This, '$class'})):getFileBaseName(This)).
+        'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('SearchData', 'FILENAME')), (erlang:get({This, '$class'})):getFileBaseName(This)).
 

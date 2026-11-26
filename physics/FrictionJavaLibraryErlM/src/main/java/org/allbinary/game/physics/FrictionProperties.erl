@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,5 +36,5 @@ new() ->
         ok.
 
 friction(This, VelocityProperties, Nominator) when is_integer(Nominator) ->
-        (fun(Target_N65717) -> (get({Target_N65717, '$class'})):reduce(Target_N65717, VelocityProperties, Nominator, 'FrictionData':getFrictionDenominator()) end)(get(allbinary_java:static_key('DragVelocityBehavior', instance))).
+        (fun(Target_N65717) -> (erlang:get({Target_N65717, '$class'})):reduce(Target_N65717, VelocityProperties, Nominator, 'FrictionData':getFrictionDenominator()) end)(erlang:get(allbinary_java:static_key('DragVelocityBehavior', instance))).
 

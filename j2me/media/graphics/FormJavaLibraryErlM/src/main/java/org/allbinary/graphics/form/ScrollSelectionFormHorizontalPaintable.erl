@@ -31,18 +31,18 @@ init_fields(This) ->
 new(ScrollSelectionForm) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ScrollSelectionForm),
     This.
 
 '$init'(This, ScrollSelectionForm) ->
     'ItemIndexPaintable':'$init'(This),
     init_fields(This),
-        put({This, scrollSelectionForm}, ScrollSelectionForm).
+        erlang:put({This, scrollSelectionForm}, ScrollSelectionForm).
 
 % throws Exception
 paint(This, Graphics, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        (get({get({This, scrollSelectionForm}), '$class'})):paintItemHorizontal(get({This, scrollSelectionForm}), Graphics, Index, Item, Dx, Dy);
+        (fun(Target_N65776) -> (erlang:get({Target_N65776, '$class'})):paintItemHorizontal(Target_N65776, Graphics, Index, Item, Dx, Dy) end)(erlang:get({This, scrollSelectionForm}));
 paint(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'ItemIndexPaintable':paint(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

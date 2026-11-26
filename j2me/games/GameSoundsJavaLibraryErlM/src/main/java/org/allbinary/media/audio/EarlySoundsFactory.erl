@@ -22,7 +22,7 @@
     apply('BaseSoundsFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'EarlySoundsFactory':new()),
+    erlang:put({?MODULE, instance}, 'EarlySoundsFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,12 +42,12 @@ new() ->
 
 % throws Exception
 getSoundInterfaceArray(This) ->
-        SoundInterfaceArray = array:new(2, {default, undefined}),
-        put({local, index}, 0),
-        array:set(allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1)), 'SelectSound':getInstance(), SoundInterfaceArray),
-        array:set(allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1)), 'ErrorSound':getInstance(), SoundInterfaceArray),
-        SoundInterfaceArray.
+        erlang:put({local, ?MODULE, 'N65641', soundInterfaceArray}, array:new(2, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65641', index}, 0),
+        erlang:put({local, ?MODULE, 'N65641', soundInterfaceArray}, array:set(allbinary_java:first(erlang:get({local, ?MODULE, 'N65641', index}), erlang:put({local, ?MODULE, 'N65641', index}, erlang:get({local, ?MODULE, 'N65641', index}) + 1)), 'SelectSound':getInstance(), erlang:get({local, ?MODULE, 'N65641', soundInterfaceArray}))),
+        erlang:put({local, ?MODULE, 'N65641', soundInterfaceArray}, array:set(allbinary_java:first(erlang:get({local, ?MODULE, 'N65641', index}), erlang:put({local, ?MODULE, 'N65641', index}, erlang:get({local, ?MODULE, 'N65641', index}) + 1)), 'ErrorSound':getInstance(), erlang:get({local, ?MODULE, 'N65641', soundInterfaceArray}))),
+        erlang:get({local, ?MODULE, 'N65641', soundInterfaceArray}).
 
 getInstance() ->
-        get(allbinary_java:static_key('EarlySoundsFactory', instance)).
+        erlang:get(allbinary_java:static_key('EarlySoundsFactory', instance)).
 

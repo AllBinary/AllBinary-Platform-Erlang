@@ -27,20 +27,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BufferedWriterUtil':new()),
+    erlang:put({?MODULE, instance}, 'BufferedWriterUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, commonLabels}, 'CommonLabels':getInstance()),
-    put({This, 'REMOVING_OLD'}, "Remove old for overwriting: "),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, commonLabels}, 'CommonLabels':getInstance()),
+    erlang:put({This, 'REMOVING_OLD'}, "Remove old for overwriting: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,57 +49,57 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BufferedWriterUtil', instance)).
+        erlang:get(allbinary_java:static_key('BufferedWriterUtil', instance)).
 
 % throws Exception
 overwrite(This, Path, Data) when (is_list(Path) orelse Path =:= undefined), (is_list(Data) orelse Data =:= undefined) ->
         AbFile = 'AbFile':createAbFile(Path),
-        case (get({AbFile, '$class'})):exists(AbFile) of
+        case (erlang:get({AbFile, '$class'})):exists(AbFile) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'REMOVING_OLD'}), Path]), This, get({get({This, commonStrings}), 'CREATE'})),
-            (get({AbFile, '$class'})):delete(AbFile);
+            (fun(Target_N66790) -> (erlang:get({Target_N66790, '$class'})):putF(Target_N66790, allbinary_java:string_concat([erlang:get({This, 'REMOVING_OLD'}), Path]), This, erlang:get({erlang:get({This, commonStrings}), 'CREATE'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({AbFile, '$class'})):delete(AbFile);
             false ->
-            Name = (fun(Target_N66250) -> (get({Target_N66250, '$class'})):removeNameFromPath(Target_N66250, Path) end)('AbPathData':getInstance()),
+            Name = (fun(Target_N66250) -> (erlang:get({Target_N66250, '$class'})):removeNameFromPath(Target_N66250, Path) end)('AbPathData':getInstance()),
             AbFileDirectory = 'AbFile':createAbFile(Name),
-            case (get({AbFileDirectory, '$class'})):exists(AbFileDirectory) of
+            case (erlang:get({AbFileDirectory, '$class'})):exists(AbFileDirectory) of
                 true ->
                 ok;
                 false ->
                 StringBuilder = 'StringMaker':new(),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66459) -> (get({Target_N66459, '$class'})):toString(Target_N66459) end)((fun(Target_N66466) -> (get({Target_N66466, '$class'})):append(Target_N66466, Name) end)((fun(Target_N66473) -> (get({Target_N66473, '$class'})):append(Target_N66473, get({get({This, commonLabels}), 'COLON_SEP'})) end)((get({StringBuilder, '$class'})):append(StringBuilder, get({get({This, commonStrings}), 'CREATE'}))))), This, get({get({This, commonStrings}), 'CREATE'})),
-                Result = (get({AbFileDirectory, '$class'})):mkdirs(AbFileDirectory),
-                (get({StringBuilder, '$class'})):delete(StringBuilder, 0, (get({StringBuilder, '$class'})):length(StringBuilder)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66684) -> (get({Target_N66684, '$class'})):toString(Target_N66684) end)((fun(Target_N66691) -> (get({Target_N66691, '$class'})):appendboolean(Target_N66691, Result) end)((get({StringBuilder, '$class'})):append(StringBuilder, get({get({This, commonLabels}), 'RESULT_'})))), This, get({get({This, commonStrings}), 'CREATE'}))
+                (fun(Target_N66439) -> (erlang:get({Target_N66439, '$class'})):putF(Target_N66439, (fun(Target_N66459) -> (erlang:get({Target_N66459, '$class'})):toString(Target_N66459) end)((fun(Target_N66466) -> (erlang:get({Target_N66466, '$class'})):append(Target_N66466, Name) end)((fun(Target_N66473) -> (erlang:get({Target_N66473, '$class'})):append(Target_N66473, erlang:get({erlang:get({This, commonLabels}), 'COLON_SEP'})) end)((erlang:get({StringBuilder, '$class'})):append(StringBuilder, erlang:get({erlang:get({This, commonStrings}), 'CREATE'}))))), This, erlang:get({erlang:get({This, commonStrings}), 'CREATE'})) end)(erlang:get({This, logUtil})),
+                Result = (erlang:get({AbFileDirectory, '$class'})):mkdirs(AbFileDirectory),
+                (erlang:get({StringBuilder, '$class'})):delete(StringBuilder, 0, (erlang:get({StringBuilder, '$class'})):length(StringBuilder)),
+                (fun(Target_N66664) -> (erlang:get({Target_N66664, '$class'})):putF(Target_N66664, (fun(Target_N66684) -> (erlang:get({Target_N66684, '$class'})):toString(Target_N66684) end)((fun(Target_N66691) -> (erlang:get({Target_N66691, '$class'})):appendboolean(Target_N66691, Result) end)((erlang:get({StringBuilder, '$class'})):append(StringBuilder, erlang:get({erlang:get({This, commonLabels}), 'RESULT_'})))), This, erlang:get({erlang:get({This, commonStrings}), 'CREATE'})) end)(erlang:get({This, logUtil}))
             end
         end,
-        (get({This, '$class'})):write(This, AbFile, Data);
+        (erlang:get({This, '$class'})):write(This, AbFile, Data);
 % throws Exception
 overwrite(This, AbFile, Data) when (is_list(Data) orelse Data =:= undefined) ->
-        case (get({AbFile, '$class'})):exists(AbFile) of
+        case (erlang:get({AbFile, '$class'})):exists(AbFile) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'REMOVING_OLD'}), (get({AbFile, '$class'})):getPath(AbFile)]), This, get({get({This, commonStrings}), 'CREATE'})),
-            (get({AbFile, '$class'})):delete(AbFile);
+            (fun(Target_N67593) -> (erlang:get({Target_N67593, '$class'})):putF(Target_N67593, allbinary_java:string_concat([erlang:get({This, 'REMOVING_OLD'}), (erlang:get({AbFile, '$class'})):getPath(AbFile)]), This, erlang:get({erlang:get({This, commonStrings}), 'CREATE'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({AbFile, '$class'})):delete(AbFile);
             false ->
-            Name = (fun(Target_N67045) -> (get({Target_N67045, '$class'})):removeNameFromPath(Target_N67045, (get({AbFile, '$class'})):getAbsolutePath(AbFile)) end)('AbPathData':getInstance()),
+            Name = (fun(Target_N67045) -> (erlang:get({Target_N67045, '$class'})):removeNameFromPath(Target_N67045, (erlang:get({AbFile, '$class'})):getAbsolutePath(AbFile)) end)('AbPathData':getInstance()),
             AbFileDirectory = 'AbFile':createAbFile(Name),
-            case (get({AbFileDirectory, '$class'})):exists(AbFileDirectory) of
+            case (erlang:get({AbFileDirectory, '$class'})):exists(AbFileDirectory) of
                 true ->
                 ok;
                 false ->
                 StringBuilder = 'StringMaker':new(),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67262) -> (get({Target_N67262, '$class'})):toString(Target_N67262) end)((fun(Target_N67269) -> (get({Target_N67269, '$class'})):append(Target_N67269, Name) end)((fun(Target_N67276) -> (get({Target_N67276, '$class'})):append(Target_N67276, get({get({This, commonLabels}), 'COLON_SEP'})) end)((get({StringBuilder, '$class'})):append(StringBuilder, get({get({This, commonStrings}), 'CREATE'}))))), This, get({get({This, commonStrings}), 'CREATE'})),
-                Result = (get({AbFileDirectory, '$class'})):mkdirs(AbFileDirectory),
-                (get({StringBuilder, '$class'})):delete(StringBuilder, 0, (get({StringBuilder, '$class'})):length(StringBuilder)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67487) -> (get({Target_N67487, '$class'})):toString(Target_N67487) end)((fun(Target_N67494) -> (get({Target_N67494, '$class'})):appendboolean(Target_N67494, Result) end)((get({StringBuilder, '$class'})):append(StringBuilder, get({get({This, commonLabels}), 'RESULT_'})))), This, get({get({This, commonStrings}), 'CREATE'}))
+                (fun(Target_N67242) -> (erlang:get({Target_N67242, '$class'})):putF(Target_N67242, (fun(Target_N67262) -> (erlang:get({Target_N67262, '$class'})):toString(Target_N67262) end)((fun(Target_N67269) -> (erlang:get({Target_N67269, '$class'})):append(Target_N67269, Name) end)((fun(Target_N67276) -> (erlang:get({Target_N67276, '$class'})):append(Target_N67276, erlang:get({erlang:get({This, commonLabels}), 'COLON_SEP'})) end)((erlang:get({StringBuilder, '$class'})):append(StringBuilder, erlang:get({erlang:get({This, commonStrings}), 'CREATE'}))))), This, erlang:get({erlang:get({This, commonStrings}), 'CREATE'})) end)(erlang:get({This, logUtil})),
+                Result = (erlang:get({AbFileDirectory, '$class'})):mkdirs(AbFileDirectory),
+                (erlang:get({StringBuilder, '$class'})):delete(StringBuilder, 0, (erlang:get({StringBuilder, '$class'})):length(StringBuilder)),
+                (fun(Target_N67467) -> (erlang:get({Target_N67467, '$class'})):putF(Target_N67467, (fun(Target_N67487) -> (erlang:get({Target_N67487, '$class'})):toString(Target_N67487) end)((fun(Target_N67494) -> (erlang:get({Target_N67494, '$class'})):appendboolean(Target_N67494, Result) end)((erlang:get({StringBuilder, '$class'})):append(StringBuilder, erlang:get({erlang:get({This, commonLabels}), 'RESULT_'})))), This, erlang:get({erlang:get({This, commonStrings}), 'CREATE'})) end)(erlang:get({This, logUtil}))
             end
         end,
-        (get({This, '$class'})):write(This, AbFile, Data).
+        (erlang:get({This, '$class'})):write(This, AbFile, Data).
 
 
 % throws Exception
 write(This, AbFile, Data) when (is_list(Data) orelse Data =:= undefined) ->
         FileOut = 'BufferedWriter':new('FileWriter':new('AbFileNativeUtil':get(AbFile))),
-        (get({FileOut, '$class'})):write(FileOut, Data, 0, string:length(Data)),
-        (get({FileOut, '$class'})):newLine(FileOut),
-        (get({FileOut, '$class'})):flush(FileOut).
+        (erlang:get({FileOut, '$class'})):write(FileOut, Data, 0, string:length(Data)),
+        (erlang:get({FileOut, '$class'})):newLine(FileOut),
+        (erlang:get({FileOut, '$class'})):flush(FileOut).
 

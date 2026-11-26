@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,10 +39,10 @@ viewParams(Params) when (is_tuple(Params) orelse Params =:= undefined) ->
             true ->
             StringBuffer = 'StringMaker':new(),
             lists:foreach(fun(Index) ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, " "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65770) -> (get({Target_N65770, '$class'})):getName(Target_N65770) end)(array:get(Index, Params)))
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " "),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65770) -> (erlang:get({Target_N65770, '$class'})):getName(Target_N65770) end)(array:get(Index, Params)))
             end, lists:seq(0, array:size(Params) - 1)),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
             false ->
             throw({'$return', "Params Null"})
         end

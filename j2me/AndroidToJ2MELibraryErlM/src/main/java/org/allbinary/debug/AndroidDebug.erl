@@ -21,15 +21,15 @@
 -allbinary_implements(['DebugInterface']).
 
 init_fields(This) ->
-    put({This, startTime}, 'Long':'MAX_VALUE'()),
-    put({This, running}, false),
-    put({This, bufferSize}, ((32 * 1024) * 1024)),
+    erlang:put({This, startTime}, 'Long':'MAX_VALUE'()),
+    erlang:put({This, running}, false),
+    erlang:put({This, bufferSize}, ((32 * 1024) * 1024)),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,27 +38,27 @@ new() ->
 
 
 start(This) ->
-        (get({This, '$class'})):setStartTime(This, erlang:system_time(millisecond)),
-        'Debug':startMethodTracing("trace", get({This, bufferSize})),
-        (get({This, '$class'})):setRunning(This, true).
+        (erlang:get({This, '$class'})):setStartTime(This, erlang:system_time(millisecond)),
+        'Debug':startMethodTracing("trace", erlang:get({This, bufferSize})),
+        (erlang:get({This, '$class'})):setRunning(This, true).
 
 stop(This) ->
-        put({This, startTime}, 'Long':'MAX_VALUE'()),
+        erlang:put({This, startTime}, 'Long':'MAX_VALUE'()),
         'Debug':stopMethodTracing(),
-        (get({This, '$class'})):setRunning(This, false).
+        (erlang:get({This, '$class'})):setRunning(This, false).
 
 getMaxTime(This) ->
         120000.
 
 setStartTime(This, StartTime) when is_integer(StartTime) ->
-        put({This, startTime}, StartTime).
+        erlang:put({This, startTime}, StartTime).
 
 getStartTime(This) ->
-        get({This, startTime}).
+        erlang:get({This, startTime}).
 
 setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+        erlang:put({This, running}, Running).
 
 isRunning(This) ->
-        get({This, running}).
+        erlang:get({This, running}).
 

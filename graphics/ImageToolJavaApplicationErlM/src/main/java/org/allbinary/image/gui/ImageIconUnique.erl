@@ -31,20 +31,20 @@ init_fields(This) ->
 new(BufferedImage, Index) when is_integer(Index) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage, Index),
     This.
 
 '$init'(This, BufferedImage, Index) when is_integer(Index) ->
         'ImageIcon':'$init'(This, BufferedImage),
         init_fields(This),
-        (get({This, '$class'})):setId(This, Index).
+        (erlang:get({This, '$class'})):setId(This, Index).
 
 getId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 
 setId(This, Id) when is_integer(Id) ->
-        put({This, id}, Id);
+        erlang:put({This, id}, Id);
 setId(This, Argument1) ->
     'ImageIcon':setId(This, Argument1).
 

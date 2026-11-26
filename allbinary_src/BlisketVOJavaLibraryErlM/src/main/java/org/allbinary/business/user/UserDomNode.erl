@@ -35,22 +35,22 @@ init_fields(This) ->
 new(DataMappingInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, DataMappingInterface),
     This.
 
 '$init'(This, DataMappingInterface) ->
     init_fields(This),
-        put({This, dataMappingInterface}, DataMappingInterface).
+        erlang:put({This, dataMappingInterface}, DataMappingInterface).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        HashMap = (get({get({This, dataMappingInterface}), '$class'})):toHashMap(get({This, dataMappingInterface})),
-        (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}), EMPTY_STRING),
-        (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'ENCRYPTION'}), EMPTY_STRING),
-        (get({HashMap, '$class'})):put(HashMap, get(allbinary_java:static_key('UserData', 'PASSWORD')), EMPTY_STRING),
-        'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('UserData', 'NAME')), HashMap).
+        EMPTY_STRING = erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
+        HashMap = (fun(Target_N66001) -> (erlang:get({Target_N66001, '$class'})):toHashMap(Target_N66001) end)(erlang:get({This, dataMappingInterface})),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}), EMPTY_STRING),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({'EntryData':getInstance(), 'ENCRYPTION'}), EMPTY_STRING),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('UserData', 'PASSWORD')), EMPTY_STRING),
+        'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('UserData', 'NAME')), HashMap).
 
 % throws Exception
 toXmlDoc(This) ->

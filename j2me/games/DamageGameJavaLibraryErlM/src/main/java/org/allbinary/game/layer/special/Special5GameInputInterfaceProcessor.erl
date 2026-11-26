@@ -30,7 +30,7 @@ init_fields(This) ->
 new(CollidableDestroyableDamageableLayer) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CollidableDestroyableDamageableLayer),
     This.
 
@@ -40,5 +40,5 @@ new(CollidableDestroyableDamageableLayer) ->
 
 % throws Exception
 processEvent(This, AllbinaryLayerManager, GameKeyEvent) ->
-        (get({get({This, specialGameInputInterface}), '$class'})):special5(get({This, specialGameInputInterface}), AllbinaryLayerManager, GameKeyEvent).
+        (fun(Target_N65728) -> (erlang:get({Target_N65728, '$class'})):special5(Target_N65728, AllbinaryLayerManager, GameKeyEvent) end)(erlang:get({This, specialGameInputInterface})).
 

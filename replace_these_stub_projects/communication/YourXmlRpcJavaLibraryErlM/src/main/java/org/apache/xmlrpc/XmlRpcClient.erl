@@ -22,25 +22,25 @@ init_fields(This) ->
 new(Url) when (is_list(Url) orelse Url =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Url),
     This.
 
 '$init'(This, Url) when (is_list(Url) orelse Url =:= undefined) ->
     init_fields(This),
-        put({This, url}, 'URL':new(Url)).
+        erlang:put({This, url}, 'URL':new(Url)).
 
 getURL(This) ->
-        get({This, url}).
+        erlang:get({This, url}).
 
 setBasicAuthentication(This, User, Password) when (is_list(User) orelse User =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
         ok.
 
 % throws XmlRpcException, IOException
 execute(This, Method, Params) when (is_list(Method) orelse Method =:= undefined) ->
-        get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
+        erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 
 % throws XmlRpcException, IOException
 executeWithCrypt(This, Method, Params, CryptInterface) when (is_list(Method) orelse Method =:= undefined) ->
-        get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
+        erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 

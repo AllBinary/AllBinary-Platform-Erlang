@@ -29,22 +29,22 @@
     apply('KeyPressesAI', Function, Arguments).
 
 init_fields(This) ->
-    put({This, toggleTimeHelper}, 'TimeDelayHelper':new(600)),
-    put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
+    erlang:put({This, toggleTimeHelper}, 'TimeDelayHelper':new(600)),
+    erlang:put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
     ok.
 
 
 new(Hashtable, OwnerLayerInterface, GameInput) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, Hashtable, OwnerLayerInterface, GameInput) ->
         'KeyPressesAI':'$init'(This, Hashtable, OwnerLayerInterface, GameInput),
         init_fields(This),
-        (get({This, '$class'})):update(This).
+        (erlang:get({This, '$class'})):update(This).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
@@ -52,25 +52,25 @@ processAI(This, AllBinaryLayerManager) ->
 
 % throws Exception
 update(This) ->
-        GameInput = (get({This, '$class'})):getGameInput(This),
-        Keys = get({This, keys}),
+        GameInput = (erlang:get({This, '$class'})):getGameInput(This),
+        Keys = erlang:get({This, keys}),
         Size = array:size(Keys),
-        case (get({This, '$class'})):isOn(This) of
+        case (erlang:get({This, '$class'})):isOn(This) of
             true ->
             lists:foreach(fun(Index) ->
-                put({local, key}, (fun(Target_N66527) -> (get({Target_N66527, '$class'})):intValue(Target_N66527) end)(array:get(Index, Keys))),
-                case (get({local, key}) =/= (-1)) of
+                erlang:put({local, ?MODULE, 'N66126', key}, (fun(Target_N66527) -> (erlang:get({Target_N66527, '$class'})):intValue(Target_N66527) end)(array:get(Index, Keys))),
+                case (erlang:get({local, ?MODULE, 'N66126', key}) =/= (-1)) of
                     true ->
-                    (get({GameInput, '$class'})):add(GameInput, (get({get({This, gameKeyEventFactory}), '$class'})):getInstanceForKey(get({This, gameKeyEventFactory}), This, get({local, key})));
+                    (erlang:get({GameInput, '$class'})):add(GameInput, (fun(Target_N66617) -> (erlang:get({Target_N66617, '$class'})):getInstanceForKey(Target_N66617, This, erlang:get({local, ?MODULE, 'N66126', key})) end)(erlang:get({This, gameKeyEventFactory})));
                     false -> ok
                 end
             end, lists:seq(0, Size - 1));
             false ->
             lists:foreach(fun(Index) ->
-                put({local, key}, (fun(Target_N66306) -> (get({Target_N66306, '$class'})):intValue(Target_N66306) end)(array:get(Index, Keys))),
-                case (get({local, key}) =/= (-1)) of
+                erlang:put({local, ?MODULE, 'N66126', key}, (fun(Target_N66306) -> (erlang:get({Target_N66306, '$class'})):intValue(Target_N66306) end)(array:get(Index, Keys))),
+                case (erlang:get({local, ?MODULE, 'N66126', key}) =/= (-1)) of
                     true ->
-                    (get({GameInput, '$class'})):addForRemoval(GameInput, (get({get({This, gameKeyEventFactory}), '$class'})):getInstanceForKey(get({This, gameKeyEventFactory}), This, get({local, key})));
+                    (erlang:get({GameInput, '$class'})):addForRemoval(GameInput, (fun(Target_N66396) -> (erlang:get({Target_N66396, '$class'})):getInstanceForKey(Target_N66396, This, erlang:get({local, ?MODULE, 'N66126', key})) end)(erlang:get({This, gameKeyEventFactory})));
                     false -> ok
                 end
             end, lists:seq(0, Size - 1))
@@ -78,28 +78,28 @@ update(This) ->
 
 % throws Exception
 toggle(This) ->
-        case (get({get({This, toggleTimeHelper}), '$class'})):isTime(get({This, toggleTimeHelper}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
+        case (fun(Target_N66764) -> (erlang:get({Target_N66764, '$class'})):isTime(Target_N66764, erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime})) end)(erlang:get({This, toggleTimeHelper})) of
             true ->
             'KeyPressesAI':toggle(This),
-            (get({This, '$class'})):update(This);
+            (erlang:get({This, '$class'})):update(This);
             false -> ok
         end.
 
 % throws Exception
 disable(This) ->
-        case (get({get({This, toggleTimeHelper}), '$class'})):isTime(get({This, toggleTimeHelper}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
+        case (fun(Target_N66893) -> (erlang:get({Target_N66893, '$class'})):isTime(Target_N66893, erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime})) end)(erlang:get({This, toggleTimeHelper})) of
             true ->
             'KeyPressesAI':disable(This),
-            (get({This, '$class'})):update(This);
+            (erlang:get({This, '$class'})):update(This);
             false -> ok
         end.
 
 % throws Exception
 enable(This) ->
-        case (get({get({This, toggleTimeHelper}), '$class'})):isTime(get({This, toggleTimeHelper}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
+        case (fun(Target_N67022) -> (erlang:get({Target_N67022, '$class'})):isTime(Target_N67022, erlang:get({erlang:get({This, gameTickTimeDelayHelper}), startTime})) end)(erlang:get({This, toggleTimeHelper})) of
             true ->
             'KeyPressesAI':enable(This),
-            (get({This, '$class'})):update(This);
+            (erlang:get({This, '$class'})):update(This);
             false -> ok
         end.
 

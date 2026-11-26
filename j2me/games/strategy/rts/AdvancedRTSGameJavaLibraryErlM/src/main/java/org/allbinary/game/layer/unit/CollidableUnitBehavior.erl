@@ -40,15 +40,15 @@
     apply('CollidableRTSBehavior', Function, Arguments).
 
 init_fields(This) ->
-    put({This, layerPartialCellPositionsUtil}, 'LayerPartialCellPositionsUtil':getInstance()),
-    put({This, simpleSteeringVisitor}, 'SimpleSteeringVisitor':new()),
+    erlang:put({This, layerPartialCellPositionsUtil}, 'LayerPartialCellPositionsUtil':getInstance()),
+    erlang:put({This, simpleSteeringVisitor}, 'SimpleSteeringVisitor':new()),
     ok.
 
 
 new(Collidable) when is_boolean(Collidable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),
     This.
 
@@ -58,11 +58,11 @@ new(Collidable) when is_boolean(Collidable) ->
 
 % throws Exception
 collideNone(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        (get({This, '$class'})):chase(This, OwnerLayer, CollidableInterfaceCompositeInterface),
+        (erlang:get({This, '$class'})):chase(This, OwnerLayer, CollidableInterfaceCompositeInterface),
         RtsLayer = CollidableInterfaceCompositeInterface,
-        case ((get({RtsLayer, '$class'})):getType(RtsLayer) =:= 'UnitLayer':getStaticType()) of
+        case ((erlang:get({RtsLayer, '$class'})):getType(RtsLayer) =:= 'UnitLayer':getStaticType()) of
             true ->
-            (get({This, '$class'})):collideUnit(This, OwnerLayer, RtsLayer);
+            (erlang:get({This, '$class'})):collideUnit(This, OwnerLayer, RtsLayer);
             false -> ok
         end.
 
@@ -71,16 +71,16 @@ steer(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
         try
         OwnerUnitLayer = OwnerLayer,
         UnitLayer = CollidableInterfaceCompositeInterface,
-        AngleInfo2 = (fun(Target_N67432) -> (get({Target_N67432, '$class'})):getAngleInfoP(Target_N67432) end)((get({UnitLayer, '$class'})):getRotationAnimationInterface(UnitLayer)),
-        AngleInfo = (fun(Target_N67490) -> (get({Target_N67490, '$class'})):getAngleInfoP(Target_N67490) end)((get({OwnerUnitLayer, '$class'})):getRotationAnimationInterface(OwnerUnitLayer)),
-        Angle = ((get({AngleInfo, '$class'})):getAngle(AngleInfo) - (get({AngleInfo2, '$class'})):getAngle(AngleInfo2)),
+        AngleInfo2 = (fun(Target_N67432) -> (erlang:get({Target_N67432, '$class'})):getAngleInfoP(Target_N67432) end)((erlang:get({UnitLayer, '$class'})):getRotationAnimationInterface(UnitLayer)),
+        AngleInfo = (fun(Target_N67490) -> (erlang:get({Target_N67490, '$class'})):getAngleInfoP(Target_N67490) end)((erlang:get({OwnerUnitLayer, '$class'})):getRotationAnimationInterface(OwnerUnitLayer)),
+        Angle = ((erlang:get({AngleInfo, '$class'})):getAngle(AngleInfo) - (erlang:get({AngleInfo2, '$class'})):getAngle(AngleInfo2)),
         case ((Angle < 90) orelse (Angle > 270)) of
             true ->
             throw({'$return', true});
             false ->
             case ((Angle >= 90) orelse (Angle =< 270)) of
             true ->
-            (fun(Target_N67693) -> (get({Target_N67693, '$class'})):add(Target_N67693, (fun(Target_N67718) -> (get({Target_N67718, '$class'})):getInstanceForKey(Target_N67718, OwnerUnitLayer, get(allbinary_java:static_key('Canvas', 'RIGHT'))) end)('GameKeyEventFactory':getInstance())) end)((get({OwnerUnitLayer, '$class'})):getGameKeyEventList(OwnerUnitLayer)),
+            (fun(Target_N67693) -> (erlang:get({Target_N67693, '$class'})):add(Target_N67693, (fun(Target_N67718) -> (erlang:get({Target_N67718, '$class'})):getInstanceForKey(Target_N67718, OwnerUnitLayer, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))) end)('GameKeyEventFactory':getInstance())) end)((erlang:get({OwnerUnitLayer, '$class'})):getGameKeyEventList(OwnerUnitLayer)),
             throw({'$return', false});
             false -> ok
         end
@@ -91,18 +91,18 @@ steer(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
 % throws Exception
 chase(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
         RtsLayer = CollidableInterfaceCompositeInterface,
-        case ((get({RtsLayer, '$class'})):getType(RtsLayer) =:= 'UnitLayer':getStaticType()) of
+        case ((erlang:get({RtsLayer, '$class'})):getType(RtsLayer) =:= 'UnitLayer':getStaticType()) of
             true ->
-            case (not (fun(Target_N68024) -> (get({Target_N68024, '$class'})):contains(Target_N68024, CollidableInterfaceCompositeInterface) end)((get({get({This, simpleSteeringVisitor}), '$class'})):getList(get({This, simpleSteeringVisitor})))) of
+            case (not (fun(Target_N68024) -> (erlang:get({Target_N68024, '$class'})):contains(Target_N68024, CollidableInterfaceCompositeInterface) end)((fun(Target_N68031) -> (erlang:get({Target_N68031, '$class'})):getList(Target_N68031) end)(erlang:get({This, simpleSteeringVisitor})))) of
                 true ->
-                (fun(Target_N68071) -> (get({Target_N68071, '$class'})):add(Target_N68071, CollidableInterfaceCompositeInterface) end)((get({get({This, simpleSteeringVisitor}), '$class'})):getList(get({This, simpleSteeringVisitor})));
+                (fun(Target_N68071) -> (erlang:get({Target_N68071, '$class'})):add(Target_N68071, CollidableInterfaceCompositeInterface) end)((fun(Target_N68078) -> (erlang:get({Target_N68078, '$class'})):getList(Target_N68078) end)(erlang:get({This, simpleSteeringVisitor})));
                 false -> ok
             end,
             OwnerUnitLayer = OwnerLayer,
-            List = (fun(Target_N68185) -> (get({Target_N68185, '$class'})):getSteeringVisitorList(Target_N68185) end)((get({OwnerUnitLayer, '$class'})):getUnitWaypointBehavior(OwnerUnitLayer)),
-            case (not (get({List, '$class'})):contains(List, get({This, simpleSteeringVisitor}))) of
+            List = (fun(Target_N68185) -> (erlang:get({Target_N68185, '$class'})):getSteeringVisitorList(Target_N68185) end)((erlang:get({OwnerUnitLayer, '$class'})):getUnitWaypointBehavior(OwnerUnitLayer)),
+            case (not (erlang:get({List, '$class'})):contains(List, erlang:get({This, simpleSteeringVisitor}))) of
                 true ->
-                (get({List, '$class'})):add(List, get({This, simpleSteeringVisitor}));
+                (erlang:get({List, '$class'})):add(List, erlang:get({This, simpleSteeringVisitor}));
                 false -> ok
             end;
             false -> ok
@@ -112,58 +112,58 @@ chase(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
 collideUnit(This, OwnerLayer, UnitLayer) ->
         OwnerUnitLayer = OwnerLayer,
         PartialPositionList = 'UnitLayer':getPartialpositionlist(),
-        GeographicMapCompositeInterface = get({OwnerUnitLayer, allBinaryGameLayerManagerP}),
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
+        GeographicMapCompositeInterface = erlang:get({OwnerUnitLayer, allBinaryGameLayerManagerP}),
+        GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
         BasicGeographicMap = GeographicMapInterface,
         DropCellPositionHistory = 'DropCellPositionHistory':getInstance(),
         TiledLayerUtil = 'TiledLayerUtil':getInstance(),
-        TiledLayer = (get({BasicGeographicMap, '$class'})):getAllBinaryTiledLayer(BasicGeographicMap),
-        case (((get({OwnerLayer, '$class'})):getXP(OwnerLayer) < (get({UnitLayer, '$class'})):getXP(UnitLayer)) andalso ((get({OwnerLayer, '$class'})):getX2(OwnerLayer) > (get({UnitLayer, '$class'})):getXP(UnitLayer))) of
+        TiledLayer = (erlang:get({BasicGeographicMap, '$class'})):getAllBinaryTiledLayer(BasicGeographicMap),
+        case (((erlang:get({OwnerLayer, '$class'})):getXP(OwnerLayer) < (erlang:get({UnitLayer, '$class'})):getXP(UnitLayer)) andalso ((erlang:get({OwnerLayer, '$class'})):getX2(OwnerLayer) > (erlang:get({UnitLayer, '$class'})):getXP(UnitLayer))) of
             true ->
-            put({local, diff}, ((get({OwnerLayer, '$class'})):getWidth(OwnerLayer) + 1)),
-            (get({get({This, layerPartialCellPositionsUtil}), '$class'})):getAllDXY(get({This, layerPartialCellPositionsUtil}), BasicGeographicMap, OwnerLayer, (-get({local, diff})), 0, PartialPositionList),
-            case (not (get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
+            erlang:put({local, ?MODULE, 'N68391', diff}, ((erlang:get({OwnerLayer, '$class'})):getWidth(OwnerLayer) + 1)),
+            (fun(Target_N68964) -> (erlang:get({Target_N68964, '$class'})):getAllDXY(Target_N68964, BasicGeographicMap, OwnerLayer, (-erlang:get({local, ?MODULE, 'N68391', diff})), 0, PartialPositionList) end)(erlang:get({This, layerPartialCellPositionsUtil})),
+            case (not (erlang:get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
                 true ->
-                put({local, x}, ((get({UnitLayer, '$class'})):getXP(UnitLayer) - get({local, diff}))),
-                put({local, y}, (get({OwnerLayer, '$class'})):getYP(OwnerLayer)),
-                put({local, x}, (get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, get({local, x}), (get({OwnerLayer, '$class'})):getWidth(OwnerLayer))),
-                put({local, y}, (get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, get({local, y}), (get({OwnerLayer, '$class'})):getHeight(OwnerLayer))),
-                (get({OwnerLayer, '$class'})):setPosition(OwnerLayer, get({local, x}), get({local, y}), (get({OwnerLayer, '$class'})):getZP(OwnerLayer));
+                erlang:put({local, ?MODULE, 'N68391', x}, ((erlang:get({UnitLayer, '$class'})):getXP(UnitLayer) - erlang:get({local, ?MODULE, 'N68391', diff}))),
+                erlang:put({local, ?MODULE, 'N68391', y}, (erlang:get({OwnerLayer, '$class'})):getYP(OwnerLayer)),
+                erlang:put({local, ?MODULE, 'N68391', x}, (erlang:get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, erlang:get({local, ?MODULE, 'N68391', x}), (erlang:get({OwnerLayer, '$class'})):getWidth(OwnerLayer))),
+                erlang:put({local, ?MODULE, 'N68391', y}, (erlang:get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, erlang:get({local, ?MODULE, 'N68391', y}), (erlang:get({OwnerLayer, '$class'})):getHeight(OwnerLayer))),
+                (erlang:get({OwnerLayer, '$class'})):setPosition(OwnerLayer, erlang:get({local, ?MODULE, 'N68391', x}), erlang:get({local, ?MODULE, 'N68391', y}), (erlang:get({OwnerLayer, '$class'})):getZP(OwnerLayer));
                 false -> ok
             end,
-            (get({get({This, layerPartialCellPositionsUtil}), '$class'})):getAllDXY(get({This, layerPartialCellPositionsUtil}), BasicGeographicMap, UnitLayer, get({local, diff}), 0, PartialPositionList),
-            case (not (get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
+            (fun(Target_N69356) -> (erlang:get({Target_N69356, '$class'})):getAllDXY(Target_N69356, BasicGeographicMap, UnitLayer, erlang:get({local, ?MODULE, 'N68391', diff}), 0, PartialPositionList) end)(erlang:get({This, layerPartialCellPositionsUtil})),
+            case (not (erlang:get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
                 true ->
-                put({local, x}, ((get({UnitLayer, '$class'})):getXP(UnitLayer) + get({local, diff}))),
-                put({local, y}, (get({UnitLayer, '$class'})):getYP(UnitLayer)),
-                put({local, x}, (get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, get({local, x}), (get({UnitLayer, '$class'})):getWidth(UnitLayer))),
-                put({local, y}, (get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, get({local, y}), (get({UnitLayer, '$class'})):getHeight(UnitLayer))),
-                (get({UnitLayer, '$class'})):setPosition(UnitLayer, get({local, x}), get({local, y}), (get({UnitLayer, '$class'})):getZP(UnitLayer));
+                erlang:put({local, ?MODULE, 'N68391', x}, ((erlang:get({UnitLayer, '$class'})):getXP(UnitLayer) + erlang:get({local, ?MODULE, 'N68391', diff}))),
+                erlang:put({local, ?MODULE, 'N68391', y}, (erlang:get({UnitLayer, '$class'})):getYP(UnitLayer)),
+                erlang:put({local, ?MODULE, 'N68391', x}, (erlang:get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, erlang:get({local, ?MODULE, 'N68391', x}), (erlang:get({UnitLayer, '$class'})):getWidth(UnitLayer))),
+                erlang:put({local, ?MODULE, 'N68391', y}, (erlang:get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, erlang:get({local, ?MODULE, 'N68391', y}), (erlang:get({UnitLayer, '$class'})):getHeight(UnitLayer))),
+                (erlang:get({UnitLayer, '$class'})):setPosition(UnitLayer, erlang:get({local, ?MODULE, 'N68391', x}), erlang:get({local, ?MODULE, 'N68391', y}), (erlang:get({UnitLayer, '$class'})):getZP(UnitLayer));
                 false -> ok
             end;
             false -> ok
         end,
-        case (((get({OwnerLayer, '$class'})):getYP(OwnerLayer) < (get({UnitLayer, '$class'})):getYP(UnitLayer)) andalso ((get({OwnerLayer, '$class'})):getY2(OwnerLayer) > (get({UnitLayer, '$class'})):getYP(UnitLayer))) of
+        case (((erlang:get({OwnerLayer, '$class'})):getYP(OwnerLayer) < (erlang:get({UnitLayer, '$class'})):getYP(UnitLayer)) andalso ((erlang:get({OwnerLayer, '$class'})):getY2(OwnerLayer) > (erlang:get({UnitLayer, '$class'})):getYP(UnitLayer))) of
             true ->
-            put({local, diff}, ((get({OwnerLayer, '$class'})):getHeight(OwnerLayer) + 1)),
-            (get({get({This, layerPartialCellPositionsUtil}), '$class'})):getAllDXY(get({This, layerPartialCellPositionsUtil}), BasicGeographicMap, OwnerLayer, 0, (-get({local, diff})), PartialPositionList),
-            case (not (get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
+            erlang:put({local, ?MODULE, 'N68391', diff}, ((erlang:get({OwnerLayer, '$class'})):getHeight(OwnerLayer) + 1)),
+            (fun(Target_N69881) -> (erlang:get({Target_N69881, '$class'})):getAllDXY(Target_N69881, BasicGeographicMap, OwnerLayer, 0, (-erlang:get({local, ?MODULE, 'N68391', diff})), PartialPositionList) end)(erlang:get({This, layerPartialCellPositionsUtil})),
+            case (not (erlang:get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
                 true ->
-                put({local, x}, (get({OwnerLayer, '$class'})):getXP(OwnerLayer)),
-                put({local, y}, ((get({UnitLayer, '$class'})):getYP(UnitLayer) - get({local, diff}))),
-                put({local, x}, (get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, get({local, x}), (get({OwnerLayer, '$class'})):getWidth(OwnerLayer))),
-                put({local, y}, (get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, get({local, y}), (get({OwnerLayer, '$class'})):getHeight(OwnerLayer))),
-                (get({OwnerLayer, '$class'})):setPosition(OwnerLayer, get({local, x}), get({local, y}), (get({OwnerLayer, '$class'})):getZP(OwnerLayer));
+                erlang:put({local, ?MODULE, 'N68391', x}, (erlang:get({OwnerLayer, '$class'})):getXP(OwnerLayer)),
+                erlang:put({local, ?MODULE, 'N68391', y}, ((erlang:get({UnitLayer, '$class'})):getYP(UnitLayer) - erlang:get({local, ?MODULE, 'N68391', diff}))),
+                erlang:put({local, ?MODULE, 'N68391', x}, (erlang:get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, erlang:get({local, ?MODULE, 'N68391', x}), (erlang:get({OwnerLayer, '$class'})):getWidth(OwnerLayer))),
+                erlang:put({local, ?MODULE, 'N68391', y}, (erlang:get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, erlang:get({local, ?MODULE, 'N68391', y}), (erlang:get({OwnerLayer, '$class'})):getHeight(OwnerLayer))),
+                (erlang:get({OwnerLayer, '$class'})):setPosition(OwnerLayer, erlang:get({local, ?MODULE, 'N68391', x}), erlang:get({local, ?MODULE, 'N68391', y}), (erlang:get({OwnerLayer, '$class'})):getZP(OwnerLayer));
                 false -> ok
             end,
-            (get({get({This, layerPartialCellPositionsUtil}), '$class'})):getAllDXY(get({This, layerPartialCellPositionsUtil}), BasicGeographicMap, UnitLayer, 0, get({local, diff}), PartialPositionList),
-            case (not (get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
+            (fun(Target_N70273) -> (erlang:get({Target_N70273, '$class'})):getAllDXY(Target_N70273, BasicGeographicMap, UnitLayer, 0, erlang:get({local, ?MODULE, 'N68391', diff}), PartialPositionList) end)(erlang:get({This, layerPartialCellPositionsUtil})),
+            case (not (erlang:get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
                 true ->
-                put({local, x}, (get({UnitLayer, '$class'})):getXP(UnitLayer)),
-                put({local, y}, ((get({UnitLayer, '$class'})):getYP(UnitLayer) + get({local, diff}))),
-                put({local, x}, (get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, get({local, x}), (get({UnitLayer, '$class'})):getWidth(UnitLayer))),
-                put({local, y}, (get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, get({local, y}), (get({UnitLayer, '$class'})):getHeight(UnitLayer))),
-                (get({UnitLayer, '$class'})):setPosition(UnitLayer, get({local, x}), get({local, y}), (get({UnitLayer, '$class'})):getZP(UnitLayer));
+                erlang:put({local, ?MODULE, 'N68391', x}, (erlang:get({UnitLayer, '$class'})):getXP(UnitLayer)),
+                erlang:put({local, ?MODULE, 'N68391', y}, ((erlang:get({UnitLayer, '$class'})):getYP(UnitLayer) + erlang:get({local, ?MODULE, 'N68391', diff}))),
+                erlang:put({local, ?MODULE, 'N68391', x}, (erlang:get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, erlang:get({local, ?MODULE, 'N68391', x}), (erlang:get({UnitLayer, '$class'})):getWidth(UnitLayer))),
+                erlang:put({local, ?MODULE, 'N68391', y}, (erlang:get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, erlang:get({local, ?MODULE, 'N68391', y}), (erlang:get({UnitLayer, '$class'})):getHeight(UnitLayer))),
+                (erlang:get({UnitLayer, '$class'})):setPosition(UnitLayer, erlang:get({local, ?MODULE, 'N68391', x}), erlang:get({local, ?MODULE, 'N68391', y}), (erlang:get({UnitLayer, '$class'})):getZP(UnitLayer));
                 false -> ok
             end;
             false -> ok

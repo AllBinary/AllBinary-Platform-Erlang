@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,9 +40,9 @@ new() ->
 
 init() ->
         CommonPhoneStrings = 'CommonPhoneStrings':getInstance(),
-        'System':setProperty("jdk.xml.maxElementDepth", get({CommonPhoneStrings, 'ZERO'})),
-        'System':setProperty("jdk.xml.xpathExprOpLimit", get({CommonPhoneStrings, 'ZERO'})),
-        'System':setProperty("jdk.xml.xpathTotalOpLimit", get({CommonPhoneStrings, 'ZERO'})),
+        'System':setProperty("jdk.xml.maxElementDepth", erlang:get({CommonPhoneStrings, 'ZERO'})),
+        'System':setProperty("jdk.xml.xpathExprOpLimit", erlang:get({CommonPhoneStrings, 'ZERO'})),
+        'System':setProperty("jdk.xml.xpathTotalOpLimit", erlang:get({CommonPhoneStrings, 'ZERO'})),
         LIMIT = "500000",
         'System':setProperty("jdk.xml.maxGeneralEntitySizeLimit", LIMIT),
         'System':setProperty("jdk.xml.totalEntitySizeLimit", LIMIT).
@@ -51,8 +51,8 @@ create() ->
         try
         try
             Factory = 'DocumentBuilderFactory':newInstance(),
-            Builder = (get({Factory, '$class'})):newDocumentBuilder(Factory),
-            Document = (get({Builder, '$class'})):newDocument(Builder),
+            Builder = (erlang:get({Factory, '$class'})):newDocumentBuilder(Factory),
+            Document = (erlang:get({Builder, '$class'})):newDocument(Builder),
             throw({'$return', Document})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', undefined})
@@ -64,8 +64,8 @@ create(XmlString) when (is_list(XmlString) orelse XmlString =:= undefined) ->
         try
         try
             Factory = 'DocumentBuilderFactory':newInstance(),
-            Builder = (get({Factory, '$class'})):newDocumentBuilder(Factory),
-            Document = (get({Builder, '$class'})):parse(Builder, 'StringBufferInputStream':new(XmlString)),
+            Builder = (erlang:get({Factory, '$class'})):newDocumentBuilder(Factory),
+            Document = (erlang:get({Builder, '$class'})):parse(Builder, 'StringBufferInputStream':new(XmlString)),
             throw({'$return', Document})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -76,8 +76,8 @@ create(InputStream) ->
         try
         try
             Factory = 'DocumentBuilderFactory':newInstance(),
-            Builder = (get({Factory, '$class'})):newDocumentBuilder(Factory),
-            Document = (get({Builder, '$class'})):parse(Builder, InputStream),
+            Builder = (erlang:get({Factory, '$class'})):newDocumentBuilder(Factory),
+            Document = (erlang:get({Builder, '$class'})):parse(Builder, InputStream),
             throw({'$return', Document})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)

@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'LOG'}, 'Log':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'NullUtil':getInstance(), 'NULL_OBJECT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'NullUtil':getInstance(), 'NULL_OBJECT'}))),
+    erlang:put({?MODULE, 'LOG'}, 'Log':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}))),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,5 +41,5 @@ getInstance(SpecialMessage, AnyType, FunctionName, Exception) when (is_list(Spec
         'Log':new(SpecialMessage, AnyType, FunctionName, Exception).
 
 getInstanceF(SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        get(allbinary_java:static_key('LogFactory', 'LOG')).
+        erlang:get(allbinary_java:static_key('LogFactory', 'LOG')).
 

@@ -39,17 +39,17 @@ init_fields(This) ->
 new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight),
     This.
 
 '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
     'PathFinderGraphVisitorBase':'$init'(This),
     init_fields(This),
-        put({This, geographicMapInterface}, GeographicMapInterface),
-        put({This, edgeMinimum}, EdgeMinimum),
-        put({This, minPathWeight}, MinPathWeight),
-        put({This, maxPathWeight}, MaxPathWeight).
+        erlang:put({This, geographicMapInterface}, GeographicMapInterface),
+        erlang:put({This, edgeMinimum}, EdgeMinimum),
+        erlang:put({This, minPathWeight}, MinPathWeight),
+        erlang:put({This, maxPathWeight}, MaxPathWeight).
 
 % throws Exception
 visit(This, Graph, StartPathFindingNodeList, EndPathFindingNodeList) ->
@@ -58,14 +58,14 @@ visit(This, Graph, StartPathFindingNodeList, EndPathFindingNodeList) ->
 % throws Exception
 fixPath(This, StartPathFindingNodeList, EndPathFindingNodeList, PathList) ->
         lists:foreach(fun(Index) ->
-            StartPathFindingNode = (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, Index),
-            (get({PathList, '$class'})):remove(PathList, get({StartPathFindingNode, geographicMapCellPosition})),
-            (get({PathList, '$class'})):addAt(PathList, 0, get({StartPathFindingNode, geographicMapCellPosition}))
-        end, lists:seq(((get({StartPathFindingNodeList, '$class'})):size(StartPathFindingNodeList) - 1), 0, -1)).
+            StartPathFindingNode = (erlang:get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, Index),
+            (erlang:get({PathList, '$class'})):remove(PathList, erlang:get({StartPathFindingNode, geographicMapCellPosition})),
+            (erlang:get({PathList, '$class'})):addAt(PathList, 0, erlang:get({StartPathFindingNode, geographicMapCellPosition}))
+        end, lists:seq(((erlang:get({StartPathFindingNodeList, '$class'})):size(StartPathFindingNodeList) - 1), 0, -1)).
 
 isValid(This, GraphPath) ->
         try
-        case ((((fun(Target_N66620) -> (get({Target_N66620, '$class'})):size(Target_N66620) end)((get({GraphPath, '$class'})):getEdgeList(GraphPath)) > get({This, edgeMinimum})) andalso ((get({GraphPath, '$class'})):getWeight(GraphPath) < get({This, maxPathWeight}))) andalso ((get({GraphPath, '$class'})):getWeight(GraphPath) > get({This, minPathWeight}))) of
+        case ((((fun(Target_N66620) -> (erlang:get({Target_N66620, '$class'})):size(Target_N66620) end)((erlang:get({GraphPath, '$class'})):getEdgeList(GraphPath)) > erlang:get({This, edgeMinimum})) andalso ((erlang:get({GraphPath, '$class'})):getWeight(GraphPath) < erlang:get({This, maxPathWeight}))) andalso ((erlang:get({GraphPath, '$class'})):getWeight(GraphPath) > erlang:get({This, minPathWeight}))) of
             true ->
             throw({'$return', true});
             false ->
@@ -75,20 +75,20 @@ isValid(This, GraphPath) ->
 
 getInvalidReason(This, GraphPath) ->
         StringBuffer = 'StringMaker':new(),
-        case ((fun(Target_N66852) -> (get({Target_N66852, '$class'})):size(Target_N66852) end)((get({GraphPath, '$class'})):getEdgeList(GraphPath)) < get({This, edgeMinimum})) of
+        case ((fun(Target_N66852) -> (erlang:get({Target_N66852, '$class'})):size(Target_N66852) end)((erlang:get({GraphPath, '$class'})):getEdgeList(GraphPath)) < erlang:get({This, edgeMinimum})) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat(["Ignoring Small: ", (fun(Target_N66921) -> (get({Target_N66921, '$class'})):size(Target_N66921) end)((get({GraphPath, '$class'})):getEdgeList(GraphPath))]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat(["Ignoring Small: ", (fun(Target_N66921) -> (erlang:get({Target_N66921, '$class'})):size(Target_N66921) end)((erlang:get({GraphPath, '$class'})):getEdgeList(GraphPath))]));
             false -> ok
         end,
-        case ((get({GraphPath, '$class'})):getWeight(GraphPath) =< get({This, minPathWeight})) of
+        case ((erlang:get({GraphPath, '$class'})):getWeight(GraphPath) =< erlang:get({This, minPathWeight})) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([" Low Weighted Path: ", (get({GraphPath, '$class'})):getWeight(GraphPath)]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([" Low Weighted Path: ", (erlang:get({GraphPath, '$class'})):getWeight(GraphPath)]));
             false -> ok
         end,
-        case ((get({GraphPath, '$class'})):getWeight(GraphPath) >= get({This, maxPathWeight})) of
+        case ((erlang:get({GraphPath, '$class'})):getWeight(GraphPath) >= erlang:get({This, maxPathWeight})) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([" To High Weighted Path: ", (get({GraphPath, '$class'})):getWeight(GraphPath)]));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:string_concat([" To High Weighted Path: ", (erlang:get({GraphPath, '$class'})):getWeight(GraphPath)]));
             false -> ok
         end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

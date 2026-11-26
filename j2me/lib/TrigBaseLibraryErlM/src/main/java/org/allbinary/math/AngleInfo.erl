@@ -24,48 +24,48 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'ANGLE'}, "Angle: "),
+    erlang:put({?MODULE, 'ANGLE'}, "Angle: "),
     ok.
 
 init_fields(This) ->
     allbinary_java:init_field(This, angleIncrementInfo, undefined),
-    put({This, angle}, 0),
-    put({This, frameUtil}, 'FrameUtil':getInstance()),
+    erlang:put({This, angle}, 0),
+    erlang:put({This, frameUtil}, 'FrameUtil':getInstance()),
     ok.
 
 
 getInstance(AngleIncrement) when is_integer(AngleIncrement) ->
-        'AngleInfo':new((fun(Target_N65815) -> (get({Target_N65815, '$class'})):getAt(Target_N65815, AngleIncrement) end)('AngleIncrementInfoFactory':getInstance())).
+        'AngleInfo':new((fun(Target_N65815) -> (erlang:get({Target_N65815, '$class'})):getAt(Target_N65815, AngleIncrement) end)('AngleIncrementInfoFactory':getInstance())).
 
 new(AngleIncrementInfo) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AngleIncrementInfo),
     This.
 
 '$init'(This, AngleIncrementInfo) ->
     init_fields(This),
-        put({This, angleIncrementInfo}, AngleIncrementInfo).
+        erlang:put({This, angleIncrementInfo}, AngleIncrementInfo).
 
 adjustAngle(This, Frame) when is_integer(Frame) ->
-        NewAngle = (((get({get({This, angleIncrementInfo}), '$class'})):getAngleIncrement(get({This, angleIncrementInfo})) * Frame) - 90),
-        (get({This, '$class'})):setAngle(This, trunc((get({get({This, frameUtil}), '$class'})):adjustAngleToFrameAngle(get({This, frameUtil}), NewAngle))).
+        NewAngle = (((fun(Target_N66085) -> (erlang:get({Target_N66085, '$class'})):getAngleIncrement(Target_N66085) end)(erlang:get({This, angleIncrementInfo})) * Frame) - 90),
+        (erlang:get({This, '$class'})):setAngle(This, trunc((fun(Target_N66148) -> (erlang:get({Target_N66148, '$class'})):adjustAngleToFrameAngle(Target_N66148, NewAngle) end)(erlang:get({This, frameUtil})))).
 
 getAngle(This) ->
-        get({This, angle}).
+        erlang:get({This, angle}).
 
 setAngle(This, Angle) when is_integer(Angle) ->
-        put({This, angle}, Angle).
+        erlang:put({This, angle}, Angle).
 
 getAngleIncrementInfo(This) ->
-        get({This, angleIncrementInfo}).
+        erlang:get({This, angleIncrementInfo}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('AngleInfo', 'ANGLE'))),
-        (get({StringBuffer, '$class'})):appendshort(StringBuffer, get({This, angle})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66676) -> (get({Target_N66676, '$class'})):toString(Target_N66676, (get({This, '$class'})):getAngleIncrementInfo(This)) end)('StringUtil':getInstance())),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('AngleInfo', 'ANGLE'))),
+        (erlang:get({StringBuffer, '$class'})):appendshort(StringBuffer, erlang:get({This, angle})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66676) -> (erlang:get({Target_N66676, '$class'})):toString(Target_N66676, (erlang:get({This, '$class'})):getAngleIncrementInfo(This)) end)('StringUtil':getInstance())),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -22,7 +22,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'PROGRESS_FORM_SCREEN'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'PROGRESS_FORM_SCREEN'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,12 +40,12 @@ new() ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('ProgressCanvasFactory', 'PROGRESS_FORM_SCREEN')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('ProgressCanvasFactory', 'PROGRESS_FORM_SCREEN')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('ProgressCanvasFactory', 'PROGRESS_FORM_SCREEN'), 'LazyProgressCanvas':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
+            erlang:put(allbinary_java:static_key('ProgressCanvasFactory', 'PROGRESS_FORM_SCREEN'), 'LazyProgressCanvas':new(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'BasicColorFactory':getInstance(), 'BLACK'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})));
             false -> ok
         end,
-        get(allbinary_java:static_key('ProgressCanvasFactory', 'PROGRESS_FORM_SCREEN')).
+        erlang:get(allbinary_java:static_key('ProgressCanvasFactory', 'PROGRESS_FORM_SCREEN')).
 
 getLazyInstance() ->
         'ProgressCanvasFactory':getInstance().

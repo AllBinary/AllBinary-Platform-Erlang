@@ -22,19 +22,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, pathFactory}, 'PathCacheFactory':new()),
+    erlang:put({?MODULE, pathFactory}, 'PathCacheFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
-    put({This, hashtable}, (fun(Target_N65808) -> (get({Target_N65808, '$class'})):createHashtable(Target_N65808) end)('StdUtil':getInstance())),
+    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, hashtable}, (fun(Target_N65808) -> (erlang:get({Target_N65808, '$class'})):createHashtable(Target_N65808) end)('StdUtil':getInstance())),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,21 +43,21 @@ new() ->
         ok.
 
 getInstance() ->
-        get(allbinary_java:static_key('PathCacheFactory', pathFactory)).
+        erlang:get(allbinary_java:static_key('PathCacheFactory', pathFactory)).
 
 getSize(This) ->
-        (get({get({This, hashtable}), '$class'})):size(get({This, hashtable})).
+        (fun(Target_N65949) -> (erlang:get({Target_N65949, '$class'})):size(Target_N65949) end)(erlang:get({This, hashtable})).
 
 add(This, PathId, List) ->
-        (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), PathId, List).
+        (fun(Target_N65998) -> (erlang:get({Target_N65998, '$class'})):put(Target_N65998, PathId, List) end)(erlang:get({This, hashtable})).
 
 remove(This, PathId) ->
-        (get({get({This, hashtable}), '$class'})):remove(get({This, hashtable}), PathId).
+        (fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):remove(Target_N66116, PathId) end)(erlang:get({This, hashtable})).
 
 % throws Exception
 removeAll(This) ->
-        (get({get({This, hashtable}), '$class'})):clear(get({This, hashtable})),
-        case ((get({get({This, hashtable}), '$class'})):size(get({This, hashtable})) > 0) of
+        (fun(Target_N66202) -> (erlang:get({Target_N66202, '$class'})):clear(Target_N66202) end)(erlang:get({This, hashtable})),
+        case ((fun(Target_N66229) -> (erlang:get({Target_N66229, '$class'})):size(Target_N66229) end)(erlang:get({This, hashtable})) > 0) of
             true ->
             erlang:error({'Exception', "Did not clear"});
             false -> ok
@@ -65,11 +65,11 @@ removeAll(This) ->
 
 % throws Exception
 getOrCreate(This, PathIdInteger) ->
-        put({local, listCanBeNull}, (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), PathIdInteger)),
-        case (get({local, listCanBeNull}) =:= undefined) of
+        erlang:put({local, ?MODULE, 'N66312', listCanBeNull}, (fun(Target_N66331) -> (erlang:get({Target_N66331, '$class'})):get(Target_N66331, PathIdInteger) end)(erlang:get({This, hashtable}))),
+        case (erlang:get({local, ?MODULE, 'N66312', listCanBeNull}) =:= undefined) of
             true ->
-            put({local, listCanBeNull}, (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil})));
+            erlang:put({local, ?MODULE, 'N66312', listCanBeNull}, (fun(Target_N66416) -> (erlang:get({Target_N66416, '$class'})):getImmutableInstance(Target_N66416) end)(erlang:get({This, basicArrayListUtil})));
             false -> ok
         end,
-        get({local, listCanBeNull}).
+        erlang:get({local, ?MODULE, 'N66312', listCanBeNull}).
 

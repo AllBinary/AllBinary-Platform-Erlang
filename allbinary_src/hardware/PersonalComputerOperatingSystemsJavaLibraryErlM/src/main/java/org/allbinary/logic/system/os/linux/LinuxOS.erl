@@ -29,14 +29,14 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'GenericOperatingSystem':'$init'(This),
     init_fields(This),
-        put({This, scalable}, true).
+        erlang:put({This, scalable}, true).
 
 isAutoHide(This) ->
         true.

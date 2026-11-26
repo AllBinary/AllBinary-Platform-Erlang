@@ -24,22 +24,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageRotationUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageRotationUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, matrix}, 'Matrix':new()),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, matrix}, 'Matrix':new()),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageRotationUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageRotationUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,16 +50,16 @@ new() ->
 % throws Exception
 createRotatedImage(This, OriginalImage, RotationInDegrees) when is_integer(RotationInDegrees) ->
         try
-        Image = (fun(Target_N65959) -> (get({Target_N65959, '$class'})):createImageWH(Target_N65959, (get({OriginalImage, '$class'})):getWidth(OriginalImage), (get({OriginalImage, '$class'})):getHeight(OriginalImage)) end)('ImageCreationUtil':getInstance()),
-        case (get({Image, '$class'})):isMutable(Image) of
+        Image = (fun(Target_N65959) -> (erlang:get({Target_N65959, '$class'})):createImageWH(Target_N65959, (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage), (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage)) end)('ImageCreationUtil':getInstance()),
+        case (erlang:get({Image, '$class'})):isMutable(Image) of
             true ->
-            Bitmap = (get({(Image), '$class'})):getBitmap((Image)),
-            Width = (get({Bitmap, '$class'})):getWidth(Bitmap),
-            Height = (get({Bitmap, '$class'})):getHeight(Bitmap),
-            (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), float(RotationInDegrees), float(((Width bsr 1))), float(((Height bsr 1)))),
-            Canvas = (get({(Image), '$class'})):getCanvas((Image)),
-            (get({Canvas, '$class'})):concat(Canvas, get({This, matrix})),
-            (fun(Target_N66461) -> (get({Target_N66461, '$class'})):drawImage(Target_N66461, OriginalImage, 0, 0, get({This, anchor})) end)((get({Image, '$class'})):getGraphics(Image)),
+            Bitmap = (erlang:get({(Image), '$class'})):getBitmap((Image)),
+            Width = (erlang:get({Bitmap, '$class'})):getWidth(Bitmap),
+            Height = (erlang:get({Bitmap, '$class'})):getHeight(Bitmap),
+            (fun(Target_N66253) -> (erlang:get({Target_N66253, '$class'})):setRotate(Target_N66253, float(RotationInDegrees), float(((Width bsr 1))), float(((Height bsr 1)))) end)(erlang:get({This, matrix})),
+            Canvas = (erlang:get({(Image), '$class'})):getCanvas((Image)),
+            (erlang:get({Canvas, '$class'})):concat(Canvas, erlang:get({This, matrix})),
+            (fun(Target_N66461) -> (erlang:get({Target_N66461, '$class'})):drawImage(Target_N66461, OriginalImage, 0, 0, erlang:get({This, anchor})) end)((erlang:get({Image, '$class'})):getGraphics(Image)),
             throw({'$return', Image});
             false ->
             erlang:error({'Exception', "Not Mutable"})

@@ -32,21 +32,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'DomHelper':new()),
+    erlang:put({?MODULE, instance}, 'DomHelper':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DomHelper', instance)).
+        erlang:get(allbinary_java:static_key('DomHelper', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -58,8 +58,8 @@ createDocument(This) ->
         try
         try
             Factory = 'DocumentBuilderFactory':newInstance(),
-            Builder = (get({Factory, '$class'})):newDocumentBuilder(Factory),
-            Document = (get({Builder, '$class'})):newDocument(Builder),
+            Builder = (erlang:get({Factory, '$class'})):newDocumentBuilder(Factory),
+            Document = (erlang:get({Builder, '$class'})):newDocument(Builder),
             throw({'$return', Document})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             throw({'$return', undefined})
@@ -71,8 +71,8 @@ createDocument(This, XmlFile) ->
         try
         try
             Factory = 'DocumentBuilderFactory':newInstance(),
-            Builder = (get({Factory, '$class'})):newDocumentBuilder(Factory),
-            Document = (get({Builder, '$class'})):parse(Builder, XmlFile),
+            Builder = (erlang:get({Factory, '$class'})):newDocumentBuilder(Factory),
+            Document = (erlang:get({Builder, '$class'})):parse(Builder, XmlFile),
             throw({'$return', Document})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -87,9 +87,9 @@ toString(This, Document) ->
             ByteArrayOutputStream = 'ByteArrayOutputStream':new(),
             StreamResult = 'StreamResult':new(ByteArrayOutputStream),
             CopyTransformerFactory = 'TransformerFactory':newInstance(),
-            CopyTransformer = (get({CopyTransformerFactory, '$class'})):newTransformer(CopyTransformerFactory),
-            (get({CopyTransformer, '$class'})):transform(CopyTransformer, DomSource, StreamResult),
-            throw({'$return', (get({ByteArrayOutputStream, '$class'})):toString(ByteArrayOutputStream)})
+            CopyTransformer = (erlang:get({CopyTransformerFactory, '$class'})):newTransformer(CopyTransformerFactory),
+            (erlang:get({CopyTransformer, '$class'})):transform(CopyTransformer, DomSource, StreamResult),
+            throw({'$return', (erlang:get({ByteArrayOutputStream, '$class'})):toString(ByteArrayOutputStream)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
@@ -99,11 +99,11 @@ toString(This, Document) ->
 save(This, File, Document) ->
         try
             CopyTransformerFactory = 'TransformerFactory':newInstance(),
-            CopyTransformer = (get({CopyTransformerFactory, '$class'})):newTransformer(CopyTransformerFactory),
+            CopyTransformer = (erlang:get({CopyTransformerFactory, '$class'})):newTransformer(CopyTransformerFactory),
             DomSource = 'DOMSource':new(Document),
-            (get({File, '$class'})):createNewFile(File),
+            (erlang:get({File, '$class'})):createNewFile(File),
             StreamResult = 'StreamResult':new(File),
-            (get({CopyTransformer, '$class'})):transform(CopyTransformer, DomSource, StreamResult)
+            (erlang:get({CopyTransformer, '$class'})):transform(CopyTransformer, DomSource, StreamResult)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end.
@@ -111,12 +111,12 @@ save(This, File, Document) ->
 % throws Exception
 getChildNodeList(This, NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefined) ->
         try
-        NumberOfNodes = (get({NodeList, '$class'})):getLength(NodeList),
+        NumberOfNodes = (erlang:get({NodeList, '$class'})):getLength(NodeList),
         lists:foreach(fun(Index) ->
-            Node = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N67488) -> (get({Target_N67488, '$class'})):compareTo(Target_N67488, NodeName) end)((get({Node, '$class'})):getNodeName(Node)) =:= 0) of
+            Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            case ((fun(Target_N67488) -> (erlang:get({Target_N67488, '$class'})):compareTo(Target_N67488, NodeName) end)((erlang:get({Node, '$class'})):getNodeName(Node)) =:= 0) of
                 true ->
-                throw({'$return', (get({Node, '$class'})):getChildNodes(Node)});
+                throw({'$return', (erlang:get({Node, '$class'})):getChildNodes(Node)});
                 false -> ok
             end
         end, lists:seq(0, NumberOfNodes - 1)),
@@ -126,13 +126,13 @@ getChildNodeList(This, NodeName, NodeList) when (is_list(NodeName) orelse NodeNa
 % throws Exception
 getChildrenWithoutTextNodes(This, NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefined) ->
         List = 'BasicArrayListD':new(),
-        ChildNodeList = (get({This, '$class'})):getChildNodeList(This, NodeName, NodeList),
-        NumberOfChildren = (get({ChildNodeList, '$class'})):getLength(ChildNodeList),
+        ChildNodeList = (erlang:get({This, '$class'})):getChildNodeList(This, NodeName, NodeList),
+        NumberOfChildren = (erlang:get({ChildNodeList, '$class'})):getLength(ChildNodeList),
         lists:foreach(fun(Index) ->
-            Node = (get({ChildNodeList, '$class'})):item(ChildNodeList, Index),
-            case ((get({Node, '$class'})):getNodeType(Node) =/= get(allbinary_java:static_key('Node', 'TEXT_NODE'))) of
+            Node = (erlang:get({ChildNodeList, '$class'})):item(ChildNodeList, Index),
+            case ((erlang:get({Node, '$class'})):getNodeType(Node) =/= erlang:get(allbinary_java:static_key('Node', 'TEXT_NODE'))) of
                 true ->
-                (get({List, '$class'})):add(List, Node);
+                (erlang:get({List, '$class'})):add(List, Node);
                 false -> ok
             end
         end, lists:seq(0, NumberOfChildren - 1)),
@@ -141,12 +141,12 @@ getChildrenWithoutTextNodes(This, NodeName, NodeList) when (is_list(NodeName) or
 % throws Exception
 getWithoutTextNodes(This, NodeList) ->
         List = 'BasicArrayListD':new(),
-        NumberOfChildren = (get({NodeList, '$class'})):getLength(NodeList),
+        NumberOfChildren = (erlang:get({NodeList, '$class'})):getLength(NodeList),
         lists:foreach(fun(Index) ->
-            Node = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((get({Node, '$class'})):getNodeType(Node) =/= get(allbinary_java:static_key('Node', 'TEXT_NODE'))) of
+            Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            case ((erlang:get({Node, '$class'})):getNodeType(Node) =/= erlang:get(allbinary_java:static_key('Node', 'TEXT_NODE'))) of
                 true ->
-                (get({List, '$class'})):add(List, Node);
+                (erlang:get({List, '$class'})):add(List, Node);
                 false -> ok
             end
         end, lists:seq(0, NumberOfChildren - 1)),
@@ -155,11 +155,11 @@ getWithoutTextNodes(This, NodeList) ->
 % throws Exception
 searchNodeList(This, NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefined) ->
         try
-        NumberOfNodes = (get({NodeList, '$class'})):getLength(NodeList),
+        NumberOfNodes = (erlang:get({NodeList, '$class'})):getLength(NodeList),
         lists:foreach(fun(Index) ->
-            Node = (get({NodeList, '$class'})):item(NodeList, Index),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["NodeName: ", (get({Node, '$class'})):getNodeName(Node)]), This, "searchNodeList"),
-            case ((fun(Target_N68692) -> (get({Target_N68692, '$class'})):compareTo(Target_N68692, NodeName) end)((get({Node, '$class'})):getNodeName(Node)) =:= 0) of
+            Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            (fun(Target_N68630) -> (erlang:get({Target_N68630, '$class'})):putF(Target_N68630, allbinary_java:string_concat(["NodeName: ", (erlang:get({Node, '$class'})):getNodeName(Node)]), This, "searchNodeList") end)(erlang:get({This, logUtil})),
+            case ((fun(Target_N68692) -> (erlang:get({Target_N68692, '$class'})):compareTo(Target_N68692, NodeName) end)((erlang:get({Node, '$class'})):getNodeName(Node)) =:= 0) of
                 true ->
                 throw({'$return', Node});
                 false -> ok
@@ -173,11 +173,11 @@ searchNodeList(This, NodeName, NodeList) when (is_list(NodeName) orelse NodeName
 % throws Exception
 searchNodeList__LString_2LNodeList_2(This, NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefined) ->
         try
-        NumberOfNodes = (get({NodeList, '$class'})):getLength(NodeList),
+        NumberOfNodes = (erlang:get({NodeList, '$class'})):getLength(NodeList),
         lists:foreach(fun(Index) ->
-            Node = (get({NodeList, '$class'})):item(NodeList, Index),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["NodeName: ", (get({Node, '$class'})):getNodeName(Node)]), This, "searchNodeList"),
-            case ((fun(Target_N68692) -> (get({Target_N68692, '$class'})):compareTo(Target_N68692, NodeName) end)((get({Node, '$class'})):getNodeName(Node)) =:= 0) of
+            Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            (fun(Target_N68630) -> (erlang:get({Target_N68630, '$class'})):putF(Target_N68630, allbinary_java:string_concat(["NodeName: ", (erlang:get({Node, '$class'})):getNodeName(Node)]), This, "searchNodeList") end)(erlang:get({This, logUtil})),
+            case ((fun(Target_N68692) -> (erlang:get({Target_N68692, '$class'})):compareTo(Target_N68692, NodeName) end)((erlang:get({Node, '$class'})):getNodeName(Node)) =:= 0) of
                 true ->
                 throw({'$return', Node});
                 false -> ok
@@ -189,11 +189,11 @@ searchNodeList__LString_2LNodeList_2(This, NodeName, NodeList) when (is_list(Nod
 % throws Exception
 searchNodeList__LString_2LBasicArrayList_2(This, NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefined) ->
         try
-        NumberOfNodes = (get({NodeList, '$class'})):size(NodeList),
+        NumberOfNodes = (erlang:get({NodeList, '$class'})):size(NodeList),
         lists:foreach(fun(Index) ->
-            Node = (get({NodeList, '$class'})):get(NodeList, Index),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["NodeName: ", (get({Node, '$class'})):getNodeName(Node)]), This, "searchNodeList"),
-            case ((fun(Target_N69110) -> (get({Target_N69110, '$class'})):compareTo(Target_N69110, NodeName) end)((get({Node, '$class'})):getNodeName(Node)) =:= 0) of
+            Node = (erlang:get({NodeList, '$class'})):get(NodeList, Index),
+            (fun(Target_N69048) -> (erlang:get({Target_N69048, '$class'})):putF(Target_N69048, allbinary_java:string_concat(["NodeName: ", (erlang:get({Node, '$class'})):getNodeName(Node)]), This, "searchNodeList") end)(erlang:get({This, logUtil})),
+            case ((fun(Target_N69110) -> (erlang:get({Target_N69110, '$class'})):compareTo(Target_N69110, NodeName) end)((erlang:get({Node, '$class'})):getNodeName(Node)) =:= 0) of
                 true ->
                 throw({'$return', Node});
                 false -> ok

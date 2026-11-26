@@ -27,53 +27,53 @@
 -allbinary_implements(['CollidableInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, layerCollisionUtil}, 'LayerCollisionUtil':getInstance()),
-    put({This, collidable}, true),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, layerCollisionUtil}, 'LayerCollisionUtil':getInstance()),
+    erlang:put({This, collidable}, true),
     ok.
 
 
 new(Collidable) when is_boolean(Collidable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Collidable),
     This.
 
 '$init'(This, Collidable) when is_boolean(Collidable) ->
     init_fields(This),
-        put({This, collidable}, Collidable).
+        erlang:put({This, collidable}, Collidable).
 
 update(This) ->
         ok.
 
 getName(This) ->
-        atom_to_list(get({This, '$class'})).
+        atom_to_list(erlang:get({This, '$class'})).
 
 setCollidable(This, Collidable) when is_boolean(Collidable) ->
-        put({This, collidable}, Collidable).
+        erlang:put({This, collidable}, Collidable).
 
 isCollidable(This, OwnerLayer) ->
-        get({This, collidable}).
+        erlang:get({This, collidable}).
 
 % throws Exception
 collide(This, OwnerLayer, AllbinaryCollidableLayer) ->
-        erlang:error({'Exception', (fun(Target_N66307) -> (get({Target_N66307, '$class'})):toString(Target_N66307) end)((fun(Target_N66314) -> (get({Target_N66314, '$class'})):append(Target_N66314, atom_to_list(get({This, '$class'}))) end)((fun(Target_N66321) -> (get({Target_N66321, '$class'})):append(Target_N66321, get({'CommonLabels':getInstance(), 'COLON_SEP'})) end)((fun(Target_N66328) -> (get({Target_N66328, '$class'})):append(Target_N66328, get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})) end)('StringMaker':new()))))}).
+        erlang:error({'Exception', (fun(Target_N66307) -> (erlang:get({Target_N66307, '$class'})):toString(Target_N66307) end)((fun(Target_N66314) -> (erlang:get({Target_N66314, '$class'})):append(Target_N66314, atom_to_list(erlang:get({This, '$class'}))) end)((fun(Target_N66321) -> (erlang:get({Target_N66321, '$class'})):append(Target_N66321, erlang:get({'CommonLabels':getInstance(), 'COLON_SEP'})) end)((fun(Target_N66328) -> (erlang:get({Target_N66328, '$class'})):append(Target_N66328, erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})) end)('StringMaker':new()))))}).
 
 isCollision(This, OwnerLayer, CollisionLayer) ->
-        (get({get({This, layerCollisionUtil}), '$class'})):isCollision(get({This, layerCollisionUtil}), OwnerLayer, CollisionLayer).
+        (fun(Target_N66530) -> (erlang:get({Target_N66530, '$class'})):isCollision(Target_N66530, OwnerLayer, CollisionLayer) end)(erlang:get({This, layerCollisionUtil})).
 
 isCollisionInterface(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        (get({get({This, layerCollisionUtil}), '$class'})):isCollision(get({This, layerCollisionUtil}), OwnerLayer, CollidableInterfaceCompositeInterface).
+        (fun(Target_N66664) -> (erlang:get({Target_N66664, '$class'})):isCollision(Target_N66664, OwnerLayer, CollidableInterfaceCompositeInterface) end)(erlang:get({This, layerCollisionUtil})).
 
 % throws Exception
 collideInterface(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 paint(This, OwnerLayer, Graphics) ->
         ok.
 
 getCollisionTypeWith(This, LayerInterface) ->
-        get({'CollisionTypeFactory':getInstance(), 'NONE'}).
+        erlang:get({'CollisionTypeFactory':getInstance(), 'NONE'}).
 

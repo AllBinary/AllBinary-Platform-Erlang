@@ -30,20 +30,20 @@ init_fields(This) ->
 new(Max) when is_integer(Max) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Max),
     This.
 
 '$init'(This, Max) when is_integer(Max) ->
     'BaseCircularPool':'$init'(This),
     init_fields(This),
-        put({This, 'OBJECT_ARRAY'}, array:new(Max, {default, undefined})),
-        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(Max)).
+        erlang:put({This, 'OBJECT_ARRAY'}, array:new(Max, {default, undefined})),
+        erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(Max)).
 
 initAllBinaryEventCircularPool(This, AllBinaryEventObjectFactoryInterface) ->
-        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), 0),
-        Size = (get({get({This, circularIndexUtil}), '$class'})):getSize(get({This, circularIndexUtil})),
+        (fun(Target_N65802) -> (erlang:get({Target_N65802, '$class'})):setIndex(Target_N65802, 0) end)(erlang:get({This, circularIndexUtil})),
+        Size = (fun(Target_N65840) -> (erlang:get({Target_N65840, '$class'})):getSize(Target_N65840) end)(erlang:get({This, circularIndexUtil})),
         lists:foreach(fun(Index) ->
-            put({This, 'OBJECT_ARRAY'}, array:set(Index, (get({AllBinaryEventObjectFactoryInterface, '$class'})):getInstance(AllBinaryEventObjectFactoryInterface), get({This, 'OBJECT_ARRAY'})))
+            erlang:put({This, 'OBJECT_ARRAY'}, array:set(Index, (erlang:get({AllBinaryEventObjectFactoryInterface, '$class'})):getInstance(AllBinaryEventObjectFactoryInterface), erlang:get({This, 'OBJECT_ARRAY'})))
         end, lists:seq(0, Size - 1)).
 

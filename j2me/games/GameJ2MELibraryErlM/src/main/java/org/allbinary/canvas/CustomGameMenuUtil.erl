@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,7 +45,7 @@ add(Canvas) ->
             true ->
             ok;
             false ->
-            (get({Canvas, '$class'})):addCommand(Canvas, get({GameCommandsFactory, 'EXIT_COMMAND'}))
+            (erlang:get({Canvas, '$class'})):addCommand(Canvas, erlang:get({GameCommandsFactory, 'EXIT_COMMAND'}))
         end
         end.
 

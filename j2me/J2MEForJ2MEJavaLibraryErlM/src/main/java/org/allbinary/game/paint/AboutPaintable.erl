@@ -33,17 +33,17 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
-    put({This, 'ABOUT'}, get({'CanvasStrings':getInstance(), 'ABOUT'})),
+    erlang:put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, 'ABOUT'}, erlang:get({'CanvasStrings':getInstance(), 'ABOUT'})),
     allbinary_java:init_field(This, info, undefined),
     allbinary_java:init_field(This, developers, undefined),
-    put({This, paintableArray}, array:from_list([This])),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, paintableArray}, array:from_list([This])),
+    erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     allbinary_java:init_field(This, charHeight, 0),
     allbinary_java:init_field(This, aboutBeginWidth, 0),
     allbinary_java:init_field(This, infoBeginWidth, undefined),
     allbinary_java:init_field(This, developersBeginWidth, undefined),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
@@ -55,45 +55,45 @@ getInstance(Argument1, Argument2) ->
 new(Info, Developers) when (is_tuple(Info) orelse Info =:= undefined), (is_tuple(Developers) orelse Developers =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Info, Developers),
     This.
 
 '$init'(This, Info, Developers) when (is_tuple(Info) orelse Info =:= undefined), (is_tuple(Developers) orelse Developers =:= undefined) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, info}, Info),
-        put({This, infoBeginWidth}, array:new(array:size(get({This, info})), {default, 0})),
-        put({This, developers}, Developers),
-        put({This, developersBeginWidth}, array:new(array:size(get({This, developers})), {default, 0})).
+        erlang:put({This, info}, Info),
+        erlang:put({This, infoBeginWidth}, array:new(array:size(erlang:get({This, info})), {default, 0})),
+        erlang:put({This, developers}, Developers),
+        erlang:put({This, developersBeginWidth}, array:new(array:size(erlang:get({This, developers})), {default, 0})).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, charHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, aboutBeginWidth}, (((get({Font, '$class'})):stringWidth(Font, get({This, 'ABOUT'})) bsr 1))),
-        InfoSize = array:size(get({This, info})),
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, charHeight}, (erlang:get({Font, '$class'})):getHeight(Font)),
+        erlang:put({This, aboutBeginWidth}, (((erlang:get({Font, '$class'})):stringWidth(Font, erlang:get({This, 'ABOUT'})) bsr 1))),
+        InfoSize = array:size(erlang:get({This, info})),
         lists:foreach(fun(Index) ->
-            put({This, infoBeginWidth}, array:set(Index, (((get({Font, '$class'})):stringWidth(Font, array:get(Index, get({This, info}))) bsr 1)), get({This, infoBeginWidth})))
+            erlang:put({This, infoBeginWidth}, array:set(Index, (((erlang:get({Font, '$class'})):stringWidth(Font, array:get(Index, erlang:get({This, info}))) bsr 1)), erlang:get({This, infoBeginWidth})))
         end, lists:seq(0, InfoSize - 1)),
-        Size = array:size(get({This, developers})),
+        Size = array:size(erlang:get({This, developers})),
         lists:foreach(fun(Index) ->
-            put({This, developersBeginWidth}, array:set(Index, (((get({Font, '$class'})):stringWidth(Font, array:get(Index, get({This, developers}))) bsr 1)), get({This, developersBeginWidth})))
+            erlang:put({This, developersBeginWidth}, array:set(Index, (((erlang:get({Font, '$class'})):stringWidth(Font, array:get(Index, erlang:get({This, developers}))) bsr 1)), erlang:get({This, developersBeginWidth})))
         end, lists:seq(0, Size - 1)),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 getPaintableArrayInstance(This) ->
-        get({This, paintableArray}).
+        erlang:get({This, paintableArray}).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        HalfWidth = (get({get({This, displayInfoSingleton}), '$class'})):getLastHalfWidth(get({This, displayInfoSingleton})),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'ABOUT'}), (HalfWidth - get({This, aboutBeginWidth})), (2 * get({This, charHeight})), get({This, anchor})),
-        InfoSize = array:size(get({This, info})),
+        (fun(Target_N67381) -> (erlang:get({Target_N67381, '$class'})):process(Target_N67381, Graphics) end)(erlang:get({This, myFontProcessor})),
+        HalfWidth = (fun(Target_N67430) -> (erlang:get({Target_N67430, '$class'})):getLastHalfWidth(Target_N67430) end)(erlang:get({This, displayInfoSingleton})),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'ABOUT'}), (HalfWidth - erlang:get({This, aboutBeginWidth})), (2 * erlang:get({This, charHeight})), erlang:get({This, anchor})),
+        InfoSize = array:size(erlang:get({This, info})),
         lists:foreach(fun(Index) ->
-            (get({Graphics, '$class'})):drawString(Graphics, array:get(Index, get({This, info})), (HalfWidth - array:get(Index, get({This, infoBeginWidth}))), (((4 + Index)) * get({This, charHeight})), get({This, anchor}))
+            (erlang:get({Graphics, '$class'})):drawString(Graphics, array:get(Index, erlang:get({This, info})), (HalfWidth - array:get(Index, erlang:get({This, infoBeginWidth}))), (((4 + Index)) * erlang:get({This, charHeight})), erlang:get({This, anchor}))
         end, lists:seq(0, InfoSize - 1)),
-        Size = array:size(get({This, developers})),
+        Size = array:size(erlang:get({This, developers})),
         lists:foreach(fun(Index) ->
-            (get({Graphics, '$class'})):drawString(Graphics, array:get(Index, get({This, developers})), (HalfWidth - array:get(Index, get({This, developersBeginWidth}))), ((((5 + InfoSize) + Index)) * get({This, charHeight})), get({This, anchor}))
+            (erlang:get({Graphics, '$class'})):drawString(Graphics, array:get(Index, erlang:get({This, developers})), (HalfWidth - array:get(Index, erlang:get({This, developersBeginWidth}))), ((((5 + InfoSize) + Index)) * erlang:get({This, charHeight})), erlang:get({This, anchor}))
         end, lists:seq(0, Size - 1)).
 

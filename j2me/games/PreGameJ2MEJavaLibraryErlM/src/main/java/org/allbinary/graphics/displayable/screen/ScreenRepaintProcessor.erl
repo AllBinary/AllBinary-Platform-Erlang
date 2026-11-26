@@ -31,16 +31,16 @@ init_fields(This) ->
 new(Displayable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Displayable),
     This.
 
 '$init'(This, Displayable) ->
     'Processor':'$init'(This),
     init_fields(This),
-        put({This, displayable}, Displayable).
+        erlang:put({This, displayable}, Displayable).
 
 % throws Exception
 process(This) ->
-        'ScreenRepaintUtil':repaint(get({This, displayable})).
+        'ScreenRepaintUtil':repaint(erlang:get({This, displayable})).
 

@@ -33,27 +33,27 @@
     apply('RaceTrackDropCellPositionGenerator', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'RaceTrackRandomDropCellPositionGenerator':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'RaceTrackRandomDropCellPositionGenerator':new()),
     ok.
 
 init_fields(This) ->
-    put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
-    put({This, cellsPerRowOrColumn}, 3),
-    put({This, totalCells}, (get({This, cellsPerRowOrColumn}) * get({This, cellsPerRowOrColumn}))),
-    put({This, rowArray}, array:from_list([0, 1, 2, 0, 1, 2, 0, 1, 2])),
-    put({This, columnArray}, array:from_list([0, 0, 0, 1, 1, 1, 2, 2, 2])),
+    erlang:put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
+    erlang:put({This, cellsPerRowOrColumn}, 3),
+    erlang:put({This, totalCells}, (erlang:get({This, cellsPerRowOrColumn}) * erlang:get({This, cellsPerRowOrColumn}))),
+    erlang:put({This, rowArray}, array:from_list([0, 1, 2, 0, 1, 2, 0, 1, 2])),
+    erlang:put({This, columnArray}, array:from_list([0, 0, 0, 1, 1, 1, 2, 2, 2])),
     allbinary_java:init_field(This, cellWidth, 0),
     allbinary_java:init_field(This, cellHeight, 0),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('RaceTrackRandomDropCellPositionGenerator', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('RaceTrackRandomDropCellPositionGenerator', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -65,24 +65,24 @@ new() ->
 % throws Exception
 update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
         'RaceTrackDropCellPositionGenerator':update(This, AllBinaryGameLayerManager, GeographicMapInterface),
-        TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        put({This, cellWidth}, ((get({TiledLayer, '$class'})):getCellWidth(TiledLayer) / get({This, cellsPerRowOrColumn}))),
-        put({This, cellHeight}, ((get({TiledLayer, '$class'})):getCellHeight(TiledLayer) / get({This, cellsPerRowOrColumn}))).
+        TiledLayer = (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
+        erlang:put({This, cellWidth}, allbinary_java:divide((erlang:get({TiledLayer, '$class'})):getCellWidth(TiledLayer), erlang:get({This, cellsPerRowOrColumn}))),
+        erlang:put({This, cellHeight}, allbinary_java:divide((erlang:get({TiledLayer, '$class'})):getCellHeight(TiledLayer), erlang:get({This, cellsPerRowOrColumn}))).
 
 % throws Exception
 drop(This, AllBinaryLayerManager, Index) when is_integer(Index) ->
-        GeographicMapCellPosition = (get({get({This, list}), '$class'})):get(get({This, list}), Index),
-        Point = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
-        RandomCell = (get({get({This, myRandomFactory}), '$class'})):getAbsoluteNextInt(get({This, myRandomFactory}), get({This, totalCells})),
-        Row = array:get(RandomCell, get({This, rowArray})),
-        Column = array:get(RandomCell, get({This, columnArray})),
-        X = ((get({Point, '$class'})):getX(Point) + ((Row * get({This, cellWidth})))),
-        Y = ((get({Point, '$class'})):getY(Point) + ((Column * get({This, cellHeight})))),
-        PickedUpLayerInterfaceFactory = (fun(Target_N67141) -> (get({Target_N67141, '$class'})):getRandomInstance(Target_N67141) end)('DropLayerFactory':getInstance()),
-        TiledLayer = (get({get({This, raceTrackGeographicMap}), '$class'})):getAllBinaryTiledLayer(get({This, raceTrackGeographicMap})),
-        PickupLayer = (fun(Target_N67241) -> (get({Target_N67241, '$class'})):getInstanceXYZ(Target_N67241, PickedUpLayerInterfaceFactory, X, Y, ((get({TiledLayer, '$class'})):getZP(TiledLayer) + 3)) end)('PickupLayerCircularStaticPool':getInstance()),
-        (get({PickupLayer, '$class'})):setTiledLayer(PickupLayer, TiledLayer),
-        (get({AllBinaryLayerManager, '$class'})):append(AllBinaryLayerManager, PickupLayer);
+        GeographicMapCellPosition = (fun(Target_N66736) -> (erlang:get({Target_N66736, '$class'})):get(Target_N66736, Index) end)(erlang:get({This, list})),
+        Point = (erlang:get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
+        RandomCell = (fun(Target_N66849) -> (erlang:get({Target_N66849, '$class'})):getAbsoluteNextInt(Target_N66849, erlang:get({This, totalCells})) end)(erlang:get({This, myRandomFactory})),
+        Row = array:get(RandomCell, erlang:get({This, rowArray})),
+        Column = array:get(RandomCell, erlang:get({This, columnArray})),
+        X = ((erlang:get({Point, '$class'})):getX(Point) + ((Row * erlang:get({This, cellWidth})))),
+        Y = ((erlang:get({Point, '$class'})):getY(Point) + ((Column * erlang:get({This, cellHeight})))),
+        PickedUpLayerInterfaceFactory = (fun(Target_N67141) -> (erlang:get({Target_N67141, '$class'})):getRandomInstance(Target_N67141) end)('DropLayerFactory':getInstance()),
+        TiledLayer = (fun(Target_N67192) -> (erlang:get({Target_N67192, '$class'})):getAllBinaryTiledLayer(Target_N67192) end)(erlang:get({This, raceTrackGeographicMap})),
+        PickupLayer = (fun(Target_N67241) -> (erlang:get({Target_N67241, '$class'})):getInstanceXYZ(Target_N67241, PickedUpLayerInterfaceFactory, X, Y, ((erlang:get({TiledLayer, '$class'})):getZP(TiledLayer) + 3)) end)('PickupLayerCircularStaticPool':getInstance()),
+        (erlang:get({PickupLayer, '$class'})):setTiledLayer(PickupLayer, TiledLayer),
+        (erlang:get({AllBinaryLayerManager, '$class'})):append(AllBinaryLayerManager, PickupLayer);
 drop(This, Argument1, Argument2) ->
     'RaceTrackDropCellPositionGenerator':drop(This, Argument1, Argument2).
 

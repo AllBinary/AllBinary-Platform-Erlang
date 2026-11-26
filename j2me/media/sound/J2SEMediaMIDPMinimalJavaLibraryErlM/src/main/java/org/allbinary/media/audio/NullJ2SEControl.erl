@@ -29,7 +29,7 @@ init_fields(This) ->
 new(Type) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Type),
     This.
 

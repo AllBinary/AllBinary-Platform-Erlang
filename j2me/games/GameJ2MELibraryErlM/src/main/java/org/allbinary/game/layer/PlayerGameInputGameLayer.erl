@@ -41,19 +41,19 @@ init_fields(This) ->
 new(PlayerInputId) when is_integer(PlayerInputId) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PlayerInputId),
     This.
 
 '$init'(This, PlayerInputId) when is_integer(PlayerInputId) ->
-        'AllBinaryGameLayer':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'StaticViewPosition':new(0, 0, 0)),
+        'AllBinaryGameLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'StaticViewPosition':new(0, 0, 0)),
         init_fields(This),
-        put({This, playerGameInput}, 'PlayerGameInput':new((get({This, '$class'})):getGameKeyEventList(This), 'BasicArrayListD':new(), PlayerInputId)),
+        erlang:put({This, playerGameInput}, 'PlayerGameInput':new((erlang:get({This, '$class'})):getGameKeyEventList(This), 'BasicArrayListD':new(), PlayerInputId)),
         CanvasStrings = 'CanvasStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Danger Danger Danger: Should Not Be Called Except For Testing Input", This, get({CanvasStrings, 'PAINT'})).
+        (fun(Target_N66138) -> (erlang:get({Target_N66138, '$class'})):putF(Target_N66138, "Danger Danger Danger: Should Not Be Called Except For Testing Input", This, erlang:get({CanvasStrings, 'PAINT'})) end)(erlang:get({This, logUtil})).
 
 getPlayerGameInput(This) ->
-        get({This, playerGameInput}).
+        erlang:get({This, playerGameInput}).
 
 initInputProcessors(This) ->
         ok.

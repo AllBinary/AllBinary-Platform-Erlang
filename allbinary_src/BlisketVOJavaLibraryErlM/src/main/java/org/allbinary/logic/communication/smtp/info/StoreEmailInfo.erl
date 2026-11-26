@@ -29,7 +29,7 @@
     apply('BasicEmailInfo', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, storeFrontInterface, undefined),
     ok.
 
@@ -37,25 +37,25 @@ init_fields(This) ->
 new(StoreFrontInterface, Subject, TextBody) when (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface, Subject, TextBody),
     This.
 
 '$init'(This, StoreFrontInterface, Subject, TextBody) when (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined) ->
         'BasicEmailInfo':'$init'(This, Subject, TextBody),
         init_fields(This),
-        case (fun(Target_N65989) -> (get({Target_N65989, '$class'})):contains(Target_N65989, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N65989) -> (erlang:get({Target_N65989, '$class'})):contains(Target_N65989, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
+            (fun(Target_N66098) -> (erlang:get({Target_N66098, '$class'})):putF(Target_N66098, erlang:get({CommonStrings, 'START'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, storeFrontInterface}, StoreFrontInterface),
-        (get({This, '$class'})):init(This).
+        erlang:put({This, storeFrontInterface}, StoreFrontInterface),
+        (erlang:get({This, '$class'})):init(This).
 
 % throws Exception
 init(This) ->
-        ContextConfigurationInterface = (get({get({This, storeFrontInterface}), '$class'})):getContextConfigurationInterface(get({This, storeFrontInterface})),
-        EmailServerConfigurationInterface = (get({ContextConfigurationInterface, '$class'})):getEmailServerConfigurationInterface(ContextConfigurationInterface),
-        (get({This, '$class'})):setEmailServerConfigurationInterface(This, EmailServerConfigurationInterface).
+        ContextConfigurationInterface = (fun(Target_N66300) -> (erlang:get({Target_N66300, '$class'})):getContextConfigurationInterface(Target_N66300) end)(erlang:get({This, storeFrontInterface})),
+        EmailServerConfigurationInterface = (erlang:get({ContextConfigurationInterface, '$class'})):getEmailServerConfigurationInterface(ContextConfigurationInterface),
+        (erlang:get({This, '$class'})):setEmailServerConfigurationInterface(This, EmailServerConfigurationInterface).
 

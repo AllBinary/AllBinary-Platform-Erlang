@@ -30,14 +30,14 @@
 -allbinary_implements(['PaymentGatewayInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,16 +50,16 @@ getInstance(This, HttpServletRequest) ->
         try
         CommonStrings = 'CommonStrings':getInstance(),
         try
-            case (fun(Target_N66111) -> (get({Target_N66111, '$class'})):contains(Target_N66111, get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66111) -> (erlang:get({Target_N66111, '$class'})):contains(Target_N66111, erlang:get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Getting", This, get({CommonStrings, 'GET_INSTANCE'}));
+                (fun(Target_N66170) -> (erlang:get({Target_N66170, '$class'})):putF(Target_N66170, "Getting", This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', (get({This, '$class'})):getInstance(This, (fun(Target_N66234) -> (get({Target_N66234, '$class'})):toHashMap(Target_N66234) end)('RequestParams':new(HttpServletRequest)))})
+            throw({'$return', (erlang:get({This, '$class'})):getInstance(This, (fun(Target_N66234) -> (erlang:get({Target_N66234, '$class'})):toHashMap(Target_N66234) end)('RequestParams':new(HttpServletRequest)))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66283) -> (get({Target_N66283, '$class'})):contains(Target_N66283, get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66283) -> (erlang:get({Target_N66283, '$class'})):contains(Target_N66283, erlang:get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getInstance(HttpServletRequest)", E);
+                (fun(Target_N66342) -> (erlang:get({Target_N66342, '$class'})):put(Target_N66342, erlang:get({CommonStrings, 'EXCEPTION'}), This, "getInstance(HttpServletRequest)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -75,16 +75,16 @@ getInstance__LHttpServletRequest_2(This, HttpServletRequest) ->
         try
         CommonStrings = 'CommonStrings':getInstance(),
         try
-            case (fun(Target_N66111) -> (get({Target_N66111, '$class'})):contains(Target_N66111, get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66111) -> (erlang:get({Target_N66111, '$class'})):contains(Target_N66111, erlang:get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Getting", This, get({CommonStrings, 'GET_INSTANCE'}));
+                (fun(Target_N66170) -> (erlang:get({Target_N66170, '$class'})):putF(Target_N66170, "Getting", This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', (get({This, '$class'})):getInstance(This, (fun(Target_N66234) -> (get({Target_N66234, '$class'})):toHashMap(Target_N66234) end)('RequestParams':new(HttpServletRequest)))})
+            throw({'$return', (erlang:get({This, '$class'})):getInstance(This, (fun(Target_N66234) -> (erlang:get({Target_N66234, '$class'})):toHashMap(Target_N66234) end)('RequestParams':new(HttpServletRequest)))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66283) -> (get({Target_N66283, '$class'})):contains(Target_N66283, get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66283) -> (erlang:get({Target_N66283, '$class'})):contains(Target_N66283, erlang:get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getInstance(HttpServletRequest)", E);
+                (fun(Target_N66342) -> (erlang:get({Target_N66342, '$class'})):put(Target_N66342, erlang:get({CommonStrings, 'EXCEPTION'}), This, "getInstance(HttpServletRequest)", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -93,28 +93,28 @@ getInstance__LHttpServletRequest_2(This, HttpServletRequest) ->
 
 % throws Exception
 getInstance__LBasicPaymentType_2(This, PaymentType) ->
-        HashMap = (fun(Target_N66505) -> (get({Target_N66505, '$class'})):createHashMap(Target_N66505) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, (fun(Target_N66565) -> (get({Target_N66565, '$class'})):toString(Target_N66565) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), (get({PaymentType, '$class'})):getName(PaymentType)),
-        (get({This, '$class'})):getInstance(This, HashMap).
+        HashMap = (fun(Target_N66505) -> (erlang:get({Target_N66505, '$class'})):createHashMap(Target_N66505) end)('StdUtil':getInstance()),
+        (erlang:get({HashMap, '$class'})):put(HashMap, (fun(Target_N66565) -> (erlang:get({Target_N66565, '$class'})):toString(Target_N66565) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), (erlang:get({PaymentType, '$class'})):getName(PaymentType)),
+        (erlang:get({This, '$class'})):getInstance(This, HashMap).
 
 % throws Exception
 getInstance__LHashMap_2(This, HashMap) ->
         try
         CommonStrings = 'CommonStrings':getInstance(),
         try
-            GatewayName = (get({HashMap, '$class'})):get(HashMap, (fun(Target_N66784) -> (get({Target_N66784, '$class'})):toString(Target_N66784) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))),
-            PaymentType = (fun(Target_N66846) -> (get({Target_N66846, '$class'})):get(Target_N66846, GatewayName) end)('BasicPaymentTypeUtil':getInstance()),
-            case (fun(Target_N66900) -> (get({Target_N66900, '$class'})):contains(Target_N66900, get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            GatewayName = (erlang:get({HashMap, '$class'})):get(HashMap, (fun(Target_N66784) -> (erlang:get({Target_N66784, '$class'})):toString(Target_N66784) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'NAME')))),
+            PaymentType = (fun(Target_N66846) -> (erlang:get({Target_N66846, '$class'})):get(Target_N66846, GatewayName) end)('BasicPaymentTypeUtil':getInstance()),
+            case (fun(Target_N66900) -> (erlang:get({Target_N66900, '$class'})):contains(Target_N66900, erlang:get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Getting PaymentGatewayInterface for PaymentType: ", (get({PaymentType, '$class'})):getName(PaymentType)]), " with: "]), HashMap]), This, get({CommonStrings, 'GET_INSTANCE'}));
+                (fun(Target_N66959) -> (erlang:get({Target_N66959, '$class'})):putF(Target_N66959, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Getting PaymentGatewayInterface for PaymentType: ", (erlang:get({PaymentType, '$class'})):getName(PaymentType)]), " with: "]), HashMap]), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            PaymentGatewayInterfaceFactoryInterface = (get({PaymentType, '$class'})):getPaymentGatewayInterfaceFactoryInterface(PaymentType),
-            throw({'$return', (get({PaymentGatewayInterfaceFactoryInterface, '$class'})):getInstance(PaymentGatewayInterfaceFactoryInterface, HashMap)})
+            PaymentGatewayInterfaceFactoryInterface = (erlang:get({PaymentType, '$class'})):getPaymentGatewayInterfaceFactoryInterface(PaymentType),
+            throw({'$return', (erlang:get({PaymentGatewayInterfaceFactoryInterface, '$class'})):getInstance(PaymentGatewayInterfaceFactoryInterface, HashMap)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67140) -> (get({Target_N67140, '$class'})):contains(Target_N67140, get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67140) -> (erlang:get({Target_N67140, '$class'})):contains(Target_N67140, erlang:get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E);
+                (fun(Target_N67199) -> (erlang:get({Target_N67199, '$class'})):put(Target_N67199, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

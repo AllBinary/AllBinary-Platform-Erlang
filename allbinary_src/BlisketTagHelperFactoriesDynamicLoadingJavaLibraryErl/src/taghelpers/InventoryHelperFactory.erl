@@ -22,8 +22,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "taghelpers.InventoryHelper"),
-    put({?MODULE, 'FACTORYNAME'}, "taghelpers.InventoryHelperFactory"),
+    erlang:put({?MODULE, 'CLASSNAME'}, "taghelpers.InventoryHelper"),
+    erlang:put({?MODULE, 'FACTORYNAME'}, "taghelpers.InventoryHelperFactory"),
     ok.
 
 init_fields(This) ->
@@ -33,7 +33,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,5 +43,5 @@ new() ->
 
 % throws LicensingException
 getInstance(HashMap, PageContext) ->
-        'HelperFactory':getInstance(get(allbinary_java:static_key('InventoryHelperFactory', 'FACTORYNAME')), get(allbinary_java:static_key('InventoryHelperFactory', 'CLASSNAME')), HashMap, PageContext).
+        'HelperFactory':getInstance(erlang:get(allbinary_java:static_key('InventoryHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('InventoryHelperFactory', 'CLASSNAME')), HashMap, PageContext).
 

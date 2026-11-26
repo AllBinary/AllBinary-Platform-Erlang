@@ -35,25 +35,25 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'TableTag':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'UserHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'UserHelperFactory':new()).
+        (erlang:get({This, '$class'})):setTagHelperFactory(This, 'UserHelperFactory':new()),
+        (erlang:get({This, '$class'})):setTagRequestHelperFactory(This, 'UserHelperFactory':new()).
 
 setRole(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, role}, Value),
-        (fun(Target_N65915) -> (get({Target_N65915, '$class'})):put(Target_N65915, get(allbinary_java:static_key('UserRoleData', 'NAME')), get({This, role})) end)((get({This, '$class'})):getPropertiesHashMap(This));
+        erlang:put({This, role}, Value),
+        (fun(Target_N65915) -> (erlang:get({Target_N65915, '$class'})):put(Target_N65915, erlang:get(allbinary_java:static_key('UserRoleData', 'NAME')), erlang:get({This, role})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This));
 setRole(This, Argument1) ->
     'TableTag':setRole(This, Argument1).
 
 setEnable(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, enable}, Value),
-        (fun(Target_N66041) -> (get({Target_N66041, '$class'})):put(Target_N66041, get({'EntryData':getInstance(), 'ENABLE'}), get({This, enable})) end)((get({This, '$class'})):getPropertiesHashMap(This));
+        erlang:put({This, enable}, Value),
+        (fun(Target_N66041) -> (erlang:get({Target_N66041, '$class'})):put(Target_N66041, erlang:get({'EntryData':getInstance(), 'ENABLE'}), erlang:get({This, enable})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This));
 setEnable(This, Argument1) ->
     'TableTag':setEnable(This, Argument1).
 
@@ -61,15 +61,15 @@ setEnable(This, Argument1) ->
 doStartTag(This) ->
         try
         try
-            case (get({This, '$class'})):isEnabled(This) of
+            case (erlang:get({This, '$class'})):isEnabled(This) of
                 true ->
                 throw({'$return', 'TableTag':doStartTag(This)});
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

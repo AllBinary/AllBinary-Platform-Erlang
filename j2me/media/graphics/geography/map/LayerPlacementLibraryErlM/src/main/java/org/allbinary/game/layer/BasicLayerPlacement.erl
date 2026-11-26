@@ -27,25 +27,25 @@ init_fields(This) ->
 new(LayerType, Width, Height) when is_integer(Width), is_integer(Height) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, LayerType, Width, Height),
     This.
 
 '$init'(This, LayerType, Width, Height) when is_integer(Width), is_integer(Height) ->
     init_fields(This),
-        put({This, layerType}, LayerType),
-        put({This, width}, Width),
-        put({This, height}, Height).
+        erlang:put({This, layerType}, LayerType),
+        erlang:put({This, width}, Width),
+        erlang:put({This, height}, Height).
 
 getWidth(This) ->
-        get({This, width}).
+        erlang:get({This, width}).
 
 getHeight(This) ->
-        get({This, height}).
+        erlang:get({This, height}).
 
 getLayerType(This) ->
-        get({This, layerType}).
+        erlang:get({This, layerType}).
 
 setLayerType(This, LayerType) ->
-        put({This, layerType}, LayerType).
+        erlang:put({This, layerType}, LayerType).
 

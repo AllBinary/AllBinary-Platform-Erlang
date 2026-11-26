@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,7 +39,7 @@ new() ->
 
 getInstance() ->
         try
-        SDK_VERSION = (fun(Target_N65784) -> (get({Target_N65784, '$class'})):getVersion(Target_N65784) end)('AndroidInfoFactory':getInstance()),
+        SDK_VERSION = (fun(Target_N65784) -> (erlang:get({Target_N65784, '$class'})):getVersion(Target_N65784) end)('AndroidInfoFactory':getInstance()),
         case (SDK_VERSION =< 4) of
             true ->
             throw({'$return', 'ActivityFractureUtilAPI1':getInstance()});

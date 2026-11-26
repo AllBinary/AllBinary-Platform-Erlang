@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,6 +49,6 @@ getInstance__LHashMap_2(HashMap) ->
 
 % throws Exception, MoneyException
 getInstance__LHttpServletRequest_2(Request) ->
-        'Item':new((fun(Target_N65902) -> (get({Target_N65902, '$class'})):toHashMap(Target_N65902) end)('RequestParams':new(Request))).
+        'Item':new((fun(Target_N65902) -> (erlang:get({Target_N65902, '$class'})):toHashMap(Target_N65902) end)('RequestParams':new(Request))).
 
 

@@ -18,12 +18,12 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'WHO'}, "PERMISSIONSITEM_WHO"),
-    put({?MODULE, 'WHAT'}, "PERMISSIONSITEM_WHAT"),
-    put({?MODULE, 'TYPE'}, "PERMISSIONSITEM_TYPE"),
-    put({?MODULE, 'START_TIME'}, "PERMISSIONSITEM_START_TIME"),
-    put({?MODULE, 'END_TIME'}, "PERMISSIONSITEM_END_TIME"),
-    put({?MODULE, 'REMOTE_ADDR'}, "PERMISSIONSITEM_REMOTE_ADDR"),
+    erlang:put({?MODULE, 'WHO'}, "PERMISSIONSITEM_WHO"),
+    erlang:put({?MODULE, 'WHAT'}, "PERMISSIONSITEM_WHAT"),
+    erlang:put({?MODULE, 'TYPE'}, "PERMISSIONSITEM_TYPE"),
+    erlang:put({?MODULE, 'START_TIME'}, "PERMISSIONSITEM_START_TIME"),
+    erlang:put({?MODULE, 'END_TIME'}, "PERMISSIONSITEM_END_TIME"),
+    erlang:put({?MODULE, 'REMOTE_ADDR'}, "PERMISSIONSITEM_REMOTE_ADDR"),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

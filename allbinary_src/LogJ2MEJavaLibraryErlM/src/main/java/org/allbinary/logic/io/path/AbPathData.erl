@@ -21,23 +21,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbPathData':new()),
+    erlang:put({?MODULE, instance}, 'AbPathData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EXTENSION_SEP'}, get({'CommonSeps':getInstance(), 'PERIOD'})),
-    put({This, 'SEPARATORCHAR'}, $/),
-    put({This, 'SEPARATOR'}, get({'CommonSeps':getInstance(), 'FORWARD_SLASH'})),
+    erlang:put({This, 'EXTENSION_SEP'}, erlang:get({'CommonSeps':getInstance(), 'PERIOD'})),
+    erlang:put({This, 'SEPARATORCHAR'}, $/),
+    erlang:put({This, 'SEPARATOR'}, erlang:get({'CommonSeps':getInstance(), 'FORWARD_SLASH'})),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbPathData', instance)).
+        erlang:get(allbinary_java:static_key('AbPathData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

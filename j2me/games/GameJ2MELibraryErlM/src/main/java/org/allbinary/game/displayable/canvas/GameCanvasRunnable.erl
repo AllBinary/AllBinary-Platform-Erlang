@@ -27,36 +27,36 @@
     apply('GameRunnable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, gameTickDisplayInfoSingleton}, 'GameTickDisplayInfoSingleton':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, gameTickDisplayInfoSingleton}, 'GameTickDisplayInfoSingleton':getInstance()),
     allbinary_java:init_field(This, allBinaryGameCanvas, undefined),
-    put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
+    erlang:put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
     ok.
 
 
 new(AllBinaryGameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AllBinaryGameCanvas),
     This.
 
 '$init'(This, AllBinaryGameCanvas) ->
     'GameRunnable':'$init'(This),
     init_fields(This),
-        put({This, allBinaryGameCanvas}, AllBinaryGameCanvas).
+        erlang:put({This, allBinaryGameCanvas}, AllBinaryGameCanvas).
 
 run(This) ->
         try
-            (fun(Target_N66012) -> (get({Target_N66012, '$class'})):setStartTime(Target_N66012, (get({get({This, gameTickTimeDelayHelper}), '$class'})):setStartTime(get({This, gameTickTimeDelayHelper}))) end)((get({get({This, allBinaryGameCanvas}), '$class'})):getLoopTimeHelperP(get({This, allBinaryGameCanvas}))),
-            (get({get({This, gameTickDisplayInfoSingleton}), '$class'})):update(get({This, gameTickDisplayInfoSingleton})),
-            (get({get({This, allBinaryGameCanvas}), '$class'})):processGame(get({This, allBinaryGameCanvas}))
+            (fun(Target_N66012) -> (erlang:get({Target_N66012, '$class'})):setStartTime(Target_N66012, (fun(Target_N66040) -> (erlang:get({Target_N66040, '$class'})):setStartTime(Target_N66040) end)(erlang:get({This, gameTickTimeDelayHelper}))) end)((fun(Target_N66019) -> (erlang:get({Target_N66019, '$class'})):getLoopTimeHelperP(Target_N66019) end)(erlang:get({This, allBinaryGameCanvas}))),
+            (fun(Target_N66069) -> (erlang:get({Target_N66069, '$class'})):update(Target_N66069) end)(erlang:get({This, gameTickDisplayInfoSingleton})),
+            (fun(Target_N66092) -> (erlang:get({Target_N66092, '$class'})):processGame(Target_N66092) end)(erlang:get({This, allBinaryGameCanvas}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
+            (fun(Target_N66177) -> (erlang:get({Target_N66177, '$class'})):put(Target_N66177, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 processLoopSleep(This) ->
-        (get({get({This, allBinaryGameCanvas}), '$class'})):processLoopSleep(get({This, allBinaryGameCanvas})).
+        (fun(Target_N66304) -> (erlang:get({Target_N66304, '$class'})):processLoopSleep(Target_N66304) end)(erlang:get({This, allBinaryGameCanvas})).
 

@@ -28,31 +28,31 @@
 init_fields(This) ->
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, gameInputProcessorInterface, undefined),
-    put({This, 'NAME_LABEL'}, " GameInputProcessorInterface: "),
+    erlang:put({This, 'NAME_LABEL'}, " GameInputProcessorInterface: "),
     ok.
 
 
 new(Name, GameInputProcessorInterface) when (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, GameInputProcessorInterface),
     This.
 
 '$init'(This, Name, GameInputProcessorInterface) when (is_list(Name) orelse Name =:= undefined) ->
         'PlayerGameInput':'$init'(This, 'BasicArrayListD':new(), 'BasicArrayListD':new(), (-1)),
         init_fields(This),
-        put({This, name}, Name),
-        put({This, gameInputProcessorInterface}, GameInputProcessorInterface).
+        erlang:put({This, name}, Name),
+        erlang:put({This, gameInputProcessorInterface}, GameInputProcessorInterface).
 
 update(This) ->
         try
-            List = (get({This, '$class'})):getGameKeyEventList(This),
-            (get({get({This, gameInputProcessorInterface}), '$class'})):onInput(get({This, gameInputProcessorInterface}), List)
+            List = (erlang:get({This, '$class'})):getGameKeyEventList(This),
+            (fun(Target_N65990) -> (erlang:get({Target_N65990, '$class'})):onInput(Target_N65990, List) end)(erlang:get({This, gameInputProcessorInterface}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'UPDATE'}), E)
+            (fun(Target_N66036) -> (erlang:get({Target_N66036, '$class'})):put(Target_N66036, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'UPDATE'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 toString(This) ->
-        (fun(Target_N66211) -> (get({Target_N66211, '$class'})):toString(Target_N66211) end)((fun(Target_N66218) -> (get({Target_N66218, '$class'})):append(Target_N66218, get({This, name})) end)((fun(Target_N66225) -> (get({Target_N66225, '$class'})):append(Target_N66225, get({This, 'NAME_LABEL'})) end)((fun(Target_N66232) -> (get({Target_N66232, '$class'})):append(Target_N66232, 'PlayerGameInput':toString(This)) end)('StringMaker':new())))).
+        (fun(Target_N66211) -> (erlang:get({Target_N66211, '$class'})):toString(Target_N66211) end)((fun(Target_N66218) -> (erlang:get({Target_N66218, '$class'})):append(Target_N66218, erlang:get({This, name})) end)((fun(Target_N66225) -> (erlang:get({Target_N66225, '$class'})):append(Target_N66225, erlang:get({This, 'NAME_LABEL'})) end)((fun(Target_N66232) -> (erlang:get({Target_N66232, '$class'})):append(Target_N66232, 'PlayerGameInput':toString(This)) end)('StringMaker':new())))).
 

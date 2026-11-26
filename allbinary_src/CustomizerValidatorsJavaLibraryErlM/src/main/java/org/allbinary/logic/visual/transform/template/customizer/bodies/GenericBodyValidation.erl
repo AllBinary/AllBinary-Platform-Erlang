@@ -41,7 +41,7 @@
     apply('Validation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, body, undefined),
     ok.
 
@@ -49,63 +49,63 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'Validation':'$init'(This),
     init_fields(This),
-        put({This, body}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+        erlang:put({This, body}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
 
 new(Document) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Document),
     This.
 
 '$init'(This, Document) ->
     'Validation':'$init'(This),
     init_fields(This),
-        NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'BodyData':getInstance(), 'NAME'})),
+        NodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get({'BodyData':getInstance(), 'NAME'})),
         lists:foreach(fun(Index) ->
-            ABodyNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            ABodyValueNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DomData', 'VALUE')), (get({ABodyNode, '$class'})):getChildNodes(ABodyNode)),
-            put({This, body}, 'DomNodeHelper':getTextNodeValue(ABodyValueNode))
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1))
+            ABodyNode = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
+            ABodyValueNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DomData', 'VALUE')), (erlang:get({ABodyNode, '$class'})):getChildNodes(ABodyNode)),
+            erlang:put({This, body}, 'DomNodeHelper':getTextNodeValue(ABodyValueNode))
+        end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 % throws Exception
 getFormData(This, HashMap) ->
-        put({This, body}, (get({HashMap, '$class'})):get(HashMap, get({'BodyData':getInstance(), 'NAME'}))).
+        erlang:put({This, body}, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'BodyData':getInstance(), 'NAME'}))).
 
 isValid(This) ->
         try
         try
-            put({local, isValid}, true),
-            case (fun(Target_N66982) -> (get({Target_N66982, '$class'})):contains(Target_N66982, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            erlang:put({local, ?MODULE, 'N66920', isValid}, true),
+            case (fun(Target_N66982) -> (erlang:get({Target_N66982, '$class'})):contains(Target_N66982, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N67041) -> (erlang:get({Target_N67041, '$class'})):putF(Target_N67041, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            case (not (fun(Target_N67115) -> (get({Target_N67115, '$class'})):isValidNotRequired(Target_N67115, get({This, body}), get({'BodyData':getInstance(), 'MIN'}), get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))) end)('StringValidationUtil':getInstance())) of
+            case (not (fun(Target_N67115) -> (erlang:get({Target_N67115, '$class'})):isValidNotRequired(Target_N67115, erlang:get({This, body}), erlang:get({'BodyData':getInstance(), 'MIN'}), erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))) end)('StringValidationUtil':getInstance())) of
                 true ->
-                put({local, isValid}, false);
+                erlang:put({local, ?MODULE, 'N66920', isValid}, false);
                 false -> ok
             end,
-            case (fun(Target_N67238) -> (get({Target_N67238, '$class'})):contains(Target_N67238, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67238) -> (erlang:get({Target_N67238, '$class'})):contains(Target_N67238, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["BodyValidation: ", get({local, isValid})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
+                (fun(Target_N67297) -> (erlang:get({Target_N67297, '$class'})):putF(Target_N67297, allbinary_java:string_concat(["BodyValidation: ", erlang:get({local, ?MODULE, 'N66920', isValid})]), This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'})) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', get({local, isValid})})
+            throw({'$return', erlang:get({local, ?MODULE, 'N66920', isValid})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67389) -> (get({Target_N67389, '$class'})):contains(Target_N67389, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67389) -> (erlang:get({Target_N67389, '$class'})):contains(Target_N67389, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N67448) -> (erlang:get({Target_N67448, '$class'})):put(Target_N67448, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -117,16 +117,16 @@ validationInfo(This) ->
         try
             StringBuffer = 'StringMaker':new(),
             begin
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Error: Data submitted is < "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({'BodyData':getInstance(), 'MIN'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " or > "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))))
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Error: Data submitted is < "),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get({'BodyData':getInstance(), 'MIN'}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " or > "),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))))
             end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67817) -> (get({Target_N67817, '$class'})):contains(Target_N67817, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67817) -> (erlang:get({Target_N67817, '$class'})):contains(Target_N67817, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N67876) -> (erlang:get({Target_N67876, '$class'})):put(Target_N67876, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})
@@ -141,6 +141,6 @@ toValidationInfoNode(This, Document) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'BodyData':getInstance(), 'NAME'}), get({This, body})),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get({'BodyData':getInstance(), 'NAME'}), erlang:get({This, body})),
         Node.
 

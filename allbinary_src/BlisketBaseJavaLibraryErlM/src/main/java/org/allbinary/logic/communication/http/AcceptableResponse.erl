@@ -20,22 +20,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 new(Candidate, TagName, Index) when (is_list(Candidate) orelse Candidate =:= undefined), (is_list(TagName) orelse TagName =:= undefined), is_integer(Index) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Candidate, TagName, Index),
     This.
 
 '$init'(This, Candidate, TagName, Index) when (is_list(Candidate) orelse Candidate =:= undefined), (is_list(TagName) orelse TagName =:= undefined), is_integer(Index) ->
     init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), TagName, This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
+        (fun(Target_N65759) -> (erlang:get({Target_N65759, '$class'})):putF(Target_N65759, TagName, This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
         AcceptableResponseUtil = 'AcceptableResponseUtil':getInstance(),
-        (get({get({AcceptableResponseUtil, candidateVector}), '$class'})):addAt(get({AcceptableResponseUtil, candidateVector}), Index, Candidate),
-        (get({get({AcceptableResponseUtil, tagNameVector}), '$class'})):addAt(get({AcceptableResponseUtil, tagNameVector}), Index, TagName).
+        (fun(Target_N65858) -> (erlang:get({Target_N65858, '$class'})):addAt(Target_N65858, Index, Candidate) end)(erlang:get({AcceptableResponseUtil, candidateVector})),
+        (fun(Target_N65905) -> (erlang:get({Target_N65905, '$class'})):addAt(Target_N65905, Index, TagName) end)(erlang:get({AcceptableResponseUtil, tagNameVector})).
 

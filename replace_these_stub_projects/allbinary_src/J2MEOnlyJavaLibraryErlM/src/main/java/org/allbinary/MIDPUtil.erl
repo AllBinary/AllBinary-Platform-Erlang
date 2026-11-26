@@ -26,7 +26,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MIDPUtil':new()),
+    erlang:put({?MODULE, instance}, 'MIDPUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,7 +44,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MIDPUtil', instance)).
+        erlang:get(allbinary_java:static_key('MIDPUtil', instance)).
 
 createImageWH(This, Width, Height) when is_integer(Width), is_integer(Height) ->
         'Image':createImage(Width, Height).
@@ -61,5 +61,5 @@ createPlayerFromInputStream(This, InputStream, Type) when (is_list(Type) orelse 
         'Manager':createPlayer(InputStream, Type).
 
 appendItem(This, Form, Item) ->
-        (get({Form, '$class'})):append(Form, Item).
+        (erlang:get({Form, '$class'})):append(Form, Item).
 

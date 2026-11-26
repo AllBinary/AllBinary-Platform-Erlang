@@ -30,19 +30,19 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'TOTAL_LISTENERS'}, " Total PlayerGameInput Listeners: "),
-    put({?MODULE, 'LISTENER_LABEL'}, " PlayerGameInput Listener: "),
+    erlang:put({?MODULE, 'TOTAL_LISTENERS'}, " Total PlayerGameInput Listeners: "),
+    erlang:put({?MODULE, 'LISTENER_LABEL'}, " PlayerGameInput Listener: "),
     ok.
 
 init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,33 +52,33 @@ new() ->
         ok.
 
 addListener(This, PlayerGameInput) ->
-        case (not (get({get({This, list}), '$class'})):contains(get({This, list}), PlayerGameInput)) of
+        case (not (fun(Target_N65926) -> (erlang:get({Target_N65926, '$class'})):contains(Target_N65926, PlayerGameInput) end)(erlang:get({This, list}))) of
             true ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), PlayerGameInput);
+            (fun(Target_N65965) -> (erlang:get({Target_N65965, '$class'})):add(Target_N65965, PlayerGameInput) end)(erlang:get({This, list}));
             false -> ok
         end.
 
 removeAllListeners(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})),
+        (fun(Target_N66047) -> (erlang:get({Target_N66047, '$class'})):clear(Target_N66047) end)(erlang:get({This, list})),
         'BasicEventHandler':removeAllListeners(This).
 
 removeListenerSingleThreaded(This, EventListenerInterface) ->
-        (get({get({This, list}), '$class'})):remove(get({This, list}), EventListenerInterface),
+        (fun(Target_N66125) -> (erlang:get({Target_N66125, '$class'})):remove(Target_N66125, EventListenerInterface) end)(erlang:get({This, list})),
         'BasicEventHandler':removeListenerSingleThreaded(This, EventListenerInterface).
 
 removeListener(This, EventListenerInterface) ->
-        (get({get({This, list}), '$class'})):remove(get({This, list}), EventListenerInterface),
+        (fun(Target_N66241) -> (erlang:get({Target_N66241, '$class'})):remove(Target_N66241, EventListenerInterface) end)(erlang:get({This, list})),
         'BasicEventHandler':removeListener(This, EventListenerInterface).
 
 % throws Exception
 fireEvent(This, EventObject) ->
-        put({local, index}, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
+        erlang:put({local, ?MODULE, 'N66350', index}, (fun(Target_N66643) -> (erlang:get({Target_N66643, '$class'})):size(Target_N66643) end)(erlang:get({This, list}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66350', index}, erlang:get({local, ?MODULE, 'N66350', index}) - 1), erlang:get({local, ?MODULE, 'N66350', index}) end >= 0) of true ->
             try
-                PlayerGameInput = array:get(get({local, index}), get({get({This, list}), objectArray})),
-                (get({PlayerGameInput, '$class'})):onDownGameKeyEvent(PlayerGameInput, EventObject)
+                PlayerGameInput = array:get(erlang:get({local, ?MODULE, 'N66350', index}), erlang:get({erlang:get({This, list}), objectArray})),
+                (erlang:get({PlayerGameInput, '$class'})):onDownGameKeyEvent(PlayerGameInput, EventObject)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E)
+                (fun(Target_N66506) -> (erlang:get({Target_N66506, '$class'})):put(Target_N66506, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
             end,
             Loop();
         false -> ok end end)(),
@@ -87,26 +87,26 @@ fireEvent(This, EventObject) ->
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         DownGameKeyEventListenerInterface = EventListenerInterface,
-        (get({DownGameKeyEventListenerInterface, '$class'})):onDownGameKeyEvent(DownGameKeyEventListenerInterface, EventObject).
+        (erlang:get({DownGameKeyEventListenerInterface, '$class'})):onDownGameKeyEvent(DownGameKeyEventListenerInterface, EventObject).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'BasicEventHandler':toString(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('DownGameKeyEventHandlerBase', 'TOTAL_LISTENERS'))),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        put({local, eventListenerInterface}, undefined),
-        Size = (get({get({This, list}), '$class'})):size(get({This, list})),
-        put({local, index}, 0),
-        (fun Loop() -> case (get({local, index}) < Size) of true ->
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'BasicEventHandler':toString(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('DownGameKeyEventHandlerBase', 'TOTAL_LISTENERS'))),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N67172) -> (erlang:get({Target_N67172, '$class'})):size(Target_N67172) end)(erlang:get({This, list}))),
+        erlang:put({local, ?MODULE, 'N67025', eventListenerInterface}, undefined),
+        Size = (fun(Target_N67239) -> (erlang:get({Target_N67239, '$class'})):size(Target_N67239) end)(erlang:get({This, list})),
+        erlang:put({local, ?MODULE, 'N67025', index}, 0),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N67025', index}) < Size) of true ->
             try
-                put({local, eventListenerInterface}, (get({get({This, list}), '$class'})):get(get({This, list}), get({local, index}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('DownGameKeyEventHandlerBase', 'LISTENER_LABEL'))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({local, eventListenerInterface}), '$class'})):toString(get({local, eventListenerInterface})))
+                erlang:put({local, ?MODULE, 'N67025', eventListenerInterface}, (fun(Target_N67331) -> (erlang:get({Target_N67331, '$class'})):get(Target_N67331, erlang:get({local, ?MODULE, 'N67025', index})) end)(erlang:get({This, list}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('DownGameKeyEventHandlerBase', 'LISTENER_LABEL'))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67431) -> (erlang:get({Target_N67431, '$class'})):toString(Target_N67431) end)(erlang:get({local, ?MODULE, 'N67025', eventListenerInterface})))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'TOSTRING'}), E)
+                (fun(Target_N67465) -> (erlang:get({Target_N67465, '$class'})):put(Target_N67465, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'TOSTRING'}), E) end)(erlang:get({This, logUtil}))
             end,
-            put({local, index}, get({local, index}) + 1),
+            erlang:put({local, ?MODULE, 'N67025', index}, erlang:get({local, ?MODULE, 'N67025', index}) + 1),
             Loop();
         false -> ok end end)(),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

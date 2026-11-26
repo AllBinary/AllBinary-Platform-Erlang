@@ -28,7 +28,7 @@
     apply('DemoGameBehavior', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'BaseGameBehavior':new()),
+    erlang:put({?MODULE, instanceC}, 'BaseGameBehavior':new()),
     ok.
 
 init_fields(This) ->
@@ -37,7 +37,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,61 +47,61 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BaseGameBehavior', instanceC)).
+        erlang:get(allbinary_java:static_key('BaseGameBehavior', instanceC)).
 
 % throws Exception
 init(This) ->
-        GameAdState = (fun(Target_N65931) -> (get({Target_N65931, '$class'})):getCurrentInstance(Target_N65931) end)('GameAdStateFactory':getInstance()),
-        (get({GameAdState, '$class'})):playingAdState(GameAdState).
+        GameAdState = (fun(Target_N65931) -> (erlang:get({Target_N65931, '$class'})):getCurrentInstance(Target_N65931) end)('GameAdStateFactory':getInstance()),
+        (erlang:get({GameAdState, '$class'})):playingAdState(GameAdState).
 
 pause(This, AllBinaryGameCanvas) ->
         Features = 'Features':getInstance(),
-        case (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AS_GAME_THREAD'})) of
+        case (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AS_GAME_THREAD'})) of
             true ->
             CurrentDisplayableFactory = 'CurrentDisplayableFactory':getInstance(),
-            (get({CurrentDisplayableFactory, '$class'})):setRunnable(CurrentDisplayableFactory, get({AllBinaryGameCanvas, gamePauseRunnable}));
+            (erlang:get({CurrentDisplayableFactory, '$class'})):setRunnable(CurrentDisplayableFactory, erlang:get({AllBinaryGameCanvas, gamePauseRunnable}));
             false -> ok
         end.
 
 unPause(This, AllBinaryGameCanvas) ->
-        case (fun(Target_N66309) -> (get({Target_N66309, '$class'})):isDefault(Target_N66309, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AS_GAME_THREAD'})) end)('Features':getInstance()) of
+        case (fun(Target_N66309) -> (erlang:get({Target_N66309, '$class'})):isDefault(Target_N66309, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AS_GAME_THREAD'})) end)('Features':getInstance()) of
             true ->
             CurrentDisplayableFactory = 'CurrentDisplayableFactory':getInstance(),
-            (get({CurrentDisplayableFactory, '$class'})):setRunnable(CurrentDisplayableFactory, get({AllBinaryGameCanvas, gameRunnable})),
-            (get({CurrentDisplayableFactory, '$class'})):setDisplayable(CurrentDisplayableFactory, AllBinaryGameCanvas);
+            (erlang:get({CurrentDisplayableFactory, '$class'})):setRunnable(CurrentDisplayableFactory, erlang:get({AllBinaryGameCanvas, gameRunnable})),
+            (erlang:get({CurrentDisplayableFactory, '$class'})):setDisplayable(CurrentDisplayableFactory, AllBinaryGameCanvas);
             false -> ok
         end.
 
 % throws Exception
 updateTouch(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):updateTouch2(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):updateTouch2(AllBinaryGameCanvas).
 
 % throws Exception
 updateScreenButtonPaintable(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):updateScreenButtonPaintable2(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):updateScreenButtonPaintable2(AllBinaryGameCanvas).
 
 % throws Exception
 setGameState(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):updateGameState(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):updateGameState(AllBinaryGameCanvas).
 
 removeAllGameKeyInputListeners(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):removeAllGameKeyInputListeners2(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):removeAllGameKeyInputListeners2(AllBinaryGameCanvas).
 
 % throws Exception
 updateEndGameProcessor(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):updateEndGameProcessor2(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):updateEndGameProcessor2(AllBinaryGameCanvas).
 
 % throws Exception
 buildGame(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):buildGame2(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):buildGame2(AllBinaryGameCanvas).
 
 % throws Exception
 run(This, AllBinaryGameCanvas) ->
-        (get({AllBinaryGameCanvas, '$class'})):run2(AllBinaryGameCanvas).
+        (erlang:get({AllBinaryGameCanvas, '$class'})):run2(AllBinaryGameCanvas).
 
 % throws Exception
 setHighScore(This, AbeClientInformation, AllBinaryGameCanvas, Name, Score, AutoSubmit, IsLast) when (is_list(Name) orelse Name =:= undefined), is_integer(Score), is_boolean(AutoSubmit), is_boolean(IsLast) ->
-        (get({AllBinaryGameCanvas, '$class'})):setHighScore2(AllBinaryGameCanvas, AbeClientInformation, Name, Score, AutoSubmit, IsLast);
+        (erlang:get({AllBinaryGameCanvas, '$class'})):setHighScore2(AllBinaryGameCanvas, AbeClientInformation, Name, Score, AutoSubmit, IsLast);
 setHighScore(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6) ->
     'DemoGameBehavior':setHighScore(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6).
 

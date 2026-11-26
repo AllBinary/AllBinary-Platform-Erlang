@@ -29,15 +29,15 @@ init_fields(This) ->
 new(AdvertIdArray) when (is_tuple(AdvertIdArray) orelse AdvertIdArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AdvertIdArray),
     This.
 
 '$init'(This, AdvertIdArray) when (is_tuple(AdvertIdArray) orelse AdvertIdArray =:= undefined) ->
     init_fields(This),
-        put({This, 'INNERACTIVE'}, array:get(0, AdvertIdArray)),
-        put({This, 'ADMOB'}, array:get(1, AdvertIdArray)),
-        put({This, 'LEADBOLT'}, array:get(2, AdvertIdArray)).
+        erlang:put({This, 'INNERACTIVE'}, array:get(0, AdvertIdArray)),
+        erlang:put({This, 'ADMOB'}, array:get(1, AdvertIdArray)),
+        erlang:put({This, 'LEADBOLT'}, array:get(2, AdvertIdArray)).
 
 getValidAdSpots(This) ->
         array:new(0, {default, undefined}).

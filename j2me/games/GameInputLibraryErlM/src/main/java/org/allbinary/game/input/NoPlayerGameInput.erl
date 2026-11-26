@@ -24,7 +24,7 @@
     apply('PlayerGameInput', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'NoPlayerGameInput':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'NoPlayerGameInput':new()),
     ok.
 
 init_fields(This) ->
@@ -32,12 +32,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NoPlayerGameInput', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('NoPlayerGameInput', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

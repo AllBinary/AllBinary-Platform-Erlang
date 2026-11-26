@@ -30,8 +30,8 @@
 -allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, paymentGatewayInterface, undefined),
     ok.
 
@@ -39,39 +39,39 @@ init_fields(This) ->
 new(PaymentGatewayInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PaymentGatewayInterface),
     This.
 
 '$init'(This, PaymentGatewayInterface) ->
     init_fields(This),
-        put({This, paymentGatewayInterface}, PaymentGatewayInterface).
+        erlang:put({This, paymentGatewayInterface}, PaymentGatewayInterface).
 
 getPaymentGatewayInterface(This) ->
-        get({This, paymentGatewayInterface}).
+        erlang:get({This, paymentGatewayInterface}).
 
 % throws Exception
 toHashMap(This) ->
-        HashMap = (fun(Target_N66216) -> (get({Target_N66216, '$class'})):createHashMap(Target_N66216) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N66216) -> (erlang:get({Target_N66216, '$class'})):createHashMap(Target_N66216) end)('StdUtil':getInstance()),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
         try
         try
-            case (fun(Target_N66320) -> (get({Target_N66320, '$class'})):contains(Target_N66320, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66320) -> (erlang:get({Target_N66320, '$class'})):contains(Target_N66320, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "toXmlNode");
+                (fun(Target_N66379) -> (erlang:get({Target_N66379, '$class'})):putF(Target_N66379, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "toXmlNode") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            HashMap = (fun(Target_N66449) -> (get({Target_N66449, '$class'})):toHashMap(Target_N66449) end)('PaymentGatewayMapping':new(get({This, paymentGatewayInterface}))),
-            (get({HashMap, '$class'})):putAll(HashMap, (get({This, '$class'})):toHashMap(This)),
-            PaymentGatewayNode = 'ModDomHelper':createNodeWithValueNodes(Document, (fun(Target_N66576) -> (get({Target_N66576, '$class'})):toString(Target_N66576) end)(get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), HashMap),
+            HashMap = (fun(Target_N66449) -> (erlang:get({Target_N66449, '$class'})):toHashMap(Target_N66449) end)('PaymentGatewayMapping':new(erlang:get({This, paymentGatewayInterface}))),
+            (erlang:get({HashMap, '$class'})):putAll(HashMap, (erlang:get({This, '$class'})):toHashMap(This)),
+            PaymentGatewayNode = 'ModDomHelper':createNodeWithValueNodes(Document, (fun(Target_N66576) -> (erlang:get({Target_N66576, '$class'})):toString(Target_N66576) end)(erlang:get(allbinary_java:static_key('PaymentGatewayData', 'NAME'))), HashMap),
             throw({'$return', PaymentGatewayNode})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66653) -> (get({Target_N66653, '$class'})):contains(Target_N66653, get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66653) -> (erlang:get({Target_N66653, '$class'})):contains(Target_N66653, erlang:get({'LogConfigTypeFactory':getInstance(), 'XSLLOGGINGERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode", E);
+                (fun(Target_N66712) -> (erlang:get({Target_N66712, '$class'})):put(Target_N66712, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)

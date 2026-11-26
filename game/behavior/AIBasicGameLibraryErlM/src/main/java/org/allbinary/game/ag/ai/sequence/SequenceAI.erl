@@ -31,7 +31,7 @@
     apply('ArrayAI', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'SEQUENCE_AI'}, "Sequence AI"),
+    erlang:put({?MODULE, 'SEQUENCE_AI'}, "Sequence AI"),
     ok.
 
 init_fields(This) ->
@@ -42,7 +42,7 @@ init_fields(This) ->
 new(ArtificialIntelligenceInterfaceArray, OwnerLayerInterface, GameInput) when (is_tuple(ArtificialIntelligenceInterfaceArray) orelse ArtificialIntelligenceInterfaceArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ArtificialIntelligenceInterfaceArray, OwnerLayerInterface, GameInput),
     This.
 
@@ -52,36 +52,36 @@ new(ArtificialIntelligenceInterfaceArray, OwnerLayerInterface, GameInput) when (
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        (fun(Target_N66067) -> (get({Target_N66067, '$class'})):processAI(Target_N66067, AllBinaryLayerManager) end)(array:get(get({This, index}), (get({This, '$class'})):getArtificialIntelligenceInterface(This))).
+        (fun(Target_N66067) -> (erlang:get({Target_N66067, '$class'})):processAI(Target_N66067, AllBinaryLayerManager) end)(array:get(erlang:get({This, index}), (erlang:get({This, '$class'})):getArtificialIntelligenceInterface(This))).
 
 next(This) ->
-        put({This, index}, get({This, index}) + 1),
-        ArtificialIntelligenceInterface = (get({This, '$class'})):getSelectedArtificialIntelligenceInterface(This),
-        case ((get({ArtificialIntelligenceInterface, '$class'})):getId(ArtificialIntelligenceInterface) =:= get(allbinary_java:static_key('ArtificialIntelligence', 'AI_ID'))) of
+        erlang:put({This, index}, erlang:get({This, index}) + 1),
+        ArtificialIntelligenceInterface = (erlang:get({This, '$class'})):getSelectedArtificialIntelligenceInterface(This),
+        case ((erlang:get({ArtificialIntelligenceInterface, '$class'})):getId(ArtificialIntelligenceInterface) =:= erlang:get(allbinary_java:static_key('ArtificialIntelligence', 'AI_ID'))) of
             true ->
             ArtificialIntelligenceTransitionInterface = ArtificialIntelligenceInterface,
-            (get({ArtificialIntelligenceTransitionInterface, '$class'})):transition(ArtificialIntelligenceTransitionInterface);
+            (erlang:get({ArtificialIntelligenceTransitionInterface, '$class'})):transition(ArtificialIntelligenceTransitionInterface);
             false -> ok
         end.
 
 getIndex(This) ->
-        get({This, index}).
+        erlang:get({This, index}).
 
 setIndex(This, Index) when is_integer(Index) ->
-        put({This, index}, Index);
+        erlang:put({This, index}, Index);
 setIndex(This, Argument1) ->
     'ArrayAI':setIndex(This, Argument1).
 
 getSelectedArtificialIntelligenceInterface(This) ->
-        array:get(get({This, index}), (get({This, '$class'})):getArtificialIntelligenceInterface(This)).
+        array:get(erlang:get({This, index}), (erlang:get({This, '$class'})):getArtificialIntelligenceInterface(This)).
 
 getName(This) ->
-        get(allbinary_java:static_key('SequenceAI', 'SEQUENCE_AI')).
+        erlang:get(allbinary_java:static_key('SequenceAI', 'SEQUENCE_AI')).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'ArrayAI':toString(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Selected AI: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66768) -> (get({Target_N66768, '$class'})):toString(Target_N66768, (get({This, '$class'})):getSelectedArtificialIntelligenceInterface(This)) end)('StringUtil':getInstance())),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'ArrayAI':toString(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Selected AI: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66768) -> (erlang:get({Target_N66768, '$class'})):toString(Target_N66768, (erlang:get({This, '$class'})):getSelectedArtificialIntelligenceInterface(This)) end)('StringUtil':getInstance())),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

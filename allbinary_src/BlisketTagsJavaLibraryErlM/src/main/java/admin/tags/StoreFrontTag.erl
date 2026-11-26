@@ -35,7 +35,7 @@
     apply('CustomTagSupport', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, command, undefined),
     allbinary_java:init_field(This, storeName, undefined),
     allbinary_java:init_field(This, propertiesHashMap, undefined),
@@ -45,7 +45,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -55,12 +55,12 @@ new() ->
         ok.
 
 setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command);
+        erlang:put({This, command}, Command);
 setCommand(This, Argument1) ->
     'CustomTagSupport':setCommand(This, Argument1).
 
 setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeName}, Value);
+        erlang:put({This, storeName}, Value);
 setStoreName(This, Argument1) ->
     'CustomTagSupport':setStoreName(This, Argument1).
 
@@ -68,9 +68,9 @@ setStoreName(This, Argument1) ->
 getCurrentLocation(This) ->
         try
         try
-            AnyType = (fun(Target_N66315) -> (get({Target_N66315, '$class'})):getInstance(Target_N66315, get({This, propertiesHashMap}), get({This, pageContext})) end)('StoreFrontHelperFactory':new()),
-            Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "getCurrentLocation", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            AnyType = (fun(Target_N66315) -> (erlang:get({Target_N66315, '$class'})):getInstance(Target_N66315, erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})) end)('StoreFrontHelperFactory':new()),
+            Method = (fun(Target_N66387) -> (erlang:get({Target_N66387, '$class'})):getMethod(Target_N66387, "getCurrentLocation", undefined) end)(erlang:get({AnyType, '$class'})),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -81,9 +81,9 @@ getCurrentLocation(This) ->
 getCurrentHomeLocation(This) ->
         try
         try
-            AnyType = (fun(Target_N66817) -> (get({Target_N66817, '$class'})):getInstance(Target_N66817, get({This, propertiesHashMap}), get({This, pageContext})) end)('StoreFrontHelperFactory':new()),
-            Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "getCurrentHomeLocation", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            AnyType = (fun(Target_N66817) -> (erlang:get({Target_N66817, '$class'})):getInstance(Target_N66817, erlang:get({This, propertiesHashMap}), erlang:get({This, pageContext})) end)('StoreFrontHelperFactory':new()),
+            Method = (fun(Target_N66889) -> (erlang:get({Target_N66889, '$class'})):getMethod(Target_N66889, "getCurrentHomeLocation", undefined) end)(erlang:get({AnyType, '$class'})),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -94,26 +94,26 @@ getCurrentHomeLocation(This) ->
 doStartTag(This) ->
         try
         try
-            case (get({This, command}) =/= undefined) of
+            case (erlang:get({This, command}) =/= undefined) of
                 true ->
-                put({This, propertiesHashMap}, (fun(Target_N67353) -> (get({Target_N67353, '$class'})):createHashMap(Target_N67353) end)('StdUtil':getInstance())),
-                (get({get({This, propertiesHashMap}), '$class'})):put(get({This, propertiesHashMap}), get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})),
-                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('GLOBALS2', 'GETCURRENTLOCATION'))) =:= 0) of
+                erlang:put({This, propertiesHashMap}, (fun(Target_N67353) -> (erlang:get({Target_N67353, '$class'})):createHashMap(Target_N67353) end)('StdUtil':getInstance())),
+                (fun(Target_N67382) -> (erlang:get({Target_N67382, '$class'})):put(Target_N67382, erlang:get({'StoreFrontData':getInstance(), 'NAME'}), erlang:get({This, storeName})) end)(erlang:get({This, propertiesHashMap})),
+                case ((fun(Target_N67447) -> (erlang:get({Target_N67447, '$class'})):compareTo(Target_N67447, erlang:get(allbinary_java:static_key('GLOBALS2', 'GETCURRENTLOCATION'))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    (fun(Target_N67598) -> (get({Target_N67598, '$class'})):print(Target_N67598, (get({This, '$class'})):getCurrentLocation(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                    (fun(Target_N67598) -> (erlang:get({Target_N67598, '$class'})):print(Target_N67598, (erlang:get({This, '$class'})):getCurrentLocation(This)) end)((fun(Target_N67605) -> (erlang:get({Target_N67605, '$class'})):getOut(Target_N67605) end)(erlang:get({This, pageContext})));
                     false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get(allbinary_java:static_key('GLOBALS2', 'GETCURRENTHOMELOCATION'))) =:= 0) of
+                    case ((fun(Target_N67497) -> (erlang:get({Target_N67497, '$class'})):compareTo(Target_N67497, erlang:get(allbinary_java:static_key('GLOBALS2', 'GETCURRENTHOMELOCATION'))) end)(erlang:get({This, command})) =:= 0) of
                     true ->
-                    (fun(Target_N67548) -> (get({Target_N67548, '$class'})):print(Target_N67548, (get({This, '$class'})):getCurrentHomeLocation(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                    (fun(Target_N67548) -> (erlang:get({Target_N67548, '$class'})):print(Target_N67548, (erlang:get({This, '$class'})):getCurrentHomeLocation(This)) end)((fun(Target_N67555) -> (erlang:get({Target_N67555, '$class'})):getOut(Target_N67555) end)(erlang:get({This, pageContext})));
                     false -> ok
                 end
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -33,7 +33,7 @@
     apply('GameInput', Function, Arguments).
 
 init_fields(This) ->
-    put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
+    erlang:put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
     allbinary_java:init_field(This, playerInputId, 0),
     ok.
 
@@ -41,38 +41,38 @@ init_fields(This) ->
 new(GameKeyEventList, RemovalGameKeyEventList, PlayerInputId) when is_integer(PlayerInputId) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, GameKeyEventList, RemovalGameKeyEventList, PlayerInputId),
     This.
 
 '$init'(This, GameKeyEventList, RemovalGameKeyEventList, PlayerInputId) when is_integer(PlayerInputId) ->
         'GameInput':'$init'(This, GameKeyEventList, RemovalGameKeyEventList),
         init_fields(This),
-        put({This, playerInputId}, PlayerInputId).
+        erlang:put({This, playerInputId}, PlayerInputId).
 
 onPressGameKeyEvent(This, GameKeyEvent) ->
-        (get({This, '$class'})):add(This, GameKeyEvent),
-        (get({This, '$class'})):addForRemoval(This, GameKeyEvent).
+        (erlang:get({This, '$class'})):add(This, GameKeyEvent),
+        (erlang:get({This, '$class'})):addForRemoval(This, GameKeyEvent).
 
 onDownGameKeyEvent(This, GameKeyEvent) ->
-        (get({This, '$class'})):add(This, GameKeyEvent).
+        (erlang:get({This, '$class'})):add(This, GameKeyEvent).
 
 onDownKeyEvent(This, GameKeyEvent) ->
-        (get({This, '$class'})):add(This, GameKeyEvent),
-        (get({This, '$class'})):addForRemoval(This, GameKeyEvent).
+        (erlang:get({This, '$class'})):add(This, GameKeyEvent),
+        (erlang:get({This, '$class'})):addForRemoval(This, GameKeyEvent).
 
 onDownKey(This, GameKeyEvent) ->
-        'PreLogUtil':put((fun(Target_N66484) -> (get({Target_N66484, '$class'})):toString(Target_N66484) end)((fun(Target_N66491) -> (get({Target_N66491, '$class'})):append(Target_N66491, (get({GameKeyEvent, '$class'})):toString(GameKeyEvent)) end)((fun(Target_N66498) -> (get({Target_N66498, '$class'})):append(Target_N66498, get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, get({get({This, gameInputStrings}), 'ON_DOWN_GAME_KEY'})).
+        'PreLogUtil':put((fun(Target_N66484) -> (erlang:get({Target_N66484, '$class'})):toString(Target_N66484) end)((fun(Target_N66491) -> (erlang:get({Target_N66491, '$class'})):append(Target_N66491, (erlang:get({GameKeyEvent, '$class'})):toString(GameKeyEvent)) end)((fun(Target_N66498) -> (erlang:get({Target_N66498, '$class'})):append(Target_N66498, erlang:get({'CommonLabels':getInstance(), 'START_LABEL'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'ON_DOWN_GAME_KEY'})).
 
 onUpGameKeyEvent(This, GameKeyEvent) ->
-        (get({This, '$class'})):addForRemoval(This, GameKeyEvent).
+        (erlang:get({This, '$class'})):addForRemoval(This, GameKeyEvent).
 
 onUpKeyEvent(This, GameKeyEvent) ->
         ok.
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 getPlayerInputId(This) ->
-        get({This, playerInputId}).
+        erlang:get({This, playerInputId}).
 

@@ -23,7 +23,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,5 +38,5 @@ init() ->
         'ImageCacheFactory':init().
 
 releaseAll() ->
-        (fun(Target_N65693) -> (get({Target_N65693, '$class'})):releaseAll(Target_N65693) end)('ImageCacheFactory':getInstance()).
+        (fun(Target_N65693) -> (erlang:get({Target_N65693, '$class'})):releaseAll(Target_N65693) end)('ImageCacheFactory':getInstance()).
 

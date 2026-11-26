@@ -30,12 +30,12 @@ init_fields(This) ->
 new(UnitLayer) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UnitLayer),
     This.
 
 '$init'(This, UnitLayer) ->
     'GameInputProcessor':'$init'(This),
     init_fields(This),
-        put({This, unitLayer}, UnitLayer).
+        erlang:put({This, unitLayer}, UnitLayer).
 

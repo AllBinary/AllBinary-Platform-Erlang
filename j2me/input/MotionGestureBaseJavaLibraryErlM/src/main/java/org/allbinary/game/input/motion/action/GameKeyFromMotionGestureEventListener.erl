@@ -32,14 +32,14 @@
     apply('CompleteMotionGestureInputEventListener', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, previousGameKeyEvent}, get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, previousGameKeyEvent}, erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,29 +49,29 @@ new() ->
 
 
 onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+        'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onCompleteMotionGestureInputEvent(This, CompleteMotionGestureInputEvent) ->
         try
             GameKeyCompleteMotionGestureInputEvent = CompleteMotionGestureInputEvent,
-            GameKeyEvent = (get({GameKeyCompleteMotionGestureInputEvent, '$class'})):getGameKeyEvent(GameKeyCompleteMotionGestureInputEvent),
-            case (GameKeyEvent =/= get({This, previousGameKeyEvent})) of
+            GameKeyEvent = (erlang:get({GameKeyCompleteMotionGestureInputEvent, '$class'})):getGameKeyEvent(GameKeyCompleteMotionGestureInputEvent),
+            case (GameKeyEvent =/= erlang:get({This, previousGameKeyEvent})) of
                 true ->
-                case (get({This, previousGameKeyEvent}) =/= get(allbinary_java:static_key('GameKeyEvent', 'NONE'))) of
+                case (erlang:get({This, previousGameKeyEvent}) =/= erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE'))) of
                     true ->
-                    (fun(Target_N66325) -> (get({Target_N66325, '$class'})):fireEvent(Target_N66325, get({This, previousGameKeyEvent})) end)('UpGameKeyEventHandler':getInstance());
+                    (fun(Target_N66325) -> (erlang:get({Target_N66325, '$class'})):fireEvent(Target_N66325, erlang:get({This, previousGameKeyEvent})) end)('UpGameKeyEventHandler':getInstance());
                     false -> ok
                 end,
-                put({This, previousGameKeyEvent}, GameKeyEvent),
-                case ((GameKeyEvent =/= undefined) andalso (GameKeyEvent =/= get(allbinary_java:static_key('GameKeyEvent', 'NONE')))) of
+                erlang:put({This, previousGameKeyEvent}, GameKeyEvent),
+                case ((GameKeyEvent =/= undefined) andalso (GameKeyEvent =/= erlang:get(allbinary_java:static_key('GameKeyEvent', 'NONE')))) of
                     true ->
-                    (fun(Target_N66464) -> (get({Target_N66464, '$class'})):fireEvent(Target_N66464, GameKeyEvent) end)('DownGameKeyEventHandler':getInstance());
+                    (fun(Target_N66464) -> (erlang:get({Target_N66464, '$class'})):fireEvent(Target_N66464, GameKeyEvent) end)('DownGameKeyEventHandler':getInstance());
                     false -> ok
                 end;
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "onCompleteMotionGestureInputEvent", E)
+            (fun(Target_N66579) -> (erlang:get({Target_N66579, '$class'})):put(Target_N66579, erlang:get({CommonStrings, 'EXCEPTION'}), This, "onCompleteMotionGestureInputEvent", E) end)(erlang:get({This, logUtil}))
         end.
 

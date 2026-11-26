@@ -29,24 +29,24 @@ init_fields(This) ->
 new(File) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, File),
     This.
 
 '$init'(This, File) ->
     init_fields(This),
-        put({This, tmpIn}, 'BufferedReader':new('FileReader':new('AbFileNativeUtil':get(File)))).
+        erlang:put({This, tmpIn}, 'BufferedReader':new('FileReader':new('AbFileNativeUtil':get(File)))).
 
 readUpToLines(This, ReadAheadIndex) when is_integer(ReadAheadIndex) ->
         ok.
 
 % throws Exception
 readLine(This) ->
-        (get({get({This, tmpIn}), '$class'})):readLine(get({This, tmpIn})).
+        (fun(Target_N65909) -> (erlang:get({Target_N65909, '$class'})):readLine(Target_N65909) end)(erlang:get({This, tmpIn})).
 
 % throws Exception
 ready(This) ->
-        (get({get({This, tmpIn}), '$class'})):ready(get({This, tmpIn})).
+        (fun(Target_N65973) -> (erlang:get({Target_N65973, '$class'})):ready(Target_N65973) end)(erlang:get({This, tmpIn})).
 
 getSize(This) ->
         0.

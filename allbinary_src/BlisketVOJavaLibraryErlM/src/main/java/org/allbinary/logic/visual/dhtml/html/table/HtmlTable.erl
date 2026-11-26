@@ -28,24 +28,24 @@
     apply('HtmlTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'END'}, ">"),
-    put({This, 'START'}, "<table "),
-    put({This, 'ENDTAG'}, "</table>"),
-    put({This, 'CLASS'}, "class"),
-    put({This, 'DIRECTION'}, "dir"),
-    put({This, 'ID'}, "id"),
-    put({This, 'LANG'}, "lang"),
-    put({This, 'UNITS'}, "units"),
-    put({This, 'BORDER'}, "border"),
-    put({This, 'CELLPADDING'}, "cellpadding"),
-    put({This, 'CELLSPACING'}, "cellspacing"),
-    put({This, 'COLS'}, "cols"),
-    put({This, 'FLOAT'}, "float"),
-    put({This, 'FRAME'}, "frame"),
-    put({This, 'RULES'}, "rules"),
-    put({This, 'STYLE'}, "style"),
-    put({This, 'BORDERCOLLAPSE'}, "border-collapse: collapse"),
-    put({This, numberOfColumns}, 0),
+    erlang:put({This, 'END'}, ">"),
+    erlang:put({This, 'START'}, "<table "),
+    erlang:put({This, 'ENDTAG'}, "</table>"),
+    erlang:put({This, 'CLASS'}, "class"),
+    erlang:put({This, 'DIRECTION'}, "dir"),
+    erlang:put({This, 'ID'}, "id"),
+    erlang:put({This, 'LANG'}, "lang"),
+    erlang:put({This, 'UNITS'}, "units"),
+    erlang:put({This, 'BORDER'}, "border"),
+    erlang:put({This, 'CELLPADDING'}, "cellpadding"),
+    erlang:put({This, 'CELLSPACING'}, "cellspacing"),
+    erlang:put({This, 'COLS'}, "cols"),
+    erlang:put({This, 'FLOAT'}, "float"),
+    erlang:put({This, 'FRAME'}, "frame"),
+    erlang:put({This, 'RULES'}, "rules"),
+    erlang:put({This, 'STYLE'}, "style"),
+    erlang:put({This, 'BORDERCOLLAPSE'}, "border-collapse: collapse"),
+    erlang:put({This, numberOfColumns}, 0),
     allbinary_java:init_field(This, before, undefined),
     allbinary_java:init_field(This, border, undefined),
     allbinary_java:init_field(This, cellpadding, undefined),
@@ -60,57 +60,57 @@ init_fields(This) ->
 new(Before, Cellpadding, Cellspacing, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Cellpadding) orelse Cellpadding =:= undefined), (is_list(Cellspacing) orelse Cellspacing =:= undefined), (is_list(After) orelse After =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Before, Cellpadding, Cellspacing, After),
     This.
 
 '$init'(This, Before, Cellpadding, Cellspacing, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Cellpadding) orelse Cellpadding =:= undefined), (is_list(Cellspacing) orelse Cellspacing =:= undefined), (is_list(After) orelse After =:= undefined) ->
     'HtmlTag':'$init'(This),
     init_fields(This),
-        put({This, before}, Before),
-        put({This, cellpadding}, Cellpadding),
-        put({This, cellspacing}, Cellspacing),
-        put({This, 'after'}, After),
-        put({This, htmlRowsVector}, 'BasicArrayListD':new()),
-        (get({This, '$class'})):addAttribute(This, get({This, 'BORDER'}), get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
-        (get({This, '$class'})):addAttribute(This, get({This, 'CELLPADDING'}), get({This, cellpadding})),
-        (get({This, '$class'})):addAttribute(This, get({This, 'CELLSPACING'}), get({This, cellspacing})),
-        (get({This, '$class'})):addAttribute(This, get({This, 'STYLE'}), get({This, 'BORDERCOLLAPSE'})).
+        erlang:put({This, before}, Before),
+        erlang:put({This, cellpadding}, Cellpadding),
+        erlang:put({This, cellspacing}, Cellspacing),
+        erlang:put({This, 'after'}, After),
+        erlang:put({This, htmlRowsVector}, 'BasicArrayListD':new()),
+        (erlang:get({This, '$class'})):addAttribute(This, erlang:get({This, 'BORDER'}), erlang:get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
+        (erlang:get({This, '$class'})):addAttribute(This, erlang:get({This, 'CELLPADDING'}), erlang:get({This, cellpadding})),
+        (erlang:get({This, '$class'})):addAttribute(This, erlang:get({This, 'CELLSPACING'}), erlang:get({This, cellspacing})),
+        (erlang:get({This, '$class'})):addAttribute(This, erlang:get({This, 'STYLE'}), erlang:get({This, 'BORDERCOLLAPSE'})).
 
 addRow(This, HtmlRow) ->
-        case (get({This, numberOfColumns}) < (get({HtmlRow, '$class'})):getNumberOfColumns(HtmlRow)) of
+        case (erlang:get({This, numberOfColumns}) < (erlang:get({HtmlRow, '$class'})):getNumberOfColumns(HtmlRow)) of
             true ->
-            put({This, numberOfColumns}, (get({HtmlRow, '$class'})):getNumberOfColumns(HtmlRow));
+            erlang:put({This, numberOfColumns}, (erlang:get({HtmlRow, '$class'})):getNumberOfColumns(HtmlRow));
             false -> ok
         end,
-        (get({get({This, htmlRowsVector}), '$class'})):add(get({This, htmlRowsVector}), HtmlRow).
+        (fun(Target_N67184) -> (erlang:get({Target_N67184, '$class'})):add(Target_N67184, HtmlRow) end)(erlang:get({This, htmlRowsVector})).
 
 toString(This) ->
         StringUtil = 'StringUtil':getInstance(),
-        put({local, result}, get({StringUtil, 'EMPTY_STRING'})),
-        AttributeKeys = (fun(Target_N67364) -> (get({Target_N67364, '$class'})):toArray(Target_N67364) end)((get({get({This, otherAttributes}), '$class'})):keySet(get({This, otherAttributes}))),
-        put({local, result}, get({This, before})),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'START'})])),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), " "])),
+        erlang:put({local, ?MODULE, 'N67252', result}, erlang:get({StringUtil, 'EMPTY_STRING'})),
+        AttributeKeys = (fun(Target_N67364) -> (erlang:get({Target_N67364, '$class'})):toArray(Target_N67364) end)((fun(Target_N67371) -> (erlang:get({Target_N67371, '$class'})):keySet(Target_N67371) end)(erlang:get({This, otherAttributes}))),
+        erlang:put({local, ?MODULE, 'N67252', result}, erlang:get({This, before})),
+        erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), erlang:get({This, 'START'})])),
+        erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), " "])),
         lists:foreach(fun(I) ->
             Key = array:get(I, AttributeKeys),
-            Value = (get({get({This, otherAttributes}), '$class'})):get(get({This, otherAttributes}), Key),
-            case ((Value =/= undefined) andalso ((get({Value, '$class'})):compareTo(Value, get({StringUtil, 'EMPTY_STRING'})) =/= 0)) of
+            Value = (fun(Target_N67570) -> (erlang:get({Target_N67570, '$class'})):get(Target_N67570, Key) end)(erlang:get({This, otherAttributes})),
+            case ((Value =/= undefined) andalso ((erlang:get({Value, '$class'})):compareTo(Value, erlang:get({StringUtil, 'EMPTY_STRING'})) =/= 0)) of
                 true ->
-                put({local, result}, allbinary_java:string_concat([get({local, result}), Key])),
-                put({local, result}, allbinary_java:string_concat([get({local, result}), "=\""])),
-                put({local, result}, allbinary_java:string_concat([get({local, result}), Value])),
-                put({local, result}, allbinary_java:string_concat([get({local, result}), "\" "]));
+                erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), Key])),
+                erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), "=\""])),
+                erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), Value])),
+                erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), "\" "]));
                 false -> ok
             end
         end, lists:seq(0, array:size(AttributeKeys) - 1)),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'END'})])),
-        Size = (get({get({This, htmlRowsVector}), '$class'})):size(get({This, htmlRowsVector})),
+        erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), erlang:get({This, 'END'})])),
+        Size = (fun(Target_N67910) -> (erlang:get({Target_N67910, '$class'})):size(Target_N67910) end)(erlang:get({This, htmlRowsVector})),
         lists:foreach(fun(I) ->
-            put({local, result}, allbinary_java:string_concat([get({local, result}), (fun(Target_N67964) -> (get({Target_N67964, '$class'})):toString(Target_N67964) end)((get({get({This, htmlRowsVector}), '$class'})):get(get({This, htmlRowsVector}), I))])),
-            put({local, result}, allbinary_java:string_concat([get({local, result}), " "]))
+            erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), (fun(Target_N67964) -> (erlang:get({Target_N67964, '$class'})):toString(Target_N67964) end)((fun(Target_N67971) -> (erlang:get({Target_N67971, '$class'})):get(Target_N67971, I) end)(erlang:get({This, htmlRowsVector})))])),
+            erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), " "]))
         end, lists:seq(0, Size - 1)),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'ENDTAG'})])),
-        put({local, result}, allbinary_java:string_concat([get({local, result}), get({This, 'after'})])),
-        get({local, result}).
+        erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), erlang:get({This, 'ENDTAG'})])),
+        erlang:put({local, ?MODULE, 'N67252', result}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67252', result}), erlang:get({This, 'after'})])),
+        erlang:get({local, ?MODULE, 'N67252', result}).
 

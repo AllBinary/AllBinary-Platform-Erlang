@@ -33,7 +33,7 @@
     apply('TableTag', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, xslFile, undefined),
     ok.
 
@@ -41,18 +41,18 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'TableTag':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'StaticPagesHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'StaticPagesRequestHelperFactory':new()).
+        (erlang:get({This, '$class'})):setTagHelperFactory(This, 'StaticPagesHelperFactory':new()),
+        (erlang:get({This, '$class'})):setTagRequestHelperFactory(This, 'StaticPagesRequestHelperFactory':new()).
 
 setXsl(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, xslFile}, Value);
+        erlang:put({This, xslFile}, Value);
 setXsl(This, Argument1) ->
     'TableTag':setXsl(This, Argument1).
 
@@ -60,10 +60,10 @@ setXsl(This, Argument1) ->
 generateStaticPages(This) ->
         try
         try
-            AnyType = (fun(Target_N66216) -> (get({Target_N66216, '$class'})):getInstance(Target_N66216, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('StaticPagesRequestHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
+            AnyType = (fun(Target_N66216) -> (erlang:get({Target_N66216, '$class'})):getInstance(Target_N66216, (erlang:get({This, '$class'})):getPropertiesHashMap(This), erlang:get({This, pageContext})) end)('StaticPagesRequestHelperFactory':new()),
+            HelperClass = erlang:get({AnyType, '$class'}),
             Method = 'Class':getMethod(HelperClass, "generateStaticPages", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -74,10 +74,10 @@ generateStaticPages(This) ->
 makePublic(This) ->
         try
         try
-            AnyType = (fun(Target_N66757) -> (get({Target_N66757, '$class'})):getInstance(Target_N66757, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('StaticPagesRequestHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
+            AnyType = (fun(Target_N66757) -> (erlang:get({Target_N66757, '$class'})):getInstance(Target_N66757, (erlang:get({This, '$class'})):getPropertiesHashMap(This), erlang:get({This, pageContext})) end)('StaticPagesRequestHelperFactory':new()),
+            HelperClass = erlang:get({AnyType, '$class'}),
             Method = 'Class':getMethod(HelperClass, "makePublic", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            Result = (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', Result})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -88,26 +88,26 @@ makePublic(This) ->
 doStartTag(This) ->
         try
         try
-            case (get({This, '$class'})):isEnabled(This) of
+            case (erlang:get({This, '$class'})):isEnabled(This) of
                 true ->
-                case ((get({This, '$class'})):getCommand(This) =/= undefined) of
+                case ((erlang:get({This, '$class'})):getCommand(This) =/= undefined) of
                     true ->
-                    case ((fun(Target_N67336) -> (get({Target_N67336, '$class'})):compareTo(Target_N67336, get(allbinary_java:static_key('SearchData', 'GENERATESTATICPAGES'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                    case ((fun(Target_N67336) -> (erlang:get({Target_N67336, '$class'})):compareTo(Target_N67336, erlang:get(allbinary_java:static_key('SearchData', 'GENERATESTATICPAGES'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
-                        (fun(Target_N67616) -> (get({Target_N67616, '$class'})):put(Target_N67616, get({'TransformInfoData':getInstance(), 'TEMPLATEFILENAME'}), get({This, xslFile})) end)((get({This, '$class'})):getPropertiesHashMap(This)),
-                        put({local, output}, (get({This, '$class'})):generateStaticPages(This)),
-                        case (fun(Target_N67722) -> (get({Target_N67722, '$class'})):contains(Target_N67722, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                        (fun(Target_N67616) -> (erlang:get({Target_N67616, '$class'})):put(Target_N67616, erlang:get({'TransformInfoData':getInstance(), 'TEMPLATEFILENAME'}), erlang:get({This, xslFile})) end)((erlang:get({This, '$class'})):getPropertiesHashMap(This)),
+                        erlang:put({local, ?MODULE, 'N67267', output}, (erlang:get({This, '$class'})):generateStaticPages(This)),
+                        case (fun(Target_N67722) -> (erlang:get({Target_N67722, '$class'})):contains(Target_N67722, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N67781) -> (get({Target_N67781, '$class'})):print(Target_N67781, get({local, output})) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N67781) -> (erlang:get({Target_N67781, '$class'})):print(Target_N67781, erlang:get({local, ?MODULE, 'N67267', output})) end)((fun(Target_N67788) -> (erlang:get({Target_N67788, '$class'})):getOut(Target_N67788) end)(erlang:get({This, pageContext})));
                             false -> ok
                         end;
                         false ->
-                        case ((fun(Target_N67386) -> (get({Target_N67386, '$class'})):compareTo(Target_N67386, get(allbinary_java:static_key('SearchData', 'MAKEPUBLIC'))) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
+                        case ((fun(Target_N67386) -> (erlang:get({Target_N67386, '$class'})):compareTo(Target_N67386, erlang:get(allbinary_java:static_key('SearchData', 'MAKEPUBLIC'))) end)((erlang:get({This, '$class'})):getCommand(This)) =:= 0) of
                         true ->
-                        put({local, output}, (get({This, '$class'})):makePublic(This)),
-                        case (fun(Target_N67504) -> (get({Target_N67504, '$class'})):contains(Target_N67504, get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                        erlang:put({local, ?MODULE, 'N67267', output}, (erlang:get({This, '$class'})):makePublic(This)),
+                        case (fun(Target_N67504) -> (erlang:get({Target_N67504, '$class'})):contains(Target_N67504, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAGEXTRAOUTPUT'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                             true ->
-                            (fun(Target_N67563) -> (get({Target_N67563, '$class'})):print(Target_N67563, get({local, output})) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
+                            (fun(Target_N67563) -> (erlang:get({Target_N67563, '$class'})):print(Target_N67563, erlang:get({local, ?MODULE, 'N67267', output})) end)((fun(Target_N67570) -> (erlang:get({Target_N67570, '$class'})):getOut(Target_N67570) end)(erlang:get({This, pageContext})));
                             false -> ok
                         end;
                         false ->
@@ -118,10 +118,10 @@ doStartTag(This) ->
                 end;
                 false -> ok
             end,
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagLicensingRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('TableTag', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

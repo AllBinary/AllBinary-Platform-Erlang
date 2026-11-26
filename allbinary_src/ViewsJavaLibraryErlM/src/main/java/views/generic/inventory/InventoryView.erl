@@ -42,14 +42,14 @@
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -61,31 +61,31 @@ new(TransformInfoInterface) ->
 toXmlNode(This, Document) ->
         try
         try
-            case (fun(Target_N66413) -> (get({Target_N66413, '$class'})):contains(Target_N66413, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66413) -> (erlang:get({Target_N66413, '$class'})):contains(Target_N66413, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "toXmlNode");
+                (fun(Target_N66472) -> (erlang:get({Target_N66472, '$class'})):putF(Target_N66472, "Starting", This, "toXmlNode") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            InventoryEntityInterface = (fun(Target_N66520) -> (get({Target_N66520, '$class'})):getInventoryEntityInstance(Target_N66520) end)('InventoryEntityFactory':getInstance()),
-            InventoryNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('InventoryData', 'INVENTORY'))),
-            ItemVector = (get({InventoryEntityInterface, '$class'})):getItems(InventoryEntityInterface, 'StoreFrontFactory':getInstance((fun(Target_N66667) -> (get({Target_N66667, '$class'})):getStoreName(Target_N66667) end)((get({This, '$class'})):getTransformInfoInterface(This)))),
-            (get({InventoryNode, '$class'})):appendChild(InventoryNode, 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE')), (fun(Target_N66767) -> (get({Target_N66767, '$class'})):toString(Target_N66767) end)((get({ItemVector, '$class'})):size(ItemVector)))),
-            Size = (get({ItemVector, '$class'})):size(ItemVector),
+            InventoryEntityInterface = (fun(Target_N66520) -> (erlang:get({Target_N66520, '$class'})):getInventoryEntityInstance(Target_N66520) end)('InventoryEntityFactory':getInstance()),
+            InventoryNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('InventoryData', 'INVENTORY'))),
+            ItemVector = (erlang:get({InventoryEntityInterface, '$class'})):getItems(InventoryEntityInterface, 'StoreFrontFactory':getInstance((fun(Target_N66667) -> (erlang:get({Target_N66667, '$class'})):getStoreName(Target_N66667) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)))),
+            (erlang:get({InventoryNode, '$class'})):appendChild(InventoryNode, 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE')), (fun(Target_N66767) -> (erlang:get({Target_N66767, '$class'})):toString(Target_N66767) end)((erlang:get({ItemVector, '$class'})):size(ItemVector)))),
+            Size = (erlang:get({ItemVector, '$class'})):size(ItemVector),
             lists:foreach(fun(Index) ->
-                ItemInterface = (get({ItemVector, '$class'})):get(ItemVector, Index),
+                ItemInterface = (erlang:get({ItemVector, '$class'})):get(ItemVector, Index),
                 case (ItemInterface =/= undefined) of
                     true ->
-                    Node = (fun(Target_N67014) -> (get({Target_N67014, '$class'})):toXmlNode(Target_N67014, Document) end)('BasicItemView':new(ItemInterface, 'BasicArrayListD':new())),
-                    (get({InventoryNode, '$class'})):appendChild(InventoryNode, Node);
+                    Node = (fun(Target_N67014) -> (erlang:get({Target_N67014, '$class'})):toXmlNode(Target_N67014, Document) end)('BasicItemView':new(ItemInterface, 'BasicArrayListD':new())),
+                    (erlang:get({InventoryNode, '$class'})):appendChild(InventoryNode, Node);
                     false ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Inventory", This, "toXmlNode")
+                    (fun(Target_N66962) -> (erlang:get({Target_N66962, '$class'})):putF(Target_N66962, "Inventory", This, "toXmlNode") end)(erlang:get({This, logUtil}))
                 end
             end, lists:seq(0, Size - 1)),
             throw({'$return', InventoryNode})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67211) -> (get({Target_N67211, '$class'})):contains(Target_N67211, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67211) -> (erlang:get({Target_N67211, '$class'})):contains(Target_N67211, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
+                (fun(Target_N67270) -> (erlang:get({Target_N67270, '$class'})):put(Target_N67270, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -93,18 +93,18 @@ toXmlNode(This, Document) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, This).
+        (erlang:get({This, '$class'})):addDomNodeInterface(This, This).
 
 view(This) ->
         try
         try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
+            (erlang:get({This, '$class'})):addDomNodeInterfaces(This),
             throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to view Inventory",
-            case (fun(Target_N67567) -> (get({Target_N67567, '$class'})):contains(Target_N67567, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67567) -> (erlang:get({Target_N67567, '$class'})):contains(Target_N67567, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N67626) -> (erlang:get({Target_N67626, '$class'})):put(Target_N67626, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})

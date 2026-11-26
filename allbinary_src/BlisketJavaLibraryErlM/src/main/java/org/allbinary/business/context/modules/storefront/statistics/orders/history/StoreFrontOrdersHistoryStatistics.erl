@@ -40,54 +40,54 @@ init_fields(This) ->
 new(StoreFrontInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreFrontInterface),
     This.
 
 '$init'(This, StoreFrontInterface) ->
     init_fields(This),
-        put({This, subTotalMoney}, 'Money':new()),
-        put({This, shippingCostMoney}, 'Money':new()),
-        put({This, taxesMoney}, 'Money':new()),
-        put({This, totalMoney}, 'Money':new()),
+        erlang:put({This, subTotalMoney}, 'Money':new()),
+        erlang:put({This, shippingCostMoney}, 'Money':new()),
+        erlang:put({This, taxesMoney}, 'Money':new()),
+        erlang:put({This, totalMoney}, 'Money':new()),
         OrderHistoryEntityInterface = 'OrderHistoryEntityFactory':getInstance(),
-        OrderHistoryInterfaceVector = (get({OrderHistoryEntityInterface, '$class'})):getStoreOrders(OrderHistoryEntityInterface, StoreFrontInterface),
-        put({local, numberOfOrders}, 0),
-        put({local, orderHistoryInterface}, undefined),
-        Size = (get({OrderHistoryInterfaceVector, '$class'})):size(OrderHistoryInterfaceVector),
+        OrderHistoryInterfaceVector = (erlang:get({OrderHistoryEntityInterface, '$class'})):getStoreOrders(OrderHistoryEntityInterface, StoreFrontInterface),
+        erlang:put({local, ?MODULE, 'N66093', numberOfOrders}, 0),
+        erlang:put({local, ?MODULE, 'N66093', orderHistoryInterface}, undefined),
+        Size = (erlang:get({OrderHistoryInterfaceVector, '$class'})):size(OrderHistoryInterfaceVector),
         lists:foreach(fun(Index) ->
-            put({local, orderHistoryInterface}, (get({OrderHistoryInterfaceVector, '$class'})):get(OrderHistoryInterfaceVector, Index)),
-            put({local, numberOfOrders}, (get({local, numberOfOrders}) + 1)),
-            (get({get({This, subTotalMoney}), '$class'})):add(get({This, subTotalMoney}), (get({get({local, orderHistoryInterface}), '$class'})):getSubTotal(get({local, orderHistoryInterface}))),
-            (get({get({This, shippingCostMoney}), '$class'})):add(get({This, shippingCostMoney}), (get({get({local, orderHistoryInterface}), '$class'})):getShippingCost(get({local, orderHistoryInterface}))),
-            (get({get({This, taxesMoney}), '$class'})):add(get({This, taxesMoney}), (get({get({local, orderHistoryInterface}), '$class'})):getTaxes(get({local, orderHistoryInterface}))),
-            (get({get({This, totalMoney}), '$class'})):add(get({This, totalMoney}), (get({get({local, orderHistoryInterface}), '$class'})):getTotal(get({local, orderHistoryInterface})))
+            erlang:put({local, ?MODULE, 'N66093', orderHistoryInterface}, (erlang:get({OrderHistoryInterfaceVector, '$class'})):get(OrderHistoryInterfaceVector, Index)),
+            erlang:put({local, ?MODULE, 'N66093', numberOfOrders}, (erlang:get({local, ?MODULE, 'N66093', numberOfOrders}) + 1)),
+            (fun(Target_N66541) -> (erlang:get({Target_N66541, '$class'})):add(Target_N66541, (fun(Target_N66561) -> (erlang:get({Target_N66561, '$class'})):getSubTotal(Target_N66561) end)(erlang:get({local, ?MODULE, 'N66093', orderHistoryInterface}))) end)(erlang:get({This, subTotalMoney})),
+            (fun(Target_N66583) -> (erlang:get({Target_N66583, '$class'})):add(Target_N66583, (fun(Target_N66603) -> (erlang:get({Target_N66603, '$class'})):getShippingCost(Target_N66603) end)(erlang:get({local, ?MODULE, 'N66093', orderHistoryInterface}))) end)(erlang:get({This, shippingCostMoney})),
+            (fun(Target_N66625) -> (erlang:get({Target_N66625, '$class'})):add(Target_N66625, (fun(Target_N66645) -> (erlang:get({Target_N66645, '$class'})):getTaxes(Target_N66645) end)(erlang:get({local, ?MODULE, 'N66093', orderHistoryInterface}))) end)(erlang:get({This, taxesMoney})),
+            (fun(Target_N66667) -> (erlang:get({Target_N66667, '$class'})):add(Target_N66667, (fun(Target_N66687) -> (erlang:get({Target_N66687, '$class'})):getTotal(Target_N66687) end)(erlang:get({local, ?MODULE, 'N66093', orderHistoryInterface}))) end)(erlang:get({This, totalMoney}))
         end, lists:seq(0, Size - 1)),
-        put({This, numberOfOrdersLong}, get({local, numberOfOrders})).
+        erlang:put({This, numberOfOrdersLong}, erlang:get({local, ?MODULE, 'N66093', numberOfOrders})).
 
 getNumberOfOrders(This) ->
-        get({This, numberOfOrdersLong}).
+        erlang:get({This, numberOfOrdersLong}).
 
 getSubTotal(This) ->
-        get({This, subTotalMoney}).
+        erlang:get({This, subTotalMoney}).
 
 getShippingCost(This) ->
-        get({This, shippingCostMoney}).
+        erlang:get({This, shippingCostMoney}).
 
 getTaxes(This) ->
-        get({This, taxesMoney}).
+        erlang:get({This, taxesMoney}).
 
 getTotal(This) ->
-        get({This, totalMoney}).
+        erlang:get({This, totalMoney}).
 
 toHashMap(This) ->
-        HashMap = (fun(Target_N67104) -> (get({Target_N67104, '$class'})):createHashMap(Target_N67104) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N67104) -> (erlang:get({Target_N67104, '$class'})):createHashMap(Target_N67104) end)('StdUtil':getInstance()),
         StoreFrontOrdersHistoryStatisticsData = 'StoreFrontOrdersHistoryStatisticsData':getInstance(),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontOrdersHistoryStatisticsData, 'NUMBEROFORDERS'}), (fun(Target_N67223) -> (get({Target_N67223, '$class'})):toString(Target_N67223) end)((get({This, '$class'})):getNumberOfOrders(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontOrdersHistoryStatisticsData, 'SUBTOTAL'}), (fun(Target_N67281) -> (get({Target_N67281, '$class'})):toString(Target_N67281) end)((get({This, '$class'})):getSubTotal(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontOrdersHistoryStatisticsData, 'SHIPPINGCOST'}), (fun(Target_N67339) -> (get({Target_N67339, '$class'})):toString(Target_N67339) end)((get({This, '$class'})):getShippingCost(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontOrdersHistoryStatisticsData, 'TAXES'}), (fun(Target_N67397) -> (get({Target_N67397, '$class'})):toString(Target_N67397) end)((get({This, '$class'})):getTaxes(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontOrdersHistoryStatisticsData, 'TOTAL'}), (fun(Target_N67455) -> (get({Target_N67455, '$class'})):toString(Target_N67455) end)((get({This, '$class'})):getTotal(This))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({StoreFrontOrdersHistoryStatisticsData, 'NUMBEROFORDERS'}), (fun(Target_N67223) -> (erlang:get({Target_N67223, '$class'})):toString(Target_N67223) end)((erlang:get({This, '$class'})):getNumberOfOrders(This))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({StoreFrontOrdersHistoryStatisticsData, 'SUBTOTAL'}), (fun(Target_N67281) -> (erlang:get({Target_N67281, '$class'})):toString(Target_N67281) end)((erlang:get({This, '$class'})):getSubTotal(This))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({StoreFrontOrdersHistoryStatisticsData, 'SHIPPINGCOST'}), (fun(Target_N67339) -> (erlang:get({Target_N67339, '$class'})):toString(Target_N67339) end)((erlang:get({This, '$class'})):getShippingCost(This))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({StoreFrontOrdersHistoryStatisticsData, 'TAXES'}), (fun(Target_N67397) -> (erlang:get({Target_N67397, '$class'})):toString(Target_N67397) end)((erlang:get({This, '$class'})):getTaxes(This))),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({StoreFrontOrdersHistoryStatisticsData, 'TOTAL'}), (fun(Target_N67455) -> (erlang:get({Target_N67455, '$class'})):toString(Target_N67455) end)((erlang:get({This, '$class'})):getTotal(This))),
         HashMap.
 
 toVector(This) ->

@@ -18,23 +18,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AdvertisementAreaData':new()),
+    erlang:put({?MODULE, instance}, 'AdvertisementAreaData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "ADVERTISEMENT_NAME"),
-    put({This, 'DESCRIPTION'}, "ADVERTISEMENT_DESCRIPTION"),
-    put({This, 'CONSTRAINTS'}, "ADVERTISEMENT_CONSTRAINTS"),
+    erlang:put({This, 'NAME'}, "ADVERTISEMENT_NAME"),
+    erlang:put({This, 'DESCRIPTION'}, "ADVERTISEMENT_DESCRIPTION"),
+    erlang:put({This, 'CONSTRAINTS'}, "ADVERTISEMENT_CONSTRAINTS"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AdvertisementAreaData', instance)).
+        erlang:get(allbinary_java:static_key('AdvertisementAreaData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

@@ -26,24 +26,24 @@ init_fields(This) ->
 new(Name, Description) when (is_list(Name) orelse Name =:= undefined), (is_list(Description) orelse Description =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, Description),
     This.
 
 '$init'(This, Name, Description) when (is_list(Name) orelse Name =:= undefined), (is_list(Description) orelse Description =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name),
-        put({This, description}, Description).
+        erlang:put({This, name}, Name),
+        erlang:put({This, description}, Description).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getDescription(This) ->
-        get({This, description}).
+        erlang:get({This, description}).
 
 setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value).
+        erlang:put({This, name}, Value).
 
 setDescription(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, description}, Value).
+        erlang:put({This, description}, Value).
 

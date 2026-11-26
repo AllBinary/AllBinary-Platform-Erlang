@@ -20,22 +20,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'DirectionUtil':new()),
+    erlang:put({?MODULE, instance}, 'DirectionUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, directionArray}, array:new(10, {default, undefined})),
-    put({This, directionArray2}, array:new(10, {default, undefined})),
+    erlang:put({This, directionArray}, array:new(10, {default, undefined})),
+    erlang:put({This, directionArray2}, array:new(10, {default, undefined})),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DirectionUtil', instance)).
+        erlang:get(allbinary_java:static_key('DirectionUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,18 +43,18 @@ new() ->
     init_fields(This),
         AngleFactory = 'AngleFactory':getInstance(),
         DirectionFactory = 'DirectionFactory':getInstance(),
-        put({This, directionArray}, array:set((get({get({DirectionFactory, 'LEFT'}), '$class'})):getValue(get({DirectionFactory, 'LEFT'})), get({AngleFactory, 'LEFT'}), get({This, directionArray}))),
-        put({This, directionArray}, array:set((get({get({DirectionFactory, 'RIGHT'}), '$class'})):getValue(get({DirectionFactory, 'RIGHT'})), get({AngleFactory, 'RIGHT'}), get({This, directionArray}))),
-        put({This, directionArray}, array:set((get({get({DirectionFactory, 'UP'}), '$class'})):getValue(get({DirectionFactory, 'UP'})), get({AngleFactory, 'UP'}), get({This, directionArray}))),
-        put({This, directionArray}, array:set((get({get({DirectionFactory, 'DOWN'}), '$class'})):getValue(get({DirectionFactory, 'DOWN'})), get({AngleFactory, 'DOWN'}), get({This, directionArray}))),
-        put({This, directionArray2}, array:set((get({get({DirectionFactory, 'LEFT'}), '$class'})):getValue(get({DirectionFactory, 'LEFT'})), get({AngleFactory, 'LEFT'}), get({This, directionArray2}))),
-        put({This, directionArray2}, array:set((get({get({DirectionFactory, 'RIGHT'}), '$class'})):getValue(get({DirectionFactory, 'RIGHT'})), get({AngleFactory, 'RIGHT'}), get({This, directionArray2}))),
-        put({This, directionArray2}, array:set((get({get({DirectionFactory, 'UP'}), '$class'})):getValue(get({DirectionFactory, 'UP'})), get({AngleFactory, 'UP'}), get({This, directionArray2}))),
-        put({This, directionArray2}, array:set((get({get({DirectionFactory, 'DOWN'}), '$class'})):getValue(get({DirectionFactory, 'DOWN'})), get({AngleFactory, 'DOWN'}), get({This, directionArray2}))).
+        erlang:put({This, directionArray}, array:set((fun(Target_N65952) -> (erlang:get({Target_N65952, '$class'})):getValue(Target_N65952) end)(erlang:get({DirectionFactory, 'LEFT'})), erlang:get({AngleFactory, 'LEFT'}), erlang:get({This, directionArray}))),
+        erlang:put({This, directionArray}, array:set((fun(Target_N66016) -> (erlang:get({Target_N66016, '$class'})):getValue(Target_N66016) end)(erlang:get({DirectionFactory, 'RIGHT'})), erlang:get({AngleFactory, 'RIGHT'}), erlang:get({This, directionArray}))),
+        erlang:put({This, directionArray}, array:set((fun(Target_N66080) -> (erlang:get({Target_N66080, '$class'})):getValue(Target_N66080) end)(erlang:get({DirectionFactory, 'UP'})), erlang:get({AngleFactory, 'UP'}), erlang:get({This, directionArray}))),
+        erlang:put({This, directionArray}, array:set((fun(Target_N66144) -> (erlang:get({Target_N66144, '$class'})):getValue(Target_N66144) end)(erlang:get({DirectionFactory, 'DOWN'})), erlang:get({AngleFactory, 'DOWN'}), erlang:get({This, directionArray}))),
+        erlang:put({This, directionArray2}, array:set((fun(Target_N66208) -> (erlang:get({Target_N66208, '$class'})):getValue(Target_N66208) end)(erlang:get({DirectionFactory, 'LEFT'})), erlang:get({AngleFactory, 'LEFT'}), erlang:get({This, directionArray2}))),
+        erlang:put({This, directionArray2}, array:set((fun(Target_N66272) -> (erlang:get({Target_N66272, '$class'})):getValue(Target_N66272) end)(erlang:get({DirectionFactory, 'RIGHT'})), erlang:get({AngleFactory, 'RIGHT'}), erlang:get({This, directionArray2}))),
+        erlang:put({This, directionArray2}, array:set((fun(Target_N66336) -> (erlang:get({Target_N66336, '$class'})):getValue(Target_N66336) end)(erlang:get({DirectionFactory, 'UP'})), erlang:get({AngleFactory, 'UP'}), erlang:get({This, directionArray2}))),
+        erlang:put({This, directionArray2}, array:set((fun(Target_N66400) -> (erlang:get({Target_N66400, '$class'})):getValue(Target_N66400) end)(erlang:get({DirectionFactory, 'DOWN'})), erlang:get({AngleFactory, 'DOWN'}), erlang:get({This, directionArray2}))).
 
 getAngle(This, Direction) ->
-        array:get((get({Direction, '$class'})):getValue(Direction), get({This, directionArray2})).
+        array:get((erlang:get({Direction, '$class'})):getValue(Direction), erlang:get({This, directionArray2})).
 
 getFrameAngle(This, Direction) ->
-        array:get((get({Direction, '$class'})):getValue(Direction), get({This, directionArray})).
+        array:get((erlang:get({Direction, '$class'})):getValue(Direction), erlang:get({This, directionArray})).
 

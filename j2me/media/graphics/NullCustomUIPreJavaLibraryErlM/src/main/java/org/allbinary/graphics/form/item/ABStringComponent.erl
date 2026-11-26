@@ -8,7 +8,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_STRING_COMPONENT'}, 'ABStringComponent':new(get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'}))),
+    erlang:put({?MODULE, 'NULL_STRING_COMPONENT'}, 'ABStringComponent':new(erlang:get({'BasicColorFactory':getInstance(), 'BLACK'}), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}))),
     ok.
 
 init_fields(This) ->
@@ -16,12 +16,12 @@ init_fields(This) ->
 
 
 getBackgroundBasicColor(This) ->
-        get({'BasicColorFactory':getInstance(), 'WHITE'}).
+        erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}).
 
 new(BackgroundBasicColor, ForegroundBasicColor) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BackgroundBasicColor, ForegroundBasicColor),
     This.
 
@@ -30,7 +30,7 @@ new(BackgroundBasicColor, ForegroundBasicColor) ->
         ok.
 
 getForegroundBasicColor(This) ->
-        get({'BasicColorFactory':getInstance(), 'WHITE'}).
+        erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}).
 
 setForegroundBasicColor(This, ForegroundBasicColor) ->
         ok.

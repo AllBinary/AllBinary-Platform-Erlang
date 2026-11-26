@@ -30,21 +30,21 @@ init_fields(This) ->
 new(BasicColorArray) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicColorArray),
     This.
 
 '$init'(This, BasicColorArray) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined) ->
     init_fields(This),
-        put({This, basicColorArray}, BasicColorArray),
-        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(array:size(get({This, basicColorArray})))).
+        erlang:put({This, basicColorArray}, BasicColorArray),
+        erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(array:size(erlang:get({This, basicColorArray})))).
 
 next(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil})).
+        (fun(Target_N65888) -> (erlang:get({Target_N65888, '$class'})):next(Target_N65888) end)(erlang:get({This, circularIndexUtil})).
 
 get(This) ->
-        array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, basicColorArray})).
+        array:get((fun(Target_N65950) -> (erlang:get({Target_N65950, '$class'})):getIndex(Target_N65950) end)(erlang:get({This, circularIndexUtil})), erlang:get({This, basicColorArray})).
 
 getBasicColorArray(This) ->
-        get({This, basicColorArray}).
+        erlang:get({This, basicColorArray}).
 

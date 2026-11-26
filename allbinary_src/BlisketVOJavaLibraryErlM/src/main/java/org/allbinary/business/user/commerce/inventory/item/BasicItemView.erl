@@ -33,9 +33,9 @@
 -allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, basicItemData}, 'BasicItemData':getInstance()),
     allbinary_java:init_field(This, itemInterface, undefined),
     allbinary_java:init_field(This, vector, undefined),
     ok.
@@ -44,43 +44,43 @@ init_fields(This) ->
 new(ItemInterface, Vector) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ItemInterface, Vector),
     This.
 
 '$init'(This, ItemInterface, Vector) ->
     init_fields(This),
-        put({This, itemInterface}, ItemInterface),
-        put({This, vector}, Vector).
+        erlang:put({This, itemInterface}, ItemInterface),
+        erlang:put({This, vector}, Vector).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        case (fun(Target_N66343) -> (get({Target_N66343, '$class'})):contains(Target_N66343, get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66343) -> (erlang:get({Target_N66343, '$class'})):contains(Target_N66343, erlang:get({'LogConfigTypeFactory':getInstance(), 'PRODUCTSEARCHLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "toXmlNode");
+            (fun(Target_N66402) -> (erlang:get({Target_N66402, '$class'})):putF(Target_N66402, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "toXmlNode") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        HashMap = (get({get({This, itemInterface}), '$class'})):toHashMap(get({This, itemInterface})),
-        EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'IMAGE'}), EMPTY_STRING),
+        HashMap = (fun(Target_N66465) -> (erlang:get({Target_N66465, '$class'})):toHashMap(Target_N66465) end)(erlang:get({This, itemInterface})),
+        EMPTY_STRING = erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
+        (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get({erlang:get({This, basicItemData}), 'IMAGE'}), EMPTY_STRING),
         StringUtil = 'StringUtil':getInstance(),
-        KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        Node = (get({Document, '$class'})):createElement(Document, get({get({This, basicItemData}), 'ITEM'})),
-        NameArray = (get({KeySet, '$class'})):toArray(KeySet),
+        KeySet = (erlang:get({HashMap, '$class'})):keySet(HashMap),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({erlang:get({This, basicItemData}), 'ITEM'})),
+        NameArray = (erlang:get({KeySet, '$class'})):toArray(KeySet),
         Size2 = array:size(NameArray),
         lists:foreach(fun(Index) ->
             Name = array:get(Index, NameArray),
-            put({local, value}, (get({HashMap, '$class'})):get(HashMap, Name)),
-            put({local, value}, (get({StringUtil, '$class'})):getNonNull(StringUtil, get({local, value}))),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})))
+            erlang:put({local, ?MODULE, 'N66332', value}, (erlang:get({HashMap, '$class'})):get(HashMap, Name)),
+            erlang:put({local, ?MODULE, 'N66332', value}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, erlang:get({local, ?MODULE, 'N66332', value}))),
+            (erlang:get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, erlang:get({local, ?MODULE, 'N66332', value})))
         end, lists:seq(0, Size2 - 1)),
-        TotalNode = 'ModDomHelper':createNameValueNodes(Document, get({get({This, basicItemData}), 'TOTAL'}), (fun(Target_N67228) -> (get({Target_N67228, '$class'})):toString(Target_N67228) end)((get({get({This, itemInterface}), '$class'})):getTotal(get({This, itemInterface})))),
-        (get({Node, '$class'})):appendChild(Node, TotalNode),
-        Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
+        TotalNode = 'ModDomHelper':createNameValueNodes(Document, erlang:get({erlang:get({This, basicItemData}), 'TOTAL'}), (fun(Target_N67228) -> (erlang:get({Target_N67228, '$class'})):toString(Target_N67228) end)((fun(Target_N67235) -> (erlang:get({Target_N67235, '$class'})):getTotal(Target_N67235) end)(erlang:get({This, itemInterface})))),
+        (erlang:get({Node, '$class'})):appendChild(Node, TotalNode),
+        Size = (fun(Target_N67322) -> (erlang:get({Target_N67322, '$class'})):size(Target_N67322) end)(erlang:get({This, vector})),
         lists:foreach(fun(Index) ->
-            DomNodeInterface = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),
-            CustomNode = (get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, Document),
-            (get({Node, '$class'})):appendChild(Node, CustomNode)
+            DomNodeInterface = (fun(Target_N67375) -> (erlang:get({Target_N67375, '$class'})):get(Target_N67375, Index) end)(erlang:get({This, vector})),
+            CustomNode = (erlang:get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, Document),
+            (erlang:get({Node, '$class'})):appendChild(Node, CustomNode)
         end, lists:seq(0, Size - 1)),
         Node.
 

@@ -31,18 +31,18 @@
 -allbinary_implements(['ImageIOInterface']).
 
 static_init() ->
-    put({?MODULE, 'ROOT_NAME'}, "_Changed_"),
+    erlang:put({?MODULE, 'ROOT_NAME'}, "_Changed_"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -55,42 +55,42 @@ save(This, Frame) ->
         CommonStrings = 'CommonStrings':getInstance(),
         case (Frame > 0) of
             true ->
-            ImageComparisonResultFrameCacheable = (fun(Target_N66232) -> (get({Target_N66232, '$class'})):get(Target_N66232, Frame) end)(('ImageComparisonResultCacheSingleton':getInstance())),
+            ImageComparisonResultFrameCacheable = (fun(Target_N66232) -> (erlang:get({Target_N66232, '$class'})):get(Target_N66232, Frame) end)(('ImageComparisonResultCacheSingleton':getInstance())),
             case (ImageComparisonResultFrameCacheable =/= undefined) of
                 true ->
-                ImageComparisonResult = (get({ImageComparisonResultFrameCacheable, '$class'})):getImageComparisonResult(ImageComparisonResultFrameCacheable),
-                (get({This, '$class'})):save(This, ImageComparisonResult, (get({ImageComparisonResultFrameCacheable, '$class'})):getFrame(ImageComparisonResultFrameCacheable));
+                ImageComparisonResult = (erlang:get({ImageComparisonResultFrameCacheable, '$class'})):getImageComparisonResult(ImageComparisonResultFrameCacheable),
+                (erlang:get({This, '$class'})):save(This, ImageComparisonResult, (erlang:get({ImageComparisonResultFrameCacheable, '$class'})):getFrame(ImageComparisonResultFrameCacheable));
                 false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Comparison Results Not Available for Output: ", Frame]), This, get({CommonStrings, 'SAVE'}))
+                (fun(Target_N66335) -> (erlang:get({Target_N66335, '$class'})):putF(Target_N66335, allbinary_java:string_concat(["Comparison Results Not Available for Output: ", Frame]), This, erlang:get({CommonStrings, 'SAVE'})) end)(erlang:get({This, logUtil}))
             end;
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["No Comparison Results: for first frame: ", Frame]), This, get({CommonStrings, 'SAVE'}))
+            (fun(Target_N66145) -> (erlang:get({Target_N66145, '$class'})):putF(Target_N66145, allbinary_java:string_concat(["No Comparison Results: for first frame: ", Frame]), This, erlang:get({CommonStrings, 'SAVE'})) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 save(This, ImageComparisonResult, Frame) ->
         CommonStrings = 'CommonStrings':getInstance(),
         FilePathStringBuffer = 'StringMaker':new(),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get(allbinary_java:static_key('ImageOutputData', 'SAVE_PATH'))),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((get({Frame, '$class'})):toString(Frame))),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get(allbinary_java:static_key('ComparisonImageInputOutput', 'ROOT_NAME'))),
+        (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, erlang:get(allbinary_java:static_key('ImageOutputData', 'SAVE_PATH'))),
+        (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((erlang:get({Frame, '$class'})):toString(Frame))),
+        (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, erlang:get(allbinary_java:static_key('ComparisonImageInputOutput', 'ROOT_NAME'))),
         FilePathStringBuffer1 = 'StringMaker':new(),
-        (get({FilePathStringBuffer1, '$class'})):append(FilePathStringBuffer1, (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer)),
-        (get({FilePathStringBuffer1, '$class'})):append(FilePathStringBuffer1, "_1"),
-        (get({FilePathStringBuffer1, '$class'})):append(FilePathStringBuffer1, (fun(Target_N66926) -> (get({Target_N66926, '$class'})):getExtension(Target_N66926) end)(get({'MediaDataFactory':getInstance(), 'JPG'}))),
-        FilePath1 = (get({FilePathStringBuffer1, '$class'})):toString(FilePathStringBuffer1),
+        (erlang:get({FilePathStringBuffer1, '$class'})):append(FilePathStringBuffer1, (erlang:get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer)),
+        (erlang:get({FilePathStringBuffer1, '$class'})):append(FilePathStringBuffer1, "_1"),
+        (erlang:get({FilePathStringBuffer1, '$class'})):append(FilePathStringBuffer1, (fun(Target_N66926) -> (erlang:get({Target_N66926, '$class'})):getExtension(Target_N66926) end)(erlang:get({'MediaDataFactory':getInstance(), 'JPG'}))),
+        FilePath1 = (erlang:get({FilePathStringBuffer1, '$class'})):toString(FilePathStringBuffer1),
         FilePathStringBuffer2 = 'StringMaker':new(),
-        (get({FilePathStringBuffer2, '$class'})):append(FilePathStringBuffer2, (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer)),
-        (get({FilePathStringBuffer2, '$class'})):append(FilePathStringBuffer2, "_2"),
-        (get({FilePathStringBuffer2, '$class'})):append(FilePathStringBuffer2, (fun(Target_N67136) -> (get({Target_N67136, '$class'})):getExtension(Target_N67136) end)(get({'MediaDataFactory':getInstance(), 'JPG'}))),
-        FilePath2 = (get({FilePathStringBuffer2, '$class'})):toString(FilePathStringBuffer2),
+        (erlang:get({FilePathStringBuffer2, '$class'})):append(FilePathStringBuffer2, (erlang:get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer)),
+        (erlang:get({FilePathStringBuffer2, '$class'})):append(FilePathStringBuffer2, "_2"),
+        (erlang:get({FilePathStringBuffer2, '$class'})):append(FilePathStringBuffer2, (fun(Target_N67136) -> (erlang:get({Target_N67136, '$class'})):getExtension(Target_N67136) end)(erlang:get({'MediaDataFactory':getInstance(), 'JPG'}))),
+        FilePath2 = (erlang:get({FilePathStringBuffer2, '$class'})):toString(FilePathStringBuffer2),
         BufferedImageCacheables = 'ChangedPixelsUtil':generateBufferedImageChacheables(ImageComparisonResult),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Comparison Image File Path 1: ", FilePath1]), This, get({CommonStrings, 'SAVE'})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Comparison Image File Path 2: ", FilePath2]), This, get({CommonStrings, 'SAVE'})),
-        BufferedImageArray = array:new(2, {default, undefined}),
-        array:set(0, (fun(Target_N67489) -> (get({Target_N67489, '$class'})):getBufferedImage(Target_N67489) end)(array:get(0, BufferedImageCacheables)), BufferedImageArray),
-        array:set(1, (fun(Target_N67538) -> (get({Target_N67538, '$class'})):getBufferedImage(Target_N67538) end)(array:get(1, BufferedImageCacheables)), BufferedImageArray),
+        (fun(Target_N67283) -> (erlang:get({Target_N67283, '$class'})):putF(Target_N67283, allbinary_java:string_concat(["Comparison Image File Path 1: ", FilePath1]), This, erlang:get({CommonStrings, 'SAVE'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N67345) -> (erlang:get({Target_N67345, '$class'})):putF(Target_N67345, allbinary_java:string_concat(["Comparison Image File Path 2: ", FilePath2]), This, erlang:get({CommonStrings, 'SAVE'})) end)(erlang:get({This, logUtil})),
+        erlang:put({local, ?MODULE, 'N66554', bufferedImageArray}, array:new(2, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N66554', bufferedImageArray}, array:set(0, (fun(Target_N67489) -> (erlang:get({Target_N67489, '$class'})):getBufferedImage(Target_N67489) end)(array:get(0, BufferedImageCacheables)), erlang:get({local, ?MODULE, 'N66554', bufferedImageArray}))),
+        erlang:put({local, ?MODULE, 'N66554', bufferedImageArray}, array:set(1, (fun(Target_N67538) -> (erlang:get({Target_N67538, '$class'})):getBufferedImage(Target_N67538) end)(array:get(1, BufferedImageCacheables)), erlang:get({local, ?MODULE, 'N66554', bufferedImageArray}))),
         ImagePersistanceUtil = 'ImagePersistanceUtil':getInstance(),
-        (get({ImagePersistanceUtil, '$class'})):saveWithImageIO(ImagePersistanceUtil, FilePath1, array:get(0, BufferedImageArray)),
-        (get({ImagePersistanceUtil, '$class'})):saveWithImageIO(ImagePersistanceUtil, FilePath2, array:get(1, BufferedImageArray)).
+        (erlang:get({ImagePersistanceUtil, '$class'})):saveWithImageIO(ImagePersistanceUtil, FilePath1, array:get(0, erlang:get({local, ?MODULE, 'N66554', bufferedImageArray}))),
+        (erlang:get({ImagePersistanceUtil, '$class'})):saveWithImageIO(ImagePersistanceUtil, FilePath2, array:get(1, erlang:get({local, ?MODULE, 'N66554', bufferedImageArray}))).
 

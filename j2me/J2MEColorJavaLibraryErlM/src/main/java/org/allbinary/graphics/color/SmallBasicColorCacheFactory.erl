@@ -19,24 +19,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'SmallBasicColorCacheFactory':new()),
+    erlang:put({?MODULE, instance}, 'SmallBasicColorCacheFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'SIZE'}, 255),
-    put({This, 'INDEX_TO_COLOR'}, array:new(get({This, 'SIZE'}), {default, 0})),
-    put({This, 'BASIC_COLOR_ARRAY'}, array:new(get({This, 'SIZE'}), {default, undefined})),
-    put({This, colorIndex}, 0),
+    erlang:put({This, 'SIZE'}, 255),
+    erlang:put({This, 'INDEX_TO_COLOR'}, array:new(erlang:get({This, 'SIZE'}), {default, 0})),
+    erlang:put({This, 'BASIC_COLOR_ARRAY'}, array:new(erlang:get({This, 'SIZE'}), {default, undefined})),
+    erlang:put({This, colorIndex}, 0),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SmallBasicColorCacheFactory', instance)).
+        erlang:get(allbinary_java:static_key('SmallBasicColorCacheFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,23 +45,23 @@ new() ->
         ok.
 
 add(This, BasicDefaultColor) ->
-        put({This, 'BASIC_COLOR_ARRAY'}, array:set(get({This, colorIndex}), BasicDefaultColor, get({This, 'BASIC_COLOR_ARRAY'}))),
-        put({This, 'INDEX_TO_COLOR'}, array:set(get({This, colorIndex}), (get({BasicDefaultColor, '$class'})):intValue(BasicDefaultColor), get({This, 'INDEX_TO_COLOR'}))),
-        put({This, colorIndex}, get({This, colorIndex}) + 1).
+        erlang:put({This, 'BASIC_COLOR_ARRAY'}, array:set(erlang:get({This, colorIndex}), BasicDefaultColor, erlang:get({This, 'BASIC_COLOR_ARRAY'}))),
+        erlang:put({This, 'INDEX_TO_COLOR'}, array:set(erlang:get({This, colorIndex}), (erlang:get({BasicDefaultColor, '$class'})):intValue(BasicDefaultColor), erlang:get({This, 'INDEX_TO_COLOR'}))),
+        erlang:put({This, colorIndex}, erlang:get({This, colorIndex}) + 1).
 
 getAndOrCreate(This, ColorAsInt) when is_integer(ColorAsInt) ->
         try
-        put({local, basicColor}, undefined),
+        erlang:put({local, ?MODULE, 'N66095', basicColor}, undefined),
         lists:foreach(fun(Index) ->
-            case (array:get(Index, get({This, 'INDEX_TO_COLOR'})) =:= ColorAsInt) of
+            case (array:get(Index, erlang:get({This, 'INDEX_TO_COLOR'})) =:= ColorAsInt) of
                 true ->
-                throw({'$return', array:get(Index, get({This, 'BASIC_COLOR_ARRAY'}))});
+                throw({'$return', array:get(Index, erlang:get({This, 'BASIC_COLOR_ARRAY'}))});
                 false -> ok
             end
-        end, lists:seq(0, get({This, 'SIZE'}) - 1)),
+        end, lists:seq(0, erlang:get({This, 'SIZE'}) - 1)),
         ALPHA_MASK = 16#FF000000,
-        put({local, basicColor}, (fun(Target_N66338) -> (get({Target_N66338, '$class'})):createInstanceAN(Target_N66338, (ColorAsInt band ALPHA_MASK), (ColorAsInt band 16#00FFFFFF), get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)('BasicColorFactory':getInstance())),
-        (get({This, '$class'})):add(This, get({local, basicColor})),
-        get({local, basicColor})
+        erlang:put({local, ?MODULE, 'N66095', basicColor}, (fun(Target_N66338) -> (erlang:get({Target_N66338, '$class'})):createInstanceAN(Target_N66338, (ColorAsInt band ALPHA_MASK), (ColorAsInt band 16#00FFFFFF), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})) end)('BasicColorFactory':getInstance())),
+        (erlang:get({This, '$class'})):add(This, erlang:get({local, ?MODULE, 'N66095', basicColor})),
+        erlang:get({local, ?MODULE, 'N66095', basicColor})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

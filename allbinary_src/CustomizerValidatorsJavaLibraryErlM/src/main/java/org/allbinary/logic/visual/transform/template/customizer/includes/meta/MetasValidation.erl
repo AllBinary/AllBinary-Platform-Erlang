@@ -41,7 +41,7 @@
     apply('Validation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, storeFrontInterface, undefined),
     allbinary_java:init_field(This, metaValidationVector, undefined),
     ok.
@@ -50,32 +50,32 @@ init_fields(This) ->
 new(StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, StoreName),
     This;
 new(Document) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Document),
     This.
 
 '$init'(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
     'Validation':'$init'(This),
     init_fields(This),
-        put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName)),
-        put({This, metaValidationVector}, 'BasicArrayListD':new()),
-        ContentValue = allbinary_java:string_concat([(get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface})), " E-Commerce Site"]),
-        KeywordsMetaValidation = 'MetaValidation':new(get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Keywords", get({'HtmlMetaAttributeValuesData':getInstance(), 'KEYWORDS'}), ContentValue),
-        AbstractMetaValidation = 'MetaValidation':new(get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Abstract", get({'HtmlMetaAttributeValuesData':getInstance(), 'ABSTRACT'}), ContentValue),
-        DescriptionMetaValidation = 'MetaValidation':new(get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Description", get({'HtmlMetaAttributeValuesData':getInstance(), 'DESCRIPTION'}), ContentValue),
-        (get({get({This, metaValidationVector}), '$class'})):add(get({This, metaValidationVector}), KeywordsMetaValidation),
-        (get({get({This, metaValidationVector}), '$class'})):add(get({This, metaValidationVector}), AbstractMetaValidation),
-        (get({get({This, metaValidationVector}), '$class'})):add(get({This, metaValidationVector}), DescriptionMetaValidation);
+        erlang:put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName)),
+        erlang:put({This, metaValidationVector}, 'BasicArrayListD':new()),
+        ContentValue = allbinary_java:string_concat([(fun(Target_N66447) -> (erlang:get({Target_N66447, '$class'})):getName(Target_N66447) end)(erlang:get({This, storeFrontInterface})), " E-Commerce Site"]),
+        KeywordsMetaValidation = 'MetaValidation':new(erlang:get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Keywords", erlang:get({'HtmlMetaAttributeValuesData':getInstance(), 'KEYWORDS'}), ContentValue),
+        AbstractMetaValidation = 'MetaValidation':new(erlang:get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Abstract", erlang:get({'HtmlMetaAttributeValuesData':getInstance(), 'ABSTRACT'}), ContentValue),
+        DescriptionMetaValidation = 'MetaValidation':new(erlang:get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Description", erlang:get({'HtmlMetaAttributeValuesData':getInstance(), 'DESCRIPTION'}), ContentValue),
+        (fun(Target_N66796) -> (erlang:get({Target_N66796, '$class'})):add(Target_N66796, KeywordsMetaValidation) end)(erlang:get({This, metaValidationVector})),
+        (fun(Target_N66830) -> (erlang:get({Target_N66830, '$class'})):add(Target_N66830, AbstractMetaValidation) end)(erlang:get({This, metaValidationVector})),
+        (fun(Target_N66864) -> (erlang:get({Target_N66864, '$class'})):add(Target_N66864, DescriptionMetaValidation) end)(erlang:get({This, metaValidationVector}));
 '$init'(This, Document) ->
     'Validation':'$init'(This),
     init_fields(This),
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
 
 
 isValid(This) ->
@@ -84,9 +84,9 @@ isValid(This) ->
             Valid = true,
             throw({'$return', Valid})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67123) -> (get({Target_N67123, '$class'})):contains(Target_N67123, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67123) -> (erlang:get({Target_N67123, '$class'})):contains(Target_N67123, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
+                (fun(Target_N67182) -> (erlang:get({Target_N67182, '$class'})):put(Target_N67182, "Failed to validate form", This, erlang:get({erlang:get({This, commonStrings}), 'IS_VALID'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', false})
@@ -97,11 +97,11 @@ validationInfo(This) ->
         try
         try
             StringBuffer = 'StringMaker':new(),
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)})
+            throw({'$return', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67404) -> (get({Target_N67404, '$class'})):contains(Target_N67404, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N67404) -> (erlang:get({Target_N67404, '$class'})):contains(Target_N67404, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
+                (fun(Target_N67463) -> (erlang:get({Target_N67463, '$class'})):put(Target_N67463, "Failed to generate validation error info", This, "validationInfo()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', "Error Validating Form"})
@@ -116,12 +116,12 @@ toValidationInfoNode(This, Document) ->
 
 % throws Exception
 toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'HtmlMetasData':getInstance(), 'NAME'})),
-        MetaArray = (get({get({This, metaValidationVector}), '$class'})):toArrayType(get({This, metaValidationVector}), array:new((get({get({This, metaValidationVector}), '$class'})):size(get({This, metaValidationVector})), {default, undefined})),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'HtmlMetasData':getInstance(), 'NAME'})),
+        MetaArray = (fun(Target_N67746) -> (erlang:get({Target_N67746, '$class'})):toArrayType(Target_N67746, array:new((fun(Target_N67782) -> (erlang:get({Target_N67782, '$class'})):size(Target_N67782) end)(erlang:get({This, metaValidationVector})), {default, undefined})) end)(erlang:get({This, metaValidationVector})),
         Size = array:size(MetaArray),
         lists:foreach(fun(I) ->
             MetaValidation = array:get(I, MetaArray),
-            (get({Node, '$class'})):appendChild(Node, (get({MetaValidation, '$class'})):toXmlNode(MetaValidation, Document))
+            (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({MetaValidation, '$class'})):toXmlNode(MetaValidation, Document))
         end, lists:seq(0, Size - 1)),
         Node.
 

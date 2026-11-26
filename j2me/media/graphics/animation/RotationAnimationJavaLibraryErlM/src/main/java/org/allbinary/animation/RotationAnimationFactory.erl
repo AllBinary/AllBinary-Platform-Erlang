@@ -31,28 +31,28 @@ init_fields(This) ->
 
 
 createFactory() ->
-        TotalAngle = get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}),
-        'RotationAnimationFactory':new(TotalAngle, trunc(((TotalAngle / (fun(Target_N65806) -> (get({Target_N65806, '$class'})):getGameControlFidelity(Target_N65806) end)('GameConfigurationCentral':getInstance()))))).
+        TotalAngle = erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}),
+        'RotationAnimationFactory':new(TotalAngle, trunc((allbinary_java:divide(TotalAngle, (fun(Target_N65806) -> (erlang:get({Target_N65806, '$class'})):getGameControlFidelity(Target_N65806) end)('GameConfigurationCentral':getInstance()))))).
 
 new(TotalAngle, AngleIncrement) when is_integer(TotalAngle), is_integer(AngleIncrement) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TotalAngle, AngleIncrement),
     This.
 
 '$init'(This, TotalAngle, AngleIncrement) when is_integer(TotalAngle), is_integer(AngleIncrement) ->
     init_fields(This),
-        put({This, totalAngle}, TotalAngle),
-        put({This, angleIncrement}, AngleIncrement).
+        erlang:put({This, totalAngle}, TotalAngle),
+        erlang:put({This, angleIncrement}, AngleIncrement).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        'NullRotationAnimation':createTotalAngle('AngleInfo':getInstance(get({This, angleIncrement})), get({This, totalAngle}), 'AnimationBehavior':getInstance()).
+        'NullRotationAnimation':createTotalAngle('AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({This, totalAngle}), 'AnimationBehavior':getInstance()).
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->
-        'NullRotationAnimation':createTotalAngle('AngleInfo':getInstance(get({This, angleIncrement})), get({This, totalAngle}), 'AnimationBehavior':getInstance()).
+        'NullRotationAnimation':createTotalAngle('AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({This, totalAngle}), 'AnimationBehavior':getInstance()).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

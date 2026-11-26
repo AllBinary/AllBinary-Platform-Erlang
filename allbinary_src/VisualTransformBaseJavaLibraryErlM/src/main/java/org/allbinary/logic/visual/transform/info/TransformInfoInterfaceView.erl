@@ -31,15 +31,15 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
     init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface).
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get({'TransformInfoData':getInstance(), 'NAME'}), (get({get({This, transformInfoInterface}), '$class'})):toHashMap(get({This, transformInfoInterface}))).
+        'ModDomHelper':createNameValueNodes(Document, erlang:get({'TransformInfoData':getInstance(), 'NAME'}), (fun(Target_N65895) -> (erlang:get({Target_N65895, '$class'})):toHashMap(Target_N65895) end)(erlang:get({This, transformInfoInterface}))).
 

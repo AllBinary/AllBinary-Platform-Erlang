@@ -27,14 +27,14 @@
     apply('MeteredGameObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'MP_LABEL'}, "MP:"),
+    erlang:put({This, 'MP_LABEL'}, "MP:"),
     ok.
 
 
 new(BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedImage =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage, MinX, MaxX, Y),
     This.
 
@@ -44,8 +44,8 @@ new(BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedI
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'MP_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'MeteredGameObject':toString(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'MP_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'MeteredGameObject':toString(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

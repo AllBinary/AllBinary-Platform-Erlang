@@ -6,7 +6,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'KEYMAX'}, 0),
+    erlang:put({?MODULE, 'KEYMAX'}, 0),
     ok.
 
 init_fields(This) ->
@@ -16,7 +16,7 @@ init_fields(This) ->
 new(Key) when is_integer(Key) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Key),
     This.
 

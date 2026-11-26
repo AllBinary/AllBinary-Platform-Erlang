@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'EnumerationUtil':new()),
+    erlang:put({?MODULE, instance}, 'EnumerationUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,19 +39,19 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('EnumerationUtil', instance)).
+        erlang:get(allbinary_java:static_key('EnumerationUtil', instance)).
 
 hasMoreElements(This, Enumeration) ->
-        (get({Enumeration, '$class'})):hasMoreElements(Enumeration).
+        (erlang:get({Enumeration, '$class'})):hasMoreElements(Enumeration).
 
 nextElement(This, Enumeration) ->
-        (get({Enumeration, '$class'})):nextElement(Enumeration).
+        (erlang:get({Enumeration, '$class'})):nextElement(Enumeration).
 
 getAsArray(This, Enumeration) ->
         BasicArrayList = 'BasicArrayListD':new(),
-        (fun Loop() -> case (get({This, '$class'})):hasMoreElements(This, Enumeration) of true ->
-            (get({BasicArrayList, '$class'})):add(BasicArrayList, (get({This, '$class'})):nextElement(This, Enumeration)),
+        (fun Loop() -> case (erlang:get({This, '$class'})):hasMoreElements(This, Enumeration) of true ->
+            (erlang:get({BasicArrayList, '$class'})):add(BasicArrayList, (erlang:get({This, '$class'})):nextElement(This, Enumeration)),
             Loop();
         false -> ok end end)(),
-        (get({BasicArrayList, '$class'})):toArray(BasicArrayList).
+        (erlang:get({BasicArrayList, '$class'})):toArray(BasicArrayList).
 

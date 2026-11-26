@@ -27,40 +27,40 @@
     apply('MeteredGameObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, damaged}, false),
-    put({This, closeDeath}, false),
-    put({This, 'HP_LABEL'}, "HP: "),
-    put({This, 'IS_DAMAGED_LABEL'}, "isDamaged: "),
-    put({This, 'IS_CLOSE_DEATH_LABEL'}, "isCloseDeath: "),
+    erlang:put({This, damaged}, false),
+    erlang:put({This, closeDeath}, false),
+    erlang:put({This, 'HP_LABEL'}, "HP: "),
+    erlang:put({This, 'IS_DAMAGED_LABEL'}, "isDamaged: "),
+    erlang:put({This, 'IS_CLOSE_DEATH_LABEL'}, "isCloseDeath: "),
     ok.
 
 
 new(BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedImage =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BufferedImage, MinX, MaxX, Y),
     This.
 
 '$init'(This, BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedImage =:= undefined) ->
         'MeteredGameObject':'$init'(This, BufferedImage, MinX, MaxX, Y),
         init_fields(This),
-        case ((fun(Target_N65924) -> (get({Target_N65924, '$class'})):doubleValue(Target_N65924) end)(array:get((array:size(BufferedImage) - 1), (get({This, '$class'})):getRatios(This))) < 1.0) of
+        case ((fun(Target_N65924) -> (erlang:get({Target_N65924, '$class'})):doubleValue(Target_N65924) end)(array:get((array:size(BufferedImage) - 1), (erlang:get({This, '$class'})):getRatios(This))) < 1.0) of
             true ->
-            (get({This, '$class'})):setDamaged(This, true);
+            (erlang:get({This, '$class'})):setDamaged(This, true);
             false ->
-            (get({This, '$class'})):setDamaged(This, false)
+            (erlang:get({This, '$class'})):setDamaged(This, false)
         end,
-        case ((fun(Target_N66043) -> (get({Target_N66043, '$class'})):doubleValue(Target_N66043) end)(array:get((array:size(BufferedImage) - 1), (get({This, '$class'})):getRatios(This))) > 0.25) of
+        case ((fun(Target_N66043) -> (erlang:get({Target_N66043, '$class'})):doubleValue(Target_N66043) end)(array:get((array:size(BufferedImage) - 1), (erlang:get({This, '$class'})):getRatios(This))) > 0.25) of
             true ->
-            put({This, closeDeath}, false);
+            erlang:put({This, closeDeath}, false);
             false ->
-            put({This, closeDeath}, true)
+            erlang:put({This, closeDeath}, true)
         end.
 
 isMoreThan(This, AFloat) when is_number(AFloat) ->
         try
-        case ((fun(Target_N66275) -> (get({Target_N66275, '$class'})):doubleValue(Target_N66275) end)(array:get((array:size((get({This, '$class'})):getRatios(This)) - 1), (get({This, '$class'})):getRatios(This))) > AFloat) of
+        case ((fun(Target_N66275) -> (erlang:get({Target_N66275, '$class'})):doubleValue(Target_N66275) end)(array:get((array:size((erlang:get({This, '$class'})):getRatios(This)) - 1), (erlang:get({This, '$class'})):getRatios(This))) > AFloat) of
             true ->
             throw({'$return', true});
             false ->
@@ -71,31 +71,31 @@ isMoreThan(This, Argument1) ->
     'MeteredGameObject':isMoreThan(This, Argument1).
 
 isCloseDeath(This) ->
-        get({This, closeDeath}).
+        erlang:get({This, closeDeath}).
 
 setCloseDeath(This, CloseDeath) when is_boolean(CloseDeath) ->
-        put({This, closeDeath}, CloseDeath);
+        erlang:put({This, closeDeath}, CloseDeath);
 setCloseDeath(This, Argument1) ->
     'MeteredGameObject':setCloseDeath(This, Argument1).
 
 isDamaged(This) ->
-        get({This, damaged}).
+        erlang:get({This, damaged}).
 
 setDamaged(This, Damaged) when is_boolean(Damaged) ->
-        put({This, damaged}, Damaged);
+        erlang:put({This, damaged}, Damaged);
 setDamaged(This, Argument1) ->
     'MeteredGameObject':setDamaged(This, Argument1).
 
 toString(This) ->
         CommonSeps = 'CommonSeps':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'HP_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'MeteredGameObject':toString(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IS_DAMAGED_LABEL'})),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isDamaged(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IS_CLOSE_DEATH_LABEL'})),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isCloseDeath(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'HP_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'MeteredGameObject':toString(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'IS_DAMAGED_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isDamaged(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'IS_CLOSE_DEATH_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isCloseDeath(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

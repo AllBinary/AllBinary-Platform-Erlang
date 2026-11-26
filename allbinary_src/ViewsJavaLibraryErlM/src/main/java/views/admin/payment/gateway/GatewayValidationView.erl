@@ -35,7 +35,7 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
@@ -64,7 +64,7 @@ toXmlNode(This, Document) ->
 
 % throws Exception
 view(This) ->
-        (fun(Target_N66147) -> (get({Target_N66147, '$class'})):view(Target_N66147) end)('GatewayView':new((get({This, '$class'})):getTransformInfoInterface(This))).
+        (fun(Target_N66147) -> (erlang:get({Target_N66147, '$class'})):view(Target_N66147) end)('GatewayView':new((erlang:get({This, '$class'})):getTransformInfoInterface(This))).
 
 % throws Exception
 getTransformInfoInterface(This) ->

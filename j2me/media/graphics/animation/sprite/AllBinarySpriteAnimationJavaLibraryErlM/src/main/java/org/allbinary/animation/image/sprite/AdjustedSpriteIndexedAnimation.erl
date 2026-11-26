@@ -36,30 +36,30 @@ init_fields(This) ->
 new(Sprite, Image, BasicColorArray, Dx, Dy, AnimationBehavior) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Sprite, Image, BasicColorArray, Dx, Dy, AnimationBehavior),
     This.
 
 '$init'(This, Sprite, Image, BasicColorArray, Dx, Dy, AnimationBehavior) when (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
         'SpriteIndexedAnimation':'$init'(This, Sprite, Image, BasicColorArray, AnimationBehavior),
         init_fields(This),
-        put({This, dx}, Dx),
-        put({This, dy}, Dy).
+        erlang:put({This, dx}, Dx),
+        erlang:put({This, dy}, Dy).
 
 paintFrame(This, Graphics, Frame, X, Y) when is_integer(Frame), is_integer(X), is_integer(Y) ->
-        (get({This, '$class'})):setFrame(This, Frame),
-        (get({get({This, sprite}), '$class'})):setPosition(get({This, sprite}), (X + get({This, dx})), (Y + get({This, dy}))),
+        (erlang:get({This, '$class'})):setFrame(This, Frame),
+        (fun(Target_N66126) -> (erlang:get({Target_N66126, '$class'})):setPosition(Target_N66126, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy}))) end)(erlang:get({This, sprite})),
         'SpriteIndexedAnimation':paint(This, Graphics);
 paintFrame(This, Argument1, Argument2, Argument3, Argument4) ->
     'SpriteIndexedAnimation':paintFrame(This, Argument1, Argument2, Argument3, Argument4).
 
 paintXY(This, G, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, sprite}), '$class'})):setPosition(get({This, sprite}), (X + get({This, dx})), (Y + get({This, dy}))),
+        (fun(Target_N66349) -> (erlang:get({Target_N66349, '$class'})):setPosition(Target_N66349, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy}))) end)(erlang:get({This, sprite})),
         'SpriteIndexedAnimation':paint(This, G);
 paintXY(This, Argument1, Argument2, Argument3) ->
     'SpriteIndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paint(This, G) ->
-        (get({get({This, sprite}), '$class'})):setPosition(get({This, sprite}), get({This, dx}), get({This, dy})),
+        (fun(Target_N66552) -> (erlang:get({Target_N66552, '$class'})):setPosition(Target_N66552, erlang:get({This, dx}), erlang:get({This, dy})) end)(erlang:get({This, sprite})),
         'SpriteIndexedAnimation':paint(This, G).
 

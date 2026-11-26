@@ -19,45 +19,45 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'ImageTypeUtil':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'ImageTypeUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'PNG'}, "png"),
-    put({This, 'JPG'}, "jpg"),
-    put({This, 'GIF'}, "gif"),
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, 'PNG'}, "png"),
+    erlang:put({This, 'JPG'}, "jpg"),
+    erlang:put({This, 'GIF'}, "gif"),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'JPG'})),
-        (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'GIF'})),
-        (get({get({This, list}), '$class'})):add(get({This, list}), get({This, 'PNG'})).
+        (fun(Target_N65820) -> (erlang:get({Target_N65820, '$class'})):add(Target_N65820, erlang:get({This, 'JPG'})) end)(erlang:get({This, list})),
+        (fun(Target_N65854) -> (erlang:get({Target_N65854, '$class'})):add(Target_N65854, erlang:get({This, 'GIF'})) end)(erlang:get({This, list})),
+        (fun(Target_N65888) -> (erlang:get({Target_N65888, '$class'})):add(Target_N65888, erlang:get({This, 'PNG'})) end)(erlang:get({This, list})).
 
 isSupported(This, MediaFileType) when (is_list(MediaFileType) orelse MediaFileType =:= undefined) ->
-        put({local, mediaFileType}, MediaFileType),
+        erlang:put({local, ?MODULE, 'N65933', mediaFileType}, MediaFileType),
         try
-        put({local, mediaFileType}, string:lowercase(get({local, mediaFileType}))),
+        erlang:put({local, ?MODULE, 'N65933', mediaFileType}, string:lowercase(erlang:get({local, ?MODULE, 'N65933', mediaFileType}))),
         lists:foreach(fun(Index) ->
-            Name = array:get(Index, get({get({This, list}), objectArray})),
-            case ((get({get({local, mediaFileType}), '$class'})):compareTo(get({local, mediaFileType}), Name) =:= 0) of
+            Name = array:get(Index, erlang:get({erlang:get({This, list}), objectArray})),
+            case ((fun(Target_N66059) -> (erlang:get({Target_N66059, '$class'})):compareTo(Target_N66059, Name) end)(erlang:get({local, ?MODULE, 'N65933', mediaFileType})) =:= 0) of
                 true ->
                 throw({'$return', true});
                 false -> ok
             end
-        end, lists:seq(((get({get({This, list}), '$class'})):size(get({This, list})) - 1), 0, -1)),
+        end, lists:seq(((fun(Target_N66140) -> (erlang:get({Target_N66140, '$class'})):size(Target_N66140) end)(erlang:get({This, list})) - 1), 0, -1)),
         false
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageTypeUtil', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('ImageTypeUtil', 'SINGLETON')).
 

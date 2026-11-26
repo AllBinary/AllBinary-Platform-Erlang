@@ -33,23 +33,23 @@ init_fields(This) ->
 new(AirFriction, WaterFriction, CollisionFriction) when is_integer(AirFriction), is_integer(WaterFriction), is_integer(CollisionFriction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AirFriction, WaterFriction, CollisionFriction),
     This.
 
 '$init'(This, AirFriction, WaterFriction, CollisionFriction) when is_integer(AirFriction), is_integer(WaterFriction), is_integer(CollisionFriction) ->
     'FrictionProperties':'$init'(This),
     init_fields(This),
-        put({This, 'AIR_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - AirFriction)),
-        put({This, 'COLLISION_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - CollisionFriction)),
-        put({This, 'WATER_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - WaterFriction)).
+        erlang:put({This, 'AIR_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - AirFriction)),
+        erlang:put({This, 'COLLISION_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - CollisionFriction)),
+        erlang:put({This, 'WATER_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - WaterFriction)).
 
 getWATER_FRICTION_NOMINATOR(This) ->
-        get({This, 'WATER_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'WATER_FRICTION_NOMINATOR'}).
 
 getAIR_FRICTION_NOMINATOR(This) ->
-        get({This, 'AIR_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'AIR_FRICTION_NOMINATOR'}).
 
 getCOLLISION_FRICTION_NOMINATOR(This) ->
-        get({This, 'COLLISION_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'COLLISION_FRICTION_NOMINATOR'}).
 

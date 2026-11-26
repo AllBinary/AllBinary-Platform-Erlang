@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,11 +36,11 @@ new() ->
 
 compareTo(This, AnyType) ->
         try
-        case ((fun(Target_N65649) -> (get({Target_N65649, '$class'})):hashCode(Target_N65649, This) end)('TsUtil':getInstance()) < (fun(Target_N65679) -> (get({Target_N65679, '$class'})):hashCode(Target_N65679, AnyType) end)('TsUtil':getInstance())) of
+        case ((fun(Target_N65649) -> (erlang:get({Target_N65649, '$class'})):hashCode(Target_N65649, This) end)('TsUtil':getInstance()) < (fun(Target_N65679) -> (erlang:get({Target_N65679, '$class'})):hashCode(Target_N65679, AnyType) end)('TsUtil':getInstance())) of
             true ->
             throw({'$return', (-1)});
             false ->
-            case ((fun(Target_N65722) -> (get({Target_N65722, '$class'})):hashCode(Target_N65722, This) end)('TsUtil':getInstance()) > (fun(Target_N65752) -> (get({Target_N65752, '$class'})):hashCode(Target_N65752, AnyType) end)('TsUtil':getInstance())) of
+            case ((fun(Target_N65722) -> (erlang:get({Target_N65722, '$class'})):hashCode(Target_N65722, This) end)('TsUtil':getInstance()) > (fun(Target_N65752) -> (erlang:get({Target_N65752, '$class'})):hashCode(Target_N65752, AnyType) end)('TsUtil':getInstance())) of
             true ->
             throw({'$return', 1});
             false -> ok

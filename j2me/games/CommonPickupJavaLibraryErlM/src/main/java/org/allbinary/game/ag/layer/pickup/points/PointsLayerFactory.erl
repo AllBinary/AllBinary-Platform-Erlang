@@ -29,15 +29,15 @@ init_fields(This) ->
 new(Points) when is_integer(Points) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Points),
     This.
 
 '$init'(This, Points) when is_integer(Points) ->
     init_fields(This),
-        put({This, points}, Points).
+        erlang:put({This, points}, Points).
 
 % throws Exception
 getInstance(This) ->
-        'PointsLayer':new(get({This, points})).
+        'PointsLayer':new(erlang:get({This, points})).
 

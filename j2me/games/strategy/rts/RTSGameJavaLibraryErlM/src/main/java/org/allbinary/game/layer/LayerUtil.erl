@@ -23,7 +23,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'HASHTABLE'}, "Hashtable: "),
+    erlang:put({?MODULE, 'HASHTABLE'}, "Hashtable: "),
     ok.
 
 init_fields(This) ->
@@ -32,7 +32,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,16 +44,16 @@ toString(Hashtable, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         CommonSeps = 'CommonSeps':getInstance(),
         PositionStrings = 'PositionStrings':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get(allbinary_java:static_key('LayerUtil', 'HASHTABLE'))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65973) -> (get({Target_N65973, '$class'})):toString(Target_N65973, Hashtable) end)('StringUtil':getInstance())),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'X_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, X),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'Y_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Y),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({PositionStrings, 'Z_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Z),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get(allbinary_java:static_key('LayerUtil', 'HASHTABLE'))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65973) -> (erlang:get({Target_N65973, '$class'})):toString(Target_N65973, Hashtable) end)('StringUtil':getInstance())),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'X_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, X),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'Y_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Y),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'SPACE'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({PositionStrings, 'Z_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Z),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,10 +41,10 @@ new() ->
 
 % throws Exception
 initAllBinaryLayerCircularPool(This, AllbinaryLayerFactoryInterface, Total) when is_integer(Total) ->
-        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(Total)),
-        put({This, 'OBJECT_ARRAY'}, array:new(Total, {default, undefined})),
+        erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(Total)),
+        erlang:put({This, 'OBJECT_ARRAY'}, array:new(Total, {default, undefined})),
         lists:foreach(fun(LocalIndex) ->
-            put({This, 'OBJECT_ARRAY'}, array:set(LocalIndex, (get({AllbinaryLayerFactoryInterface, '$class'})):getInstance(AllbinaryLayerFactoryInterface), get({This, 'OBJECT_ARRAY'})))
+            erlang:put({This, 'OBJECT_ARRAY'}, array:set(LocalIndex, (erlang:get({AllbinaryLayerFactoryInterface, '$class'})):getInstance(AllbinaryLayerFactoryInterface), erlang:get({This, 'OBJECT_ARRAY'})))
         end, lists:seq(0, Total - 1));
 initAllBinaryLayerCircularPool(This, Argument1, Argument2) ->
     'BaseCircularPool':initAllBinaryLayerCircularPool(This, Argument1, Argument2).

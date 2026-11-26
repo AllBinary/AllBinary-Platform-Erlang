@@ -38,40 +38,40 @@ init_fields(This) ->
 new(Hashtable) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Hashtable),
     This.
 
 '$init'(This, Hashtable) ->
     init_fields(This),
-        put({This, hashtable}, (fun(Target_N65989) -> (get({Target_N65989, '$class'})):createHashtable(Target_N65989) end)('StdUtil':getInstance())),
+        erlang:put({This, hashtable}, (fun(Target_N65989) -> (erlang:get({Target_N65989, '$class'})):createHashtable(Target_N65989) end)('StdUtil':getInstance())),
         AbeClientInformationData = 'AbeClientInformationData':getInstance(),
-        KeyValue = (get({Hashtable, '$class'})):get(Hashtable, get({AbeClientInformationData, 'KEY'})),
+        KeyValue = (erlang:get({Hashtable, '$class'})):get(Hashtable, erlang:get({AbeClientInformationData, 'KEY'})),
         case (KeyValue =/= undefined) of
             true ->
             case allbinary_java:instance_of(KeyValue, 'String') of
                 true ->
-                (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), get({AbeClientInformationData, 'KEY'}), KeyValue);
+                (fun(Target_N66175) -> (erlang:get({Target_N66175, '$class'})):put(Target_N66175, erlang:get({AbeClientInformationData, 'KEY'}), KeyValue) end)(erlang:get({This, hashtable}));
                 false -> ok
             end;
             false -> ok
         end,
-        put({This, id}, (get({Hashtable, '$class'})):get(Hashtable, get({AbeClientInformationData, 'LICENSEID'}))),
-        Vector = (get({Hashtable, '$class'})):get(Hashtable, get({AbeClientInformationData, 'LICENSESERVERS'})),
-        put({This, servers}, 'BasicArrayListD':new()),
-        Size = (get({Vector, '$class'})):size(Vector),
+        erlang:put({This, id}, (erlang:get({Hashtable, '$class'})):get(Hashtable, erlang:get({AbeClientInformationData, 'LICENSEID'}))),
+        Vector = (erlang:get({Hashtable, '$class'})):get(Hashtable, erlang:get({AbeClientInformationData, 'LICENSESERVERS'})),
+        erlang:put({This, servers}, 'BasicArrayListD':new()),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            (get({get({This, servers}), '$class'})):add(get({This, servers}), (get({Vector, '$class'})):get(Vector, Index))
+            (fun(Target_N66455) -> (erlang:get({Target_N66455, '$class'})):add(Target_N66455, (erlang:get({Vector, '$class'})):get(Vector, Index)) end)(erlang:get({This, servers}))
         end, lists:seq(0, Size - 1)),
         StringUtil = 'StringUtil':getInstance(),
-        (get({This, '$class'})):setSpecial(This, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({Hashtable, '$class'})):get(Hashtable, get({AbeClientInformationData, 'SPECIAL'})))),
-        LicenseTypeString = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({Hashtable, '$class'})):get(Hashtable, get({AbeClientInformationData, 'LICENSE_TYPE'}))),
-        put({This, licenseType}, (fun(Target_N66816) -> (get({Target_N66816, '$class'})):getInstance(Target_N66816, LicenseTypeString) end)('LicenseTypeFactory':getInstance())).
+        (erlang:get({This, '$class'})):setSpecial(This, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({Hashtable, '$class'})):get(Hashtable, erlang:get({AbeClientInformationData, 'SPECIAL'})))),
+        LicenseTypeString = (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({Hashtable, '$class'})):get(Hashtable, erlang:get({AbeClientInformationData, 'LICENSE_TYPE'}))),
+        erlang:put({This, licenseType}, (fun(Target_N66816) -> (erlang:get({Target_N66816, '$class'})):getInstance(Target_N66816, LicenseTypeString) end)('LicenseTypeFactory':getInstance())).
 
 hasRequiredKeys(ResultHashtable) ->
         try
         AbeClientInformationData = 'AbeClientInformationData':getInstance(),
-        case ((((get({ResultHashtable, '$class'})):containsKey(ResultHashtable, get({AbeClientInformationData, 'LICENSEID'})) andalso (get({ResultHashtable, '$class'})):containsKey(ResultHashtable, get({AbeClientInformationData, 'LICENSESERVERS'}))) andalso (get({ResultHashtable, '$class'})):containsKey(ResultHashtable, get({AbeClientInformationData, 'KEY'}))) andalso (get({ResultHashtable, '$class'})):containsKey(ResultHashtable, get({AbeClientInformationData, 'LICENSE_TYPE'}))) of
+        case ((((erlang:get({ResultHashtable, '$class'})):containsKey(ResultHashtable, erlang:get({AbeClientInformationData, 'LICENSEID'})) andalso (erlang:get({ResultHashtable, '$class'})):containsKey(ResultHashtable, erlang:get({AbeClientInformationData, 'LICENSESERVERS'}))) andalso (erlang:get({ResultHashtable, '$class'})):containsKey(ResultHashtable, erlang:get({AbeClientInformationData, 'KEY'}))) andalso (erlang:get({ResultHashtable, '$class'})):containsKey(ResultHashtable, erlang:get({AbeClientInformationData, 'LICENSE_TYPE'}))) of
             true ->
             throw({'$return', true});
             false ->
@@ -80,21 +80,21 @@ hasRequiredKeys(ResultHashtable) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 hasKey(This) ->
-        (get({This, '$class'})):isValid(This).
+        (erlang:get({This, '$class'})):isValid(This).
 
 getKey(This, KeyName) when (is_list(KeyName) orelse KeyName =:= undefined) ->
-        (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), KeyName).
+        (fun(Target_N67273) -> (erlang:get({Target_N67273, '$class'})):get(Target_N67273, KeyName) end)(erlang:get({This, hashtable})).
 
 getLicenseId(This) ->
-        get({This, id}).
+        erlang:get({This, id}).
 
 getServers(This) ->
-        get({This, servers}).
+        erlang:get({This, servers}).
 
 isValid(This) ->
         try
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({This, '$class'})):getKey(This, get({'AbeClientInformationData':getInstance(), 'KEY'})))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (erlang:get({This, '$class'})):getKey(This, erlang:get({'AbeClientInformationData':getInstance(), 'KEY'})))) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -105,31 +105,31 @@ isValid(This) ->
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
         BREAK = "<br/>",
-        (get({StringBuffer, '$class'})):append(StringBuffer, "License Id: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getLicenseId(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, BREAK),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Is Valid: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isValid(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, BREAK),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Keys: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, hashtable}), '$class'})):toString(get({This, hashtable}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, BREAK),
-        ServerVector = (get({This, '$class'})):getServers(This),
-        Size = (get({ServerVector, '$class'})):size(ServerVector),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "License Id: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getLicenseId(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, BREAK),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Is Valid: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isValid(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, BREAK),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Keys: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67930) -> (erlang:get({Target_N67930, '$class'})):toString(Target_N67930) end)(erlang:get({This, hashtable}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, BREAK),
+        ServerVector = (erlang:get({This, '$class'})):getServers(This),
+        Size = (erlang:get({ServerVector, '$class'})):size(ServerVector),
         lists:foreach(fun(Index) ->
-            NextServerString = (get({ServerVector, '$class'})):get(ServerVector, Index),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Server: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, NextServerString),
-            (get({StringBuffer, '$class'})):append(StringBuffer, BREAK)
+            NextServerString = (erlang:get({ServerVector, '$class'})):get(ServerVector, Index),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Server: "),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, NextServerString),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, BREAK)
         end, lists:seq(0, Size - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 setSpecial(This, Special) when (is_list(Special) orelse Special =:= undefined) ->
-        put({This, special}, Special).
+        erlang:put({This, special}, Special).
 
 getSpecial(This) ->
-        get({This, special}).
+        erlang:get({This, special}).
 
 getLicenseType(This) ->
-        get({This, licenseType}).
+        erlang:get({This, licenseType}).
 

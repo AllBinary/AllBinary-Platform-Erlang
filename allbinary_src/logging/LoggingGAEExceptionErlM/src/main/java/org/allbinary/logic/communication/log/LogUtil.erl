@@ -22,22 +22,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LogUtil':new()),
+    erlang:put({?MODULE, instance}, 'LogUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logger}, 'Logger':getLogger((get({'LogUtil', '$class'})):getName('LogUtil'))),
-    put({This, logFormatUtil}, 'LogFormatUtil':getInstance()),
+    erlang:put({This, logger}, 'Logger':getLogger((erlang:get({'LogUtil', '$class'})):getName('LogUtil'))),
+    erlang:put({This, logFormatUtil}, 'LogFormatUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LogUtil', instance)).
+        erlang:get(allbinary_java:static_key('LogUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -49,22 +49,22 @@ init(This) ->
         'PreLogUtil':put("Loggin Initialized", This, "init()").
 
 putL(This, Log) ->
-        Exception = (get({Log, '$class'})):getThrowable(Log),
+        Exception = (erlang:get({Log, '$class'})):getThrowable(Log),
         try
             case (Exception =/= undefined) of
                 true ->
-                SpecialMessage = (get({Log, '$class'})):getSpecialMessage(Log),
-                AnyType = (get({Log, '$class'})):getObject(Log),
-                FunctionName = (get({Log, '$class'})):getFunctionName(Log),
-                put({local, className}, get({'CommonStrings':getInstance(), 'EMPTY'})),
-                Clazz = get({AnyType, '$class'}),
+                SpecialMessage = (erlang:get({Log, '$class'})):getSpecialMessage(Log),
+                AnyType = (erlang:get({Log, '$class'})):getObject(Log),
+                FunctionName = (erlang:get({Log, '$class'})):getFunctionName(Log),
+                erlang:put({local, ?MODULE, 'N66021', className}, erlang:get({'CommonStrings':getInstance(), 'EMPTY'})),
+                Clazz = erlang:get({AnyType, '$class'}),
                 case ('Class':getName(Clazz) =/= undefined) of
                     true ->
-                    put({local, className}, 'Class':getName(Clazz));
+                    erlang:put({local, ?MODULE, 'N66021', className}, 'Class':getName(Clazz));
                     false -> ok
                 end,
-                Message = (get({get({This, logFormatUtil}), '$class'})):get(get({This, logFormatUtil}), get({local, className}), FunctionName, SpecialMessage, Exception),
-                (get({get({This, logger}), '$class'})):log(get({This, logger}), get(allbinary_java:static_key('Level', 'INFO')), Message);
+                Message = (fun(Target_N66406) -> (erlang:get({Target_N66406, '$class'})):get(Target_N66406, erlang:get({local, ?MODULE, 'N66021', className}), FunctionName, SpecialMessage, Exception) end)(erlang:get({This, logFormatUtil})),
+                (fun(Target_N66479) -> (erlang:get({Target_N66479, '$class'})):log(Target_N66479, erlang:get(allbinary_java:static_key('Level', 'INFO')), Message) end)(erlang:get({This, logger}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
@@ -73,19 +73,19 @@ putL(This, Log) ->
 
 put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         try
-            put({local, className}, get({'CommonStrings':getInstance(), 'EMPTY'})),
-            Clazz = get({AnyType, '$class'}),
+            erlang:put({local, ?MODULE, 'N66611', className}, erlang:get({'CommonStrings':getInstance(), 'EMPTY'})),
+            Clazz = erlang:get({AnyType, '$class'}),
             case ('Class':getName(Clazz) =/= undefined) of
                 true ->
-                put({local, className}, 'Class':getName(Clazz));
+                erlang:put({local, ?MODULE, 'N66611', className}, 'Class':getName(Clazz));
                 false -> ok
             end,
-            Message = (get({get({This, logFormatUtil}), '$class'})):getS(get({This, logFormatUtil}), get({local, className}), FunctionName, SpecialMessage),
+            Message = (fun(Target_N66800) -> (erlang:get({Target_N66800, '$class'})):getS(Target_N66800, erlang:get({local, ?MODULE, 'N66611', className}), FunctionName, SpecialMessage) end)(erlang:get({This, logFormatUtil})),
             case (Exception =/= undefined) of
                 true ->
-                (get({get({This, logger}), '$class'})):log(get({This, logger}), get(allbinary_java:static_key('Level', 'SEVERE')), Message, Exception);
+                (fun(Target_N66950) -> (erlang:get({Target_N66950, '$class'})):log(Target_N66950, erlang:get(allbinary_java:static_key('Level', 'SEVERE')), Message, Exception) end)(erlang:get({This, logger}));
                 false ->
-                (get({get({This, logger}), '$class'})):log(get({This, logger}), get(allbinary_java:static_key('Level', 'INFO')), Message)
+                (fun(Target_N66889) -> (erlang:get({Target_N66889, '$class'})):log(Target_N66889, erlang:get(allbinary_java:static_key('Level', 'INFO')), Message) end)(erlang:get({This, logger}))
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             ok

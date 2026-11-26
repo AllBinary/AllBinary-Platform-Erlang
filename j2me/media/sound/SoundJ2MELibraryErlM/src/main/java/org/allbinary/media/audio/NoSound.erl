@@ -23,7 +23,7 @@
     apply('Sound', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'NoSound':new()),
+    erlang:put({?MODULE, instance}, 'NoSound':new()),
     ok.
 
 init_fields(This) ->
@@ -31,17 +31,17 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NoSound', instance)).
+        erlang:get(allbinary_java:static_key('NoSound', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'Sound':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        'Sound':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         init_fields(This),
-        (get({This, '$class'})):setPlayerP(This, get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))).
+        (erlang:get({This, '$class'})):setPlayerP(This, erlang:get(allbinary_java:static_key('NoPlayer', 'NO_PLAYER'))).
 

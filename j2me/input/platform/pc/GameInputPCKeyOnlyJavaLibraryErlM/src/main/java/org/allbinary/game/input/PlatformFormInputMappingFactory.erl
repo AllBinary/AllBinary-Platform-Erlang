@@ -22,18 +22,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, inputToGameKeyMapping}, 'InputToGameKeyMapping':getNullInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, inputToGameKeyMapping}, 'InputToGameKeyMapping':getNullInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,31 +42,31 @@ new() ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('PlatformFormInputMappingFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('PlatformFormInputMappingFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('PlatformFormInputMappingFactory', instance), 'PlatformFormInputMappingFactory':new());
+            erlang:put(allbinary_java:static_key('PlatformFormInputMappingFactory', instance), 'PlatformFormInputMappingFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('PlatformFormInputMappingFactory', instance)).
+        erlang:get(allbinary_java:static_key('PlatformFormInputMappingFactory', instance)).
 
 getOrCreate(This) ->
         try
-            case (get({This, inputToGameKeyMapping}) =:= 'InputToGameKeyMapping':getNullInstance()) of
+            case (erlang:get({This, inputToGameKeyMapping}) =:= 'InputToGameKeyMapping':getNullInstance()) of
                 true ->
                 PcKeyFactory = 'PCKeyFactory':getInstance(),
                 InputToGameKeyMapping = 'InputToGameKeyMapping':new(),
                 GameKeyFactory = 'GameKeyFactory':getInstance(),
-                (get({InputToGameKeyMapping, '$class'})):add(InputToGameKeyMapping, get({GameKeyFactory, 'UP'}), get({PcKeyFactory, 'DPAD_UP'})),
-                (get({InputToGameKeyMapping, '$class'})):add(InputToGameKeyMapping, get({GameKeyFactory, 'DOWN'}), get({PcKeyFactory, 'DPAD_DOWN'})),
-                (get({InputToGameKeyMapping, '$class'})):add(InputToGameKeyMapping, get({GameKeyFactory, 'LEFT'}), get({PcKeyFactory, 'DPAD_LEFT'})),
-                (get({InputToGameKeyMapping, '$class'})):add(InputToGameKeyMapping, get({GameKeyFactory, 'RIGHT'}), get({PcKeyFactory, 'DPAD_RIGHT'})),
-                (get({InputToGameKeyMapping, '$class'})):add(InputToGameKeyMapping, get({GameKeyFactory, 'KEY_NUM1'}), get({PcKeyFactory, 'ENTER'})),
-                put({This, inputToGameKeyMapping}, InputToGameKeyMapping);
+                (erlang:get({InputToGameKeyMapping, '$class'})):add(InputToGameKeyMapping, erlang:get({GameKeyFactory, 'UP'}), erlang:get({PcKeyFactory, 'DPAD_UP'})),
+                (erlang:get({InputToGameKeyMapping, '$class'})):add(InputToGameKeyMapping, erlang:get({GameKeyFactory, 'DOWN'}), erlang:get({PcKeyFactory, 'DPAD_DOWN'})),
+                (erlang:get({InputToGameKeyMapping, '$class'})):add(InputToGameKeyMapping, erlang:get({GameKeyFactory, 'LEFT'}), erlang:get({PcKeyFactory, 'DPAD_LEFT'})),
+                (erlang:get({InputToGameKeyMapping, '$class'})):add(InputToGameKeyMapping, erlang:get({GameKeyFactory, 'RIGHT'}), erlang:get({PcKeyFactory, 'DPAD_RIGHT'})),
+                (erlang:get({InputToGameKeyMapping, '$class'})):add(InputToGameKeyMapping, erlang:get({GameKeyFactory, 'KEY_NUM1'}), erlang:get({PcKeyFactory, 'ENTER'})),
+                erlang:put({This, inputToGameKeyMapping}, InputToGameKeyMapping);
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E)
+            (fun(Target_N66586) -> (erlang:get({Target_N66586, '$class'})):put(Target_N66586, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}))
         end,
-        get({This, inputToGameKeyMapping}).
+        erlang:get({This, inputToGameKeyMapping}).
 

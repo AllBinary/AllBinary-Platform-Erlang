@@ -30,7 +30,7 @@
     apply('AbstractInputAutomationFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, allbinary_java:string_concat(["Generic", get(allbinary_java:static_key('InputAutomationModuleData', 'MODULE_NAME_END'))])),
+    erlang:put({?MODULE, 'NAME'}, allbinary_java:string_concat(["Generic", erlang:get(allbinary_java:static_key('InputAutomationModuleData', 'MODULE_NAME_END'))])),
     ok.
 
 init_fields(This) ->
@@ -40,17 +40,17 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'AbstractInputAutomationFactory':'$init'(This, get(allbinary_java:static_key('GenericModuleFactory', 'NAME')), 'GenericModuleConfigurationJPanel':new()),
+        'AbstractInputAutomationFactory':'$init'(This, erlang:get(allbinary_java:static_key('GenericModuleFactory', 'NAME')), 'GenericModuleConfigurationJPanel':new()),
         init_fields(This).
 
 % throws Exception
 getInstance(This) ->
-        GenericProfile = (fun(Target_N66062) -> (get({Target_N66062, '$class'})):getSelectedGenericProfile(Target_N66062) end)(((get({This, '$class'})):getConfigurationJPanel(This))),
+        GenericProfile = (fun(Target_N66062) -> (erlang:get({Target_N66062, '$class'})):getSelectedGenericProfile(Target_N66062) end)(((erlang:get({This, '$class'})):getConfigurationJPanel(This))),
         InputAutomationActionInterface = 'GenericInputAutomationAction':new(),
         'GenericInputAutomationWorker':new(InputAutomationActionInterface, GenericProfile, 'NoMotionRectangleConstraints':new(), 'NoImageComparatorConstraints':new()).
 

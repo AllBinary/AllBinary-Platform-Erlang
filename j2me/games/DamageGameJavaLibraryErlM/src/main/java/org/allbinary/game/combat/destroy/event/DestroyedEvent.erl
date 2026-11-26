@@ -28,41 +28,41 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, allBinaryGameCanvas}, 'NullGameCanvas':getInstance()),
-    put({This, allBinaryLayerInterface}, get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+    erlang:put({This, allBinaryGameCanvas}, 'NullGameCanvas':getInstance()),
+    erlang:put({This, allBinaryLayerInterface}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
     ok.
 
 
 new(CombatGameCanvas) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CombatGameCanvas),
     This.
 
 '$init'(This, CombatGameCanvas) ->
         'AllBinaryEventObject':'$init'(This, 'DestroyedEventHandler':getInstance()),
         init_fields(This),
-        (get({This, '$class'})):setAllBinaryGameCanvas(This, CombatGameCanvas).
+        (erlang:get({This, '$class'})):setAllBinaryGameCanvas(This, CombatGameCanvas).
 
 getAllBinaryGameCanvas(This) ->
-        get({This, allBinaryGameCanvas}).
+        erlang:get({This, allBinaryGameCanvas}).
 
 getLayerInterface(This) ->
-        get({This, allBinaryLayerInterface}).
+        erlang:get({This, allBinaryLayerInterface}).
 
 setAllBinaryGameCanvas(This, AllBinaryGameCanvas) ->
-        put({This, allBinaryGameCanvas}, AllBinaryGameCanvas).
+        erlang:put({This, allBinaryGameCanvas}, AllBinaryGameCanvas).
 
 setLayerInterfaceForCircularStaticPool(This, AllBinaryLayerInterface) ->
-        put({This, allBinaryLayerInterface}, AllBinaryLayerInterface).
+        erlang:put({This, allBinaryLayerInterface}, AllBinaryLayerInterface).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "DestroyedEvent: \n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "AllBinaryLayerInterface: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, allBinaryLayerInterface}), '$class'})):toString(get({This, allBinaryLayerInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\nAllBinaryGameCanvas: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66432) -> (get({Target_N66432, '$class'})):toString(Target_N66432, (get({This, '$class'})):getAllBinaryGameCanvas(This)) end)('StringUtil':getInstance())),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "DestroyedEvent: \n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "AllBinaryLayerInterface: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66363) -> (erlang:get({Target_N66363, '$class'})):toString(Target_N66363) end)(erlang:get({This, allBinaryLayerInterface}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "\nAllBinaryGameCanvas: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66432) -> (erlang:get({Target_N66432, '$class'})):toString(Target_N66432, (erlang:get({This, '$class'})):getAllBinaryGameCanvas(This)) end)('StringUtil':getInstance())),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

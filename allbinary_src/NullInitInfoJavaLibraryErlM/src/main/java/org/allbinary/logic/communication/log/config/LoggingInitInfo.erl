@@ -20,8 +20,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, logConfigInfoList}, undefined),
-    put({?MODULE, hasRead}, false),
+    erlang:put({?MODULE, logConfigInfoList}, undefined),
+    erlang:put({?MODULE, hasRead}, false),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,7 +42,7 @@ new() ->
 % throws Exception
 write() ->
         try
-            put(allbinary_java:static_key('LoggingInitInfo', hasRead), false)
+            erlang:put(allbinary_java:static_key('LoggingInitInfo', hasRead), false)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end.
@@ -56,15 +56,15 @@ read() ->
         end.
 
 setHasRead(Value) when is_boolean(Value) ->
-        put(allbinary_java:static_key('LoggingInitInfo', hasRead), Value).
+        erlang:put(allbinary_java:static_key('LoggingInitInfo', hasRead), Value).
 
 % throws Exception
 updateIfNeeded() ->
-        case (not get(allbinary_java:static_key('LoggingInitInfo', hasRead))) of
+        case (not erlang:get(allbinary_java:static_key('LoggingInitInfo', hasRead))) of
             true ->
             'LoggingInitInfo':read(),
-            put(allbinary_java:static_key('LoggingInitInfo', hasRead), true),
-            case (get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)) =:= undefined) of
+            erlang:put(allbinary_java:static_key('LoggingInitInfo', hasRead), true),
+            case (erlang:get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)) =:= undefined) of
                 true ->
                 erlang:error({'Exception', "Read Failed"});
                 false -> ok
@@ -82,24 +82,24 @@ isValid(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 set(LogConfigInfoList) ->
-        put(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList), LogConfigInfoList).
+        erlang:put(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList), LogConfigInfoList).
 
 % throws Exception
 get() ->
         'LoggingInitInfo':updateIfNeeded(),
-        get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)).
+        erlang:get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)).
 
 % throws Exception
 getTypeList() ->
         'LoggingInitInfo':updateIfNeeded(),
         AllLogTypeVector = 'BasicArrayListD':new(),
-        Size = (fun(Target_N66573) -> (get({Target_N66573, '$class'})):size(Target_N66573) end)(get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList))),
+        Size = (fun(Target_N66573) -> (erlang:get({Target_N66573, '$class'})):size(Target_N66573) end)(erlang:get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList))),
         lists:foreach(fun(Index) ->
-            LogConfigInfo = array:get(Index, get({get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)), objectArray})),
-            LogTypeVector = (get({LogConfigInfo, '$class'})):getTypeVector(LogConfigInfo),
-            case (get({LogConfigInfo, '$class'})):isEnabled(LogConfigInfo) of
+            LogConfigInfo = array:get(Index, erlang:get({erlang:get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList)), objectArray})),
+            LogTypeVector = (erlang:get({LogConfigInfo, '$class'})):getTypeVector(LogConfigInfo),
+            case (erlang:get({LogConfigInfo, '$class'})):isEnabled(LogConfigInfo) of
                 true ->
-                (get({AllLogTypeVector, '$class'})):addAllList(AllLogTypeVector, LogTypeVector);
+                (erlang:get({AllLogTypeVector, '$class'})):addAllList(AllLogTypeVector, LogTypeVector);
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
@@ -107,7 +107,7 @@ getTypeList() ->
 
 % throws Exception
 getNumberOfLogConfigs(This) ->
-        (fun(Target_N66937) -> (get({Target_N66937, '$class'})):size(Target_N66937) end)(get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList))).
+        (fun(Target_N66937) -> (erlang:get({Target_N66937, '$class'})):size(Target_N66937) end)(erlang:get(allbinary_java:static_key('LoggingInitInfo', logConfigInfoList))).
 
 toString(This) ->
         try

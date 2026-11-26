@@ -24,7 +24,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,7 +37,7 @@ copyMapIntoCustomMap(This) ->
         ok.
 
 getCustomMapArray(This) ->
-        get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'}).
+        erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'}).
 
 % throws Exception
 getCustomType(This, Column, Row, CurrentType) when is_integer(Column), is_integer(Row), is_integer(CurrentType) ->

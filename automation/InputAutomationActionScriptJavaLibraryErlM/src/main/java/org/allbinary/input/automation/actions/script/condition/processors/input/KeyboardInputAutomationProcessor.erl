@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,46 +41,46 @@ new() ->
 process(KeyActionScriptInputInterface) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'START'}), (get({KeyActionScriptInputInterface, '$class'})):toString(KeyActionScriptInputInterface)]), "KeyInputAutomationProcessor", get({CommonStrings, 'PROCESS'})),
-        InputRobotInterface = (get({KeyActionScriptInputInterface, '$class'})):getInputRobotInterface(KeyActionScriptInputInterface),
-        Integer = (get({KeyActionScriptInputInterface, '$class'})):getKeyArray(KeyActionScriptInputInterface),
-        case ((get({KeyActionScriptInputInterface, '$class'})):getDelayBetweenKeys(KeyActionScriptInputInterface) =:= 0) of
+        (erlang:get({LogUtil, '$class'})):putF(LogUtil, allbinary_java:string_concat([erlang:get({'CommonLabels':getInstance(), 'START'}), (erlang:get({KeyActionScriptInputInterface, '$class'})):toString(KeyActionScriptInputInterface)]), "KeyInputAutomationProcessor", erlang:get({CommonStrings, 'PROCESS'})),
+        InputRobotInterface = (erlang:get({KeyActionScriptInputInterface, '$class'})):getInputRobotInterface(KeyActionScriptInputInterface),
+        Integer = (erlang:get({KeyActionScriptInputInterface, '$class'})):getKeyArray(KeyActionScriptInputInterface),
+        case ((erlang:get({KeyActionScriptInputInterface, '$class'})):getDelayBetweenKeys(KeyActionScriptInputInterface) =:= 0) of
             true ->
             lists:foreach(fun(Index) ->
-                case (get({KeyActionScriptInputInterface, '$class'})):isPress(KeyActionScriptInputInterface) of
+                case (erlang:get({KeyActionScriptInputInterface, '$class'})):isPress(KeyActionScriptInputInterface) of
                     true ->
-                    (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, array:get(Index, Integer));
+                    (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, array:get(Index, Integer));
                     false -> ok
                 end
-            end, lists:seq(0, array:size((get({KeyActionScriptInputInterface, '$class'})):getKeyArray(KeyActionScriptInputInterface)) - 1)),
-            timer:sleep((get({KeyActionScriptInputInterface, '$class'})):getTime(KeyActionScriptInputInterface)),
+            end, lists:seq(0, array:size((erlang:get({KeyActionScriptInputInterface, '$class'})):getKeyArray(KeyActionScriptInputInterface)) - 1)),
+            timer:sleep((erlang:get({KeyActionScriptInputInterface, '$class'})):getTime(KeyActionScriptInputInterface)),
             lists:foreach(fun(Index) ->
-                case (get({KeyActionScriptInputInterface, '$class'})):isRelease(KeyActionScriptInputInterface) of
+                case (erlang:get({KeyActionScriptInputInterface, '$class'})):isRelease(KeyActionScriptInputInterface) of
                     true ->
-                    (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, array:get(Index, Integer));
+                    (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, array:get(Index, Integer));
                     false -> ok
                 end
-            end, lists:seq((array:size((get({KeyActionScriptInputInterface, '$class'})):getKeyArray(KeyActionScriptInputInterface)) - 1), 0, -1));
+            end, lists:seq((array:size((erlang:get({KeyActionScriptInputInterface, '$class'})):getKeyArray(KeyActionScriptInputInterface)) - 1), 0, -1));
             false ->
             lists:foreach(fun(Index) ->
-                case (get({KeyActionScriptInputInterface, '$class'})):isPress(KeyActionScriptInputInterface) of
+                case (erlang:get({KeyActionScriptInputInterface, '$class'})):isPress(KeyActionScriptInputInterface) of
                     true ->
-                    (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, array:get(Index, Integer));
+                    (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, array:get(Index, Integer));
                     false -> ok
                 end,
-                timer:sleep((get({KeyActionScriptInputInterface, '$class'})):getTime(KeyActionScriptInputInterface)),
-                case (get({KeyActionScriptInputInterface, '$class'})):isRelease(KeyActionScriptInputInterface) of
+                timer:sleep((erlang:get({KeyActionScriptInputInterface, '$class'})):getTime(KeyActionScriptInputInterface)),
+                case (erlang:get({KeyActionScriptInputInterface, '$class'})):isRelease(KeyActionScriptInputInterface) of
                     true ->
-                    (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, array:get(Index, Integer));
+                    (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, array:get(Index, Integer));
                     false -> ok
                 end,
-                TimeHelper = 'TimeDelayHelper':new((get({KeyActionScriptInputInterface, '$class'})):getDelayBetweenKeys(KeyActionScriptInputInterface)),
-                put({local, toLong}, 0),
-                (fun Loop() -> case ((not (get({TimeHelper, '$class'})):isTimeTNT(TimeHelper)) orelse (get({local, toLong}) > 6000)) of true ->
-                    put({local, toLong}, get({local, toLong}) + 1),
+                TimeHelper = 'TimeDelayHelper':new((erlang:get({KeyActionScriptInputInterface, '$class'})):getDelayBetweenKeys(KeyActionScriptInputInterface)),
+                erlang:put({local, ?MODULE, 'N65775', toLong}, 0),
+                (fun Loop() -> case ((not (erlang:get({TimeHelper, '$class'})):isTimeTNT(TimeHelper)) orelse (erlang:get({local, ?MODULE, 'N65775', toLong}) > 6000)) of true ->
+                    erlang:put({local, ?MODULE, 'N65775', toLong}, erlang:get({local, ?MODULE, 'N65775', toLong}) + 1),
                     timer:sleep(50),
                     Loop();
                 false -> ok end end)()
-            end, lists:seq(0, array:size((get({KeyActionScriptInputInterface, '$class'})):getKeyArray(KeyActionScriptInputInterface)) - 1))
+            end, lists:seq(0, array:size((erlang:get({KeyActionScriptInputInterface, '$class'})):getKeyArray(KeyActionScriptInputInterface)) - 1))
         end.
 

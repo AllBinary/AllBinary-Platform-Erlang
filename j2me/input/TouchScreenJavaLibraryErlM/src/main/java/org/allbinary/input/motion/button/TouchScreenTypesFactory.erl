@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TouchScreenTypesFactory':new()),
+    erlang:put({?MODULE, instance}, 'TouchScreenTypesFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'FINGER'}, 'TouchScreenType':new("Finger")),
-    put({This, 'NOTOUCH'}, 'TouchScreenType':new("No Touch")),
-    put({This, 'STYLUS'}, 'TouchScreenType':new("Stylus")),
-    put({This, 'UNDEFINED'}, 'TouchScreenType':new("Undefined")),
+    erlang:put({This, 'FINGER'}, 'TouchScreenType':new("Finger")),
+    erlang:put({This, 'NOTOUCH'}, 'TouchScreenType':new("No Touch")),
+    erlang:put({This, 'STYLUS'}, 'TouchScreenType':new("Stylus")),
+    erlang:put({This, 'UNDEFINED'}, 'TouchScreenType':new("Undefined")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,5 +40,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TouchScreenTypesFactory', instance)).
+        erlang:get(allbinary_java:static_key('TouchScreenTypesFactory', instance)).
 

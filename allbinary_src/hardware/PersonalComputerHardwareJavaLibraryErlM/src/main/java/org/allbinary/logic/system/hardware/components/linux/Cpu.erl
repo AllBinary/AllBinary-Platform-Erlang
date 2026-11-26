@@ -38,9 +38,9 @@
 -allbinary_implements(['CpuInterface', 'HardwareComponentInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'CPUFILE'}, "/proc/cpuinfo"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, 'CPUFILE'}, "/proc/cpuinfo"),
     allbinary_java:init_field(This, cpuHashMap, undefined),
     ok.
 
@@ -48,34 +48,34 @@ init_fields(This) ->
 new(FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, FilePath),
     This.
 
 '$init'(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):init(This, FilePath).
+        (erlang:get({This, '$class'})):init(This, FilePath).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({This, '$class'})):init(This, get({This, 'CPUFILE'})).
+        (erlang:get({This, '$class'})):init(This, erlang:get({This, 'CPUFILE'})).
 
 % throws Exception
 init(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
         LineNumberReader = undefined,
         try
-            (get({This, '$class'})):init(This, LineNumberReader, FilePath)
+            (erlang:get({This, '$class'})):init(This, LineNumberReader, FilePath)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66561) -> (get({Target_N66561, '$class'})):contains(Target_N66561, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66561) -> (erlang:get({Target_N66561, '$class'})):contains(Target_N66561, erlang:get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (fun(Target_N66640) -> (get({Target_N66640, '$class'})):toString(Target_N66640) end)((fun(Target_N66647) -> (get({Target_N66647, '$class'})):append(Target_N66647, (get({This, '$class'})):toString(This)) end)((fun(Target_N66654) -> (get({Target_N66654, '$class'})):append(Target_N66654, "Cpu Data: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
+                (fun(Target_N66620) -> (erlang:get({Target_N66620, '$class'})):put(Target_N66620, (fun(Target_N66640) -> (erlang:get({Target_N66640, '$class'})):toString(Target_N66640) end)((fun(Target_N66647) -> (erlang:get({Target_N66647, '$class'})):append(Target_N66647, (erlang:get({This, '$class'})):toString(This)) end)((fun(Target_N66654) -> (erlang:get({Target_N66654, '$class'})):append(Target_N66654, "Cpu Data: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -83,115 +83,115 @@ init(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
 
 % throws Exception
 init(This, LineNumberReader, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        put({local, lineNumberReader}, LineNumberReader),
+        erlang:put({local, ?MODULE, 'N66815', lineNumberReader}, LineNumberReader),
         try
             FileReader = 'FileReader':new(FilePath),
-            put({local, lineNumberReader}, 'LineNumberReader':new(FileReader)),
-            put({This, cpuHashMap}, (fun(Target_N66986) -> (get({Target_N66986, '$class'})):createHashMap(Target_N66986) end)('StdUtil':getInstance())),
-            case (get({local, lineNumberReader}) =:= undefined) of
+            erlang:put({local, ?MODULE, 'N66815', lineNumberReader}, 'LineNumberReader':new(FileReader)),
+            erlang:put({This, cpuHashMap}, (fun(Target_N66986) -> (erlang:get({Target_N66986, '$class'})):createHashMap(Target_N66986) end)('StdUtil':getInstance())),
+            case (erlang:get({local, ?MODULE, 'N66815', lineNumberReader}) =:= undefined) of
                 true ->
-                FileVector = (fun(Target_N67054) -> (get({Target_N67054, '$class'})):search(Target_N67054, FilePath, 'AbFile':createAbFile(get({'FilePathData':getInstance(), 'PATH_START'}))) end)('SubDirectory':getInstance()),
-                case (fun(Target_N67155) -> (get({Target_N67155, '$class'})):contains(Target_N67155, get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+                FileVector = (fun(Target_N67054) -> (erlang:get({Target_N67054, '$class'})):search(Target_N67054, FilePath, 'AbFile':createAbFile(erlang:get({'FilePathData':getInstance(), 'PATH_START'}))) end)('SubDirectory':getInstance()),
+                case (fun(Target_N67155) -> (erlang:get({Target_N67155, '$class'})):contains(Target_N67155, erlang:get({'LogConfigTypeFactory':getInstance(), 'OS'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67234) -> (get({Target_N67234, '$class'})):toString(Target_N67234) end)((fun(Target_N67241) -> (get({Target_N67241, '$class'})):appendint(Target_N67241, (get({FileVector, '$class'})):size(FileVector)) end)((fun(Target_N67248) -> (get({Target_N67248, '$class'})):append(Target_N67248, "Cpu File BasicArrayList Size: ") end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+                    (fun(Target_N67214) -> (erlang:get({Target_N67214, '$class'})):putF(Target_N67214, (fun(Target_N67234) -> (erlang:get({Target_N67234, '$class'})):toString(Target_N67234) end)((fun(Target_N67241) -> (erlang:get({Target_N67241, '$class'})):appendint(Target_N67241, (erlang:get({FileVector, '$class'})):size(FileVector)) end)((fun(Target_N67248) -> (erlang:get({Target_N67248, '$class'})):append(Target_N67248, "Cpu File BasicArrayList Size: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end,
-                case (not (get({FileVector, '$class'})):isEmpty(FileVector)) of
+                case (not (erlang:get({FileVector, '$class'})):isEmpty(FileVector)) of
                     true ->
-                    File = (get({FileVector, '$class'})):get(FileVector, 0),
-                    put({local, lineNumberReader}, 'LineNumberReader':new('FileReader':new((get({File, '$class'})):getPath(File))));
+                    File = (erlang:get({FileVector, '$class'})):get(FileVector, 0),
+                    erlang:put({local, ?MODULE, 'N66815', lineNumberReader}, 'LineNumberReader':new('FileReader':new((erlang:get({File, '$class'})):getPath(File))));
                     false -> ok
                 end;
                 false -> ok
             end,
-            case (get({local, lineNumberReader}) =/= undefined) of
+            case (erlang:get({local, ?MODULE, 'N66815', lineNumberReader}) =/= undefined) of
                 true ->
-                put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
-                (fun Loop() -> case (get({local, nextLine}) =/= undefined) of true ->
-                    Index = allbinary_java:index_of(get({local, nextLine}), $:),
+                erlang:put({local, ?MODULE, 'N66815', nextLine}, (fun(Target_N67523) -> (erlang:get({Target_N67523, '$class'})):readLine(Target_N67523) end)(erlang:get({local, ?MODULE, 'N66815', lineNumberReader}))),
+                (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66815', nextLine}) =/= undefined) of true ->
+                    Index = allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66815', nextLine}), $:),
                     case (Index >= 0) of
                         true ->
-                        Key = string:slice(get({local, nextLine}), 0, (Index) - (0)),
+                        Key = string:slice(erlang:get({local, ?MODULE, 'N66815', nextLine}), 0, (Index) - (0)),
                         ValueIndex = (Index + 1),
-                        Value = string:slice(get({local, nextLine}), ValueIndex, (string:length(get({local, nextLine}))) - (ValueIndex)),
-                        case (allbinary_java:index_of(Key, (fun(Target_N67826) -> (get({Target_N67826, '$class'})):toString(Target_N67826) end)(get(allbinary_java:static_key('CpuInfo', 'PROCESSOR')))) >= 0) of
+                        Value = string:slice(erlang:get({local, ?MODULE, 'N66815', nextLine}), ValueIndex, (string:length(erlang:get({local, ?MODULE, 'N66815', nextLine}))) - (ValueIndex)),
+                        case (allbinary_java:index_of(Key, (fun(Target_N67826) -> (erlang:get({Target_N67826, '$class'})):toString(Target_N67826) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'PROCESSOR')))) >= 0) of
                             true ->
-                            (get({get({This, cpuHashMap}), '$class'})):put(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'PROCESSOR')), Value);
+                            (fun(Target_N67860) -> (erlang:get({Target_N67860, '$class'})):put(Target_N67860, erlang:get(allbinary_java:static_key('CpuInfo', 'PROCESSOR')), Value) end)(erlang:get({This, cpuHashMap}));
                             false -> ok
                         end,
-                        case (allbinary_java:index_of(Key, (fun(Target_N67932) -> (get({Target_N67932, '$class'})):toString(Target_N67932) end)(get(allbinary_java:static_key('CpuInfo', 'VENDORID')))) >= 0) of
+                        case (allbinary_java:index_of(Key, (fun(Target_N67932) -> (erlang:get({Target_N67932, '$class'})):toString(Target_N67932) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'VENDORID')))) >= 0) of
                             true ->
-                            (get({get({This, cpuHashMap}), '$class'})):put(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'VENDORID')), Value);
+                            (fun(Target_N67966) -> (erlang:get({Target_N67966, '$class'})):put(Target_N67966, erlang:get(allbinary_java:static_key('CpuInfo', 'VENDORID')), Value) end)(erlang:get({This, cpuHashMap}));
                             false -> ok
                         end,
-                        case (allbinary_java:index_of(Key, (fun(Target_N68038) -> (get({Target_N68038, '$class'})):toString(Target_N68038) end)(get(allbinary_java:static_key('CpuInfo', 'CPUFAMILY')))) >= 0) of
+                        case (allbinary_java:index_of(Key, (fun(Target_N68038) -> (erlang:get({Target_N68038, '$class'})):toString(Target_N68038) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'CPUFAMILY')))) >= 0) of
                             true ->
-                            (get({get({This, cpuHashMap}), '$class'})):put(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'CPUFAMILY')), Value);
+                            (fun(Target_N68072) -> (erlang:get({Target_N68072, '$class'})):put(Target_N68072, erlang:get(allbinary_java:static_key('CpuInfo', 'CPUFAMILY')), Value) end)(erlang:get({This, cpuHashMap}));
                             false -> ok
                         end,
-                        case (allbinary_java:index_of(Key, (fun(Target_N68144) -> (get({Target_N68144, '$class'})):toString(Target_N68144) end)(get(allbinary_java:static_key('CpuInfo', 'MODEL')))) >= 0) of
+                        case (allbinary_java:index_of(Key, (fun(Target_N68144) -> (erlang:get({Target_N68144, '$class'})):toString(Target_N68144) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'MODEL')))) >= 0) of
                             true ->
-                            (get({get({This, cpuHashMap}), '$class'})):put(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'MODEL')), Value);
+                            (fun(Target_N68178) -> (erlang:get({Target_N68178, '$class'})):put(Target_N68178, erlang:get(allbinary_java:static_key('CpuInfo', 'MODEL')), Value) end)(erlang:get({This, cpuHashMap}));
                             false -> ok
                         end,
-                        case (allbinary_java:index_of(Key, (fun(Target_N68250) -> (get({Target_N68250, '$class'})):toString(Target_N68250) end)(get(allbinary_java:static_key('CpuInfo', 'MODELNAME')))) >= 0) of
+                        case (allbinary_java:index_of(Key, (fun(Target_N68250) -> (erlang:get({Target_N68250, '$class'})):toString(Target_N68250) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'MODELNAME')))) >= 0) of
                             true ->
-                            (get({get({This, cpuHashMap}), '$class'})):put(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'MODELNAME')), Value);
+                            (fun(Target_N68284) -> (erlang:get({Target_N68284, '$class'})):put(Target_N68284, erlang:get(allbinary_java:static_key('CpuInfo', 'MODELNAME')), Value) end)(erlang:get({This, cpuHashMap}));
                             false -> ok
                         end,
-                        case (allbinary_java:index_of(Key, (fun(Target_N68356) -> (get({Target_N68356, '$class'})):toString(Target_N68356) end)(get(allbinary_java:static_key('CpuInfo', 'STEPPING')))) >= 0) of
+                        case (allbinary_java:index_of(Key, (fun(Target_N68356) -> (erlang:get({Target_N68356, '$class'})):toString(Target_N68356) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'STEPPING')))) >= 0) of
                             true ->
-                            (get({get({This, cpuHashMap}), '$class'})):put(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'STEPPING')), Value);
+                            (fun(Target_N68390) -> (erlang:get({Target_N68390, '$class'})):put(Target_N68390, erlang:get(allbinary_java:static_key('CpuInfo', 'STEPPING')), Value) end)(erlang:get({This, cpuHashMap}));
                             false -> ok
                         end,
-                        case (allbinary_java:index_of(Key, (fun(Target_N68462) -> (get({Target_N68462, '$class'})):toString(Target_N68462) end)(get(allbinary_java:static_key('CpuInfo', 'CPUMHZ')))) >= 0) of
+                        case (allbinary_java:index_of(Key, (fun(Target_N68462) -> (erlang:get({Target_N68462, '$class'})):toString(Target_N68462) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'CPUMHZ')))) >= 0) of
                             true ->
-                            (get({get({This, cpuHashMap}), '$class'})):put(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'CPUMHZ')), Value);
+                            (fun(Target_N68496) -> (erlang:get({Target_N68496, '$class'})):put(Target_N68496, erlang:get(allbinary_java:static_key('CpuInfo', 'CPUMHZ')), Value) end)(erlang:get({This, cpuHashMap}));
                             false -> ok
                         end,
-                        case (allbinary_java:index_of(Key, (fun(Target_N68568) -> (get({Target_N68568, '$class'})):toString(Target_N68568) end)(get(allbinary_java:static_key('CpuInfo', 'CACHESIZE')))) >= 0) of
+                        case (allbinary_java:index_of(Key, (fun(Target_N68568) -> (erlang:get({Target_N68568, '$class'})):toString(Target_N68568) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'CACHESIZE')))) >= 0) of
                             true ->
-                            (get({get({This, cpuHashMap}), '$class'})):put(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'CACHESIZE')), Value);
+                            (fun(Target_N68602) -> (erlang:get({Target_N68602, '$class'})):put(Target_N68602, erlang:get(allbinary_java:static_key('CpuInfo', 'CACHESIZE')), Value) end)(erlang:get({This, cpuHashMap}));
                             false -> ok
                         end;
                         false -> ok
                     end,
-                    put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
+                    erlang:put({local, ?MODULE, 'N66815', nextLine}, (fun(Target_N68668) -> (erlang:get({Target_N68668, '$class'})):readLine(Target_N68668) end)(erlang:get({local, ?MODULE, 'N66815', lineNumberReader}))),
                     Loop();
                 false -> ok end end)();
                 false -> ok
             end
         after
-            case (get({local, lineNumberReader}) =/= undefined) of
+            case (erlang:get({local, ?MODULE, 'N66815', lineNumberReader}) =/= undefined) of
                 true ->
-                (get({get({local, lineNumberReader}), '$class'})):close(get({local, lineNumberReader}));
+                (fun(Target_N66853) -> (erlang:get({Target_N66853, '$class'})):close(Target_N66853) end)(erlang:get({local, ?MODULE, 'N66815', lineNumberReader}));
                 false -> ok
             end
         end.
 
 getProcessor(This) ->
-        (get({get({This, cpuHashMap}), '$class'})):get(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'PROCESSOR'))).
+        (fun(Target_N68794) -> (erlang:get({Target_N68794, '$class'})):get(Target_N68794, erlang:get(allbinary_java:static_key('CpuInfo', 'PROCESSOR'))) end)(erlang:get({This, cpuHashMap})).
 
 getVendorId(This) ->
-        (get({get({This, cpuHashMap}), '$class'})):get(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'VENDORID'))).
+        (fun(Target_N68878) -> (erlang:get({Target_N68878, '$class'})):get(Target_N68878, erlang:get(allbinary_java:static_key('CpuInfo', 'VENDORID'))) end)(erlang:get({This, cpuHashMap})).
 
 getCpuFamily(This) ->
-        (get({get({This, cpuHashMap}), '$class'})):get(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'CPUFAMILY'))).
+        (fun(Target_N68962) -> (erlang:get({Target_N68962, '$class'})):get(Target_N68962, erlang:get(allbinary_java:static_key('CpuInfo', 'CPUFAMILY'))) end)(erlang:get({This, cpuHashMap})).
 
 getModel(This) ->
-        (get({get({This, cpuHashMap}), '$class'})):get(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'MODEL'))).
+        (fun(Target_N69046) -> (erlang:get({Target_N69046, '$class'})):get(Target_N69046, erlang:get(allbinary_java:static_key('CpuInfo', 'MODEL'))) end)(erlang:get({This, cpuHashMap})).
 
 getModelName(This) ->
-        (get({get({This, cpuHashMap}), '$class'})):get(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'MODELNAME'))).
+        (fun(Target_N69130) -> (erlang:get({Target_N69130, '$class'})):get(Target_N69130, erlang:get(allbinary_java:static_key('CpuInfo', 'MODELNAME'))) end)(erlang:get({This, cpuHashMap})).
 
 getStepping(This) ->
-        (get({get({This, cpuHashMap}), '$class'})):get(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'STEPPING'))).
+        (fun(Target_N69214) -> (erlang:get({Target_N69214, '$class'})):get(Target_N69214, erlang:get(allbinary_java:static_key('CpuInfo', 'STEPPING'))) end)(erlang:get({This, cpuHashMap})).
 
 getCpuSpeed(This) ->
-        (get({get({This, cpuHashMap}), '$class'})):get(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'CPUMHZ'))).
+        (fun(Target_N69298) -> (erlang:get({Target_N69298, '$class'})):get(Target_N69298, erlang:get(allbinary_java:static_key('CpuInfo', 'CPUMHZ'))) end)(erlang:get({This, cpuHashMap})).
 
 getCacheSize(This) ->
-        (get({get({This, cpuHashMap}), '$class'})):get(get({This, cpuHashMap}), get(allbinary_java:static_key('CpuInfo', 'CACHESIZE'))).
+        (fun(Target_N69382) -> (erlang:get({Target_N69382, '$class'})):get(Target_N69382, erlang:get(allbinary_java:static_key('CpuInfo', 'CACHESIZE'))) end)(erlang:get({This, cpuHashMap})).
 
 compareTo(This, CpuInterface) ->
         true
@@ -209,20 +209,20 @@ toString(This) ->
         CommonLabels = 'CommonLabels':getInstance(),
         CommonSeps = 'CommonSeps':getInstance(),
         StringMaker = 'StringMaker':new(),
-        (fun(Target_N69717) -> (get({Target_N69717, '$class'})):append(Target_N69717, (get({This, '$class'})):getProcessor(This)) end)((fun(Target_N69724) -> (get({Target_N69724, '$class'})):append(Target_N69724, get({CommonLabels, 'COLON_SEP'})) end)((get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N69748) -> (get({Target_N69748, '$class'})):toString(Target_N69748) end)(get(allbinary_java:static_key('CpuInfo', 'PROCESSOR')))))),
-        (get({StringMaker, '$class'})):append(StringMaker, get({CommonSeps, 'NEW_LINE'})),
-        (fun(Target_N69852) -> (get({Target_N69852, '$class'})):append(Target_N69852, (get({This, '$class'})):getVendorId(This)) end)((fun(Target_N69859) -> (get({Target_N69859, '$class'})):append(Target_N69859, get({CommonLabels, 'COLON_SEP'})) end)((get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N69883) -> (get({Target_N69883, '$class'})):toString(Target_N69883) end)(get(allbinary_java:static_key('CpuInfo', 'VENDORID')))))),
-        (get({StringMaker, '$class'})):append(StringMaker, get({CommonSeps, 'NEW_LINE'})),
-        (fun(Target_N69987) -> (get({Target_N69987, '$class'})):append(Target_N69987, (get({This, '$class'})):getCpuFamily(This)) end)((fun(Target_N69994) -> (get({Target_N69994, '$class'})):append(Target_N69994, get({CommonLabels, 'COLON_SEP'})) end)((get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70018) -> (get({Target_N70018, '$class'})):toString(Target_N70018) end)(get(allbinary_java:static_key('CpuInfo', 'CPUFAMILY')))))),
-        (get({StringMaker, '$class'})):append(StringMaker, get({CommonSeps, 'NEW_LINE'})),
-        (fun(Target_N70122) -> (get({Target_N70122, '$class'})):append(Target_N70122, (get({This, '$class'})):getModel(This)) end)((fun(Target_N70129) -> (get({Target_N70129, '$class'})):append(Target_N70129, get({CommonLabels, 'COLON_SEP'})) end)((get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70153) -> (get({Target_N70153, '$class'})):toString(Target_N70153) end)(get(allbinary_java:static_key('CpuInfo', 'MODEL')))))),
-        (get({StringMaker, '$class'})):append(StringMaker, get({CommonSeps, 'NEW_LINE'})),
-        (fun(Target_N70257) -> (get({Target_N70257, '$class'})):append(Target_N70257, (get({This, '$class'})):getModelName(This)) end)((fun(Target_N70264) -> (get({Target_N70264, '$class'})):append(Target_N70264, get({CommonLabels, 'COLON_SEP'})) end)((get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70288) -> (get({Target_N70288, '$class'})):toString(Target_N70288) end)(get(allbinary_java:static_key('CpuInfo', 'MODELNAME')))))),
-        (get({StringMaker, '$class'})):append(StringMaker, get({CommonSeps, 'NEW_LINE'})),
-        (fun(Target_N70392) -> (get({Target_N70392, '$class'})):append(Target_N70392, (get({This, '$class'})):getStepping(This)) end)((fun(Target_N70399) -> (get({Target_N70399, '$class'})):append(Target_N70399, get({CommonLabels, 'COLON_SEP'})) end)((get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70423) -> (get({Target_N70423, '$class'})):toString(Target_N70423) end)(get(allbinary_java:static_key('CpuInfo', 'STEPPING')))))),
-        (get({StringMaker, '$class'})):append(StringMaker, get({CommonSeps, 'NEW_LINE'})),
-        (fun(Target_N70527) -> (get({Target_N70527, '$class'})):append(Target_N70527, (get({This, '$class'})):getCpuSpeed(This)) end)((fun(Target_N70534) -> (get({Target_N70534, '$class'})):append(Target_N70534, get({CommonLabels, 'COLON_SEP'})) end)((get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70558) -> (get({Target_N70558, '$class'})):toString(Target_N70558) end)(get(allbinary_java:static_key('CpuInfo', 'CPUMHZ')))))),
-        (get({StringMaker, '$class'})):append(StringMaker, get({CommonSeps, 'NEW_LINE'})),
-        (fun(Target_N70662) -> (get({Target_N70662, '$class'})):append(Target_N70662, (get({This, '$class'})):getCacheSize(This)) end)((fun(Target_N70669) -> (get({Target_N70669, '$class'})):append(Target_N70669, get({CommonLabels, 'COLON_SEP'})) end)((get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70693) -> (get({Target_N70693, '$class'})):toString(Target_N70693) end)(get(allbinary_java:static_key('CpuInfo', 'CACHESIZE')))))),
-        (get({StringMaker, '$class'})):toString(StringMaker).
+        (fun(Target_N69717) -> (erlang:get({Target_N69717, '$class'})):append(Target_N69717, (erlang:get({This, '$class'})):getProcessor(This)) end)((fun(Target_N69724) -> (erlang:get({Target_N69724, '$class'})):append(Target_N69724, erlang:get({CommonLabels, 'COLON_SEP'})) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N69748) -> (erlang:get({Target_N69748, '$class'})):toString(Target_N69748) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'PROCESSOR')))))),
+        (erlang:get({StringMaker, '$class'})):append(StringMaker, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (fun(Target_N69852) -> (erlang:get({Target_N69852, '$class'})):append(Target_N69852, (erlang:get({This, '$class'})):getVendorId(This)) end)((fun(Target_N69859) -> (erlang:get({Target_N69859, '$class'})):append(Target_N69859, erlang:get({CommonLabels, 'COLON_SEP'})) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N69883) -> (erlang:get({Target_N69883, '$class'})):toString(Target_N69883) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'VENDORID')))))),
+        (erlang:get({StringMaker, '$class'})):append(StringMaker, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (fun(Target_N69987) -> (erlang:get({Target_N69987, '$class'})):append(Target_N69987, (erlang:get({This, '$class'})):getCpuFamily(This)) end)((fun(Target_N69994) -> (erlang:get({Target_N69994, '$class'})):append(Target_N69994, erlang:get({CommonLabels, 'COLON_SEP'})) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70018) -> (erlang:get({Target_N70018, '$class'})):toString(Target_N70018) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'CPUFAMILY')))))),
+        (erlang:get({StringMaker, '$class'})):append(StringMaker, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (fun(Target_N70122) -> (erlang:get({Target_N70122, '$class'})):append(Target_N70122, (erlang:get({This, '$class'})):getModel(This)) end)((fun(Target_N70129) -> (erlang:get({Target_N70129, '$class'})):append(Target_N70129, erlang:get({CommonLabels, 'COLON_SEP'})) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70153) -> (erlang:get({Target_N70153, '$class'})):toString(Target_N70153) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'MODEL')))))),
+        (erlang:get({StringMaker, '$class'})):append(StringMaker, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (fun(Target_N70257) -> (erlang:get({Target_N70257, '$class'})):append(Target_N70257, (erlang:get({This, '$class'})):getModelName(This)) end)((fun(Target_N70264) -> (erlang:get({Target_N70264, '$class'})):append(Target_N70264, erlang:get({CommonLabels, 'COLON_SEP'})) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70288) -> (erlang:get({Target_N70288, '$class'})):toString(Target_N70288) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'MODELNAME')))))),
+        (erlang:get({StringMaker, '$class'})):append(StringMaker, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (fun(Target_N70392) -> (erlang:get({Target_N70392, '$class'})):append(Target_N70392, (erlang:get({This, '$class'})):getStepping(This)) end)((fun(Target_N70399) -> (erlang:get({Target_N70399, '$class'})):append(Target_N70399, erlang:get({CommonLabels, 'COLON_SEP'})) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70423) -> (erlang:get({Target_N70423, '$class'})):toString(Target_N70423) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'STEPPING')))))),
+        (erlang:get({StringMaker, '$class'})):append(StringMaker, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (fun(Target_N70527) -> (erlang:get({Target_N70527, '$class'})):append(Target_N70527, (erlang:get({This, '$class'})):getCpuSpeed(This)) end)((fun(Target_N70534) -> (erlang:get({Target_N70534, '$class'})):append(Target_N70534, erlang:get({CommonLabels, 'COLON_SEP'})) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70558) -> (erlang:get({Target_N70558, '$class'})):toString(Target_N70558) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'CPUMHZ')))))),
+        (erlang:get({StringMaker, '$class'})):append(StringMaker, erlang:get({CommonSeps, 'NEW_LINE'})),
+        (fun(Target_N70662) -> (erlang:get({Target_N70662, '$class'})):append(Target_N70662, (erlang:get({This, '$class'})):getCacheSize(This)) end)((fun(Target_N70669) -> (erlang:get({Target_N70669, '$class'})):append(Target_N70669, erlang:get({CommonLabels, 'COLON_SEP'})) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, (fun(Target_N70693) -> (erlang:get({Target_N70693, '$class'})):toString(Target_N70693) end)(erlang:get(allbinary_java:static_key('CpuInfo', 'CACHESIZE')))))),
+        (erlang:get({StringMaker, '$class'})):toString(StringMaker).
 

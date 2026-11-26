@@ -25,14 +25,14 @@
 -allbinary_implements(['UserEmailEventListenerInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,10 +42,10 @@ new() ->
 
 % throws Exception
 onEmailSendRequest(This, UserEmailInfoEvent) ->
-        case (fun(Target_N65898) -> (get({Target_N65898, '$class'})):contains(Target_N65898, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N65898) -> (erlang:get({Target_N65898, '$class'})):contains(Target_N65898, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            Message = allbinary_java:string_concat(["Logging EmailEvent - Temporary Listener for debugging.\n\n", (get({UserEmailInfoEvent, '$class'})):toString(UserEmailInfoEvent)]),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Message, This, "onEmailSendRequest");
+            Message = allbinary_java:string_concat(["Logging EmailEvent - Temporary Listener for debugging.\n\n", (erlang:get({UserEmailInfoEvent, '$class'})):toString(UserEmailInfoEvent)]),
+            (fun(Target_N66009) -> (erlang:get({Target_N66009, '$class'})):putF(Target_N66009, Message, This, "onEmailSendRequest") end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 

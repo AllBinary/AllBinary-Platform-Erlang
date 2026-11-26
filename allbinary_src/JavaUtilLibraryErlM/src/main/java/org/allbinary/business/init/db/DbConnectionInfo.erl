@@ -32,16 +32,16 @@ init_fields(This) ->
     allbinary_java:init_field(This, port, undefined),
     allbinary_java:init_field(This, url, undefined),
     allbinary_java:init_field(This, host, undefined),
-    put({This, 'SCHEMA_SEP'}, "://"),
-    put({This, 'USER_NAME_KEY'}, "?user="),
-    put({This, 'PASSWORD_KEY'}, "&password="),
+    erlang:put({This, 'SCHEMA_SEP'}, "://"),
+    erlang:put({This, 'USER_NAME_KEY'}, "?user="),
+    erlang:put({This, 'PASSWORD_KEY'}, "&password="),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -50,87 +50,87 @@ new() ->
         ok.
 
 updateUrl(This) ->
-        (get({This, '$class'})):updateHost(This),
+        (erlang:get({This, '$class'})):updateHost(This),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getHost(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getUserNameKey(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getUserName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getPasswordKey(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getPassword(This)),
-        put({This, url}, (get({StringBuffer, '$class'})):toString(StringBuffer)).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getHost(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getName(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getUserNameKey(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getUserName(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getPasswordKey(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getPassword(This)),
+        erlang:put({This, url}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)).
 
 getUrl(This) ->
-        get({This, url}).
+        erlang:get({This, url}).
 
 getJdbcDriver(This) ->
-        get({This, jdbcDriver}).
+        erlang:get({This, jdbcDriver}).
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 getUserName(This) ->
-        get({This, userName}).
+        erlang:get({This, userName}).
 
 getPassword(This) ->
-        get({This, password}).
+        erlang:get({This, password}).
 
 updateHost(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getSchema(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'SCHEMA_SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getServer(This)),
-        case (((get({This, '$class'})):getPort(This) =/= undefined) andalso ((fun(Target_N66818) -> (get({Target_N66818, '$class'})):length(Target_N66818) end)((get({This, '$class'})):getPort(This)) > 1)) of
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getSchema(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'SCHEMA_SEP'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getServer(This)),
+        case (((erlang:get({This, '$class'})):getPort(This) =/= undefined) andalso ((fun(Target_N66818) -> (erlang:get({Target_N66818, '$class'})):length(Target_N66818) end)((erlang:get({This, '$class'})):getPort(This)) > 1)) of
             true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'COLON'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getPort(This));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonSeps':getInstance(), 'COLON'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getPort(This));
             false -> ok
         end,
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, host}, (get({StringBuffer, '$class'})):toString(StringBuffer)).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        erlang:put({This, host}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)).
 
 getHost(This) ->
-        get({This, host}).
+        erlang:get({This, host}).
 
 getSchema(This) ->
-        get({This, schema}).
+        erlang:get({This, schema}).
 
 getServer(This) ->
-        get({This, server}).
+        erlang:get({This, server}).
 
 getPort(This) ->
-        get({This, port}).
+        erlang:get({This, port}).
 
 setJdbcDriver(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, jdbcDriver}, Value).
+        erlang:put({This, jdbcDriver}, Value).
 
 setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value),
-        (get({This, '$class'})):updateUrl(This).
+        erlang:put({This, name}, Value),
+        (erlang:get({This, '$class'})):updateUrl(This).
 
 setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userName}, Value),
-        (get({This, '$class'})):updateUrl(This).
+        erlang:put({This, userName}, Value),
+        (erlang:get({This, '$class'})):updateUrl(This).
 
 setPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, password}, Value),
-        (get({This, '$class'})):updateUrl(This).
+        erlang:put({This, password}, Value),
+        (erlang:get({This, '$class'})):updateUrl(This).
 
 setSchema(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, schema}, Value),
-        (get({This, '$class'})):updateUrl(This).
+        erlang:put({This, schema}, Value),
+        (erlang:get({This, '$class'})):updateUrl(This).
 
 setServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, server}, Value),
-        (get({This, '$class'})):updateUrl(This).
+        erlang:put({This, server}, Value),
+        (erlang:get({This, '$class'})):updateUrl(This).
 
 setPort(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, port}, Value),
-        (get({This, '$class'})):updateUrl(This).
+        erlang:put({This, port}, Value),
+        (erlang:get({This, '$class'})):updateUrl(This).
 
 getUserNameKey(This) ->
-        get({This, 'USER_NAME_KEY'}).
+        erlang:get({This, 'USER_NAME_KEY'}).
 
 getPasswordKey(This) ->
-        get({This, 'PASSWORD_KEY'}).
+        erlang:get({This, 'PASSWORD_KEY'}).
 

@@ -27,18 +27,18 @@
     apply('BasicEventHandler', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'GameNotificationEventHandler':new()),
+    erlang:put({?MODULE, instance}, 'GameNotificationEventHandler':new()),
     ok.
 
 init_fields(This) ->
-    put({This, enabled}, true),
+    erlang:put({This, enabled}, true),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,32 +48,32 @@ new() ->
         ok.
 
 removeAllListeners(This) ->
-        put({local, eventListenerInterface}, get(allbinary_java:static_key('NullEventListener', 'NULL_EVENT_LISTENER'))),
-        List = get({This, eventListenerInterfaceList}),
-        case ((get({List, '$class'})):size(List) > 0) of
+        erlang:put({local, ?MODULE, 'N65880', eventListenerInterface}, erlang:get(allbinary_java:static_key('NullEventListener', 'NULL_EVENT_LISTENER'))),
+        List = erlang:get({This, eventListenerInterfaceList}),
+        case ((erlang:get({List, '$class'})):size(List) > 0) of
             true ->
-            put({local, eventListenerInterface}, array:get(0, get({List, objectArray})));
+            erlang:put({local, ?MODULE, 'N65880', eventListenerInterface}, array:get(0, erlang:get({List, objectArray})));
             false -> ok
         end,
         'BasicEventHandler':removeAllListeners(This),
-        case (get({local, eventListenerInterface}) =/= get(allbinary_java:static_key('NullEventListener', 'NULL_EVENT_LISTENER'))) of
+        case (erlang:get({local, ?MODULE, 'N65880', eventListenerInterface}) =/= erlang:get(allbinary_java:static_key('NullEventListener', 'NULL_EVENT_LISTENER'))) of
             true ->
-            (get({This, '$class'})):addListenerInterface(This, get({local, eventListenerInterface}));
+            (erlang:get({This, '$class'})):addListenerInterface(This, erlang:get({local, ?MODULE, 'N65880', eventListenerInterface}));
             false -> ok
         end.
 
 getInstance() ->
-        get(allbinary_java:static_key('GameNotificationEventHandler', instance)).
+        erlang:get(allbinary_java:static_key('GameNotificationEventHandler', instance)).
 
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
         try
-        case (not get({This, enabled})) of
+        case (not erlang:get({This, enabled})) of
             true ->
             throw({'$return', ok});
             false -> ok
         end,
         GameNotificationListenerInterface = EventListenerInterface,
-        (get({GameNotificationListenerInterface, '$class'})):onGameNotificationEvent(GameNotificationListenerInterface, EventObject)
+        (erlang:get({GameNotificationListenerInterface, '$class'})):onGameNotificationEvent(GameNotificationListenerInterface, EventObject)
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

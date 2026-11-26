@@ -24,28 +24,28 @@
     apply('BasicGameResources', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, 'DROP_TEXT_RESOURCE'}, "/mine_drop_text_20_by_20.png"),
-    put({This, 'DROP_RESOURCE'}, "/mine_drop_20_by_20.png"),
-    put({This, 'DROP_ICON_RESOURCE'}, "/mine_drop_icon_20_by_20.png"),
+    erlang:put({This, 'DROP_TEXT_RESOURCE'}, "/mine_drop_text_20_by_20.png"),
+    erlang:put({This, 'DROP_RESOURCE'}, "/mine_drop_20_by_20.png"),
+    erlang:put({This, 'DROP_ICON_RESOURCE'}, "/mine_drop_icon_20_by_20.png"),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('MineWeaponResources', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('MineWeaponResources', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('MineWeaponResources', instance), 'MineWeaponResources':new());
+            erlang:put(allbinary_java:static_key('MineWeaponResources', instance), 'MineWeaponResources':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('MineWeaponResources', instance)).
+        erlang:get(allbinary_java:static_key('MineWeaponResources', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

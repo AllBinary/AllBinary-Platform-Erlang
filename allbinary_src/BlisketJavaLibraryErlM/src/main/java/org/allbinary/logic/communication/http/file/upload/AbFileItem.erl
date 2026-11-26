@@ -36,8 +36,8 @@
 -allbinary_implements(['FileItem']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, fieldName, undefined),
     allbinary_java:init_field(This, byteArray, undefined),
@@ -47,80 +47,80 @@ init_fields(This) ->
 new(Name, FieldName, ByteArray) when (is_list(Name) orelse Name =:= undefined), (is_list(FieldName) orelse FieldName =:= undefined), (is_tuple(ByteArray) orelse ByteArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Name, FieldName, ByteArray),
     This.
 
 '$init'(This, Name, FieldName, ByteArray) when (is_list(Name) orelse Name =:= undefined), (is_list(FieldName) orelse FieldName =:= undefined), (is_tuple(ByteArray) orelse ByteArray =:= undefined) ->
     init_fields(This),
-        put({This, name}, Name),
-        put({This, fieldName}, FieldName),
-        put({This, byteArray}, ByteArray).
+        erlang:put({This, name}, Name),
+        erlang:put({This, fieldName}, FieldName),
+        erlang:put({This, byteArray}, ByteArray).
 
 % throws IOException
 getInputStream(This) ->
-        erlang:error({'IOException', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'IOException', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 getContentType(This) ->
         undefined.
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 isInMemory(This) ->
         true.
 
 getSize(This) ->
-        array:size(get({This, byteArray})).
+        array:size(erlang:get({This, byteArray})).
 
 get(This) ->
-        get({This, byteArray}).
+        erlang:get({This, byteArray}).
 
 % throws UnsupportedEncodingException
 getString(This, Encoding) when (is_list(Encoding) orelse Encoding =:= undefined) ->
-        allbinary_java:to_string(get({This, byteArray}), Encoding).
+        allbinary_java:to_string(erlang:get({This, byteArray}), Encoding).
 
 getString(This) ->
         try
         try
-            throw({'$return', (fun(Target_N66851) -> (get({Target_N66851, '$class'})):getString(Target_N66851, get({This, byteArray})) end)('FileItemUtil':getInstance())})
+            throw({'$return', (fun(Target_N66851) -> (erlang:get({Target_N66851, '$class'})):getString(Target_N66851, erlang:get({This, byteArray})) end)('FileItemUtil':getInstance())})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66905) -> (get({Target_N66905, '$class'})):contains(Target_N66905, get({'LogConfigTypeFactory':getInstance(), 'HTTPERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66905) -> (erlang:get({Target_N66905, '$class'})):contains(Target_N66905, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getString", E);
+                (fun(Target_N66964) -> (erlang:get({Target_N66964, '$class'})):put(Target_N66964, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getString", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+            throw({'$return', erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 write(This, File) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})})
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})})
 % unreachable Java overload write(AbFile file) has the same guards as an earlier clause
 .
 
 % throws Exception
 write__LFile_2(This, File) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 % throws Exception
 write__LAbFile_2(This, File) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 
 delete(This) ->
-        'ForcedLogUtil':log(get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}), "delete()").
+        'ForcedLogUtil':log(erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'}), "delete()").
 
 getFieldName(This) ->
-        get({This, fieldName}).
+        erlang:get({This, fieldName}).
 
 setFieldName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, fieldName}, Name).
+        erlang:put({This, fieldName}, Name).
 
 isFormField(This) ->
         try
-        case (fun(Target_N67484) -> (get({Target_N67484, '$class'})):isEmpty(Target_N67484, get({This, fieldName})) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N67484) -> (erlang:get({Target_N67484, '$class'})):isEmpty(Target_N67484, erlang:get({This, fieldName})) end)('StringValidationUtil':getInstance()) of
             true ->
             throw({'$return', false});
             false ->
@@ -133,11 +133,11 @@ setFormField(This, State) when is_boolean(State) ->
 
 % throws IOException
 getOutputStream(This) ->
-        erlang:error({'IOException', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'IOException', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 getHeaders(This) ->
-        erlang:error({'RuntimeException', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'RuntimeException', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
 setHeaders(This, Fih) ->
-        erlang:error({'RuntimeException', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+        erlang:error({'RuntimeException', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 

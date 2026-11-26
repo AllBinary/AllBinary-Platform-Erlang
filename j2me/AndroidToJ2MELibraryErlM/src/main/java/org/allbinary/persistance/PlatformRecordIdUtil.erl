@@ -21,17 +21,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PlatformRecordIdUtil':new()),
+    erlang:put({?MODULE, instance}, 'PlatformRecordIdUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'PLATFORM_SHORT_NAME'}, "AND"),
+    erlang:put({This, 'PLATFORM_SHORT_NAME'}, "AND"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,8 +40,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PlatformRecordIdUtil', instance)).
+        erlang:get(allbinary_java:static_key('PlatformRecordIdUtil', instance)).
 
 getRecordId(This, AbeClientInformation, BaseRecordId) when (is_list(BaseRecordId) orelse BaseRecordId =:= undefined) ->
-        (fun(Target_N65834) -> (get({Target_N65834, '$class'})):toString(Target_N65834) end)((fun(Target_N65841) -> (get({Target_N65841, '$class'})):append(Target_N65841, BaseRecordId) end)((fun(Target_N65848) -> (get({Target_N65848, '$class'})):append(Target_N65848, get({This, 'PLATFORM_SHORT_NAME'})) end)((fun(Target_N65855) -> (get({Target_N65855, '$class'})):append(Target_N65855, get({'CommonSeps':getInstance(), 'UNDERSCORE'})) end)((fun(Target_N65862) -> (get({Target_N65862, '$class'})):append(Target_N65862, (get({AbeClientInformation, '$class'})):toShortString(AbeClientInformation)) end)('StringMaker':new()))))).
+        (fun(Target_N65834) -> (erlang:get({Target_N65834, '$class'})):toString(Target_N65834) end)((fun(Target_N65841) -> (erlang:get({Target_N65841, '$class'})):append(Target_N65841, BaseRecordId) end)((fun(Target_N65848) -> (erlang:get({Target_N65848, '$class'})):append(Target_N65848, erlang:get({This, 'PLATFORM_SHORT_NAME'})) end)((fun(Target_N65855) -> (erlang:get({Target_N65855, '$class'})):append(Target_N65855, erlang:get({'CommonSeps':getInstance(), 'UNDERSCORE'})) end)((fun(Target_N65862) -> (erlang:get({Target_N65862, '$class'})):append(Target_N65862, (erlang:get({AbeClientInformation, '$class'})):toShortString(AbeClientInformation)) end)('StringMaker':new()))))).
 

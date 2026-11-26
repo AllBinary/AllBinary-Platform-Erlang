@@ -46,8 +46,8 @@
     apply('JPanel', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, rootTreeNode, undefined),
     allbinary_java:init_field(This, workAreaJTree, undefined),
     allbinary_java:init_field(This, highlightedBasicArrayList, undefined),
@@ -63,36 +63,36 @@ init_fields(This) ->
 new(WorkAreaName) when (is_list(WorkAreaName) orelse WorkAreaName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, WorkAreaName),
     This.
 
 '$init'(This, WorkAreaName) when (is_list(WorkAreaName) orelse WorkAreaName =:= undefined) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        put({This, rootTreeNode}, 'DefaultMutableTreeNode':new(WorkAreaName)),
-        (get({get({This, workAreaPropertiesJPanel}), '$class'})):removeAll(get({This, workAreaPropertiesJPanel})),
-        (get({This, '$class'})):updateTree(This),
-        put({This, highlightedBasicArrayList}, 'BasicArrayListD':new()).
+        (erlang:get({This, '$class'})):initComponents(This),
+        erlang:put({This, rootTreeNode}, 'DefaultMutableTreeNode':new(WorkAreaName)),
+        (fun(Target_N66569) -> (erlang:get({Target_N66569, '$class'})):removeAll(Target_N66569) end)(erlang:get({This, workAreaPropertiesJPanel})),
+        (erlang:get({This, '$class'})):updateTree(This),
+        erlang:put({This, highlightedBasicArrayList}, 'BasicArrayListD':new()).
 
 add(This, TreeNode) ->
-        (get({get({This, rootTreeNode}), '$class'})):add(get({This, rootTreeNode}), TreeNode).
+        (fun(Target_N66681) -> (erlang:get({Target_N66681, '$class'})):add(Target_N66681, TreeNode) end)(erlang:get({This, rootTreeNode})).
 
 updateTree(This) ->
-        put({This, workAreaJTree}, 'JTree':new(get({This, rootTreeNode}))),
-        (get({get({This, workAreaJTree}), '$class'})):addMouseListener(get({This, workAreaJTree}), 'MouseAdapter':new() % Java anonymous class body: implement it as a module
+        erlang:put({This, workAreaJTree}, 'JTree':new(erlang:get({This, rootTreeNode}))),
+        (fun(Target_N66806) -> (erlang:get({Target_N66806, '$class'})):addMouseListener(Target_N66806, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
 %             ok % mousePressed
-),
-        (get({get({This, workAreaPropertiesJPanel}), '$class'})):removeAll(get({This, workAreaPropertiesJPanel})),
-        (get({get({This, workAreaPropertiesJPanel}), '$class'})):add(get({This, workAreaPropertiesJPanel}), get({This, workAreaJTree})).
+) end)(erlang:get({This, workAreaJTree})),
+        (fun(Target_N66915) -> (erlang:get({Target_N66915, '$class'})):removeAll(Target_N66915) end)(erlang:get({This, workAreaPropertiesJPanel})),
+        (fun(Target_N66938) -> (erlang:get({Target_N66938, '$class'})):add(Target_N66938, erlang:get({This, workAreaJTree})) end)(erlang:get({This, workAreaPropertiesJPanel})).
 
 getNode(This, TreePathArray) when (is_tuple(TreePathArray) orelse TreePathArray =:= undefined) ->
         BasicArrayList = 'BasicArrayListD':new(),
         case (TreePathArray =/= undefined) of
             true ->
             lists:foreach(fun(Index) ->
-                (get({BasicArrayList, '$class'})):add(BasicArrayList, (get({This, '$class'})):getNode(This, array:get(Index, TreePathArray)))
+                (erlang:get({BasicArrayList, '$class'})):add(BasicArrayList, (erlang:get({This, '$class'})):getNode(This, array:get(Index, TreePathArray)))
             end, lists:seq(0, array:size(TreePathArray) - 1));
             false -> ok
         end,
@@ -101,7 +101,7 @@ getNode(This, TreePath) ->
         try
         case (TreePath =/= undefined) of
             true ->
-            Obj = (get({TreePath, '$class'})):getPath(TreePath),
+            Obj = (erlang:get({TreePath, '$class'})):getPath(TreePath),
             case (Obj =/= undefined) of
                 true ->
                 Node = array:get((array:size(Obj) - 1), Obj),
@@ -116,75 +116,75 @@ getNode(This, TreePath) ->
 
 % throws Exception
 deselectAll(This) ->
-        Size = (get({get({This, highlightedBasicArrayList}), '$class'})):size(get({This, highlightedBasicArrayList})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["size: ", Size]), This, "deselectAll"),
+        Size = (fun(Target_N67527) -> (erlang:get({Target_N67527, '$class'})):size(Target_N67527) end)(erlang:get({This, highlightedBasicArrayList})),
+        (fun(Target_N67561) -> (erlang:get({Target_N67561, '$class'})):putF(Target_N67561, allbinary_java:string_concat(["size: ", Size]), This, "deselectAll") end)(erlang:get({This, logUtil})),
         lists:foreach(fun(Index) ->
-            Node = (get({get({This, highlightedBasicArrayList}), '$class'})):get(get({This, highlightedBasicArrayList}), Index),
-            'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get(allbinary_java:static_key('MyGraphicItemEventService', 'DESELECT')), Node)))
+            Node = (fun(Target_N67630) -> (erlang:get({Target_N67630, '$class'})):get(Target_N67630, Index) end)(erlang:get({This, highlightedBasicArrayList})),
+            'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(erlang:get(allbinary_java:static_key('MyGraphicItemEventService', 'DESELECT')), Node)))
         end, lists:seq(0, Size - 1)),
-        (get({get({This, highlightedBasicArrayList}), '$class'})):clear(get({This, highlightedBasicArrayList})).
+        (fun(Target_N67843) -> (erlang:get({Target_N67843, '$class'})):clear(Target_N67843) end)(erlang:get({This, highlightedBasicArrayList})).
 
 % throws Exception
 selectGraphicItem(This, Node) ->
-        (get({get({This, highlightedBasicArrayList}), '$class'})):add(get({This, highlightedBasicArrayList}), Node),
-        'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get(allbinary_java:static_key('MyGraphicItemEventService', 'SELECT')), Node))).
+        (fun(Target_N67902) -> (erlang:get({Target_N67902, '$class'})):add(Target_N67902, Node) end)(erlang:get({This, highlightedBasicArrayList})),
+        'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(erlang:get(allbinary_java:static_key('MyGraphicItemEventService', 'SELECT')), Node))).
 
 % throws Exception
 removeGraphicItem(This, Node) ->
-        'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get(allbinary_java:static_key('MyGraphicItemEventService', 'DELETE')), Node))).
+        'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(erlang:get(allbinary_java:static_key('MyGraphicItemEventService', 'DELETE')), Node))).
 
 % throws Exception
 removeCanvas(This, Node) ->
-        'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'DELETE')), Node))).
+        'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(erlang:get(allbinary_java:static_key('MyCanvasEventService', 'DELETE')), Node))).
 
 % throws Exception
 remove(This, TreePath) ->
-        Node = (get({This, '$class'})):getNode(This, TreePath),
+        Node = (erlang:get({This, '$class'})):getNode(This, TreePath),
         case (Node =/= undefined) of
             true ->
-            case allbinary_java:instance_of((get({Node, '$class'})):getUserObject(Node), 'CanvasTreeLabel') of
+            case allbinary_java:instance_of((erlang:get({Node, '$class'})):getUserObject(Node), 'CanvasTreeLabel') of
                 true ->
-                (get({This, '$class'})):removeCanvas(This, Node);
+                (erlang:get({This, '$class'})):removeCanvas(This, Node);
                 false ->
-                (get({This, '$class'})):removeGraphicItem(This, Node)
+                (erlang:get({This, '$class'})):removeGraphicItem(This, Node)
             end;
             false -> ok
         end,
-        Parent = (get({Node, '$class'})):getParent(Node),
-        (get({Parent, '$class'})):remove(Parent, Node).
+        Parent = (erlang:get({Node, '$class'})):getParent(Node),
+        (erlang:get({Parent, '$class'})):remove(Parent, Node).
 
 % throws Exception
 copy(This) ->
-        TreePath = (get({get({This, workAreaJTree}), '$class'})):getSelectionPath(get({This, workAreaJTree})),
-        (get({This, '$class'})):copy(This, TreePath),
-        (get({This, '$class'})):updateTree(This),
-        (get({This, '$class'})):expand(This),
-        (get({This, '$class'})):repaint(This).
+        TreePath = (fun(Target_N68695) -> (erlang:get({Target_N68695, '$class'})):getSelectionPath(Target_N68695) end)(erlang:get({This, workAreaJTree})),
+        (erlang:get({This, '$class'})):copy(This, TreePath),
+        (erlang:get({This, '$class'})):updateTree(This),
+        (erlang:get({This, '$class'})):expand(This),
+        (erlang:get({This, '$class'})):repaint(This).
 
 % throws Exception
 copy(This, TreePath) ->
-        Node = (get({This, '$class'})):getNode(This, TreePath),
+        Node = (erlang:get({This, '$class'})):getNode(This, TreePath),
         case (Node =/= undefined) of
             true ->
-            case allbinary_java:instance_of((get({Node, '$class'})):getUserObject(Node), 'CanvasTreeLabel') of
+            case allbinary_java:instance_of((erlang:get({Node, '$class'})):getUserObject(Node), 'CanvasTreeLabel') of
                 true ->
-                'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'DUPLICATE')), Node)));
+                'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(erlang:get(allbinary_java:static_key('MyCanvasEventService', 'DUPLICATE')), Node)));
                 false ->
-                'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get(allbinary_java:static_key('MyGraphicItemEventService', 'DUPLICATE')), Node)))
+                'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(erlang:get(allbinary_java:static_key('MyGraphicItemEventService', 'DUPLICATE')), Node)))
             end;
             false -> ok
         end.
 
 % throws Exception
 rotate(This, TreePath, Angle) when is_number(Angle) ->
-        Node = (get({This, '$class'})):getNode(This, TreePath),
+        Node = (erlang:get({This, '$class'})):getNode(This, TreePath),
         case (Node =/= undefined) of
             true ->
-            case allbinary_java:instance_of((get({Node, '$class'})):getUserObject(Node), 'CanvasTreeLabel') of
+            case allbinary_java:instance_of((erlang:get({Node, '$class'})):getUserObject(Node), 'CanvasTreeLabel') of
                 true ->
-                'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'ROTATE')), Angle, Node)));
+                'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(erlang:get(allbinary_java:static_key('MyCanvasEventService', 'ROTATE')), Angle, Node)));
                 false ->
-                'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(get(allbinary_java:static_key('MyGraphicItemEventService', 'ROTATE')), Angle, Node)))
+                'MyGraphicItemEventService':fire('MyGraphicItemEvent':new('MyGraphicItemEventSource':new(erlang:get(allbinary_java:static_key('MyGraphicItemEventService', 'ROTATE')), Angle, Node)))
             end;
             false -> ok
         end;
@@ -192,90 +192,90 @@ rotate(This, Argument1, Argument2) ->
     'JPanel':rotate(This, Argument1, Argument2).
 
 getRootTreeNode(This) ->
-        get({This, rootTreeNode}).
+        erlang:get({This, rootTreeNode}).
 
 expand(This) ->
-        (get({get({This, workAreaJTree}), '$class'})):expandRow(get({This, workAreaJTree}), 0),
-        (get({get({This, workAreaJTree}), '$class'})):expandRow(get({This, workAreaJTree}), 1).
+        (fun(Target_N69626) -> (erlang:get({Target_N69626, '$class'})):expandRow(Target_N69626, 0) end)(erlang:get({This, workAreaJTree})),
+        (fun(Target_N69656) -> (erlang:get({Target_N69656, '$class'})):expandRow(Target_N69656, 1) end)(erlang:get({This, workAreaJTree})).
 
 expand(This, TreePath) ->
-        (get({get({This, workAreaJTree}), '$class'})):expandPath(get({This, workAreaJTree}), TreePath).
+        (fun(Target_N69711) -> (erlang:get({Target_N69711, '$class'})):expandPath(Target_N69711, TreePath) end)(erlang:get({This, workAreaJTree})).
 
 initComponents(This) ->
-        put({This, itemJPopupMenu}, 'JPopupMenu':new()),
-        put({This, deleteJMenuItem}, 'JMenuItem':new()),
-        put({This, copyJMenuItem}, 'JMenuItem':new()),
-        put({This, rotateJMenuItem}, 'JMenuItem':new()),
-        put({This, itemJScrollPane1}, 'JScrollPane':new()),
-        put({This, workAreaPropertiesJPanel}, 'JPanel':new()),
-        (get({get({This, itemJPopupMenu}), '$class'})):addPopupMenuListener(get({This, itemJPopupMenu}), 'PopupMenuListener':new() % Java anonymous class body: implement it as a module
+        erlang:put({This, itemJPopupMenu}, 'JPopupMenu':new()),
+        erlang:put({This, deleteJMenuItem}, 'JMenuItem':new()),
+        erlang:put({This, copyJMenuItem}, 'JMenuItem':new()),
+        erlang:put({This, rotateJMenuItem}, 'JMenuItem':new()),
+        erlang:put({This, itemJScrollPane1}, 'JScrollPane':new()),
+        erlang:put({This, workAreaPropertiesJPanel}, 'JPanel':new()),
+        (fun(Target_N69979) -> (erlang:get({Target_N69979, '$class'})):addPopupMenuListener(Target_N69979, 'PopupMenuListener':new() % Java anonymous class body: implement it as a module
 %             ok % popupMenuCanceled
 %             ok % popupMenuWillBecomeInvisible
 %             ok % popupMenuWillBecomeVisible
-),
-        (get({get({This, deleteJMenuItem}), '$class'})):setText(get({This, deleteJMenuItem}), "Delete"),
-        (get({get({This, deleteJMenuItem}), '$class'})):addMouseListener(get({This, deleteJMenuItem}), 'MouseAdapter':new() % Java anonymous class body: implement it as a module
+) end)(erlang:get({This, itemJPopupMenu})),
+        (fun(Target_N70194) -> (erlang:get({Target_N70194, '$class'})):setText(Target_N70194, "Delete") end)(erlang:get({This, deleteJMenuItem})),
+        (fun(Target_N70224) -> (erlang:get({Target_N70224, '$class'})):addMouseListener(Target_N70224, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
 %             ok % mousePressed
-),
-        (get({get({This, itemJPopupMenu}), '$class'})):add(get({This, itemJPopupMenu}), get({This, deleteJMenuItem})),
-        (get({get({This, copyJMenuItem}), '$class'})):setText(get({This, copyJMenuItem}), "Copy"),
-        (get({get({This, copyJMenuItem}), '$class'})):addMouseListener(get({This, copyJMenuItem}), 'MouseAdapter':new() % Java anonymous class body: implement it as a module
+) end)(erlang:get({This, deleteJMenuItem})),
+        (fun(Target_N70333) -> (erlang:get({Target_N70333, '$class'})):add(Target_N70333, erlang:get({This, deleteJMenuItem})) end)(erlang:get({This, itemJPopupMenu})),
+        (fun(Target_N70370) -> (erlang:get({Target_N70370, '$class'})):setText(Target_N70370, "Copy") end)(erlang:get({This, copyJMenuItem})),
+        (fun(Target_N70400) -> (erlang:get({Target_N70400, '$class'})):addMouseListener(Target_N70400, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
 %             ok % mousePressed
-),
-        (get({get({This, itemJPopupMenu}), '$class'})):add(get({This, itemJPopupMenu}), get({This, copyJMenuItem})),
-        (get({get({This, rotateJMenuItem}), '$class'})):setText(get({This, rotateJMenuItem}), "Rotate 45*"),
-        (get({get({This, rotateJMenuItem}), '$class'})):addMouseListener(get({This, rotateJMenuItem}), 'MouseAdapter':new() % Java anonymous class body: implement it as a module
+) end)(erlang:get({This, copyJMenuItem})),
+        (fun(Target_N70509) -> (erlang:get({Target_N70509, '$class'})):add(Target_N70509, erlang:get({This, copyJMenuItem})) end)(erlang:get({This, itemJPopupMenu})),
+        (fun(Target_N70546) -> (erlang:get({Target_N70546, '$class'})):setText(Target_N70546, "Rotate 45*") end)(erlang:get({This, rotateJMenuItem})),
+        (fun(Target_N70576) -> (erlang:get({Target_N70576, '$class'})):addMouseListener(Target_N70576, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
 %             ok % mousePressed
-),
-        (get({get({This, itemJPopupMenu}), '$class'})):add(get({This, itemJPopupMenu}), get({This, rotateJMenuItem})),
-        (get({This, '$class'})):setLayout(This, 'GridLayout':new(1, 1)),
-        (get({get({This, workAreaPropertiesJPanel}), '$class'})):addMouseListener(get({This, workAreaPropertiesJPanel}), 'MouseAdapter':new() % Java anonymous class body: implement it as a module
+) end)(erlang:get({This, rotateJMenuItem})),
+        (fun(Target_N70685) -> (erlang:get({Target_N70685, '$class'})):add(Target_N70685, erlang:get({This, rotateJMenuItem})) end)(erlang:get({This, itemJPopupMenu})),
+        (erlang:get({This, '$class'})):setLayout(This, 'GridLayout':new(1, 1)),
+        (fun(Target_N70760) -> (erlang:get({Target_N70760, '$class'})):addMouseListener(Target_N70760, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
 %             ok % mousePressed
-),
-        (get({get({This, workAreaPropertiesJPanel}), '$class'})):setLayout(get({This, workAreaPropertiesJPanel}), 'GridLayout':new(1, 0)),
-        (get({get({This, itemJScrollPane1}), '$class'})):setViewportView(get({This, itemJScrollPane1}), get({This, workAreaPropertiesJPanel})),
-        (get({This, '$class'})):add(This, get({This, itemJScrollPane1})).
+) end)(erlang:get({This, workAreaPropertiesJPanel})),
+        (fun(Target_N70869) -> (erlang:get({Target_N70869, '$class'})):setLayout(Target_N70869, 'GridLayout':new(1, 0)) end)(erlang:get({This, workAreaPropertiesJPanel})),
+        (fun(Target_N70918) -> (erlang:get({Target_N70918, '$class'})):setViewportView(Target_N70918, erlang:get({This, workAreaPropertiesJPanel})) end)(erlang:get({This, itemJScrollPane1})),
+        (erlang:get({This, '$class'})):add(This, erlang:get({This, itemJScrollPane1})).
 
 rotateJMenuItemMousePressed(This, Evt) ->
         try
-            TreePath = (get({get({This, workAreaJTree}), '$class'})):getSelectionPath(get({This, workAreaJTree})),
-            (get({This, '$class'})):rotate(This, TreePath, 45),
-            (get({This, '$class'})):updateTree(This),
-            (get({This, '$class'})):expand(This),
-            (get({This, '$class'})):repaint(This)
+            TreePath = (fun(Target_N71026) -> (erlang:get({Target_N71026, '$class'})):getSelectionPath(Target_N71026) end)(erlang:get({This, workAreaJTree})),
+            (erlang:get({This, '$class'})):rotate(This, TreePath, 45),
+            (erlang:get({This, '$class'})):updateTree(This),
+            (erlang:get({This, '$class'})):expand(This),
+            (erlang:get({This, '$class'})):repaint(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "rotateJMenuItemMousePressed", E)
+            (fun(Target_N71155) -> (erlang:get({Target_N71155, '$class'})):put(Target_N71155, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "rotateJMenuItemMousePressed", E) end)(erlang:get({This, logUtil}))
         end.
 
 workAreaJTreeMousePressed(This, Evt) ->
         try
-            SelectedTreePathArray = (get({get({This, workAreaJTree}), '$class'})):getSelectionPaths(get({This, workAreaJTree})),
-            List = (get({This, '$class'})):getNode(This, SelectedTreePathArray),
-            case ((get({List, '$class'})):size(List) > 0) of
+            SelectedTreePathArray = (fun(Target_N71316) -> (erlang:get({Target_N71316, '$class'})):getSelectionPaths(Target_N71316) end)(erlang:get({This, workAreaJTree})),
+            List = (erlang:get({This, '$class'})):getNode(This, SelectedTreePathArray),
+            case ((erlang:get({List, '$class'})):size(List) > 0) of
                 true ->
-                case ((((get({Evt, '$class'})):getModifiers(Evt) band get({Evt, 'BUTTON3_MASK'}))) =:= get({Evt, 'BUTTON3_MASK'})) of
+                case ((((erlang:get({Evt, '$class'})):getModifiers(Evt) band erlang:get({Evt, 'BUTTON3_MASK'}))) =:= erlang:get({Evt, 'BUTTON3_MASK'})) of
                     true ->
                     lists:foreach(fun(Index) ->
-                        put({local, defaultMutableTreeNode}, (get({List, '$class'})):get(List, Index)),
-                        case allbinary_java:instance_of((get({get({local, defaultMutableTreeNode}), '$class'})):getUserObject(get({local, defaultMutableTreeNode})), 'CanvasTreeLabel') of
+                        erlang:put({local, ?MODULE, 'N71289', defaultMutableTreeNode}, (erlang:get({List, '$class'})):get(List, Index)),
+                        case allbinary_java:instance_of((fun(Target_N71588) -> (erlang:get({Target_N71588, '$class'})):getUserObject(Target_N71588) end)(erlang:get({local, ?MODULE, 'N71289', defaultMutableTreeNode})), 'CanvasTreeLabel') of
                             true ->
-                            (get({get({This, itemJPopupMenu}), '$class'})):show(get({This, itemJPopupMenu}), This, (get({Evt, '$class'})):getX(Evt), (get({Evt, '$class'})):getY(Evt));
+                            (fun(Target_N71689) -> (erlang:get({Target_N71689, '$class'})):show(Target_N71689, This, (erlang:get({Evt, '$class'})):getX(Evt), (erlang:get({Evt, '$class'})):getY(Evt)) end)(erlang:get({This, itemJPopupMenu}));
                             false ->
-                            (get({get({This, itemJPopupMenu}), '$class'})):show(get({This, itemJPopupMenu}), This, (get({Evt, '$class'})):getX(Evt), (get({Evt, '$class'})):getY(Evt))
+                            (fun(Target_N71621) -> (erlang:get({Target_N71621, '$class'})):show(Target_N71621, This, (erlang:get({Evt, '$class'})):getX(Evt), (erlang:get({Evt, '$class'})):getY(Evt)) end)(erlang:get({This, itemJPopupMenu}))
                         end
                     end, lists:seq(0, array:size(SelectedTreePathArray) - 1));
                     false -> ok
                 end,
-                case ((((get({Evt, '$class'})):getModifiers(Evt) band get({Evt, 'BUTTON1_MASK'}))) =:= get({Evt, 'BUTTON1_MASK'})) of
+                case ((((erlang:get({Evt, '$class'})):getModifiers(Evt) band erlang:get({Evt, 'BUTTON1_MASK'}))) =:= erlang:get({Evt, 'BUTTON1_MASK'})) of
                     true ->
-                    (get({This, '$class'})):deselectAll(This),
+                    (erlang:get({This, '$class'})):deselectAll(This),
                     lists:foreach(fun(Index) ->
-                        put({local, defaultMutableTreeNode}, (get({List, '$class'})):get(List, Index)),
-                        case allbinary_java:instance_of((get({get({local, defaultMutableTreeNode}), '$class'})):getUserObject(get({local, defaultMutableTreeNode})), 'CanvasTreeLabel') of
+                        erlang:put({local, ?MODULE, 'N71289', defaultMutableTreeNode}, (erlang:get({List, '$class'})):get(List, Index)),
+                        case allbinary_java:instance_of((fun(Target_N71992) -> (erlang:get({Target_N71992, '$class'})):getUserObject(Target_N71992) end)(erlang:get({local, ?MODULE, 'N71289', defaultMutableTreeNode})), 'CanvasTreeLabel') of
                             true ->
-                            'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(get(allbinary_java:static_key('MyCanvasEventService', 'SELECT')), get({local, defaultMutableTreeNode}))));
+                            'MyCanvasEventService':fire('MyCanvasEvent':new('MyCanvasEventSource':new(erlang:get(allbinary_java:static_key('MyCanvasEventService', 'SELECT')), erlang:get({local, ?MODULE, 'N71289', defaultMutableTreeNode}))));
                             false ->
-                            (get({This, '$class'})):selectGraphicItem(This, get({local, defaultMutableTreeNode}))
+                            (erlang:get({This, '$class'})):selectGraphicItem(This, erlang:get({local, ?MODULE, 'N71289', defaultMutableTreeNode}))
                         end
                     end, lists:seq(0, array:size(SelectedTreePathArray) - 1));
                     false -> ok
@@ -283,7 +283,7 @@ workAreaJTreeMousePressed(This, Evt) ->
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "workAreaJTreeMousePressed", E)
+            (fun(Target_N72246) -> (erlang:get({Target_N72246, '$class'})):put(Target_N72246, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "workAreaJTreeMousePressed", E) end)(erlang:get({This, logUtil}))
         end.
 
 itemJPopupMenuPopupMenuWillBecomeInvisible(This, Evt) ->
@@ -294,23 +294,23 @@ itemJPopupMenuPopupMenuWillBecomeVisible(This, Evt) ->
 
 copyJMenuItemMousePressed(This, Evt) ->
         try
-            (get({This, '$class'})):copy(This)
+            (erlang:get({This, '$class'})):copy(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "copyJMenuItemMousePressed", E)
+            (fun(Target_N72548) -> (erlang:get({Target_N72548, '$class'})):put(Target_N72548, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "copyJMenuItemMousePressed", E) end)(erlang:get({This, logUtil}))
         end.
 
 deleteJMenuItemMousePressed(This, Evt) ->
         try
-            SelectedTreePathArray = (get({get({This, workAreaJTree}), '$class'})):getSelectionPaths(get({This, workAreaJTree})),
+            SelectedTreePathArray = (fun(Target_N72709) -> (erlang:get({Target_N72709, '$class'})):getSelectionPaths(Target_N72709) end)(erlang:get({This, workAreaJTree})),
             lists:foreach(fun(Index) ->
                 TreePath = array:get(Index, SelectedTreePathArray),
-                (get({This, '$class'})):remove(This, TreePath),
-                (get({This, '$class'})):updateTree(This),
-                (get({This, '$class'})):expand(This),
-                (get({This, '$class'})):repaint(This)
+                (erlang:get({This, '$class'})):remove(This, TreePath),
+                (erlang:get({This, '$class'})):updateTree(This),
+                (erlang:get({This, '$class'})):expand(This),
+                (erlang:get({This, '$class'})):repaint(This)
             end, lists:seq(0, array:size(SelectedTreePathArray) - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "deleteJMenuItemMousePressed", E)
+            (fun(Target_N72968) -> (erlang:get({Target_N72968, '$class'})):put(Target_N72968, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "deleteJMenuItemMousePressed", E) end)(erlang:get({This, logUtil}))
         end.
 
 workAreaPropertiesJPanelMousePressed(This, Evt) ->

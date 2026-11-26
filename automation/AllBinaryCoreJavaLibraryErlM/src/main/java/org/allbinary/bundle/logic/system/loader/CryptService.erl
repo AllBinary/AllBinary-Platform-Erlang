@@ -33,57 +33,57 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, abCryptUtil}, 'AbCryptUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, abCryptUtil}, 'AbCryptUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (fun(Target_N66234) -> (get({Target_N66234, '$class'})):init(Target_N66234, (get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'})), "./") end)('Globals':getInstance()),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Set Globals: ", 'URLGLOBALS':getWebappPath()]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        (fun(Target_N66234) -> (erlang:get({Target_N66234, '$class'})):init(Target_N66234, (fun(Target_N66259) -> (erlang:get({Target_N66259, '$class'})):getClassLoader(Target_N66259) end)(erlang:get({This, '$class'})), "./") end)('Globals':getInstance()),
+        (fun(Target_N66288) -> (erlang:get({Target_N66288, '$class'})):putF(Target_N66288, allbinary_java:string_concat(["Set Globals: ", 'URLGLOBALS':getWebappPath()]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})).
 
 getDecryptedInputStream(This, AbeClientInformation, Name, InputStream) when (is_list(Name) orelse Name =:= undefined) ->
         try
         try
-            Key = (fun(Target_N66406) -> (get({Target_N66406, '$class'})):getKey(Target_N66406, AbeClientInformation, Name) end)('AbKeys':getInstance()),
-            Decrypted = (get({get({This, abCryptUtil}), '$class'})):decrypt(get({This, abCryptUtil}), InputStream, Key),
+            Key = (fun(Target_N66406) -> (erlang:get({Target_N66406, '$class'})):getKey(Target_N66406, AbeClientInformation, Name) end)('AbKeys':getInstance()),
+            Decrypted = (fun(Target_N66483) -> (erlang:get({Target_N66483, '$class'})):decrypt(Target_N66483, InputStream, Key) end)(erlang:get({This, abCryptUtil})),
             throw({'$return', 'ByteArrayInputStream':new(Decrypted)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({This, '$class'})):showLicenseDialog(This, AbeClientInformation, E)
+            (erlang:get({This, '$class'})):showLicenseDialog(This, AbeClientInformation, E)
         end,
         undefined
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 showLicenseDialog(This, AbeClientInformation, E) ->
         try
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E),
+            (fun(Target_N66822) -> (erlang:get({Target_N66822, '$class'})):put(Target_N66822, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}), E) end)(erlang:get({This, logUtil})),
             BasicTextJDialog = 'BasicTextJDialog':new(allbinary_java:to_string(E)),
             try
-                AbeLicenseInterface = (fun(Target_N66985) -> (get({Target_N66985, '$class'})):getLicenseInstance(Target_N66985, AbeClientInformation) end)('AbeLicenseInterfaceFactory':getInstance()),
+                AbeLicenseInterface = (fun(Target_N66985) -> (erlang:get({Target_N66985, '$class'})):getLicenseInstance(Target_N66985, AbeClientInformation) end)('AbeLicenseInterfaceFactory':getInstance()),
                 case (AbeLicenseInterface =/= 'AbeNoLicense':getInstance()) of
                     true ->
-                    case (get({AbeLicenseInterface, '$class'})):isValid(AbeLicenseInterface) of
+                    case (erlang:get({AbeLicenseInterface, '$class'})):isValid(AbeLicenseInterface) of
                         true ->
-                        (get({BasicTextJDialog, '$class'})):setText(BasicTextJDialog, "Subscription Invalid");
+                        (erlang:get({BasicTextJDialog, '$class'})):setText(BasicTextJDialog, "Subscription Invalid");
                         false -> ok
                     end;
                     false -> ok
                 end
             catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E2)
+                (fun(Target_N67145) -> (erlang:get({Target_N67145, '$class'})):put(Target_N67145, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}), E2) end)(erlang:get({This, logUtil}))
             end,
-            (get({BasicTextJDialog, '$class'})):addCloseListener(BasicTextJDialog, 'ExitCloseListener':new()),
-            (get({BasicTextJDialog, '$class'})):setVisible(BasicTextJDialog, true)
+            (erlang:get({BasicTextJDialog, '$class'})):addCloseListener(BasicTextJDialog, 'ExitCloseListener':new()),
+            (erlang:get({BasicTextJDialog, '$class'})):setVisible(BasicTextJDialog, true)
         catch _:E3 when E3 =/= '$break', E3 =/= '$continue', (not is_tuple(E3) orelse element(1, E3) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E3)
+            (fun(Target_N67316) -> (erlang:get({Target_N67316, '$class'})):put(Target_N67316, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}), E3) end)(erlang:get({This, logUtil}))
         end.
 

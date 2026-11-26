@@ -36,7 +36,7 @@
 -allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, propertyValueVector, undefined),
     ok.
 
@@ -44,80 +44,80 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, propertyValueVector}, 'BasicArrayListD':new()).
+        erlang:put({This, propertyValueVector}, 'BasicArrayListD':new()).
 
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        IndexPropertyValueHashMap = (fun(Target_N66267) -> (get({Target_N66267, '$class'})):createHashMap(Target_N66267) end)('StdUtil':getInstance()),
-        put({This, propertyValueVector}, 'BasicArrayListD':new()),
-        CssPropertyNodeVector = 'DomSearchHelper':getAllNodes(get({'CssPropertyValueData':getInstance(), 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-        case (fun(Target_N66432) -> (get({Target_N66432, '$class'})):contains(Target_N66432, get({'LogConfigTypeFactory':getInstance(), 'STYLE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        IndexPropertyValueHashMap = (fun(Target_N66267) -> (erlang:get({Target_N66267, '$class'})):createHashMap(Target_N66267) end)('StdUtil':getInstance()),
+        erlang:put({This, propertyValueVector}, 'BasicArrayListD':new()),
+        CssPropertyNodeVector = 'DomSearchHelper':getAllNodes(erlang:get({'CssPropertyValueData':getInstance(), 'NAME'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
+        case (fun(Target_N66432) -> (erlang:get({Target_N66432, '$class'})):contains(Target_N66432, erlang:get({'LogConfigTypeFactory':getInstance(), 'STYLE'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Number Of Properties: ", (get({CssPropertyNodeVector, '$class'})):size(CssPropertyNodeVector)]), This, "CssProperties()");
+            (fun(Target_N66491) -> (erlang:get({Target_N66491, '$class'})):putF(Target_N66491, allbinary_java:string_concat(["Number Of Properties: ", (erlang:get({CssPropertyNodeVector, '$class'})):size(CssPropertyNodeVector)]), This, "CssProperties()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        Size = (get({CssPropertyNodeVector, '$class'})):size(CssPropertyNodeVector),
+        Size = (erlang:get({CssPropertyNodeVector, '$class'})):size(CssPropertyNodeVector),
         lists:foreach(fun(Index) ->
-            CssPropertyValueNode = (get({CssPropertyNodeVector, '$class'})):get(CssPropertyNodeVector, Index),
-            ValueNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DomData', 'VALUE')), (get({CssPropertyValueNode, '$class'})):getChildNodes(CssPropertyValueNode)),
-            put({local, propertyValue}, 'DomNodeHelper':getTextNodeValue(ValueNode)),
-            case (fun(Target_N66804) -> (get({Target_N66804, '$class'})):contains(Target_N66804, get({'LogConfigTypeFactory':getInstance(), 'STYLE'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            CssPropertyValueNode = (erlang:get({CssPropertyNodeVector, '$class'})):get(CssPropertyNodeVector, Index),
+            ValueNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DomData', 'VALUE')), (erlang:get({CssPropertyValueNode, '$class'})):getChildNodes(CssPropertyValueNode)),
+            erlang:put({local, ?MODULE, 'N66248', propertyValue}, 'DomNodeHelper':getTextNodeValue(ValueNode)),
+            case (fun(Target_N66804) -> (erlang:get({Target_N66804, '$class'})):contains(Target_N66804, erlang:get({'LogConfigTypeFactory':getInstance(), 'STYLE'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Property Value: ", get({local, propertyValue})]), This, "CssProperties()");
+                (fun(Target_N66863) -> (erlang:get({Target_N66863, '$class'})):putF(Target_N66863, allbinary_java:string_concat(["Property Value: ", erlang:get({local, ?MODULE, 'N66248', propertyValue})]), This, "CssProperties()") end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
-            IndexNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DomData', 'INDEX')), (get({CssPropertyValueNode, '$class'})):getChildNodes(CssPropertyValueNode)),
+            IndexNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DomData', 'INDEX')), (erlang:get({CssPropertyValueNode, '$class'})):getChildNodes(CssPropertyValueNode)),
             IndexValue = 'DomNodeHelper':getTextNodeValue(IndexNode),
-            (get({IndexPropertyValueHashMap, '$class'})):put(IndexPropertyValueHashMap, IndexValue, get({local, propertyValue}))
+            (erlang:get({IndexPropertyValueHashMap, '$class'})):put(IndexPropertyValueHashMap, IndexValue, erlang:get({local, ?MODULE, 'N66248', propertyValue}))
         end, lists:seq(0, Size - 1)),
-        Size2 = (fun(Target_N67168) -> (get({Target_N67168, '$class'})):size(Target_N67168) end)((get({IndexPropertyValueHashMap, '$class'})):keySet(IndexPropertyValueHashMap)),
+        Size2 = (fun(Target_N67168) -> (erlang:get({Target_N67168, '$class'})):size(Target_N67168) end)((erlang:get({IndexPropertyValueHashMap, '$class'})):keySet(IndexPropertyValueHashMap)),
         lists:foreach(fun(Index) ->
             IndexInt = Index,
-            put({local, propertyValue}, (get({IndexPropertyValueHashMap, '$class'})):get(IndexPropertyValueHashMap, (get({IndexInt, '$class'})):toString(IndexInt))),
-            (get({get({This, propertyValueVector}), '$class'})):add(get({This, propertyValueVector}), get({local, propertyValue}))
+            erlang:put({local, ?MODULE, 'N66248', propertyValue}, (erlang:get({IndexPropertyValueHashMap, '$class'})):get(IndexPropertyValueHashMap, (erlang:get({IndexInt, '$class'})):toString(IndexInt))),
+            (fun(Target_N67339) -> (erlang:get({Target_N67339, '$class'})):add(Target_N67339, erlang:get({local, ?MODULE, 'N66248', propertyValue})) end)(erlang:get({This, propertyValueVector}))
         end, lists:seq(0, Size2 - 1)).
 
 toHashMap(This) ->
         CommonSeps = 'CommonSeps':getInstance(),
         CssPropertyValueData = 'CssPropertyValueData':getInstance(),
-        HashMap = (fun(Target_N67607) -> (get({Target_N67607, '$class'})):createHashMap(Target_N67607) end)('StdUtil':getInstance()),
+        HashMap = (fun(Target_N67607) -> (erlang:get({Target_N67607, '$class'})):createHashMap(Target_N67607) end)('StdUtil':getInstance()),
         StringBuffer = 'StringMaker':new(),
-        Size = (get({get({This, propertyValueVector}), '$class'})):size(get({This, propertyValueVector})),
-        put({local, index}, 0),
-        (fun Loop() -> case (get({local, index}) < Size) of true ->
-            Value = (get({get({This, propertyValueVector}), '$class'})):get(get({This, propertyValueVector}), get({local, index})),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({CssPropertyValueData, 'NAME'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'BRACKET_OPEN'})),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, get({local, index})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'BRACKET_CLOSE'})),
-            (get({HashMap, '$class'})):put(HashMap, (get({StringBuffer, '$class'})):toString(StringBuffer), Value),
-            put({local, index}, get({local, index}) + 1),
-            put({local, index}, get({local, index}) + 1),
+        Size = (fun(Target_N67711) -> (erlang:get({Target_N67711, '$class'})):size(Target_N67711) end)(erlang:get({This, propertyValueVector})),
+        erlang:put({local, ?MODULE, 'N67481', index}, 0),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N67481', index}) < Size) of true ->
+            Value = (fun(Target_N67764) -> (erlang:get({Target_N67764, '$class'})):get(Target_N67764, erlang:get({local, ?MODULE, 'N67481', index})) end)(erlang:get({This, propertyValueVector})),
+            (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CssPropertyValueData, 'NAME'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'BRACKET_OPEN'})),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, erlang:get({local, ?MODULE, 'N67481', index})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'BRACKET_CLOSE'})),
+            (erlang:get({HashMap, '$class'})):put(HashMap, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), Value),
+            erlang:put({local, ?MODULE, 'N67481', index}, erlang:get({local, ?MODULE, 'N67481', index}) + 1),
+            erlang:put({local, ?MODULE, 'N67481', index}, erlang:get({local, ?MODULE, 'N67481', index}) + 1),
             Loop();
         false -> ok end end)(),
         HashMap.
 
 % throws Exception
 toXmlNode(This, Document) ->
-        case (fun(Target_N68189) -> (get({Target_N68189, '$class'})):contains(Target_N68189, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N68189) -> (erlang:get({Target_N68189, '$class'})):contains(Target_N68189, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            HashMap = (get({This, '$class'})):toHashMap(This),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["CssPropertyValues HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode()");
+            HashMap = (erlang:get({This, '$class'})):toHashMap(This),
+            (fun(Target_N68286) -> (erlang:get({Target_N68286, '$class'})):putF(Target_N68286, allbinary_java:string_concat(["CssPropertyValues HashMap: ", (erlang:get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        'ModDomHelper':createNameValueIndexNodes(Document, get({'CssPropertyData':getInstance(), 'VALUES'}), get({'CssPropertyValueData':getInstance(), 'NAME'}), get({This, propertyValueVector})).
+        'ModDomHelper':createNameValueIndexNodes(Document, erlang:get({'CssPropertyData':getInstance(), 'VALUES'}), erlang:get({'CssPropertyValueData':getInstance(), 'NAME'}), erlang:get({This, propertyValueVector})).
 

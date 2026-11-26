@@ -29,7 +29,7 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
@@ -38,14 +38,14 @@ new(Node) ->
         ok.
 
 getHeight(This) ->
-        get({This, heightSizeConstraintInterface}).
+        erlang:get({This, heightSizeConstraintInterface}).
 
 getWidth(This) ->
-        get({This, widthSizeConstraintInterface}).
+        erlang:get({This, widthSizeConstraintInterface}).
 
 setHeight(This, HeightSizeConstraintInterface) ->
-        put({This, heightSizeConstraintInterface}, HeightSizeConstraintInterface).
+        erlang:put({This, heightSizeConstraintInterface}, HeightSizeConstraintInterface).
 
 setWidth(This, WidthSizeConstraintInterface) ->
-        put({This, widthSizeConstraintInterface}, WidthSizeConstraintInterface).
+        erlang:put({This, widthSizeConstraintInterface}, WidthSizeConstraintInterface).
 

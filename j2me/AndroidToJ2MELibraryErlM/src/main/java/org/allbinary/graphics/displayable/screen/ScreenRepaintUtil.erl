@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -35,5 +35,5 @@ new() ->
 
 repaint(Displayable) ->
         Canvas = Displayable,
-        (get({Canvas, '$class'})):repaint(Canvas).
+        (erlang:get({Canvas, '$class'})):repaint(Canvas).
 

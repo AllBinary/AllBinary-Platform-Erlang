@@ -33,37 +33,37 @@ init_fields(This) ->
 new(EmailInfo, To) when (is_list(To) orelse To =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, EmailInfo, To),
     This.
 
 '$init'(This, EmailInfo, To) when (is_list(To) orelse To =:= undefined) ->
     init_fields(This),
-        BasicEmailInfo = (get({EmailInfo, '$class'})):getBasicEmailInfo(EmailInfo),
-        put({This, email}, 'AbEmail':new((fun(Target_N65886) -> (get({Target_N65886, '$class'})):getSmtpServer(Target_N65886) end)((get({BasicEmailInfo, '$class'})):getEmailServerConfigurationInterface(BasicEmailInfo)), (fun(Target_N65910) -> (get({Target_N65910, '$class'})):getAccountName(Target_N65910) end)((get({BasicEmailInfo, '$class'})):getEmailServerConfigurationInterface(BasicEmailInfo)), To, (get({BasicEmailInfo, '$class'})):getSubject(BasicEmailInfo), (get({BasicEmailInfo, '$class'})):getTextBody(BasicEmailInfo), (get({EmailInfo, '$class'})):getHtmlAttachment(EmailInfo), (get({EmailInfo, '$class'})):getContentBase(EmailInfo))).
+        BasicEmailInfo = (erlang:get({EmailInfo, '$class'})):getBasicEmailInfo(EmailInfo),
+        erlang:put({This, email}, 'AbEmail':new((fun(Target_N65886) -> (erlang:get({Target_N65886, '$class'})):getSmtpServer(Target_N65886) end)((erlang:get({BasicEmailInfo, '$class'})):getEmailServerConfigurationInterface(BasicEmailInfo)), (fun(Target_N65910) -> (erlang:get({Target_N65910, '$class'})):getAccountName(Target_N65910) end)((erlang:get({BasicEmailInfo, '$class'})):getEmailServerConfigurationInterface(BasicEmailInfo)), To, (erlang:get({BasicEmailInfo, '$class'})):getSubject(BasicEmailInfo), (erlang:get({BasicEmailInfo, '$class'})):getTextBody(BasicEmailInfo), (erlang:get({EmailInfo, '$class'})):getHtmlAttachment(EmailInfo), (erlang:get({EmailInfo, '$class'})):getContentBase(EmailInfo))).
 
 getEmail(This) ->
-        (get({get({This, email}), '$class'})):getEmail(get({This, email})).
+        (fun(Target_N66086) -> (erlang:get({Target_N66086, '$class'})):getEmail(Target_N66086) end)(erlang:get({This, email})).
 
 getMimeMessage(This) ->
-        (get({get({This, email}), '$class'})):getMimeMessage(get({This, email})).
+        (fun(Target_N66148) -> (erlang:get({Target_N66148, '$class'})):getMimeMessage(Target_N66148) end)(erlang:get({This, email})).
 
 getDebugInfo(This) ->
-        (get({get({This, email}), '$class'})):getDebugInfo(get({This, email})).
+        (fun(Target_N66201) -> (erlang:get({Target_N66201, '$class'})):getDebugInfo(Target_N66201) end)(erlang:get({This, email})).
 
 % throws Exception
 log(This) ->
-        (get({get({This, email}), '$class'})):log(get({This, email})).
+        (fun(Target_N66254) -> (erlang:get({Target_N66254, '$class'})):log(Target_N66254) end)(erlang:get({This, email})).
 
 % throws Exception
 toHashMap(This) ->
-        (get({get({This, email}), '$class'})):toHashMap(get({This, email})).
+        (fun(Target_N66318) -> (erlang:get({Target_N66318, '$class'})):toHashMap(Target_N66318) end)(erlang:get({This, email})).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        (get({get({This, email}), '$class'})):toXmlNode(get({This, email}), Document).
+        (fun(Target_N66382) -> (erlang:get({Target_N66382, '$class'})):toXmlNode(Target_N66382, Document) end)(erlang:get({This, email})).
 
 % throws Exception
 toXmlDoc(This) ->
-        (get({get({This, email}), '$class'})):toXmlDoc(get({This, email})).
+        (fun(Target_N66477) -> (erlang:get({Target_N66477, '$class'})):toXmlDoc(Target_N66477) end)(erlang:get({This, email})).
 

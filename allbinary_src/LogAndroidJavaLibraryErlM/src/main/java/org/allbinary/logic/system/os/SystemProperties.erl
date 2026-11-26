@@ -18,23 +18,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'SystemProperties':new()),
+    erlang:put({?MODULE, instance}, 'SystemProperties':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'OS_NAME'}, "os.name"),
-    put({This, 'OS_ARCH'}, "os.arch"),
-    put({This, 'OS_VERSION'}, "os.version"),
+    erlang:put({This, 'OS_NAME'}, "os.name"),
+    erlang:put({This, 'OS_ARCH'}, "os.arch"),
+    erlang:put({This, 'OS_VERSION'}, "os.version"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SystemProperties', instance)).
+        erlang:get(allbinary_java:static_key('SystemProperties', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,13 +43,13 @@ new() ->
         ok.
 
 getName(This) ->
-        'System':getProperty(get({This, 'OS_NAME'})).
+        'System':getProperty(erlang:get({This, 'OS_NAME'})).
 
 getArch(This) ->
-        'System':getProperty(get({This, 'OS_ARCH'})).
+        'System':getProperty(erlang:get({This, 'OS_ARCH'})).
 
 getVersion(This) ->
-        'System':getProperty(get({This, 'OS_VERSION'})).
+        'System':getProperty(erlang:get({This, 'OS_VERSION'})).
 
 getUserHomePath(This) ->
         erlang:error({'RuntimeException'}).

@@ -38,337 +38,337 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'FILE'}, "OpenGLConfiguration.dat"),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, tsUtil}, 'TsUtil':getInstance()),
-    put({This, opengl}, false),
-    put({This, type}, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AS_GAME_THREAD'})),
-    put({This, imageColor}, get({'OpenGLFeatureFactory':getInstance(), 'IMAGE_COLOR_DEPTH_4444'})),
-    put({This, color}, get({'OpenGLFeatureFactory':getInstance(), 'IMAGE_COLOR_DEPTH_4444'})),
-    put({This, versionSelector}, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AUTO_SELECT'})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'FILE'}, "OpenGLConfiguration.dat"),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, tsUtil}, 'TsUtil':getInstance()),
+    erlang:put({This, opengl}, false),
+    erlang:put({This, type}, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AS_GAME_THREAD'})),
+    erlang:put({This, imageColor}, erlang:get({'OpenGLFeatureFactory':getInstance(), 'IMAGE_COLOR_DEPTH_4444'})),
+    erlang:put({This, color}, erlang:get({'OpenGLFeatureFactory':getInstance(), 'IMAGE_COLOR_DEPTH_4444'})),
+    erlang:put({This, versionSelector}, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AUTO_SELECT'})),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('OpenGLConfiguration', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('OpenGLConfiguration', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('OpenGLConfiguration', instance), 'OpenGLConfiguration':new());
+            erlang:put(allbinary_java:static_key('OpenGLConfiguration', instance), 'OpenGLConfiguration':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('OpenGLConfiguration', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLConfiguration', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         try
-            case (fun(Target_N66832) -> (get({Target_N66832, '$class'})):isFile(Target_N66832, get({This, 'FILE'})) end)('FileFactory':getInstance()) of
+            case (fun(Target_N66832) -> (erlang:get({Target_N66832, '$class'})):isFile(Target_N66832, erlang:get({This, 'FILE'})) end)('FileFactory':getInstance()) of
                 true ->
-                (get({This, '$class'})):read(This);
+                (erlang:get({This, '$class'})):read(This);
                 false ->
-                (get({This, '$class'})):write(This)
+                (erlang:get({This, '$class'})):write(This)
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
+            (fun(Target_N66934) -> (erlang:get({Target_N66934, '$class'})):put(Target_N66934, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 read(This) ->
         OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
         FileInputStreamFactory = 'FileStreamFactory':getInstance(),
-        FileInputStream = (get({FileInputStreamFactory, '$class'})):getFileInputStreamInstance(FileInputStreamFactory, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({This, 'FILE'})),
+        FileInputStream = (erlang:get({FileInputStreamFactory, '$class'})):getFileInputStreamInstance(FileInputStreamFactory, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({This, 'FILE'})),
         DataInputStream = 'DataInputStream':new(FileInputStream),
-        OpenGLValue = (get({DataInputStream, '$class'})):readInt(DataInputStream),
+        OpenGLValue = (erlang:get({DataInputStream, '$class'})):readInt(DataInputStream),
         case (OpenGLValue =:= 0) of
             true ->
-            (get({This, '$class'})):setOpenGL(This, false);
+            (erlang:get({This, '$class'})):setOpenGL(This, false);
             false ->
             case (OpenGLValue =:= 1) of
             true ->
-            (get({This, '$class'})):setOpenGL(This, true);
+            (erlang:get({This, '$class'})):setOpenGL(This, true);
             false ->
             erlang:error({'Exception', "Invalid OpenGL Setting"})
         end
         end,
-        Version = (get({DataInputStream, '$class'})):readUTF(DataInputStream),
-        case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), Version, (get({get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'}), '$class'})):getName(get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'}))) =:= 0) of
+        Version = (erlang:get({DataInputStream, '$class'})):readUTF(DataInputStream),
+        case ((fun(Target_N67528) -> (erlang:get({Target_N67528, '$class'})):compareTo(Target_N67528, Version, (fun(Target_N67556) -> (erlang:get({Target_N67556, '$class'})):getName(Target_N67556) end)(erlang:get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'}))) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
-            (get({This, '$class'})):setVersionSelector(This, get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'}));
+            (erlang:get({This, '$class'})):setVersionSelector(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'}));
             false ->
-            case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), Version, (get({get({OpenGLFeatureFactory, 'OPENGL_MINIMUM'}), '$class'})):getName(get({OpenGLFeatureFactory, 'OPENGL_MINIMUM'}))) =:= 0) of
+            case ((fun(Target_N67594) -> (erlang:get({Target_N67594, '$class'})):compareTo(Target_N67594, Version, (fun(Target_N67622) -> (erlang:get({Target_N67622, '$class'})):getName(Target_N67622) end)(erlang:get({OpenGLFeatureFactory, 'OPENGL_MINIMUM'}))) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
-            (get({This, '$class'})):setVersionSelector(This, get({OpenGLFeatureFactory, 'OPENGL_MINIMUM'}));
+            (erlang:get({This, '$class'})):setVersionSelector(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_MINIMUM'}));
             false ->
             erlang:error({'Exception', allbinary_java:string_concat(["OpenGLConfiguration: Error reading version selector: ", Version])})
         end
         end,
-        Type = (get({DataInputStream, '$class'})):readUTF(DataInputStream),
-        case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), Type, (get({get({OpenGLFeatureFactory, 'OPENGL_AS_GAME_THREAD'}), '$class'})):getName(get({OpenGLFeatureFactory, 'OPENGL_AS_GAME_THREAD'}))) =:= 0) of
+        Type = (erlang:get({DataInputStream, '$class'})):readUTF(DataInputStream),
+        case ((fun(Target_N67837) -> (erlang:get({Target_N67837, '$class'})):compareTo(Target_N67837, Type, (fun(Target_N67865) -> (erlang:get({Target_N67865, '$class'})):getName(Target_N67865) end)(erlang:get({OpenGLFeatureFactory, 'OPENGL_AS_GAME_THREAD'}))) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
-            (get({This, '$class'})):setType(This, get({OpenGLFeatureFactory, 'OPENGL_AS_GAME_THREAD'}));
+            (erlang:get({This, '$class'})):setType(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_AS_GAME_THREAD'}));
             false ->
-            case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), Type, (get({get({OpenGLFeatureFactory, 'OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS'}), '$class'})):getName(get({OpenGLFeatureFactory, 'OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS'}))) =:= 0) of
+            case ((fun(Target_N67903) -> (erlang:get({Target_N67903, '$class'})):compareTo(Target_N67903, Type, (fun(Target_N67931) -> (erlang:get({Target_N67931, '$class'})):getName(Target_N67931) end)(erlang:get({OpenGLFeatureFactory, 'OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS'}))) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
-            (get({This, '$class'})):setType(This, get({OpenGLFeatureFactory, 'OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS'}));
+            (erlang:get({This, '$class'})):setType(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS'}));
             false ->
             erlang:error({'Exception', "OpenGLConfiguration: Error reading image color"})
         end
         end,
-        ImageColor = (get({DataInputStream, '$class'})):readUTF(DataInputStream),
-        case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), ImageColor, (get({get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}), '$class'})):getName(get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}))) =:= 0) of
+        ImageColor = (erlang:get({DataInputStream, '$class'})):readUTF(DataInputStream),
+        case ((fun(Target_N68133) -> (erlang:get({Target_N68133, '$class'})):compareTo(Target_N68133, ImageColor, (fun(Target_N68161) -> (erlang:get({Target_N68161, '$class'})):getName(Target_N68161) end)(erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}))) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
-            (get({This, '$class'})):setImageColor(This, get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}));
+            (erlang:get({This, '$class'})):setImageColor(This, erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}));
             false ->
-            case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), ImageColor, (get({get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}), '$class'})):getName(get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}))) =:= 0) of
+            case ((fun(Target_N68199) -> (erlang:get({Target_N68199, '$class'})):compareTo(Target_N68199, ImageColor, (fun(Target_N68227) -> (erlang:get({Target_N68227, '$class'})):getName(Target_N68227) end)(erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}))) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
-            (get({This, '$class'})):setImageColor(This, get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}));
+            (erlang:get({This, '$class'})):setImageColor(This, erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}));
             false ->
-            case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), ImageColor, (get({get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}), '$class'})):getName(get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}))) =:= 0) of
+            case ((fun(Target_N68265) -> (erlang:get({Target_N68265, '$class'})):compareTo(Target_N68265, ImageColor, (fun(Target_N68293) -> (erlang:get({Target_N68293, '$class'})):getName(Target_N68293) end)(erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}))) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
-            (get({This, '$class'})):setImageColor(This, get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}));
+            (erlang:get({This, '$class'})):setImageColor(This, erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'}));
             false ->
             erlang:error({'Exception', allbinary_java:string_concat(["OpenGLConfiguration: Error reading image color: ", ImageColor])})
         end
         end
         end,
-        Color = (get({DataInputStream, '$class'})):readUTF(DataInputStream),
-        case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), Color, (get({get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'}), '$class'})):getName(get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'}))) =:= 0) of
+        Color = (erlang:get({DataInputStream, '$class'})):readUTF(DataInputStream),
+        case ((fun(Target_N68550) -> (erlang:get({Target_N68550, '$class'})):compareTo(Target_N68550, Color, (fun(Target_N68578) -> (erlang:get({Target_N68578, '$class'})):getName(Target_N68578) end)(erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'}))) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
-            (get({This, '$class'})):setColor(This, get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'}));
+            (erlang:get({This, '$class'})):setColor(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'}));
             false ->
-            case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), Color, (get({get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}), '$class'})):getName(get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}))) =:= 0) of
+            case ((fun(Target_N68616) -> (erlang:get({Target_N68616, '$class'})):compareTo(Target_N68616, Color, (fun(Target_N68644) -> (erlang:get({Target_N68644, '$class'})):getName(Target_N68644) end)(erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}))) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
-            (get({This, '$class'})):setColor(This, get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}));
+            (erlang:get({This, '$class'})):setColor(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}));
             false ->
-            case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), Color, (get({get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}), '$class'})):getName(get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}))) =:= 0) of
+            case ((fun(Target_N68682) -> (erlang:get({Target_N68682, '$class'})):compareTo(Target_N68682, Color, (fun(Target_N68710) -> (erlang:get({Target_N68710, '$class'})):getName(Target_N68710) end)(erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}))) end)(erlang:get({This, tsUtil})) =:= 0) of
             true ->
-            (get({This, '$class'})):setColor(This, get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}));
+            (erlang:get({This, '$class'})):setColor(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}));
             false ->
             erlang:error({'Exception', allbinary_java:string_concat(["OpenGLConfiguration: Error reading color: ", Color])})
         end
         end
         end,
-        'PreLogUtil':put(allbinary_java:string_concat(["Read Configuration: ", (get({This, '$class'})):toString(This)]), This, "read").
+        'PreLogUtil':put(allbinary_java:string_concat(["Read Configuration: ", (erlang:get({This, '$class'})):toString(This)]), This, "read").
 
 % throws Exception
 write(This) ->
-        put({local, closeable}, get(allbinary_java:static_key('NullCloseable', 'NULL_CLOSEABLE'))),
+        erlang:put({local, ?MODULE, 'N68988', closeable}, erlang:get(allbinary_java:static_key('NullCloseable', 'NULL_CLOSEABLE'))),
         try
-            'PreLogUtil':put(allbinary_java:string_concat(["Write Configuration: ", (get({This, '$class'})):toString(This)]), This, "write"),
+            'PreLogUtil':put(allbinary_java:string_concat(["Write Configuration: ", (erlang:get({This, '$class'})):toString(This)]), This, "write"),
             FileInputStreamFactory = 'FileStreamFactory':getInstance(),
-            FileOutputStream = (get({FileInputStreamFactory, '$class'})):getFileOutputStreamInstance(FileInputStreamFactory, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({This, 'FILE'})),
+            FileOutputStream = (erlang:get({FileInputStreamFactory, '$class'})):getFileOutputStreamInstance(FileInputStreamFactory, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({This, 'FILE'})),
             DataOutputStream = 'AbDataOutputStream':new(FileOutputStream),
-            put({local, closeable}, DataOutputStream),
-            case (get({This, '$class'})):isOpenGL(This) of
+            erlang:put({local, ?MODULE, 'N68988', closeable}, DataOutputStream),
+            case (erlang:get({This, '$class'})):isOpenGL(This) of
                 true ->
-                (get({DataOutputStream, '$class'})):writeInt(DataOutputStream, 1);
+                (erlang:get({DataOutputStream, '$class'})):writeInt(DataOutputStream, 1);
                 false ->
-                (get({DataOutputStream, '$class'})):writeInt(DataOutputStream, 0)
+                (erlang:get({DataOutputStream, '$class'})):writeInt(DataOutputStream, 0)
             end,
-            (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, (fun(Target_N69470) -> (get({Target_N69470, '$class'})):getName(Target_N69470) end)((get({This, '$class'})):getVersionSelector(This))),
-            (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, (fun(Target_N69512) -> (get({Target_N69512, '$class'})):getName(Target_N69512) end)((get({This, '$class'})):getType(This))),
-            (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, (fun(Target_N69554) -> (get({Target_N69554, '$class'})):getName(Target_N69554) end)((get({This, '$class'})):getImageColor(This))),
-            (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, (fun(Target_N69596) -> (get({Target_N69596, '$class'})):getName(Target_N69596) end)((get({This, '$class'})):getColor(This))),
-            (get({DataOutputStream, '$class'})):flush(DataOutputStream)
+            (erlang:get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, (fun(Target_N69470) -> (erlang:get({Target_N69470, '$class'})):getName(Target_N69470) end)((erlang:get({This, '$class'})):getVersionSelector(This))),
+            (erlang:get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, (fun(Target_N69512) -> (erlang:get({Target_N69512, '$class'})):getName(Target_N69512) end)((erlang:get({This, '$class'})):getType(This))),
+            (erlang:get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, (fun(Target_N69554) -> (erlang:get({Target_N69554, '$class'})):getName(Target_N69554) end)((erlang:get({This, '$class'})):getImageColor(This))),
+            (erlang:get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, (fun(Target_N69596) -> (erlang:get({Target_N69596, '$class'})):getName(Target_N69596) end)((erlang:get({This, '$class'})):getColor(This))),
+            (erlang:get({DataOutputStream, '$class'})):flush(DataOutputStream)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         after
-            (fun(Target_N69050) -> (get({Target_N69050, '$class'})):close(Target_N69050, get({local, closeable})) end)('StreamUtil':getInstance())
+            (fun(Target_N69050) -> (erlang:get({Target_N69050, '$class'})):close(Target_N69050, erlang:get({local, ?MODULE, 'N68988', closeable})) end)('StreamUtil':getInstance())
         end.
 
 % throws Exception
 init(This) ->
         Features = 'Features':getInstance(),
-        case (fun(Target_N69773) -> (get({Target_N69773, '$class'})):isChangedFeature(Target_N69773, get({'MainFeatureFactory':getInstance(), 'STATIC'})) end)('ChangedGameFeatureListener':getInstance()) of
+        case (fun(Target_N69773) -> (erlang:get({Target_N69773, '$class'})):isChangedFeature(Target_N69773, erlang:get({'MainFeatureFactory':getInstance(), 'STATIC'})) end)('ChangedGameFeatureListener':getInstance()) of
             true ->
             OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
-            case (get({This, '$class'})):isOpenGL(This) of
+            case (erlang:get({This, '$class'})):isOpenGL(This) of
                 true ->
-                case (((get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL_2D'})) orelse (get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL_3D'}))) orelse (get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL_2D_AND_3D'}))) of
+                case (((erlang:get({Features, '$class'})):isFeature(Features, erlang:get({OpenGLFeatureFactory, 'OPENGL_2D'})) orelse (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({OpenGLFeatureFactory, 'OPENGL_3D'}))) orelse (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({OpenGLFeatureFactory, 'OPENGL_2D_AND_3D'}))) of
                     true ->
-                    case (not (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'}))) of
+                    case (not (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'}))) of
                         true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Turning on OpenGL as Default", This, get({get({This, commonStrings}), 'INIT'})),
-                        (get({Features, '$class'})):addDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL Type Feature: ", (get({This, '$class'})):getType(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-                        (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getType(This)),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL ImageColor Feature: ", (get({This, '$class'})):getImageColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-                        (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getImageColor(This)),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL Color Feature: ", (get({This, '$class'})):getColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-                        (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getColor(This)),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Using OpenGL Version Selector Feature: ", (get({This, '$class'})):getVersionSelector(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-                        (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getVersionSelector(This));
+                        (fun(Target_N70329) -> (erlang:get({Target_N70329, '$class'})):putF(Target_N70329, "Turning on OpenGL as Default", This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
+                        (erlang:get({Features, '$class'})):addDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
+                        (fun(Target_N70428) -> (erlang:get({Target_N70428, '$class'})):putF(Target_N70428, allbinary_java:string_concat(["Using OpenGL Type Feature: ", (erlang:get({This, '$class'})):getType(This)]), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
+                        (erlang:get({Features, '$class'})):addDefault(Features, (erlang:get({This, '$class'})):getType(This)),
+                        (fun(Target_N70530) -> (erlang:get({Target_N70530, '$class'})):putF(Target_N70530, allbinary_java:string_concat(["Using OpenGL ImageColor Feature: ", (erlang:get({This, '$class'})):getImageColor(This)]), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
+                        (erlang:get({Features, '$class'})):addDefault(Features, (erlang:get({This, '$class'})):getImageColor(This)),
+                        (fun(Target_N70632) -> (erlang:get({Target_N70632, '$class'})):putF(Target_N70632, allbinary_java:string_concat(["Using OpenGL Color Feature: ", (erlang:get({This, '$class'})):getColor(This)]), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
+                        (erlang:get({Features, '$class'})):addDefault(Features, (erlang:get({This, '$class'})):getColor(This)),
+                        (fun(Target_N70734) -> (erlang:get({Target_N70734, '$class'})):putF(Target_N70734, allbinary_java:string_concat(["Using OpenGL Version Selector Feature: ", (erlang:get({This, '$class'})):getVersionSelector(This)]), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
+                        (erlang:get({Features, '$class'})):addDefault(Features, (erlang:get({This, '$class'})):getVersionSelector(This));
                         false -> ok
                     end;
                     false ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)", This, get({get({This, commonStrings}), 'INIT'}))
+                    (fun(Target_N70214) -> (erlang:get({Target_N70214, '$class'})):putF(Target_N70214, "OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)", This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil}))
                 end;
                 false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "OpenGL is Off", This, get({get({This, commonStrings}), 'INIT'}))
+                (fun(Target_N70032) -> (erlang:get({Target_N70032, '$class'})):putF(Target_N70032, "OpenGL is Off", This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil}))
             end;
             false ->
-            case ((get({This, '$class'})):isOpenGL(This) andalso (not (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})))) of
+            case ((erlang:get({This, '$class'})):isOpenGL(This) andalso (not (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})))) of
                 true ->
-                'PreLogUtil':put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", This, get({get({This, commonStrings}), 'INIT'}));
+                'PreLogUtil':put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}));
                 false -> ok
             end
         end,
-        'PreLogUtil':put((get({This, '$class'})):toString(This), This, get({get({This, commonStrings}), 'INIT'})).
+        'PreLogUtil':put((erlang:get({This, '$class'})):toString(This), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})).
 
 % throws Exception
 update(This, GameFeature, ColorLocked) when is_boolean(ColorLocked) ->
         Features = 'Features':getInstance(),
         OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
-        put({local, modified}, false),
-        case (GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL'})) of
+        erlang:put({local, ?MODULE, 'N70933', modified}, false),
+        case (GameFeature =:= erlang:get({OpenGLFeatureFactory, 'OPENGL'})) of
             true ->
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
+            case (erlang:get({Features, '$class'})):isFeature(Features, GameFeature) of
                 true ->
-                case (not (get({This, '$class'})):isOpenGL(This)) of
+                case (not (erlang:get({This, '$class'})):isOpenGL(This)) of
                     true ->
-                    (get({This, '$class'})):setOpenGL(This, true),
-                    put({local, modified}, true);
+                    (erlang:get({This, '$class'})):setOpenGL(This, true),
+                    erlang:put({local, ?MODULE, 'N70933', modified}, true);
                     false -> ok
                 end;
                 false ->
-                case (get({This, '$class'})):isOpenGL(This) of
+                case (erlang:get({This, '$class'})):isOpenGL(This) of
                     true ->
-                    (get({This, '$class'})):setOpenGL(This, false),
-                    put({local, modified}, true);
+                    (erlang:get({This, '$class'})):setOpenGL(This, false),
+                    erlang:put({local, ?MODULE, 'N70933', modified}, true);
                     false -> ok
                 end
             end;
             false -> ok
         end,
-        case ((GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS'})) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_AS_GAME_THREAD'}))) of
+        case ((GameFeature =:= erlang:get({OpenGLFeatureFactory, 'OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS'})) orelse (GameFeature =:= erlang:get({OpenGLFeatureFactory, 'OPENGL_AS_GAME_THREAD'}))) of
             true ->
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
+            case (erlang:get({Features, '$class'})):isFeature(Features, GameFeature) of
                 true ->
-                case (GameFeature =/= (get({This, '$class'})):getType(This)) of
+                case (GameFeature =/= (erlang:get({This, '$class'})):getType(This)) of
                     true ->
-                    (get({This, '$class'})):setType(This, GameFeature),
-                    put({local, modified}, true);
+                    (erlang:get({This, '$class'})):setType(This, GameFeature),
+                    erlang:put({local, ?MODULE, 'N70933', modified}, true);
                     false -> ok
                 end;
                 false -> ok
             end;
             false -> ok
         end,
-        case (((GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'})) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_565'}))) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_8888'}))) of
+        case (((GameFeature =:= erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'})) orelse (GameFeature =:= erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_565'}))) orelse (GameFeature =:= erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_8888'}))) of
             true ->
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
+            case (erlang:get({Features, '$class'})):isFeature(Features, GameFeature) of
                 true ->
-                case ((get({This, '$class'})):getImageColor(This) =/= GameFeature) of
+                case ((erlang:get({This, '$class'})):getImageColor(This) =/= GameFeature) of
                     true ->
-                    (get({This, '$class'})):setImageColor(This, GameFeature),
+                    (erlang:get({This, '$class'})):setImageColor(This, GameFeature),
                     case ColorLocked of
                         true ->
-                        case (GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'})) of
+                        case (GameFeature =:= erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'})) of
                             true ->
-                            (get({This, '$class'})):setColor(This, get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'}));
+                            (erlang:get({This, '$class'})):setColor(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'}));
                             false ->
-                            case (GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_565'})) of
+                            case (GameFeature =:= erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_565'})) of
                             true ->
-                            (get({This, '$class'})):setColor(This, get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}));
+                            (erlang:get({This, '$class'})):setColor(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}));
                             false ->
-                            case (GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_8888'})) of
+                            case (GameFeature =:= erlang:get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_8888'})) of
                             true ->
-                            (get({This, '$class'})):setColor(This, get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}));
+                            (erlang:get({This, '$class'})):setColor(This, erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}));
                             false -> ok
                         end
                         end
                         end;
                         false -> ok
                     end,
-                    put({local, modified}, true);
+                    erlang:put({local, ?MODULE, 'N70933', modified}, true);
                     false -> ok
                 end;
                 false -> ok
             end;
             false -> ok
         end,
-        case (((GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'})) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}))) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}))) of
+        case (((GameFeature =:= erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'})) orelse (GameFeature =:= erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}))) orelse (GameFeature =:= erlang:get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}))) of
             true ->
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
+            case (erlang:get({Features, '$class'})):isFeature(Features, GameFeature) of
                 true ->
-                case ((get({This, '$class'})):getColor(This) =/= GameFeature) of
+                case ((erlang:get({This, '$class'})):getColor(This) =/= GameFeature) of
                     true ->
-                    (get({This, '$class'})):setColor(This, GameFeature),
-                    put({local, modified}, true);
+                    (erlang:get({This, '$class'})):setColor(This, GameFeature),
+                    erlang:put({local, ?MODULE, 'N70933', modified}, true);
                     false -> ok
                 end;
                 false -> ok
             end;
             false -> ok
         end,
-        case ((GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'})) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_MINIMUM'}))) of
+        case ((GameFeature =:= erlang:get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'})) orelse (GameFeature =:= erlang:get({OpenGLFeatureFactory, 'OPENGL_MINIMUM'}))) of
             true ->
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
+            case (erlang:get({Features, '$class'})):isFeature(Features, GameFeature) of
                 true ->
-                (get({This, '$class'})):setVersionSelector(This, GameFeature);
+                (erlang:get({This, '$class'})):setVersionSelector(This, GameFeature);
                 false -> ok
             end,
-            put({local, modified}, true);
+            erlang:put({local, ?MODULE, 'N70933', modified}, true);
             false -> ok
         end,
-        case get({local, modified}) of
+        case erlang:get({local, ?MODULE, 'N70933', modified}) of
             true ->
-            (get({This, '$class'})):write(This);
+            (erlang:get({This, '$class'})):write(This);
             false -> ok
         end.
 
 setOpenGL(This, Opengl) when is_boolean(Opengl) ->
-        put({This, opengl}, Opengl).
+        erlang:put({This, opengl}, Opengl).
 
 isOpenGL(This) ->
-        get({This, opengl}).
+        erlang:get({This, opengl}).
 
 setImageColor(This, ImageColor) ->
-        put({This, imageColor}, ImageColor).
+        erlang:put({This, imageColor}, ImageColor).
 
 getImageColor(This) ->
-        get({This, imageColor}).
+        erlang:get({This, imageColor}).
 
 setColor(This, Color) ->
-        put({This, color}, Color).
+        erlang:put({This, color}, Color).
 
 getColor(This) ->
-        get({This, color}).
+        erlang:get({This, color}).
 
 setVersionSelector(This, VersionSelector) ->
-        put({This, versionSelector}, VersionSelector).
+        erlang:put({This, versionSelector}, VersionSelector).
 
 getVersionSelector(This) ->
-        get({This, versionSelector}).
+        erlang:get({This, versionSelector}).
 
 setType(This, Type) ->
-        put({This, type}, Type).
+        erlang:put({This, type}, Type).
 
 getType(This) ->
-        get({This, type}).
+        erlang:get({This, type}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
         StringUtil = 'StringUtil':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " isOpenGL: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isOpenGL(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " VersionSelector: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, (get({This, '$class'})):getVersionSelector(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, (get({This, '$class'})):getType(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Image Color: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, (get({This, '$class'})):getImageColor(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Color: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, (get({This, '$class'})):getColor(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " isOpenGL: "),
+        (erlang:get({StringBuffer, '$class'})):appendboolean(StringBuffer, (erlang:get({This, '$class'})):isOpenGL(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " VersionSelector: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, (erlang:get({This, '$class'})):getVersionSelector(This))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, (erlang:get({This, '$class'})):getType(This))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Image Color: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, (erlang:get({This, '$class'})):getImageColor(This))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Color: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({StringUtil, '$class'})):toString(StringUtil, (erlang:get({This, '$class'})):getColor(This))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

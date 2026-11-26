@@ -18,8 +18,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, "TIME_INTERVAL_ACTION_CONDITION_NAME"),
-    put({?MODULE, 'TIME'}, "TIME_INTERVAL_ACTION_CONDITION_TIME"),
+    erlang:put({?MODULE, 'NAME'}, "TIME_INTERVAL_ACTION_CONDITION_NAME"),
+    erlang:put({?MODULE, 'TIME'}, "TIME_INTERVAL_ACTION_CONDITION_TIME"),
     ok.
 
 init_fields(This) ->
@@ -29,7 +29,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

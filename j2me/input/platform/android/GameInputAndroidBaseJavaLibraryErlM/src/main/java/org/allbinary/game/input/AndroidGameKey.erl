@@ -17,7 +17,7 @@ init_fields(This) ->
 new(KeyCode, Name) when is_integer(KeyCode), (is_list(Name) orelse Name =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, KeyCode, Name),
     This.
 
@@ -25,19 +25,19 @@ new(KeyCode, Name) when is_integer(KeyCode), (is_list(Name) orelse Name =:= unde
         'Input':'$init'(This, KeyCode, Name),
         init_fields(This),
         InputFactory = 'InputFactory':getInstance(),
-        put({InputFactory, inputIntegerArray}, array:set((get({This, '$class'})):getId(This), This, get({InputFactory, inputIntegerArray}))).
+        erlang:put({InputFactory, inputIntegerArray}, array:set((erlang:get({This, '$class'})):getId(This), This, erlang:get({InputFactory, inputIntegerArray}))).
 
 toString(This) ->
         allbinary_java:string_concat(["AndroidGameKey: ", 'Input':toString(This)]).
 
 getString(KeyCode) when is_integer(KeyCode) ->
         try
-        Input = (fun(Target_N65858) -> (get({Target_N65858, '$class'})):getInstanceById(Target_N65858, KeyCode) end)('InputFactory':getInstance()),
+        Input = (fun(Target_N65858) -> (erlang:get({Target_N65858, '$class'})):getInstanceById(Target_N65858, KeyCode) end)('InputFactory':getInstance()),
         case (Input =/= undefined) of
             true ->
-            throw({'$return', (get({Input, '$class'})):getName(Input)});
+            throw({'$return', (erlang:get({Input, '$class'})):getName(Input)});
             false ->
-            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+            throw({'$return', erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getString(Argument1) ->

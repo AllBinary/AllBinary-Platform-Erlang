@@ -31,28 +31,28 @@ init_fields(This) ->
 new(Key) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Key),
     This.
 
 '$init'(This, Key) ->
     init_fields(This),
-        put({This, key}, Key),
-        (get({This, '$class'})):setBufferedImage(This, 'BufferedImage':new((get({Key, '$class'})):getWidth(Key), (get({Key, '$class'})):getHeight(Key), (get({Key, '$class'})):getType(Key))).
+        erlang:put({This, key}, Key),
+        (erlang:get({This, '$class'})):setBufferedImage(This, 'BufferedImage':new((erlang:get({Key, '$class'})):getWidth(Key), (erlang:get({Key, '$class'})):getHeight(Key), (erlang:get({Key, '$class'})):getType(Key))).
 
 getKey(This) ->
-        get({This, key}).
+        erlang:get({This, key}).
 
 getBufferedImage(This) ->
-        get({This, bufferedImage}).
+        erlang:get({This, bufferedImage}).
 
 setBufferedImage(This, BufferedImage) ->
-        put({This, bufferedImage}, BufferedImage).
+        erlang:put({This, bufferedImage}, BufferedImage).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({This, '$class'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66199) -> (get({Target_N66199, '$class'})):toString(Target_N66199) end)((get({This, '$class'})):getKey(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66199) -> (erlang:get({Target_N66199, '$class'})):toString(Target_N66199) end)((erlang:get({This, '$class'})):getKey(This))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

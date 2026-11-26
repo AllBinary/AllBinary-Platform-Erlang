@@ -19,23 +19,23 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ContextConfigurationData':new()),
+    erlang:put({?MODULE, instance}, 'ContextConfigurationData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "CONTEXT_CONFIGURATION_NAME"),
-    put({This, 'UNCRYPTED_EXTENSION'}, get({'CommonDataFileStrings':getInstance(), 'UNCRYPTED_EXTENSION'})),
-    put({This, 'ENCRYPTED_EXTENSION'}, get({'CommonDataFileStrings':getInstance(), 'ENCRYPTED_EXTENSION'})),
+    erlang:put({This, 'NAME'}, "CONTEXT_CONFIGURATION_NAME"),
+    erlang:put({This, 'UNCRYPTED_EXTENSION'}, erlang:get({'CommonDataFileStrings':getInstance(), 'UNCRYPTED_EXTENSION'})),
+    erlang:put({This, 'ENCRYPTED_EXTENSION'}, erlang:get({'CommonDataFileStrings':getInstance(), 'ENCRYPTED_EXTENSION'})),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ContextConfigurationData', instance)).
+        erlang:get(allbinary_java:static_key('ContextConfigurationData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

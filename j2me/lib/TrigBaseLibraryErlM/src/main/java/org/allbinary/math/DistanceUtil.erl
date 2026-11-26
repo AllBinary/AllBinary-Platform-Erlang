@@ -19,17 +19,17 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'DistanceUtil':new()),
+    erlang:put({?MODULE, instance}, 'DistanceUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, mathUtil}, 'MathUtil':getInstance()),
+    erlang:put({This, mathUtil}, 'MathUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,10 +38,10 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('DistanceUtil', instance)).
+        erlang:get(allbinary_java:static_key('DistanceUtil', instance)).
 
 getDistance(This, X1, Y1, X2, Y2) when is_integer(X1), is_integer(Y1), is_integer(X2), is_integer(Y2) ->
         Dx = (X1 - X2),
         Dy = (Y1 - Y2),
-        trunc((get({get({This, mathUtil}), '$class'})):sqrt(get({This, mathUtil}), (((Dx * Dx)) + ((Dy * Dy))))).
+        trunc((fun(Target_N65882) -> (erlang:get({Target_N65882, '$class'})):sqrt(Target_N65882, (((Dx * Dx)) + ((Dy * Dy)))) end)(erlang:get({This, mathUtil}))).
 

@@ -38,7 +38,7 @@
     apply('HttpStoreComponentView', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, workFlowsVector, undefined),
     ok.
 
@@ -46,28 +46,28 @@ init_fields(This) ->
 new(TransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, TransformInfoInterface),
     This.
 
 '$init'(This, TransformInfoInterface) ->
         'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
         init_fields(This),
-        put({This, workFlowsVector}, (fun(Target_N66202) -> (get({Target_N66202, '$class'})):get(Target_N66202, (fun(Target_N66235) -> (get({Target_N66235, '$class'})):getStoreName(Target_N66235) end)((get({This, '$class'})):getWeblisketSession(This))) end)((fun(Target_N66209) -> (get({Target_N66209, '$class'})):create2(Target_N66209) end)('WorkFlowEntityFactory':getInstance()))).
+        erlang:put({This, workFlowsVector}, (fun(Target_N66202) -> (erlang:get({Target_N66202, '$class'})):get(Target_N66202, (fun(Target_N66235) -> (erlang:get({Target_N66235, '$class'})):getStoreName(Target_N66235) end)((erlang:get({This, '$class'})):getWeblisketSession(This))) end)((fun(Target_N66209) -> (erlang:get({Target_N66209, '$class'})):create2(Target_N66209) end)('WorkFlowEntityFactory':getInstance()))).
 
 addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, This).
+        (erlang:get({This, '$class'})):addDomNodeInterface(This, This).
 
 % throws Exception
 view(This) ->
         try
         try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
+            (erlang:get({This, '$class'})):addDomNodeInterfaces(This),
             throw({'$return', 'HttpStoreComponentView':view(This)})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66430) -> (get({Target_N66430, '$class'})):contains(Target_N66430, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66430) -> (erlang:get({Target_N66430, '$class'})):contains(Target_N66430, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N66489) -> (erlang:get({Target_N66489, '$class'})):put(Target_N66489, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -77,16 +77,16 @@ view(This) ->
 toXmlNode(This, Document) ->
         try
         try
-            Node = (get({Document, '$class'})):createElement(Document, get({'WorkFlowData':getInstance(), 'WORKFLOWS'})),
-            Size = (get({get({This, workFlowsVector}), '$class'})):size(get({This, workFlowsVector})),
+            Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get({'WorkFlowData':getInstance(), 'WORKFLOWS'})),
+            Size = (fun(Target_N66720) -> (erlang:get({Target_N66720, '$class'})):size(Target_N66720) end)(erlang:get({This, workFlowsVector})),
             lists:foreach(fun(Index) ->
-                WorkFlowInterface = (get({get({This, workFlowsVector}), '$class'})):get(get({This, workFlowsVector}), Index)
+                WorkFlowInterface = (fun(Target_N66773) -> (erlang:get({Target_N66773, '$class'})):get(Target_N66773, Index) end)(erlang:get({This, workFlowsVector}))
             end, lists:seq(0, Size - 1)),
             throw({'$return', Node})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66921) -> (get({Target_N66921, '$class'})):contains(Target_N66921, get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66921) -> (erlang:get({Target_N66921, '$class'})):contains(Target_N66921, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode()", E);
+                (fun(Target_N66980) -> (erlang:get({Target_N66980, '$class'})):put(Target_N66980, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})

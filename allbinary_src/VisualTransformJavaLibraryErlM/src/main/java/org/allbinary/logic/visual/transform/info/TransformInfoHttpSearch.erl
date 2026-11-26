@@ -35,40 +35,40 @@ init_fields(This) ->
 new(SearchRequest) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, SearchRequest),
     This.
 
 '$init'(This, SearchRequest) ->
-        'TransformInfoHttp':'$init'(This, (get({SearchRequest, '$class'})):getPropertiesHashMap(SearchRequest), (get({SearchRequest, '$class'})):getPageContext(SearchRequest)),
+        'TransformInfoHttp':'$init'(This, (erlang:get({SearchRequest, '$class'})):getPropertiesHashMap(SearchRequest), (erlang:get({SearchRequest, '$class'})):getPageContext(SearchRequest)),
         init_fields(This),
-        case ((fun(Target_N65874) -> (get({Target_N65874, '$class'})):getName(Target_N65874) end)((get({SearchRequest, '$class'})):getStoreFront(SearchRequest)) =/= undefined) of
+        case ((fun(Target_N65874) -> (erlang:get({Target_N65874, '$class'})):getName(Target_N65874) end)((erlang:get({SearchRequest, '$class'})):getStoreFront(SearchRequest)) =/= undefined) of
             true ->
-            (get({This, '$class'})):setStoreName(This, (fun(Target_N65971) -> (get({Target_N65971, '$class'})):getName(Target_N65971) end)((get({SearchRequest, '$class'})):getStoreFront(SearchRequest)));
+            (erlang:get({This, '$class'})):setStoreName(This, (fun(Target_N65971) -> (erlang:get({Target_N65971, '$class'})):getName(Target_N65971) end)((erlang:get({SearchRequest, '$class'})):getStoreFront(SearchRequest)));
             false ->
-            (get({This, '$class'})):setStoreName(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
+            (erlang:get({This, '$class'})):setStoreName(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
         end,
-        DataFileName = (get({SearchRequest, '$class'})):getXslFile(SearchRequest),
-        (get({This, '$class'})):setTemplateFile(This, DataFileName).
+        DataFileName = (erlang:get({SearchRequest, '$class'})):getXslFile(SearchRequest),
+        (erlang:get({This, '$class'})):setTemplateFile(This, DataFileName).
 
 % throws Exception
 getPath(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getStoreName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'URLGLOBALS':getMainPath()),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({This, '$class'})):getStoreName(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'AbPathData':getInstance(), 'SEPARATOR'})),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 % throws Exception
 getTemplateFilePath(This) ->
-        'AbPath':new((get({This, '$class'})):getPath(This), (get({This, '$class'})):getTemplateFile(This)).
+        'AbPath':new((erlang:get({This, '$class'})):getPath(This), (erlang:get({This, '$class'})):getTemplateFile(This)).
 
 % throws Exception
 getObjectConfigFilePath(This) ->
-        'AbPath':new((get({This, '$class'})):getPath(This), (get({This, '$class'})):getObjectConfigFile(This)).
+        'AbPath':new((erlang:get({This, '$class'})):getPath(This), (erlang:get({This, '$class'})):getObjectConfigFile(This)).
 
 % throws Exception
 getDataFilePath(This) ->
-        'AbPath':new((get({This, '$class'})):getPath(This), (get({This, '$class'})):getDataFile(This)).
+        'AbPath':new((erlang:get({This, '$class'})):getPath(This), (erlang:get({This, '$class'})):getDataFile(This)).
 

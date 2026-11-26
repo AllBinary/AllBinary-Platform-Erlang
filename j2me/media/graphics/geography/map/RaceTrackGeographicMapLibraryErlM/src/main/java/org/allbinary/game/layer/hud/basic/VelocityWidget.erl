@@ -31,78 +31,78 @@
     apply('BasicHud', Function, Arguments).
 
 init_fields(This) ->
-    put({This, 'KILOMETERS_PER_HOUR_STR'}, array:from_list([$\s, $k, $m, $/, $h])),
-    put({This, totalChars}, array:size(get({This, 'KILOMETERS_PER_HOUR_STR'}))),
+    erlang:put({This, 'KILOMETERS_PER_HOUR_STR'}, array:from_list([$\s, $k, $m, $/, $h])),
+    erlang:put({This, totalChars}, array:size(erlang:get({This, 'KILOMETERS_PER_HOUR_STR'}))),
     allbinary_java:init_field(This, velocity, 0),
     allbinary_java:init_field(This, maxVelocity, 0),
-    put({This, string}, get({'PrimitiveLongSingleton':getInstance(), 'ZERO'})),
-    put({This, totalDigits}, 1),
+    erlang:put({This, string}, erlang:get({'PrimitiveLongSingleton':getInstance(), 'ZERO'})),
+    erlang:put({This, totalDigits}, 1),
     allbinary_java:init_field(This, powerOfTenVelocity, 0),
     allbinary_java:init_field(This, primitiveLongUtil, undefined),
-    put({This, offset}, 0),
-    put({This, offset2}, 0),
+    erlang:put({This, offset}, 0),
+    erlang:put({This, offset2}, 0),
     ok.
 
 
 new(PowerOfTenVelocity, Location, Direction, BasicColor) when is_integer(PowerOfTenVelocity), is_integer(Location), is_integer(Direction) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PowerOfTenVelocity, Location, Direction, BasicColor),
     This.
 
 '$init'(This, PowerOfTenVelocity, Location, Direction, BasicColor) when is_integer(PowerOfTenVelocity), is_integer(Location), is_integer(Direction) ->
         'BasicHud':'$init'(This, Location, Direction, 2, BasicColor),
         init_fields(This),
-        put({This, powerOfTenVelocity}, PowerOfTenVelocity),
-        put({This, maxVelocity}, PowerOfTenVelocity),
-        put({This, velocity}, 0),
-        put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(PowerOfTenVelocity)),
-        put({This, updateMaxHeight}, 14).
+        erlang:put({This, powerOfTenVelocity}, PowerOfTenVelocity),
+        erlang:put({This, maxVelocity}, PowerOfTenVelocity),
+        erlang:put({This, velocity}, 0),
+        erlang:put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(PowerOfTenVelocity)),
+        erlang:put({This, updateMaxHeight}, 14).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, updateMaxWidth}, ((get({Font, '$class'})):getSize(Font) * (((5 + (fun(Target_N66639) -> (get({Target_N66639, '$class'})):getTotalDigits(Target_N66639, get({This, powerOfTenVelocity})) end)('MathUtil':getInstance())) + 1)))),
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, updateMaxWidth}, ((erlang:get({Font, '$class'})):getSize(Font) * (((5 + (fun(Target_N66639) -> (erlang:get({Target_N66639, '$class'})):getTotalDigits(Target_N66639, erlang:get({This, powerOfTenVelocity})) end)('MathUtil':getInstance())) + 1)))),
         'BasicHud':updateMeasurement(This, Graphics),
-        put({This, offset}, ('MyFontProcessor':defaultStringWidth(Font, (get({get({This, primitiveLongUtil}), '$class'})):getMaxDigits(get({This, primitiveLongUtil}))) + 'MyFontProcessor':defaultStringWidth(Font, 2))),
-        put({This, offset2}, ((get({This, offset}) - 'MyFontProcessor':defaultStringWidth(Font, get({This, totalDigits}))) - 'MyFontProcessor':defaultStringWidth(Font, 2))).
+        erlang:put({This, offset}, ('MyFontProcessor':defaultStringWidth(Font, (fun(Target_N66760) -> (erlang:get({Target_N66760, '$class'})):getMaxDigits(Target_N66760) end)(erlang:get({This, primitiveLongUtil}))) + 'MyFontProcessor':defaultStringWidth(Font, 2))),
+        erlang:put({This, offset2}, ((erlang:get({This, offset}) - 'MyFontProcessor':defaultStringWidth(Font, erlang:get({This, totalDigits}))) - 'MyFontProcessor':defaultStringWidth(Font, 2))).
 
 get(This) ->
-        get({This, velocity}).
+        erlang:get({This, velocity}).
 
 add(This, Value) when is_integer(Value) ->
-        (get({This, '$class'})):set(This, (get({This, velocity}) + Value));
+        (erlang:get({This, '$class'})):set(This, (erlang:get({This, velocity}) + Value));
 add(This, Argument1) ->
     'BasicHud':add(This, Argument1).
 
 set(This, Value) when is_integer(Value) ->
-        LastVelocity = get({This, velocity}),
-        put({This, velocity}, Value),
-        case (get({This, velocity}) > get({This, maxVelocity})) of
+        LastVelocity = erlang:get({This, velocity}),
+        erlang:put({This, velocity}, Value),
+        case (erlang:get({This, velocity}) > erlang:get({This, maxVelocity})) of
             true ->
-            put({This, velocity}, 0);
+            erlang:put({This, velocity}, 0);
             false -> ok
         end,
-        case (LastVelocity =/= get({This, velocity})) of
+        case (LastVelocity =/= erlang:get({This, velocity})) of
             true ->
-            put({This, string}, (get({get({This, primitiveLongUtil}), '$class'})):getCharArray(get({This, primitiveLongUtil}), (get({This, velocity}) * 18))),
-            case (fun(Target_N67337) -> (get({Target_N67337, '$class'})):isAnyThreed(Target_N67337) end)('OpenGLFeatureUtil':getInstance()) of
+            erlang:put({This, string}, (fun(Target_N67286) -> (erlang:get({Target_N67286, '$class'})):getCharArray(Target_N67286, (erlang:get({This, velocity}) * 18)) end)(erlang:get({This, primitiveLongUtil}))),
+            case (fun(Target_N67337) -> (erlang:get({Target_N67337, '$class'})):isAnyThreed(Target_N67337) end)('OpenGLFeatureUtil':getInstance()) of
                 true ->
-                put({This, totalDigits}, ((get({get({This, primitiveLongUtil}), '$class'})):getCurrentTotalDigits(get({This, primitiveLongUtil})) + 1));
+                erlang:put({This, totalDigits}, ((fun(Target_N67434) -> (erlang:get({Target_N67434, '$class'})):getCurrentTotalDigits(Target_N67434) end)(erlang:get({This, primitiveLongUtil})) + 1));
                 false ->
-                put({This, totalDigits}, (get({get({This, primitiveLongUtil}), '$class'})):getCurrentTotalDigits(get({This, primitiveLongUtil})))
+                erlang:put({This, totalDigits}, (fun(Target_N67384) -> (erlang:get({Target_N67384, '$class'})):getCurrentTotalDigits(Target_N67384) end)(erlang:get({This, primitiveLongUtil})))
             end,
-            put({This, myFontProcessor}, get({This, updateMyFontProcessor}));
+            erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor}));
             false -> ok
         end;
 set(This, Argument1) ->
     'BasicHud':set(This, Argument1).
 
 reduce(This, Value) when is_integer(Value) ->
-        (get({This, '$class'})):set(This, (get({This, velocity}) - Value));
+        (erlang:get({This, '$class'})):set(This, (erlang:get({This, velocity}) - Value));
 reduce(This, Argument1) ->
     'BasicHud':reduce(This, Argument1).
 
 paint(This, Graphics) ->
-        'BasicHud':paintDXY(This, Graphics, get({This, string}), 0, get({This, totalDigits}), get({This, 'KILOMETERS_PER_HOUR_STR'}), 0, get({This, totalChars}), get({This, offset2}), get({This, offset})).
+        'BasicHud':paintDXY(This, Graphics, erlang:get({This, string}), 0, erlang:get({This, totalDigits}), erlang:get({This, 'KILOMETERS_PER_HOUR_STR'}), 0, erlang:get({This, totalChars}), erlang:get({This, offset2}), erlang:get({This, offset})).
 

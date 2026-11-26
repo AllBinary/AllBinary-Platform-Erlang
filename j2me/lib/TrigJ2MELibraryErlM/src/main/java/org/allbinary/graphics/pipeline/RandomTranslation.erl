@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,10 +36,10 @@ new() ->
 % throws Exception
 getInstance(Vector, HowMuch) when is_integer(HowMuch) ->
         MyRandomFactory = 'MyRandomFactory':getInstance(),
-        X = (-(get({MyRandomFactory, '$class'})):getNextInt(MyRandomFactory, HowMuch)),
-        Y = (get({MyRandomFactory, '$class'})):getNextInt(MyRandomFactory, HowMuch),
+        X = (-(erlang:get({MyRandomFactory, '$class'})):getNextInt(MyRandomFactory, HowMuch)),
+        Y = (erlang:get({MyRandomFactory, '$class'})):getNextInt(MyRandomFactory, HowMuch),
         GraphicsPipe = 'BasicGraphicsPipeline':new(Vector),
-        (get({GraphicsPipe, '$class'})):createMatrix(GraphicsPipe),
-        (get({GraphicsPipe, '$class'})):translate(GraphicsPipe, X, Y),
-        (get({GraphicsPipe, '$class'})):getMatrix(GraphicsPipe).
+        (erlang:get({GraphicsPipe, '$class'})):createMatrix(GraphicsPipe),
+        (erlang:get({GraphicsPipe, '$class'})):translate(GraphicsPipe, X, Y),
+        (erlang:get({GraphicsPipe, '$class'})):getMatrix(GraphicsPipe).
 

@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,10 +41,10 @@ new() ->
 
 
 process(This, AllbinaryLayerManager, AnalogLocationInputProcessor) ->
-        AnalogLocationInputList = (fun(Target_N65745) -> (get({Target_N65745, '$class'})):getList(Target_N65745) end)('AnalogLocationInputFactory':getInstance()),
-        put({local, analogLocationInput}, undefined),
+        AnalogLocationInputList = (fun(Target_N65745) -> (erlang:get({Target_N65745, '$class'})):getList(Target_N65745) end)('AnalogLocationInputFactory':getInstance()),
+        erlang:put({local, ?MODULE, 'N65719', analogLocationInput}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, analogLocationInput}, (get({AnalogLocationInputList, '$class'})):get(AnalogLocationInputList, Index)),
-            (get({AnalogLocationInputProcessor, '$class'})):process(AnalogLocationInputProcessor, AllbinaryLayerManager, get({local, analogLocationInput}))
-        end, lists:seq(((get({AnalogLocationInputList, '$class'})):size(AnalogLocationInputList) - 1), 0, -1)).
+            erlang:put({local, ?MODULE, 'N65719', analogLocationInput}, (erlang:get({AnalogLocationInputList, '$class'})):get(AnalogLocationInputList, Index)),
+            (erlang:get({AnalogLocationInputProcessor, '$class'})):process(AnalogLocationInputProcessor, AllbinaryLayerManager, erlang:get({local, ?MODULE, 'N65719', analogLocationInput}))
+        end, lists:seq(((erlang:get({AnalogLocationInputList, '$class'})):size(AnalogLocationInputList) - 1), 0, -1)).
 

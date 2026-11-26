@@ -19,7 +19,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageToRotationImageArrayUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageToRotationImageArrayUtil':new()),
     ok.
 
 init_fields(This) ->
@@ -27,12 +27,12 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageToRotationImageArrayUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageToRotationImageArrayUtil', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,10 +44,10 @@ new() ->
 generate(This, Image, AngleIncrement, TotalAngle) when is_integer(AngleIncrement), is_integer(TotalAngle) ->
         ImageRotationUtil = 'ImageRotationUtil':getInstance(),
         TotalFrames = (TotalAngle div AngleIncrement),
-        ImageArray = array:new(TotalFrames, {default, undefined}),
-        array:set(0, Image, ImageArray),
+        erlang:put({local, ?MODULE, 'N65734', imageArray}, array:new(TotalFrames, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65734', imageArray}, array:set(0, Image, erlang:get({local, ?MODULE, 'N65734', imageArray}))),
         lists:foreach(fun(Index) ->
-            array:set(Index, (get({ImageRotationUtil, '$class'})):createRotatedImage(ImageRotationUtil, Image, (Index * AngleIncrement)), ImageArray)
+            erlang:put({local, ?MODULE, 'N65734', imageArray}, array:set(Index, (erlang:get({ImageRotationUtil, '$class'})):createRotatedImage(ImageRotationUtil, Image, (Index * AngleIncrement)), erlang:get({local, ?MODULE, 'N65734', imageArray})))
         end, lists:seq(1, TotalFrames - 1)),
-        ImageArray.
+        erlang:get({local, ?MODULE, 'N65734', imageArray}).
 

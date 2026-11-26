@@ -31,15 +31,15 @@ init_fields(This) ->
 new(MultipleScrollSelectionForm) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MultipleScrollSelectionForm),
     This.
 
 '$init'(This, MultipleScrollSelectionForm) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, multipleScrollSelectionForm}, MultipleScrollSelectionForm).
+        erlang:put({This, multipleScrollSelectionForm}, MultipleScrollSelectionForm).
 
 paint(This, Graphics) ->
-        (get({get({This, multipleScrollSelectionForm}), '$class'})):fillRect(get({This, multipleScrollSelectionForm}), Graphics).
+        (fun(Target_N65764) -> (erlang:get({Target_N65764, '$class'})):fillRect(Target_N65764, Graphics) end)(erlang:get({This, multipleScrollSelectionForm})).
 

@@ -15,30 +15,30 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, data, undefined),
-    put({This, stringBuilder}, 'StringMaker':new()),
+    erlang:put({This, stringBuilder}, 'StringMaker':new()),
     ok.
 
 
 new(Data) when (is_tuple(Data) orelse Data =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Data),
     This.
 
 '$init'(This, Data) when (is_tuple(Data) orelse Data =:= undefined) ->
     'Visitor':'$init'(This),
     init_fields(This),
-        put({This, data}, Data).
+        erlang:put({This, data}, Data).
 
 visit(This, AnyType) ->
-        (get({get({This, stringBuilder}), '$class'})):delete(get({This, stringBuilder}), 0, (get({get({This, stringBuilder}), '$class'})):length(get({This, stringBuilder}))),
-        (get({This, '$class'})):print(This, get({This, data}), get({This, stringBuilder})),
-        get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
+        (fun(Target_N65876) -> (erlang:get({Target_N65876, '$class'})):delete(Target_N65876, 0, (fun(Target_N65900) -> (erlang:get({Target_N65900, '$class'})):length(Target_N65900) end)(erlang:get({This, stringBuilder}))) end)(erlang:get({This, stringBuilder})),
+        (erlang:get({This, '$class'})):print(This, erlang:get({This, data}), erlang:get({This, stringBuilder})),
+        erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 
 print(This, Data) when (is_tuple(Data) orelse Data =:= undefined) ->
         StringBuilder = 'StringMaker':new(),
-        (get({This, '$class'})):print(This, Data, StringBuilder);
+        (erlang:get({This, '$class'})):print(This, Data, StringBuilder);
 print(This, Argument1) ->
     'Visitor':print(This, Argument1).
 
@@ -46,10 +46,10 @@ print(This, Data, StringBuilder) when (is_tuple(Data) orelse Data =:= undefined)
         CommonSeps = 'CommonSeps':getInstance(),
         Size = array:size(Data),
         lists:foreach(fun(I) ->
-            (get({StringBuilder, '$class'})):appendint(StringBuilder, array:get(I, Data)),
-            (get({StringBuilder, '$class'})):append(StringBuilder, get({CommonSeps, 'SPACE'}))
+            (erlang:get({StringBuilder, '$class'})):appendint(StringBuilder, array:get(I, Data)),
+            (erlang:get({StringBuilder, '$class'})):append(StringBuilder, erlang:get({CommonSeps, 'SPACE'}))
         end, lists:seq(0, Size - 1)),
-        io:format("~ts~n", [allbinary_java:to_string((get({StringBuilder, '$class'})):toString(StringBuilder))]);
+        io:format("~ts~n", [allbinary_java:to_string((erlang:get({StringBuilder, '$class'})):toString(StringBuilder))]);
 print(This, Argument1, Argument2) ->
     'Visitor':print(This, Argument1, Argument2).
 

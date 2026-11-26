@@ -29,26 +29,26 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        put({This, pointVector}, 'BasicArrayListD':new()).
+        erlang:put({This, pointVector}, 'BasicArrayListD':new()).
 
 init(This) ->
-        (get({get({This, pointVector}), '$class'})):clear(get({This, pointVector})).
+        (fun(Target_N65757) -> (erlang:get({Target_N65757, '$class'})):clear(Target_N65757) end)(erlang:get({This, pointVector})).
 
 getPoints(This) ->
-        get({This, pointVector}).
+        erlang:get({This, pointVector}).
 
 addPoints(This, Vector) ->
-        (get({get({This, pointVector}), '$class'})):addAll2(get({This, pointVector}), Vector).
+        (fun(Target_N65850) -> (erlang:get({Target_N65850, '$class'})):addAll2(Target_N65850, Vector) end)(erlang:get({This, pointVector})).
 
 isValid(This) ->
         try
-        case ((get({get({This, pointVector}), '$class'})):size(get({This, pointVector})) > 1) of
+        case ((fun(Target_N65933) -> (erlang:get({Target_N65933, '$class'})):size(Target_N65933) end)(erlang:get({This, pointVector})) > 1) of
             true ->
             throw({'$return', true});
             false ->
@@ -57,5 +57,5 @@ isValid(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getSize(This) ->
-        (get({get({This, pointVector}), '$class'})):size(get({This, pointVector})).
+        (fun(Target_N66017) -> (erlang:get({Target_N66017, '$class'})):size(Target_N66017) end)(erlang:get({This, pointVector})).
 

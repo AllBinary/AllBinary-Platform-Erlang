@@ -26,15 +26,15 @@
     apply('IndexedBasicArrayListCache', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,37 +46,37 @@ new() ->
 get(This) ->
         try
         try
-            case (get({This, index}) >= (get({get({This, list}), '$class'})):size(get({This, list}))) of
+            case (erlang:get({This, index}) >= (fun(Target_N65874) -> (erlang:get({Target_N65874, '$class'})):size(Target_N65874) end)(erlang:get({This, list}))) of
                 true ->
-                (get({This, '$class'})):addDefault(This);
+                (erlang:get({This, '$class'})):addDefault(This);
                 false -> ok
             end,
-            List = (get({This, '$class'})):getAt(This, allbinary_java:first(get({This, index}), put({This, index}, get({This, index}) + 1))),
+            List = (erlang:get({This, '$class'})):getAt(This, allbinary_java:first(erlang:get({This, index}), erlang:put({This, index}, erlang:get({This, index}) + 1))),
             throw({'$return', List})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'GET'}), E),
-            throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))})
+            (fun(Target_N66020) -> (erlang:get({Target_N66020, '$class'})):put(Target_N66020, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'GET'}), E) end)(erlang:get({This, logUtil})),
+            throw({'$return', (fun(Target_N66095) -> (erlang:get({Target_N66095, '$class'})):getImmutableInstance(Target_N66095) end)(erlang:get({This, basicArrayListUtil}))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 clear(This) ->
         'IndexedBasicArrayListCache':clear(This),
-        put({local, basicArrayList}, undefined),
+        erlang:put({local, ?MODULE, 'N66159', basicArrayList}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, basicArrayList}, (array:get(Index, get({get({This, list}), objectArray})))),
-            (get({get({local, basicArrayList}), '$class'})):clear(get({local, basicArrayList}))
-        end, lists:seq(((get({get({This, list}), '$class'})):size(get({This, list})) - 1), 0, -1)).
+            erlang:put({local, ?MODULE, 'N66159', basicArrayList}, (array:get(Index, erlang:get({erlang:get({This, list}), objectArray})))),
+            (fun(Target_N66284) -> (erlang:get({Target_N66284, '$class'})):clear(Target_N66284) end)(erlang:get({local, ?MODULE, 'N66159', basicArrayList}))
+        end, lists:seq(((fun(Target_N66334) -> (erlang:get({Target_N66334, '$class'})):size(Target_N66334) end)(erlang:get({This, list})) - 1), 0, -1)).
 
 log(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "S: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({This, list}), '$class'})):size(get({This, list}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "S: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N66516) -> (erlang:get({Target_N66516, '$class'})):size(Target_N66516) end)(erlang:get({This, list}))),
         S_LABEL = " s: ",
-        put({local, basicArrayList}, undefined),
+        erlang:put({local, ?MODULE, 'N66415', basicArrayList}, undefined),
         lists:foreach(fun(Index) ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, S_LABEL),
-            put({local, basicArrayList}, (array:get(Index, get({get({This, list}), objectArray})))),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({local, basicArrayList}), '$class'})):size(get({local, basicArrayList})))
-        end, lists:seq(((get({get({This, list}), '$class'})):size(get({This, list})) - 1), 0, -1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, S_LABEL),
+            erlang:put({local, ?MODULE, 'N66415', basicArrayList}, (array:get(Index, erlang:get({erlang:get({This, list}), objectArray})))),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N66726) -> (erlang:get({Target_N66726, '$class'})):size(Target_N66726) end)(erlang:get({local, ?MODULE, 'N66415', basicArrayList})))
+        end, lists:seq(((fun(Target_N66778) -> (erlang:get({Target_N66778, '$class'})):size(Target_N66778) end)(erlang:get({This, list})) - 1), 0, -1)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

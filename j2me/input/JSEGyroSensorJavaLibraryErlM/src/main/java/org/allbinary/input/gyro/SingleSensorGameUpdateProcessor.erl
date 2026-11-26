@@ -23,14 +23,14 @@
     apply('SensorGameUpdateProcessor', Function, Arguments).
 
 init_fields(This) ->
-    put({This, accelerometerSensorUpdateProcessor}, 'AccelerometerSensorUpdateProcessor':new()),
-    put({This, gyroSensorUpdateProcessor}, 'GyroSensorUpdateProcessor':new()),
+    erlang:put({This, accelerometerSensorUpdateProcessor}, 'AccelerometerSensorUpdateProcessor':new()),
+    erlang:put({This, gyroSensorUpdateProcessor}, 'GyroSensorUpdateProcessor':new()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,7 +41,7 @@ new() ->
 
 % throws Exception
 process(This, AnyType) ->
-        (get({This, '$class'})):setNoSensors(This).
+        (erlang:get({This, '$class'})):setNoSensors(This).
 
 % throws Exception
 sendNotifications(This, AnyType) ->

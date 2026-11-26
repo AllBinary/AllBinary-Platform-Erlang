@@ -26,17 +26,17 @@ init_fields(This) ->
 new(InputAutomationModuleConfiguration) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationModuleConfiguration),
     This.
 
 '$init'(This, InputAutomationModuleConfiguration) ->
     init_fields(This),
-        (get({This, '$class'})):setInputAutomationModuleConfiguration(This, InputAutomationModuleConfiguration).
+        (erlang:get({This, '$class'})):setInputAutomationModuleConfiguration(This, InputAutomationModuleConfiguration).
 
 getInputAutomationModuleConfiguration(This) ->
-        get({This, inputAutomationModuleConfiguration}).
+        erlang:get({This, inputAutomationModuleConfiguration}).
 
 setInputAutomationModuleConfiguration(This, InputAutomationModuleConfiguration) ->
-        put({This, inputAutomationModuleConfiguration}, InputAutomationModuleConfiguration).
+        erlang:put({This, inputAutomationModuleConfiguration}, InputAutomationModuleConfiguration).
 

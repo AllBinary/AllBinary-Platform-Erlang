@@ -30,7 +30,7 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, keyvalueDrawString, undefined),
-    put({This, rtsLayerP}, get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
+    erlang:put({This, rtsLayerP}, erlang:get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'))),
     allbinary_java:init_field(This, textLine2Y, 0),
     ok.
 
@@ -38,34 +38,34 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     'SelectionHudPaintable':'$init'(This),
     init_fields(This),
-        put({This, keyvalueDrawString}, 'KeyValueDrawString':new("Owner: ", get({This, textX}))).
+        erlang:put({This, keyvalueDrawString}, 'KeyValueDrawString':new("Owner: ", erlang:get({This, textX}))).
 
 updateMeasurement(This, Graphics) ->
         'SelectionHudPaintable':updateMeasurement(This, Graphics),
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, textLine2Y}, ((get({This, y}) + (get({Font, '$class'})):getHeight(Font)))).
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, textLine2Y}, ((erlang:get({This, y}) + (erlang:get({Font, '$class'})):getHeight(Font)))).
 
 updateSelectionInfo(This) ->
-        RtsLayer = get({This, rtsLayerP}),
-        (get({This, '$class'})):setName(This, (get({RtsLayer, '$class'})):getName(RtsLayer)),
-        (get({This, '$class'})):setAnimationInterface(This, (get({RtsLayer, '$class'})):getVerticleBuildAnimationInterface(RtsLayer)),
-        (get({get({This, keyvalueDrawString}), '$class'})):update(get({This, keyvalueDrawString}), (fun(Target_N66340) -> (get({Target_N66340, '$class'})):getName(Target_N66340) end)((get({RtsLayer, '$class'})):getParentLayer(RtsLayer))).
+        RtsLayer = erlang:get({This, rtsLayerP}),
+        (erlang:get({This, '$class'})):setName(This, (erlang:get({RtsLayer, '$class'})):getName(RtsLayer)),
+        (erlang:get({This, '$class'})):setAnimationInterface(This, (erlang:get({RtsLayer, '$class'})):getVerticleBuildAnimationInterface(RtsLayer)),
+        (fun(Target_N66320) -> (erlang:get({Target_N66320, '$class'})):update(Target_N66320, (fun(Target_N66340) -> (erlang:get({Target_N66340, '$class'})):getName(Target_N66340) end)((erlang:get({RtsLayer, '$class'})):getParentLayer(RtsLayer))) end)(erlang:get({This, keyvalueDrawString})).
 
 setRtsLayer(This, RtsLayer) ->
-        put({This, rtsLayerP}, RtsLayer).
+        erlang:put({This, rtsLayerP}, RtsLayer).
 
 getRtsLayer(This) ->
-        get({This, rtsLayerP}).
+        erlang:get({This, rtsLayerP}).
 
 paint(This, Graphics) ->
         'SelectionHudPaintable':paint(This, Graphics),
-        (get({get({This, keyvalueDrawString}), '$class'})):paint(get({This, keyvalueDrawString}), Graphics, get({This, textLine2Y})),
-        (fun(Target_N66595) -> (get({Target_N66595, '$class'})):paintXY(Target_N66595, Graphics, get({This, imageX}), get({This, y})) end)((get({This, '$class'})):getAnimationInterface(This)).
+        (fun(Target_N66550) -> (erlang:get({Target_N66550, '$class'})):paint(Target_N66550, Graphics, erlang:get({This, textLine2Y})) end)(erlang:get({This, keyvalueDrawString})),
+        (fun(Target_N66595) -> (erlang:get({Target_N66595, '$class'})):paintXY(Target_N66595, Graphics, erlang:get({This, imageX}), erlang:get({This, y})) end)((erlang:get({This, '$class'})):getAnimationInterface(This)).
 

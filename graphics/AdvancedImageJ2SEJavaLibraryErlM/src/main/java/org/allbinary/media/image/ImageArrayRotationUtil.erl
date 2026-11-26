@@ -22,19 +22,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'ImageArrayRotationUtil':new()),
+    erlang:put({?MODULE, instance}, 'ImageArrayRotationUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'TOTAL_ANGLE'}, "totalAngle: "),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, 'TOTAL_ANGLE'}, "totalAngle: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -43,27 +43,27 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('ImageArrayRotationUtil', instance)).
+        erlang:get(allbinary_java:static_key('ImageArrayRotationUtil', instance)).
 
 % throws IOException
 process(This, ImageProcessorInput, Input, Visitor) when (is_list(Input) orelse Input =:= undefined) ->
-        put({local, totalAngle}, undefined),
-        case (Input =:= get({get({This, commonStrings}), 'UP'})) of
+        erlang:put({local, ?MODULE, 'N65938', totalAngle}, undefined),
+        case (Input =:= erlang:get({erlang:get({This, commonStrings}), 'UP'})) of
             true ->
-            put({local, totalAngle}, allbinary_java:to_string((-90)));
+            erlang:put({local, ?MODULE, 'N65938', totalAngle}, allbinary_java:to_string((-90)));
             false ->
-            case (Input =:= get({get({This, commonStrings}), 'DOWN'})) of
+            case (Input =:= erlang:get({erlang:get({This, commonStrings}), 'DOWN'})) of
             true ->
-            put({local, totalAngle}, allbinary_java:to_string(90));
+            erlang:put({local, ?MODULE, 'N65938', totalAngle}, allbinary_java:to_string(90));
             false ->
-            put({local, totalAngle}, allbinary_java:to_string(Input))
+            erlang:put({local, ?MODULE, 'N65938', totalAngle}, allbinary_java:to_string(Input))
         end
         end,
-        put({local, generatedBufferedImage}, undefined),
-        BufferedImageArray = (get({ImageProcessorInput, '$class'})):getBufferedImageArray(ImageProcessorInput),
+        erlang:put({local, ?MODULE, 'N65938', generatedBufferedImage}, undefined),
+        BufferedImageArray = (erlang:get({ImageProcessorInput, '$class'})):getBufferedImageArray(ImageProcessorInput),
         lists:foreach(fun(Index) ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get({This, 'TOTAL_ANGLE'}), get({local, totalAngle})]), This, get({get({This, commonStrings}), 'RUN'})),
-            put({local, generatedBufferedImage}, (fun(Target_N66372) -> (get({Target_N66372, '$class'})):getRotatedImage(Target_N66372, array:get(Index, BufferedImageArray), (get({get({local, totalAngle}), '$class'})):intValue(get({local, totalAngle}))) end)('ImageJ2SERotationUtil':getInstance())),
-            (get({Visitor, '$class'})):visit(Visitor, get({local, generatedBufferedImage}), Input, Index)
+            (fun(Target_N66288) -> (erlang:get({Target_N66288, '$class'})):putF(Target_N66288, allbinary_java:string_concat([erlang:get({This, 'TOTAL_ANGLE'}), erlang:get({local, ?MODULE, 'N65938', totalAngle})]), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+            erlang:put({local, ?MODULE, 'N65938', generatedBufferedImage}, (fun(Target_N66372) -> (erlang:get({Target_N66372, '$class'})):getRotatedImage(Target_N66372, array:get(Index, BufferedImageArray), (fun(Target_N66417) -> (erlang:get({Target_N66417, '$class'})):intValue(Target_N66417) end)(erlang:get({local, ?MODULE, 'N65938', totalAngle}))) end)('ImageJ2SERotationUtil':getInstance())),
+            (erlang:get({Visitor, '$class'})):visit(Visitor, erlang:get({local, ?MODULE, 'N65938', generatedBufferedImage}), Input, Index)
         end, lists:seq(0, array:size(BufferedImageArray) - 1)).
 

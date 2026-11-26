@@ -37,8 +37,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, className, undefined),
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, inputAutomationModuleInterface, undefined),
@@ -48,7 +48,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -59,92 +59,92 @@ new() ->
 new(AbeClientInformation, Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, Node),
     This.
 
 '$init'(This, AbeClientInformation, Node) ->
     init_fields(This),
-        (get({This, '$class'})):init(This, AbeClientInformation, Node).
+        (erlang:get({This, '$class'})):init(This, AbeClientInformation, Node).
 
 new(AbeClientInformation, Name, ClassName) when (is_list(Name) orelse Name =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AbeClientInformation, Name, ClassName),
     This.
 
 '$init'(This, AbeClientInformation, Name, ClassName) when (is_list(Name) orelse Name =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined) ->
     init_fields(This),
-        (get({This, '$class'})):setName(This, Name),
-        (get({This, '$class'})):setClassName(This, ClassName),
-        (get({This, '$class'})):init(This, AbeClientInformation).
+        (erlang:get({This, '$class'})):setName(This, Name),
+        (erlang:get({This, '$class'})):setClassName(This, ClassName),
+        (erlang:get({This, '$class'})):init(This, AbeClientInformation).
 
 new(InputAutomationModuleInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, InputAutomationModuleInterface),
     This.
 
 '$init'(This, InputAutomationModuleInterface) ->
     init_fields(This),
-        (get({This, '$class'})):setInputAutomationModuleInterface(This, InputAutomationModuleInterface),
-        (get({This, '$class'})):setClassName(This, atom_to_list(get({get({This, inputAutomationModuleInterface}), '$class'}))).
+        (erlang:get({This, '$class'})):setInputAutomationModuleInterface(This, InputAutomationModuleInterface),
+        (erlang:get({This, '$class'})):setClassName(This, atom_to_list(erlang:get({erlang:get({This, inputAutomationModuleInterface}), '$class'}))).
 
 % throws Exception
 init(This, AbeClientInformation, Node) ->
-        NodeList = (get({Node, '$class'})):getChildNodes(Node),
+        NodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
         case (NodeList =/= undefined) of
             true ->
-            ClassNameNode = 'DomSearchHelper':getNode(get(allbinary_java:static_key('DynamicObjectData', 'NAME')), NodeList),
+            ClassNameNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DynamicObjectData', 'NAME')), NodeList),
             case (ClassNameNode =/= undefined) of
                 true ->
-                (get({This, '$class'})):setClassName(This, 'DomNodeHelper':getTextNodeValue(ClassNameNode)),
-                (get({This, '$class'})):init(This, AbeClientInformation);
+                (erlang:get({This, '$class'})):setClassName(This, 'DomNodeHelper':getTextNodeValue(ClassNameNode)),
+                (erlang:get({This, '$class'})):init(This, AbeClientInformation);
                 false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Class Node Null", This, get({get({This, commonStrings}), 'INIT'}))
+                (fun(Target_N67093) -> (erlang:get({Target_N67093, '$class'})):putF(Target_N67093, "Class Node Null", This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil}))
             end;
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([get(allbinary_java:static_key('InputAutomationData', 'NAME')), " Node Has No Children"]), This, "Contructor")
+            (fun(Target_N66934) -> (erlang:get({Target_N66934, '$class'})):putF(Target_N66934, allbinary_java:string_concat([erlang:get(allbinary_java:static_key('InputAutomationData', 'NAME')), " Node Has No Children"]), This, "Contructor") end)(erlang:get({This, logUtil}))
         end.
 
 init(This, AbeClientInformation) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Name: ", (get({This, '$class'})):getName(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["ClassName: ", get({This, className})]), This, get({get({This, commonStrings}), 'INIT'})),
-            (get({This, '$class'})):setInputAutomationModuleInterface(This, (fun(Target_N67473) -> (get({Target_N67473, '$class'})):getInstance(Target_N67473, AbeClientInformation, (get({This, '$class'})):getClassName(This)) end)((fun(Target_N67480) -> (get({Target_N67480, '$class'})):getInstance(Target_N67480) end)('AbeFactory':getInstance())))
+            (fun(Target_N67328) -> (erlang:get({Target_N67328, '$class'})):putF(Target_N67328, allbinary_java:string_concat(["Name: ", (erlang:get({This, '$class'})):getName(This)]), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N67393) -> (erlang:get({Target_N67393, '$class'})):putF(Target_N67393, allbinary_java:string_concat(["ClassName: ", erlang:get({This, className})]), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
+            (erlang:get({This, '$class'})):setInputAutomationModuleInterface(This, (fun(Target_N67473) -> (erlang:get({Target_N67473, '$class'})):getInstance(Target_N67473, AbeClientInformation, (erlang:get({This, '$class'})):getClassName(This)) end)((fun(Target_N67480) -> (erlang:get({Target_N67480, '$class'})):getInstance(Target_N67480) end)('AbeFactory':getInstance())))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E),
+            (fun(Target_N67551) -> (erlang:get({Target_N67551, '$class'})):put(Target_N67551, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'}), E) end)(erlang:get({This, logUtil})),
             erlang:error({'RuntimeException'})
         end.
 
 % throws Exception
 toDomNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('InputAutomationModuleData', 'NAME'))),
-        ClassNameNode = 'ModDomHelper':createTextNode(Document, get(allbinary_java:static_key('DynamicObjectData', 'NAME')), (get({This, '$class'})):getClassName(This)),
-        (get({Node, '$class'})):appendChild(Node, ClassNameNode),
+        Node = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('InputAutomationModuleData', 'NAME'))),
+        ClassNameNode = 'ModDomHelper':createTextNode(Document, erlang:get(allbinary_java:static_key('DynamicObjectData', 'NAME')), (erlang:get({This, '$class'})):getClassName(This)),
+        (erlang:get({Node, '$class'})):appendChild(Node, ClassNameNode),
         Node.
 
 getName(This) ->
-        get({This, name}).
+        erlang:get({This, name}).
 
 setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Name: ", Name]), This, "setName"),
-        put({This, name}, Name).
+        (fun(Target_N68005) -> (erlang:get({Target_N68005, '$class'})):putF(Target_N68005, allbinary_java:string_concat(["Name: ", Name]), This, "setName") end)(erlang:get({This, logUtil})),
+        erlang:put({This, name}, Name).
 
 getClassName(This) ->
-        get({This, className}).
+        erlang:get({This, className}).
 
 setClassName(This, ClassName) when (is_list(ClassName) orelse ClassName =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["ClassName : ", ClassName]), This, "setClassName"),
-        put({This, className}, ClassName).
+        (fun(Target_N68173) -> (erlang:get({Target_N68173, '$class'})):putF(Target_N68173, allbinary_java:string_concat(["ClassName : ", ClassName]), This, "setClassName") end)(erlang:get({This, logUtil})),
+        erlang:put({This, className}, ClassName).
 
 getInputAutomationModuleInterface(This) ->
-        get({This, inputAutomationModuleInterface}).
+        erlang:get({This, inputAutomationModuleInterface}).
 
 setInputAutomationModuleInterface(This, InputAutomationModuleInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["InputAutomationModuleFactoryInterface : ", InputAutomationModuleInterface]), This, "setInputAutomationModuleInterface"),
-        put({This, inputAutomationModuleInterface}, InputAutomationModuleInterface),
-        (get({This, '$class'})):setName(This, (get({get({This, inputAutomationModuleInterface}), '$class'})):getName(get({This, inputAutomationModuleInterface}))).
+        (fun(Target_N68348) -> (erlang:get({Target_N68348, '$class'})):putF(Target_N68348, allbinary_java:string_concat(["InputAutomationModuleFactoryInterface : ", InputAutomationModuleInterface]), This, "setInputAutomationModuleInterface") end)(erlang:get({This, logUtil})),
+        erlang:put({This, inputAutomationModuleInterface}, InputAutomationModuleInterface),
+        (erlang:get({This, '$class'})):setName(This, (fun(Target_N68438) -> (erlang:get({Target_N68438, '$class'})):getName(Target_N68438) end)(erlang:get({This, inputAutomationModuleInterface}))).
 

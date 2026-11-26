@@ -18,7 +18,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, licenseInterface}, 'AbeNoLicense':getInstance()),
+    erlang:put({?MODULE, licenseInterface}, 'AbeNoLicense':getInstance()),
     ok.
 
 init_fields(This) ->
@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,12 +36,12 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LicenseInterfaceSingleton', licenseInterface)).
+        erlang:get(allbinary_java:static_key('LicenseInterfaceSingleton', licenseInterface)).
 
 init(LicenseInterface) ->
         case (LicenseInterface =/= undefined) of
             true ->
-            put(allbinary_java:static_key('LicenseInterfaceSingleton', licenseInterface), LicenseInterface);
+            erlang:put(allbinary_java:static_key('LicenseInterfaceSingleton', licenseInterface), LicenseInterface);
             false -> ok
         end.
 

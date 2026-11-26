@@ -12,19 +12,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'OpenGLLogUtil':new()),
+    erlang:put({?MODULE, instance}, 'OpenGLLogUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'MAX_TEXTURE'}, " Max Texture Size: "),
-    put({This, 'LOG_ERROR'}, "logError"),
-    put({This, 'IMAGE'}, " Image: "),
+    erlang:put({This, 'MAX_TEXTURE'}, " Max Texture Size: "),
+    erlang:put({This, 'LOG_ERROR'}, "logError"),
+    erlang:put({This, 'IMAGE'}, " Image: "),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -33,50 +33,50 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('OpenGLLogUtil', instance)).
+        erlang:get(allbinary_java:static_key('OpenGLLogUtil', instance)).
 
 logError(This, Gl) ->
-        Error = (get({Gl, '$class'})):glGetError(Gl),
-        case (Error =/= get(allbinary_java:static_key('GL10', 'GL_NO_ERROR'))) of
+        Error = (erlang:get({Gl, '$class'})):glGetError(Gl),
+        case (Error =/= erlang:get(allbinary_java:static_key('GL10', 'GL_NO_ERROR'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'OpenGLStrings':getInstance(), 'GL_ERROR_LABEL'})),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, Error),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'OpenGLStrings':getInstance(), 'GL_ERROR_LABEL'})),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Error),
             case (Error =:= 1281) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'MAX_TEXTURE'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'MAX_TEXTURE'})),
                 MaxTextureSize = array:new(1, {default, 0}),
-                (get({Gl, '$class'})):glGetIntegerv(Gl, get(allbinary_java:static_key('GL10', 'GL_MAX_TEXTURE_SIZE')), MaxTextureSize, 0),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(0, MaxTextureSize));
+                (erlang:get({Gl, '$class'})):glGetIntegerv(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_MAX_TEXTURE_SIZE')), MaxTextureSize, 0),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(0, MaxTextureSize));
                 false -> ok
             end,
             case (Error =:= 1280) of
                 true ->
-                'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, get({'OpenGLStrings':getInstance(), 'SET'}));
+                'PreLogUtil':put((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({'OpenGLStrings':getInstance(), 'SET'}));
                 false ->
-                'ForcedLogUtil':log((get({StringBuffer, '$class'})):toString(StringBuffer), This)
+                'ForcedLogUtil':log((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This)
             end;
             false -> ok
         end.
 
 logError(This, Gl, Image) ->
-        Error = (get({Gl, '$class'})):glGetError(Gl),
-        case (Error =/= get(allbinary_java:static_key('GL10', 'GL_NO_ERROR'))) of
+        Error = (erlang:get({Gl, '$class'})):glGetError(Gl),
+        case (Error =/= erlang:get(allbinary_java:static_key('GL10', 'GL_NO_ERROR'))) of
             true ->
             StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'OpenGLStrings':getInstance(), 'GL_ERROR_LABEL'})),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, Error),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'OpenGLStrings':getInstance(), 'GL_ERROR_LABEL'})),
+            (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Error),
             case (Error =:= 1281) of
                 true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'MAX_TEXTURE'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'MAX_TEXTURE'})),
                 MaxTextureSize = array:new(1, {default, 0}),
-                (get({Gl, '$class'})):glGetIntegerv(Gl, get(allbinary_java:static_key('GL10', 'GL_MAX_TEXTURE_SIZE')), MaxTextureSize, 0),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(0, MaxTextureSize));
+                (erlang:get({Gl, '$class'})):glGetIntegerv(Gl, erlang:get(allbinary_java:static_key('GL10', 'GL_MAX_TEXTURE_SIZE')), MaxTextureSize, 0),
+                (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(0, MaxTextureSize));
                 false -> ok
             end,
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IMAGE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({Image, '$class'})):toString(Image)),
-            'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'LOG_ERROR'}));
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'IMAGE'})),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({Image, '$class'})):toString(Image)),
+            'PreLogUtil':put((erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({This, 'LOG_ERROR'}));
             false -> ok
         end.
 

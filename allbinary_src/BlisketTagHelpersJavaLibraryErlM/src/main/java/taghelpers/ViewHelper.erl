@@ -33,44 +33,44 @@
 -allbinary_implements(['TransformInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
     allbinary_java:init_field(This, componentInterface, undefined),
-    put({This, 'NO_TYPE'}, 0),
+    erlang:put({This, 'NO_TYPE'}, 0),
     ok.
 
 
 new(HashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, HashMap, PageContext),
     This.
 
 '$init'(This, HashMap, PageContext) ->
     init_fields(This),
-        put({This, componentInterface}, (fun(Target_N66235) -> (get({Target_N66235, '$class'})):getInstance(Target_N66235, get({This, abeClientInformation}), HashMap, PageContext) end)('TransformFactory':getInstance())).
+        erlang:put({This, componentInterface}, (fun(Target_N66235) -> (erlang:get({Target_N66235, '$class'})):getInstance(Target_N66235, erlang:get({This, abeClientInformation}), HashMap, PageContext) end)('TransformFactory':getInstance())).
 
 getTypeId(This) ->
-        get({This, 'NO_TYPE'}).
+        erlang:get({This, 'NO_TYPE'}).
 
 % throws Exception
 view(This) ->
         try
         try
-            throw({'$return', (get({get({This, componentInterface}), '$class'})):view(get({This, componentInterface}))})
+            throw({'$return', (fun(Target_N66443) -> (erlang:get({Target_N66443, '$class'})):view(Target_N66443) end)(erlang:get({This, componentInterface}))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, error}, "Failed to View: "),
-            case (get({This, componentInterface}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N66424', error}, "Failed to View: "),
+            case (erlang:get({This, componentInterface}) =/= undefined) of
                 true ->
-                put({local, error}, allbinary_java:string_concat([get({local, error}), atom_to_list(get({get({This, componentInterface}), '$class'}))]));
+                erlang:put({local, ?MODULE, 'N66424', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66424', error}), atom_to_list(erlang:get({erlang:get({This, componentInterface}), '$class'}))]));
                 false ->
-                put({local, error}, allbinary_java:string_concat([get({local, error}), "Unknown"]))
+                erlang:put({local, ?MODULE, 'N66424', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66424', error}), "Unknown"]))
             end,
-            case (fun(Target_N66597) -> (get({Target_N66597, '$class'})):contains(Target_N66597, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66597) -> (erlang:get({Target_N66597, '$class'})):contains(Target_N66597, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N66656) -> (erlang:get({Target_N66656, '$class'})):put(Target_N66656, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -80,29 +80,29 @@ view(This) ->
 % throws Exception
 toXmlDoc(This) ->
         try
-            erlang:error({'Exception', allbinary_java:string_concat(["Hmm: ", (fun(Target_N66823) -> (get({Target_N66823, '$class'})):getDoc(Target_N66823) end)((get({get({This, componentInterface}), '$class'})):getTransformDocumentInterface(get({This, componentInterface})))])})
+            erlang:error({'Exception', allbinary_java:string_concat(["Hmm: ", (fun(Target_N66823) -> (erlang:get({Target_N66823, '$class'})):getDoc(Target_N66823) end)((fun(Target_N66830) -> (erlang:get({Target_N66830, '$class'})):getTransformDocumentInterface(Target_N66830) end)(erlang:get({This, componentInterface})))])})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, error}, "Failed to View: "),
-            case (get({This, componentInterface}) =/= undefined) of
+            erlang:put({local, ?MODULE, 'N66783', error}, "Failed to View: "),
+            case (erlang:get({This, componentInterface}) =/= undefined) of
                 true ->
-                put({local, error}, allbinary_java:string_concat([get({local, error}), atom_to_list(get({get({This, componentInterface}), '$class'}))]));
+                erlang:put({local, ?MODULE, 'N66783', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66783', error}), atom_to_list(erlang:get({erlang:get({This, componentInterface}), '$class'}))]));
                 false ->
-                put({local, error}, allbinary_java:string_concat([get({local, error}), "Unknown"]))
+                erlang:put({local, ?MODULE, 'N66783', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66783', error}), "Unknown"]))
             end,
-            case (fun(Target_N66988) -> (get({Target_N66988, '$class'})):contains(Target_N66988, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66988) -> (erlang:get({Target_N66988, '$class'})):contains(Target_N66988, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
+                (fun(Target_N67047) -> (erlang:get({Target_N67047, '$class'})):put(Target_N67047, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
         end.
 
 getViewObject(This) ->
-        get({This, componentInterface}).
+        erlang:get({This, componentInterface}).
 
 % throws Exception
 getTransformInfoInterface(This) ->
-        (get({get({This, componentInterface}), '$class'})):getTransformInfoInterface(get({This, componentInterface})).
+        (fun(Target_N67234) -> (erlang:get({Target_N67234, '$class'})):getTransformInfoInterface(Target_N67234) end)(erlang:get({This, componentInterface})).
 
 getTransformDocumentInterface(This) ->
         undefined.

@@ -30,8 +30,8 @@
 -allbinary_implements(['BundleActivator']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, inputRobotInterface, undefined),
     allbinary_java:init_field(This, serviceFactory, undefined),
     ok.
@@ -40,13 +40,13 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
-        (get({This, '$class'})):init(This).
+        (erlang:get({This, '$class'})):init(This).
 
 % throws Exception
 init(This) ->
@@ -54,15 +54,15 @@ init(This) ->
 
 % throws Exception
 registerAsService(This, BundleContext) ->
-        'OSGIActivatorUtil':registerAsService(BundleContext, (get({This, '$class'})):getServiceFactory(This), (get({'InputAutomationRobotServiceInterface', '$class'})):getName('InputAutomationRobotServiceInterface')).
+        'OSGIActivatorUtil':registerAsService(BundleContext, (erlang:get({This, '$class'})):getServiceFactory(This), (erlang:get({'InputAutomationRobotServiceInterface', '$class'})):getName('InputAutomationRobotServiceInterface')).
 
 % throws Exception
 getInputAutomationRobotChangeListener(This, Context) ->
         try
-        ServiceReference = (get({Context, '$class'})):getServiceReference(Context, (get({'InputAutomationRobotChangeListener', '$class'})):getName('InputAutomationRobotChangeListener')),
+        ServiceReference = (erlang:get({Context, '$class'})):getServiceReference(Context, (erlang:get({'InputAutomationRobotChangeListener', '$class'})):getName('InputAutomationRobotChangeListener')),
         case (ServiceReference =/= undefined) of
             true ->
-            InputAutomationRobotChangeListener = (get({Context, '$class'})):getService(Context, ServiceReference),
+            InputAutomationRobotChangeListener = (erlang:get({Context, '$class'})):getService(Context, ServiceReference),
             case (InputAutomationRobotChangeListener =:= undefined) of
                 true ->
                 erlang:error({'Exception', "No Service For ServiceReference"});
@@ -70,63 +70,63 @@ getInputAutomationRobotChangeListener(This, Context) ->
             end,
             throw({'$return', InputAutomationRobotChangeListener});
             false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["No ServiceReference: ", (get({'InputAutomationRobotChangeListener', '$class'})):getName('InputAutomationRobotChangeListener')]), This, "getInputAutomationRobotChangeListener"),
+            (fun(Target_N66365) -> (erlang:get({Target_N66365, '$class'})):putF(Target_N66365, allbinary_java:string_concat(["No ServiceReference: ", (erlang:get({'InputAutomationRobotChangeListener', '$class'})):getName('InputAutomationRobotChangeListener')]), This, "getInputAutomationRobotChangeListener") end)(erlang:get({This, logUtil})),
             throw({'$return', undefined})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 addRobots(This, Context) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "addRobots"),
-            InputAutomationRobotChangeListener = (get({This, '$class'})):getInputAutomationRobotChangeListener(This, Context),
+            (fun(Target_N66634) -> (erlang:get({Target_N66634, '$class'})):putF(Target_N66634, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "addRobots") end)(erlang:get({This, logUtil})),
+            InputAutomationRobotChangeListener = (erlang:get({This, '$class'})):getInputAutomationRobotChangeListener(This, Context),
             case (InputAutomationRobotChangeListener =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
-                    InputAutomationRobotChangeEvent = 'InputAutomationRobotUtil':getChangeEvent(array:get(Index, (get({This, '$class'})):getInputRobotInterface(This))),
-                    (get({InputAutomationRobotChangeListener, '$class'})):onAdd(InputAutomationRobotChangeListener, InputAutomationRobotChangeEvent)
-                end, lists:seq(0, array:size((get({This, '$class'})):getInputRobotInterface(This)) - 1));
+                    InputAutomationRobotChangeEvent = 'InputAutomationRobotUtil':getChangeEvent(array:get(Index, (erlang:get({This, '$class'})):getInputRobotInterface(This))),
+                    (erlang:get({InputAutomationRobotChangeListener, '$class'})):onAdd(InputAutomationRobotChangeListener, InputAutomationRobotChangeEvent)
+                end, lists:seq(0, array:size((erlang:get({This, '$class'})):getInputRobotInterface(This)) - 1));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "addModules")
+            (fun(Target_N66959) -> (erlang:get({Target_N66959, '$class'})):putF(Target_N66959, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "addModules") end)(erlang:get({This, logUtil}))
         end.
 
 removeRobots(This, Context) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "removeRobots"),
-            InputAutomationRobotChangeListener = (get({This, '$class'})):getInputAutomationRobotChangeListener(This, Context),
+            (fun(Target_N67086) -> (erlang:get({Target_N67086, '$class'})):putF(Target_N67086, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "removeRobots") end)(erlang:get({This, logUtil})),
+            InputAutomationRobotChangeListener = (erlang:get({This, '$class'})):getInputAutomationRobotChangeListener(This, Context),
             case (InputAutomationRobotChangeListener =/= undefined) of
                 true ->
                 lists:foreach(fun(Index) ->
-                    InputAutomationRobotChangeEvent = 'InputAutomationRobotUtil':getChangeEvent(array:get(Index, (get({This, '$class'})):getInputRobotInterface(This))),
-                    (get({InputAutomationRobotChangeListener, '$class'})):onRemove(InputAutomationRobotChangeListener, InputAutomationRobotChangeEvent)
-                end, lists:seq(0, array:size((get({This, '$class'})):getInputRobotInterface(This)) - 1));
+                    InputAutomationRobotChangeEvent = 'InputAutomationRobotUtil':getChangeEvent(array:get(Index, (erlang:get({This, '$class'})):getInputRobotInterface(This))),
+                    (erlang:get({InputAutomationRobotChangeListener, '$class'})):onRemove(InputAutomationRobotChangeListener, InputAutomationRobotChangeEvent)
+                end, lists:seq(0, array:size((erlang:get({This, '$class'})):getInputRobotInterface(This)) - 1));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "removeRobots")
+            (fun(Target_N67411) -> (erlang:get({Target_N67411, '$class'})):putF(Target_N67411, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "removeRobots") end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 start(This, Context) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'START'})),
-        (get({This, '$class'})):addRobots(This, Context),
-        (get({This, '$class'})):registerAsService(This, Context).
+        (fun(Target_N67530) -> (erlang:get({Target_N67530, '$class'})):putF(Target_N67530, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'START'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):addRobots(This, Context),
+        (erlang:get({This, '$class'})):registerAsService(This, Context).
 
 % throws Exception
 stop(This, Context) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Stop", This, get({get({This, commonStrings}), 'START'})),
-        (get({This, '$class'})):removeRobots(This, Context).
+        (fun(Target_N67709) -> (erlang:get({Target_N67709, '$class'})):putF(Target_N67709, "Stop", This, erlang:get({erlang:get({This, commonStrings}), 'START'})) end)(erlang:get({This, logUtil})),
+        (erlang:get({This, '$class'})):removeRobots(This, Context).
 
 getServiceFactory(This) ->
-        get({This, serviceFactory}).
+        erlang:get({This, serviceFactory}).
 
 setServiceFactory(This, ServiceObject) ->
-        put({This, serviceFactory}, ServiceObject).
+        erlang:put({This, serviceFactory}, ServiceObject).
 
 getInputRobotInterface(This) ->
-        get({This, inputRobotInterface}).
+        erlang:get({This, inputRobotInterface}).
 
 setInputRobotInterface(This, InputRobotInterface) when (is_tuple(InputRobotInterface) orelse InputRobotInterface =:= undefined) ->
-        put({This, inputRobotInterface}, InputRobotInterface).
+        erlang:put({This, inputRobotInterface}, InputRobotInterface).
 

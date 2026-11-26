@@ -28,19 +28,19 @@ init_fields(This) ->
 new(Files, BufferedImageArray) when (is_tuple(Files) orelse Files =:= undefined), (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Files, BufferedImageArray),
     This.
 
 '$init'(This, Files, BufferedImageArray) when (is_tuple(Files) orelse Files =:= undefined), (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined) ->
         ok,
         init_fields(This),
-        put({This, bufferedImageArray}, BufferedImageArray),
-        put({This, files}, Files).
+        erlang:put({This, bufferedImageArray}, BufferedImageArray),
+        erlang:put({This, files}, Files).
 
 getBufferedImageArray(This) ->
-        get({This, bufferedImageArray}).
+        erlang:get({This, bufferedImageArray}).
 
 getFiles(This) ->
-        get({This, files}).
+        erlang:get({This, files}).
 

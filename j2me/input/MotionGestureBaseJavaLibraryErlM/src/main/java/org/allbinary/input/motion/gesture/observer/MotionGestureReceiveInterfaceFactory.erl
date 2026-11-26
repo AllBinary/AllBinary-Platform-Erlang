@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,7 +36,7 @@ new() ->
 getInstance() ->
         try
         Configuration = 'MotionGestureConfigurationFactory':getInstance(),
-        case (not (get({Configuration, '$class'})):isExecutingActionsAllowed(Configuration)) of
+        case (not (erlang:get({Configuration, '$class'})):isExecutingActionsAllowed(Configuration)) of
             true ->
             throw({'$return', 'NullCompleteMotionGestureReceiver':new()});
             false ->

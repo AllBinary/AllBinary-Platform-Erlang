@@ -25,35 +25,35 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    put({This, basicTerrainInfo}, get(allbinary_java:static_key('BasicTerrainInfo', 'NULL_BASIC_TERRAIN_INFO'))),
+    erlang:put({This, basicTerrainInfo}, erlang:get(allbinary_java:static_key('BasicTerrainInfo', 'NULL_BASIC_TERRAIN_INFO'))),
     ok.
 
 
 new(BasicTerrainInfo) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, BasicTerrainInfo),
     This.
 
 '$init'(This, BasicTerrainInfo) ->
         'AllBinaryEventObject':'$init'(This, BasicTerrainInfo),
         init_fields(This),
-        (get({This, '$class'})):setBasicTerrainInfo(This, get({This, basicTerrainInfo})).
+        (erlang:get({This, '$class'})):setBasicTerrainInfo(This, erlang:get({This, basicTerrainInfo})).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "TerrainEvent: \n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "LayerInterface: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, basicTerrainInfo}), '$class'})):toString(get({This, basicTerrainInfo}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "TerrainEvent: \n"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "LayerInterface: "),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65952) -> (erlang:get({Target_N65952, '$class'})):toString(Target_N65952) end)(erlang:get({This, basicTerrainInfo}))),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 
 getBasicTerrainInfo(This) ->
-        get({This, basicTerrainInfo}).
+        erlang:get({This, basicTerrainInfo}).
 
 setBasicTerrainInfo(This, BasicTerrainInfo) ->
-        put({This, basicTerrainInfo}, BasicTerrainInfo).
+        erlang:put({This, basicTerrainInfo}, BasicTerrainInfo).
 
 setBasicTerrainInfoForCircularStaticPool(This, BasicTerrainInfo) ->
-        put({This, basicTerrainInfo}, BasicTerrainInfo).
+        erlang:put({This, basicTerrainInfo}, BasicTerrainInfo).
 

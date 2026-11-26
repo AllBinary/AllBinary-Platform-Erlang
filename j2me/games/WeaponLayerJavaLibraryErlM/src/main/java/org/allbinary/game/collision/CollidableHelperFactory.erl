@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,11 +36,11 @@ new() ->
 
 getInstance() ->
         try
-        case (fun(Target_N65693) -> (get({Target_N65693, '$class'})):isFeature(Target_N65693, get({'GameFeatureFactory':getInstance(), 'COLLISIONS_WITH_SOURCE'})) end)('Features':getInstance()) of
+        case (fun(Target_N65693) -> (erlang:get({Target_N65693, '$class'})):isFeature(Target_N65693, erlang:get({'GameFeatureFactory':getInstance(), 'COLLISIONS_WITH_SOURCE'})) end)('Features':getInstance()) of
             true ->
-            throw({'$return', 'CollisionHelper':new(get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER')))});
+            throw({'$return', 'CollisionHelper':new(erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER')))});
             false ->
-            throw({'$return', 'SourceCollisionHelper':new(get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER')))})
+            throw({'$return', 'SourceCollisionHelper':new(erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER')))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

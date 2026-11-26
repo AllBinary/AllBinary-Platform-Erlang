@@ -26,60 +26,60 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, frameBytes}, (fun(Target_N65817) -> (get({Target_N65817, '$class'})):getBytes(Target_N65817) end)(allbinary_java:to_string("Frame: "))),
-    put({?MODULE, info}, (fun(Target_N65879) -> (get({Target_N65879, '$class'})):getBytes(Target_N65879) end)(allbinary_java:to_string("Info: \n"))),
-    put({?MODULE, actions}, (fun(Target_N65941) -> (get({Target_N65941, '$class'})):getBytes(Target_N65941) end)(allbinary_java:to_string("Actions: \n"))),
+    erlang:put({?MODULE, frameBytes}, (fun(Target_N65817) -> (erlang:get({Target_N65817, '$class'})):getBytes(Target_N65817) end)(allbinary_java:to_string("Frame: "))),
+    erlang:put({?MODULE, info}, (fun(Target_N65879) -> (erlang:get({Target_N65879, '$class'})):getBytes(Target_N65879) end)(allbinary_java:to_string("Info: \n"))),
+    erlang:put({?MODULE, actions}, (fun(Target_N65941) -> (erlang:get({Target_N65941, '$class'})):getBytes(Target_N65941) end)(allbinary_java:to_string("Actions: \n"))),
     ok.
 
 init_fields(This) ->
     allbinary_java:init_field(This, frame, undefined),
-    put({This, infoStringBuffer}, 'StringMaker':new()),
-    put({This, actionsStringBuffer}, 'StringMaker':new()),
+    erlang:put({This, infoStringBuffer}, 'StringMaker':new()),
+    erlang:put({This, actionsStringBuffer}, 'StringMaker':new()),
     ok.
 
 
 new(Frame) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Frame),
     This.
 
 '$init'(This, Frame) ->
     init_fields(This),
-        put({This, frame}, Frame).
+        erlang:put({This, frame}, Frame).
 
 addInfo(This, InfoString) when (is_list(InfoString) orelse InfoString =:= undefined) ->
-        (get({get({This, infoStringBuffer}), '$class'})):append(get({This, infoStringBuffer}), InfoString).
+        (fun(Target_N66194) -> (erlang:get({Target_N66194, '$class'})):append(Target_N66194, InfoString) end)(erlang:get({This, infoStringBuffer})).
 
 addActions(This, VectorOfStrings) ->
-        Size = (get({VectorOfStrings, '$class'})):size(VectorOfStrings),
+        Size = (erlang:get({VectorOfStrings, '$class'})):size(VectorOfStrings),
         lists:foreach(fun(Index) ->
-            (get({This, '$class'})):addAction(This, (get({VectorOfStrings, '$class'})):get(VectorOfStrings, Index))
+            (erlang:get({This, '$class'})):addAction(This, (erlang:get({VectorOfStrings, '$class'})):get(VectorOfStrings, Index))
         end, lists:seq(0, Size - 1)).
 
 addAction(This, Action) when (is_list(Action) orelse Action =:= undefined) ->
-        (get({get({This, actionsStringBuffer}), '$class'})):append(get({This, actionsStringBuffer}), Action),
-        (get({get({This, actionsStringBuffer}), '$class'})):append(get({This, actionsStringBuffer}), get({'CommonSeps':getInstance(), 'NEW_LINE'})).
+        (fun(Target_N66495) -> (erlang:get({Target_N66495, '$class'})):append(Target_N66495, Action) end)(erlang:get({This, actionsStringBuffer})),
+        (fun(Target_N66529) -> (erlang:get({Target_N66529, '$class'})):append(Target_N66529, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})) end)(erlang:get({This, actionsStringBuffer})).
 
 % throws Exception
 write(This) ->
         FilePathStringBuffer = 'StringMaker':new(),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get(allbinary_java:static_key('ImageOutputData', 'SAVE_PATH'))),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((get({get({This, frame}), '$class'})):toString(get({This, frame})))),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, ".txt"),
-        FilePath = (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
+        (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, erlang:get(allbinary_java:static_key('ImageOutputData', 'SAVE_PATH'))),
+        (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((fun(Target_N66736) -> (erlang:get({Target_N66736, '$class'})):toString(Target_N66736) end)(erlang:get({This, frame})))),
+        (erlang:get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, ".txt"),
+        FilePath = (erlang:get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
         FileOutputStream = 'FileOutputStream':new('JavaFile':new(FilePath)),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, get(allbinary_java:static_key('FrameLog', frameBytes))),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N66954) -> (get({Target_N66954, '$class'})):getBytes(Target_N66954) end)((fun(Target_N66961) -> (get({Target_N66961, '$class'})):toString(Target_N66961) end)((get({This, '$class'})):getFrame(This)))),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, $\n),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, get(allbinary_java:static_key('FrameLog', info))),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N67067) -> (get({Target_N67067, '$class'})):getBytes(Target_N67067) end)((get({get({This, infoStringBuffer}), '$class'})):toString(get({This, infoStringBuffer})))),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, $\n),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, get(allbinary_java:static_key('FrameLog', actions))),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N67183) -> (get({Target_N67183, '$class'})):getBytes(Target_N67183) end)((get({get({This, actionsStringBuffer}), '$class'})):toString(get({This, actionsStringBuffer})))),
-        (get({FileOutputStream, '$class'})):close(FileOutputStream).
+        (erlang:get({FileOutputStream, '$class'})):write(FileOutputStream, erlang:get(allbinary_java:static_key('FrameLog', frameBytes))),
+        (erlang:get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N66954) -> (erlang:get({Target_N66954, '$class'})):getBytes(Target_N66954) end)((fun(Target_N66961) -> (erlang:get({Target_N66961, '$class'})):toString(Target_N66961) end)((erlang:get({This, '$class'})):getFrame(This)))),
+        (erlang:get({FileOutputStream, '$class'})):write(FileOutputStream, $\n),
+        (erlang:get({FileOutputStream, '$class'})):write(FileOutputStream, erlang:get(allbinary_java:static_key('FrameLog', info))),
+        (erlang:get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N67067) -> (erlang:get({Target_N67067, '$class'})):getBytes(Target_N67067) end)((fun(Target_N67074) -> (erlang:get({Target_N67074, '$class'})):toString(Target_N67074) end)(erlang:get({This, infoStringBuffer})))),
+        (erlang:get({FileOutputStream, '$class'})):write(FileOutputStream, $\n),
+        (erlang:get({FileOutputStream, '$class'})):write(FileOutputStream, erlang:get(allbinary_java:static_key('FrameLog', actions))),
+        (erlang:get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N67183) -> (erlang:get({Target_N67183, '$class'})):getBytes(Target_N67183) end)((fun(Target_N67190) -> (erlang:get({Target_N67190, '$class'})):toString(Target_N67190) end)(erlang:get({This, actionsStringBuffer})))),
+        (erlang:get({FileOutputStream, '$class'})):close(FileOutputStream).
 
 getFrame(This) ->
-        get({This, frame}).
+        erlang:get({This, frame}).
 

@@ -23,20 +23,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GroupFactory':new()),
+    erlang:put({?MODULE, instance}, 'GroupFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'NULL_GROUP_ARRAY'}, array:new(0, {default, undefined})),
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, index}, 0),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'NULL_GROUP_ARRAY'}, array:new(0, {default, undefined})),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, index}, 0),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -45,37 +45,37 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GroupFactory', instance)).
+        erlang:get(allbinary_java:static_key('GroupFactory', instance)).
 
 getNextGroup(This) ->
-        Group = array:get(get({This, index}), get({get({This, list}), objectArray})),
-        put({This, index}, get({This, index}) + 1),
+        Group = array:get(erlang:get({This, index}), erlang:get({erlang:get({This, list}), objectArray})),
+        erlang:put({This, index}, erlang:get({This, index}) + 1),
         Group.
 
 getNextGroupByName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        Group = (get({This, '$class'})):getNextGroup(This),
-        (get({Group, '$class'})):setName(Group, Name),
+        Group = (erlang:get({This, '$class'})):getNextGroup(This),
+        (erlang:get({Group, '$class'})):setName(Group, Name),
         Group.
 
 init(This, Groups, NameArray) when is_integer(Groups), (is_tuple(NameArray) orelse NameArray =:= undefined) ->
         StringMaker = 'StringMaker':new(),
         StringUtil = 'StringUtil':getInstance(),
         TEAM = "Team ",
-        (get({get({This, list}), '$class'})):clear(get({This, list})),
-        put({This, index}, 0),
-        put({local, size}, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        put({local, name}, undefined),
-        (fun Loop() -> case (get({local, size}) < Groups) of true ->
-            put({local, name}, get({StringUtil, 'EMPTY_STRING'})),
-            case (get({local, size}) < array:size(NameArray)) of
+        (fun(Target_N66471) -> (erlang:get({Target_N66471, '$class'})):clear(Target_N66471) end)(erlang:get({This, list})),
+        erlang:put({This, index}, 0),
+        erlang:put({local, ?MODULE, 'N66326', size}, (fun(Target_N66526) -> (erlang:get({Target_N66526, '$class'})):size(Target_N66526) end)(erlang:get({This, list}))),
+        erlang:put({local, ?MODULE, 'N66326', name}, undefined),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66326', size}) < Groups) of true ->
+            erlang:put({local, ?MODULE, 'N66326', name}, erlang:get({StringUtil, 'EMPTY_STRING'})),
+            case (erlang:get({local, ?MODULE, 'N66326', size}) < array:size(NameArray)) of
                 true ->
-                put({local, name}, array:get(get({local, size}), NameArray));
+                erlang:put({local, ?MODULE, 'N66326', name}, array:get(erlang:get({local, ?MODULE, 'N66326', size}), NameArray));
                 false ->
-                (get({StringMaker, '$class'})):delete(StringMaker, 0, (get({StringMaker, '$class'})):length(StringMaker)),
-                put({local, name}, (fun(Target_N66720) -> (get({Target_N66720, '$class'})):toString(Target_N66720) end)((fun(Target_N66727) -> (get({Target_N66727, '$class'})):appendint(Target_N66727, get({local, size})) end)((get({StringMaker, '$class'})):append(StringMaker, TEAM))))
+                (erlang:get({StringMaker, '$class'})):delete(StringMaker, 0, (erlang:get({StringMaker, '$class'})):length(StringMaker)),
+                erlang:put({local, ?MODULE, 'N66326', name}, (fun(Target_N66720) -> (erlang:get({Target_N66720, '$class'})):toString(Target_N66720) end)((fun(Target_N66727) -> (erlang:get({Target_N66727, '$class'})):appendint(Target_N66727, erlang:get({local, ?MODULE, 'N66326', size})) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, TEAM))))
             end,
-            (get({get({This, list}), '$class'})):add(get({This, list}), 'JGroup':new(get({local, name}), ((get({local, size}) + 3)))),
-            put({local, size}, get({local, size}) + 1),
+            (fun(Target_N66826) -> (erlang:get({Target_N66826, '$class'})):add(Target_N66826, 'JGroup':new(erlang:get({local, ?MODULE, 'N66326', name}), ((erlang:get({local, ?MODULE, 'N66326', size}) + 3)))) end)(erlang:get({This, list})),
+            erlang:put({local, ?MODULE, 'N66326', size}, erlang:get({local, ?MODULE, 'N66326', size}) + 1),
             Loop();
         false -> ok end end)().
 

@@ -18,22 +18,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BooleanFactory':new()),
+    erlang:put({?MODULE, instance}, 'BooleanFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'TRUE'}, true),
-    put({This, 'FALSE'}, false),
-    put({This, 'TRUE_STRING'}, (get({get({This, 'TRUE'}), '$class'})):toString(get({This, 'TRUE'}))),
-    put({This, 'FALSE_STRING'}, (get({get({This, 'FALSE'}), '$class'})):toString(get({This, 'FALSE'}))),
-    put({This, 'YES'}, "yes"),
-    put({This, 'NO'}, "no"),
+    erlang:put({This, 'TRUE'}, true),
+    erlang:put({This, 'FALSE'}, false),
+    erlang:put({This, 'TRUE_STRING'}, (fun(Target_N65826) -> (erlang:get({Target_N65826, '$class'})):toString(Target_N65826) end)(erlang:get({This, 'TRUE'}))),
+    erlang:put({This, 'FALSE_STRING'}, (fun(Target_N65879) -> (erlang:get({Target_N65879, '$class'})):toString(Target_N65879) end)(erlang:get({This, 'FALSE'}))),
+    erlang:put({This, 'YES'}, "yes"),
+    erlang:put({This, 'NO'}, "no"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,15 +42,15 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BooleanFactory', instance)).
+        erlang:get(allbinary_java:static_key('BooleanFactory', instance)).
 
 toStringb(This, Bool) when is_boolean(Bool) ->
         try
         case Bool of
             true ->
-            throw({'$return', get({This, 'TRUE_STRING'})});
+            throw({'$return', erlang:get({This, 'TRUE_STRING'})});
             false ->
-            throw({'$return', get({This, 'FALSE_STRING'})})
+            throw({'$return', erlang:get({This, 'FALSE_STRING'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

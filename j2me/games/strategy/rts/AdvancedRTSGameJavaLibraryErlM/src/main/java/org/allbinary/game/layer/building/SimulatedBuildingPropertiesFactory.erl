@@ -29,7 +29,7 @@
     apply('BuildingPropertiesFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instanceC}, 'SimulatedBuildingPropertiesFactory':new()),
+    erlang:put({?MODULE, instanceC}, 'SimulatedBuildingPropertiesFactory':new()),
     ok.
 
 init_fields(This) ->
@@ -38,7 +38,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,14 +48,14 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SimulatedBuildingPropertiesFactory', instanceC)).
+        erlang:get(allbinary_java:static_key('SimulatedBuildingPropertiesFactory', instanceC)).
 
 getEfficiencyPerLevel(This, BuildingLayer) ->
         0.
 
 getDamageFloaters(This, BuildingLayer) ->
         DamageFloaters = 'DamageFloaters':getInstance(),
-        put({This, damageFloatersPaintableInterface}, DamageFloaters),
+        erlang:put({This, damageFloatersPaintableInterface}, DamageFloaters),
         DamageFloaters.
 
 % throws Exception
@@ -63,7 +63,7 @@ getHealthBar(This, BuildingLayer) ->
         'NullPaintable':getInstance().
 
 getHashtable(This) ->
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
+        erlang:get({'StdUtil':getInstance(), 'NULL_TABLE'}).
 
 getTrackingEvent(This, BuildingLayer) ->
         'TrackingEvent':new('TrackingEventHandler':getInstance()).

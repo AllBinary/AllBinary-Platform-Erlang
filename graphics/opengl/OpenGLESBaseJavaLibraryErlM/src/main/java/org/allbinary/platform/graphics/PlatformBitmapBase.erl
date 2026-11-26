@@ -22,18 +22,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'NULL_PLATFORM_BITMAP_BASE'}, 'PlatformBitmapBase':new()),
+    erlang:put({?MODULE, 'NULL_PLATFORM_BITMAP_BASE'}, 'PlatformBitmapBase':new()),
     ok.
 
 init_fields(This) ->
-    put({This, alpha}, 255),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
+    erlang:put({This, alpha}, 255),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'NULL_COLOR'})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -48,5 +48,5 @@ getHeight(This) ->
         0.
 
 getImage(This) ->
-        get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')).
+        erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')).
 

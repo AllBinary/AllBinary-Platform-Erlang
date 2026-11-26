@@ -20,7 +20,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'LOG_SUCCESS'}, "org.allbinary: "),
+    erlang:put({?MODULE, 'LOG_SUCCESS'}, "org.allbinary: "),
     ok.
 
 init_fields(This) ->
@@ -30,7 +30,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,21 +39,21 @@ new() ->
         ok.
 
 put(SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        'PreLogUtil':putOE(SpecialMessage, AnyType, FunctionName, get({'NullUtil':getInstance(), 'NULL_OBJECT'})).
+        'PreLogUtil':putOE(SpecialMessage, AnyType, FunctionName, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})).
 
 putOE(SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        put({local, className}, get({'CommonStrings':getInstance(), 'EMPTY'})),
-        case (atom_to_list(get({AnyType, '$class'})) =/= undefined) of
+        erlang:put({local, ?MODULE, 'N65885', className}, erlang:get({'CommonStrings':getInstance(), 'EMPTY'})),
+        case (atom_to_list(erlang:get({AnyType, '$class'})) =/= undefined) of
             true ->
-            put({local, className}, allbinary_java:to_string(atom_to_list(get({AnyType, '$class'}))));
+            erlang:put({local, ?MODULE, 'N65885', className}, allbinary_java:to_string(atom_to_list(erlang:get({AnyType, '$class'}))));
             false -> ok
         end,
-        Message = (fun(Target_N66054) -> (get({Target_N66054, '$class'})):get(Target_N66054, get({local, className}), FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
-        io:format("~ts", [allbinary_java:to_string(get(allbinary_java:static_key('PreLogUtil', 'LOG_SUCCESS')))]),
+        Message = (fun(Target_N66054) -> (erlang:get({Target_N66054, '$class'})):get(Target_N66054, erlang:get({local, ?MODULE, 'N65885', className}), FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
+        io:format("~ts", [allbinary_java:to_string(erlang:get(allbinary_java:static_key('PreLogUtil', 'LOG_SUCCESS')))]),
         io:format("~ts~n", [allbinary_java:to_string(Message)]).
 
 putSE(SpecialMessage, ClassName, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        Message = (fun(Target_N66350) -> (get({Target_N66350, '$class'})):get(Target_N66350, ClassName, FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
-        io:format("~ts", [allbinary_java:to_string(get(allbinary_java:static_key('PreLogUtil', 'LOG_SUCCESS')))]),
+        Message = (fun(Target_N66350) -> (erlang:get({Target_N66350, '$class'})):get(Target_N66350, ClassName, FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
+        io:format("~ts", [allbinary_java:to_string(erlang:get(allbinary_java:static_key('PreLogUtil', 'LOG_SUCCESS')))]),
         io:format("~ts~n", [allbinary_java:to_string(Message)]).
 

@@ -24,22 +24,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HardwareFactory':new()),
+    erlang:put({?MODULE, instance}, 'HardwareFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tsUtil}, 'TsUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, tsUtil}, 'TsUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HardwareFactory', instance)).
+        erlang:get(allbinary_java:static_key('HardwareFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,20 +52,20 @@ getInstance(This, Os) ->
         try
         try
             OperatingSystems = 'OperatingSystems':getInstance(),
-            case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), (get({Os, '$class'})):getName(Os), get({OperatingSystems, 'ANDROID'})) =:= 0) of
+            case ((fun(Target_N66073) -> (erlang:get({Target_N66073, '$class'})):compareTo(Target_N66073, (erlang:get({Os, '$class'})):getName(Os), erlang:get({OperatingSystems, 'ANDROID'})) end)(erlang:get({This, tsUtil})) =:= 0) of
                 true ->
                 throw({'$return', 'AndroidHardware':new()});
                 false ->
-                case ((get({get({This, tsUtil}), '$class'})):compareTo(get({This, tsUtil}), (get({Os, '$class'})):getName(Os), get({OperatingSystems, 'HARMONY'})) =:= 0) of
+                case ((fun(Target_N66139) -> (erlang:get({Target_N66139, '$class'})):compareTo(Target_N66139, (erlang:get({Os, '$class'})):getName(Os), erlang:get({OperatingSystems, 'HARMONY'})) end)(erlang:get({This, tsUtil})) =:= 0) of
                 true ->
                 throw({'$return', 'AndroidHardware':new()});
                 false -> ok
             end
             end,
-            erlang:error({'Exception', allbinary_java:string_concat(["No Hardware Imp for: ", (get({Os, '$class'})):getName(Os)])})
+            erlang:error({'Exception', allbinary_java:string_concat(["No Hardware Imp for: ", (erlang:get({Os, '$class'})):getName(Os)])})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Ignoring Exception Returning NoHardware", This, get({CommonStrings, 'GET_INSTANCE'}), E),
+            (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):put(Target_N66355, "Ignoring Exception Returning NoHardware", This, erlang:get({CommonStrings, 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil})),
             throw({'$return', 'NoHardware':new()})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

@@ -27,7 +27,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,10 +42,10 @@ down(This) ->
         ok.
 
 left(This) ->
-        put({This, testValue}, get({This, testValue}) + 1).
+        erlang:put({This, testValue}, erlang:get({This, testValue}) + 1).
 
 right(This) ->
-        put({This, testValue}, get({This, testValue}) - 1).
+        erlang:put({This, testValue}, erlang:get({This, testValue}) - 1).
 
 strafeLeft(This) ->
         ok.

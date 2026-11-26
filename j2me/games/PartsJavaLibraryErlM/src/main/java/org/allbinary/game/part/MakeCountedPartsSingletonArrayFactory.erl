@@ -26,18 +26,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'MakeCountedPartsSingletonArrayFactory':new()),
+    erlang:put({?MODULE, instance}, 'MakeCountedPartsSingletonArrayFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, list}, (fun(Target_N65987) -> (get({Target_N65987, '$class'})):getImmutableInstance(Target_N65987) end)('BasicArrayListUtil':getInstance())),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, list}, (fun(Target_N65987) -> (erlang:get({Target_N65987, '$class'})):getImmutableInstance(Target_N65987) end)('BasicArrayListUtil':getInstance())),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -46,32 +46,32 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('MakeCountedPartsSingletonArrayFactory', instance)).
+        erlang:get(allbinary_java:static_key('MakeCountedPartsSingletonArrayFactory', instance)).
 
 % throws Exception
 getUpdated(This, PartInterfaceArray) when (is_tuple(PartInterfaceArray) orelse PartInterfaceArray =:= undefined) ->
-        put({This, list}, 'BasicArrayListD':new()),
+        erlang:put({This, list}, 'BasicArrayListD':new()),
         lists:foreach(fun(Index) ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), array:get(Index, PartInterfaceArray))
+            (fun(Target_N66077) -> (erlang:get({Target_N66077, '$class'})):add(Target_N66077, array:get(Index, PartInterfaceArray)) end)(erlang:get({This, list}))
         end, lists:seq(0, array:size(PartInterfaceArray) - 1)),
-        CountedBasicArrayList = (fun(Target_N66212) -> (get({Target_N66212, '$class'})):getList(Target_N66212) end)('CountedPickedUpLayerInterfaceFactoryPool':getInstance()),
-        put({local, layerInterfaceFactoryInterface}, undefined),
-        Size = (get({CountedBasicArrayList, '$class'})):size(CountedBasicArrayList),
+        CountedBasicArrayList = (fun(Target_N66212) -> (erlang:get({Target_N66212, '$class'})):getList(Target_N66212) end)('CountedPickedUpLayerInterfaceFactoryPool':getInstance()),
+        erlang:put({local, ?MODULE, 'N66026', layerInterfaceFactoryInterface}, undefined),
+        Size = (erlang:get({CountedBasicArrayList, '$class'})):size(CountedBasicArrayList),
         lists:foreach(fun(Index) ->
-            put({local, layerInterfaceFactoryInterface}, array:get(Index, get({CountedBasicArrayList, objectArray}))),
-            (get({get({This, list}), '$class'})):add(get({This, list}), 'CountedLayerInterfaceFactoryPart':new(0, get({local, layerInterfaceFactoryInterface})))
+            erlang:put({local, ?MODULE, 'N66026', layerInterfaceFactoryInterface}, array:get(Index, erlang:get({CountedBasicArrayList, objectArray}))),
+            (fun(Target_N66386) -> (erlang:get({Target_N66386, '$class'})):add(Target_N66386, 'CountedLayerInterfaceFactoryPart':new(0, erlang:get({local, ?MODULE, 'N66026', layerInterfaceFactoryInterface}))) end)(erlang:get({This, list}))
         end, lists:seq(0, Size - 1)),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Total Parts: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Counted: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({CountedBasicArrayList, '$class'})):size(CountedBasicArrayList)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Total Parts: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N66595) -> (erlang:get({Target_N66595, '$class'})):size(Target_N66595) end)(erlang:get({This, list}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Counted: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({CountedBasicArrayList, '$class'})):size(CountedBasicArrayList)),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({CommonStrings, 'GET_INSTANCE'})),
-        NewPartInterfaceArray = array:new((get({get({This, list}), '$class'})):size(get({This, list})), {default, undefined}),
-        NewSize = array:size(NewPartInterfaceArray),
+        (fun(Target_N66736) -> (erlang:get({Target_N66736, '$class'})):putF(Target_N66736, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil})),
+        erlang:put({local, ?MODULE, 'N66026', newPartInterfaceArray}, array:new((fun(Target_N66828) -> (erlang:get({Target_N66828, '$class'})):size(Target_N66828) end)(erlang:get({This, list})), {default, undefined})),
+        NewSize = array:size(erlang:get({local, ?MODULE, 'N66026', newPartInterfaceArray})),
         lists:foreach(fun(Index) ->
-            array:set(Index, (get({get({This, list}), '$class'})):get(get({This, list}), Index), NewPartInterfaceArray)
+            erlang:put({local, ?MODULE, 'N66026', newPartInterfaceArray}, array:set(Index, (fun(Target_N66959) -> (erlang:get({Target_N66959, '$class'})):get(Target_N66959, Index) end)(erlang:get({This, list})), erlang:get({local, ?MODULE, 'N66026', newPartInterfaceArray})))
         end, lists:seq(0, NewSize - 1)),
-        NewPartInterfaceArray.
+        erlang:get({local, ?MODULE, 'N66026', newPartInterfaceArray}).
 

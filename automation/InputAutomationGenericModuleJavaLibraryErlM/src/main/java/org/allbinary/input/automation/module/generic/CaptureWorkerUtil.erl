@@ -23,14 +23,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,13 +42,13 @@ new() ->
 processProfileActionConditions(Vector, Frame) ->
         LogUtil = 'LogUtil':getInstance(),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'START'}), "CaptureWorkerUtil", "processProfileActionConditions"),
-        Size = (get({Vector, '$class'})):size(Vector),
+        (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({CommonStrings, 'START'}), "CaptureWorkerUtil", "processProfileActionConditions"),
+        Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
-            ProfileActionConditionInterface = (get({Vector, '$class'})):get(Vector, Index),
-            case (get({ProfileActionConditionInterface, '$class'})):shouldProcess(ProfileActionConditionInterface, Frame) of
+            ProfileActionConditionInterface = (erlang:get({Vector, '$class'})):get(Vector, Index),
+            case (erlang:get({ProfileActionConditionInterface, '$class'})):shouldProcess(ProfileActionConditionInterface, Frame) of
                 true ->
-                (get({ProfileActionConditionInterface, '$class'})):process(ProfileActionConditionInterface, Frame);
+                (erlang:get({ProfileActionConditionInterface, '$class'})):process(ProfileActionConditionInterface, Frame);
                 false ->
                 ok
             end

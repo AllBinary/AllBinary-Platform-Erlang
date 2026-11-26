@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -36,7 +36,7 @@ new() ->
 
 isCollision(Rectangle, Point) ->
         try
-        case (((((get({Point, '$class'})):getX(Point) > ((trunc(get({Rectangle, x})) + (get({Rectangle, '$class'})):getWidth(Rectangle)))) orelse ((get({Point, '$class'})):getY(Point) > ((trunc(get({Rectangle, y})) + (get({Rectangle, '$class'})):getHeight(Rectangle))))) orelse ((get({Point, '$class'})):getX(Point) < get({Rectangle, x}))) orelse ((get({Point, '$class'})):getY(Point) < get({Rectangle, y}))) of
+        case (((((erlang:get({Point, '$class'})):getX(Point) > ((trunc(erlang:get({Rectangle, x})) + (erlang:get({Rectangle, '$class'})):getWidth(Rectangle)))) orelse ((erlang:get({Point, '$class'})):getY(Point) > ((trunc(erlang:get({Rectangle, y})) + (erlang:get({Rectangle, '$class'})):getHeight(Rectangle))))) orelse ((erlang:get({Point, '$class'})):getX(Point) < erlang:get({Rectangle, x}))) orelse ((erlang:get({Point, '$class'})):getY(Point) < erlang:get({Rectangle, y}))) of
             true ->
             throw({'$return', false});
             false ->
@@ -48,7 +48,7 @@ isCollision(Rectangle, Point) ->
 
 isCollision__LRectangle_2LGPoint_2(Rectangle, Point) ->
         try
-        case (((((get({Point, '$class'})):getX(Point) > ((trunc(get({Rectangle, x})) + (get({Rectangle, '$class'})):getWidth(Rectangle)))) orelse ((get({Point, '$class'})):getY(Point) > ((trunc(get({Rectangle, y})) + (get({Rectangle, '$class'})):getHeight(Rectangle))))) orelse ((get({Point, '$class'})):getX(Point) < get({Rectangle, x}))) orelse ((get({Point, '$class'})):getY(Point) < get({Rectangle, y}))) of
+        case (((((erlang:get({Point, '$class'})):getX(Point) > ((trunc(erlang:get({Rectangle, x})) + (erlang:get({Rectangle, '$class'})):getWidth(Rectangle)))) orelse ((erlang:get({Point, '$class'})):getY(Point) > ((trunc(erlang:get({Rectangle, y})) + (erlang:get({Rectangle, '$class'})):getHeight(Rectangle))))) orelse ((erlang:get({Point, '$class'})):getX(Point) < erlang:get({Rectangle, x}))) orelse ((erlang:get({Point, '$class'})):getY(Point) < erlang:get({Rectangle, y}))) of
             true ->
             throw({'$return', false});
             false ->
@@ -57,7 +57,7 @@ isCollision__LRectangle_2LGPoint_2(Rectangle, Point) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 isCollision__LRectangle_2LRectangle_2(Rectangle1, Rectangle2) ->
-        'RectangleCollisionUtil':isCollision(get({Rectangle1, x}), get({Rectangle1, y}), (get({Rectangle1, x}) + get({Rectangle1, width})), (get({Rectangle1, y}) + get({Rectangle1, height})), get({Rectangle2, x}), get({Rectangle2, y}), (get({Rectangle2, x}) + get({Rectangle2, width})), (get({Rectangle2, y}) + get({Rectangle2, height}))).
+        'RectangleCollisionUtil':isCollision(erlang:get({Rectangle1, x}), erlang:get({Rectangle1, y}), (erlang:get({Rectangle1, x}) + erlang:get({Rectangle1, width})), (erlang:get({Rectangle1, y}) + erlang:get({Rectangle1, height})), erlang:get({Rectangle2, x}), erlang:get({Rectangle2, y}), (erlang:get({Rectangle2, x}) + erlang:get({Rectangle2, width})), (erlang:get({Rectangle2, y}) + erlang:get({Rectangle2, height}))).
 
 
 isCollision(RectX1, RectY1, RectX2, RectY2, Rect2X1, Rect2Y1, Rect2X2, Rect2Y2) when is_integer(RectX1), is_integer(RectY1), is_integer(RectX2), is_integer(RectY2), is_integer(Rect2X1), is_integer(Rect2Y1), is_integer(Rect2X2), is_integer(Rect2Y2) ->

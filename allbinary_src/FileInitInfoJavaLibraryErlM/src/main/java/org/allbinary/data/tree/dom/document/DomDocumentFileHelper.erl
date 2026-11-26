@@ -34,7 +34,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,24 +54,24 @@ createDocument(XmlFile) ->
 
 % throws Exception
 save(File, Document) ->
-        put({local, dataOutputStream}, undefined),
+        erlang:put({local, ?MODULE, 'N66082', dataOutputStream}, undefined),
         try
             CopyTransformerFactory = 'TransformerFactory':newInstance(),
-            CopyTransformer = (get({CopyTransformerFactory, '$class'})):newTransformer(CopyTransformerFactory),
+            CopyTransformer = (erlang:get({CopyTransformerFactory, '$class'})):newTransformer(CopyTransformerFactory),
             DomSource = 'DOMSource':new(Document),
-            case (get({File, '$class'})):isFile(File) of
+            case (erlang:get({File, '$class'})):isFile(File) of
                 true ->
-                (get({File, '$class'})):delete(File);
+                (erlang:get({File, '$class'})):delete(File);
                 false -> ok
             end,
-            (get({File, '$class'})):createNewFile(File),
-            put({local, dataOutputStream}, (fun(Target_N66392) -> (get({Target_N66392, '$class'})):getInstanceForAbFile(Target_N66392, File) end)('DataOutputStreamFactory':getInstance())),
-            StreamResult = 'StreamResult':new(get({local, dataOutputStream})),
-            (get({CopyTransformer, '$class'})):transform(CopyTransformer, DomSource, StreamResult),
-            (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
+            (erlang:get({File, '$class'})):createNewFile(File),
+            erlang:put({local, ?MODULE, 'N66082', dataOutputStream}, (fun(Target_N66392) -> (erlang:get({Target_N66392, '$class'})):getInstanceForAbFile(Target_N66392, File) end)('DataOutputStreamFactory':getInstance())),
+            StreamResult = 'StreamResult':new(erlang:get({local, ?MODULE, 'N66082', dataOutputStream})),
+            (erlang:get({CopyTransformer, '$class'})):transform(CopyTransformer, DomSource, StreamResult),
+            (fun(Target_N66525) -> (erlang:get({Target_N66525, '$class'})):flush(Target_N66525) end)(erlang:get({local, ?MODULE, 'N66082', dataOutputStream}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         after
-            (fun(Target_N66131) -> (get({Target_N66131, '$class'})):close(Target_N66131, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
+            (fun(Target_N66131) -> (erlang:get({Target_N66131, '$class'})):close(Target_N66131, erlang:get({local, ?MODULE, 'N66082', dataOutputStream})) end)('StreamUtil':getInstance())
         end.
 

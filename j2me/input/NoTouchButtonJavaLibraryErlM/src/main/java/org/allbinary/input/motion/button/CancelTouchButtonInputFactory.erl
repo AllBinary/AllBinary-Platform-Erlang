@@ -20,26 +20,26 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, cancelInputArray}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
+    erlang:put({This, cancelInputArray}, array:new(erlang:get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('CancelTouchButtonInputFactory', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('CancelTouchButtonInputFactory', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('CancelTouchButtonInputFactory', instance), 'CancelTouchButtonInputFactory':new());
+            erlang:put(allbinary_java:static_key('CancelTouchButtonInputFactory', instance), 'CancelTouchButtonInputFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('CancelTouchButtonInputFactory', instance)).
+        erlang:get(allbinary_java:static_key('CancelTouchButtonInputFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,13 +47,13 @@ new() ->
     init_fields(This),
         BasicTouchInputFactory = 'BasicTouchInputFactory':getInstance(),
         lists:foreach(fun(Index) ->
-            put({This, cancelInputArray}, array:set(Index, get({BasicTouchInputFactory, 'NONE'}), get({This, cancelInputArray})))
-        end, lists:seq((array:size(get({This, cancelInputArray})) - 1), 0, -1)),
-        put({This, cancelInputArray}, array:set((get({get({BasicTouchInputFactory, 'UP'}), '$class'})):getId(get({BasicTouchInputFactory, 'UP'})), get({BasicTouchInputFactory, 'DOWN'}), get({This, cancelInputArray}))),
-        put({This, cancelInputArray}, array:set((get({get({BasicTouchInputFactory, 'DOWN'}), '$class'})):getId(get({BasicTouchInputFactory, 'DOWN'})), get({BasicTouchInputFactory, 'UP'}), get({This, cancelInputArray}))),
-        put({This, cancelInputArray}, array:set((get({get({BasicTouchInputFactory, 'LEFT'}), '$class'})):getId(get({BasicTouchInputFactory, 'LEFT'})), get({BasicTouchInputFactory, 'RIGHT'}), get({This, cancelInputArray}))),
-        put({This, cancelInputArray}, array:set((get({get({BasicTouchInputFactory, 'RIGHT'}), '$class'})):getId(get({BasicTouchInputFactory, 'RIGHT'})), get({BasicTouchInputFactory, 'LEFT'}), get({This, cancelInputArray}))).
+            erlang:put({This, cancelInputArray}, array:set(Index, erlang:get({BasicTouchInputFactory, 'NONE'}), erlang:get({This, cancelInputArray})))
+        end, lists:seq((array:size(erlang:get({This, cancelInputArray})) - 1), 0, -1)),
+        erlang:put({This, cancelInputArray}, array:set((fun(Target_N66152) -> (erlang:get({Target_N66152, '$class'})):getId(Target_N66152) end)(erlang:get({BasicTouchInputFactory, 'UP'})), erlang:get({BasicTouchInputFactory, 'DOWN'}), erlang:get({This, cancelInputArray}))),
+        erlang:put({This, cancelInputArray}, array:set((fun(Target_N66216) -> (erlang:get({Target_N66216, '$class'})):getId(Target_N66216) end)(erlang:get({BasicTouchInputFactory, 'DOWN'})), erlang:get({BasicTouchInputFactory, 'UP'}), erlang:get({This, cancelInputArray}))),
+        erlang:put({This, cancelInputArray}, array:set((fun(Target_N66280) -> (erlang:get({Target_N66280, '$class'})):getId(Target_N66280) end)(erlang:get({BasicTouchInputFactory, 'LEFT'})), erlang:get({BasicTouchInputFactory, 'RIGHT'}), erlang:get({This, cancelInputArray}))),
+        erlang:put({This, cancelInputArray}, array:set((fun(Target_N66344) -> (erlang:get({Target_N66344, '$class'})):getId(Target_N66344) end)(erlang:get({BasicTouchInputFactory, 'RIGHT'})), erlang:get({BasicTouchInputFactory, 'LEFT'}), erlang:get({This, cancelInputArray}))).
 
 getCancel(This, TouchButtonInput) ->
-        array:get((get({TouchButtonInput, '$class'})):getId(TouchButtonInput), get({This, cancelInputArray})).
+        array:get((erlang:get({TouchButtonInput, '$class'})):getId(TouchButtonInput), erlang:get({This, cancelInputArray})).
 

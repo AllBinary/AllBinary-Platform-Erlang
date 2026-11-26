@@ -24,18 +24,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'PartnerIdentifierFileUtil':new()),
+    erlang:put({?MODULE, instance}, 'PartnerIdentifierFileUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'FILE_NAME'}, "partner.txt"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'FILE_NAME'}, "partner.txt"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,28 +44,28 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PartnerIdentifierFileUtil', instance)).
+        erlang:get(allbinary_java:static_key('PartnerIdentifierFileUtil', instance)).
 
 get(This) ->
         try
         try
             ResourceUtil = 'ResourceUtil':getInstance(),
-            InputStream = (get({ResourceUtil, '$class'})):getResourceAsStream(ResourceUtil, get({This, 'FILE_NAME'})),
+            InputStream = (erlang:get({ResourceUtil, '$class'})):getResourceAsStream(ResourceUtil, erlang:get({This, 'FILE_NAME'})),
             InputStreamReader = 'InputStreamReader':new(InputStream),
             Chars = array:new(30, {default, 0}),
-            Size = (get({InputStreamReader, '$class'})):read(InputStreamReader, Chars),
-            put({local, partnerString}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+            Size = (erlang:get({InputStreamReader, '$class'})):read(InputStreamReader, Chars),
+            erlang:put({local, ?MODULE, 'N65945', partnerString}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
             case (Size > 0) of
                 true ->
-                put({local, partnerString}, allbinary_java:to_string(Chars, 0, Size));
+                erlang:put({local, ?MODULE, 'N65945', partnerString}, allbinary_java:to_string(Chars, 0, Size));
                 false -> ok
             end,
-            (get({InputStreamReader, '$class'})):close(InputStreamReader),
-            throw({'$return', get({local, partnerString})})
+            (erlang:get({InputStreamReader, '$class'})):close(InputStreamReader),
+            throw({'$return', erlang:get({local, ?MODULE, 'N65945', partnerString})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET'}), E),
-            throw({'$return', get({'StringUtil':getInstance(), 'NULL_STRING'})})
+            (fun(Target_N66479) -> (erlang:get({Target_N66479, '$class'})):put(Target_N66479, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'GET'}), E) end)(erlang:get({This, logUtil})),
+            throw({'$return', erlang:get({'StringUtil':getInstance(), 'NULL_STRING'})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

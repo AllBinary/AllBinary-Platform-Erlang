@@ -32,14 +32,14 @@
     apply('NoShippingModule', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -63,14 +63,14 @@ toXmlDoc(This) ->
 toXmlNode(This, Document) ->
         try
         try
-            ShippingMethodNode = (get({Document, '$class'})):createElement(Document, get(allbinary_java:static_key('ShippingMethodData', 'NAME'))),
-            (get({ShippingMethodNode, '$class'})):appendChild(ShippingMethodNode, 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('ShippingMethodData', 'NAME')), (get({This, '$class'})):getName(This))),
-            (get({ShippingMethodNode, '$class'})):appendChild(ShippingMethodNode, 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('ShippingMethodData', 'DESCRIPTION')), (get({This, '$class'})):getDescription(This))),
+            ShippingMethodNode = (erlang:get({Document, '$class'})):createElement(Document, erlang:get(allbinary_java:static_key('ShippingMethodData', 'NAME'))),
+            (erlang:get({ShippingMethodNode, '$class'})):appendChild(ShippingMethodNode, 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('ShippingMethodData', 'NAME')), (erlang:get({This, '$class'})):getName(This))),
+            (erlang:get({ShippingMethodNode, '$class'})):appendChild(ShippingMethodNode, 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('ShippingMethodData', 'DESCRIPTION')), (erlang:get({This, '$class'})):getDescription(This))),
             throw({'$return', ShippingMethodNode})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66400) -> (get({Target_N66400, '$class'})):contains(Target_N66400, get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66400) -> (erlang:get({Target_N66400, '$class'})):contains(Target_N66400, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode", E);
+                (fun(Target_N66459) -> (erlang:get({Target_N66459, '$class'})):put(Target_N66459, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', undefined})

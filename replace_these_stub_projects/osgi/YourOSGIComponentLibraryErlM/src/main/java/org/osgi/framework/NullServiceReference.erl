@@ -25,7 +25,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -34,10 +34,10 @@ new() ->
 
 
 getProperty(This, Key) when (is_list(Key) orelse Key =:= undefined) ->
-        get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
+        erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 
 getPropertyKeys(This) ->
-        (fun(Target_N65726) -> (get({Target_N65726, '$class'})):getArrayInstance(Target_N65726) end)('StringUtil':getInstance()).
+        (fun(Target_N65726) -> (erlang:get({Target_N65726, '$class'})):getArrayInstance(Target_N65726) end)('StringUtil':getInstance()).
 
 compareTo(This, O) ->
         erlang:error({'RuntimeException'}).

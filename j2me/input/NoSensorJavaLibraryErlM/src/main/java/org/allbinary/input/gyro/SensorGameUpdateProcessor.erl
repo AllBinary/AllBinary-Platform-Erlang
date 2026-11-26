@@ -20,13 +20,13 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    put({This, inputSensor}, 'NoAllBinarySensor':getInstance()),
+    erlang:put({This, inputSensor}, 'NoAllBinarySensor':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -35,10 +35,10 @@ new() ->
 
 
 setInputSensor(This, InputSensor) ->
-        put({This, inputSensor}, InputSensor).
+        erlang:put({This, inputSensor}, InputSensor).
 
 getInputSensor(This) ->
-        get({This, inputSensor}).
+        erlang:get({This, inputSensor}).
 
 % throws Exception
 process(This, AnyType) ->
@@ -50,7 +50,7 @@ sendNotifications(This, AnyType) ->
 
 isAnySensor(This) ->
         try
-        case (get({This, inputSensor}) =:= 'NoAllBinarySensor':getInstance()) of
+        case (erlang:get({This, inputSensor}) =:= 'NoAllBinarySensor':getInstance()) of
             true ->
             throw({'$return', false});
             false ->
@@ -59,5 +59,5 @@ isAnySensor(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setNoSensors(This) ->
-        (get({This, '$class'})):setInputSensor(This, 'NoAllBinarySensor':getInstance()).
+        (erlang:get({This, '$class'})):setInputSensor(This, 'NoAllBinarySensor':getInstance()).
 

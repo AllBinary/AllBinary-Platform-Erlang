@@ -40,7 +40,7 @@
     apply('TransformInfo', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, abContext, undefined),
     ok.
 
@@ -48,37 +48,37 @@ init_fields(This) ->
 new(PropertiesHashMap, PageContext, Crud) when is_boolean(Crud) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext, Crud),
     This;
 new(Request, PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Request, PropertiesHashMap, PageContext),
     This.
 
 '$init'(This, PropertiesHashMap, PageContext, Crud) when is_boolean(Crud) ->
         'TransformInfo':'$init'(This),
         init_fields(This),
-        put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
-        case (fun(Target_N66310) -> (get({Target_N66310, '$class'})):contains(Target_N66310, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        erlang:put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
+        case (fun(Target_N66310) -> (erlang:get({Target_N66310, '$class'})):contains(Target_N66310, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, PageContext, boolean)");
+            (fun(Target_N66369) -> (erlang:get({Target_N66369, '$class'})):putF(Target_N66369, allbinary_java:string_concat(["Properties HashMap: ", (erlang:get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, PageContext, boolean)") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):override(This, PropertiesHashMap);
+        (erlang:get({This, '$class'})):override(This, PropertiesHashMap);
 '$init'(This, Request, PropertiesHashMap, PageContext) ->
         'TransformInfo':'$init'(This),
         init_fields(This),
-        put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
-        case (fun(Target_N66598) -> (get({Target_N66598, '$class'})):contains(Target_N66598, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        erlang:put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
+        case (fun(Target_N66598) -> (erlang:get({Target_N66598, '$class'})):contains(Target_N66598, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HttpServletRequest, HashMap, PageContext)");
+            (fun(Target_N66657) -> (erlang:get({Target_N66657, '$class'})):putF(Target_N66657, allbinary_java:string_concat(["Properties HashMap: ", (erlang:get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HttpServletRequest, HashMap, PageContext)") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):set(This, (fun(Target_N66730) -> (get({Target_N66730, '$class'})):toHashMap(Target_N66730) end)('RequestParams':new(Request))),
-        (get({This, '$class'})):override(This, PropertiesHashMap)
+        (erlang:get({This, '$class'})):set(This, (fun(Target_N66730) -> (erlang:get({Target_N66730, '$class'})):toHashMap(Target_N66730) end)('RequestParams':new(Request))),
+        (erlang:get({This, '$class'})):override(This, PropertiesHashMap)
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
@@ -87,86 +87,86 @@ new(Request, PropertiesHashMap, PageContext) ->
 new(PropertiesHashMap, PageContext) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PropertiesHashMap, PageContext),
     This.
 
 '$init'(This, PropertiesHashMap, PageContext) ->
         'TransformInfo':'$init'(This),
         init_fields(This),
-        put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
-        case (fun(Target_N67239) -> (get({Target_N67239, '$class'})):contains(Target_N67239, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        erlang:put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
+        case (fun(Target_N67239) -> (erlang:get({Target_N67239, '$class'})):contains(Target_N67239, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, PageContext)");
+            (fun(Target_N67298) -> (erlang:get({Target_N67298, '$class'})):putF(Target_N67298, allbinary_java:string_concat(["Properties HashMap: ", (erlang:get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, PageContext)") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        (get({This, '$class'})):set(This, PropertiesHashMap).
+        (erlang:get({This, '$class'})):set(This, PropertiesHashMap).
 
 new(ParentViewOfThisTransformInfoInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ParentViewOfThisTransformInfoInterface),
     This.
 
 '$init'(This, ParentViewOfThisTransformInfoInterface) ->
         'TransformInfo':'$init'(This),
         init_fields(This),
-        put({This, abContext}, 'AbContext':new((get({ParentViewOfThisTransformInfoInterface, '$class'})):getPropertiesHashMap(ParentViewOfThisTransformInfoInterface), (get({ParentViewOfThisTransformInfoInterface, '$class'})):getPageContext(ParentViewOfThisTransformInfoInterface))).
+        erlang:put({This, abContext}, 'AbContext':new((erlang:get({ParentViewOfThisTransformInfoInterface, '$class'})):getPropertiesHashMap(ParentViewOfThisTransformInfoInterface), (erlang:get({ParentViewOfThisTransformInfoInterface, '$class'})):getPageContext(ParentViewOfThisTransformInfoInterface))).
 
 % throws Exception
 set(This, HashMap) ->
-        case (fun(Target_N67583) -> (get({Target_N67583, '$class'})):contains(Target_N67583, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N67583) -> (erlang:get({Target_N67583, '$class'})):contains(Target_N67583, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["Properties HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "set()");
+            (fun(Target_N67642) -> (erlang:get({Target_N67642, '$class'})):putF(Target_N67642, allbinary_java:string_concat(["Properties HashMap: ", (erlang:get({HashMap, '$class'})):toString(HashMap)]), This, "set()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         TransformInfoData = 'TransformInfoData':getInstance(),
-        (get({This, '$class'})):setName(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'NAME'}))),
-        (get({This, '$class'})):setStoreName(This, (get({HashMap, '$class'})):get(HashMap, get({'StoreFrontData':getInstance(), 'NAME'}))),
-        (get({This, '$class'})):setObjectFile(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECTFILENAME'}))),
-        (get({This, '$class'})):setObject(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECT'}))),
+        (erlang:get({This, '$class'})):setName(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({TransformInfoData, 'NAME'}))),
+        (erlang:get({This, '$class'})):setStoreName(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'}))),
+        (erlang:get({This, '$class'})):setObjectFile(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({TransformInfoData, 'OBJECTFILENAME'}))),
+        (erlang:get({This, '$class'})):setObject(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({TransformInfoData, 'OBJECT'}))),
         StringValidationUtil = 'StringValidationUtil':getInstance(),
-        ObjectConfigString = (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECTCONFIG'})),
-        case (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, ObjectConfigString, 10, get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))) of
+        ObjectConfigString = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({TransformInfoData, 'OBJECTCONFIG'})),
+        case (erlang:get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, ObjectConfigString, 10, erlang:get(allbinary_java:static_key('AbSqlData', 'MAXBLOB'))) of
             true ->
-            (get({This, '$class'})):setObjectConfig(This, ObjectConfigString);
+            (erlang:get({This, '$class'})):setObjectConfig(This, ObjectConfigString);
             false ->
-            (get({This, '$class'})):setObjectConfig(This, (fun(Target_N68198) -> (get({Target_N68198, '$class'})):toString(Target_N68198) end)('TransformInfoObjectConfig':new(This)))
+            (erlang:get({This, '$class'})):setObjectConfig(This, (fun(Target_N68198) -> (erlang:get({Target_N68198, '$class'})):toString(Target_N68198) end)('TransformInfoObjectConfig':new(This)))
         end,
-        case (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECTCONFIGFILENAME'})))) of
+        case (not (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({TransformInfoData, 'OBJECTCONFIGFILENAME'})))) of
             true ->
-            (get({This, '$class'})):setObjectConfigFile(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECTCONFIGFILENAME'})));
+            (erlang:get({This, '$class'})):setObjectConfigFile(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({TransformInfoData, 'OBJECTCONFIGFILENAME'})));
             false -> ok
         end,
-        (get({This, '$class'})):setTemplateFile(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'TEMPLATEFILENAME'}))),
-        (get({This, '$class'})):setTemplate(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'TEMPLATE'}))),
-        (get({This, '$class'})):setDataFile(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'DATAFILENAME'}))),
-        (get({This, '$class'})):setData(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'DATA'}))),
-        case (fun(Target_N68673) -> (get({Target_N68673, '$class'})):contains(Target_N68673, get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORY'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        (erlang:get({This, '$class'})):setTemplateFile(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({TransformInfoData, 'TEMPLATEFILENAME'}))),
+        (erlang:get({This, '$class'})):setTemplate(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({TransformInfoData, 'TEMPLATE'}))),
+        (erlang:get({This, '$class'})):setDataFile(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({TransformInfoData, 'DATAFILENAME'}))),
+        (erlang:get({This, '$class'})):setData(This, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({TransformInfoData, 'DATA'}))),
+        case (fun(Target_N68673) -> (erlang:get({Target_N68673, '$class'})):contains(Target_N68673, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({This, '$class'})):log(This), This, "set()");
+            (fun(Target_N68732) -> (erlang:get({Target_N68732, '$class'})):putF(Target_N68732, (erlang:get({This, '$class'})):log(This), This, "set()") end)(erlang:get({This, logUtil}));
             false -> ok
         end.
 
 getWeblisketSession(This) ->
-        (get({get({This, abContext}), '$class'})):getWeblisketSession(get({This, abContext})).
+        (fun(Target_N68835) -> (erlang:get({Target_N68835, '$class'})):getWeblisketSession(Target_N68835) end)(erlang:get({This, abContext})).
 
 getPageContext(This) ->
-        (get({get({This, abContext}), '$class'})):getPageContext(get({This, abContext})).
+        (fun(Target_N68888) -> (erlang:get({Target_N68888, '$class'})):getPageContext(Target_N68888) end)(erlang:get({This, abContext})).
 
 getPropertiesHashMap(This) ->
-        (get({get({This, abContext}), '$class'})):getPropertiesHashMap(get({This, abContext})).
+        (fun(Target_N68941) -> (erlang:get({Target_N68941, '$class'})):getPropertiesHashMap(Target_N68941) end)(erlang:get({This, abContext})).
 
 % throws Exception
 getTemplateFilePath(This) ->
-        'AbPath':new(('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (get({This, '$class'})):getTemplateFile(This)).
+        'AbPath':new(('URLGLOBALS':getMainPath() + erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (erlang:get({This, '$class'})):getTemplateFile(This)).
 
 % throws Exception
 getObjectConfigFilePath(This) ->
-        'AbPath':new(('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (get({This, '$class'})):getObjectConfigFile(This)).
+        'AbPath':new(('URLGLOBALS':getMainPath() + erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (erlang:get({This, '$class'})):getObjectConfigFile(This)).
 
 % throws Exception
 getDataFilePath(This) ->
-        'AbPath':new(('URLGLOBALS':getMainPath() + get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (get({This, '$class'})):getDataFile(This)).
+        'AbPath':new(('URLGLOBALS':getMainPath() + erlang:get({'FREEBLISKET_PATH_GLOBALS':getInstance(), 'XSLPATH'})), (erlang:get({This, '$class'})):getDataFile(This)).
 

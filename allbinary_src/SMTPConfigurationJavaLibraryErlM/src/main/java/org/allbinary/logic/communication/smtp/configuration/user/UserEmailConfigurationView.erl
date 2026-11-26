@@ -34,8 +34,8 @@
 -allbinary_implements(['DomNodeInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     allbinary_java:init_field(This, userEmailConfigurationInterface, undefined),
     ok.
 
@@ -43,37 +43,37 @@ init_fields(This) ->
 new(Node) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Node),
     This.
 
 '$init'(This, Node) ->
     init_fields(This),
-        case (fun(Target_N66250) -> (get({Target_N66250, '$class'})):contains(Target_N66250, get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66250) -> (erlang:get({Target_N66250, '$class'})):contains(Target_N66250, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
+            (fun(Target_N66309) -> (erlang:get({Target_N66309, '$class'})):putF(Target_N66309, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        put({This, userEmailConfigurationInterface}, 'UserEmailConfiguration':new()),
-        ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        UserEmailEventsConfigurationNode = 'DomSearchHelper':getNodeNoThrow(get(allbinary_java:static_key('UserEmailEventsConfigurationData', 'NAME')), ChildNodeList),
+        erlang:put({This, userEmailConfigurationInterface}, 'UserEmailConfiguration':new()),
+        ChildNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
+        UserEmailEventsConfigurationNode = 'DomSearchHelper':getNodeNoThrow(erlang:get(allbinary_java:static_key('UserEmailEventsConfigurationData', 'NAME')), ChildNodeList),
         UserEmailEventsConfigurationView = 'UserEmailEventsConfigurationView':new(UserEmailEventsConfigurationNode),
-        (get({get({This, userEmailConfigurationInterface}), '$class'})):setUserEmailEventsConfigurationInterface(get({This, userEmailConfigurationInterface}), (get({UserEmailEventsConfigurationView, '$class'})):getUserEmailEventsConfigurationInterface(UserEmailEventsConfigurationView))
+        (fun(Target_N66586) -> (erlang:get({Target_N66586, '$class'})):setUserEmailEventsConfigurationInterface(Target_N66586, (erlang:get({UserEmailEventsConfigurationView, '$class'})):getUserEmailEventsConfigurationInterface(UserEmailEventsConfigurationView)) end)(erlang:get({This, userEmailConfigurationInterface}))
 % unreachable Java constructor overload with the same guards as an earlier clause
 .
 
 
 getEmailConfigurationInterface(This) ->
-        get({This, userEmailConfigurationInterface}).
+        erlang:get({This, userEmailConfigurationInterface}).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        EmailConfigurationMapping = 'UserEmailConfigurationMapping':new(get({This, userEmailConfigurationInterface})),
-        HashMap = (get({EmailConfigurationMapping, '$class'})):toHashMap(EmailConfigurationMapping),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get(allbinary_java:static_key('UserEmailConfigurationData', 'NAME')), HashMap),
-        UserEmailConfigurationInterface = (get({This, '$class'})):getEmailConfigurationInterface(This),
-        UserEmailEventsConfigurationInterface = (get({UserEmailConfigurationInterface, '$class'})):getUserEmailEventsConfigurationInterface(UserEmailConfigurationInterface),
+        EmailConfigurationMapping = 'UserEmailConfigurationMapping':new(erlang:get({This, userEmailConfigurationInterface})),
+        HashMap = (erlang:get({EmailConfigurationMapping, '$class'})):toHashMap(EmailConfigurationMapping),
+        Node = 'ModDomHelper':createNameValueNodes(Document, erlang:get(allbinary_java:static_key('UserEmailConfigurationData', 'NAME')), HashMap),
+        UserEmailConfigurationInterface = (erlang:get({This, '$class'})):getEmailConfigurationInterface(This),
+        UserEmailEventsConfigurationInterface = (erlang:get({UserEmailConfigurationInterface, '$class'})):getUserEmailEventsConfigurationInterface(UserEmailConfigurationInterface),
         UserEmailEventsConfigurationView = 'UserEmailEventsConfigurationView':new(UserEmailEventsConfigurationInterface),
-        (get({Node, '$class'})):appendChild(Node, (get({UserEmailEventsConfigurationView, '$class'})):toXmlNode(UserEmailEventsConfigurationView, Document)),
+        (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({UserEmailEventsConfigurationView, '$class'})):toXmlNode(UserEmailEventsConfigurationView, Document)),
         Node.
 

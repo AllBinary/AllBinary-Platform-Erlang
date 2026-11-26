@@ -28,7 +28,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -38,7 +38,7 @@ new() ->
 
 getInstance(Extension) when (is_list(Extension) orelse Extension =:= undefined) ->
         Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, Extension),
+        (erlang:get({Vector, '$class'})):add(Vector, Extension),
         IncludeFileExtensionsBooleanFileVisitor = 'IncludeFileExtensionsBooleanFileVisitor':new(Vector),
         'VisitorFileFilter':new(IncludeFileExtensionsBooleanFileVisitor).
 

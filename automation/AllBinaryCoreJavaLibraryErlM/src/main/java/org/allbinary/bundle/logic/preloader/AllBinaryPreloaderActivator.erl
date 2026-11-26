@@ -29,20 +29,20 @@
 -allbinary_implements(['BundleActivator']).
 
 static_init() ->
-    put({?MODULE, context}, undefined),
-    put({?MODULE, 'CRYPT_REGISTRY_NAME'}, "bundle.abcs.logic.system.loader.CryptService"),
+    erlang:put({?MODULE, context}, undefined),
+    erlang:put({?MODULE, 'CRYPT_REGISTRY_NAME'}, "bundle.abcs.logic.system.loader.CryptService"),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,26 +51,26 @@ new() ->
         ok.
 
 getBundleContext() ->
-        get(allbinary_java:static_key('AllBinaryPreloaderActivator', context)).
+        erlang:get(allbinary_java:static_key('AllBinaryPreloaderActivator', context)).
 
 % throws Exception
 start(This, Context) ->
         try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "start"),
-            put(allbinary_java:static_key('AllBinaryPreloaderActivator', context), Context),
-            (get({This, '$class'})):registerAsService(This)
+            (fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):putF(Target_N66116, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "start") end)(erlang:get({This, logUtil})),
+            erlang:put(allbinary_java:static_key('AllBinaryPreloaderActivator', context), Context),
+            (erlang:get({This, '$class'})):registerAsService(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "start", E),
+            (fun(Target_N66228) -> (erlang:get({Target_N66228, '$class'})):put(Target_N66228, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "start", E) end)(erlang:get({This, logUtil})),
             erlang:error(E)
         end.
 
 % throws Exception
 registerAsService(This) ->
-        Properties = (fun(Target_N66393) -> (get({Target_N66393, '$class'})):createHashtable(Target_N66393) end)('StdUtil':getInstance()),
-        ServiceRegistration = (fun(Target_N66470) -> (get({Target_N66470, '$class'})):registerService(Target_N66470, get(allbinary_java:static_key('AllBinaryPreloaderActivator', 'CRYPT_REGISTRY_NAME')), 'CryptServiceFactory':new(), Properties) end)(get(allbinary_java:static_key('AllBinaryPreloaderActivator', context))),
-        put({local, serviceReference}, (get({ServiceRegistration, '$class'})):getReference(ServiceRegistration)),
-        put({local, serviceReference}, (fun(Target_N66599) -> (get({Target_N66599, '$class'})):getServiceReference(Target_N66599, get(allbinary_java:static_key('AllBinaryPreloaderActivator', 'CRYPT_REGISTRY_NAME'))) end)(get(allbinary_java:static_key('AllBinaryPreloaderActivator', context)))),
-        case (get({local, serviceReference}) =:= undefined) of
+        Properties = (fun(Target_N66393) -> (erlang:get({Target_N66393, '$class'})):createHashtable(Target_N66393) end)('StdUtil':getInstance()),
+        ServiceRegistration = (fun(Target_N66470) -> (erlang:get({Target_N66470, '$class'})):registerService(Target_N66470, erlang:get(allbinary_java:static_key('AllBinaryPreloaderActivator', 'CRYPT_REGISTRY_NAME')), 'CryptServiceFactory':new(), Properties) end)(erlang:get(allbinary_java:static_key('AllBinaryPreloaderActivator', context))),
+        erlang:put({local, ?MODULE, 'N66367', serviceReference}, (erlang:get({ServiceRegistration, '$class'})):getReference(ServiceRegistration)),
+        erlang:put({local, ?MODULE, 'N66367', serviceReference}, (fun(Target_N66599) -> (erlang:get({Target_N66599, '$class'})):getServiceReference(Target_N66599, erlang:get(allbinary_java:static_key('AllBinaryPreloaderActivator', 'CRYPT_REGISTRY_NAME'))) end)(erlang:get(allbinary_java:static_key('AllBinaryPreloaderActivator', context)))),
+        case (erlang:get({local, ?MODULE, 'N66367', serviceReference}) =:= undefined) of
             true ->
             erlang:error({'Exception', "No Such Service Reference"});
             false -> ok
@@ -78,5 +78,5 @@ registerAsService(This) ->
 
 % throws Exception
 stop(This, Context) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "stop").
+        (fun(Target_N66718) -> (erlang:get({Target_N66718, '$class'})):putF(Target_N66718, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "stop") end)(erlang:get({This, logUtil})).
 

@@ -35,15 +35,15 @@
     apply('Paintable', Function, Arguments).
 
 init_fields(This) ->
-    put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
-    put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
+    erlang:put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
+    erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     allbinary_java:init_field(This, title, undefined),
-    put({This, inputInfo}, (fun(Target_N66154) -> (get({Target_N66154, '$class'})):getArrayInstance(Target_N66154) end)('StringUtil':getInstance())),
+    erlang:put({This, inputInfo}, (fun(Target_N66154) -> (erlang:get({Target_N66154, '$class'})):getArrayInstance(Target_N66154) end)('StringUtil':getInstance())),
     allbinary_java:init_field(This, basicColor, undefined),
     allbinary_java:init_field(This, titleBeginWidth, 0),
-    put({This, beginWidthArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
+    erlang:put({This, beginWidthArray}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
     allbinary_java:init_field(This, charHeight, 0),
     ok.
 
@@ -51,40 +51,40 @@ init_fields(This) ->
 new(Title, BackgroundBasicColor, BasicColor) when (is_list(Title) orelse Title =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Title, BackgroundBasicColor, BasicColor),
     This.
 
 '$init'(This, Title, BackgroundBasicColor, BasicColor) when (is_list(Title) orelse Title =:= undefined) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        put({This, title}, Title),
-        put({This, basicColor}, BasicColor).
+        erlang:put({This, title}, Title),
+        erlang:put({This, basicColor}, BasicColor).
 
 updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, titleBeginWidth}, (((get({Font, '$class'})):stringWidth(Font, get({This, title})) bsr 1))),
-        put({This, charHeight}, (get({Font, '$class'})):getHeight(Font)),
-        Size = array:size(get({This, inputInfo})),
+        Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
+        erlang:put({This, titleBeginWidth}, (((erlang:get({Font, '$class'})):stringWidth(Font, erlang:get({This, title})) bsr 1))),
+        erlang:put({This, charHeight}, (erlang:get({Font, '$class'})):getHeight(Font)),
+        Size = array:size(erlang:get({This, inputInfo})),
         lists:foreach(fun(Index) ->
-            put({This, beginWidthArray}, array:set(Index, (((get({Font, '$class'})):stringWidth(Font, array:get(Index, get({This, inputInfo}))) bsr 1)), get({This, beginWidthArray})))
+            erlang:put({This, beginWidthArray}, array:set(Index, (((erlang:get({Font, '$class'})):stringWidth(Font, array:get(Index, erlang:get({This, inputInfo}))) bsr 1)), erlang:get({This, beginWidthArray})))
         end, lists:seq(0, Size - 1)),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+        erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 setInputInfoP(This, InputInfo) when (is_tuple(InputInfo) orelse InputInfo =:= undefined) ->
-        put({This, inputInfo}, InputInfo),
-        put({This, beginWidthArray}, array:new(array:size(get({This, inputInfo})), {default, 0})),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor}));
+        erlang:put({This, inputInfo}, InputInfo),
+        erlang:put({This, beginWidthArray}, array:new(array:size(erlang:get({This, inputInfo})), {default, 0})),
+        erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor}));
 setInputInfoP(This, Argument1) ->
     'Paintable':setInputInfoP(This, Argument1).
 
 paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        HalfWidth = (get({get({This, displayInfo}), '$class'})):getLastHalfWidth(get({This, displayInfo})),
-        (get({Graphics, '$class'})):setColor(Graphics, (get({get({This, basicColor}), '$class'})):intValue(get({This, basicColor}))),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, title}), (HalfWidth - get({This, titleBeginWidth})), get({This, charHeight}), get({This, anchor})),
-        Size = array:size(get({This, inputInfo})),
+        (fun(Target_N67139) -> (erlang:get({Target_N67139, '$class'})):process(Target_N67139, Graphics) end)(erlang:get({This, myFontProcessor})),
+        HalfWidth = (fun(Target_N67188) -> (erlang:get({Target_N67188, '$class'})):getLastHalfWidth(Target_N67188) end)(erlang:get({This, displayInfo})),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N67239) -> (erlang:get({Target_N67239, '$class'})):intValue(Target_N67239) end)(erlang:get({This, basicColor}))),
+        (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, title}), (HalfWidth - erlang:get({This, titleBeginWidth})), erlang:get({This, charHeight}), erlang:get({This, anchor})),
+        Size = array:size(erlang:get({This, inputInfo})),
         lists:foreach(fun(Index) ->
-            (get({Graphics, '$class'})):drawString(Graphics, array:get(Index, get({This, inputInfo})), (HalfWidth - array:get(Index, get({This, beginWidthArray}))), (((Index + 3)) * get({This, charHeight})), get({This, anchor}))
+            (erlang:get({Graphics, '$class'})):drawString(Graphics, array:get(Index, erlang:get({This, inputInfo})), (HalfWidth - array:get(Index, erlang:get({This, beginWidthArray}))), (((Index + 3)) * erlang:get({This, charHeight})), erlang:get({This, anchor}))
         end, lists:seq(0, Size - 1)).
 

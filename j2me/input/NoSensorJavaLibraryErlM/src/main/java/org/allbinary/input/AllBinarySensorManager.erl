@@ -25,30 +25,30 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, instance}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'ORIENTATION_SENSOR_INPUT'}, "Orientation Sensor Input"),
-    put({This, 'ORIENTATION_TYPE'}, "Orientation Type"),
-    put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, 'ORIENTATION_SENSOR_INPUT'}, "Orientation Sensor Input"),
+    erlang:put({This, 'ORIENTATION_TYPE'}, "Orientation Type"),
+    erlang:put({This, list}, 'BasicArrayListD':new()),
     ok.
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('AllBinarySensorManager', instance)) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('AllBinarySensorManager', instance)) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('AllBinarySensorManager', instance), 'AllBinarySensorManager':new());
+            erlang:put(allbinary_java:static_key('AllBinarySensorManager', instance), 'AllBinarySensorManager':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('AllBinarySensorManager', instance)).
+        erlang:get(allbinary_java:static_key('AllBinarySensorManager', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -58,14 +58,14 @@ new() ->
             'GyroSensorFactory':init(),
             'AccelerometerSensorFactory':init()
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
+            (fun(Target_N66237) -> (erlang:get({Target_N66237, '$class'})):put(Target_N66237, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 init(This) ->
         ok.
 
 getSensorNamesList(This) ->
-        get({This, list}).
+        erlang:get({This, list}).
 
 shutdown(This) ->
         ok.

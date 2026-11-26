@@ -23,19 +23,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'BasicCryptUtil':new()),
+    erlang:put({?MODULE, instance}, 'BasicCryptUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tsUtil}, 'TsUtil':getInstance()),
-    put({This, 'XML_START'}, "<?xml"),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, tsUtil}, 'TsUtil':getInstance()),
+    erlang:put({This, 'XML_START'}, "<?xml"),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -44,29 +44,29 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('BasicCryptUtil', instance)).
+        erlang:get(allbinary_java:static_key('BasicCryptUtil', instance)).
 
 % throws Exception
 getDecryptedInputStream(This, InputStream, CryptInterface) ->
         Buffer = 'ByteArrayOutputStream':new(),
-        put({local, ch}, 0),
+        erlang:put({local, ?MODULE, 'N65949', ch}, 0),
         try (fun Loop() -> case true of true ->
-            put({local, ch}, (get({InputStream, '$class'})):read(InputStream)),
-            case (get({local, ch}) =:= (-1)) of
+            erlang:put({local, ?MODULE, 'N65949', ch}, (erlang:get({InputStream, '$class'})):read(InputStream)),
+            case (erlang:get({local, ?MODULE, 'N65949', ch}) =:= (-1)) of
                 true ->
                 throw('$break');
                 false -> ok
             end,
-            (get({Buffer, '$class'})):write(Buffer, get({local, ch})),
+            (erlang:get({Buffer, '$class'})):write(Buffer, erlang:get({local, ?MODULE, 'N65949', ch})),
             Loop();
         false -> ok end end)() catch throw:'$break' -> ok end,
-        Decrypted = (get({CryptInterface, '$class'})):decrypt(CryptInterface, (get({Buffer, '$class'})):toByteArray(Buffer)),
-        put({local, decryptedString}, allbinary_java:to_string(Decrypted)),
-        Index = allbinary_java:index_of(get({local, decryptedString}), get({This, 'XML_START'})),
+        Decrypted = (erlang:get({CryptInterface, '$class'})):decrypt(CryptInterface, (erlang:get({Buffer, '$class'})):toByteArray(Buffer)),
+        erlang:put({local, ?MODULE, 'N65949', decryptedString}, allbinary_java:to_string(Decrypted)),
+        Index = allbinary_java:index_of(erlang:get({local, ?MODULE, 'N65949', decryptedString}), erlang:get({This, 'XML_START'})),
         case (Index > 0) of
             true ->
-            put({local, decryptedString}, string:slice(get({local, decryptedString}), Index));
+            erlang:put({local, ?MODULE, 'N65949', decryptedString}, string:slice(erlang:get({local, ?MODULE, 'N65949', decryptedString}), Index));
             false -> ok
         end,
-        'ByteArrayInputStream':new((get({get({This, tsUtil}), '$class'})):getByteArray(get({This, tsUtil}), get({local, decryptedString}))).
+        'ByteArrayInputStream':new((fun(Target_N66412) -> (erlang:get({Target_N66412, '$class'})):getByteArray(Target_N66412, erlang:get({local, ?MODULE, 'N65949', decryptedString})) end)(erlang:get({This, tsUtil}))).
 

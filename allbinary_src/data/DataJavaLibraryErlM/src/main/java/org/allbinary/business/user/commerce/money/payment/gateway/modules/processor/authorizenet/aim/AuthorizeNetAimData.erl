@@ -18,14 +18,14 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'X_DELIM_DATA'}, "x_delim_data"),
-    put({?MODULE, 'X_DELIM_CHAR'}, "x_delim_char"),
-    put({?MODULE, 'X_ENCAP_CHAR'}, "x_encap_char"),
-    put({?MODULE, 'X_AUTHENTICATION_INDICATOR'}, "x_authentication_indicator"),
-    put({?MODULE, 'X_CARDHOLDER_AUTHENTICATION_VALUE'}, "x_cardholder_authentication_value"),
-    put({?MODULE, 'X_DRIVERS_LICENSE_NUM'}, "x_drivers_license_num"),
-    put({?MODULE, 'X_DRIVERS_LICENSE_STATE'}, "x_drivers_license_state"),
-    put({?MODULE, 'X_DRIVERS_LICENSE_DOB'}, "x_drivers_license_dob"),
+    erlang:put({?MODULE, 'X_DELIM_DATA'}, "x_delim_data"),
+    erlang:put({?MODULE, 'X_DELIM_CHAR'}, "x_delim_char"),
+    erlang:put({?MODULE, 'X_ENCAP_CHAR'}, "x_encap_char"),
+    erlang:put({?MODULE, 'X_AUTHENTICATION_INDICATOR'}, "x_authentication_indicator"),
+    erlang:put({?MODULE, 'X_CARDHOLDER_AUTHENTICATION_VALUE'}, "x_cardholder_authentication_value"),
+    erlang:put({?MODULE, 'X_DRIVERS_LICENSE_NUM'}, "x_drivers_license_num"),
+    erlang:put({?MODULE, 'X_DRIVERS_LICENSE_STATE'}, "x_drivers_license_state"),
+    erlang:put({?MODULE, 'X_DRIVERS_LICENSE_DOB'}, "x_drivers_license_dob"),
     ok.
 
 init_fields(This) ->
@@ -35,7 +35,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

@@ -23,21 +23,21 @@
 -allbinary_implements(['CompleteMotionGestureListenerInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
     init_fields(This),
         CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Null Gesture Reciever", This, get({CommonStrings, 'CONSTRUCTOR'})).
+        (fun(Target_N65800) -> (erlang:get({Target_N65800, '$class'})):putF(Target_N65800, "Null Gesture Reciever", This, erlang:get({CommonStrings, 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})).
 
 % throws Exception
 onMotionGestureCompleted(This, List) ->

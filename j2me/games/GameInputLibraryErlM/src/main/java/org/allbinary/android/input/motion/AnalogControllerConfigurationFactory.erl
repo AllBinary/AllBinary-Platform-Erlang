@@ -21,24 +21,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AnalogControllerConfigurationFactory':new()),
+    erlang:put({?MODULE, instance}, 'AnalogControllerConfigurationFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'SCALE_FACTOR'}, get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_FACTOR'})),
-    put({This, 'SCALE_VALUE'}, get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_VALUE'})),
+    erlang:put({This, 'SCALE_FACTOR'}, erlang:get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_FACTOR'})),
+    erlang:put({This, 'SCALE_VALUE'}, erlang:get({'ScaleFactorFactory':getInstance(), 'DEFAULT_SCALE_VALUE'})),
     allbinary_java:init_field(This, available, false),
-    put({This, analogControllerConfigurationEvent}, 'AnalogControllerConfigurationEvent':new(This)),
+    erlang:put({This, analogControllerConfigurationEvent}, 'AnalogControllerConfigurationEvent':new(This)),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AnalogControllerConfigurationFactory', instance)).
+        erlang:get(allbinary_java:static_key('AnalogControllerConfigurationFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -47,10 +47,10 @@ new() ->
         ok.
 
 isAvailable(This) ->
-        get({This, available}).
+        erlang:get({This, available}).
 
 % throws Exception
 setAvailable(This, Available) when is_boolean(Available) ->
-        put({This, available}, Available),
-        (fun(Target_N66094) -> (get({Target_N66094, '$class'})):fireEvent(Target_N66094, get({This, analogControllerConfigurationEvent})) end)('AnalogControllerConfigurationEventHandler':getInstance()).
+        erlang:put({This, available}, Available),
+        (fun(Target_N66094) -> (erlang:get({Target_N66094, '$class'})):fireEvent(Target_N66094, erlang:get({This, analogControllerConfigurationEvent})) end)('AnalogControllerConfigurationEventHandler':getInstance()).
 

@@ -21,7 +21,7 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
+    erlang:put({?MODULE, 'SINGLETON'}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
     ok.
 
 init_fields(This) ->
@@ -29,17 +29,17 @@ init_fields(This) ->
 
 
 getInstance() ->
-        case (get(allbinary_java:static_key('FileStreamFactory', 'SINGLETON')) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
+        case (erlang:get(allbinary_java:static_key('FileStreamFactory', 'SINGLETON')) =:= erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
             true ->
-            put(allbinary_java:static_key('FileStreamFactory', 'SINGLETON'), 'FileStreamFactory':new());
+            erlang:put(allbinary_java:static_key('FileStreamFactory', 'SINGLETON'), 'FileStreamFactory':new());
             false -> ok
         end,
-        get(allbinary_java:static_key('FileStreamFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('FileStreamFactory', 'SINGLETON')).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -57,10 +57,10 @@ getFileInputStreamInstance(This, Path, FileName) when (is_list(Path) orelse Path
 getFileOutputStreamInstance(This, Path, FileName) when (is_list(Path) orelse Path =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
         FILEABPATH = 'AbPath':new(Path, FileName),
         File = 'AbFile':createAbFileFromAbPath(FILEABPATH),
-        case (get({File, '$class'})):exists(File) of
+        case (erlang:get({File, '$class'})):exists(File) of
             true ->
-            (get({File, '$class'})):delete(File),
-            (get({File, '$class'})):createNewFile(File);
+            (erlang:get({File, '$class'})):delete(File),
+            (erlang:get({File, '$class'})):createNewFile(File);
             false -> ok
         end,
         'AbFileOutputStream':createFromAbFile(File).
@@ -69,5 +69,5 @@ getFileOutputStreamInstance(This, Path, FileName) when (is_list(Path) orelse Pat
 delete(This, Path, FileName) when (is_list(Path) orelse Path =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
         FILEABPATH = 'AbPath':new(Path, FileName),
         File = 'AbFile':createAbFileFromAbPath(FILEABPATH),
-        (get({File, '$class'})):delete(File).
+        (erlang:get({File, '$class'})):delete(File).
 

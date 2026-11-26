@@ -18,21 +18,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'LayerCaptionResources':new()),
+    erlang:put({?MODULE, instance}, 'LayerCaptionResources':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'RESOURCE'}, "/unit_message_bubbled_box.png"),
+    erlang:put({This, 'RESOURCE'}, "/unit_message_bubbled_box.png"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('LayerCaptionResources', instance)).
+        erlang:get(allbinary_java:static_key('LayerCaptionResources', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

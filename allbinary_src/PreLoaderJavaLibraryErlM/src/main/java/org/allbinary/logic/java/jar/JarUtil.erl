@@ -30,41 +30,41 @@ init_fields(This) ->
 new(JarURL) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, JarURL),
     This.
 
 '$init'(This, JarURL) ->
     init_fields(This),
-        put({This, jarURL}, JarURL).
+        erlang:put({This, jarURL}, JarURL).
 
 show(This) ->
-        put({local, cache}, array:new(1024, {default, 0})),
+        erlang:put({local, ?MODULE, 'N65806', cache}, array:new(1024, {default, 0})),
         try
-            Conn = (get({get({This, jarURL}), '$class'})):openConnection(get({This, jarURL})),
-            Jis = 'JarInputStream':new((get({Conn, '$class'})):getInputStream(Conn)),
+            Conn = (fun(Target_N65880) -> (erlang:get({Target_N65880, '$class'})):openConnection(Target_N65880) end)(erlang:get({This, jarURL})),
+            Jis = 'JarInputStream':new((erlang:get({Conn, '$class'})):getInputStream(Conn)),
             try (fun Loop() -> case true of true ->
-                Entry = (get({Jis, '$class'})):getNextJarEntry(Jis),
+                Entry = (erlang:get({Jis, '$class'})):getNextJarEntry(Jis),
                 case (Entry =/= undefined) of
                     true ->
-                    case (not (get({Entry, '$class'})):isDirectory(Entry)) of
+                    case (not (erlang:get({Entry, '$class'})):isDirectory(Entry)) of
                         true ->
-                        put({local, offset}, 0),
-                        put({local, i}, 0),
-                        (fun Loop() -> case ((begin put({local, i}, (get({Jis, '$class'})):read(Jis, get({local, cache}), get({local, offset}), (array:size(get({local, cache})) - get({local, offset})))), get({local, i}) end) =/= (-1)) of true ->
-                            put({local, offset}, (get({local, offset}) + get({local, i}))),
-                            case (get({local, offset}) >= array:size(get({local, cache}))) of
+                        erlang:put({local, ?MODULE, 'N65806', offset}, 0),
+                        erlang:put({local, ?MODULE, 'N65806', i}, 0),
+                        (fun Loop() -> case ((begin erlang:put({local, ?MODULE, 'N65806', i}, (erlang:get({Jis, '$class'})):read(Jis, erlang:get({local, ?MODULE, 'N65806', cache}), erlang:get({local, ?MODULE, 'N65806', offset}), (array:size(erlang:get({local, ?MODULE, 'N65806', cache})) - erlang:get({local, ?MODULE, 'N65806', offset})))), erlang:get({local, ?MODULE, 'N65806', i}) end) =/= (-1)) of true ->
+                            erlang:put({local, ?MODULE, 'N65806', offset}, (erlang:get({local, ?MODULE, 'N65806', offset}) + erlang:get({local, ?MODULE, 'N65806', i}))),
+                            case (erlang:get({local, ?MODULE, 'N65806', offset}) >= array:size(erlang:get({local, ?MODULE, 'N65806', cache}))) of
                                 true ->
-                                put({local, newcache}, array:new((array:size(get({local, cache})) + 1024), {default, 0})),
-                                put({local, newcache}, allbinary_java:array_copy(get({local, cache}), 0, get({local, newcache}), 0, array:size(get({local, cache})))),
-                                put({local, cache}, get({local, newcache}));
+                                erlang:put({local, ?MODULE, 'N65806', newcache}, array:new((array:size(erlang:get({local, ?MODULE, 'N65806', cache})) + 1024), {default, 0})),
+                                erlang:put({local, ?MODULE, 'N65806', newcache}, allbinary_java:array_copy(erlang:get({local, ?MODULE, 'N65806', cache}), 0, erlang:get({local, ?MODULE, 'N65806', newcache}), 0, array:size(erlang:get({local, ?MODULE, 'N65806', cache})))),
+                                erlang:put({local, ?MODULE, 'N65806', cache}, erlang:get({local, ?MODULE, 'N65806', newcache}));
                                 false -> ok
                             end,
                             Loop();
                         false -> ok end end)(),
-                        put({local, tmp}, array:new(get({local, offset}), {default, 0})),
-                        put({local, tmp}, allbinary_java:array_copy(get({local, cache}), 0, get({local, tmp}), 0, get({local, offset}))),
-                        io:format("~ts~n", [allbinary_java:to_string((get({Entry, '$class'})):getName(Entry))]);
+                        erlang:put({local, ?MODULE, 'N65806', tmp}, array:new(erlang:get({local, ?MODULE, 'N65806', offset}), {default, 0})),
+                        erlang:put({local, ?MODULE, 'N65806', tmp}, allbinary_java:array_copy(erlang:get({local, ?MODULE, 'N65806', cache}), 0, erlang:get({local, ?MODULE, 'N65806', tmp}), 0, erlang:get({local, ?MODULE, 'N65806', offset}))),
+                        io:format("~ts~n", [allbinary_java:to_string((erlang:get({Entry, '$class'})):getName(Entry))]);
                         false -> ok
                     end;
                     false ->
@@ -79,5 +79,5 @@ show(This) ->
 
 % throws Exception
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        (fun(Target_N66755) -> (get({Target_N66755, '$class'})):show(Target_N66755) end)('JarUtil':new('URL':new("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar"))).
+        (fun(Target_N66755) -> (erlang:get({Target_N66755, '$class'})):show(Target_N66755) end)('JarUtil':new('URL':new("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar"))).
 

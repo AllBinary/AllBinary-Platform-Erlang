@@ -27,24 +27,24 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'AbPathUtilOld':new()),
-    put({?MODULE, 'MIN'}, 4),
+    erlang:put({?MODULE, instance}, 'AbPathUtilOld':new()),
+    erlang:put({?MODULE, 'MIN'}, 4),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abPathData}, 'AbPathData':getInstance()),
-    put({This, filePathData}, 'FilePathData':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, abPathData}, 'AbPathData':getInstance()),
+    erlang:put({This, filePathData}, 'FilePathData':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('AbPathUtilOld', instance)).
+        erlang:get(allbinary_java:static_key('AbPathUtilOld', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -54,45 +54,45 @@ new() ->
 
 % throws Exception
 getExtension(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        case (string:length(FilePath) < get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
+        case (string:length(FilePath) < erlang:get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
             true ->
             erlang:error({'Exception', "Could not be a file path since its less that 4 characters"});
             false -> ok
         end,
-        BeginIndex = (string:length(FilePath) - get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
+        BeginIndex = (string:length(FilePath) - erlang:get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
         Extension = string:slice(FilePath, (BeginIndex + 1)),
-        case (fun(Target_N66635) -> (get({Target_N66635, '$class'})):contains(Target_N66635, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66635) -> (erlang:get({Target_N66635, '$class'})):contains(Target_N66635, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileExtension: ", Extension]), This, "getExtension()");
+            (fun(Target_N66694) -> (erlang:get({Target_N66694, '$class'})):putF(Target_N66694, allbinary_java:string_concat(["FileExtension: ", Extension]), This, "getExtension()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         Extension;
 % throws Exception
 getExtension(This, AbFilePath) ->
-        (get({This, '$class'})):getExtension(This, (get({AbFilePath, '$class'})):toString(AbFilePath))
+        (erlang:get({This, '$class'})):getExtension(This, (erlang:get({AbFilePath, '$class'})):toString(AbFilePath))
 % unreachable Java overload getExtension(AbPath abPath) has the same guards as an earlier clause
 .
 
 % throws Exception
 getExtension__LAbFilePath_2(This, AbFilePath) ->
-        (get({This, '$class'})):getExtension(This, (get({AbFilePath, '$class'})):toString(AbFilePath)).
+        (erlang:get({This, '$class'})):getExtension(This, (erlang:get({AbFilePath, '$class'})):toString(AbFilePath)).
 
 % throws Exception
 getExtension__LAbPath_2(This, AbPath) ->
-        (get({This, '$class'})):getExtension(This, (get({AbPath, '$class'})):toString(AbPath)).
+        (erlang:get({This, '$class'})):getExtension(This, (erlang:get({AbPath, '$class'})):toString(AbPath)).
 
 % throws Exception
 getExtension__LString_2(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        case (string:length(FilePath) < get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
+        case (string:length(FilePath) < erlang:get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
             true ->
             erlang:error({'Exception', "Could not be a file path since its less that 4 characters"});
             false -> ok
         end,
-        BeginIndex = (string:length(FilePath) - get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
+        BeginIndex = (string:length(FilePath) - erlang:get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
         Extension = string:slice(FilePath, (BeginIndex + 1)),
-        case (fun(Target_N66635) -> (get({Target_N66635, '$class'})):contains(Target_N66635, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N66635) -> (erlang:get({Target_N66635, '$class'})):contains(Target_N66635, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileExtension: ", Extension]), This, "getExtension()");
+            (fun(Target_N66694) -> (erlang:get({Target_N66694, '$class'})):putF(Target_N66694, allbinary_java:string_concat(["FileExtension: ", Extension]), This, "getExtension()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         Extension.
@@ -101,45 +101,45 @@ getExtension__LString_2(This, FilePath) when (is_list(FilePath) orelse FilePath 
 
 % throws Exception
 getWithoutExtension(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        case (string:length(FilePath) < get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
+        case (string:length(FilePath) < erlang:get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
             true ->
             erlang:error({'Exception', "Could not be a file path since its less that 4 characters"});
             false -> ok
         end,
-        EndIndex = (string:length(FilePath) - get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
+        EndIndex = (string:length(FilePath) - erlang:get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
         PathWithoutExtension = string:slice(FilePath, 0, (EndIndex) - (0)),
-        case (fun(Target_N67203) -> (get({Target_N67203, '$class'})):contains(Target_N67203, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N67203) -> (erlang:get({Target_N67203, '$class'})):contains(Target_N67203, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileWithoutExtension: ", PathWithoutExtension]), This, "getWithoutExtension()");
+            (fun(Target_N67262) -> (erlang:get({Target_N67262, '$class'})):putF(Target_N67262, allbinary_java:string_concat(["FileWithoutExtension: ", PathWithoutExtension]), This, "getWithoutExtension()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         PathWithoutExtension;
 % throws Exception
 getWithoutExtension(This, AbFilePath) ->
-        (get({This, '$class'})):getWithoutExtension(This, (get({AbFilePath, '$class'})):toString(AbFilePath))
+        (erlang:get({This, '$class'})):getWithoutExtension(This, (erlang:get({AbFilePath, '$class'})):toString(AbFilePath))
 % unreachable Java overload getWithoutExtension(AbPath abPath) has the same guards as an earlier clause
 .
 
 % throws Exception
 getWithoutExtension__LAbFilePath_2(This, AbFilePath) ->
-        (get({This, '$class'})):getWithoutExtension(This, (get({AbFilePath, '$class'})):toString(AbFilePath)).
+        (erlang:get({This, '$class'})):getWithoutExtension(This, (erlang:get({AbFilePath, '$class'})):toString(AbFilePath)).
 
 % throws Exception
 getWithoutExtension__LAbPath_2(This, AbPath) ->
-        (get({This, '$class'})):getWithoutExtension(This, (get({AbPath, '$class'})):toString(AbPath)).
+        (erlang:get({This, '$class'})):getWithoutExtension(This, (erlang:get({AbPath, '$class'})):toString(AbPath)).
 
 % throws Exception
 getWithoutExtension__LString_2(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        case (string:length(FilePath) < get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
+        case (string:length(FilePath) < erlang:get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))) of
             true ->
             erlang:error({'Exception', "Could not be a file path since its less that 4 characters"});
             false -> ok
         end,
-        EndIndex = (string:length(FilePath) - get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
+        EndIndex = (string:length(FilePath) - erlang:get(allbinary_java:static_key('AbPathUtilOld', 'MIN'))),
         PathWithoutExtension = string:slice(FilePath, 0, (EndIndex) - (0)),
-        case (fun(Target_N67203) -> (get({Target_N67203, '$class'})):contains(Target_N67203, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        case (fun(Target_N67203) -> (erlang:get({Target_N67203, '$class'})):contains(Target_N67203, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat(["FileWithoutExtension: ", PathWithoutExtension]), This, "getWithoutExtension()");
+            (fun(Target_N67262) -> (erlang:get({Target_N67262, '$class'})):putF(Target_N67262, allbinary_java:string_concat(["FileWithoutExtension: ", PathWithoutExtension]), This, "getWithoutExtension()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
         PathWithoutExtension.
@@ -148,9 +148,9 @@ getWithoutExtension__LString_2(This, FilePath) when (is_list(FilePath) orelse Fi
 
 isValid(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
-        case (get({This, '$class'})):isValidStart(This, Path) of
+        case (erlang:get({This, '$class'})):isValidStart(This, Path) of
             true ->
-            case (get({This, '$class'})):isValidEnd(This, Path) of
+            case (erlang:get({This, '$class'})):isValidEnd(This, Path) of
                 true ->
                 throw({'$return', true});
                 false -> ok
@@ -162,7 +162,7 @@ isValid(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
 
 isValidStart(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
-        case (lists:nth((0) + 1, Path) =:= get({get({This, abPathData}), 'SEPARATORCHAR'})) of
+        case (lists:nth((0) + 1, Path) =:= erlang:get({erlang:get({This, abPathData}), 'SEPARATORCHAR'})) of
             true ->
             throw({'$return', true});
             false ->
@@ -172,12 +172,12 @@ isValidStart(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
 
 isValidEnd(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         try
-        case (fun(Target_N67643) -> (get({Target_N67643, '$class'})):isEmpty(Target_N67643, Path) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N67643) -> (erlang:get({Target_N67643, '$class'})):isEmpty(Target_N67643, Path) end)('StringValidationUtil':getInstance()) of
             true ->
             throw({'$return', false});
             false -> ok
         end,
-        case (lists:nth(((string:length(Path) - 1)) + 1, Path) =:= get({get({This, abPathData}), 'SEPARATORCHAR'})) of
+        case (lists:nth(((string:length(Path) - 1)) + 1, Path) =:= erlang:get({erlang:get({This, abPathData}), 'SEPARATORCHAR'})) of
             true ->
             throw({'$return', true});
             false ->
@@ -186,82 +186,82 @@ isValidEnd(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 adjustStart(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-        put({local, path}, Path),
-        case (not (get({This, '$class'})):isValidStart(This, get({local, path}))) of
+        erlang:put({local, ?MODULE, 'N67834', path}, Path),
+        case (not (erlang:get({This, '$class'})):isValidStart(This, erlang:get({local, ?MODULE, 'N67834', path}))) of
             true ->
-            put({local, path}, allbinary_java:string_concat([get({get({This, abPathData}), 'SEPARATOR'}), get({local, path})]));
+            erlang:put({local, ?MODULE, 'N67834', path}, allbinary_java:string_concat([erlang:get({erlang:get({This, abPathData}), 'SEPARATOR'}), erlang:get({local, ?MODULE, 'N67834', path})]));
             false -> ok
         end,
-        get({local, path}).
+        erlang:get({local, ?MODULE, 'N67834', path}).
 
 adjustEnd(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-        put({local, path}, Path),
-        case (not (get({This, '$class'})):isValidEnd(This, get({local, path}))) of
+        erlang:put({local, ?MODULE, 'N67983', path}, Path),
+        case (not (erlang:get({This, '$class'})):isValidEnd(This, erlang:get({local, ?MODULE, 'N67983', path}))) of
             true ->
-            put({local, path}, allbinary_java:string_concat([get({local, path}), get({get({This, abPathData}), 'SEPARATOR'})]));
+            erlang:put({local, ?MODULE, 'N67983', path}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N67983', path}), erlang:get({erlang:get({This, abPathData}), 'SEPARATOR'})]));
             false -> ok
         end,
-        get({local, path}).
+        erlang:get({local, ?MODULE, 'N67983', path}).
 
 adjust(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-        put({local, path}, Path),
+        erlang:put({local, ?MODULE, 'N68132', path}, Path),
         try
-        case (fun(Target_N68143) -> (get({Target_N68143, '$class'})):isEmpty(Target_N68143, get({local, path})) end)('StringValidationUtil':getInstance()) of
+        case (fun(Target_N68143) -> (erlang:get({Target_N68143, '$class'})):isEmpty(Target_N68143, erlang:get({local, ?MODULE, 'N68132', path})) end)('StringValidationUtil':getInstance()) of
             true ->
-            throw({'$return', get({get({This, abPathData}), 'SEPARATOR'})});
+            throw({'$return', erlang:get({erlang:get({This, abPathData}), 'SEPARATOR'})});
             false -> ok
         end,
-        case (allbinary_java:index_of(get({local, path}), "\\") >= 0) of
+        case (allbinary_java:index_of(erlang:get({local, ?MODULE, 'N68132', path}), "\\") >= 0) of
             true ->
-            put({local, path}, (get({get({local, path}), '$class'})):replace(get({local, path}), $\\, get({get({This, abPathData}), 'SEPARATORCHAR'})));
+            erlang:put({local, ?MODULE, 'N68132', path}, (fun(Target_N68264) -> (erlang:get({Target_N68264, '$class'})):replace(Target_N68264, $\\, erlang:get({erlang:get({This, abPathData}), 'SEPARATORCHAR'})) end)(erlang:get({local, ?MODULE, 'N68132', path})));
             false -> ok
         end,
-        get({local, path})
+        erlang:get({local, ?MODULE, 'N68132', path})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getNameFromPath(This, CategoryPath) when (is_list(CategoryPath) orelse CategoryPath =:= undefined) ->
         try
-        put({local, endIndex}, allbinary_java:last_index_of(CategoryPath, get({get({This, abPathData}), 'SEPARATOR'}))),
-        case (get({local, endIndex}) < 0) of
+        erlang:put({local, ?MODULE, 'N68373', endIndex}, allbinary_java:last_index_of(CategoryPath, erlang:get({erlang:get({This, abPathData}), 'SEPARATOR'}))),
+        case (erlang:get({local, ?MODULE, 'N68373', endIndex}) < 0) of
             true ->
-            put({local, endIndex}, allbinary_java:last_index_of(CategoryPath, get({get({This, filePathData}), 'SEPARATORCHAR'})));
+            erlang:put({local, ?MODULE, 'N68373', endIndex}, allbinary_java:last_index_of(CategoryPath, erlang:get({erlang:get({This, filePathData}), 'SEPARATORCHAR'})));
             false -> ok
         end,
-        case (get({local, endIndex}) < 0) of
+        case (erlang:get({local, ?MODULE, 'N68373', endIndex}) < 0) of
             true ->
             throw({'$return', CategoryPath});
             false -> ok
         end,
-        case (string:length(CategoryPath) =:= (get({local, endIndex}) + 1)) of
+        case (string:length(CategoryPath) =:= (erlang:get({local, ?MODULE, 'N68373', endIndex}) + 1)) of
             true ->
-            put({local, categoryName}, string:slice(CategoryPath, 0, (get({local, endIndex})) - (0))),
-            throw({'$return', (get({This, '$class'})):getNameFromPath(This, get({local, categoryName}))});
+            erlang:put({local, ?MODULE, 'N68373', categoryName}, string:slice(CategoryPath, 0, (erlang:get({local, ?MODULE, 'N68373', endIndex})) - (0))),
+            throw({'$return', (erlang:get({This, '$class'})):getNameFromPath(This, erlang:get({local, ?MODULE, 'N68373', categoryName}))});
             false ->
-            put({local, categoryName}, string:slice(CategoryPath, (get({local, endIndex}) + 1))),
-            throw({'$return', get({local, categoryName})})
+            erlang:put({local, ?MODULE, 'N68373', categoryName}, string:slice(CategoryPath, (erlang:get({local, ?MODULE, 'N68373', endIndex}) + 1))),
+            throw({'$return', erlang:get({local, ?MODULE, 'N68373', categoryName})})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 removeNameFromPath(This, CategoryPath) when (is_list(CategoryPath) orelse CategoryPath =:= undefined) ->
         try
-        put({local, endIndex}, allbinary_java:last_index_of(CategoryPath, get({get({This, abPathData}), 'SEPARATOR'}))),
-        case (get({local, endIndex}) < 0) of
+        erlang:put({local, ?MODULE, 'N68823', endIndex}, allbinary_java:last_index_of(CategoryPath, erlang:get({erlang:get({This, abPathData}), 'SEPARATOR'}))),
+        case (erlang:get({local, ?MODULE, 'N68823', endIndex}) < 0) of
             true ->
-            put({local, endIndex}, allbinary_java:last_index_of(CategoryPath, get({get({This, filePathData}), 'SEPARATORCHAR'})));
+            erlang:put({local, ?MODULE, 'N68823', endIndex}, allbinary_java:last_index_of(CategoryPath, erlang:get({erlang:get({This, filePathData}), 'SEPARATORCHAR'})));
             false -> ok
         end,
-        case (get({local, endIndex}) < 0) of
+        case (erlang:get({local, ?MODULE, 'N68823', endIndex}) < 0) of
             true ->
             throw({'$return', 'AbPath':createAbPath()});
             false -> ok
         end,
-        case (string:length(CategoryPath) =:= (get({local, endIndex}) + 1)) of
+        case (string:length(CategoryPath) =:= (erlang:get({local, ?MODULE, 'N68823', endIndex}) + 1)) of
             true ->
-            throw({'$return', (get({This, '$class'})):removeNameFromPath(This, string:slice(CategoryPath, 0, ((get({local, endIndex}) - 1)) - (0)))});
+            throw({'$return', (erlang:get({This, '$class'})):removeNameFromPath(This, string:slice(CategoryPath, 0, ((erlang:get({local, ?MODULE, 'N68823', endIndex}) - 1)) - (0)))});
             false ->
-            CategoryName = string:slice(CategoryPath, 0, (get({local, endIndex})) - (0)),
-            throw({'$return', 'AbPath':new(CategoryName, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))})
+            CategoryName = string:slice(CategoryPath, 0, (erlang:get({local, ?MODULE, 'N68823', endIndex})) - (0)),
+            throw({'$return', 'AbPath':new(CategoryName, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

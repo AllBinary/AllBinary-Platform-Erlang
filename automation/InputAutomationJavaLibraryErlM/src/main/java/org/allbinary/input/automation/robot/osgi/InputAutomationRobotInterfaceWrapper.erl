@@ -26,17 +26,17 @@ init_fields(This) ->
 new(InputRobotInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, InputRobotInterface),
     This.
 
 '$init'(This, InputRobotInterface) ->
     init_fields(This),
-        (get({This, '$class'})):setInputRobotInterface(This, InputRobotInterface).
+        (erlang:get({This, '$class'})):setInputRobotInterface(This, InputRobotInterface).
 
 getInputRobotInterface(This) ->
-        get({This, inputRobotInterface}).
+        erlang:get({This, inputRobotInterface}).
 
 setInputRobotInterface(This, InputRobotInterface) ->
-        put({This, inputRobotInterface}, InputRobotInterface).
+        erlang:put({This, inputRobotInterface}, InputRobotInterface).
 

@@ -24,8 +24,8 @@
 -allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    put({This, currentPoints}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
+    erlang:put({This, currentPoints}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY_ARRAY'})),
+    erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
     allbinary_java:init_field(This, animationBehaviorFactory, undefined),
     ok.
 
@@ -33,25 +33,25 @@ init_fields(This) ->
 new(CurrentPoints, BasicColor, AnimationBehaviorFactory) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CurrentPoints, BasicColor, AnimationBehaviorFactory),
     This.
 
 '$init'(This, CurrentPoints, BasicColor, AnimationBehaviorFactory) when (is_tuple(CurrentPoints) orelse CurrentPoints =:= undefined) ->
     init_fields(This),
-        put({This, currentPoints}, CurrentPoints),
-        (get({This, '$class'})):setBasicColorP(This, BasicColor),
-        put({This, animationBehaviorFactory}, AnimationBehaviorFactory).
+        erlang:put({This, currentPoints}, CurrentPoints),
+        (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor),
+        erlang:put({This, animationBehaviorFactory}, AnimationBehaviorFactory).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        'VectorRotationAnimation':new(get({This, currentPoints}), (get({This, '$class'})):getBasicColorP(This), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory}))).
+        'VectorRotationAnimation':new(erlang:get({This, currentPoints}), (erlang:get({This, '$class'})):getBasicColorP(This), (fun(Target_N66088) -> (erlang:get({Target_N66088, '$class'})):getOrCreateInstance(Target_N66088) end)(erlang:get({This, animationBehaviorFactory}))).
 
 setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor).
+        erlang:put({This, basicColor}, BasicColor).
 
 getBasicColorP(This) ->
-        get({This, basicColor}).
+        erlang:get({This, basicColor}).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

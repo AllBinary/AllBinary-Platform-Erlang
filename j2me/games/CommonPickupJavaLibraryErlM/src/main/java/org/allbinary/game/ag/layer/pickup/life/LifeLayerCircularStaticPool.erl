@@ -33,7 +33,7 @@ init_fields(This) ->
 new(AllbinaryLayerFactoryInterface, Total) when is_integer(Total) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AllbinaryLayerFactoryInterface, Total),
     This.
 
@@ -44,8 +44,8 @@ new(AllbinaryLayerFactoryInterface, Total) when is_integer(Total) ->
 
 % throws Exception
 visit(This, SourceLayerInterface) ->
-        LifeLayer = (get({This, '$class'})):getNextInstance(This),
+        LifeLayer = (erlang:get({This, '$class'})):getNextInstance(This),
         LifeInterfaceCompositeInterface = SourceLayerInterface,
-        LifeInterface = (get({LifeInterfaceCompositeInterface, '$class'})):getLifeInterface(LifeInterfaceCompositeInterface),
-        (get({LifeLayer, '$class'})):visit(LifeLayer, LifeInterface).
+        LifeInterface = (erlang:get({LifeInterfaceCompositeInterface, '$class'})):getLifeInterface(LifeInterfaceCompositeInterface),
+        (erlang:get({LifeLayer, '$class'})):visit(LifeLayer, LifeInterface).
 

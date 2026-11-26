@@ -29,43 +29,43 @@ init_fields(This) ->
 new(Width, Height, Type) when is_integer(Width), is_integer(Height), is_integer(Type) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Width, Height, Type),
     This.
 
 '$init'(This, Width, Height, Type) when is_integer(Width), is_integer(Height), is_integer(Type) ->
     init_fields(This),
-        put({This, width}, Width),
-        put({This, height}, Height),
-        put({This, type}, Type).
+        erlang:put({This, width}, Width),
+        erlang:put({This, height}, Height),
+        erlang:put({This, type}, Type).
 
 getWidth(This) ->
-        get({This, width}).
+        erlang:get({This, width}).
 
 setWidth(This, Width) when is_integer(Width) ->
-        put({This, width}, Width).
+        erlang:put({This, width}, Width).
 
 getHeight(This) ->
-        get({This, height}).
+        erlang:get({This, height}).
 
 setHeight(This, Height) when is_integer(Height) ->
-        put({This, height}, Height).
+        erlang:put({This, height}, Height).
 
 getType(This) ->
-        get({This, type}).
+        erlang:get({This, type}).
 
 setType(This, Type) when is_integer(Type) ->
-        put({This, type}, Type).
+        erlang:put({This, type}, Type).
 
 toString(This) ->
         CommonLabels = 'CommonLabels':getInstance(),
         StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "BufferedImageInfo -"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'WIDTH_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getWidth(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'HEIGHT_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getHeight(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getType(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "BufferedImageInfo -"),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'WIDTH_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getWidth(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'HEIGHT_LABEL'})),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getHeight(This)),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (erlang:get({This, '$class'})):getType(This)),
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

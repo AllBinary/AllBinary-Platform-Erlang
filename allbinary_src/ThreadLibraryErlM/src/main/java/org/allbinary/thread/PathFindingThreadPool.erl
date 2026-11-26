@@ -22,7 +22,7 @@
     apply('ThreadPool', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'PathFindingThreadPool':new("PathFinding", 1, 1)),
+    erlang:put({?MODULE, instance}, 'PathFindingThreadPool':new("PathFinding", 1, 1)),
     ok.
 
 init_fields(This) ->
@@ -30,17 +30,17 @@ init_fields(This) ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('PathFindingThreadPool', instance)).
+        erlang:get(allbinary_java:static_key('PathFindingThreadPool', instance)).
 
 new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PoolName, NumThreads, Priority),
     This.
 
 '$init'(This, PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
-        'ThreadPool':'$init'(This, PoolName, NumThreads, get(allbinary_java:static_key('ThreadPool', 'NORMAL_PRIORITY'))),
+        'ThreadPool':'$init'(This, PoolName, NumThreads, erlang:get(allbinary_java:static_key('ThreadPool', 'NORMAL_PRIORITY'))),
         init_fields(This).
 
 runTaskWithPriority(This, Task) ->

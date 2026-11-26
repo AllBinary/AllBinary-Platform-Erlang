@@ -18,31 +18,31 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'InputOutputTypeData':new()),
+    erlang:put({?MODULE, instance}, 'InputOutputTypeData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NAME'}, "INPUT_OUTPUT_TYPE_NAME"),
-    put({This, 'FILE'}, "INPUT_OUTPUT_TYPE_FILE"),
-    put({This, 'RESPONSE'}, "INPUT_OUTPUT_TYPE_RESPONSE"),
-    put({This, 'DB'}, "INPUT_OUTPUT_TYPE_DB"),
-    put({This, 'JSP'}, "jsp"),
-    put({This, 'JSP_FRAGMENT'}, "jspf"),
-    put({This, 'PHP'}, "php"),
-    put({This, 'ASP'}, "asp"),
-    put({This, 'PL'}, "pl"),
-    put({This, 'DEFAULT'}, get({This, 'JSP'})),
-    put({This, 'DEFAULT_FRAGMENT'}, get({This, 'JSP_FRAGMENT'})),
+    erlang:put({This, 'NAME'}, "INPUT_OUTPUT_TYPE_NAME"),
+    erlang:put({This, 'FILE'}, "INPUT_OUTPUT_TYPE_FILE"),
+    erlang:put({This, 'RESPONSE'}, "INPUT_OUTPUT_TYPE_RESPONSE"),
+    erlang:put({This, 'DB'}, "INPUT_OUTPUT_TYPE_DB"),
+    erlang:put({This, 'JSP'}, "jsp"),
+    erlang:put({This, 'JSP_FRAGMENT'}, "jspf"),
+    erlang:put({This, 'PHP'}, "php"),
+    erlang:put({This, 'ASP'}, "asp"),
+    erlang:put({This, 'PL'}, "pl"),
+    erlang:put({This, 'DEFAULT'}, erlang:get({This, 'JSP'})),
+    erlang:put({This, 'DEFAULT_FRAGMENT'}, erlang:get({This, 'JSP_FRAGMENT'})),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('InputOutputTypeData', instance)).
+        erlang:get(allbinary_java:static_key('InputOutputTypeData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

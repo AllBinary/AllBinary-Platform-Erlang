@@ -33,34 +33,34 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
         'User':'$init'(This),
         init_fields(This),
-        put({This, affiliateSales}, 'AffiliateSales':new()).
+        erlang:put({This, affiliateSales}, 'AffiliateSales':new()).
 
 new(UserHashMap) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, UserHashMap),
     This.
 
 '$init'(This, UserHashMap) ->
         'User':'$init'(This, UserHashMap),
         init_fields(This),
-        put({This, affiliateSales}, 'AffiliateSales':new()).
+        erlang:put({This, affiliateSales}, 'AffiliateSales':new()).
 
 validateSession(This, WeblisketSession) ->
         'User':validateSession(This, WeblisketSession),
-        (get({This, '$class'})):updateSession(This, WeblisketSession).
+        (erlang:get({This, '$class'})):updateSession(This, WeblisketSession).
 
 updateSession(This, WeblisketSession) ->
-        (get({WeblisketSession, '$class'})):setStoreName(WeblisketSession, (get({This, '$class'})):getPermissions(This)).
+        (erlang:get({WeblisketSession, '$class'})):setStoreName(WeblisketSession, (erlang:get({This, '$class'})):getPermissions(This)).
 
 isSessionValid(This) ->
-        (get({get({This, affiliateSales}), '$class'})):isValid(get({This, affiliateSales})).
+        (fun(Target_N66140) -> (erlang:get({Target_N66140, '$class'})):isValid(Target_N66140) end)(erlang:get({This, affiliateSales})).
 

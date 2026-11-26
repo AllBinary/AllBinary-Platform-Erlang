@@ -30,45 +30,45 @@
     apply('IndexedAnimation', Function, Arguments).
 
 init_fields(This) ->
-    put({This, imageArray}, get(allbinary_java:static_key('NullImage', 'NULL_IMAGE_ARRAY'))),
+    erlang:put({This, imageArray}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE_ARRAY'))),
     allbinary_java:init_field(This, totalFrames, 0),
-    put({This, circularIndexUtil}, get(allbinary_java:static_key('CircularIndexUtil', 'NULL_CIRCULAR_INDEX_UTIL'))),
-    put({This, anchor}, get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, circularIndexUtil}, erlang:get(allbinary_java:static_key('CircularIndexUtil', 'NULL_CIRCULAR_INDEX_UTIL'))),
+    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
 new(ImageArray, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, ImageArray, AnimationBehavior),
     This.
 
 '$init'(This, ImageArray, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
         'IndexedAnimation':'$init'(This, AnimationBehavior),
         init_fields(This),
-        (get({This, '$class'})):setImageArray(This, ImageArray).
+        (erlang:get({This, '$class'})):setImageArray(This, ImageArray).
 
 % throws Exception
 getAnimationSize(This) ->
-        (get({This, '$class'})):getSize(This).
+        (erlang:get({This, '$class'})):getSize(This).
 
 nextFrame(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):next(get({This, circularIndexUtil})).
+        (fun(Target_N66139) -> (erlang:get({Target_N66139, '$class'})):next(Target_N66139) end)(erlang:get({This, circularIndexUtil})).
 
 previousFrame(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):previous(get({This, circularIndexUtil})).
+        (fun(Target_N66198) -> (erlang:get({Target_N66198, '$class'})):previous(Target_N66198) end)(erlang:get({This, circularIndexUtil})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index);
+        (fun(Target_N66257) -> (erlang:get({Target_N66257, '$class'})):setIndex(Target_N66257, Index) end)(erlang:get({This, circularIndexUtil}));
 setFrame(This, Argument1) ->
     'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})).
+        (fun(Target_N66343) -> (erlang:get({Target_N66343, '$class'})):getIndex(Target_N66343) end)(erlang:get({This, circularIndexUtil})).
 
 getSize(This) ->
-        get({This, totalFrames}).
+        erlang:get({This, totalFrames}).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
         ok;
@@ -79,22 +79,22 @@ getSequence(This) ->
         'PrimitiveIntUtil':getArrayInstance().
 
 getImage(This, Index) when is_integer(Index) ->
-        array:get(Index, get({This, imageArray}));
+        array:get(Index, erlang:get({This, imageArray}));
 getImage(This, Argument1) ->
     'IndexedAnimation':getImage(This, Argument1).
 
 getImageArray(This) ->
-        get({This, imageArray}).
+        erlang:get({This, imageArray}).
 
 setImageArray(This, ImageArray) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
-        put({This, imageArray}, ImageArray),
-        put({This, totalFrames}, array:size(ImageArray)),
-        put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(get({This, totalFrames})));
+        erlang:put({This, imageArray}, ImageArray),
+        erlang:put({This, totalFrames}, array:size(ImageArray)),
+        erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(erlang:get({This, totalFrames})));
 setImageArray(This, Argument1) ->
     'IndexedAnimation':setImageArray(This, Argument1).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, array:get((get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})), get({This, imageArray})), X, Y, get({This, anchor}));
+        (erlang:get({Graphics, '$class'})):drawImage(Graphics, array:get((fun(Target_N66919) -> (erlang:get({Target_N66919, '$class'})):getIndex(Target_N66919) end)(erlang:get({This, circularIndexUtil})), erlang:get({This, imageArray})), X, Y, erlang:get({This, anchor}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

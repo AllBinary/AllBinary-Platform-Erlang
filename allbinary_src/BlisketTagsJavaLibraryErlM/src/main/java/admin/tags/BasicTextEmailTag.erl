@@ -32,7 +32,7 @@
     apply('CustomTagSupport', Function, Arguments).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, subject, undefined),
     allbinary_java:init_field(This, body, undefined),
     ok.
@@ -41,7 +41,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -51,30 +51,30 @@ new() ->
         ok.
 
 setSubject(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, subject}, Value);
+        erlang:put({This, subject}, Value);
 setSubject(This, Argument1) ->
     'CustomTagSupport':setSubject(This, Argument1).
 
 setBody(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, body}, Value);
+        erlang:put({This, body}, Value);
 setBody(This, Argument1) ->
     'CustomTagSupport':setBody(This, Argument1).
 
 send(This) ->
         try
         try
-            PropertiesHashMap = (fun(Target_N66180) -> (get({Target_N66180, '$class'})):createHashMap(Target_N66180) end)('StdUtil':getInstance()),
-            (get({PropertiesHashMap, '$class'})):put(PropertiesHashMap, "Subject", get({This, subject})),
-            (get({PropertiesHashMap, '$class'})):put(PropertiesHashMap, "Body", get({This, body})),
-            AnyType = (fun(Target_N66307) -> (get({Target_N66307, '$class'})):getInstance(Target_N66307, PropertiesHashMap, get({This, pageContext})) end)('BasicTextEmailHelperFactory':new()),
-            Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "send", undefined),
-            (get({Method, '$class'})):invoke(Method, AnyType, undefined),
+            PropertiesHashMap = (fun(Target_N66180) -> (erlang:get({Target_N66180, '$class'})):createHashMap(Target_N66180) end)('StdUtil':getInstance()),
+            (erlang:get({PropertiesHashMap, '$class'})):put(PropertiesHashMap, "Subject", erlang:get({This, subject})),
+            (erlang:get({PropertiesHashMap, '$class'})):put(PropertiesHashMap, "Body", erlang:get({This, body})),
+            AnyType = (fun(Target_N66307) -> (erlang:get({Target_N66307, '$class'})):getInstance(Target_N66307, PropertiesHashMap, erlang:get({This, pageContext})) end)('BasicTextEmailHelperFactory':new()),
+            Method = (fun(Target_N66376) -> (erlang:get({Target_N66376, '$class'})):getMethod(Target_N66376, "send", undefined) end)(erlang:get({AnyType, '$class'})),
+            (erlang:get({Method, '$class'})):invoke(Method, AnyType, undefined),
             throw({'$return', "Email Sent"})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             Error = "Failed to Send Email.",
-            case (fun(Target_N66514) -> (get({Target_N66514, '$class'})):contains(Target_N66514, get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            case (fun(Target_N66514) -> (erlang:get({Target_N66514, '$class'})):contains(Target_N66514, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "send()", E);
+                (fun(Target_N66573) -> (erlang:get({Target_N66573, '$class'})):put(Target_N66573, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "send()", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             throw({'$return', Error})
@@ -85,11 +85,11 @@ send(This) ->
 doStartTag(This) ->
         try
         try
-            (fun(Target_N66708) -> (get({Target_N66708, '$class'})):print(Target_N66708, (get({This, '$class'})):send(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            (fun(Target_N66708) -> (erlang:get({Target_N66708, '$class'})):print(Target_N66708, (erlang:get({This, '$class'})):send(This)) end)((fun(Target_N66715) -> (erlang:get({Target_N66715, '$class'})):getOut(Target_N66715) end)(erlang:get({This, pageContext}))),
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            throw({'$return', get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
+            'AbResponseHandler':sendJspTagRedirect(erlang:get({This, pageContext}), E),
+            throw({'$return', erlang:get(allbinary_java:static_key('CustomTagSupport', 'SKIP_BODY'))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

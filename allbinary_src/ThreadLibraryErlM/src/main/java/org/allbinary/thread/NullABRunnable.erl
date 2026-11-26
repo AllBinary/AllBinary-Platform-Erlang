@@ -22,7 +22,7 @@
     apply('ABRunnable', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, instance}, 'NullABRunnable':new()),
+    erlang:put({?MODULE, instance}, 'NullABRunnable':new()),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,7 +41,7 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('NullABRunnable', instance)).
+        erlang:get(allbinary_java:static_key('NullABRunnable', instance)).
 
 isRunning(This) ->
         false.

@@ -34,19 +34,19 @@ init_fields(This) ->
 new(XsltFilePath, DataFilePath) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, XsltFilePath, DataFilePath),
     This.
 
 '$init'(This, XsltFilePath, DataFilePath) ->
     init_fields(This),
-        put({This, xsltFilePath}, XsltFilePath),
-        put({This, dataFilePath}, DataFilePath).
+        erlang:put({This, xsltFilePath}, XsltFilePath),
+        erlang:put({This, dataFilePath}, DataFilePath).
 
 % throws Exception
 transform(This) ->
-        InputStream = 'AbFileLocalInputStream':new('AbFile':createAbFileFromAbPath(get({This, xsltFilePath}))),
-        Document = 'DomDocumentHelper':create('AbFileLocalInputStream':new('AbFile':createAbFileFromAbPath(get({This, dataFilePath})))),
-        Result = (fun(Target_N66229) -> (get({Target_N66229, '$class'})):translate(Target_N66229, 'StreamSource':new(InputStream), 'StreamSource':new('StringBufferInputStream':new('XmlDocumentHelper':toString(Document)))) end)('XslHelper':getInstance()),
+        InputStream = 'AbFileLocalInputStream':new('AbFile':createAbFileFromAbPath(erlang:get({This, xsltFilePath}))),
+        Document = 'DomDocumentHelper':create('AbFileLocalInputStream':new('AbFile':createAbFileFromAbPath(erlang:get({This, dataFilePath})))),
+        Result = (fun(Target_N66229) -> (erlang:get({Target_N66229, '$class'})):translate(Target_N66229, 'StreamSource':new(InputStream), 'StreamSource':new('StringBufferInputStream':new('XmlDocumentHelper':toString(Document)))) end)('XslHelper':getInstance()),
         Result.
 

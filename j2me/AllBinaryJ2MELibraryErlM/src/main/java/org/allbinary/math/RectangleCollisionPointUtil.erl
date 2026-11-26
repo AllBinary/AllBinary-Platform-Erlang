@@ -26,7 +26,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -37,11 +37,11 @@ new() ->
 allPointsInside(RectX1, RectY1, RectX2, RectY2, List) when is_integer(RectX1), is_integer(RectY1), is_integer(RectX2), is_integer(RectY2) ->
         try
         RectangleCollisionUtil = 'RectangleCollisionUtil':getInstance(),
-        put({local, point}, undefined),
-        put({local, index}, (get({List, '$class'})):size(List)),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, point}, array:get(get({local, index}), get({List, objectArray}))),
-            case (not (get({RectangleCollisionUtil, '$class'})):isInside(RectangleCollisionUtil, RectX1, RectY1, RectX2, RectY2, (get({get({local, point}), '$class'})):getX(get({local, point})), (get({get({local, point}), '$class'})):getY(get({local, point})))) of
+        erlang:put({local, ?MODULE, 'N65650', point}, undefined),
+        erlang:put({local, ?MODULE, 'N65650', index}, (erlang:get({List, '$class'})):size(List)),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N65650', index}, erlang:get({local, ?MODULE, 'N65650', index}) - 1), erlang:get({local, ?MODULE, 'N65650', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N65650', point}, array:get(erlang:get({local, ?MODULE, 'N65650', index}), erlang:get({List, objectArray}))),
+            case (not (erlang:get({RectangleCollisionUtil, '$class'})):isInside(RectangleCollisionUtil, RectX1, RectY1, RectX2, RectY2, (fun(Target_N65856) -> (erlang:get({Target_N65856, '$class'})):getX(Target_N65856) end)(erlang:get({local, ?MODULE, 'N65650', point})), (fun(Target_N65872) -> (erlang:get({Target_N65872, '$class'})):getY(Target_N65872) end)(erlang:get({local, ?MODULE, 'N65650', point})))) of
                 true ->
                 throw({'$return', false});
                 false -> ok
@@ -54,11 +54,11 @@ allPointsInside(RectX1, RectY1, RectX2, RectY2, List) when is_integer(RectX1), i
 allPointsInsideCell(RectX1, RectY1, RectX2, RectY2, List, XCellSize, YCellSize) when is_integer(RectX1), is_integer(RectY1), is_integer(RectX2), is_integer(RectY2), is_integer(XCellSize), is_integer(YCellSize) ->
         try
         RectangleCollisionUtil = 'RectangleCollisionUtil':getInstance(),
-        put({local, point}, undefined),
-        put({local, index}, (get({List, '$class'})):size(List)),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, point}, array:get(get({local, index}), get({List, objectArray}))),
-            case (not (get({RectangleCollisionUtil, '$class'})):isInside(RectangleCollisionUtil, RectX1, RectY1, RectX2, RectY2, ((get({get({local, point}), '$class'})):getX(get({local, point})) * XCellSize), ((get({get({local, point}), '$class'})):getY(get({local, point})) * YCellSize))) of
+        erlang:put({local, ?MODULE, 'N66072', point}, undefined),
+        erlang:put({local, ?MODULE, 'N66072', index}, (erlang:get({List, '$class'})):size(List)),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66072', index}, erlang:get({local, ?MODULE, 'N66072', index}) - 1), erlang:get({local, ?MODULE, 'N66072', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N66072', point}, array:get(erlang:get({local, ?MODULE, 'N66072', index}), erlang:get({List, objectArray}))),
+            case (not (erlang:get({RectangleCollisionUtil, '$class'})):isInside(RectangleCollisionUtil, RectX1, RectY1, RectX2, RectY2, ((fun(Target_N66282) -> (erlang:get({Target_N66282, '$class'})):getX(Target_N66282) end)(erlang:get({local, ?MODULE, 'N66072', point})) * XCellSize), ((fun(Target_N66311) -> (erlang:get({Target_N66311, '$class'})):getY(Target_N66311) end)(erlang:get({local, ?MODULE, 'N66072', point})) * YCellSize))) of
                 true ->
                 throw({'$return', false});
                 false -> ok

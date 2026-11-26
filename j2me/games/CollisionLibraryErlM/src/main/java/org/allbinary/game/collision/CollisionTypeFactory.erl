@@ -18,20 +18,20 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'CollisionTypeFactory':new()),
+    erlang:put({?MODULE, 'SINGLETON'}, 'CollisionTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'NONE'}, 'CollisionType':new("None")),
-    put({This, 'DAMAGE'}, 'CollisionType':new("Damage")),
-    put({This, 'PICKUP'}, 'CollisionType':new("Pickup")),
-    put({This, 'COLLISION'}, 'CollisionType':new("Collision")),
+    erlang:put({This, 'NONE'}, 'CollisionType':new("None")),
+    erlang:put({This, 'DAMAGE'}, 'CollisionType':new("Damage")),
+    erlang:put({This, 'PICKUP'}, 'CollisionType':new("Pickup")),
+    erlang:put({This, 'COLLISION'}, 'CollisionType':new("Collision")),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,5 +40,5 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('CollisionTypeFactory', 'SINGLETON')).
+        erlang:get(allbinary_java:static_key('CollisionTypeFactory', 'SINGLETON')).
 

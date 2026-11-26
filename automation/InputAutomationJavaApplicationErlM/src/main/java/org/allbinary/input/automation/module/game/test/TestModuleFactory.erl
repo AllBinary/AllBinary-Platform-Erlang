@@ -27,7 +27,7 @@
     apply('AbstractInputAutomationFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, 'NAME'}, allbinary_java:string_concat(["Test New Game", get(allbinary_java:static_key('InputAutomationModuleData', 'MODULE_NAME_END'))])),
+    erlang:put({?MODULE, 'NAME'}, allbinary_java:string_concat(["Test New Game", erlang:get(allbinary_java:static_key('InputAutomationModuleData', 'MODULE_NAME_END'))])),
     ok.
 
 init_fields(This) ->
@@ -38,19 +38,19 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'AbstractInputAutomationFactory':'$init'(This, get(allbinary_java:static_key('TestModuleFactory', 'NAME')), 'BlankModuleConfigurationJPanel':new()),
+        'AbstractInputAutomationFactory':'$init'(This, erlang:get(allbinary_java:static_key('TestModuleFactory', 'NAME')), 'BlankModuleConfigurationJPanel':new()),
         init_fields(This).
 
 getName(This) ->
-        get(allbinary_java:static_key('TestModuleFactory', 'NAME')).
+        erlang:get(allbinary_java:static_key('TestModuleFactory', 'NAME')).
 
 getConfigurationJPanel(This) ->
-        get({This, blankModuleConfigurationJPanel}).
+        erlang:get({This, blankModuleConfigurationJPanel}).
 
 % throws Exception
 getInstance(This) ->

@@ -35,23 +35,23 @@ init_fields(This) ->
 new(Direction, OwnerLayerInterface, GameInput) when (is_tuple(Direction) orelse Direction =:= undefined) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, Direction, OwnerLayerInterface, GameInput),
     This.
 
 '$init'(This, Direction, OwnerLayerInterface, GameInput) when (is_tuple(Direction) orelse Direction =:= undefined) ->
         'BasicAI':'$init'(This, OwnerLayerInterface, GameInput),
         init_fields(This),
-        put({This, direction}, Direction).
+        erlang:put({This, direction}, Direction).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        case get({This, isEven}) of
+        case erlang:get({This, isEven}) of
             true ->
-            'BasicAI':processKeyAI(This, array:get(0, get({This, direction}))),
-            put({This, isEven}, false);
+            'BasicAI':processKeyAI(This, array:get(0, erlang:get({This, direction}))),
+            erlang:put({This, isEven}, false);
             false ->
-            'BasicAI':processKeyAI(This, get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
-            put({This, isEven}, true)
+            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
+            erlang:put({This, isEven}, true)
         end.
 

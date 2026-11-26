@@ -21,19 +21,19 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, gameFeatureChoiceGroupsExclusive}, 'GameFeatureChoiceGroups':new()),
-    put({?MODULE, gameFeatureChoiceGroupsMultiple}, 'GameFeatureChoiceGroups':new()),
+    erlang:put({?MODULE, gameFeatureChoiceGroupsExclusive}, 'GameFeatureChoiceGroups':new()),
+    erlang:put({?MODULE, gameFeatureChoiceGroupsMultiple}, 'GameFeatureChoiceGroups':new()),
     ok.
 
 init_fields(This) ->
-    put({This, hashtable}, (fun(Target_N65770) -> (get({Target_N65770, '$class'})):createHashtable(Target_N65770) end)('StdUtil':getInstance())),
+    erlang:put({This, hashtable}, (fun(Target_N65770) -> (erlang:get({Target_N65770, '$class'})):createHashtable(Target_N65770) end)('StdUtil':getInstance())),
     ok.
 
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -42,14 +42,14 @@ new() ->
         ok.
 
 getExclusiveInstance() ->
-        get(allbinary_java:static_key('GameFeatureChoiceGroups', gameFeatureChoiceGroupsExclusive)).
+        erlang:get(allbinary_java:static_key('GameFeatureChoiceGroups', gameFeatureChoiceGroupsExclusive)).
 
 getMultipleInstance() ->
-        get(allbinary_java:static_key('GameFeatureChoiceGroups', gameFeatureChoiceGroupsMultiple)).
+        erlang:get(allbinary_java:static_key('GameFeatureChoiceGroups', gameFeatureChoiceGroupsMultiple)).
 
 get(This) ->
-        get({This, hashtable}).
+        erlang:get({This, hashtable}).
 
 add(This, Name, List) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), Name, List).
+        (fun(Target_N66029) -> (erlang:get({Target_N66029, '$class'})):put(Target_N66029, Name, List) end)(erlang:get({This, hashtable})).
 

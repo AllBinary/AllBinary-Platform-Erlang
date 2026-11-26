@@ -31,18 +31,18 @@ init_fields(This) ->
 new(MultipleScrollSelectionForm) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, MultipleScrollSelectionForm),
     This.
 
 '$init'(This, MultipleScrollSelectionForm) ->
     'ItemIndexPaintable':'$init'(This),
     init_fields(This),
-        put({This, multipleScrollSelectionForm}, MultipleScrollSelectionForm).
+        erlang:put({This, multipleScrollSelectionForm}, MultipleScrollSelectionForm).
 
 % throws Exception
 paint(This, Graphics, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        (get({get({This, multipleScrollSelectionForm}), '$class'})):paintVertical(get({This, multipleScrollSelectionForm}), Graphics, Index, Item, Dx, Dy);
+        (fun(Target_N65769) -> (erlang:get({Target_N65769, '$class'})):paintVertical(Target_N65769, Graphics, Index, Item, Dx, Dy) end)(erlang:get({This, multipleScrollSelectionForm}));
 paint(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'ItemIndexPaintable':paint(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

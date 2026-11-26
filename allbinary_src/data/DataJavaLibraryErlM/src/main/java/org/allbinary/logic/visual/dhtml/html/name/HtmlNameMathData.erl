@@ -18,25 +18,25 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'HtmlNameMathData':new()),
+    erlang:put({?MODULE, instance}, 'HtmlNameMathData':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'EQUALS'}, "_EQUALS_"),
-    put({This, 'PLUS'}, "_PLUS_"),
-    put({This, 'MINUS'}, "_MINUS_"),
-    put({This, 'DIVIDE'}, "_DIVIDE_"),
-    put({This, 'MULTIPLY'}, "_MULTIPLY_"),
+    erlang:put({This, 'EQUALS'}, "_EQUALS_"),
+    erlang:put({This, 'PLUS'}, "_PLUS_"),
+    erlang:put({This, 'MINUS'}, "_MINUS_"),
+    erlang:put({This, 'DIVIDE'}, "_DIVIDE_"),
+    erlang:put({This, 'MULTIPLY'}, "_MULTIPLY_"),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('HtmlNameMathData', instance)).
+        erlang:get(allbinary_java:static_key('HtmlNameMathData', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 

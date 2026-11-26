@@ -33,34 +33,34 @@
 init_fields(This) ->
     allbinary_java:init_field(This, weaponLayerCircularStaticPool, undefined),
     allbinary_java:init_field(This, total, 0),
-    put({This, 'TOTAL_ANGLE'}, trunc(get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}))),
+    erlang:put({This, 'TOTAL_ANGLE'}, trunc(erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}))),
     ok.
 
 
 new(AnimationInterface, SourceLayerInterface, WeaponLayerCircularStaticPool, Total, WeaponProperties, ScoreableInterface, RelativeRelationship) when is_integer(Total) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnimationInterface, SourceLayerInterface, WeaponLayerCircularStaticPool, Total, WeaponProperties, ScoreableInterface, RelativeRelationship),
     This.
 
 '$init'(This, AnimationInterface, SourceLayerInterface, WeaponLayerCircularStaticPool, Total, WeaponProperties, ScoreableInterface, RelativeRelationship) when is_integer(Total) ->
         'BasicWeaponPart':'$init'(This, AnimationInterface, SourceLayerInterface, WeaponProperties, ScoreableInterface, RelativeRelationship),
         init_fields(This),
-        put({This, total}, Total),
-        put({This, weaponLayerCircularStaticPool}, WeaponLayerCircularStaticPool).
+        erlang:put({This, total}, Total),
+        erlang:put({This, weaponLayerCircularStaticPool}, WeaponLayerCircularStaticPool).
 
 % throws Exception
 processScore(This, AllbinaryLayerManager, Angle, OtherAngle, WeaponProperties, ScoreableInterface) when is_integer(Angle), is_integer(OtherAngle) ->
-        Increment = ((((get({This, total}) - 1)) div get({This, 'TOTAL_ANGLE'}))),
-        MinAngle = ((Angle - ((((Increment * get({This, total}))) bsr 1)))),
-        put({local, next}, 0),
-        put({local, weaponLayer}, undefined),
+        Increment = ((((erlang:get({This, total}) - 1)) div erlang:get({This, 'TOTAL_ANGLE'}))),
+        MinAngle = ((Angle - ((((Increment * erlang:get({This, total}))) bsr 1)))),
+        erlang:put({local, ?MODULE, 'N66282', next}, 0),
+        erlang:put({local, ?MODULE, 'N66282', weaponLayer}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, weaponLayer}, (get({get({This, weaponLayerCircularStaticPool}), '$class'})):getInstanceWeaponLayer(get({This, weaponLayerCircularStaticPool}), (get({This, '$class'})):getOwnerLayerInterface(This), (get({get({This, relativeRelationship}), '$class'})):getX(get({This, relativeRelationship})), (get({get({This, relativeRelationship}), '$class'})):getY(get({This, relativeRelationship})), 0, ((MinAngle + Increment)), OtherAngle, WeaponProperties, ScoreableInterface)),
-            (get({AllbinaryLayerManager, '$class'})):append(AllbinaryLayerManager, get({local, weaponLayer})),
-            put({local, next}, (get({local, next}) + Increment))
-        end, lists:seq(0, get({This, total}) - 1));
+            erlang:put({local, ?MODULE, 'N66282', weaponLayer}, (fun(Target_N66549) -> (erlang:get({Target_N66549, '$class'})):getInstanceWeaponLayer(Target_N66549, (erlang:get({This, '$class'})):getOwnerLayerInterface(This), (fun(Target_N66580) -> (erlang:get({Target_N66580, '$class'})):getX(Target_N66580) end)(erlang:get({This, relativeRelationship})), (fun(Target_N66599) -> (erlang:get({Target_N66599, '$class'})):getY(Target_N66599) end)(erlang:get({This, relativeRelationship})), 0, ((MinAngle + Increment)), OtherAngle, WeaponProperties, ScoreableInterface) end)(erlang:get({This, weaponLayerCircularStaticPool}))),
+            (erlang:get({AllbinaryLayerManager, '$class'})):append(AllbinaryLayerManager, erlang:get({local, ?MODULE, 'N66282', weaponLayer})),
+            erlang:put({local, ?MODULE, 'N66282', next}, (erlang:get({local, ?MODULE, 'N66282', next}) + Increment))
+        end, lists:seq(0, erlang:get({This, total}) - 1));
 processScore(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'BasicWeaponPart':processScore(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 

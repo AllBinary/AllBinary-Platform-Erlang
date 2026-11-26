@@ -18,21 +18,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'J2MEKeyFactory':new()),
+    erlang:put({?MODULE, instance}, 'J2MEKeyFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, gameKeyFactory}, 'GameKeyFactory':getInstance()),
+    erlang:put({This, gameKeyFactory}, 'GameKeyFactory':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('J2MEKeyFactory', instance)).
+        erlang:get(allbinary_java:static_key('J2MEKeyFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,17 +41,17 @@ new() ->
         ok.
 
 init(This) ->
-        GameKeyArray = array:from_list([get({get({This, gameKeyFactory}), 'DOWN'}), get({get({This, gameKeyFactory}), 'FIRE'}), get({get({This, gameKeyFactory}), 'GAME_A'}), get({get({This, gameKeyFactory}), 'GAME_B'}), get({get({This, gameKeyFactory}), 'GAME_C'}), get({get({This, gameKeyFactory}), 'GAME_D'}), get({get({This, gameKeyFactory}), 'KEY_NUM0'}), get({get({This, gameKeyFactory}), 'KEY_NUM1'}), get({get({This, gameKeyFactory}), 'KEY_NUM2'}), get({get({This, gameKeyFactory}), 'KEY_NUM3'}), get({get({This, gameKeyFactory}), 'KEY_NUM4'}), get({get({This, gameKeyFactory}), 'KEY_NUM5'}), get({get({This, gameKeyFactory}), 'KEY_NUM6'}), get({get({This, gameKeyFactory}), 'KEY_NUM7'}), get({get({This, gameKeyFactory}), 'KEY_NUM8'}), get({get({This, gameKeyFactory}), 'KEY_NUM9'}), get({get({This, gameKeyFactory}), 'KEY_POUND'}), get({get({This, gameKeyFactory}), 'KEY_STAR'}), get({get({This, gameKeyFactory}), 'LEFT'}), get({get({This, gameKeyFactory}), 'LEVEL_DOWN'}), get({get({This, gameKeyFactory}), 'LEVEL_UP'}), get({get({This, gameKeyFactory}), 'NONE'}), get({get({This, gameKeyFactory}), 'RIGHT'}), get({get({This, gameKeyFactory}), 'UP'})]),
+        GameKeyArray = array:from_list([erlang:get({erlang:get({This, gameKeyFactory}), 'DOWN'}), erlang:get({erlang:get({This, gameKeyFactory}), 'FIRE'}), erlang:get({erlang:get({This, gameKeyFactory}), 'GAME_A'}), erlang:get({erlang:get({This, gameKeyFactory}), 'GAME_B'}), erlang:get({erlang:get({This, gameKeyFactory}), 'GAME_C'}), erlang:get({erlang:get({This, gameKeyFactory}), 'GAME_D'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM0'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM1'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM2'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM3'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM4'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM5'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM6'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM7'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM8'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_NUM9'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_POUND'}), erlang:get({erlang:get({This, gameKeyFactory}), 'KEY_STAR'}), erlang:get({erlang:get({This, gameKeyFactory}), 'LEFT'}), erlang:get({erlang:get({This, gameKeyFactory}), 'LEVEL_DOWN'}), erlang:get({erlang:get({This, gameKeyFactory}), 'LEVEL_UP'}), erlang:get({erlang:get({This, gameKeyFactory}), 'NONE'}), erlang:get({erlang:get({This, gameKeyFactory}), 'RIGHT'}), erlang:get({erlang:get({This, gameKeyFactory}), 'UP'})]),
         InputFactory = 'InputFactory':getInstance(),
-        put({local, index}, array:size(GameKeyArray)),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (get({InputFactory, '$class'})):add(InputFactory, (fun(Target_N66334) -> (get({Target_N66334, '$class'})):getId(Target_N66334) end)(array:get(get({local, index}), GameKeyArray)), array:get(get({local, index}), GameKeyArray)),
+        erlang:put({local, ?MODULE, 'N65760', index}, array:size(GameKeyArray)),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N65760', index}, erlang:get({local, ?MODULE, 'N65760', index}) - 1), erlang:get({local, ?MODULE, 'N65760', index}) end >= 0) of true ->
+            (erlang:get({InputFactory, '$class'})):add(InputFactory, (fun(Target_N66334) -> (erlang:get({Target_N66334, '$class'})):getId(Target_N66334) end)(array:get(erlang:get({local, ?MODULE, 'N65760', index}), GameKeyArray)), array:get(erlang:get({local, ?MODULE, 'N65760', index}), GameKeyArray)),
             Loop();
         false -> ok end end)().
 
 isSubmission(This, Input) ->
         try
-        case (Input =:= get({get({This, gameKeyFactory}), 'FIRE'})) of
+        case (Input =:= erlang:get({erlang:get({This, gameKeyFactory}), 'FIRE'})) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -61,7 +61,7 @@ isSubmission(This, Input) ->
 
 isDelete(This, Input) ->
         try
-        case (Input =:= get({get({This, gameKeyFactory}), 'GAME_D'})) of
+        case (Input =:= erlang:get({erlang:get({This, gameKeyFactory}), 'GAME_D'})) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -74,7 +74,7 @@ isBackSpace(This, Input) ->
 
 isUp(This, Input) ->
         try
-        case (Input =:= get({get({This, gameKeyFactory}), 'UP'})) of
+        case (Input =:= erlang:get({erlang:get({This, gameKeyFactory}), 'UP'})) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -84,7 +84,7 @@ isUp(This, Input) ->
 
 isDown(This, Input) ->
         try
-        case (Input =:= get({get({This, gameKeyFactory}), 'DOWN'})) of
+        case (Input =:= erlang:get({erlang:get({This, gameKeyFactory}), 'DOWN'})) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -94,7 +94,7 @@ isDown(This, Input) ->
 
 isLeft(This, Input) ->
         try
-        case (Input =:= get({get({This, gameKeyFactory}), 'LEFT'})) of
+        case (Input =:= erlang:get({erlang:get({This, gameKeyFactory}), 'LEFT'})) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -104,7 +104,7 @@ isLeft(This, Input) ->
 
 isRight(This, Input) ->
         try
-        case (Input =:= get({get({This, gameKeyFactory}), 'RIGHT'})) of
+        case (Input =:= erlang:get({erlang:get({This, gameKeyFactory}), 'RIGHT'})) of
             true ->
             throw({'$return', true});
             false -> ok
@@ -114,7 +114,7 @@ isRight(This, Input) ->
 
 isEnter(This, Input) ->
         try
-        case (Input =:= get({get({This, gameKeyFactory}), 'FIRE'})) of
+        case (Input =:= erlang:get({erlang:get({This, gameKeyFactory}), 'FIRE'})) of
             true ->
             throw({'$return', true});
             false -> ok

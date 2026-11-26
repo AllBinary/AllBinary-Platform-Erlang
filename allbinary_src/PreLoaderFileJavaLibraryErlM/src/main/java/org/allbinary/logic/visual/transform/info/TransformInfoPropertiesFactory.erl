@@ -28,21 +28,21 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'TransformInfoPropertiesFactory':new()),
+    erlang:put({?MODULE, instance}, 'TransformInfoPropertiesFactory':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     ok.
 
 
 getInstance() ->
-        get(allbinary_java:static_key('TransformInfoPropertiesFactory', instance)).
+        erlang:get(allbinary_java:static_key('TransformInfoPropertiesFactory', instance)).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -52,31 +52,31 @@ new() ->
 
 % throws Exception
 getInstance(This, Node) ->
-        TransformInfoChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
+        TransformInfoChildNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
         TransformInfoData = 'TransformInfoData':getInstance(),
-        Attributes = (get({Node, '$class'})):getAttributes(Node),
-        AttrNode = (get({Attributes, '$class'})):getNamedItem(Attributes, get({TransformInfoData, 'NAME'})),
-        Name = (get({AttrNode, '$class'})):getValue(AttrNode),
-        case (fun(Target_N66377) -> (get({Target_N66377, '$class'})):contains(Target_N66377, get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+        Attributes = (erlang:get({Node, '$class'})):getAttributes(Node),
+        AttrNode = (erlang:get({Attributes, '$class'})):getNamedItem(Attributes, erlang:get({TransformInfoData, 'NAME'})),
+        Name = (erlang:get({AttrNode, '$class'})):getValue(AttrNode),
+        case (fun(Target_N66377) -> (erlang:get({Target_N66377, '$class'})):contains(Target_N66377, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), allbinary_java:string_concat([allbinary_java:string_concat([get({'CommonLabels':getInstance(), 'NEXT'}), " View Name: "]), Name]), This, "toTransformInfoPropertiesHashMap()");
+            (fun(Target_N66436) -> (erlang:get({Target_N66436, '$class'})):putF(Target_N66436, allbinary_java:string_concat([allbinary_java:string_concat([erlang:get({'CommonLabels':getInstance(), 'NEXT'}), " View Name: "]), Name]), This, "toTransformInfoPropertiesHashMap()") end)(erlang:get({This, logUtil}));
             false -> ok
         end,
-        LabelNode = 'DomSearchHelper':getNodeNoThrow(get({TransformInfoData, 'LABEL'}), TransformInfoChildNodeList),
-        put({local, label}, 'DomNodeHelper':getTextNodesValue(LabelNode)),
-        case (get({local, label}) =:= undefined) of
+        LabelNode = 'DomSearchHelper':getNodeNoThrow(erlang:get({TransformInfoData, 'LABEL'}), TransformInfoChildNodeList),
+        erlang:put({local, ?MODULE, 'N66085', label}, 'DomNodeHelper':getTextNodesValue(LabelNode)),
+        case (erlang:get({local, ?MODULE, 'N66085', label}) =:= undefined) of
             true ->
-            put({local, label}, Name);
+            erlang:put({local, ?MODULE, 'N66085', label}, Name);
             false -> ok
         end,
-        DescriptionNode = 'DomSearchHelper':getNode(get({TransformInfoData, 'DESCRIPTION'}), TransformInfoChildNodeList),
+        DescriptionNode = 'DomSearchHelper':getNode(erlang:get({TransformInfoData, 'DESCRIPTION'}), TransformInfoChildNodeList),
         Description = 'DomNodeHelper':getTextNodesValue(DescriptionNode),
-        ObjectFileNode = 'DomSearchHelper':getNode(get({TransformInfoData, 'OBJECTFILENAME'}), TransformInfoChildNodeList),
+        ObjectFileNode = 'DomSearchHelper':getNode(erlang:get({TransformInfoData, 'OBJECTFILENAME'}), TransformInfoChildNodeList),
         ObjectFileName = 'DomNodeHelper':getTextNodeValue(ObjectFileNode),
-        ObjectConfigFileNode = 'DomSearchHelper':getNode(get({TransformInfoData, 'OBJECTCONFIGFILENAME'}), TransformInfoChildNodeList),
+        ObjectConfigFileNode = 'DomSearchHelper':getNode(erlang:get({TransformInfoData, 'OBJECTCONFIGFILENAME'}), TransformInfoChildNodeList),
         ObjectConfigFileName = 'DomNodeHelper':getTextNodeValue(ObjectConfigFileNode),
-        TemplateFileNode = 'DomSearchHelper':getNode(get({TransformInfoData, 'TEMPLATEFILENAME'}), TransformInfoChildNodeList),
+        TemplateFileNode = 'DomSearchHelper':getNode(erlang:get({TransformInfoData, 'TEMPLATEFILENAME'}), TransformInfoChildNodeList),
         TemplateFileName = 'DomNodeHelper':getTextNodeValue(TemplateFileNode),
-        TransformInfoProperties = 'TransformInfoProperties':new(Name, get({local, label}), Description, ObjectFileName, ObjectConfigFileName, TemplateFileName),
+        TransformInfoProperties = 'TransformInfoProperties':new(Name, erlang:get({local, ?MODULE, 'N66085', label}), Description, ObjectFileName, ObjectConfigFileName, TemplateFileName),
         TransformInfoProperties.
 

@@ -31,7 +31,7 @@ init_fields(This) ->
 new(AnyType) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType),
     This.
 
@@ -40,24 +40,24 @@ new(AnyType) ->
         init_fields(This).
 
 setDx(This, Dx) when is_integer(Dx) ->
-        put({This, dx}, Dx);
+        erlang:put({This, dx}, Dx);
 setDx(This, Argument1) ->
     'AllBinaryEventObject':setDx(This, Argument1).
 
 getDx(This) ->
-        get({This, dx}).
+        erlang:get({This, dx}).
 
 setDy(This, Dy) when is_integer(Dy) ->
-        put({This, dy}, Dy);
+        erlang:put({This, dy}, Dy);
 setDy(This, Argument1) ->
     'AllBinaryEventObject':setDy(This, Argument1).
 
 getDy(This) ->
-        get({This, dy}).
+        erlang:get({This, dy}).
 
 setDxDy(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        put({This, dx}, Dx),
-        put({This, dy}, Dy);
+        erlang:put({This, dx}, Dx),
+        erlang:put({This, dy}, Dy);
 setDxDy(This, Argument1, Argument2) ->
     'AllBinaryEventObject':setDxDy(This, Argument1, Argument2).
 

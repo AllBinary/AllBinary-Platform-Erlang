@@ -30,21 +30,21 @@ init_fields(This) ->
 new(AnyType, DemoGameMidletState) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, AnyType, DemoGameMidletState),
     This.
 
 '$init'(This, AnyType, DemoGameMidletState) ->
         'AllBinaryEventObject':'$init'(This, AnyType),
         init_fields(This),
-        put({This, demoGameMidletState}, DemoGameMidletState).
+        erlang:put({This, demoGameMidletState}, DemoGameMidletState).
 
 init(This, AnyType) ->
-        (get({This, '$class'})):setSource(This, AnyType).
+        (erlang:get({This, '$class'})):setSource(This, AnyType).
 
 setDemoGameMidletState(This, DemoGameMidletState) ->
-        put({This, demoGameMidletState}, DemoGameMidletState).
+        erlang:put({This, demoGameMidletState}, DemoGameMidletState).
 
 getDemoGameMidletState(This) ->
-        get({This, demoGameMidletState}).
+        erlang:get({This, demoGameMidletState}).
 

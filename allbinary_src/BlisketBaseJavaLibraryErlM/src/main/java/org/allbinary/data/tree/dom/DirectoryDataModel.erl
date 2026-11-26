@@ -33,55 +33,55 @@
 init_fields(This) ->
     allbinary_java:init_field(This, fileBasicArrayList, undefined),
     allbinary_java:init_field(This, transformDocumentInterface, undefined),
-    put({This, 'NO_TYPE'}, 0),
+    erlang:put({This, 'NO_TYPE'}, 0),
     ok.
 
 
 new(File) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, File),
     This.
 
 '$init'(This, File) ->
     init_fields(This),
-        put({This, fileBasicArrayList}, (fun(Target_N66042) -> (get({Target_N66042, '$class'})):search(Target_N66042, File) end)('Directory':getInstance())),
-        put({This, transformDocumentInterface}, 'TransformDocumentFactory':getInstance()).
+        erlang:put({This, fileBasicArrayList}, (fun(Target_N66042) -> (erlang:get({Target_N66042, '$class'})):search(Target_N66042, File) end)('Directory':getInstance())),
+        erlang:put({This, transformDocumentInterface}, 'TransformDocumentFactory':getInstance()).
 
 getTypeId(This) ->
-        get({This, 'NO_TYPE'}).
+        erlang:get({This, 'NO_TYPE'}).
 
 % throws Exception
 getTransformInfoInterface(This) ->
         undefined.
 
 setTransformDocumentInterface(This, TransformDocumentInterface) ->
-        put({This, transformDocumentInterface}, TransformDocumentInterface).
+        erlang:put({This, transformDocumentInterface}, TransformDocumentInterface).
 
 getTransformDocumentInterface(This) ->
-        get({This, transformDocumentInterface}).
+        erlang:get({This, transformDocumentInterface}).
 
 % throws Exception
 toXmlNode(This, Document) ->
-        DirNode = (get({Document, '$class'})):createElement(Document, "dir"),
-        Size = (get({get({This, fileBasicArrayList}), '$class'})):size(get({This, fileBasicArrayList})),
-        put({local, nextFile}, undefined),
-        put({local, fileNode}, undefined),
+        DirNode = (erlang:get({Document, '$class'})):createElement(Document, "dir"),
+        Size = (fun(Target_N66499) -> (erlang:get({Target_N66499, '$class'})):size(Target_N66499) end)(erlang:get({This, fileBasicArrayList})),
+        erlang:put({local, ?MODULE, 'N66416', nextFile}, undefined),
+        erlang:put({local, ?MODULE, 'N66416', fileNode}, undefined),
         lists:foreach(fun(Index) ->
-            put({local, nextFile}, (get({get({This, fileBasicArrayList}), '$class'})):get(get({This, fileBasicArrayList}), Index)),
-            put({local, fileNode}, (fun(Target_N66666) -> (get({Target_N66666, '$class'})):toXmlNode(Target_N66666, Document) end)('FileDomDataModel':new(get({local, nextFile})))),
-            (get({DirNode, '$class'})):appendChild(DirNode, get({local, fileNode}))
+            erlang:put({local, ?MODULE, 'N66416', nextFile}, (fun(Target_N66610) -> (erlang:get({Target_N66610, '$class'})):get(Target_N66610, Index) end)(erlang:get({This, fileBasicArrayList}))),
+            erlang:put({local, ?MODULE, 'N66416', fileNode}, (fun(Target_N66666) -> (erlang:get({Target_N66666, '$class'})):toXmlNode(Target_N66666, Document) end)('FileDomDataModel':new(erlang:get({local, ?MODULE, 'N66416', nextFile})))),
+            (erlang:get({DirNode, '$class'})):appendChild(DirNode, erlang:get({local, ?MODULE, 'N66416', fileNode}))
         end, lists:seq(0, Size - 1)),
         DirNode.
 
 % throws Exception
 toXmlDoc(This) ->
-        (fun(Target_N66894) -> (get({Target_N66894, '$class'})):getDoc(Target_N66894) end)((get({This, '$class'})):getTransformDocumentInterface(This)).
+        (fun(Target_N66894) -> (erlang:get({Target_N66894, '$class'})):getDoc(Target_N66894) end)((erlang:get({This, '$class'})):getTransformDocumentInterface(This)).
 
 % throws Exception
 view(This) ->
-        Node = (get({This, '$class'})):toXmlNode(This, (fun(Target_N66978) -> (get({Target_N66978, '$class'})):getDoc(Target_N66978) end)((get({This, '$class'})):getTransformDocumentInterface(This))),
-        (fun(Target_N67018) -> (get({Target_N67018, '$class'})):appendChild(Target_N67018, Node) end)((fun(Target_N67025) -> (get({Target_N67025, '$class'})):getBaseNode(Target_N67025) end)((get({This, '$class'})):getTransformDocumentInterface(This))),
-        'XmlDocumentHelper':toString((fun(Target_N67077) -> (get({Target_N67077, '$class'})):getDoc(Target_N67077) end)((get({This, '$class'})):getTransformDocumentInterface(This))).
+        Node = (erlang:get({This, '$class'})):toXmlNode(This, (fun(Target_N66978) -> (erlang:get({Target_N66978, '$class'})):getDoc(Target_N66978) end)((erlang:get({This, '$class'})):getTransformDocumentInterface(This))),
+        (fun(Target_N67018) -> (erlang:get({Target_N67018, '$class'})):appendChild(Target_N67018, Node) end)((fun(Target_N67025) -> (erlang:get({Target_N67025, '$class'})):getBaseNode(Target_N67025) end)((erlang:get({This, '$class'})):getTransformDocumentInterface(This))),
+        'XmlDocumentHelper':toString((fun(Target_N67077) -> (erlang:get({Target_N67077, '$class'})):getDoc(Target_N67077) end)((erlang:get({This, '$class'})):getTransformDocumentInterface(This))).
 

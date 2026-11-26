@@ -33,22 +33,22 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'SimpleFileUtil':new()),
+    erlang:put({?MODULE, instance}, 'SimpleFileUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'NULL_WRITER'}, 'SimpleFileUtil':nullWriter()),
-    put({This, 'NULL_READER'}, 'SimpleFileUtil':nullReader()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, nullUtil}, 'NullUtil':getInstance()),
-    put({This, streamUtil}, 'StreamUtil':getInstance()),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, 'NULL_WRITER'}, 'SimpleFileUtil':nullWriter()),
+    erlang:put({This, 'NULL_READER'}, 'SimpleFileUtil':nullReader()),
+    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
+    erlang:put({This, nullUtil}, 'NullUtil':getInstance()),
+    erlang:put({This, streamUtil}, 'StreamUtil':getInstance()),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -57,19 +57,19 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('SimpleFileUtil', instance)).
+        erlang:get(allbinary_java:static_key('SimpleFileUtil', instance)).
 
 nullOutputStream() ->
-        get(allbinary_java:static_key('NullOutputStream', 'NULL_OUTPUT_STREAM')).
+        erlang:get(allbinary_java:static_key('NullOutputStream', 'NULL_OUTPUT_STREAM')).
 
 nullWriter() ->
-        get(allbinary_java:static_key('NullWriter', 'NULL_WRITER')).
+        erlang:get(allbinary_java:static_key('NullWriter', 'NULL_WRITER')).
 
 nullReader() ->
-        get(allbinary_java:static_key('NullReader', 'NULL_READER')).
+        erlang:get(allbinary_java:static_key('NullReader', 'NULL_READER')).
 
 loadFileAsList(This, InputStream, Max, ByteArray1) when is_integer(Max), (is_tuple(ByteArray1) orelse ByteArray1 =:= undefined) ->
-        (get({This, '$class'})):loadFileAsListReturnLine(This, InputStream, Max, ByteArray1, 0).
+        (erlang:get({This, '$class'})):loadFileAsListReturnLine(This, InputStream, Max, ByteArray1, 0).
 
 loadFileAsListReturnLine(This, InputStream, Max, ByteArray1, IncludeReturnLine) when is_integer(Max), (is_tuple(ByteArray1) orelse ByteArray1 =:= undefined), is_integer(IncludeReturnLine) ->
         try
@@ -79,43 +79,43 @@ loadFileAsListReturnLine(This, InputStream, Max, ByteArray1, IncludeReturnLine) 
             throw({'$return', StringList});
             false -> ok
         end,
-        put({local, byteArray}, get({get({This, nullUtil}), 'NULL_BYTE_ARRAY'})),
+        erlang:put({local, ?MODULE, 'N66695', byteArray}, erlang:get({erlang:get({This, nullUtil}), 'NULL_BYTE_ARRAY'})),
         try
             OutputStream2 = 'ByteArrayOutputStream':new(Max),
-            put({local, byteArray}, (get({get({This, streamUtil}), '$class'})):getByteArray(get({This, streamUtil}), InputStream, OutputStream2, ByteArray1)),
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), InputStream)
+            erlang:put({local, ?MODULE, 'N66695', byteArray}, (fun(Target_N66915) -> (erlang:get({Target_N66915, '$class'})):getByteArray(Target_N66915, InputStream, OutputStream2, ByteArray1) end)(erlang:get({This, streamUtil}))),
+            (fun(Target_N66966) -> (erlang:get({Target_N66966, '$class'})):close(Target_N66966, InputStream) end)(erlang:get({This, streamUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), InputStream),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'ADD'}), E)
+            (fun(Target_N67012) -> (erlang:get({Target_N67012, '$class'})):close(Target_N67012, InputStream) end)(erlang:get({This, streamUtil})),
+            (fun(Target_N67046) -> (erlang:get({Target_N67046, '$class'})):put(Target_N67046, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'ADD'}), E) end)(erlang:get({This, logUtil}))
         end,
-        case (get({local, byteArray}) =:= undefined) of
+        case (erlang:get({local, ?MODULE, 'N66695', byteArray}) =:= undefined) of
             true ->
             throw({'$return', StringList});
             false -> ok
         end,
-        Size = array:size(get({local, byteArray})),
-        put({local, index}, 0),
-        put({local, startIndex}, 0),
-        put({local, returnLine}, 0),
-        (fun Loop() -> case (get({local, index}) < Size) of true ->
-            put({local, startIndex}, get({local, index})),
-            (fun Loop() -> case ((get({local, index}) < (Size - 1)) andalso (array:get(get({local, index}), get({local, byteArray})) =/= $\n)) of true ->
-                put({local, index}, get({local, index}) + 1),
+        Size = array:size(erlang:get({local, ?MODULE, 'N66695', byteArray})),
+        erlang:put({local, ?MODULE, 'N66695', index}, 0),
+        erlang:put({local, ?MODULE, 'N66695', startIndex}, 0),
+        erlang:put({local, ?MODULE, 'N66695', returnLine}, 0),
+        (fun Loop() -> case (erlang:get({local, ?MODULE, 'N66695', index}) < Size) of true ->
+            erlang:put({local, ?MODULE, 'N66695', startIndex}, erlang:get({local, ?MODULE, 'N66695', index})),
+            (fun Loop() -> case ((erlang:get({local, ?MODULE, 'N66695', index}) < (Size - 1)) andalso (array:get(erlang:get({local, ?MODULE, 'N66695', index}), erlang:get({local, ?MODULE, 'N66695', byteArray})) =/= $\n)) of true ->
+                erlang:put({local, ?MODULE, 'N66695', index}, erlang:get({local, ?MODULE, 'N66695', index}) + 1),
                 Loop();
             false -> ok end end)(),
             case (IncludeReturnLine =:= 0) of
                 true ->
-                case ((get({local, index}) > 0) andalso (array:get((get({local, index}) - 1), get({local, byteArray})) =:= $\r)) of
+                case ((erlang:get({local, ?MODULE, 'N66695', index}) > 0) andalso (array:get((erlang:get({local, ?MODULE, 'N66695', index}) - 1), erlang:get({local, ?MODULE, 'N66695', byteArray})) =:= $\r)) of
                     true ->
-                    put({local, returnLine}, 1);
+                    erlang:put({local, ?MODULE, 'N66695', returnLine}, 1);
                     false ->
-                    put({local, returnLine}, 0)
+                    erlang:put({local, ?MODULE, 'N66695', returnLine}, 0)
                 end;
                 false -> ok
             end,
-            S = allbinary_java:to_string(get({local, byteArray}), get({local, startIndex}), ((((get({local, index}) + IncludeReturnLine) - get({local, returnLine})) - get({local, startIndex})))),
-            (get({StringList, '$class'})):add(StringList, S),
-            put({local, index}, get({local, index}) + 1),
+            S = allbinary_java:to_string(erlang:get({local, ?MODULE, 'N66695', byteArray}), erlang:get({local, ?MODULE, 'N66695', startIndex}), ((((erlang:get({local, ?MODULE, 'N66695', index}) + IncludeReturnLine) - erlang:get({local, ?MODULE, 'N66695', returnLine})) - erlang:get({local, ?MODULE, 'N66695', startIndex})))),
+            (erlang:get({StringList, '$class'})):add(StringList, S),
+            erlang:put({local, ?MODULE, 'N66695', index}, erlang:get({local, ?MODULE, 'N66695', index}) + 1),
             Loop();
         false -> ok end end)(),
         StringList
@@ -125,7 +125,7 @@ createStringFromArrayOfStrings(This, StringArray) when (is_tuple(StringArray) or
         StringMaker = 'StringMaker':new(),
         Size = array:size(StringArray),
         lists:foreach(fun(Index) ->
-            (get({StringMaker, '$class'})):append(StringMaker, array:get(Index, StringArray))
+            (erlang:get({StringMaker, '$class'})):append(StringMaker, array:get(Index, StringArray))
         end, lists:seq(0, Size - 1)),
-        (get({StringMaker, '$class'})):toString(StringMaker).
+        (erlang:get({StringMaker, '$class'})):toString(StringMaker).
 

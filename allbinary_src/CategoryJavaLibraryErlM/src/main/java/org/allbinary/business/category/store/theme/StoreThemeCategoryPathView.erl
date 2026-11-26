@@ -37,7 +37,7 @@ init_fields(This) ->
 new(CategoryInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, CategoryInterface),
     This.
 
@@ -48,13 +48,13 @@ new(CategoryInterface) ->
 % throws Exception
 toXmlNode(This, Document) ->
         Node = 'CategoryView':toXmlNode(This, Document),
-        StoreThemeCategoryInterface = (get({This, '$class'})):getCategoryInterface(This),
-        ThemeArray = (fun(Target_N66023) -> (get({Target_N66023, '$class'})):toArray(Target_N66023) end)((get({StoreThemeCategoryInterface, '$class'})):getThemes(StoreThemeCategoryInterface)),
+        StoreThemeCategoryInterface = (erlang:get({This, '$class'})):getCategoryInterface(This),
+        ThemeArray = (fun(Target_N66023) -> (erlang:get({Target_N66023, '$class'})):toArray(Target_N66023) end)((erlang:get({StoreThemeCategoryInterface, '$class'})):getThemes(StoreThemeCategoryInterface)),
         Size = array:size(ThemeArray),
         lists:foreach(fun(I) ->
             ThemeValidation = array:get(I, ThemeArray),
             DomNodeInterface = 'ThemePropertiesView':new(ThemeValidation),
-            (get({Node, '$class'})):appendChild(Node, (get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, Document))
+            (erlang:get({Node, '$class'})):appendChild(Node, (erlang:get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, Document))
         end, lists:seq(0, Size - 1)),
         Node.
 

@@ -19,18 +19,18 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 static_init() ->
-    put({?MODULE, instance}, 'GravityUtil':new()),
+    erlang:put({?MODULE, instance}, 'GravityUtil':new()),
     ok.
 
 init_fields(This) ->
-    put({This, 'GAME_GRAVITY_VELOCITY'}, 1800),
-    put({This, 'MAX_GAME_VELOCITY'}, 18000),
+    erlang:put({This, 'GAME_GRAVITY_VELOCITY'}, 1800),
+    erlang:put({This, 'MAX_GAME_VELOCITY'}, 18000),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -39,8 +39,8 @@ new() ->
 
 
 getInstance() ->
-        get(allbinary_java:static_key('GravityUtil', instance)).
+        erlang:get(allbinary_java:static_key('GravityUtil', instance)).
 
 process(This, VelocityProperties, CustomGravity) when is_integer(CustomGravity) ->
-        (fun(Target_N65818) -> (get({Target_N65818, '$class'})):addint(Target_N65818, CustomGravity) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)).
+        (fun(Target_N65818) -> (erlang:get({Target_N65818, '$class'})):addint(Target_N65818, CustomGravity) end)((erlang:get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)).
 

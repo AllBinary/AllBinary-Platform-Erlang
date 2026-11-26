@@ -33,23 +33,23 @@ init_fields(This) ->
 new(PickeUpLayerType, IconLayer, AnimationInterface) ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This, PickeUpLayerType, IconLayer, AnimationInterface),
     This.
 
 '$init'(This, PickeUpLayerType, IconLayer, AnimationInterface) ->
     'PickedUpLayerInterfaceFactoryBase':'$init'(This),
     init_fields(This),
-        put({This, pickedUpLayerType}, PickeUpLayerType),
-        put({This, animationInterface}, AnimationInterface),
-        put({This, iconLayer}, IconLayer).
+        erlang:put({This, pickedUpLayerType}, PickeUpLayerType),
+        erlang:put({This, animationInterface}, AnimationInterface),
+        erlang:put({This, iconLayer}, IconLayer).
 
 getIconLayer(This) ->
-        get({This, iconLayer}).
+        erlang:get({This, iconLayer}).
 
 getAnimationInterface(This) ->
-        get({This, animationInterface}).
+        erlang:get({This, animationInterface}).
 
 getPickedUpLayerType(This) ->
-        get({This, pickedUpLayerType}).
+        erlang:get({This, pickedUpLayerType}).
 

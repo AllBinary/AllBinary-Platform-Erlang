@@ -23,14 +23,14 @@
 -allbinary_implements(['HighScoresHelperBaseInterface']).
 
 init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, highScoresArrayP}, get({'LastFetchHighScoresFactory':getInstance(), highScoresArray})),
+    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This, highScoresArrayP}, erlang:get({'LastFetchHighScoresFactory':getInstance(), highScoresArray})),
     ok.
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -41,13 +41,13 @@ new() ->
 setHighScoresArray(This, HighScoresArrayP) when (is_tuple(HighScoresArrayP) orelse HighScoresArrayP =:= undefined) ->
         case (HighScoresArrayP =/= undefined) of
             true ->
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66008) -> (get({Target_N66008, '$class'})):toString(Target_N66008) end)((fun(Target_N66015) -> (get({Target_N66015, '$class'})):appendint(Target_N66015, array:size(HighScoresArrayP)) end)((fun(Target_N66022) -> (get({Target_N66022, '$class'})):append(Target_N66022, get({get({local, commonStrings}), 'START'})) end)('StringMaker':new()))), This, "setHighScoresArray");
+            erlang:put({local, ?MODULE, 'N65797', commonStrings}, 'CommonStrings':getInstance()),
+            (fun(Target_N65988) -> (erlang:get({Target_N65988, '$class'})):putF(Target_N65988, (fun(Target_N66008) -> (erlang:get({Target_N66008, '$class'})):toString(Target_N66008) end)((fun(Target_N66015) -> (erlang:get({Target_N66015, '$class'})):appendint(Target_N66015, array:size(HighScoresArrayP)) end)((fun(Target_N66022) -> (erlang:get({Target_N66022, '$class'})):append(Target_N66022, erlang:get({erlang:get({local, ?MODULE, 'N65797', commonStrings}), 'START'})) end)('StringMaker':new()))), This, "setHighScoresArray") end)(erlang:get({This, logUtil}));
             false ->
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({local, commonStrings}), 'START'}), This, "setHighScoresArray")
+            erlang:put({local, ?MODULE, 'N65797', commonStrings}, 'CommonStrings':getInstance()),
+            (fun(Target_N65882) -> (erlang:get({Target_N65882, '$class'})):putF(Target_N65882, erlang:get({erlang:get({local, ?MODULE, 'N65797', commonStrings}), 'START'}), This, "setHighScoresArray") end)(erlang:get({This, logUtil}))
         end,
-        put({This, highScoresArrayP}, HighScoresArrayP).
+        erlang:put({This, highScoresArrayP}, HighScoresArrayP).
 
 getNextHighScores(This) ->
         'NullHighScoresSingletonFactory':getInstance().
@@ -62,7 +62,7 @@ getSelectedHighScores(This) ->
         'NullHighScoresSingletonFactory':getInstance().
 
 getHighScoresArray(This) ->
-        get({This, highScoresArrayP}).
+        erlang:get({This, highScoresArrayP}).
 
 selectHighScores(This) ->
         ok.

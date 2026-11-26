@@ -32,36 +32,36 @@
     apply('PickedUpLayerInterfaceFactory', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, pickedUpLayerInterfaceFactoryInterface}, get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
+    erlang:put({?MODULE, pickedUpLayerInterfaceFactoryInterface}, erlang:get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'))),
     ok.
 
 init_fields(This) ->
-    put({This, pool}, 'HealLayerCircularStaticPool':new('HealLayerFactory':new(), 1)),
+    erlang:put({This, pool}, 'HealLayerCircularStaticPool':new('HealLayerFactory':new(), 1)),
     ok.
 
 
 % throws Exception
 init() ->
-        put(allbinary_java:static_key('HealPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface), 'HealPickedUpLayerInterfaceFactory':new()).
+        erlang:put(allbinary_java:static_key('HealPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface), 'HealPickedUpLayerInterfaceFactory':new()).
 
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
 '$init'(This) ->
-        'PickedUpLayerInterfaceFactory':'$init'(This, get({'PickedUpLayerTypeFactory':getInstance(), 'HEAL'}), 'IconLayerFactory':getInstance((fun(Target_N66123) -> (get({Target_N66123, '$class'})):getInstance(Target_N66123, 0) end)((fun(Target_N66130) -> (get({Target_N66130, '$class'})):get(Target_N66130, get({'HealthResources':getInstance(), 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), 10, 10), (fun(Target_N66199) -> (get({Target_N66199, '$class'})):getInstance(Target_N66199, 0) end)((fun(Target_N66206) -> (get({Target_N66206, '$class'})):get(Target_N66206, get({'HealthResources':getInstance(), 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()))),
+        'PickedUpLayerInterfaceFactory':'$init'(This, erlang:get({'PickedUpLayerTypeFactory':getInstance(), 'HEAL'}), 'IconLayerFactory':getInstance((fun(Target_N66123) -> (erlang:get({Target_N66123, '$class'})):getInstance(Target_N66123, 0) end)((fun(Target_N66130) -> (erlang:get({Target_N66130, '$class'})):get(Target_N66130, erlang:get({'HealthResources':getInstance(), 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), 10, 10), (fun(Target_N66199) -> (erlang:get({Target_N66199, '$class'})):getInstance(Target_N66199, 0) end)((fun(Target_N66206) -> (erlang:get({Target_N66206, '$class'})):get(Target_N66206, erlang:get({'HealthResources':getInstance(), 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()))),
         init_fields(This).
 
 getTotal(This) ->
         1.
 
 getInstance() ->
-        get(allbinary_java:static_key('HealPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface)).
+        erlang:get(allbinary_java:static_key('HealPickedUpLayerInterfaceFactory', pickedUpLayerInterfaceFactoryInterface)).
 
 % throws Exception
 process(This, SourceLayerInterface) ->
-        (get({get({This, pool}), '$class'})):visit(get({This, pool}), SourceLayerInterface).
+        (fun(Target_N66391) -> (erlang:get({Target_N66391, '$class'})):visit(Target_N66391, SourceLayerInterface) end)(erlang:get({This, pool})).
 

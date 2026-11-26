@@ -21,7 +21,7 @@
     apply('CompositeSound', Function, Arguments).
 
 static_init() ->
-    put({?MODULE, soundInterface}, 'WorkSound':new()),
+    erlang:put({?MODULE, soundInterface}, 'WorkSound':new()),
     ok.
 
 init_fields(This) ->
@@ -31,7 +31,7 @@ init_fields(This) ->
 new() ->
     allbinary_java:class_init(?MODULE),
     This = make_ref(),
-    put({This, '$class'}, ?MODULE),
+    erlang:put({This, '$class'}, ?MODULE),
     '$init'(This),
     This.
 
@@ -40,5 +40,5 @@ new() ->
         init_fields(This).
 
 getInstance() ->
-        get(allbinary_java:static_key('WorkSound', soundInterface)).
+        erlang:get(allbinary_java:static_key('WorkSound', soundInterface)).
 
