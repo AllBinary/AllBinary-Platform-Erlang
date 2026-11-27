@@ -690,23 +690,23 @@ run(This) ->
                 true ->
                 erlang:put({local, ?MODULE, 'N82149', demoGameRunnable}, 'DemoGameRunnable':new(This)),
                 erlang:put({local, ?MODULE, 'N82149', currentDisplayableFactory}, 'CurrentDisplayableFactory':getInstance()),
-                (fun(Target_N83265) -> (erlang:get({Target_N83265, '$class'})):setRunnable(Target_N83265, erlang:get({local, ?MODULE, 'N82149', demoGameRunnable})) end)(erlang:get({local, ?MODULE, 'N82149', currentDisplayableFactory})),
-                (fun(Target_N83296) -> (erlang:get({Target_N83296, '$class'})):setMyCanvas(Target_N83296, This) end)(erlang:get({local, ?MODULE, 'N82149', currentDisplayableFactory}));
+                (fun(Target_N83228) -> (erlang:get({Target_N83228, '$class'})):setRunnable(Target_N83228, erlang:get({local, ?MODULE, 'N82149', demoGameRunnable})) end)(erlang:get({local, ?MODULE, 'N82149', currentDisplayableFactory})),
+                (fun(Target_N83259) -> (erlang:get({Target_N83259, '$class'})):setMyCanvas(Target_N83259, This) end)(erlang:get({local, ?MODULE, 'N82149', currentDisplayableFactory}));
                 false ->
-                (fun Loop() -> case (erlang:get({This, '$class'})):isRunning(This) of true ->
-                    (erlang:get({This, '$class'})):run3(This),
-                    Loop();
-                false -> ok end end)(),
-                (erlang:get({This, '$class'})):'end'(This)
+                (erlang:get({This, '$class'})):runCanvasLoop(This)
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N83337) -> (erlang:get({Target_N83337, '$class'})):put(Target_N83337, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N83300) -> (erlang:get({Target_N83300, '$class'})):put(Target_N83300, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'}), E) end)(erlang:get({This, logUtil}))
         end,
-        (fun(Target_N83434) -> (erlang:get({Target_N83434, '$class'})):putF(Target_N83434, erlang:get({erlang:get({This, commonStrings}), 'END_RUNNABLE'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})).
+        (fun(Target_N83397) -> (erlang:get({Target_N83397, '$class'})):putF(Target_N83397, erlang:get({erlang:get({This, commonStrings}), 'END_RUNNABLE'}), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})).
+
+% throws Exception
+runCanvasLoop(This) ->
+    'SwtCanvasTick':start(This).
 
 % throws Exception
 run3(This) ->
-        (fun(Target_N83537) -> (erlang:get({Target_N83537, '$class'})):setStartTimeTNT(Target_N83537) end)(erlang:get({This, loopTimeHelper})),
+        (fun(Target_N83588) -> (erlang:get({Target_N83588, '$class'})):setStartTimeTNT(Target_N83588) end)(erlang:get({This, loopTimeHelper})),
         (erlang:get({This, '$class'})):processGame(This),
         (erlang:get({This, '$class'})):processLoopSleep(This).
 
@@ -728,7 +728,7 @@ setRunning(This, Running) when is_boolean(Running) ->
                 end
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N83979) -> (erlang:get({Target_N83979, '$class'})):put(Target_N83979, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({This, 'SET_RUNNING'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N84030) -> (erlang:get({Target_N84030, '$class'})):put(Target_N84030, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({This, 'SET_RUNNING'}), E) end)(erlang:get({This, logUtil}))
         end;
 setRunning(This, Argument1) ->
     'RunnableCanvas':setRunning(This, Argument1).
@@ -737,16 +737,16 @@ setRunning(This, Argument1) ->
 'end'(This) ->
         ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
         Features = 'Features':getInstance(),
-        (fun(Target_N84312) -> (erlang:get({Target_N84312, '$class'})):add(Target_N84312, (fun(Target_N84332) -> (erlang:get({Target_N84332, '$class'})):toString(Target_N84332) end)((fun(Target_N84339) -> (erlang:get({Target_N84339, '$class'})):append(Target_N84339, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})) end)((fun(Target_N84346) -> (erlang:get({Target_N84346, '$class'})):append(Target_N84346, (fun(Target_N84394) -> (erlang:get({Target_N84394, '$class'})):toString(Target_N84394) end)(erlang:get({This, baseGameStatistics}))) end)((fun(Target_N84353) -> (erlang:get({Target_N84353, '$class'})):append(Target_N84353, erlang:get(allbinary_java:static_key('DemoCanvas', 'BOT_GAME_STATS'))) end)('StringMaker':new()))))) end)(erlang:get({This, baseGameStatistics})),
-        (fun(Target_N84450) -> (erlang:get({Target_N84450, '$class'})):init(Target_N84450) end)(erlang:get({This, baseGameStatistics})),
+        (fun(Target_N84363) -> (erlang:get({Target_N84363, '$class'})):add(Target_N84363, (fun(Target_N84383) -> (erlang:get({Target_N84383, '$class'})):toString(Target_N84383) end)((fun(Target_N84390) -> (erlang:get({Target_N84390, '$class'})):append(Target_N84390, erlang:get({'CommonSeps':getInstance(), 'NEW_LINE'})) end)((fun(Target_N84397) -> (erlang:get({Target_N84397, '$class'})):append(Target_N84397, (fun(Target_N84445) -> (erlang:get({Target_N84445, '$class'})):toString(Target_N84445) end)(erlang:get({This, baseGameStatistics}))) end)((fun(Target_N84404) -> (erlang:get({Target_N84404, '$class'})):append(Target_N84404, erlang:get(allbinary_java:static_key('DemoCanvas', 'BOT_GAME_STATS'))) end)('StringMaker':new()))))) end)(erlang:get({This, baseGameStatistics})),
+        (fun(Target_N84501) -> (erlang:get({Target_N84501, '$class'})):init(Target_N84501) end)(erlang:get({This, baseGameStatistics})),
         case (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({'MainFeatureFactory':getInstance(), 'LOAD_ONDEMAND'})) of
             true ->
             (erlang:get({ProgressCanvas, '$class'})):start(ProgressCanvas);
             false -> ok
         end,
-        (fun(Target_N84547) -> (erlang:get({Target_N84547, '$class'})):putF(Target_N84547, "Demo End", This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N84598) -> (erlang:get({Target_N84598, '$class'})):putF(Target_N84598, "Demo End", This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
         (erlang:get({This, '$class'})):close(This),
-        (fun(Target_N84614) -> (erlang:get({Target_N84614, '$class'})):removeListener(Target_N84614, This) end)('DisplayChangeEventHandler':getInstance()),
+        (fun(Target_N84665) -> (erlang:get({Target_N84665, '$class'})):removeListener(Target_N84665, This) end)('DisplayChangeEventHandler':getInstance()),
         (erlang:get({This, '$class'})):stopGameDemo(This).
 
 setGameState(This, GameState) ->
@@ -783,7 +783,7 @@ setState(This, Argument1) ->
     'RunnableCanvas':setState(This, Argument1).
 
 isHighScoreSubmitted(This) ->
-        (fun(Target_N85125) -> (erlang:get({Target_N85125, '$class'})):putF(Target_N85125, "Wow the AI got a high score!", This, "isHighScoreSubmitted") end)(erlang:get({This, logUtil})),
+        (fun(Target_N85176) -> (erlang:get({Target_N85176, '$class'})):putF(Target_N85176, "Wow the AI got a high score!", This, "isHighScoreSubmitted") end)(erlang:get({This, logUtil})),
         false.
 
 getRealHighScoresPaintable(This) ->
@@ -844,7 +844,7 @@ getTempWait(This) ->
         erlang:get({This, tempWait}).
 
 isSingleThread(This) ->
-        ((fun(Target_N86263) -> (erlang:get({Target_N86263, '$class'})):isAnyThreed(Target_N86263) end)('OpenGLFeatureUtil':getInstance()) orelse erlang:get(allbinary_java:static_key('SWTUtil', isSWT))).
+        ((fun(Target_N86314) -> (erlang:get({Target_N86314, '$class'})):isAnyThreed(Target_N86314) end)('OpenGLFeatureUtil':getInstance()) orelse erlang:get(allbinary_java:static_key('SWTUtil', isSWT))).
 
 isRunningInAnotherThread(This) ->
         try

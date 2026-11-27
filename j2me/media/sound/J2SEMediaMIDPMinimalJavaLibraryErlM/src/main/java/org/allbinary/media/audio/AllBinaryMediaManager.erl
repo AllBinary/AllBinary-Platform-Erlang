@@ -79,14 +79,14 @@ shutdown(SoundsFactoryInterface) ->
 % throws Exception
 createPlayer(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
         try
-        case lists:prefix(erlang:get(allbinary_java:static_key('Manager', 'TONE_DEVICE_LOCATOR')), Resource) of
+        case (((Resource =/= undefined) andalso (erlang:get(allbinary_java:static_key('Manager', 'TONE_DEVICE_LOCATOR')) =/= undefined)) andalso lists:prefix(erlang:get(allbinary_java:static_key('Manager', 'TONE_DEVICE_LOCATOR')), Resource)) of
             true ->
-            throw({'$return', 'AllBinaryMediaManager':createPlayerFromInputStream('ByteArrayInputStream':new(erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})), (fun(Target_N67316) -> (erlang:get({Target_N67316, '$class'})):getName(Target_N67316) end)(erlang:get({'AudioContentTypeDataFactory':getInstance(), 'MIME_AUDIO_TONE'})))});
+            throw({'$return', 'AllBinaryMediaManager':createPlayerFromInputStream('ByteArrayInputStream':new(erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})), (fun(Target_N67366) -> (erlang:get({Target_N67366, '$class'})):getName(Target_N67366) end)(erlang:get({'AudioContentTypeDataFactory':getInstance(), 'MIME_AUDIO_TONE'})))});
             false ->
-            case (fun(Target_N66776) -> (erlang:get({Target_N66776, '$class'})):isFeature(Target_N66776, erlang:get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
+            case (fun(Target_N66826) -> (erlang:get({Target_N66826, '$class'})):isFeature(Target_N66826, erlang:get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
             true ->
             try
-                InputStream = (fun(Target_N66885) -> (erlang:get({Target_N66885, '$class'})):getResourceAsStream(Target_N66885, Resource) end)('ResourceUtil':getInstance()),
+                InputStream = (fun(Target_N66935) -> (erlang:get({Target_N66935, '$class'})):getResourceAsStream(Target_N66935, Resource) end)('ResourceUtil':getInstance()),
                 BufferedInputStream = 'BufferedInputStream':new(InputStream),
                 throw({'$return', 'PCClipWavPlayer':new(BufferedInputStream)})
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->

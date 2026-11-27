@@ -16,14 +16,20 @@
 % import java.io.File
 % import java.io.OutputStream
 % import java.io.StringBufferInputStream
+% import java.util.Objects
+% import java.util.concurrent.Callable
+% import java.util.function.Supplier
+% import javax.xml.transform.Source
 % import javax.xml.transform.Templates
 % import javax.xml.transform.Transformer
 % import javax.xml.transform.TransformerFactory
+% import javax.xml.transform.TransformerFactoryConfigurationError
 % import javax.xml.transform.URIResolver
 % import javax.xml.transform.stream.StreamResult
 % import javax.xml.transform.stream.StreamSource
 % import org.allbinary.data.tree.dom.document.XmlDocumentHelper
 % import org.w3c.dom.Document
+% import org.allbinary.data.tree.dom.XslHelper.Processor
 
 -module('XslHelper').
 -allbinary_package('org.allbinary.data.tree.dom').
@@ -34,8 +40,18 @@ static_init() ->
     ok.
 
 init_fields(This) ->
+    erlang:put({This, processor}, erlang:get(allbinary_java:static_key('Processor', 'JAXP'))),
     ok.
 
+
+getProcessor(This) ->
+        erlang:get({This, processor}).
+
+setProcessor(This, Processor) ->
+        erlang:put({This, processor}, 'Objects':requireNonNull(Processor)).
+
+newTransformerFactory(This) ->
+        (fun(Target_N66251) -> (erlang:get({Target_N66251, '$class'})):newTransformerFactory(Target_N66251) end)(erlang:get({This, processor})).
 
 getInstance() ->
         erlang:get(allbinary_java:static_key('XslHelper', instance)).
@@ -54,7 +70,7 @@ new() ->
 % throws Exception
 translate(This, XsltStreamSource, XmlStreamSource, StreamResult) ->
     case lists:keyfind(true, 1, [{(allbinary_java:instance_of(XsltStreamSource, 'URIResolver') andalso allbinary_java:instance_of(StreamResult, 'StreamSource')), translate__LURIResolver_2LStreamSource_2LStreamSource_2}, {false, undefined}]) of
-        {true, AllBinaryOverload_N66023} -> apply(?MODULE, AllBinaryOverload_N66023, [This, XsltStreamSource, XmlStreamSource, StreamResult]);
+        {true, AllBinaryOverload_N66419} -> apply(?MODULE, AllBinaryOverload_N66419, [This, XsltStreamSource, XmlStreamSource, StreamResult]);
         false -> translate__LStreamSource_2LStreamSource_2LStreamResult_2(This, XsltStreamSource, XmlStreamSource, StreamResult)
     end
 % unreachable Java overload translate(URIResolver resolver, StreamSource xsltStreamSource, StreamSource xmlStreamSource) has the same guards as an earlier clause
@@ -64,7 +80,7 @@ translate(This, XsltStreamSource, XmlStreamSource, StreamResult) ->
 translate__LStreamSource_2LStreamSource_2LStreamResult_2(This, XsltStreamSource, XmlStreamSource, StreamResult) ->
         try
         try
-            TransformerFactory = 'TransformerFactory':newInstance(),
+            TransformerFactory = (erlang:get({This, '$class'})):newTransformerFactory(This),
             Transformer = (erlang:get({TransformerFactory, '$class'})):newTransformer(TransformerFactory, XsltStreamSource),
             (erlang:get({Transformer, '$class'})):transform(Transformer, XmlStreamSource, StreamResult),
             throw({'$return', (erlang:get({StreamResult, '$class'})):getOutputStream(StreamResult)})
@@ -78,7 +94,7 @@ translate__LURIResolver_2LStreamSource_2LStreamSource_2(This, Resolver, XsltStre
         try
         try
             OutputStream = 'ByteArrayOutputStream':new(),
-            throw({'$return', (fun(Target_N67740) -> (erlang:get({Target_N67740, '$class'})):toString(Target_N67740) end)((erlang:get({This, '$class'})):translate(This, Resolver, XsltStreamSource, XmlStreamSource, 'StreamResult':new(OutputStream)))})
+            throw({'$return', (fun(Target_N68108) -> (erlang:get({Target_N68108, '$class'})):toString(Target_N68108) end)((erlang:get({This, '$class'})):translate(This, Resolver, XsltStreamSource, XmlStreamSource, 'StreamResult':new(OutputStream)))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
@@ -88,7 +104,7 @@ translate__LURIResolver_2LStreamSource_2LStreamSource_2(This, Resolver, XsltStre
 translate(This, Resolver, XsltStreamSource, XmlStreamSource, StreamResult) ->
         try
         try
-            TFactory = 'TransformerFactory':newInstance(),
+            TFactory = (erlang:get({This, '$class'})):newTransformerFactory(This),
             (erlang:get({TFactory, '$class'})):setURIResolver(TFactory, Resolver),
             Transformer = (erlang:get({TFactory, '$class'})):newTransformer(TFactory, XsltStreamSource),
             (erlang:get({Transformer, '$class'})):transform(Transformer, XmlStreamSource, StreamResult),
@@ -104,8 +120,8 @@ translateTemplate(This, Templates, XmlStreamSource) ->
         try
             OutputStream = 'ByteArrayOutputStream':new(),
             StreamResult = 'StreamResult':new(OutputStream),
-            (fun(Target_N66910) -> (erlang:get({Target_N66910, '$class'})):transform(Target_N66910, XmlStreamSource, StreamResult) end)((erlang:get({Templates, '$class'})):newTransformer(Templates)),
-            throw({'$return', (fun(Target_N66957) -> (erlang:get({Target_N66957, '$class'})):toString(Target_N66957) end)((erlang:get({StreamResult, '$class'})):getOutputStream(StreamResult))})
+            (fun(Target_N67278) -> (erlang:get({Target_N67278, '$class'})):transform(Target_N67278, XmlStreamSource, StreamResult) end)((erlang:get({Templates, '$class'})):newTransformer(Templates)),
+            throw({'$return', (fun(Target_N67325) -> (erlang:get({Target_N67325, '$class'})):toString(Target_N67325) end)((erlang:get({StreamResult, '$class'})):getOutputStream(StreamResult))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
@@ -114,7 +130,7 @@ translateTemplate(This, Templates, XmlStreamSource) ->
 % throws Exception
 translate(This, XsltStreamSource, XmlDocument) ->
     case lists:keyfind(true, 1, [{(allbinary_java:instance_of(XmlDocument, 'StreamSource')), translate__LStreamSource_2LStreamSource_2}, {false, undefined}]) of
-        {true, AllBinaryOverload_N67112} -> apply(?MODULE, AllBinaryOverload_N67112, [This, XsltStreamSource, XmlDocument]);
+        {true, AllBinaryOverload_N67480} -> apply(?MODULE, AllBinaryOverload_N67480, [This, XsltStreamSource, XmlDocument]);
         false -> translate__LStreamSource_2LDocument_2(This, XsltStreamSource, XmlDocument)
     end
 % unreachable Java overload translate(StreamSource xsltStreamSource, StreamSource xmlStreamSource) has the same guards as an earlier clause
@@ -125,7 +141,7 @@ translate__LStreamSource_2LDocument_2(This, XsltStreamSource, XmlDocument) ->
         try
         try
             OutputStream = 'ByteArrayOutputStream':new(),
-            throw({'$return', (fun(Target_N67177) -> (erlang:get({Target_N67177, '$class'})):toString(Target_N67177) end)((erlang:get({This, '$class'})):translate(This, XsltStreamSource, 'StreamSource':new('StringBufferInputStream':new('XmlDocumentHelper':toString(XmlDocument))), 'StreamResult':new(OutputStream)))})
+            throw({'$return', (fun(Target_N67545) -> (erlang:get({Target_N67545, '$class'})):toString(Target_N67545) end)((erlang:get({This, '$class'})):translate(This, XsltStreamSource, 'StreamSource':new('StringBufferInputStream':new('XmlDocumentHelper':toString(XmlDocument))), 'StreamResult':new(OutputStream)))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
@@ -136,7 +152,7 @@ translate__LStreamSource_2LStreamSource_2(This, XsltStreamSource, XmlStreamSourc
         try
         try
             OutputStream = 'ByteArrayOutputStream':new(),
-            throw({'$return', (fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):toString(Target_N67483) end)((erlang:get({This, '$class'})):translate(This, XsltStreamSource, XmlStreamSource, 'StreamResult':new(OutputStream)))})
+            throw({'$return', (fun(Target_N67851) -> (erlang:get({Target_N67851, '$class'})):toString(Target_N67851) end)((erlang:get({This, '$class'})):translate(This, XsltStreamSource, XmlStreamSource, 'StreamResult':new(OutputStream)))})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end
