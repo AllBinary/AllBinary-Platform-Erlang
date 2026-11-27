@@ -26,18 +26,15 @@ new() ->
         erlang:put({This, charArray}, array:new(20, {default, 0})).
 
 append(This, String) when (is_list(String) orelse String =:= undefined) ->
-        try
-        case (String =:= undefined) of
-            true ->
-            throw({'$return', (erlang:get({This, '$class'})):append(This, "null")});
-            false -> ok
-        end,
+    case String of
+        undefined -> append(This, "null");
+        _ ->
         StringLength = string:length(String),
         (erlang:get({This, '$class'})):ensureCapacity(This, (erlang:get({This, currentLength}) + StringLength)),
         erlang:put({This, charArray}, allbinary_java:get_chars(String, 0, StringLength, erlang:get({This, charArray}), erlang:get({This, currentLength}))),
         erlang:put({This, currentLength}, (erlang:get({This, currentLength}) + StringLength)),
         This
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end.
 
 appendchar(This, C) when is_integer(C) ->
         (erlang:get({This, '$class'})):ensureCapacity(This, (erlang:get({This, currentLength}) + 1)),
@@ -93,16 +90,16 @@ ensureCapacity(This, MinSize) when is_integer(MinSize) ->
         OldCapacity = array:size(erlang:get({This, charArray})),
         case (MinSize > OldCapacity) of
             true ->
-            erlang:put({local, ?MODULE, 'N67709', newCapacity}, (OldCapacity * 3)),
-            case (erlang:get({local, ?MODULE, 'N67709', newCapacity}) < MinSize) of
+            erlang:put({local, ?MODULE, 'N67660', newCapacity}, (OldCapacity * 3)),
+            case (erlang:get({local, ?MODULE, 'N67660', newCapacity}) < MinSize) of
                 true ->
-                erlang:put({local, ?MODULE, 'N67709', newCapacity}, MinSize);
+                erlang:put({local, ?MODULE, 'N67660', newCapacity}, MinSize);
                 false -> ok
             end,
-            erlang:put({local, ?MODULE, 'N67709', copy}, array:new(erlang:get({local, ?MODULE, 'N67709', newCapacity}), {default, 0})),
-            Min = (erlang:get({This, '$class'})):min(This, array:size(erlang:get({This, charArray})), erlang:get({local, ?MODULE, 'N67709', newCapacity})),
-            erlang:put({local, ?MODULE, 'N67709', copy}, allbinary_java:array_copy(erlang:get({This, charArray}), 0, erlang:get({local, ?MODULE, 'N67709', copy}), 0, Min)),
-            erlang:put({This, charArray}, erlang:get({local, ?MODULE, 'N67709', copy}));
+            erlang:put({local, ?MODULE, 'N67660', copy}, array:new(erlang:get({local, ?MODULE, 'N67660', newCapacity}), {default, 0})),
+            Min = (erlang:get({This, '$class'})):min(This, array:size(erlang:get({This, charArray})), erlang:get({local, ?MODULE, 'N67660', newCapacity})),
+            erlang:put({local, ?MODULE, 'N67660', copy}, allbinary_java:array_copy(erlang:get({This, charArray}), 0, erlang:get({local, ?MODULE, 'N67660', copy}), 0, Min)),
+            erlang:put({This, charArray}, erlang:get({local, ?MODULE, 'N67660', copy}));
             false -> ok
         end.
 

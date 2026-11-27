@@ -133,7 +133,7 @@ getResourceAsStreamAtStart(This, Resource, StartIndex) when (is_list(Resource) o
         StringMaker = 'StringMaker':new(),
         Index = allbinary_java:index_of(Resource, erlang:get({'CommonSeps':getInstance(), 'COLON'})),
         ResourcePath = string:slice(Resource, (Index + StartIndex)),
-        InputStream = (fun(Target_N68515) -> (erlang:get({Target_N68515, '$class'})):getResourceAsStream(Target_N68515, ResourcePath) end)(erlang:get({Resource, '$class'})),
+        InputStream = 'ClassLoader':getResourceAsStream('ClassLoader':getSystemClassLoader(), ResourcePath),
         case (InputStream =/= undefined) of
             true ->
             throw({'$return', InputStream});

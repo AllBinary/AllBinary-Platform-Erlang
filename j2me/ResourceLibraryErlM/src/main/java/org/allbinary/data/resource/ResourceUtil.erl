@@ -75,20 +75,20 @@ getResourceAsStreamAtStart(This, Resource, StartIndex) when (is_list(Resource) o
         CommonSeps = 'CommonSeps':getInstance(),
         Index = allbinary_java:index_of(Resource, erlang:get({CommonSeps, 'COLON'})),
         ResourcePath = string:slice(Resource, (Index + StartIndex)),
-        erlang:put({local, ?MODULE, 'N66595', inputStream}, (fun(Target_N66807) -> (erlang:get({Target_N66807, '$class'})):getResourceAsStream(Target_N66807, ResourcePath) end)('ClassLoader':getSystemClassLoader())),
+        erlang:put({local, ?MODULE, 'N66595', inputStream}, 'ClassLoader':getResourceAsStream('ClassLoader':getSystemClassLoader(), ResourcePath)),
         case (erlang:get({local, ?MODULE, 'N66595', inputStream}) =/= undefined) of
             true ->
             throw({'$return', erlang:get({local, ?MODULE, 'N66595', inputStream})});
             false -> ok
         end,
         ClassLoader = erlang:get(allbinary_java:static_key('ResourceUtil', classLoader)),
-        erlang:put({local, ?MODULE, 'N66595', inputStream}, case (ClassLoader =:= undefined) of true -> undefined; false -> (erlang:get({ClassLoader, '$class'})):getResourceAsStream(ClassLoader, ResourcePath) end),
+        erlang:put({local, ?MODULE, 'N66595', inputStream}, (fun(undefined) -> undefined; (Loader) -> (erlang:get({Loader, '$class'})):getResourceAsStream(Loader, ResourcePath) end)(ClassLoader)),
         case (erlang:get({local, ?MODULE, 'N66595', inputStream}) =/= undefined) of
             true ->
             throw({'$return', erlang:get({local, ?MODULE, 'N66595', inputStream})});
             false -> ok
         end,
-        erlang:put({local, ?MODULE, 'N66595', inputStream}, (fun(Target_N67096) -> (erlang:get({Target_N67096, '$class'})):getResourceAsStream(Target_N67096, ResourcePath) end)((fun(Target_N67103) -> (erlang:get({Target_N67103, '$class'})):getContextClassLoader(Target_N67103) end)('Thread':currentThread()))),
+        erlang:put({local, ?MODULE, 'N66595', inputStream}, (fun(undefined) -> undefined; (Loader) -> (erlang:get({Loader, '$class'})):getResourceAsStream(Loader, ResourcePath) end)((fun(Target_N67080) -> (erlang:get({Target_N67080, '$class'})):getContextClassLoader(Target_N67080) end)('Thread':currentThread()))),
         case (erlang:get({local, ?MODULE, 'N66595', inputStream}) =/= undefined) of
             true ->
             throw({'$return', erlang:get({local, ?MODULE, 'N66595', inputStream})});
