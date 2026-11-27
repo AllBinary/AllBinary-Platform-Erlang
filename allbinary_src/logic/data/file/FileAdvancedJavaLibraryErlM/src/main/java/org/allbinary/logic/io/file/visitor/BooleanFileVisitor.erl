@@ -43,7 +43,10 @@ new(FilterStringBasicArrayList) ->
         'PreLogUtil':put(allbinary_java:string_concat(["Filter BasicArrayList: ", (fun(Target_N65905) -> (erlang:get({Target_N65905, '$class'})):toString(Target_N65905) end)((erlang:get({This, '$class'})):getFilterStringBasicArrayList(This))]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})).
 
 visit(This, AnyType) ->
-        (erlang:get({This, '$class'})):visit(This, AnyType)
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(AnyType, 'AbFile')), visit__LAbFile_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65984} -> apply(?MODULE, AllBinaryOverload_N65984, [This, AnyType]);
+        false -> visit__LAny_2(This, AnyType)
+    end
 % unreachable Java overload visit(AbFile file) has the same guards as an earlier clause
 .
 

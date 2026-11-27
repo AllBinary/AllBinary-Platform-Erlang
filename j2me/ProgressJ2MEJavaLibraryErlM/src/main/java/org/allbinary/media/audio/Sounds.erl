@@ -65,7 +65,7 @@ init(This) ->
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'INDEX_LABEL'})),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({local, ?MODULE, 'N66087', indexString})),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, soundStrings}), 'SOUND'})),
-                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({SoundInterface, '$class'}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({SoundInterface, '$class'}))),
                 (fun(Target_N66861) -> (erlang:get({Target_N66861, '$class'})):putF(Target_N66861, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil})),
                 (erlang:get({SoundInterface, '$class'})):init(SoundInterface),
                 (erlang:get({ProgressCanvas, '$class'})):addNormalPortion(ProgressCanvas, 100, (fun(Target_N66966) -> (erlang:get({Target_N66966, '$class'})):toString(Target_N66966) end)((fun(Target_N66973) -> (erlang:get({Target_N66973, '$class'})):append(Target_N66973, erlang:get({local, ?MODULE, 'N66087', indexString})) end)((fun(Target_N66980) -> (erlang:get({Target_N66980, '$class'})):append(Target_N66980, erlang:get({erlang:get({This, soundStrings}), 'INIT_SOUND'})) end)('StringMaker':new()))));

@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.graphics.geography.map.racetrack
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.graphics.CellPosition
 % import org.allbinary.logic.NullUtil

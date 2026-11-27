@@ -118,7 +118,7 @@ containsDuplicate(This, Resource, Value) when (is_list(Resource) orelse Resource
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setResources(This, Resources) ->
-        (fun(Target_N67863) -> (erlang:get({Target_N67863, '$class'})):putF(Target_N67863, (fun(Target_N67883) -> (erlang:get({Target_N67883, '$class'})):toString(Target_N67883) end)((fun(Target_N67890) -> (erlang:get({Target_N67890, '$class'})):append(Target_N67890, atom_to_list(erlang:get({Resources, '$class'}))) end)((fun(Target_N67897) -> (erlang:get({Target_N67897, '$class'})):append(Target_N67897, "Resource Loader: ") end)('StringMaker':new()))), This, "setResources") end)(erlang:get({This, logUtil})),
+        (fun(Target_N67863) -> (erlang:get({Target_N67863, '$class'})):putF(Target_N67863, (fun(Target_N67883) -> (erlang:get({Target_N67883, '$class'})):toString(Target_N67883) end)((fun(Target_N67890) -> (erlang:get({Target_N67890, '$class'})):append(Target_N67890, 'Class':getName(erlang:get({Resources, '$class'}))) end)((fun(Target_N67897) -> (erlang:get({Target_N67897, '$class'})):append(Target_N67897, "Resource Loader: ") end)('StringMaker':new()))), This, "setResources") end)(erlang:get({This, logUtil})),
         erlang:put({This, resources}, Resources).
 
 % throws Exception

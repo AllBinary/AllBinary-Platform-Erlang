@@ -49,7 +49,7 @@ update(This) ->
         ok.
 
 getName(This) ->
-        atom_to_list(erlang:get({This, '$class'})).
+        'Class':getName(erlang:get({This, '$class'})).
 
 setCollidable(This, Collidable) when is_boolean(Collidable) ->
         erlang:put({This, collidable}, Collidable).
@@ -59,7 +59,7 @@ isCollidable(This, OwnerLayer) ->
 
 % throws Exception
 collide(This, OwnerLayer, AllbinaryCollidableLayer) ->
-        erlang:error({'Exception', (fun(Target_N66307) -> (erlang:get({Target_N66307, '$class'})):toString(Target_N66307) end)((fun(Target_N66314) -> (erlang:get({Target_N66314, '$class'})):append(Target_N66314, atom_to_list(erlang:get({This, '$class'}))) end)((fun(Target_N66321) -> (erlang:get({Target_N66321, '$class'})):append(Target_N66321, erlang:get({'CommonLabels':getInstance(), 'COLON_SEP'})) end)((fun(Target_N66328) -> (erlang:get({Target_N66328, '$class'})):append(Target_N66328, erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})) end)('StringMaker':new()))))}).
+        erlang:error({'Exception', (fun(Target_N66307) -> (erlang:get({Target_N66307, '$class'})):toString(Target_N66307) end)((fun(Target_N66314) -> (erlang:get({Target_N66314, '$class'})):append(Target_N66314, 'Class':getName(erlang:get({This, '$class'}))) end)((fun(Target_N66321) -> (erlang:get({Target_N66321, '$class'})):append(Target_N66321, erlang:get({'CommonLabels':getInstance(), 'COLON_SEP'})) end)((fun(Target_N66328) -> (erlang:get({Target_N66328, '$class'})):append(Target_N66328, erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})) end)('StringMaker':new()))))}).
 
 isCollision(This, OwnerLayer, CollisionLayer) ->
         (fun(Target_N66530) -> (erlang:get({Target_N66530, '$class'})):isCollision(Target_N66530, OwnerLayer, CollisionLayer) end)(erlang:get({This, layerCollisionUtil})).

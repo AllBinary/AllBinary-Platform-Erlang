@@ -14,7 +14,7 @@
 % package org.allbinary.graphics.displayable.screen
 % import java.awt.Desktop
 % import java.net.URI
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import javax.microedition.lcdui.Command
 % import javax.microedition.lcdui.CommandListener
 % import org.allbinary.logic.communication.log.LogUtil
@@ -52,13 +52,13 @@ getInstance() ->
 
 process(This, MidletCommandListener, Command, Canvas) ->
         try
-            case ('Desktop':isDesktopSupported() andalso (fun(Target_N66114) -> (erlang:get({Target_N66114, '$class'})):isSupported(Target_N66114, erlang:get({erlang:get(allbinary_java:static_key('Desktop', 'Action')), 'BROWSE'})) end)('Desktop':getDesktop())) of
+            case ('Desktop':isDesktopSupported() andalso (fun(Target_N66115) -> (erlang:get({Target_N66115, '$class'})):isSupported(Target_N66115, erlang:get({erlang:get(allbinary_java:static_key('Desktop', 'Action')), 'BROWSE'})) end)('Desktop':getDesktop())) of
                 true ->
-                (fun(Target_N66174) -> (erlang:get({Target_N66174, '$class'})):browse(Target_N66174, 'URI':new((fun(Target_N66215) -> (erlang:get({Target_N66215, '$class'})):removeAt(Target_N66215, 0) end)(erlang:get({This, list})))) end)('Desktop':getDesktop());
+                (fun(Target_N66175) -> (erlang:get({Target_N66175, '$class'})):browse(Target_N66175, 'URI':new((fun(Target_N66216) -> (erlang:get({Target_N66216, '$class'})):removeAt(Target_N66216, 0) end)(erlang:get({This, list})))) end)('Desktop':getDesktop());
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (fun(Target_N66327) -> (erlang:get({Target_N66327, '$class'})):put(Target_N66327, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66328) -> (erlang:get({Target_N66328, '$class'})):put(Target_N66328, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
         end.
 

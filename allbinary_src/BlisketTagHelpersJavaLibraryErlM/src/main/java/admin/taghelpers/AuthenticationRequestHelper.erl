@@ -59,12 +59,22 @@ new(HashMap, PageContext) ->
     This.
 
 '$init'(This, HashMap, PageContext) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(PageContext, 'HttpServletRequest')), '$ctor_N66657'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66499} -> apply(?MODULE, AllBinaryCtor_N66499, [This, HashMap, PageContext]);
+        false ->
     'TagHelper':'$init'(This),
     init_fields(This),
         erlang:put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)),
         erlang:put({This, request}, (erlang:get({PageContext, '$class'})):getRequest(PageContext))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66657'(This, HashMap, HttpServletRequest) ->
+    'TagHelper':'$init'(This),
+    init_fields(This),
+        erlang:put({This, weblisketSession}, 'WeblisketSession':new(HashMap, HttpServletRequest)),
+        erlang:put({This, request}, HttpServletRequest).
 
 
 % throws Exception

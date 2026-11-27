@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.game.configuration.feature.Features
 % import org.allbinary.game.configuration.feature.GameFeatureFactory
 % import org.allbinary.image.ImageCache
@@ -58,9 +58,9 @@ createImage2(This, ImageCache, OriginalImage, ScaleNominatorX, ScaleDenominatorX
 % throws Exception
 createImage3(This, ImageCache, OriginalImage, ScaleNominatorX, ScaleDenominatorX, ScaleNominatorY, ScaleDenominatorY, Cached, Mutable) when is_number(ScaleNominatorX), is_number(ScaleDenominatorX), is_number(ScaleNominatorY), is_number(ScaleDenominatorY), is_boolean(Cached), is_boolean(Mutable) ->
         try
-        case (not (fun(Target_N66462) -> (erlang:get({Target_N66462, '$class'})):isFeature(Target_N66462, erlang:get({erlang:get({This, gameFeatureFactory}), 'POST_IMAGE_LOADING_MODIFICATION'})) end)(erlang:get({This, features}))) of
+        case (not (fun(Target_N66465) -> (erlang:get({Target_N66465, '$class'})):isFeature(Target_N66465, erlang:get({erlang:get({This, gameFeatureFactory}), 'POST_IMAGE_LOADING_MODIFICATION'})) end)(erlang:get({This, features}))) of
             true ->
-            (fun(Target_N66512) -> (erlang:get({Target_N66512, '$class'})):putF(Target_N66512, erlang:get({This, 'NO_COPY'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N66515) -> (erlang:get({Target_N66515, '$class'})):putF(Target_N66515, erlang:get({This, 'NO_COPY'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
             throw({'$return', OriginalImage});
             false -> ok
         end,
@@ -68,7 +68,7 @@ createImage3(This, ImageCache, OriginalImage, ScaleNominatorX, ScaleDenominatorX
         Height = (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage),
         ScaleX = (ScaleNominatorX / ScaleDenominatorX),
         ScaleY = (ScaleNominatorY / ScaleDenominatorY),
-        ScaledImage = (fun(Target_N66795) -> (erlang:get({Target_N66795, '$class'})):createImageWH(Target_N66795, OriginalImage, trunc(((ScaleX * float(Width)))), trunc(((ScaleY * float(Height)))), Mutable) end)(erlang:get({This, imageCopyUtil})),
+        ScaledImage = (fun(Target_N66798) -> (erlang:get({Target_N66798, '$class'})):createImageWH(Target_N66798, OriginalImage, trunc(((ScaleX * float(Width)))), trunc(((ScaleY * float(Height)))), Mutable) end)(erlang:get({This, imageCopyUtil})),
         ScaledImage
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -78,9 +78,13 @@ scale2(This, OriginalImage, OriginalImageArray, XimageToShowArray, Unused, Scale
 
 % throws Exception
 scale(This, OriginalImage, OriginalImageArray, XimageToShowArray, Unused, ScaleX, ScaleY, MaxScaleX, MaxScaleY, Mutable) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined), (is_tuple(XimageToShowArray) orelse XimageToShowArray =:= undefined), is_integer(Unused), is_number(ScaleX), is_number(ScaleY), is_number(MaxScaleX), is_number(MaxScaleY), is_boolean(Mutable) ->
-        erlang:put({local, ?MODULE, 'N67446', originalImageArray}, OriginalImageArray),
+        erlang:put({local, ?MODULE, 'N67455', originalImageArray}, OriginalImageArray),
+        try
         Width = (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage),
         Height = (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage),
-        ScaledImage = (fun(Target_N67564) -> (erlang:get({Target_N67564, '$class'})):createImageWH(Target_N67564, OriginalImage, trunc(((ScaleX * float(Width)))), trunc(((ScaleY * float(Height)))), Mutable) end)(erlang:get({This, imageCopyUtil})),
-        erlang:put({local, ?MODULE, 'N67446', originalImageArray}, array:set(0, ScaledImage, erlang:get({local, ?MODULE, 'N67446', originalImageArray}))).
+        ScaledImage = (fun(Target_N67573) -> (erlang:get({Target_N67573, '$class'})):createImageWH(Target_N67573, OriginalImage, trunc(((ScaleX * float(Width)))), trunc(((ScaleY * float(Height)))), Mutable) end)(erlang:get({This, imageCopyUtil})),
+        erlang:put({local, ?MODULE, 'N67455', originalImageArray}, array:set(0, ScaledImage, erlang:get({local, ?MODULE, 'N67455', originalImageArray})))
+        after
+            allbinary_java:publish_array_update(OriginalImageArray, erlang:get({local, ?MODULE, 'N67455', originalImageArray})),
+            ok end.
 

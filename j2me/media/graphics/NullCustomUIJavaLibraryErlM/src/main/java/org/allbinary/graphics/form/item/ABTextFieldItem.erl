@@ -1,7 +1,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.form.item
-% import javax.microedition.lcdui.Canvas
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpCanvas
+% import javax.microedition.lcdui.MidpFont
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.logic.util.visitor.Visitor
@@ -53,7 +53,7 @@ setFocus(This, Argument1) ->
     'ABTextItem':setFocus(This, Argument1).
 
 getFontHeight(This) ->
-        (fun(Target_N66308) -> (erlang:get({Target_N66308, '$class'})):getHeight(Target_N66308) end)(erlang:get({This, font})).
+        (fun(Target_N66313) -> (erlang:get({Target_N66313, '$class'})):getHeight(Target_N66313) end)(erlang:get({This, font})).
 
 setBackgroundBasicColorP(This, BasicColor) ->
         ok.

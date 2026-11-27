@@ -21,6 +21,7 @@
 % import java.awt.event.ActionEvent
 % import java.awt.event.ActionListener
 % import javax.swing.JButton
+% import org.allbinary.input.automation.module.generic.configuration.profile.actions.script.RemoveActionScriptItemJPanel.RemoveActionScriptItemJPanel_Anon_initComponents_1
 
 -module('RemoveActionScriptItemJPanel').
 -allbinary_package('org.allbinary.input.automation.module.generic.configuration.profile.actions.script').
@@ -55,22 +56,20 @@ new(GenericProfileActionJPanel, ProfileActionScriptConditionInterface) ->
 initComponents(This) ->
         erlang:put({This, removeJButton}, 'JButton':new()),
         (erlang:get({This, '$class'})):setLayout(This, 'GridLayout':new()),
-        (fun(Target_N66242) -> (erlang:get({Target_N66242, '$class'})):setText(Target_N66242, "Remove") end)(erlang:get({This, removeJButton})),
-        (fun(Target_N66272) -> (erlang:get({Target_N66272, '$class'})):addActionListener(Target_N66272, 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-) end)(erlang:get({This, removeJButton})),
+        (fun(Target_N66282) -> (erlang:get({Target_N66282, '$class'})):setText(Target_N66282, "Remove") end)(erlang:get({This, removeJButton})),
+        (fun(Target_N66312) -> (erlang:get({Target_N66312, '$class'})):addActionListener(Target_N66312, 'RemoveActionScriptItemJPanel_Anon_initComponents_1':new(This)) end)(erlang:get({This, removeJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, removeJButton})).
 
 removeJButtonActionPerformed(This, Evt) ->
         try
-        GenericProfileAction = (fun(Target_N66451) -> (erlang:get({Target_N66451, '$class'})):getGenericProfileAction(Target_N66451) end)(erlang:get({This, genericProfileActionJPanel})),
+        GenericProfileAction = (fun(Target_N66423) -> (erlang:get({Target_N66423, '$class'})):getGenericProfileAction(Target_N66423) end)(erlang:get({This, genericProfileActionJPanel})),
         case (GenericProfileAction =:= undefined) of
             true ->
-            (fun(Target_N66517) -> (erlang:get({Target_N66517, '$class'})):putF(Target_N66517, "GenericProfileAction was null", This, "removeJButtonActionPerformed") end)(erlang:get({This, logUtil})),
+            (fun(Target_N66489) -> (erlang:get({Target_N66489, '$class'})):putF(Target_N66489, "GenericProfileAction was null", This, "removeJButtonActionPerformed") end)(erlang:get({This, logUtil})),
             throw({'$return', ok});
             false -> ok
         end,
-        (fun(Target_N66560) -> (erlang:get({Target_N66560, '$class'})):removeCondition(Target_N66560, erlang:get({This, profileActionScriptConditionInterface})) end)((erlang:get({GenericProfileAction, '$class'})):getGenericProfileActionScript(GenericProfileAction)),
-        (fun(Target_N66602) -> (erlang:get({Target_N66602, '$class'})):updateProfileActionUI(Target_N66602) end)(erlang:get({This, genericProfileActionJPanel}))
+        (fun(Target_N66532) -> (erlang:get({Target_N66532, '$class'})):removeCondition(Target_N66532, erlang:get({This, profileActionScriptConditionInterface})) end)((erlang:get({GenericProfileAction, '$class'})):getGenericProfileActionScript(GenericProfileAction)),
+        (fun(Target_N66574) -> (erlang:get({Target_N66574, '$class'})):updateProfileActionUI(Target_N66574) end)(erlang:get({This, genericProfileActionJPanel}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

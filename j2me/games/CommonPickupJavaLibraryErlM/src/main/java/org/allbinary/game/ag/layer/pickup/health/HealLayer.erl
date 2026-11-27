@@ -16,7 +16,7 @@
 % import org.allbinary.game.health.HealthInterface
 % import org.allbinary.game.health.HealthVisitorInterface
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.layer.AllBinaryLayer
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.view.ViewPosition
@@ -43,7 +43,7 @@ new() ->
     This.
 
 '$init'(This) ->
-        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
+        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'GameRectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
         init_fields(This).
 
 paint(This, Graphics) ->
@@ -54,6 +54,6 @@ visit(This, HealthInterface) ->
             true ->
             (erlang:get({HealthInterface, '$class'})):healMax(HealthInterface);
             false ->
-            (fun(Target_N66050) -> (erlang:get({Target_N66050, '$class'})):putF(Target_N66050, "Heal attempt on dead: Does not currently occur", This, "visit") end)(erlang:get({This, logUtil}))
+            (fun(Target_N66052) -> (erlang:get({Target_N66052, '$class'})):putF(Target_N66052, "Heal attempt on dead: Does not currently occur", This, "visit") end)(erlang:get({This, logUtil}))
         end.
 

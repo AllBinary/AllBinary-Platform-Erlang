@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.game.configuration.feature
 % import javax.microedition.lcdui.ChoiceGroup
-% import javax.microedition.lcdui.Item
+% import javax.microedition.lcdui.MidpItem
 % import javax.microedition.lcdui.ItemStateListener
 % import org.allbinary.game.configuration.GameConfigurationGauge
 % import org.allbinary.game.configuration.GameConfigurationUtil
@@ -62,19 +62,19 @@ new(GameOptionsForm) ->
         'GameFeatureItemStateListener':add(erlang:get({GameFeatureFactory, 'TICKABLE_LAYER_PROCESSOR'})).
 
 add(GameFeature) ->
-        case (not (fun(Target_N66507) -> (erlang:get({Target_N66507, '$class'})):contains(Target_N66507, GameFeature) end)(erlang:get(allbinary_java:static_key('GameFeatureItemStateListener', toggleList)))) of
+        case (not (fun(Target_N66508) -> (erlang:get({Target_N66508, '$class'})):contains(Target_N66508, GameFeature) end)(erlang:get(allbinary_java:static_key('GameFeatureItemStateListener', toggleList)))) of
             true ->
-            (fun(Target_N66551) -> (erlang:get({Target_N66551, '$class'})):add(Target_N66551, GameFeature) end)(erlang:get(allbinary_java:static_key('GameFeatureItemStateListener', toggleList)));
+            (fun(Target_N66552) -> (erlang:get({Target_N66552, '$class'})):add(Target_N66552, GameFeature) end)(erlang:get(allbinary_java:static_key('GameFeatureItemStateListener', toggleList)));
             false -> ok
         end.
 
 itemStateChanged(This, Item) ->
         try
             ItemLabel = (erlang:get({Item, '$class'})):getLabel(Item),
-            (fun(Target_N66693) -> (erlang:get({Target_N66693, '$class'})):putF(Target_N66693, (fun(Target_N66713) -> (erlang:get({Target_N66713, '$class'})):toString(Target_N66713) end)((fun(Target_N66720) -> (erlang:get({Target_N66720, '$class'})):append(Target_N66720, ItemLabel) end)((fun(Target_N66727) -> (erlang:get({Target_N66727, '$class'})):append(Target_N66727, erlang:get({'CommonLabels':getInstance(), 'ITEM_LABEL'})) end)('StringMaker':new()))), This, "itemStateChanged") end)(erlang:get({This, logUtil})),
+            (fun(Target_N66694) -> (erlang:get({Target_N66694, '$class'})):putF(Target_N66694, (fun(Target_N66714) -> (erlang:get({Target_N66714, '$class'})):toString(Target_N66714) end)((fun(Target_N66721) -> (erlang:get({Target_N66721, '$class'})):append(Target_N66721, ItemLabel) end)((fun(Target_N66728) -> (erlang:get({Target_N66728, '$class'})):append(Target_N66728, erlang:get({'CommonLabels':getInstance(), 'ITEM_LABEL'})) end)('StringMaker':new()))), This, "itemStateChanged") end)(erlang:get({This, logUtil})),
             case allbinary_java:instance_of(Item, 'GameConfigurationGauge') of
                 true ->
-                (fun(Target_N67033) -> (erlang:get({Target_N67033, '$class'})):change(Target_N67033, erlang:get({This, gameOptionsForm}), Item) end)('GameConfigurationUtil':getInstance());
+                (fun(Target_N67034) -> (erlang:get({Target_N67034, '$class'})):change(Target_N67034, erlang:get({This, gameOptionsForm}), Item) end)('GameConfigurationUtil':getInstance());
                 false ->
                 case allbinary_java:instance_of(Item, 'ChoiceGroup') of
                 true ->
@@ -90,6 +90,6 @@ itemStateChanged(This, Item) ->
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (fun(Target_N67160) -> (erlang:get({Target_N67160, '$class'})):put(Target_N67160, erlang:get({CommonStrings, 'EXCEPTION'}), This, "itemStateChanged", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N67161) -> (erlang:get({Target_N67161, '$class'})):put(Target_N67161, erlang:get({CommonStrings, 'EXCEPTION'}), This, "itemStateChanged", E) end)(erlang:get({This, logUtil}))
         end.
 

@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.ai.tactical
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.ai.BasicAI
 % import org.allbinary.game.input.GameInput
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
@@ -53,14 +53,14 @@ processAI(This, AllBinaryLayerManager) ->
             erlang:put({This, currentSpeed}, (-1))
         end,
         OwnerLayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
-        erlang:put({local, ?MODULE, 'N65908', x}, (erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface)),
+        erlang:put({local, ?MODULE, 'N65909', x}, (erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface)),
         case (((erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) - erlang:get({This, currentSpeed})) =< 0) of
             true ->
             (erlang:get({This, '$class'})):reverse(This),
             (erlang:get({This, '$class'})):drop(This);
             false -> ok
         end,
-        case (((erlang:get({OwnerLayerInterface, '$class'})):getX2(OwnerLayerInterface) + erlang:get({This, currentSpeed})) > (fun(Target_N66218) -> (erlang:get({Target_N66218, '$class'})):getLastWidth(Target_N66218) end)('DisplayInfoSingleton':getInstance())) of
+        case (((erlang:get({OwnerLayerInterface, '$class'})):getX2(OwnerLayerInterface) + erlang:get({This, currentSpeed})) > (fun(Target_N66219) -> (erlang:get({Target_N66219, '$class'})):getLastWidth(Target_N66219) end)('DisplayInfoSingleton':getInstance())) of
             true ->
             (erlang:get({This, '$class'})):reverse(This),
             (erlang:get({This, '$class'})):accelerate(This),
@@ -69,22 +69,22 @@ processAI(This, AllBinaryLayerManager) ->
         end,
         case (erlang:get({This, currentRelativeAngle}) =:= 0) of
             true ->
-            erlang:put({local, ?MODULE, 'N65908', x}, (erlang:get({local, ?MODULE, 'N65908', x}) + erlang:get({This, currentSpeed})));
+            erlang:put({local, ?MODULE, 'N65909', x}, (erlang:get({local, ?MODULE, 'N65909', x}) + erlang:get({This, currentSpeed})));
             false ->
             case (erlang:get({This, currentRelativeAngle}) =:= 180) of
             true ->
-            erlang:put({local, ?MODULE, 'N65908', x}, (erlang:get({local, ?MODULE, 'N65908', x}) - erlang:get({This, currentSpeed})));
+            erlang:put({local, ?MODULE, 'N65909', x}, (erlang:get({local, ?MODULE, 'N65909', x}) - erlang:get({This, currentSpeed})));
             false -> ok
         end
         end,
-        (erlang:get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, erlang:get({local, ?MODULE, 'N65908', x}), (erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface), (erlang:get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface)),
+        (erlang:get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, erlang:get({local, ?MODULE, 'N65909', x}), (erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface), (erlang:get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface)),
         case (erlang:get({This, currentRelativeAngle}) =:= 0) of
             true ->
-            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM0')));
+            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM0')));
             false ->
             case (erlang:get({This, currentRelativeAngle}) =:= 180) of
             true ->
-            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_POUND')));
+            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_POUND')));
             false -> ok
         end
         end.
@@ -110,12 +110,12 @@ accelerate(This) ->
 
 drop(This) ->
         OwnerLayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
-        erlang:put({local, ?MODULE, 'N66877', y}, (erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface)),
-        case (((erlang:get({OwnerLayerInterface, '$class'})):getY2(OwnerLayerInterface) + (erlang:get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface)) > (fun(Target_N67006) -> (erlang:get({Target_N67006, '$class'})):getLastHeight(Target_N67006) end)('DisplayInfoSingleton':getInstance())) of
+        erlang:put({local, ?MODULE, 'N66880', y}, (erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface)),
+        case (((erlang:get({OwnerLayerInterface, '$class'})):getY2(OwnerLayerInterface) + (erlang:get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface)) > (fun(Target_N67009) -> (erlang:get({Target_N67009, '$class'})):getLastHeight(Target_N67009) end)('DisplayInfoSingleton':getInstance())) of
             true ->
-            erlang:put({local, ?MODULE, 'N66877', y}, 0);
+            erlang:put({local, ?MODULE, 'N66880', y}, 0);
             false ->
-            erlang:put({local, ?MODULE, 'N66877', y}, (erlang:get({local, ?MODULE, 'N66877', y}) + ((erlang:get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface) + 1)))
+            erlang:put({local, ?MODULE, 'N66880', y}, (erlang:get({local, ?MODULE, 'N66880', y}) + ((erlang:get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface) + 1)))
         end,
-        (erlang:get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, (erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface), erlang:get({local, ?MODULE, 'N66877', y}), (erlang:get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface)).
+        (erlang:get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, (erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface), erlang:get({local, ?MODULE, 'N66880', y}), (erlang:get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface)).
 

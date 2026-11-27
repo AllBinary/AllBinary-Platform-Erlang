@@ -40,7 +40,12 @@ getInstance() ->
         erlang:get(allbinary_java:static_key('ABSystemWrapper', instance)).
 
 arraycopy(This, Src, SrcPos, Dest, DestPos, Length) when is_integer(SrcPos), is_integer(DestPos), is_integer(Length) ->
-        erlang:put({local, ?MODULE, 'N65710', dest}, allbinary_java:array_copy(Src, SrcPos, erlang:get({local, ?MODULE, 'N65710', dest}), DestPos, Length)).
+        erlang:put({local, ?MODULE, 'N65710', dest}, Dest),
+        try
+        erlang:put({local, ?MODULE, 'N65710', dest}, allbinary_java:array_copy(Src, SrcPos, erlang:get({local, ?MODULE, 'N65710', dest}), DestPos, Length))
+        after
+            allbinary_java:publish_array_update(Dest, erlang:get({local, ?MODULE, 'N65710', dest})),
+            ok end.
 
 currentTimeMillis(This) ->
         erlang:system_time(millisecond).

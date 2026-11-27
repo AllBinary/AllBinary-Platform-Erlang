@@ -17,6 +17,7 @@
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
 % import java.awt.EventQueue
+% import org.allbinary.image.ImageTool.ImageTool_Anon_main_1
 
 -module('ImageTool').
 -allbinary_package('org.allbinary.image').
@@ -39,7 +40,5 @@ new() ->
         ok.
 
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        'EventQueue':invokeLater('ARunnable':new() % Java anonymous class body: implement it as a module
-%             ok % run
-).
+        'EventQueue':invokeLater('ImageTool_Anon_main_1':new()).
 

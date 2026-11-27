@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.graphics.color.BasicColor
@@ -83,27 +83,27 @@ updateMeasurement(This, Graphics) ->
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics) ->
-        (fun(Target_N67200) -> (erlang:get({Target_N67200, '$class'})):process(Target_N67200, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N67204) -> (erlang:get({Target_N67204, '$class'})):process(Target_N67204, Graphics) end)(erlang:get({This, myFontProcessor})),
         ExistingFont = (erlang:get({Graphics, '$class'})):getFont(Graphics),
-        (fun(Target_N67288) -> (erlang:get({Target_N67288, '$class'})):setFont(Target_N67288, erlang:get({This, font}), Graphics) end)(erlang:get({This, fontDebugFactory})),
+        (fun(Target_N67293) -> (erlang:get({Target_N67293, '$class'})):setFont(Target_N67293, erlang:get({This, font}), Graphics) end)(erlang:get({This, fontDebugFactory})),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        (fun(Target_N67383) -> (erlang:get({Target_N67383, '$class'})):setBasicColorP3(Target_N67383, Graphics, erlang:get({This, basicColor}), erlang:get({This, color})) end)(erlang:get({This, basicSetColorUtil})),
-        erlang:put({local, ?MODULE, 'N67189', beginWidth}, 0),
+        (fun(Target_N67388) -> (erlang:get({Target_N67388, '$class'})):setBasicColorP3(Target_N67388, Graphics, erlang:get({This, basicColor}), erlang:get({This, color})) end)(erlang:get({This, basicSetColorUtil})),
+        erlang:put({local, ?MODULE, 'N67193', beginWidth}, 0),
         lists:foreach(fun(Index) ->
             case erlang:get({This, hasChanged}) of
                 true ->
-                erlang:put({This, lastWidth}, array:set(Index, (((fun(Target_N67523) -> (erlang:get({Target_N67523, '$class'})):stringWidth(Target_N67523, array:get(Index, erlang:get({This, stringArray}))) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1)), erlang:get({This, lastWidth})));
+                erlang:put({This, lastWidth}, array:set(Index, (((fun(Target_N67528) -> (erlang:get({Target_N67528, '$class'})):stringWidth(Target_N67528, array:get(Index, erlang:get({This, stringArray}))) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1)), erlang:get({This, lastWidth})));
                 false -> ok
             end,
-            erlang:put({local, ?MODULE, 'N67189', beginWidth}, array:get(Index, erlang:get({This, lastWidth}))),
-            (erlang:get({Graphics, '$class'})):drawString(Graphics, array:get(Index, erlang:get({This, stringArray})), ((erlang:get({DisplayInfo, '$class'})):getLastHalfWidth(DisplayInfo) - erlang:get({local, ?MODULE, 'N67189', beginWidth})), ((erlang:get({DisplayInfo, '$class'})):getLastHalfHeight(DisplayInfo) - array:get(Index, erlang:get({This, lineYOffsetArray}))), erlang:get({This, anchor}))
+            erlang:put({local, ?MODULE, 'N67193', beginWidth}, array:get(Index, erlang:get({This, lastWidth}))),
+            (erlang:get({Graphics, '$class'})):drawString(Graphics, array:get(Index, erlang:get({This, stringArray})), ((erlang:get({DisplayInfo, '$class'})):getLastHalfWidth(DisplayInfo) - erlang:get({local, ?MODULE, 'N67193', beginWidth})), ((erlang:get({DisplayInfo, '$class'})):getLastHalfHeight(DisplayInfo) - array:get(Index, erlang:get({This, lineYOffsetArray}))), erlang:get({This, anchor}))
         end, lists:seq((array:size(erlang:get({This, lineYOffsetArray})) - 1), 0, -1)),
         erlang:put({This, hasChanged}, false),
-        (fun(Target_N67867) -> (erlang:get({Target_N67867, '$class'})):setFont(Target_N67867, ExistingFont, Graphics) end)(erlang:get({This, fontDebugFactory})).
+        (fun(Target_N67872) -> (erlang:get({Target_N67872, '$class'})):setFont(Target_N67872, ExistingFont, Graphics) end)(erlang:get({This, fontDebugFactory})).
 
 update(This) ->
-        Level = (fun(Target_N68069) -> (erlang:get({Target_N68069, '$class'})):getCurrentLevel(Target_N68069) end)((fun(Target_N68076) -> (erlang:get({Target_N68076, '$class'})):getGameInfo(Target_N68076) end)((fun(Target_N68083) -> (erlang:get({Target_N68083, '$class'})):getLayerManager(Target_N68083) end)(erlang:get({This, gameCanvas})))),
-        erlang:put({This, stringArray}, array:set(0, (fun(Target_N68142) -> (erlang:get({Target_N68142, '$class'})):toString(Target_N68142) end)((fun(Target_N68149) -> (erlang:get({Target_N68149, '$class'})):appendint(Target_N68149, Level) end)((fun(Target_N68156) -> (erlang:get({Target_N68156, '$class'})):append(Target_N68156, erlang:get({This, 'BEGIN_LEVEL'})) end)('StringMaker':new()))), erlang:get({This, stringArray}))),
+        Level = (fun(Target_N68074) -> (erlang:get({Target_N68074, '$class'})):getCurrentLevel(Target_N68074) end)((fun(Target_N68081) -> (erlang:get({Target_N68081, '$class'})):getGameInfo(Target_N68081) end)((fun(Target_N68088) -> (erlang:get({Target_N68088, '$class'})):getLayerManager(Target_N68088) end)(erlang:get({This, gameCanvas})))),
+        erlang:put({This, stringArray}, array:set(0, (fun(Target_N68147) -> (erlang:get({Target_N68147, '$class'})):toString(Target_N68147) end)((fun(Target_N68154) -> (erlang:get({Target_N68154, '$class'})):appendint(Target_N68154, Level) end)((fun(Target_N68161) -> (erlang:get({Target_N68161, '$class'})):append(Target_N68161, erlang:get({This, 'BEGIN_LEVEL'})) end)('StringMaker':new()))), erlang:get({This, stringArray}))),
         lists:foreach(fun(Index) ->
             erlang:put({This, stringArray}, array:set(Index, erlang:get({This, 'EMPTY_STRING'}), erlang:get({This, stringArray})))
         end, lists:seq((array:size(erlang:get({This, stringArray})) - 1), 1, -1)).

@@ -69,6 +69,9 @@ new(Request, PropertiesHashMap, PageContext) ->
         end,
         (erlang:get({This, '$class'})):override(This, PropertiesHashMap);
 '$init'(This, Request, PropertiesHashMap, PageContext) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Request, 'HashMap')), '$ctor_N66881'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66532} -> apply(?MODULE, AllBinaryCtor_N66532, [This, Request, PropertiesHashMap, PageContext]);
+        false ->
         'TransformInfo':'$init'(This),
         init_fields(This),
         erlang:put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
@@ -79,8 +82,20 @@ new(Request, PropertiesHashMap, PageContext) ->
         end,
         (erlang:get({This, '$class'})):set(This, (fun(Target_N66730) -> (erlang:get({Target_N66730, '$class'})):toHashMap(Target_N66730) end)('RequestParams':new(Request))),
         (erlang:get({This, '$class'})):override(This, PropertiesHashMap)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66881'(This, DatabaseHashMap, PropertiesHashMap, PageContext) ->
+        'TransformInfo':'$init'(This),
+        init_fields(This),
+        erlang:put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
+        case (fun(Target_N66947) -> (erlang:get({Target_N66947, '$class'})):contains(Target_N66947, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            true ->
+            (fun(Target_N67006) -> (erlang:get({Target_N67006, '$class'})):putF(Target_N67006, allbinary_java:string_concat(["Properties HashMap: ", (erlang:get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, HashMap, PageContext)") end)(erlang:get({This, logUtil}));
+            false -> ok
+        end,
+        (erlang:get({This, '$class'})):set(This, DatabaseHashMap).
 
 
 

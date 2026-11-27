@@ -16,7 +16,7 @@
 % import org.allbinary.game.input.PlayerGameInput
 % import org.allbinary.game.input.PlayerGameInputCompositeInterface
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.displayable.CanvasStrings
 % import org.allbinary.layer.AllBinaryLayerManager
 % import org.allbinary.logic.string.StringUtil
@@ -46,11 +46,11 @@ new(PlayerInputId) when is_integer(PlayerInputId) ->
     This.
 
 '$init'(This, PlayerInputId) when is_integer(PlayerInputId) ->
-        'AllBinaryGameLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'StaticViewPosition':new(0, 0, 0)),
+        'AllBinaryGameLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'GameRectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'StaticViewPosition':new(0, 0, 0)),
         init_fields(This),
         erlang:put({This, playerGameInput}, 'PlayerGameInput':new((erlang:get({This, '$class'})):getGameKeyEventList(This), 'BasicArrayListD':new(), PlayerInputId)),
         CanvasStrings = 'CanvasStrings':getInstance(),
-        (fun(Target_N66138) -> (erlang:get({Target_N66138, '$class'})):putF(Target_N66138, "Danger Danger Danger: Should Not Be Called Except For Testing Input", This, erlang:get({CanvasStrings, 'PAINT'})) end)(erlang:get({This, logUtil})).
+        (fun(Target_N66140) -> (erlang:get({Target_N66140, '$class'})):putF(Target_N66140, "Danger Danger Danger: Should Not Be Called Except For Testing Input", This, erlang:get({CanvasStrings, 'PAINT'})) end)(erlang:get({This, logUtil})).
 
 getPlayerGameInput(This) ->
         erlang:get({This, playerGameInput}).

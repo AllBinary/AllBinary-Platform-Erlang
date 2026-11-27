@@ -47,6 +47,9 @@ new(HashMap) ->
     This.
 
 '$init'(This, HashMap) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(HashMap, 'HttpServletRequest')), '$ctor_N66755'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66136} -> apply(?MODULE, AllBinaryCtor_N66136, [This, HashMap]);
+        false ->
     init_fields(This),
         StringUtil = 'StringUtil':getInstance(),
         erlang:put({This, httpUserAgent}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({erlang:get({This, abeHttpRequestInfoData}), 'HTTP_USER_AGENT'})))),
@@ -55,8 +58,30 @@ new(HashMap) ->
         erlang:put({This, remoteHostByAddr}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({erlang:get({This, abeHttpRequestInfoData}), 'REMOTE_HOST_BY_ADDRESS'})))),
         erlang:put({This, remotePort}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({erlang:get({This, abeHttpRequestInfoData}), 'REMOTE_PORT'})))),
         erlang:put({This, requestedFilePath}, (erlang:get({StringUtil, '$class'})):getNonNull(StringUtil, (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({erlang:get({This, abeHttpRequestInfoData}), 'REQUEST_FILE_PATH'}))))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66755'(This, HttpServletRequest) ->
+    init_fields(This),
+        StringUtil = 'StringUtil':getInstance(),
+        erlang:put({This, httpUserAgent}, erlang:get({StringUtil, 'EMPTY_STRING'})),
+        Enumuration = (erlang:get({HttpServletRequest, '$class'})):getHeaderNames(HttpServletRequest),
+        (fun Loop() -> case (erlang:get({Enumuration, '$class'})):hasMoreElements(Enumuration) of true ->
+            Key = (erlang:get({Enumuration, '$class'})):nextElement(Enumuration),
+            Value = (erlang:get({HttpServletRequest, '$class'})):getHeader(HttpServletRequest, Key),
+            case (allbinary_java:index_of(Key, "user") >= 0) of
+                true ->
+                erlang:put({This, httpUserAgent}, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["key: ", Key]), " value: "]), Value]));
+                false -> ok
+            end,
+            Loop();
+        false -> ok end end)(),
+        erlang:put({This, remoteHostByAddr}, erlang:get({StringUtil, 'EMPTY_STRING'})),
+        erlang:put({This, remoteAddress}, (erlang:get({HttpServletRequest, '$class'})):getRemoteAddr(HttpServletRequest)),
+        erlang:put({This, remoteHost}, (erlang:get({HttpServletRequest, '$class'})):getRemoteHost(HttpServletRequest)),
+        erlang:put({This, requestedFilePath}, (erlang:get({HttpServletRequest, '$class'})):getServletPath(HttpServletRequest)),
+        erlang:put({This, remotePort}, allbinary_java:to_string((erlang:get({HttpServletRequest, '$class'})):getRemotePort(HttpServletRequest))).
 
 
 toHashMap(This) ->

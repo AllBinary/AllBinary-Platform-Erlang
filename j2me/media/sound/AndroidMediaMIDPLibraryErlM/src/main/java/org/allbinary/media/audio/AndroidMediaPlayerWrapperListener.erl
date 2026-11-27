@@ -6,6 +6,11 @@
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.string.CommonLabels
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.media.audio.AndroidMediaPlayerWrapper
+% import org.allbinary.media.audio.AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnBufferingUpdateListener
+% import org.allbinary.media.audio.AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnPreparedListener
+% import org.allbinary.media.audio.AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnErrorListener
+% import org.allbinary.media.audio.AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnCompletionListener
 
 -module('AndroidMediaPlayerWrapperListener').
 -allbinary_package('org.allbinary.media.audio').
@@ -15,10 +20,10 @@ init_fields(This) ->
     erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
     erlang:put({This, androidMediaPlayerWrapper}, erlang:get(allbinary_java:static_key('AndroidMediaPlayerWrapper', 'NULL_ANDROID_MEDIA_PLAYER_WRAPPER'))),
-    erlang:put({This, mOnBufferingUpdateListener}, 'AndroidMediaPlayerOnBufferingUpdateListener':new(This)),
-    erlang:put({This, mOnPreparedListener}, 'AndroidMediaPlayerOnPreparedListener':new(This)),
-    erlang:put({This, mOnErrorListener}, 'AndroidMediaPlayerOnErrorListener':new(This)),
-    erlang:put({This, mOnCompletionListener}, 'AndroidMediaPlayerOnCompletionListener':new(This)),
+    erlang:put({This, mOnBufferingUpdateListener}, 'AndroidMediaPlayerOnBufferingUpdateListener':new(This, This)),
+    erlang:put({This, mOnPreparedListener}, 'AndroidMediaPlayerOnPreparedListener':new(This, This)),
+    erlang:put({This, mOnErrorListener}, 'AndroidMediaPlayerOnErrorListener':new(This, This)),
+    erlang:put({This, mOnCompletionListener}, 'AndroidMediaPlayerOnCompletionListener':new(This, This)),
     ok.
 
 
@@ -32,7 +37,7 @@ new(AndroidMediaPlayerWrapper) ->
 '$init'(This, AndroidMediaPlayerWrapper) ->
     init_fields(This),
         try
-            (fun(Target_N65904) -> (erlang:get({Target_N65904, '$class'})):putF(Target_N65904, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N66011) -> (erlang:get({Target_N66011, '$class'})):putF(Target_N66011, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
             erlang:put({This, androidMediaPlayerWrapper}, AndroidMediaPlayerWrapper),
             MediaPlayer = (erlang:get({AndroidMediaPlayerWrapper, '$class'})):getMediaPlayer(AndroidMediaPlayerWrapper),
             (erlang:get({MediaPlayer, '$class'})):setOnCompletionListener(MediaPlayer, erlang:get({This, mOnCompletionListener})),
@@ -40,14 +45,6 @@ new(AndroidMediaPlayerWrapper) ->
             (erlang:get({MediaPlayer, '$class'})):setOnPreparedListener(MediaPlayer, erlang:get({This, mOnPreparedListener})),
             (erlang:get({MediaPlayer, '$class'})):setOnErrorListener(MediaPlayer, erlang:get({This, mOnErrorListener}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N66197) -> (erlang:get({Target_N66197, '$class'})):put(Target_N66197, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66304) -> (erlang:get({Target_N66304, '$class'})):put(Target_N66304, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end.
-% Java nested class MediaPlayerOnBufferingUpdateListener: move it to its own module 'MediaPlayerOnBufferingUpdateListener'
-% Java nested class MediaPlayerOnPreparedListener: move it to its own module 'MediaPlayerOnPreparedListener'
-% Java nested class MediaPlayerOnErrorListener: move it to its own module 'MediaPlayerOnErrorListener'
-% Java nested class MediaPlayerOnCompletionListener: move it to its own module 'MediaPlayerOnCompletionListener'
-% Java nested class AndroidMediaPlayerOnBufferingUpdateListener: move it to its own module 'AndroidMediaPlayerOnBufferingUpdateListener'
-% Java nested class AndroidMediaPlayerOnPreparedListener: move it to its own module 'AndroidMediaPlayerOnPreparedListener'
-% Java nested class AndroidMediaPlayerOnErrorListener: move it to its own module 'AndroidMediaPlayerOnErrorListener'
-% Java nested class AndroidMediaPlayerOnCompletionListener: move it to its own module 'AndroidMediaPlayerOnCompletionListener'
 

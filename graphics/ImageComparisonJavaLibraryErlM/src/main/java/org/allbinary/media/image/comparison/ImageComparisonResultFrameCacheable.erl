@@ -56,7 +56,7 @@ setImageComparisonResult(This, ImageComparisonResult) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({This, '$class'}))),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Frame: "),
         (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, (erlang:get({This, '$class'})):getFrame(This)),
         (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).

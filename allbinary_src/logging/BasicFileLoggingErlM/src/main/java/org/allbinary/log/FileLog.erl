@@ -194,9 +194,9 @@ put(SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessa
                 erlang:put({local, ?MODULE, 'N68084', specialMessage}, allbinary_java:to_string(erlang:get({erlang:get(allbinary_java:static_key('FileLog', stringUtil)), 'NULL_STRING'})));
                 false -> ok
             end,
-            case (atom_to_list(erlang:get({AnyType, '$class'})) =/= undefined) of
+            case ('Class':getName(erlang:get({AnyType, '$class'})) =/= undefined) of
                 true ->
-                erlang:put({local, ?MODULE, 'N68084', className}, allbinary_java:to_string(atom_to_list(erlang:get({AnyType, '$class'}))));
+                erlang:put({local, ?MODULE, 'N68084', className}, allbinary_java:to_string('Class':getName(erlang:get({AnyType, '$class'}))));
                 false -> ok
             end,
             Message = (fun(Target_N68687) -> (erlang:get({Target_N68687, '$class'})):get(Target_N68687, erlang:get({local, ?MODULE, 'N68084', className}), erlang:get({local, ?MODULE, 'N68084', functionName}), erlang:get({local, ?MODULE, 'N68084', specialMessage}), Exception) end)('LogFormatUtil':getInstance()),

@@ -102,7 +102,7 @@ updateCells(This, Argument1, Argument2, Argument3) ->
     'Layer':updateCells(This, Argument1, Argument2, Argument3).
 
 getName(This) ->
-        atom_to_list(erlang:get({This, '$class'})).
+        'Class':getName(erlang:get({This, '$class'})).
 
 paint(This, Graphics) ->
         ok.

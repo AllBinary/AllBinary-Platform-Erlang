@@ -67,9 +67,13 @@ getNext(This, Data) when (is_tuple(Data) orelse Data =:= undefined) ->
 
 swap(This, Data, A, B) when (is_tuple(Data) orelse Data =:= undefined), is_integer(A), is_integer(B) ->
         erlang:put({local, ?MODULE, 'N66446', data}, Data),
+        try
         Temp = array:get(A, erlang:get({local, ?MODULE, 'N66446', data})),
         erlang:put({local, ?MODULE, 'N66446', data}, array:set(A, array:get(B, erlang:get({local, ?MODULE, 'N66446', data})), erlang:get({local, ?MODULE, 'N66446', data}))),
-        erlang:put({local, ?MODULE, 'N66446', data}, array:set(B, Temp, erlang:get({local, ?MODULE, 'N66446', data}))).
+        erlang:put({local, ?MODULE, 'N66446', data}, array:set(B, Temp, erlang:get({local, ?MODULE, 'N66446', data})))
+        after
+            allbinary_java:publish_array_update(Data, erlang:get({local, ?MODULE, 'N66446', data})),
+            ok end.
 
 factorial(This, DataLength) when is_integer(DataLength) ->
         erlang:put({local, ?MODULE, 'N66647', temp}, 1),

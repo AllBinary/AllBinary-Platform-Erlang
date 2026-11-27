@@ -167,15 +167,10 @@ getStaticName() ->
 
 % throws Exception
 addPoint(This, PointNodes) ->
-        List = (fun(Target_N69226) -> (erlang:get({Target_N69226, '$class'})):getWithoutTextNodes(Target_N69226, PointNodes) end)('DomHelper':getInstance()),
-        XNode = (fun(Target_N69288) -> (erlang:get({Target_N69288, '$class'})):searchNodeList(Target_N69288, erlang:get({'PositionStrings':getInstance(), 'X'}), List) end)('DomHelper':getInstance()),
-        XTextNode = (erlang:get({XNode, '$class'})):getFirstChild(XNode),
-        XInteger = (erlang:get({XTextNode, '$class'})):getNodeValue(XTextNode),
-        YNode = (fun(Target_N69475) -> (erlang:get({Target_N69475, '$class'})):searchNodeList(Target_N69475, erlang:get({'PositionStrings':getInstance(), 'Y'}), List) end)('DomHelper':getInstance()),
-        YTextNode = (erlang:get({YNode, '$class'})):getFirstChild(YNode),
-        YInteger = (erlang:get({YTextNode, '$class'})):getNodeValue(YTextNode),
-        Point = (fun(Target_N69662) -> (erlang:get({Target_N69662, '$class'})):createXY(Target_N69662, (erlang:get({XInteger, '$class'})):intValue(XInteger), (erlang:get({YInteger, '$class'})):intValue(YInteger)) end)('PointFactory':getInstance()),
-        (erlang:get({This, '$class'})):addPoint(This, Point)
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(PointNodes, 'GPoint')), addPoint__LGPoint_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N69207} -> apply(?MODULE, AllBinaryOverload_N69207, [This, PointNodes]);
+        false -> addPoint__LNodeList_2(This, PointNodes)
+    end
 % unreachable Java overload addPoint(GPoint point) has the same guards as an earlier clause
 .
 

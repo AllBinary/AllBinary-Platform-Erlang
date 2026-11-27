@@ -16,9 +16,9 @@
 % import org.allbinary.game.layer.waypoint.WaypointLayer
 % import org.allbinary.animation.AnimationInterfaceFactoryInterface
 % import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.game.multiplayer.layer.RemoteInfo
 
 -module('ResourceWaypointLayer').
@@ -46,7 +46,7 @@ new(RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceF
 
 createHudPaintable(This) ->
         RtsLayerHudPaintable = 'GeologicalResourceInfoHudPaintableSingleton':getInstance(),
-        (erlang:get({RtsLayerHudPaintable, '$class'})):setBasicColorP(RtsLayerHudPaintable, (fun(Target_N66273) -> (erlang:get({Target_N66273, '$class'})):getForegroundBasicColor(Target_N66273) end)(erlang:get({This, allBinaryGameLayerManagerP}))),
+        (erlang:get({RtsLayerHudPaintable, '$class'})):setBasicColorP(RtsLayerHudPaintable, (fun(Target_N66275) -> (erlang:get({Target_N66275, '$class'})):getForegroundBasicColor(Target_N66275) end)(erlang:get({This, allBinaryGameLayerManagerP}))),
         (erlang:get({RtsLayerHudPaintable, '$class'})):setRtsLayer(RtsLayerHudPaintable, This),
         RtsLayerHudPaintable.
 

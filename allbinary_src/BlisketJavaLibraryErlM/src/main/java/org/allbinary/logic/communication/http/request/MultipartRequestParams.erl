@@ -47,11 +47,20 @@ new(Request) ->
     This.
 
 '$init'(This, Request) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Request, 'PageContext')), '$ctor_N66145'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66064} -> apply(?MODULE, AllBinaryCtor_N66064, [This, Request]);
+        false ->
         'RequestParams':'$init'(This),
         init_fields(This),
         (erlang:get({This, '$class'})):processMultipartRequest(This, Request)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66145'(This, PageContext) ->
+        'RequestParams':'$init'(This),
+        init_fields(This),
+        (erlang:get({This, '$class'})):processMultipartRequest(This, (erlang:get({PageContext, '$class'})):getRequest(PageContext)).
 
 
 setSpecial(This) ->

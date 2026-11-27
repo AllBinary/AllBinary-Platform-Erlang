@@ -14,7 +14,7 @@
 % package org.allbinary.image
 % import javax.microedition.khronos.opengles.GL
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 
 -module('PreResourceImageUtil').
 -allbinary_package('org.allbinary.image').

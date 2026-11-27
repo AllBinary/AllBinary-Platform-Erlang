@@ -149,5 +149,8 @@ compareWithStats(This, NewByteArray, NewSize, OldByteArray, Stats) when (is_tupl
             erlang:put({local, ?MODULE, 'N67252', stats}, array:set(1, array:get(1, erlang:get({local, ?MODULE, 'N67252', stats})) + 1, erlang:get({local, ?MODULE, 'N67252', stats})))
         end, lists:seq(0, Size - 1)),
         true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue
+        after
+            allbinary_java:publish_array_update(Stats, erlang:get({local, ?MODULE, 'N67252', stats})),
+            ok end.
 

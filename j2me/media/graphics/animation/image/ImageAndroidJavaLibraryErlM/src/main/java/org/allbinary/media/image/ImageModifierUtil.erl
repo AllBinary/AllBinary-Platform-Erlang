@@ -15,7 +15,7 @@
 % import android.graphics.Paint
 % import android.graphics.PorterDuff
 % import android.graphics.PorterDuffColorFilter
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.color.BasicColor
 
 -module('ImageModifierUtil').
@@ -41,15 +41,15 @@ getInstanceOrCreate() ->
         'ImageModifierUtil':new().
 
 setColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integer(ImageIndex) ->
-        (fun(Target_N65836) -> (erlang:get({Target_N65836, '$class'})):setColorFilter(Target_N65836, 'PorterDuffColorFilter':new((erlang:get({BasicColor, '$class'})):intValue(BasicColor), erlang:get({erlang:get(allbinary_java:static_key('PorterDuff', 'Mode')), 'SRC_IN'}))) end)(erlang:get({This, paint})).
+        (fun(Target_N65837) -> (erlang:get({Target_N65837, '$class'})):setColorFilter(Target_N65837, 'PorterDuffColorFilter':new((erlang:get({BasicColor, '$class'})):intValue(BasicColor), erlang:get({erlang:get(allbinary_java:static_key('PorterDuff', 'Mode')), 'SRC_IN'}))) end)(erlang:get({This, paint})).
 
 changeColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integer(ImageIndex) ->
-        (fun(Target_N66041) -> (erlang:get({Target_N66041, '$class'})):setColorFilter(Target_N66041, 'PorterDuffColorFilter':new((erlang:get({BasicColor, '$class'})):intValue(BasicColor), erlang:get({erlang:get(allbinary_java:static_key('PorterDuff', 'Mode')), 'SRC_IN'}))) end)(erlang:get({This, paint})).
+        (fun(Target_N66044) -> (erlang:get({Target_N66044, '$class'})):setColorFilter(Target_N66044, 'PorterDuffColorFilter':new((erlang:get({BasicColor, '$class'})):intValue(BasicColor), erlang:get({erlang:get(allbinary_java:static_key('PorterDuff', 'Mode')), 'SRC_IN'}))) end)(erlang:get({This, paint})).
 
 setAlpha(This, OriginalImage, Image, ImageIndex, AlphaInt) when is_integer(ImageIndex), is_integer(AlphaInt) ->
-        case (AlphaInt =/= (fun(Target_N66254) -> (erlang:get({Target_N66254, '$class'})):getAlpha(Target_N66254) end)(erlang:get({This, paint}))) of
+        case (AlphaInt =/= (fun(Target_N66259) -> (erlang:get({Target_N66259, '$class'})):getAlpha(Target_N66259) end)(erlang:get({This, paint}))) of
             true ->
-            (fun(Target_N66282) -> (erlang:get({Target_N66282, '$class'})):setAlpha(Target_N66282, AlphaInt) end)(erlang:get({This, paint}));
+            (fun(Target_N66287) -> (erlang:get({Target_N66287, '$class'})):setAlpha(Target_N66287, AlphaInt) end)(erlang:get({This, paint}));
             false -> ok
         end.
 

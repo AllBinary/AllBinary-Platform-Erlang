@@ -12,9 +12,9 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullCanvas
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.graphics.Anchor
@@ -58,11 +58,11 @@ new(GameCanvas) ->
 
 process(This) ->
         MyCanvas = (erlang:get({This, gameCanvas})),
-        (erlang:get({MyCanvas, '$class'})):draw(MyCanvas, (fun(Target_N66370) -> (erlang:get({Target_N66370, '$class'})):getGraphics(Target_N66370) end)(array:get((fun(Target_N66380) -> (erlang:get({Target_N66380, '$class'})):getIndex(Target_N66380) end)(erlang:get({This, circularIndexUtil})), erlang:get({This, offScreenImage})))),
-        (fun(Target_N66418) -> (erlang:get({Target_N66418, '$class'})):next(Target_N66418) end)(erlang:get({This, circularIndexUtil})),
-        (fun(Target_N66441) -> (erlang:get({Target_N66441, '$class'})):next(Target_N66441) end)(erlang:get({This, drawCircularIndexUtil})).
+        (erlang:get({MyCanvas, '$class'})):draw(MyCanvas, (fun(Target_N66376) -> (erlang:get({Target_N66376, '$class'})):getGraphics(Target_N66376) end)(array:get((fun(Target_N66386) -> (erlang:get({Target_N66386, '$class'})):getIndex(Target_N66386) end)(erlang:get({This, circularIndexUtil})), erlang:get({This, offScreenImage})))),
+        (fun(Target_N66424) -> (erlang:get({Target_N66424, '$class'})):next(Target_N66424) end)(erlang:get({This, circularIndexUtil})),
+        (fun(Target_N66447) -> (erlang:get({Target_N66447, '$class'})):next(Target_N66447) end)(erlang:get({This, drawCircularIndexUtil})).
 
 paint(This, Graphics) ->
-        erlang:put({This, previousImage}, array:get((fun(Target_N66560) -> (erlang:get({Target_N66560, '$class'})):getIndex(Target_N66560) end)(erlang:get({This, drawCircularIndexUtil})), erlang:get({This, offScreenImage}))),
+        erlang:put({This, previousImage}, array:get((fun(Target_N66566) -> (erlang:get({Target_N66566, '$class'})):getIndex(Target_N66566) end)(erlang:get({This, drawCircularIndexUtil})), erlang:get({This, offScreenImage}))),
         (erlang:get({Graphics, '$class'})):drawImage(Graphics, erlang:get({This, previousImage}), 0, 0, erlang:get({This, anchor})).
 

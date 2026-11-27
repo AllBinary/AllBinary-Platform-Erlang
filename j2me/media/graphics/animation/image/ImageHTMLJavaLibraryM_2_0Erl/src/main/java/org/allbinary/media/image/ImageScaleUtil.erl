@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.image.ImageCache
 % import org.microemu.device.playn.PlaynImmutableImage
 % import org.microemu.device.playn.PlaynMutableImage
@@ -65,22 +65,22 @@ createImage(This, ImageCache, OriginalImage, ScaleX, ScaleY, Cached) when is_num
 % throws Exception
 createImageInternal(This, OriginalImage, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
         try
-        Image = (fun(Target_N66819) -> (erlang:get({Target_N66819, '$class'})):createImageWH(Target_N66819, trunc((((erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage) * ScaleX))), trunc((((erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage) * ScaleY)))) end)('ImageCreationUtil':getInstance()),
+        Image = (fun(Target_N66826) -> (erlang:get({Target_N66826, '$class'})):createImageWH(Target_N66826, trunc((((erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage) * ScaleX))), trunc((((erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage) * ScaleY)))) end)('ImageCreationUtil':getInstance()),
         case (erlang:get({Image, '$class'})):isMutable(Image) of
             true ->
-            erlang:put({local, ?MODULE, 'N66793', originalPlayNImage}, undefined),
+            erlang:put({local, ?MODULE, 'N66800', originalPlayNImage}, undefined),
             case (erlang:get({OriginalImage, '$class'})):isMutable(OriginalImage) of
                 true ->
-                erlang:put({local, ?MODULE, 'N66793', originalHTMLImage}, OriginalImage),
-                erlang:put({local, ?MODULE, 'N66793', originalPlayNImage}, (fun(Target_N67242) -> (erlang:get({Target_N67242, '$class'})):getImage(Target_N67242) end)(erlang:get({local, ?MODULE, 'N66793', originalHTMLImage})));
+                erlang:put({local, ?MODULE, 'N66800', originalHTMLImage}, OriginalImage),
+                erlang:put({local, ?MODULE, 'N66800', originalPlayNImage}, (fun(Target_N67250) -> (erlang:get({Target_N67250, '$class'})):getImage(Target_N67250) end)(erlang:get({local, ?MODULE, 'N66800', originalHTMLImage})));
                 false ->
-                erlang:put({local, ?MODULE, 'N66793', originalHTMLImage}, OriginalImage),
-                erlang:put({local, ?MODULE, 'N66793', originalPlayNImage}, (fun(Target_N67132) -> (erlang:get({Target_N67132, '$class'})):getImage(Target_N67132) end)(erlang:get({local, ?MODULE, 'N66793', originalHTMLImage})))
+                erlang:put({local, ?MODULE, 'N66800', originalHTMLImage}, OriginalImage),
+                erlang:put({local, ?MODULE, 'N66800', originalPlayNImage}, (fun(Target_N67140) -> (erlang:get({Target_N67140, '$class'})):getImage(Target_N67140) end)(erlang:get({local, ?MODULE, 'N66800', originalHTMLImage})))
             end,
             HtmlImage = Image,
             CanvasImage = (erlang:get({HtmlImage, '$class'})):getImage(HtmlImage),
-            Canvas = (fun(Target_N67406) -> (erlang:get({Target_N67406, '$class'})):getCanvas(Target_N67406, CanvasImage) end)(erlang:get({This, playnUtil})),
-            (erlang:get({Canvas, '$class'})):drawScale(Canvas, erlang:get({local, ?MODULE, 'N66793', originalPlayNImage}), 0, 0, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image), 0, 0, (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage), (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage)),
+            Canvas = (fun(Target_N67414) -> (erlang:get({Target_N67414, '$class'})):getCanvas(Target_N67414, CanvasImage) end)(erlang:get({This, playnUtil})),
+            (erlang:get({Canvas, '$class'})):drawScale(Canvas, erlang:get({local, ?MODULE, 'N66800', originalPlayNImage}), 0, 0, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image), 0, 0, (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage), (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage)),
             throw({'$return', Image});
             false ->
             erlang:error({'Exception', "Not Mutable"})

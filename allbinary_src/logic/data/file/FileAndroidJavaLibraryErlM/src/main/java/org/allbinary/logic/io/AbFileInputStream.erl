@@ -72,13 +72,15 @@ read(This) ->
 
 % throws IOException
 read(This, B) when (is_tuple(B) orelse B =:= undefined) ->
-        (fun(Target_N66326) -> (erlang:get({Target_N66326, '$class'})):read(Target_N66326, B) end)(erlang:get({This, fileInputStream}));
+        erlang:put({local, ?MODULE, 'N66315', b}, B),
+        (fun(Target_N66326) -> (erlang:get({Target_N66326, '$class'})):read(Target_N66326, erlang:get({local, ?MODULE, 'N66315', b})) end)(erlang:get({This, fileInputStream}));
 read(This, Argument1) ->
     'InputStream':read(This, Argument1).
 
 % throws IOException
 read(This, Buffer, Offset, Count) when (is_tuple(Buffer) orelse Buffer =:= undefined), is_integer(Offset), is_integer(Count) ->
-        (fun(Target_N66429) -> (erlang:get({Target_N66429, '$class'})):read(Target_N66429, Buffer, Offset, Count) end)(erlang:get({This, fileInputStream}));
+        erlang:put({local, ?MODULE, 'N66418', buffer}, Buffer),
+        (fun(Target_N66429) -> (erlang:get({Target_N66429, '$class'})):read(Target_N66429, erlang:get({local, ?MODULE, 'N66418', buffer}), Offset, Count) end)(erlang:get({This, fileInputStream}));
 read(This, Argument1, Argument2, Argument3) ->
     'InputStream':read(This, Argument1, Argument2, Argument3).
 

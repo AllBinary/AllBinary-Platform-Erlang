@@ -57,11 +57,20 @@ new(Request) ->
     This.
 
 '$init'(This, Request) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Request, 'PageContext')), '$ctor_N66273'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66111} -> apply(?MODULE, AllBinaryCtor_N66111, [This, Request]);
+        false ->
     init_fields(This),
         erlang:put({This, map}, (erlang:get({Request, '$class'})):getParameterMap(Request)),
         (fun(Target_N66158) -> (erlang:get({Target_N66158, '$class'})):putF(Target_N66158, allbinary_java:string_concat(["RequestParams Size: ", (fun(Target_N66186) -> (erlang:get({Target_N66186, '$class'})):size(Target_N66186) end)((fun(Target_N66193) -> (erlang:get({Target_N66193, '$class'})):keySet(Target_N66193) end)((erlang:get({This, '$class'})):getMap(This)))]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66273'(This, PageContext) ->
+    init_fields(This),
+        erlang:put({This, map}, (fun(Target_N66299) -> (erlang:get({Target_N66299, '$class'})):getParameterMap(Target_N66299) end)((erlang:get({PageContext, '$class'})):getRequest(PageContext))),
+        (fun(Target_N66328) -> (erlang:get({Target_N66328, '$class'})):putF(Target_N66328, allbinary_java:string_concat(["Request Params Size: ", (fun(Target_N66356) -> (erlang:get({Target_N66356, '$class'})):size(Target_N66356) end)((fun(Target_N66363) -> (erlang:get({Target_N66363, '$class'})):keySet(Target_N66363) end)((erlang:get({This, '$class'})):getMap(This)))]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})).
 
 
 setMap(This, Map) ->

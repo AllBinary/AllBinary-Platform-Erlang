@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.paint.help
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.graphics.color.BasicColor
@@ -40,7 +40,7 @@ init_fields(This) ->
     erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
     erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     allbinary_java:init_field(This, title, undefined),
-    erlang:put({This, inputInfo}, (fun(Target_N66154) -> (erlang:get({Target_N66154, '$class'})):getArrayInstance(Target_N66154) end)('StringUtil':getInstance())),
+    erlang:put({This, inputInfo}, (fun(Target_N66155) -> (erlang:get({Target_N66155, '$class'})):getArrayInstance(Target_N66155) end)('StringUtil':getInstance())),
     allbinary_java:init_field(This, basicColor, undefined),
     allbinary_java:init_field(This, titleBeginWidth, 0),
     erlang:put({This, beginWidthArray}, erlang:get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
@@ -79,9 +79,9 @@ setInputInfoP(This, Argument1) ->
     'Paintable':setInputInfoP(This, Argument1).
 
 paint(This, Graphics) ->
-        (fun(Target_N67139) -> (erlang:get({Target_N67139, '$class'})):process(Target_N67139, Graphics) end)(erlang:get({This, myFontProcessor})),
-        HalfWidth = (fun(Target_N67188) -> (erlang:get({Target_N67188, '$class'})):getLastHalfWidth(Target_N67188) end)(erlang:get({This, displayInfo})),
-        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N67239) -> (erlang:get({Target_N67239, '$class'})):intValue(Target_N67239) end)(erlang:get({This, basicColor}))),
+        (fun(Target_N67141) -> (erlang:get({Target_N67141, '$class'})):process(Target_N67141, Graphics) end)(erlang:get({This, myFontProcessor})),
+        HalfWidth = (fun(Target_N67190) -> (erlang:get({Target_N67190, '$class'})):getLastHalfWidth(Target_N67190) end)(erlang:get({This, displayInfo})),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N67241) -> (erlang:get({Target_N67241, '$class'})):intValue(Target_N67241) end)(erlang:get({This, basicColor}))),
         (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, title}), (HalfWidth - erlang:get({This, titleBeginWidth})), erlang:get({This, charHeight}), erlang:get({This, anchor})),
         Size = array:size(erlang:get({This, inputInfo})),
         lists:foreach(fun(Index) ->

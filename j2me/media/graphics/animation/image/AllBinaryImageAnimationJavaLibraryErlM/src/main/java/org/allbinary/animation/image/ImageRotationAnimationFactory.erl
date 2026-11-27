@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehaviorFactory
 % import org.allbinary.game.configuration.GameConfigurationCentral
@@ -52,10 +52,10 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
         try
         case ((erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
             true ->
-            (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):processAdjust(Target_N66355, This) end)(erlang:get({This, animationFactoryImageScaleUtil})),
-            throw({'$return', 'AdjustedImageBaseRotationAnimation':new((erlang:get({This, '$class'})):getImage(This), 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N66500) -> (erlang:get({Target_N66500, '$class'})):getOrCreateInstance(Target_N66500) end)(erlang:get({This, animationBehaviorFactory})))});
+            (fun(Target_N66357) -> (erlang:get({Target_N66357, '$class'})):processAdjust(Target_N66357, This) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+            throw({'$return', 'AdjustedImageBaseRotationAnimation':new((erlang:get({This, '$class'})):getImage(This), 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N66502) -> (erlang:get({Target_N66502, '$class'})):getOrCreateInstance(Target_N66502) end)(erlang:get({This, animationBehaviorFactory})))});
             false ->
-            throw({'$return', 'ImageBaseRotationAnimation':new((erlang:get({This, '$class'})):getImage(This), 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N66323) -> (erlang:get({Target_N66323, '$class'})):getOrCreateInstance(Target_N66323) end)(erlang:get({This, animationBehaviorFactory})))})
+            throw({'$return', 'ImageBaseRotationAnimation':new((erlang:get({This, '$class'})):getImage(This), 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N66325) -> (erlang:get({Target_N66325, '$class'})):getOrCreateInstance(Target_N66325) end)(erlang:get({This, animationBehaviorFactory})))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getInstance(This, Argument1) ->

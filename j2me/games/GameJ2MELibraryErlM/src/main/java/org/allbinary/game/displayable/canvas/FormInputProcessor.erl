@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.input.GameKey
 % import org.allbinary.game.input.GameKeyEventSourceInterface
 % import org.allbinary.game.input.GameKeyFactory
@@ -64,31 +64,31 @@ new(AllBinaryGameCanvas) ->
 
 keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
         try
-            'PreLogUtil':put((fun(Target_N66618) -> (erlang:get({Target_N66618, '$class'})):toString(Target_N66618) end)((fun(Target_N66625) -> (erlang:get({Target_N66625, '$class'})):appendint(Target_N66625, DeviceId) end)((fun(Target_N66632) -> (erlang:get({Target_N66632, '$class'})):append(Target_N66632, erlang:get({erlang:get({This, inputFactory}), 'DEVICE_ID_LABEL'})) end)((fun(Target_N66639) -> (erlang:get({Target_N66639, '$class'})):append(Target_N66639, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N66646) -> (erlang:get({Target_N66646, '$class'})):appendint(Target_N66646, KeyCode) end)((fun(Target_N66653) -> (erlang:get({Target_N66653, '$class'})):append(Target_N66653, erlang:get({erlang:get({This, inputFactory}), 'KEY_CODE_LABEL'})) end)('StringMaker':new())))))), This, erlang:get({erlang:get({This, gameInputStrings}), 'KEY_PRESSED'})),
-            Input = (fun(Target_N66814) -> (erlang:get({Target_N66814, '$class'})):getInstanceById(Target_N66814, KeyCode) end)(erlang:get({This, inputFactory})),
-            GameKeyEvent = (fun(Target_N66878) -> (erlang:get({Target_N66878, '$class'})):getInstanceForInput(Target_N66878, erlang:get({This, allBinaryGameCanvas}), Input) end)(erlang:get({This, gameKeyEventFactory})),
-            (fun(Target_N66938) -> (erlang:get({Target_N66938, '$class'})):fireEventForGameKeyEvent(Target_N66938, GameKeyEvent) end)(erlang:get({This, downKeyEventHandler}))
+            'PreLogUtil':put((fun(Target_N66619) -> (erlang:get({Target_N66619, '$class'})):toString(Target_N66619) end)((fun(Target_N66626) -> (erlang:get({Target_N66626, '$class'})):appendint(Target_N66626, DeviceId) end)((fun(Target_N66633) -> (erlang:get({Target_N66633, '$class'})):append(Target_N66633, erlang:get({erlang:get({This, inputFactory}), 'DEVICE_ID_LABEL'})) end)((fun(Target_N66640) -> (erlang:get({Target_N66640, '$class'})):append(Target_N66640, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N66647) -> (erlang:get({Target_N66647, '$class'})):appendint(Target_N66647, KeyCode) end)((fun(Target_N66654) -> (erlang:get({Target_N66654, '$class'})):append(Target_N66654, erlang:get({erlang:get({This, inputFactory}), 'KEY_CODE_LABEL'})) end)('StringMaker':new())))))), This, erlang:get({erlang:get({This, gameInputStrings}), 'KEY_PRESSED'})),
+            Input = (fun(Target_N66815) -> (erlang:get({Target_N66815, '$class'})):getInstanceById(Target_N66815, KeyCode) end)(erlang:get({This, inputFactory})),
+            GameKeyEvent = (fun(Target_N66879) -> (erlang:get({Target_N66879, '$class'})):getInstanceForInput(Target_N66879, erlang:get({This, allBinaryGameCanvas}), Input) end)(erlang:get({This, gameKeyEventFactory})),
+            (fun(Target_N66939) -> (erlang:get({Target_N66939, '$class'})):fireEventForGameKeyEvent(Target_N66939, GameKeyEvent) end)(erlang:get({This, downKeyEventHandler}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N66984) -> (erlang:get({Target_N66984, '$class'})):put(Target_N66984, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66985) -> (erlang:get({Target_N66985, '$class'})):put(Target_N66985, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end;
 keyPressedByDevice(This, Argument1, Argument2) ->
     'InputProcessor':keyPressedByDevice(This, Argument1, Argument2).
 
 keyReleasedByDevice(This, Canvas, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
         try
-            Input = (fun(Target_N67183) -> (erlang:get({Target_N67183, '$class'})):getInstanceById(Target_N67183, KeyCode) end)(erlang:get({This, inputFactory})),
-            case (fun(Target_N67236) -> (erlang:get({Target_N67236, '$class'})):isEnter(Target_N67236, Input) end)(erlang:get({This, platformKeyFactory})) of
+            Input = (fun(Target_N67184) -> (erlang:get({Target_N67184, '$class'})):getInstanceById(Target_N67184, KeyCode) end)(erlang:get({This, inputFactory})),
+            case (fun(Target_N67237) -> (erlang:get({Target_N67237, '$class'})):isEnter(Target_N67237, Input) end)(erlang:get({This, platformKeyFactory})) of
                 true ->
-                'PreLogUtil':put((fun(Target_N67291) -> (erlang:get({Target_N67291, '$class'})):toString(Target_N67291) end)((fun(Target_N67298) -> (erlang:get({Target_N67298, '$class'})):appendint(Target_N67298, DeviceId) end)((fun(Target_N67305) -> (erlang:get({Target_N67305, '$class'})):append(Target_N67305, erlang:get({erlang:get({This, inputFactory}), 'DEVICE_ID_LABEL'})) end)((fun(Target_N67312) -> (erlang:get({Target_N67312, '$class'})):append(Target_N67312, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N67319) -> (erlang:get({Target_N67319, '$class'})):appendint(Target_N67319, KeyCode) end)((fun(Target_N67326) -> (erlang:get({Target_N67326, '$class'})):append(Target_N67326, erlang:get({erlang:get({This, inputFactory}), 'KEY_CODE_LABEL'})) end)('StringMaker':new())))))), This, erlang:get({erlang:get({This, gameInputStrings}), 'KEY_RELEASED'})),
+                'PreLogUtil':put((fun(Target_N67292) -> (erlang:get({Target_N67292, '$class'})):toString(Target_N67292) end)((fun(Target_N67299) -> (erlang:get({Target_N67299, '$class'})):appendint(Target_N67299, DeviceId) end)((fun(Target_N67306) -> (erlang:get({Target_N67306, '$class'})):append(Target_N67306, erlang:get({erlang:get({This, inputFactory}), 'DEVICE_ID_LABEL'})) end)((fun(Target_N67313) -> (erlang:get({Target_N67313, '$class'})):append(Target_N67313, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N67320) -> (erlang:get({Target_N67320, '$class'})):appendint(Target_N67320, KeyCode) end)((fun(Target_N67327) -> (erlang:get({Target_N67327, '$class'})):append(Target_N67327, erlang:get({erlang:get({This, inputFactory}), 'KEY_CODE_LABEL'})) end)('StringMaker':new())))))), This, erlang:get({erlang:get({This, gameInputStrings}), 'KEY_RELEASED'})),
                 GameKey = erlang:get({'GameKeyFactory':getInstance(), 'KEY_NUM0'}),
                 GameKeyEventSourceInterface = Canvas,
-                GameKeyEvent = (fun(Target_N67603) -> (erlang:get({Target_N67603, '$class'})):getInstanceForInput(Target_N67603, GameKeyEventSourceInterface, GameKey) end)(erlang:get({This, gameKeyEventFactory})),
-                (fun(Target_N67660) -> (erlang:get({Target_N67660, '$class'})):fireEvent(Target_N67660, GameKeyEvent) end)(erlang:get({This, upGameKeyEventHandler})),
-                (fun(Target_N67694) -> (erlang:get({Target_N67694, '$class'})):fireEvent(Target_N67694, GameKeyEvent) end)((fun(Target_N67701) -> (erlang:get({Target_N67701, '$class'})):getInstanceForDevice(Target_N67701, DeviceId) end)(erlang:get({This, upGameKeyEventHandler})));
+                GameKeyEvent = (fun(Target_N67604) -> (erlang:get({Target_N67604, '$class'})):getInstanceForInput(Target_N67604, GameKeyEventSourceInterface, GameKey) end)(erlang:get({This, gameKeyEventFactory})),
+                (fun(Target_N67661) -> (erlang:get({Target_N67661, '$class'})):fireEvent(Target_N67661, GameKeyEvent) end)(erlang:get({This, upGameKeyEventHandler})),
+                (fun(Target_N67695) -> (erlang:get({Target_N67695, '$class'})):fireEvent(Target_N67695, GameKeyEvent) end)((fun(Target_N67702) -> (erlang:get({Target_N67702, '$class'})):getInstanceForDevice(Target_N67702, DeviceId) end)(erlang:get({This, upGameKeyEventHandler})));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N67762) -> (erlang:get({Target_N67762, '$class'})):put(Target_N67762, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N67763) -> (erlang:get({Target_N67763, '$class'})):put(Target_N67763, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end;
 keyReleasedByDevice(This, Argument1, Argument2, Argument3) ->
     'InputProcessor':keyReleasedByDevice(This, Argument1, Argument2, Argument3).

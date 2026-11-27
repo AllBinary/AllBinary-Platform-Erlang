@@ -27,7 +27,10 @@ getMaxNonMatchingPixelDeltas(This) ->
     erlang:error({abstract_method, getMaxNonMatchingPixelDeltas}).
 
 isCollisionWithAvoidRectangles(This, Rectangle) ->
-    erlang:error({abstract_method, isCollisionWithAvoidRectangles})
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Rectangle, 'GPoint')), isCollisionWithAvoidRectangles__LGPoint_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65681} -> apply(?MODULE, AllBinaryOverload_N65681, [This, Rectangle]);
+        false -> isCollisionWithAvoidRectangles__LRectangle_2(This, Rectangle)
+    end
 % unreachable Java overload isCollisionWithAvoidRectangles(GPoint point) has the same guards as an earlier clause
 .
 

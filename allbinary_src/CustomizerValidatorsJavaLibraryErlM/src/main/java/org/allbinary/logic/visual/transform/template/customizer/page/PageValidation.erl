@@ -62,12 +62,21 @@ new(Document) ->
     This.
 
 '$init'(This, Document) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Document, 'HashMap')), '$ctor_N66438'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66229} -> apply(?MODULE, AllBinaryCtor_N66229, [This, Document]);
+        false ->
     'Validation':'$init'(This),
     init_fields(This),
         Node = 'DomSearchHelper':getNode(erlang:get({'TitleData':getInstance(), 'NAME'}), (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get({'PageData':getInstance(), 'NAME'}))),
         erlang:put({This, title}, 'TitleValidation':new(Node))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66438'(This, HashMap) ->
+    'Validation':'$init'(This),
+    init_fields(This),
+        (erlang:get({This, '$class'})):getFormData(This, HashMap).
 
 
 getFormData(This, HashMap) ->

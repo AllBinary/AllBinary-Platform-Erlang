@@ -47,18 +47,10 @@ new() ->
 
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
-        try
-        try
-            throw({'$return', 'AuthenticationHelper':new(HashMap, PageContext)})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N65953) -> (erlang:get({Target_N65953, '$class'})):contains(Target_N65953, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N66012) -> (erlang:get({Target_N66012, '$class'})):put(Target_N66012, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            throw({'$return', undefined})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(PageContext, 'HttpServletRequest')), getInstance__LHashMap_2LHttpServletRequest_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65887} -> apply(?MODULE, AllBinaryOverload_N65887, [This, HashMap, PageContext]);
+        false -> getInstance__LHashMap_2LPageContext_2(This, HashMap, PageContext)
+    end
 % unreachable Java overload getInstance(HashMap hashMap, HttpServletRequest httpServletRequest) has the same guards as an earlier clause
 .
 

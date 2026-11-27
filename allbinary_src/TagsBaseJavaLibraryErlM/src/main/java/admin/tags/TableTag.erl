@@ -253,7 +253,7 @@ doStartTag(This) ->
                 Request = (fun(Target_N70597) -> (erlang:get({Target_N70597, '$class'})):getRequest(Target_N70597) end)(erlang:get({This, pageContext})),
                 StringBuffer = 'StringMaker':new(),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "TableTag Helper: "),
-                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({(erlang:get({This, '$class'})):getTagHelperFactoryInterface(This), '$class'}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({(erlang:get({This, '$class'})):getTagHelperFactoryInterface(This), '$class'}))),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Request URI: "),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({Request, '$class'})):getRequestURI(Request)),
                 (fun(Target_N70826) -> (erlang:get({Target_N70826, '$class'})):putF(Target_N70826, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({erlang:get({This, tagStrings}), 'DO_START_TAG'})) end)(erlang:get({This, logUtil}));
@@ -263,7 +263,7 @@ doStartTag(This) ->
                 true ->
                 case (fun(Target_N71041) -> (erlang:get({Target_N71041, '$class'})):contains(Target_N71041, erlang:get({'LogConfigTypeFactory':getInstance(), 'JSPTAG'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                     true ->
-                    (fun(Target_N71100) -> (erlang:get({Target_N71100, '$class'})):putF(Target_N71100, allbinary_java:string_concat(["TableTag RequestHelper: ", atom_to_list(erlang:get({(erlang:get({This, '$class'})):getTagRequestHelperFactoryInterface(This), '$class'}))]), This, erlang:get({erlang:get({This, tagStrings}), 'DO_START_TAG'})) end)(erlang:get({This, logUtil}));
+                    (fun(Target_N71100) -> (erlang:get({Target_N71100, '$class'})):putF(Target_N71100, allbinary_java:string_concat(["TableTag RequestHelper: ", 'Class':getName(erlang:get({(erlang:get({This, '$class'})):getTagRequestHelperFactoryInterface(This), '$class'}))]), This, erlang:get({erlang:get({This, tagStrings}), 'DO_START_TAG'})) end)(erlang:get({This, logUtil}));
                     false -> ok
                 end;
                 false ->

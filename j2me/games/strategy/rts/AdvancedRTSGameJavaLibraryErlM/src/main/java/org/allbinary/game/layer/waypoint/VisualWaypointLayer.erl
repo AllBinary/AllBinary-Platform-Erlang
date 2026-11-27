@@ -14,9 +14,9 @@
 % import org.allbinary.game.layer.SelectionHudPaintable
 % import org.allbinary.animation.AnimationInterfaceFactoryInterface
 % import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.game.multiplayer.layer.RemoteInfo
 
 -module('VisualWaypointLayer').
@@ -44,7 +44,7 @@ new(RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceF
 
 createHudPaintable(This) ->
         RtsLayerHudPaintable = 'WaypointInfoHudPaintableSingleton':getInstance(),
-        (erlang:get({RtsLayerHudPaintable, '$class'})):setBasicColorP(RtsLayerHudPaintable, (fun(Target_N66233) -> (erlang:get({Target_N66233, '$class'})):getForegroundBasicColor(Target_N66233) end)(erlang:get({This, allBinaryGameLayerManagerP}))),
+        (erlang:get({RtsLayerHudPaintable, '$class'})):setBasicColorP(RtsLayerHudPaintable, (fun(Target_N66235) -> (erlang:get({Target_N66235, '$class'})):getForegroundBasicColor(Target_N66235) end)(erlang:get({This, allBinaryGameLayerManagerP}))),
         (erlang:get({RtsLayerHudPaintable, '$class'})):setRtsLayer(RtsLayerHudPaintable, This),
         RtsLayerHudPaintable.
 

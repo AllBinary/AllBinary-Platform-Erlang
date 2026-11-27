@@ -17,6 +17,9 @@
 % import org.allbinary.image.ImageCache
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.thread.BaseImageLoadingProcessor
+% import org.allbinary.thread.ConcurrentImageLoadingProcessor.ImageCacheRunnable
+% import org.allbinary.thread.ImageThreadPool
 
 -module('ConcurrentImageLoadingProcessor').
 -allbinary_package('org.allbinary.thread').
@@ -42,13 +45,12 @@ new(ImageCache) ->
 '$init'(This, ImageCache) ->
     'BaseImageLoadingProcessor':'$init'(This),
     init_fields(This),
-        erlang:put({This, runnable}, 'ImageCacheRunnable':new(ImageCache)).
+        erlang:put({This, runnable}, 'ImageCacheRunnable':new(This, ImageCache)).
 
 runTask(This) ->
-        case (not (fun(Target_N66572) -> (erlang:get({Target_N66572, '$class'})):isRunning(Target_N66572) end)(erlang:get({This, runnable}))) of
+        case (not (fun(Target_N66002) -> (erlang:get({Target_N66002, '$class'})):isRunning(Target_N66002) end)(erlang:get({This, runnable}))) of
             true ->
-            (fun(Target_N66600) -> (erlang:get({Target_N66600, '$class'})):runTask(Target_N66600, erlang:get({This, runnable})) end)('ImageThreadPool':getInstance());
+            (fun(Target_N66030) -> (erlang:get({Target_N66030, '$class'})):runTask(Target_N66030, erlang:get({This, runnable})) end)('ImageThreadPool':getInstance());
             false -> ok
         end.
-% Java nested class ImageCacheRunnable: move it to its own module 'ImageCacheRunnable'
 

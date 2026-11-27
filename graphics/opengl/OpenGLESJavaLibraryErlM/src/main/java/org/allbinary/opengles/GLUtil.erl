@@ -85,6 +85,7 @@ position(This, Buffer, NewPosition) when is_integer(NewPosition) ->
 
 rotateUVs(This, Uvs, AngleDegrees, PivotU, PivotV) when (is_tuple(Uvs) orelse Uvs =:= undefined), is_number(AngleDegrees), is_number(PivotU), is_number(PivotV) ->
         erlang:put({local, ?MODULE, 'N67240', uvs}, Uvs),
+        try
         AngleRad = ((AngleDegrees) * math:pi() / 180),
         CosA = math:cos(AngleRad),
         SinA = math:sin(AngleRad),
@@ -97,5 +98,8 @@ rotateUVs(This, Uvs, AngleDegrees, PivotU, PivotV) when (is_tuple(Uvs) orelse Uv
             Rv = ((((Du * SinA) + (Dv * CosA))) + PivotV),
             erlang:put({local, ?MODULE, 'N67240', uvs}, array:set(I, Ru, erlang:get({local, ?MODULE, 'N67240', uvs}))),
             erlang:put({local, ?MODULE, 'N67240', uvs}, array:set((I + 1), Rv, erlang:get({local, ?MODULE, 'N67240', uvs})))
-        end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N67240', uvs})) - 1, 2)).
+        end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N67240', uvs})) - 1, 2))
+        after
+            allbinary_java:publish_array_update(Uvs, erlang:get({local, ?MODULE, 'N67240', uvs})),
+            ok end.
 

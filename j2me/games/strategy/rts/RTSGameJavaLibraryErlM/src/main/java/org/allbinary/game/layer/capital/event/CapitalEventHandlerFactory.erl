@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.capital.event
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 
 -module('CapitalEventHandlerFactory').
 -allbinary_package('org.allbinary.game.layer.capital.event').

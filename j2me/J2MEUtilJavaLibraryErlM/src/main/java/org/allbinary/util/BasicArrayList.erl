@@ -274,7 +274,10 @@ toArrayType(This, ObjectArray) when (is_tuple(ObjectArray) orelse ObjectArray =:
             false -> ok
         end,
         erlang:get({local, ?MODULE, 'N71786', objectArray})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue
+        after
+            allbinary_java:publish_array_update(ObjectArray, erlang:get({local, ?MODULE, 'N71786', objectArray})),
+            ok end.
 
 clone(This) ->
         Size = (erlang:get({This, '$class'})):size(This),

@@ -55,7 +55,10 @@ translate(This, XsltFilePath, XmlFilePath) when (is_list(XsltFilePath) orelse Xs
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 % throws Exception
 translate(This, XslFile, XmlFile) ->
-        (erlang:get({This, '$class'})):translate(This, (erlang:get({XslFile, '$class'})):getAbsolutePath(XslFile), (erlang:get({XmlFile, '$class'})):getAbsolutePath(XmlFile))
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(XslFile, 'AbPath') andalso allbinary_java:instance_of(XmlFile, 'AbPath')), translate__LAbPath_2LAbPath_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65850} -> apply(?MODULE, AllBinaryOverload_N65850, [This, XslFile, XmlFile]);
+        false -> translate__LAbFile_2LAbFile_2(This, XslFile, XmlFile)
+    end
 % unreachable Java overload translate(AbPath xslPath, AbPath xmlPath) has the same guards as an earlier clause
 .
 

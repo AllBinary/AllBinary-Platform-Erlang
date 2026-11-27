@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehaviorFactory
@@ -51,8 +51,8 @@ new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory) when is_inte
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        Image = (fun(Target_N66225) -> (erlang:get({Target_N66225, '$class'})):createImage(Target_N66225, (erlang:get({This, '$class'})):getImage(This)) end)('ImageCopyUtil':getInstance()),
-        'AllBinaryFlickerAndroidImageRotationAnimation':new((erlang:get({This, '$class'})):getImage(This), Image, 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N66368) -> (erlang:get({Target_N66368, '$class'})):getOrCreateInstance(Target_N66368) end)(erlang:get({This, animationBehaviorFactory}))).
+        Image = (fun(Target_N66228) -> (erlang:get({Target_N66228, '$class'})):createImage(Target_N66228, (erlang:get({This, '$class'})):getImage(This)) end)('ImageCopyUtil':getInstance()),
+        'AllBinaryFlickerAndroidImageRotationAnimation':new((erlang:get({This, '$class'})):getImage(This), Image, 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N66372) -> (erlang:get({Target_N66372, '$class'})):getOrCreateInstance(Target_N66372) end)(erlang:get({This, animationBehaviorFactory}))).
 
 getAngleIncrement(This) ->
         erlang:get({This, angleIncrement}).

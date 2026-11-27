@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.device
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import org.allbinary.graphics.font.FontDebugBase
 
 -module('GraphicsInterface').

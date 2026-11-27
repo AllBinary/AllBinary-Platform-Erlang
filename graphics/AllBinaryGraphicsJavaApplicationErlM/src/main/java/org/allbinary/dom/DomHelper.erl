@@ -154,19 +154,10 @@ getWithoutTextNodes(This, NodeList) ->
 
 % throws Exception
 searchNodeList(This, NodeName, NodeList) when (is_list(NodeName) orelse NodeName =:= undefined) ->
-        try
-        NumberOfNodes = (erlang:get({NodeList, '$class'})):getLength(NodeList),
-        lists:foreach(fun(Index) ->
-            Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
-            (fun(Target_N68630) -> (erlang:get({Target_N68630, '$class'})):putF(Target_N68630, allbinary_java:string_concat(["NodeName: ", (erlang:get({Node, '$class'})):getNodeName(Node)]), This, "searchNodeList") end)(erlang:get({This, logUtil})),
-            case ((fun(Target_N68692) -> (erlang:get({Target_N68692, '$class'})):compareTo(Target_N68692, NodeName) end)((erlang:get({Node, '$class'})):getNodeName(Node)) =:= 0) of
-                true ->
-                throw({'$return', Node});
-                false -> ok
-            end
-        end, lists:seq(0, NumberOfNodes - 1)),
-        erlang:error({'Exception', allbinary_java:string_concat([NodeName, " Node Not Found in search"])})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(NodeList, 'BasicArrayList')), searchNodeList__LString_2LBasicArrayList_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N68518} -> apply(?MODULE, AllBinaryOverload_N68518, [This, NodeName, NodeList]);
+        false -> searchNodeList__LString_2LNodeList_2(This, NodeName, NodeList)
+    end
 % unreachable Java overload searchNodeList(String nodeName, BasicArrayList nodeList) has the same guards as an earlier clause
 .
 

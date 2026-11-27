@@ -18,7 +18,7 @@
 % import org.allbinary.game.combat.destroy.DestroyableInterface
 % import org.allbinary.game.combat.destroy.event.DestroyedEvent
 % import org.allbinary.game.identification.BasicGroupFactory
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.input.event.GameKeyEvent
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.CollidableCompositeLayer
@@ -27,7 +27,7 @@
 % import org.allbinary.game.layer.pickup.PickupCompositeInterface
 % import org.allbinary.game.part.PartInterface
 % import org.allbinary.game.part.PartInterfaceUtil
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.RectangleFactory
 % import org.allbinary.layer.AllBinaryLayerManager
 % import org.allbinary.logic.NullUtil
@@ -276,7 +276,7 @@ toStringAppend(This, StringBuffer) ->
         GroupInterfaceArray = (erlang:get({This, '$class'})):getGroupInterface(This),
         Size = array:size(GroupInterfaceArray),
         lists:foreach(fun(Index) ->
-            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70640) -> (erlang:get({Target_N70640, '$class'})):toString(Target_N70640) end)(array:get(Index, GroupInterfaceArray))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70642) -> (erlang:get({Target_N70642, '$class'})):toString(Target_N70642) end)(array:get(Index, GroupInterfaceArray))),
             (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'COMMA'}))
         end, lists:seq(0, Size - 1)),
         PickupBehavior = (erlang:get({This, '$class'})):getPickupBehavior(This),

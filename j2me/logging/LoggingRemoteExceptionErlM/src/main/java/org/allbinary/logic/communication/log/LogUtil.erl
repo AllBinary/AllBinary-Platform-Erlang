@@ -77,12 +77,12 @@ put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(Specia
         try
         case (Exception =/= undefined) of
             true ->
-            case ((fun(Target_N66727) -> (erlang:get({Target_N66727, '$class'})):compareTo(Target_N66727, (erlang:get({'XmlRpcException', '$class'})):getName('XmlRpcException')) end)(atom_to_list(erlang:get({Exception, '$class'}))) =:= 0) of
+            case ((fun(Target_N66727) -> (erlang:get({Target_N66727, '$class'})):compareTo(Target_N66727, (erlang:get({'XmlRpcException', '$class'})):getName('XmlRpcException')) end)('Class':getName(erlang:get({Exception, '$class'}))) =:= 0) of
                 true ->
                 throw({'$return', ok});
                 false -> ok
             end,
-            case ((fun(Target_N66809) -> (erlang:get({Target_N66809, '$class'})):compareTo(Target_N66809, (erlang:get({'IOException', '$class'})):getName('IOException')) end)(atom_to_list(erlang:get({Exception, '$class'}))) =:= 0) of
+            case ((fun(Target_N66809) -> (erlang:get({Target_N66809, '$class'})):compareTo(Target_N66809, (erlang:get({'IOException', '$class'})):getName('IOException')) end)('Class':getName(erlang:get({Exception, '$class'}))) =:= 0) of
                 true ->
                 throw({'$return', ok});
                 false -> ok
@@ -91,9 +91,9 @@ put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(Specia
                 true ->
                 erlang:put({local, ?MODULE, 'N66688', className}, erlang:get({'CommonStrings':getInstance(), 'EMPTY'})),
                 erlang:put({This, isFirstException}, false),
-                case ((AnyType =/= undefined) andalso (atom_to_list(erlang:get({AnyType, '$class'})) =/= undefined)) of
+                case ((AnyType =/= undefined) andalso ('Class':getName(erlang:get({AnyType, '$class'})) =/= undefined)) of
                     true ->
-                    erlang:put({local, ?MODULE, 'N66688', className}, allbinary_java:to_string(atom_to_list(erlang:get({AnyType, '$class'}))));
+                    erlang:put({local, ?MODULE, 'N66688', className}, allbinary_java:to_string('Class':getName(erlang:get({AnyType, '$class'}))));
                     false -> ok
                 end,
                 Message = (fun(Target_N67136) -> (erlang:get({Target_N67136, '$class'})):get(Target_N67136, erlang:get({local, ?MODULE, 'N66688', className}), FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),

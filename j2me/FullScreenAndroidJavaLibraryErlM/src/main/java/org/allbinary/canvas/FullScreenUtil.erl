@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.canvas
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import javax.microedition.lcdui.CommandListener
 
 -module('FullScreenUtil').

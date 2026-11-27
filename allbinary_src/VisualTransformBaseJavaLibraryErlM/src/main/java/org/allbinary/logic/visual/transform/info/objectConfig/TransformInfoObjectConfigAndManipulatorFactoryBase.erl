@@ -41,7 +41,10 @@ new() ->
 
 % throws Exception
 getInstance(This, AbeClientInformation, TransformInfoInterface, ObjectConfigFileAbPath) ->
-        erlang:error({'RuntimeException'})
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(ObjectConfigFileAbPath, 'Document')), getInstance__LAbeClientInformationInterface_2LTransformInfoInterface_2LDocument_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65828} -> apply(?MODULE, AllBinaryOverload_N65828, [This, AbeClientInformation, TransformInfoInterface, ObjectConfigFileAbPath]);
+        false -> getInstance__LAbeClientInformationInterface_2LTransformInfoInterface_2LAbPath_2(This, AbeClientInformation, TransformInfoInterface, ObjectConfigFileAbPath)
+    end
 % unreachable Java overload getInstance(AbeClientInformationInterface abeClientInformation, TransformInfoInterface transformInfoInterface, Document document) has the same guards as an earlier clause
 .
 

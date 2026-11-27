@@ -33,6 +33,7 @@ new() ->
 
 init(InputProcessorArray) when (is_tuple(InputProcessorArray) orelse InputProcessorArray =:= undefined) ->
         erlang:put({local, ?MODULE, 'N65580', inputProcessorArray}, InputProcessorArray),
+        try
         NoInputProcessor = 'GameInputProcessor':getInstance(),
         Total = erlang:get({'InputFactory':getInstance(), 'MAX'}),
         lists:foreach(fun(Index) ->
@@ -42,5 +43,8 @@ init(InputProcessorArray) when (is_tuple(InputProcessorArray) orelse InputProces
                 erlang:put({local, ?MODULE, 'N65580', inputProcessorArray}, array:set(Index, NoInputProcessor, erlang:get({local, ?MODULE, 'N65580', inputProcessorArray})));
                 false -> ok
             end
-        end, lists:seq(0, Total - 1)).
+        end, lists:seq(0, Total - 1))
+        after
+            allbinary_java:publish_array_update(InputProcessorArray, erlang:get({local, ?MODULE, 'N65580', inputProcessorArray})),
+            ok end.
 

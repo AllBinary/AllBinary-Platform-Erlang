@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
@@ -45,8 +45,8 @@ new(Canvas) ->
 
 run(This) ->
         try
-            (fun(Target_N65868) -> (erlang:get({Target_N65868, '$class'})):repaint(Target_N65868) end)(erlang:get({This, canvas})),
-            (fun(Target_N65895) -> (erlang:get({Target_N65895, '$class'})):process(Target_N65895) end)('DisplayInfoSingleton':getInstance())
+            (fun(Target_N65871) -> (erlang:get({Target_N65871, '$class'})):repaint(Target_N65871) end)(erlang:get({This, canvas})),
+            (fun(Target_N65898) -> (erlang:get({Target_N65898, '$class'})):process(Target_N65898) end)('DisplayInfoSingleton':getInstance())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
             LogUtil = 'LogUtil':getInstance(),

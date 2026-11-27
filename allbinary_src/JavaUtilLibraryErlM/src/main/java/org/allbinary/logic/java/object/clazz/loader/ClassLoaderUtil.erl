@@ -38,7 +38,7 @@ getName(AnyType) ->
         ClassLoader = (fun(Target_N65632) -> (erlang:get({Target_N65632, '$class'})):getClassLoader(Target_N65632) end)(erlang:get({AnyType, '$class'})),
         case (ClassLoader =/= undefined) of
             true ->
-            throw({'$return', allbinary_java:string_concat(["ClassLoader: ", atom_to_list(erlang:get({ClassLoader, '$class'}))])});
+            throw({'$return', allbinary_java:string_concat(["ClassLoader: ", 'Class':getName(erlang:get({ClassLoader, '$class'}))])});
             false -> ok
         end,
         erlang:error({'Exception', "Unable to get ClassLoader"})

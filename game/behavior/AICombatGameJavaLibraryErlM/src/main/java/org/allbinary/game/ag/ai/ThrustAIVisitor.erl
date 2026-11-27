@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.ai
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.ai.BasicAI
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.java.bool.BooleanFactory
@@ -48,10 +48,10 @@ new() ->
 visit(This, AnyType) ->
         try
             BasicAI = AnyType,
-            (erlang:get({BasicAI, '$class'})):processKeyAI(BasicAI, erlang:get(allbinary_java:static_key('Canvas', 'UP')))
+            (erlang:get({BasicAI, '$class'})):processKeyAI(BasicAI, erlang:get(allbinary_java:static_key('MidpCanvas', 'UP')))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (fun(Target_N66077) -> (erlang:get({Target_N66077, '$class'})):put(Target_N66077, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'VISIT'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66079) -> (erlang:get({Target_N66079, '$class'})):put(Target_N66079, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'VISIT'}), E) end)(erlang:get({This, logUtil}))
         end,
         erlang:get({This, 'TRUE'}).
 

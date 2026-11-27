@@ -62,9 +62,24 @@ new(HashMap, PageContext) ->
     This.
 
 '$init'(This, HashMap, PageContext) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(PageContext, 'HttpServletRequest')), '$ctor_N66632'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66514} -> apply(?MODULE, AllBinaryCtor_N66514, [This, HashMap, PageContext]);
+        false ->
         '$init'(This, HashMap, (erlang:get({PageContext, '$class'})):getRequest(PageContext))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66632'(This, HashMap, HttpServletRequest) ->
+    'TagHelper':'$init'(This),
+    init_fields(This),
+        erlang:put({This, weblisketSession}, 'WeblisketSession':new(HashMap, HttpServletRequest)),
+        (erlang:get({This, '$class'})):getFormData(This),
+        case (fun(Target_N66709) -> (erlang:get({Target_N66709, '$class'})):contains(Target_N66709, erlang:get({'LogConfigTypeFactory':getInstance(), 'AUTHENTICATION'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            true ->
+            (fun(Target_N66768) -> (erlang:get({Target_N66768, '$class'})):putF(Target_N66768, (erlang:get({This, '$class'})):outputSessionInfo(This), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
+            false -> ok
+        end.
 
 
 % throws Exception

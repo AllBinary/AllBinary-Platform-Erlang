@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image.sprite
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.game.Sprite
 % import javax.microedition.media.Player
 % import org.allbinary.animation.Animation
@@ -80,17 +80,17 @@ new(CaptionImage, SpriteMovieImage, SoundInterface, FrameWidth, FrameHeight, Cap
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        ScaledImage = (fun(Target_N67131) -> (erlang:get({Target_N67131, '$class'})):createImage(Target_N67131, erlang:get({This, captionImage}), (fun(Target_N67162) -> (erlang:get({Target_N67162, '$class'})):getWidth(Target_N67162) end)(erlang:get({This, captionImage})), (fun(Target_N67181) -> (erlang:get({Target_N67181, '$class'})):getHeight(Target_N67181) end)(erlang:get({This, captionImage})), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
-        AnimationInterface = 'ImageAnimation':new(ScaledImage, (fun(Target_N67295) -> (erlang:get({Target_N67295, '$class'})):getOrCreateInstance(Target_N67295) end)(erlang:get({This, animationBehaviorFactory}))),
-        Sprite = (fun(Target_N67350) -> (erlang:get({Target_N67350, '$class'})):createImage(Target_N67350, erlang:get({This, spriteMovieImage}), erlang:get({This, frameWidth}), erlang:get({This, frameHeight}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactorySpriteScaleUtil})),
-        MovieIndexedAnimationInterface = 'SpriteIndexedAnimation':new(Sprite, erlang:get({This, spriteMovieImage}), erlang:get({'BasicColorUtil':getInstance(), 'ZERO_ARRAY'}), (fun(Target_N67533) -> (erlang:get({Target_N67533, '$class'})):getOrCreateInstance(Target_N67533) end)(erlang:get({This, animationBehaviorFactory}))),
-        Player = (fun(Target_N67581) -> (erlang:get({Target_N67581, '$class'})):getPlayerP(Target_N67581) end)(erlang:get({This, soundInterface})),
+        ScaledImage = (fun(Target_N67136) -> (erlang:get({Target_N67136, '$class'})):createImage(Target_N67136, erlang:get({This, captionImage}), (fun(Target_N67167) -> (erlang:get({Target_N67167, '$class'})):getWidth(Target_N67167) end)(erlang:get({This, captionImage})), (fun(Target_N67186) -> (erlang:get({Target_N67186, '$class'})):getHeight(Target_N67186) end)(erlang:get({This, captionImage})), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+        AnimationInterface = 'ImageAnimation':new(ScaledImage, (fun(Target_N67301) -> (erlang:get({Target_N67301, '$class'})):getOrCreateInstance(Target_N67301) end)(erlang:get({This, animationBehaviorFactory}))),
+        Sprite = (fun(Target_N67356) -> (erlang:get({Target_N67356, '$class'})):createImage(Target_N67356, erlang:get({This, spriteMovieImage}), erlang:get({This, frameWidth}), erlang:get({This, frameHeight}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactorySpriteScaleUtil})),
+        MovieIndexedAnimationInterface = 'SpriteIndexedAnimation':new(Sprite, erlang:get({This, spriteMovieImage}), erlang:get({'BasicColorUtil':getInstance(), 'ZERO_ARRAY'}), (fun(Target_N67539) -> (erlang:get({Target_N67539, '$class'})):getOrCreateInstance(Target_N67539) end)(erlang:get({This, animationBehaviorFactory}))),
+        Player = (fun(Target_N67587) -> (erlang:get({Target_N67587, '$class'})):getPlayerP(Target_N67587) end)(erlang:get({This, soundInterface})),
         case (Player =:= undefined) of
             true ->
             erlang:error({'Exception', "Sound Was not Initialized"});
             false -> ok
         end,
-        'CaptionIndexedAnimation':new(AnimationInterface, MovieIndexedAnimationInterface, Player, erlang:get({This, captionDx}), erlang:get({This, captionDy}), erlang:get({This, dx}), erlang:get({This, dy}), erlang:get({This, time}), (fun(Target_N67761) -> (erlang:get({Target_N67761, '$class'})):getOrCreateInstance(Target_N67761) end)(erlang:get({This, animationBehaviorFactory}))).
+        'CaptionIndexedAnimation':new(AnimationInterface, MovieIndexedAnimationInterface, Player, erlang:get({This, captionDx}), erlang:get({This, captionDy}), erlang:get({This, dx}), erlang:get({This, dy}), erlang:get({This, time}), (fun(Target_N67767) -> (erlang:get({Target_N67767, '$class'})):getOrCreateInstance(Target_N67767) end)(erlang:get({This, animationBehaviorFactory}))).
 
 setInitialScale(This, ScaleProperties) ->
         erlang:put({This, scaleProperties}, ScaleProperties).

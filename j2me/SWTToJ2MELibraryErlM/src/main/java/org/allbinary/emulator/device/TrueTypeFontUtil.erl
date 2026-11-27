@@ -14,7 +14,7 @@
 % package org.allbinary.emulator.device
 % import javax.microedition.khronos.opengles.GL10
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.eclipse.swt.SWT
 % import org.eclipse.swt.graphics.ImageData
 % import org.eclipse.swt.graphics.ImageLoader
@@ -22,7 +22,7 @@
 % import org.allbinary.AvianUtil
 % import org.allbinary.data.resource.ResourceUtil
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.color.BasicColorFactory
 % import org.allbinary.graphics.displayable.CanvasStrings
@@ -84,21 +84,21 @@ getFontBitmapGL(This, Gl, Filename, CellSize, BasicColor) when (is_list(Filename
                 case ((erlang:get({OpenGLCapabilities, '$class'})):isTextureSizeValid(OpenGLCapabilities, 1024) andalso (erlang:get({This, scale}) =:= 2)) of
                     true ->
                     FONT_ATLAS_1024 = "/font_1024.png",
-                    erlang:put({local, ?MODULE, 'N67468', image}, 'Image':createImageFromInputStream((fun(Target_N68270) -> (erlang:get({Target_N68270, '$class'})):getResourceAsStream(Target_N68270, FONT_ATLAS_1024) end)('ResourceUtil':getInstance()))),
-                    (fun(Target_N68326) -> (erlang:get({Target_N68326, '$class'})):setName(Target_N68326, erlang:get({CanvasStrings, 'FONT_ATLAS'})) end)(erlang:get({local, ?MODULE, 'N67468', image})),
-                    erlang:put({This, fontImage}, (fun(Target_N68383) -> (erlang:get({Target_N68383, '$class'})):encapsulate(Target_N68383, erlang:get({local, ?MODULE, 'N67468', image})) end)(erlang:get({This, preResourceImageUtil})));
+                    erlang:put({local, ?MODULE, 'N67470', image}, 'MidpImage':createImageFromInputStream((fun(Target_N68277) -> (erlang:get({Target_N68277, '$class'})):getResourceAsStream(Target_N68277, FONT_ATLAS_1024) end)('ResourceUtil':getInstance()))),
+                    (fun(Target_N68334) -> (erlang:get({Target_N68334, '$class'})):setName(Target_N68334, erlang:get({CanvasStrings, 'FONT_ATLAS'})) end)(erlang:get({local, ?MODULE, 'N67470', image})),
+                    erlang:put({This, fontImage}, (fun(Target_N68391) -> (erlang:get({Target_N68391, '$class'})):encapsulate(Target_N68391, erlang:get({local, ?MODULE, 'N67470', image})) end)(erlang:get({This, preResourceImageUtil})));
                     false ->
                     case (erlang:get({OpenGLCapabilities, '$class'})):isTextureSizeValid(OpenGLCapabilities, 512) of
                     true ->
-                    erlang:put({local, ?MODULE, 'N67468', 'FONT_ATLAS_512'}, "/font_512.png"),
-                    erlang:put({local, ?MODULE, 'N67468', image}, 'Image':createImageFromInputStream((fun(Target_N68035) -> (erlang:get({Target_N68035, '$class'})):getResourceAsStream(Target_N68035, erlang:get({local, ?MODULE, 'N67468', 'FONT_ATLAS_512'})) end)('ResourceUtil':getInstance()))),
-                    (fun(Target_N68091) -> (erlang:get({Target_N68091, '$class'})):setName(Target_N68091, erlang:get({CanvasStrings, 'FONT_ATLAS'})) end)(erlang:get({local, ?MODULE, 'N67468', image})),
-                    erlang:put({This, fontImage}, (fun(Target_N68148) -> (erlang:get({Target_N68148, '$class'})):encapsulate(Target_N68148, erlang:get({local, ?MODULE, 'N67468', image})) end)(erlang:get({This, preResourceImageUtil})));
+                    erlang:put({local, ?MODULE, 'N67470', 'FONT_ATLAS_512'}, "/font_512.png"),
+                    erlang:put({local, ?MODULE, 'N67470', image}, 'MidpImage':createImageFromInputStream((fun(Target_N68040) -> (erlang:get({Target_N68040, '$class'})):getResourceAsStream(Target_N68040, erlang:get({local, ?MODULE, 'N67470', 'FONT_ATLAS_512'})) end)('ResourceUtil':getInstance()))),
+                    (fun(Target_N68097) -> (erlang:get({Target_N68097, '$class'})):setName(Target_N68097, erlang:get({CanvasStrings, 'FONT_ATLAS'})) end)(erlang:get({local, ?MODULE, 'N67470', image})),
+                    erlang:put({This, fontImage}, (fun(Target_N68154) -> (erlang:get({Target_N68154, '$class'})):encapsulate(Target_N68154, erlang:get({local, ?MODULE, 'N67470', image})) end)(erlang:get({This, preResourceImageUtil})));
                     false ->
-                    erlang:put({local, ?MODULE, 'N67468', 'FONT_ATLAS_512'}, "/font_512.png"),
-                    erlang:put({local, ?MODULE, 'N67468', image}, 'Image':createImageFromInputStream((fun(Target_N67801) -> (erlang:get({Target_N67801, '$class'})):getResourceAsStream(Target_N67801, erlang:get({local, ?MODULE, 'N67468', 'FONT_ATLAS_512'})) end)('ResourceUtil':getInstance()))),
-                    (fun(Target_N67857) -> (erlang:get({Target_N67857, '$class'})):setName(Target_N67857, erlang:get({CanvasStrings, 'FONT_ATLAS'})) end)(erlang:get({local, ?MODULE, 'N67468', image})),
-                    erlang:put({This, fontImage}, (fun(Target_N67914) -> (erlang:get({Target_N67914, '$class'})):encapsulate(Target_N67914, erlang:get({local, ?MODULE, 'N67468', image})) end)(erlang:get({This, preResourceImageUtil})))
+                    erlang:put({local, ?MODULE, 'N67470', 'FONT_ATLAS_512'}, "/font_512.png"),
+                    erlang:put({local, ?MODULE, 'N67470', image}, 'MidpImage':createImageFromInputStream((fun(Target_N67804) -> (erlang:get({Target_N67804, '$class'})):getResourceAsStream(Target_N67804, erlang:get({local, ?MODULE, 'N67470', 'FONT_ATLAS_512'})) end)('ResourceUtil':getInstance()))),
+                    (fun(Target_N67861) -> (erlang:get({Target_N67861, '$class'})):setName(Target_N67861, erlang:get({CanvasStrings, 'FONT_ATLAS'})) end)(erlang:get({local, ?MODULE, 'N67470', image})),
+                    erlang:put({This, fontImage}, (fun(Target_N67918) -> (erlang:get({Target_N67918, '$class'})):encapsulate(Target_N67918, erlang:get({local, ?MODULE, 'N67470', image})) end)(erlang:get({This, preResourceImageUtil})))
                 end
                 end,
                 throw({'$return', erlang:get({This, fontImage})});
@@ -119,14 +119,14 @@ saveFontAtlasAsFile(This) ->
         ImageLoader = 'ImageLoader':new(),
         Width = (erlang:get({Image, '$class'})):getWidth(Image),
         Height = (erlang:get({Image, '$class'})):getHeight(Image),
-        erlang:put({local, ?MODULE, 'N68728', pixels}, array:new((Width * Height), {default, 0})),
-        (erlang:get({Image, '$class'})):getRGB(Image, erlang:get({local, ?MODULE, 'N68728', pixels}), 0, Width, 0, 0, Width, Height),
+        erlang:put({local, ?MODULE, 'N68737', pixels}, array:new((Width * Height), {default, 0})),
+        (erlang:get({Image, '$class'})):getRGB(Image, erlang:get({local, ?MODULE, 'N68737', pixels}), 0, Width, 0, 0, Width, Height),
         ImageData = 'ImageData':new(Width, Height, 32, 'PaletteData':new(16#FF0000, 16#FF00, 16#FF)),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N68728', pixels}, array:set(Index, (array:get(Index, erlang:get({local, ?MODULE, 'N68728', pixels})) band 16#FFFFFF), erlang:get({local, ?MODULE, 'N68728', pixels})))
-        end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N68728', pixels})) - 1)),
+            erlang:put({local, ?MODULE, 'N68737', pixels}, array:set(Index, (array:get(Index, erlang:get({local, ?MODULE, 'N68737', pixels})) band 16#FFFFFF), erlang:get({local, ?MODULE, 'N68737', pixels})))
+        end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N68737', pixels})) - 1)),
         lists:foreach(fun(Row) ->
-            (erlang:get({ImageData, '$class'})):setPixels(ImageData, 0, Row, Width, erlang:get({local, ?MODULE, 'N68728', pixels}), (Row * Width))
+            (erlang:get({ImageData, '$class'})):setPixels(ImageData, 0, Row, Width, erlang:get({local, ?MODULE, 'N68737', pixels}), (Row * Width))
         end, lists:seq(0, Height - 1)),
         erlang:put({ImageData, transparentPixel}, (erlang:get({ImageData, '$class'})):getPixel(ImageData, 0, 0)),
         erlang:put({ImageLoader, data}, array:from_list([ImageData])),
@@ -139,63 +139,63 @@ getFontBitmap(This, Filename, CellSize, BasicColor) when (is_list(Filename) orel
         CellsPerRow5 = (erlang:get({This, 'CELLS_PER_ROW'}) * 5),
         CellsPerRow6 = (erlang:get({This, 'CELLS_PER_ROW'}) * 6),
         CellsPerRow7 = (erlang:get({This, 'CELLS_PER_ROW'}) * 7),
-        Image = 'Image':createImage(erlang:get({This, textureSize}), erlang:get({This, textureSize})),
+        Image = 'MidpImage':createImage(erlang:get({This, textureSize}), erlang:get({This, textureSize})),
         Graphics = (erlang:get({Image, '$class'})):getGraphics(Image),
         (erlang:get({Graphics, '$class'})):setColor(Graphics, (erlang:get({BasicColor, '$class'})):intValue(BasicColor)),
-        erlang:put({local, ?MODULE, 'N69679', biggestHeight}, 0),
-        Bounds = 'Rectangle':new((fun(Target_N70215) -> (erlang:get({Target_N70215, '$class'})):createXY(Target_N70215, 0, 0) end)('PointFactory':getInstance()), CellSize, CellSize),
-        erlang:put({local, ?MODULE, 'N69679', x}, 0),
-        erlang:put({local, ?MODULE, 'N69679', y}, 0),
+        erlang:put({local, ?MODULE, 'N69689', biggestHeight}, 0),
+        Bounds = 'GameRectangle':new((fun(Target_N70228) -> (erlang:get({Target_N70228, '$class'})):createXY(Target_N70228, 0, 0) end)('PointFactory':getInstance()), CellSize, CellSize),
+        erlang:put({local, ?MODULE, 'N69689', x}, 0),
+        erlang:put({local, ?MODULE, 'N69689', y}, 0),
         lists:foreach(fun(Index) ->
-            erlang:put({This, characterArray}, array:set(0, (fun(Target_N70368) -> (erlang:get({Target_N70368, '$class'})):charAt(Target_N70368, Index) end)(erlang:get({This, pattern})), erlang:get({This, characterArray}))),
+            erlang:put({This, characterArray}, array:set(0, (fun(Target_N70382) -> (erlang:get({Target_N70382, '$class'})):charAt(Target_N70382, Index) end)(erlang:get({This, pattern})), erlang:get({This, characterArray}))),
             erlang:put({This, '_characterWidth'}, array:set(Index, (erlang:get({Bounds, '$class'})):getMaxX(Bounds), erlang:get({This, '_characterWidth'}))),
-            case (((erlang:get({Bounds, '$class'})):getMaxY(Bounds) - (fun(Target_N70477) -> (erlang:get({Target_N70477, '$class'})):getX(Target_N70477) end)((erlang:get({Bounds, '$class'})):getPoint(Bounds))) > erlang:get({local, ?MODULE, 'N69679', biggestHeight})) of
+            case (((erlang:get({Bounds, '$class'})):getMaxY(Bounds) - (fun(Target_N70491) -> (erlang:get({Target_N70491, '$class'})):getX(Target_N70491) end)((erlang:get({Bounds, '$class'})):getPoint(Bounds))) > erlang:get({local, ?MODULE, 'N69689', biggestHeight})) of
                 true ->
-                erlang:put({local, ?MODULE, 'N69679', biggestHeight}, ((erlang:get({Bounds, '$class'})):getMaxY(Bounds) - (fun(Target_N70546) -> (erlang:get({Target_N70546, '$class'})):getX(Target_N70546) end)((erlang:get({Bounds, '$class'})):getPoint(Bounds))));
+                erlang:put({local, ?MODULE, 'N69689', biggestHeight}, ((erlang:get({Bounds, '$class'})):getMaxY(Bounds) - (fun(Target_N70560) -> (erlang:get({Target_N70560, '$class'})):getX(Target_N70560) end)((erlang:get({Bounds, '$class'})):getPoint(Bounds))));
                 false -> ok
             end,
-            erlang:put({local, ?MODULE, 'N69679', x}, (((Index rem erlang:get({This, 'CELLS_PER_ROW'}))) * CellSize)),
-            erlang:put({local, ?MODULE, 'N69679', x}, (erlang:get({local, ?MODULE, 'N69679', x}) + ((CellSize bsr 1)))),
-            erlang:put({local, ?MODULE, 'N69679', x}, (erlang:get({local, ?MODULE, 'N69679', x}) - ((array:get(Index, erlang:get({This, '_characterWidth'})) bsr 1)))),
-            erlang:put({local, ?MODULE, 'N69679', y}, (-(CellSize bsr 1))),
+            erlang:put({local, ?MODULE, 'N69689', x}, (((Index rem erlang:get({This, 'CELLS_PER_ROW'}))) * CellSize)),
+            erlang:put({local, ?MODULE, 'N69689', x}, (erlang:get({local, ?MODULE, 'N69689', x}) + ((CellSize bsr 1)))),
+            erlang:put({local, ?MODULE, 'N69689', x}, (erlang:get({local, ?MODULE, 'N69689', x}) - ((array:get(Index, erlang:get({This, '_characterWidth'})) bsr 1)))),
+            erlang:put({local, ?MODULE, 'N69689', y}, (-(CellSize bsr 1))),
             case (Index >= erlang:get({This, 'CELLS_PER_ROW'})) of
                 true ->
-                erlang:put({local, ?MODULE, 'N69679', y}, (erlang:get({local, ?MODULE, 'N69679', y}) + CellSize));
+                erlang:put({local, ?MODULE, 'N69689', y}, (erlang:get({local, ?MODULE, 'N69689', y}) + CellSize));
                 false -> ok
             end,
             case (Index >= CellsPerRow2) of
                 true ->
-                erlang:put({local, ?MODULE, 'N69679', y}, (erlang:get({local, ?MODULE, 'N69679', y}) + CellSize));
+                erlang:put({local, ?MODULE, 'N69689', y}, (erlang:get({local, ?MODULE, 'N69689', y}) + CellSize));
                 false -> ok
             end,
             case (Index >= CellsPerRow3) of
                 true ->
-                erlang:put({local, ?MODULE, 'N69679', y}, (erlang:get({local, ?MODULE, 'N69679', y}) + CellSize));
+                erlang:put({local, ?MODULE, 'N69689', y}, (erlang:get({local, ?MODULE, 'N69689', y}) + CellSize));
                 false -> ok
             end,
             case (Index >= CellsPerRow4) of
                 true ->
-                erlang:put({local, ?MODULE, 'N69679', y}, (erlang:get({local, ?MODULE, 'N69679', y}) + CellSize));
+                erlang:put({local, ?MODULE, 'N69689', y}, (erlang:get({local, ?MODULE, 'N69689', y}) + CellSize));
                 false -> ok
             end,
             case (Index >= CellsPerRow5) of
                 true ->
-                erlang:put({local, ?MODULE, 'N69679', y}, (erlang:get({local, ?MODULE, 'N69679', y}) + CellSize));
+                erlang:put({local, ?MODULE, 'N69689', y}, (erlang:get({local, ?MODULE, 'N69689', y}) + CellSize));
                 false -> ok
             end,
             case (Index >= CellsPerRow6) of
                 true ->
-                erlang:put({local, ?MODULE, 'N69679', y}, (erlang:get({local, ?MODULE, 'N69679', y}) + CellSize));
+                erlang:put({local, ?MODULE, 'N69689', y}, (erlang:get({local, ?MODULE, 'N69689', y}) + CellSize));
                 false -> ok
             end,
             case (Index >= CellsPerRow7) of
                 true ->
-                erlang:put({local, ?MODULE, 'N69679', y}, (erlang:get({local, ?MODULE, 'N69679', y}) + CellSize));
+                erlang:put({local, ?MODULE, 'N69689', y}, (erlang:get({local, ?MODULE, 'N69689', y}) + CellSize));
                 false -> ok
             end,
-            erlang:put({local, ?MODULE, 'N69679', y}, (erlang:get({local, ?MODULE, 'N69679', y}) + CellSize)),
-            erlang:put({local, ?MODULE, 'N69679', y}, (erlang:get({local, ?MODULE, 'N69679', y}) - ((CellSize bsr 2)))),
-            (erlang:get({Graphics, '$class'})):drawChar(Graphics, array:get(0, erlang:get({This, characterArray})), erlang:get({local, ?MODULE, 'N69679', x}), erlang:get({local, ?MODULE, 'N69679', y}), 0)
+            erlang:put({local, ?MODULE, 'N69689', y}, (erlang:get({local, ?MODULE, 'N69689', y}) + CellSize)),
+            erlang:put({local, ?MODULE, 'N69689', y}, (erlang:get({local, ?MODULE, 'N69689', y}) - ((CellSize bsr 2)))),
+            (erlang:get({Graphics, '$class'})):drawChar(Graphics, array:get(0, erlang:get({This, characterArray})), erlang:get({local, ?MODULE, 'N69689', x}), erlang:get({local, ?MODULE, 'N69689', y}), 0)
         end, lists:seq(0, erlang:get({This, size}) - 1)),
         Image;
 getFontBitmap(This, Argument1, Argument2, Argument3) ->
@@ -204,12 +204,12 @@ getFontBitmap(This, Argument1, Argument2, Argument3) ->
 getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename =:= undefined), is_integer(FontSize) ->
         CommonStrings = 'CommonStrings':getInstance(),
         lists:foreach(fun(Index) ->
-            erlang:put({This, characterArray}, array:set(0, (fun(Target_N71512) -> (erlang:get({Target_N71512, '$class'})):charAt(Target_N71512, Index) end)(erlang:get({This, pattern})), erlang:get({This, characterArray}))),
+            erlang:put({This, characterArray}, array:set(0, (fun(Target_N71527) -> (erlang:get({Target_N71527, '$class'})):charAt(Target_N71527, Index) end)(erlang:get({This, pattern})), erlang:get({This, characterArray}))),
             case (array:get(0, erlang:get({This, characterArray})) =:= $\s) of
                 true ->
                 erlang:put({This, '_characterWidth'}, array:set(Index, ((FontSize div 4)), erlang:get({This, '_characterWidth'})));
                 false ->
-                ShortPatternIndex = (fun(Target_N71595) -> (erlang:get({Target_N71595, '$class'})):indexOf(Target_N71595, array:get(0, erlang:get({This, characterArray}))) end)(erlang:get({This, shortPattern})),
+                ShortPatternIndex = (fun(Target_N71610) -> (erlang:get({Target_N71610, '$class'})):indexOf(Target_N71610, array:get(0, erlang:get({This, characterArray}))) end)(erlang:get({This, shortPattern})),
                 W = (trunc(((array:get(ShortPatternIndex, erlang:get({This, widthFloatArray})) / 75.0))) + 19),
                 erlang:put({This, '_characterWidth'}, array:set(Index, W, erlang:get({This, '_characterWidth'}))),
                 case ((array:get(0, erlang:get({This, characterArray})) =:= $.) orelse (array:get(0, erlang:get({This, characterArray})) =:= $1)) of

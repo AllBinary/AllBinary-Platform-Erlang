@@ -48,8 +48,10 @@ new() ->
 
 % throws Exception
 getInstance(Document) ->
-        ConfigurationNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('UserConfigurationData', 'NAME')), (erlang:get({Document, '$class'})):getChildNodes(Document)),
-        (fun(Target_N66069) -> (erlang:get({Target_N66069, '$class'})):getUserConfigurationInterface(Target_N66069) end)('UserConfigurationView':new(ConfigurationNode))
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Document, 'UserRole')), getInstance__LUserRole_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65977} -> apply(?MODULE, AllBinaryOverload_N65977, [Document]);
+        false -> getInstance__LDocument_2(Document)
+    end
 % unreachable Java overload getInstance(UserRole userRole) has the same guards as an earlier clause
 .
 

@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
 % import org.allbinary.graphics.form.item.ABCustomItem
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.form.FormTypeFactory
 % import org.allbinary.graphics.form.ItemPaintableFactory

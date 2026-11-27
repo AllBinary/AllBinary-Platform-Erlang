@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 
 -module('ImageToRotationImageArrayUtil').
 -allbinary_package('org.allbinary.media.image').
@@ -44,10 +44,10 @@ new() ->
 generate(This, Image, AngleIncrement, TotalAngle) when is_integer(AngleIncrement), is_integer(TotalAngle) ->
         ImageRotationUtil = 'ImageRotationUtil':getInstance(),
         TotalFrames = (TotalAngle div AngleIncrement),
-        erlang:put({local, ?MODULE, 'N65734', imageArray}, array:new(TotalFrames, {default, undefined})),
-        erlang:put({local, ?MODULE, 'N65734', imageArray}, array:set(0, Image, erlang:get({local, ?MODULE, 'N65734', imageArray}))),
+        erlang:put({local, ?MODULE, 'N65735', imageArray}, array:new(TotalFrames, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65735', imageArray}, array:set(0, Image, erlang:get({local, ?MODULE, 'N65735', imageArray}))),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N65734', imageArray}, array:set(Index, (erlang:get({ImageRotationUtil, '$class'})):createRotatedImage(ImageRotationUtil, Image, (Index * AngleIncrement)), erlang:get({local, ?MODULE, 'N65734', imageArray})))
+            erlang:put({local, ?MODULE, 'N65735', imageArray}, array:set(Index, (erlang:get({ImageRotationUtil, '$class'})):createRotatedImage(ImageRotationUtil, Image, (Index * AngleIncrement)), erlang:get({local, ?MODULE, 'N65735', imageArray})))
         end, lists:seq(1, TotalFrames - 1)),
-        erlang:get({local, ?MODULE, 'N65734', imageArray}).
+        erlang:get({local, ?MODULE, 'N65735', imageArray}).
 

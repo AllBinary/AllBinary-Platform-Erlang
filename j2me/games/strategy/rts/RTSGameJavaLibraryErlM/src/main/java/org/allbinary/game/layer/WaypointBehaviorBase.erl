@@ -48,7 +48,7 @@ new() ->
         erlang:put({This, ownedWaypointList}, 'BasicArrayListS':new(1)).
 
 getName(This) ->
-        atom_to_list(erlang:get({This, '$class'})).
+        'Class':getName(erlang:get({This, '$class'})).
 
 isRunning(This) ->
         false.

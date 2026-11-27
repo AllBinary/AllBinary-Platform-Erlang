@@ -1,6 +1,6 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.opengles
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 
 -module('OpenGLUtil').
 -allbinary_package('org.allbinary.graphics.opengles').

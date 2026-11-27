@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.waypoint
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.layer.NullPathFindingLayer
 % import org.allbinary.game.layer.PathFindingLayerInterface
@@ -56,7 +56,7 @@ updateSelectionInfo(This) ->
         RtsLayer = erlang:get({This, rtsLayerP}),
         (erlang:get({This, '$class'})):setName(This, (erlang:get({RtsLayer, '$class'})):getName(RtsLayer)),
         (erlang:get({This, '$class'})):setAnimationInterface(This, (erlang:get({RtsLayer, '$class'})):getVerticleBuildAnimationInterface(RtsLayer)),
-        (fun(Target_N66320) -> (erlang:get({Target_N66320, '$class'})):update(Target_N66320, (fun(Target_N66340) -> (erlang:get({Target_N66340, '$class'})):getName(Target_N66340) end)((erlang:get({RtsLayer, '$class'})):getParentLayer(RtsLayer))) end)(erlang:get({This, keyvalueDrawString})).
+        (fun(Target_N66322) -> (erlang:get({Target_N66322, '$class'})):update(Target_N66322, (fun(Target_N66342) -> (erlang:get({Target_N66342, '$class'})):getName(Target_N66342) end)((erlang:get({RtsLayer, '$class'})):getParentLayer(RtsLayer))) end)(erlang:get({This, keyvalueDrawString})).
 
 setRtsLayer(This, RtsLayer) ->
         erlang:put({This, rtsLayerP}, RtsLayer).
@@ -66,6 +66,6 @@ getRtsLayer(This) ->
 
 paint(This, Graphics) ->
         'SelectionHudPaintable':paint(This, Graphics),
-        (fun(Target_N66550) -> (erlang:get({Target_N66550, '$class'})):paint(Target_N66550, Graphics, erlang:get({This, textLine2Y})) end)(erlang:get({This, keyvalueDrawString})),
-        (fun(Target_N66595) -> (erlang:get({Target_N66595, '$class'})):paintXY(Target_N66595, Graphics, erlang:get({This, imageX}), erlang:get({This, y})) end)((erlang:get({This, '$class'})):getAnimationInterface(This)).
+        (fun(Target_N66552) -> (erlang:get({Target_N66552, '$class'})):paint(Target_N66552, Graphics, erlang:get({This, textLine2Y})) end)(erlang:get({This, keyvalueDrawString})),
+        (fun(Target_N66597) -> (erlang:get({Target_N66597, '$class'})):paintXY(Target_N66597, Graphics, erlang:get({This, imageX}), erlang:get({This, y})) end)((erlang:get({This, '$class'})):getAnimationInterface(This)).
 

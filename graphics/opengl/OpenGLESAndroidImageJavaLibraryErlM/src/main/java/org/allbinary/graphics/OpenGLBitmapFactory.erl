@@ -1,7 +1,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics
 % import java.io.InputStream
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import android.graphics.Bitmap
 % import android.graphics.BitmapFactory
 % import java.io.IOException

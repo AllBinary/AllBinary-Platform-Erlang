@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.input
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil
 % import org.allbinary.logic.system.security.licensing.LockedUtil
@@ -30,6 +30,7 @@
 % import org.allbinary.thread.ABRunnable
 % import org.allbinary.thread.ThreadObjectUtil
 % import org.allbinary.time.TimeDelayHelper
+% import org.allbinary.game.input.MapSelectionGameInputProcessor.MapSelectionRunnable
 
 -module('MapSelectionGameInputProcessor').
 -allbinary_package('org.allbinary.game.input').
@@ -50,7 +51,7 @@ init_fields(This) ->
     erlang:put({This, inputTimeHelper}, 'TimeDelayHelper':new(650)),
     allbinary_java:init_field(This, playerGameInput, undefined),
     allbinary_java:init_field(This, lockedIndex, 0),
-    erlang:put({This, abRunnable}, 'MapSelectionRunnable':new(This)),
+    erlang:put({This, abRunnable}, 'MapSelectionRunnable':new(This, This)),
     ok.
 
 
@@ -72,7 +73,7 @@ new(GameCanvas, RaceTrackGeographicMapInterfaceFactoryInterface, MapSelectorPain
 
 % throws Exception
 process(This) ->
-        (fun(Target_N67524) -> (erlang:get({Target_N67524, '$class'})):update(Target_N67524) end)((erlang:get({This, '$class'})):getPlayerGameInput(This)).
+        (fun(Target_N66773) -> (erlang:get({Target_N66773, '$class'})):update(Target_N66773) end)((erlang:get({This, '$class'})):getPlayerGameInput(This)).
 
 % throws Exception
 onInput(This, List) ->
@@ -80,30 +81,30 @@ onInput(This, List) ->
         try lists:foreach(fun(Index) ->
             AnyType = (erlang:get({List, '$class'})):get(List, Index),
             Key = 'GameKeyEventUtil':getKey(AnyType),
-            case ((((Key =:= erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))) orelse (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')))) orelse (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'UP')))) orelse (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'DOWN')))) of
+            case ((((Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT'))) orelse (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT')))) orelse (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'UP')))) orelse (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'DOWN')))) of
                 true ->
-                case (fun(Target_N68195) -> (erlang:get({Target_N68195, '$class'})):isTimeTNT(Target_N68195) end)(erlang:get({This, inputTimeHelper})) of
+                case (fun(Target_N67449) -> (erlang:get({Target_N67449, '$class'})):isTimeTNT(Target_N67449) end)(erlang:get({This, inputTimeHelper})) of
                     true ->
-                    (fun(Target_N68222) -> (erlang:get({Target_N68222, '$class'})):add(Target_N68222, 'SelectSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
-                    (fun(Target_N68269) -> (erlang:get({Target_N68269, '$class'})):processInputKey(Target_N68269, Key) end)((fun(Target_N68276) -> (erlang:get({Target_N68276, '$class'})):getPreGameSelectionForm(Target_N68276) end)(erlang:get({This, preGameSelectorPaintable}))),
+                    (fun(Target_N67476) -> (erlang:get({Target_N67476, '$class'})):add(Target_N67476, 'SelectSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
+                    (fun(Target_N67523) -> (erlang:get({Target_N67523, '$class'})):processInputKey(Target_N67523, Key) end)((fun(Target_N67530) -> (erlang:get({Target_N67530, '$class'})):getPreGameSelectionForm(Target_N67530) end)(erlang:get({This, preGameSelectorPaintable}))),
                     throw('$break');
                     false -> ok
                 end;
                 false ->
-                case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM0'))) of
+                case (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM0'))) of
                 true ->
-                SelectedIndex = (fun(Target_N67932) -> (erlang:get({Target_N67932, '$class'})):getSelectedIndex(Target_N67932) end)((fun(Target_N67939) -> (erlang:get({Target_N67939, '$class'})):getPreGameSelectionForm(Target_N67939) end)(erlang:get({This, preGameSelectorPaintable}))),
-                case ((SelectedIndex < erlang:get({This, lockedIndex})) orelse (not (fun(Target_N68006) -> (erlang:get({Target_N68006, '$class'})):isLocked(Target_N68006) end)('LockedUtil':getInstance()))) of
+                SelectedIndex = (fun(Target_N67186) -> (erlang:get({Target_N67186, '$class'})):getSelectedIndex(Target_N67186) end)((fun(Target_N67193) -> (erlang:get({Target_N67193, '$class'})):getPreGameSelectionForm(Target_N67193) end)(erlang:get({This, preGameSelectorPaintable}))),
+                case ((SelectedIndex < erlang:get({This, lockedIndex})) orelse (not (fun(Target_N67260) -> (erlang:get({Target_N67260, '$class'})):isLocked(Target_N67260) end)('LockedUtil':getInstance()))) of
                     true ->
-                    case (not (fun(Target_N68079) -> (erlang:get({Target_N68079, '$class'})):isRunning(Target_N68079) end)(erlang:get({This, abRunnable}))) of
+                    case (not (fun(Target_N67333) -> (erlang:get({Target_N67333, '$class'})):isRunning(Target_N67333) end)(erlang:get({This, abRunnable}))) of
                         true ->
-                        (fun(Target_N68104) -> (erlang:get({Target_N68104, '$class'})):setRunning(Target_N68104, true) end)(erlang:get({This, abRunnable})),
-                        (fun(Target_N68131) -> (erlang:get({Target_N68131, '$class'})):processThread(Target_N68131, erlang:get({This, abRunnable})) end)('ThreadObjectUtil':getInstance());
+                        (fun(Target_N67358) -> (erlang:get({Target_N67358, '$class'})):setRunning(Target_N67358, true) end)(erlang:get({This, abRunnable})),
+                        (fun(Target_N67385) -> (erlang:get({Target_N67385, '$class'})):processThread(Target_N67385, erlang:get({This, abRunnable})) end)('ThreadObjectUtil':getInstance());
                         false -> ok
                     end,
                     throw('$break');
                     false ->
-                    (fun(Target_N68040) -> (erlang:get({Target_N68040, '$class'})):fire(Target_N68040) end)('LockedFeatureNotificationUtil':getInstance())
+                    (fun(Target_N67294) -> (erlang:get({Target_N67294, '$class'})):fire(Target_N67294) end)('LockedFeatureNotificationUtil':getInstance())
                 end;
                 false -> ok
             end
@@ -123,5 +124,4 @@ getName(This) ->
 
 getPlayerGameInput(This) ->
         erlang:get({This, playerGameInput}).
-% Java nested class MapSelectionRunnable: move it to its own module 'MapSelectionRunnable'
 

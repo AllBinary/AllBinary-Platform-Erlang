@@ -41,9 +41,10 @@ new(BooleanVisitorInterface) ->
         erlang:put({This, booleanVisitorInterface}, BooleanVisitorInterface).
 
 accept(This, File) ->
-        AbFile = 'FileWrapperUtil':wrapFile(File),
-        IsFileAcceptable = (fun(Target_N65926) -> (erlang:get({Target_N65926, '$class'})):booleanValue(Target_N65926) end)(((fun(Target_N65939) -> (erlang:get({Target_N65939, '$class'})):visit(Target_N65939, AbFile) end)(erlang:get({This, booleanVisitorInterface})))),
-        (IsFileAcceptable orelse (erlang:get({File, '$class'})):isDirectory(File))
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(File, 'AbFile')), accept__LAbFile_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65849} -> apply(?MODULE, AllBinaryOverload_N65849, [This, File]);
+        false -> accept__LFile_2(This, File)
+    end
 % unreachable Java overload accept(AbFile file) has the same guards as an earlier clause
 .
 

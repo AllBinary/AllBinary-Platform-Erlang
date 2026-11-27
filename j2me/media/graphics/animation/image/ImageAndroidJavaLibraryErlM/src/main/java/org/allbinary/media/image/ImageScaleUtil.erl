@@ -15,7 +15,7 @@
 % import android.graphics.Bitmap
 % import android.graphics.Canvas
 % import android.graphics.Matrix
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.image.ImageCache
@@ -75,30 +75,30 @@ createImage(This, ImageCache, OriginalImage, ScaleX, ScaleY, Cached) when is_num
         OriginalBitmap = (erlang:get({OriginalAndroidImage, '$class'})):getBitmap(OriginalAndroidImage),
         Width = trunc((((erlang:get({OriginalBitmap, '$class'})):getWidth(OriginalBitmap) * ScaleX))),
         Height = trunc((((erlang:get({OriginalBitmap, '$class'})):getHeight(OriginalBitmap) * ScaleY))),
-        Index = (fun(Target_N67243) -> (erlang:get({Target_N67243, '$class'})):indexOf(Target_N67243, OriginalImage) end)(erlang:get({This, imageBasicArrayList})),
-        erlang:put({local, ?MODULE, 'N66967', alreadyAvailable}, false),
+        Index = (fun(Target_N67248) -> (erlang:get({Target_N67248, '$class'})):indexOf(Target_N67248, OriginalImage) end)(erlang:get({This, imageBasicArrayList})),
+        erlang:put({local, ?MODULE, 'N66972', alreadyAvailable}, false),
         case (Index >= 0) of
             true ->
-            ScaleX2Float = (fun(Target_N67362) -> (erlang:get({Target_N67362, '$class'})):get(Target_N67362, Index) end)(erlang:get({This, scaleXBasicArrayList})),
+            ScaleX2Float = (fun(Target_N67367) -> (erlang:get({Target_N67367, '$class'})):get(Target_N67367, Index) end)(erlang:get({This, scaleXBasicArrayList})),
             ScaleX2 = (erlang:get({ScaleX2Float, '$class'})):floatValue(ScaleX2Float),
-            ScaleY2Float = (fun(Target_N67484) -> (erlang:get({Target_N67484, '$class'})):get(Target_N67484, Index) end)(erlang:get({This, scaleYBasicArrayList})),
+            ScaleY2Float = (fun(Target_N67489) -> (erlang:get({Target_N67489, '$class'})):get(Target_N67489, Index) end)(erlang:get({This, scaleYBasicArrayList})),
             ScaleY2 = (erlang:get({ScaleY2Float, '$class'})):floatValue(ScaleY2Float),
             case ((ScaleX2 == ScaleX) andalso (ScaleY2 == ScaleY)) of
                 true ->
-                erlang:put({local, ?MODULE, 'N66967', alreadyAvailable}, true);
+                erlang:put({local, ?MODULE, 'N66972', alreadyAvailable}, true);
                 false -> ok
             end;
             false -> ok
         end,
-        case erlang:get({local, ?MODULE, 'N66967', alreadyAvailable}) of
+        case erlang:get({local, ?MODULE, 'N66972', alreadyAvailable}) of
             true ->
-            throw({'$return', (fun(Target_N67948) -> (erlang:get({Target_N67948, '$class'})):get(Target_N67948, Index) end)(erlang:get({This, scaledImageBasicArrayList}))});
+            throw({'$return', (fun(Target_N67954) -> (erlang:get({Target_N67954, '$class'})):get(Target_N67954, Index) end)(erlang:get({This, scaledImageBasicArrayList}))});
             false ->
             ScaledImage = (erlang:get({This, '$class'})):getScaledImage(This, ImageCache, OriginalImage, ScaleX, ScaleY, Width, Height, Cached),
-            (fun(Target_N67790) -> (erlang:get({Target_N67790, '$class'})):add(Target_N67790, OriginalImage) end)(erlang:get({This, imageBasicArrayList})),
-            (fun(Target_N67824) -> (erlang:get({Target_N67824, '$class'})):add(Target_N67824, ScaledImage) end)(erlang:get({This, scaledImageBasicArrayList})),
-            (fun(Target_N67858) -> (erlang:get({Target_N67858, '$class'})):add(Target_N67858, ScaleX) end)(erlang:get({This, scaleXBasicArrayList})),
-            (fun(Target_N67892) -> (erlang:get({Target_N67892, '$class'})):add(Target_N67892, ScaleY) end)(erlang:get({This, scaleYBasicArrayList})),
+            (fun(Target_N67796) -> (erlang:get({Target_N67796, '$class'})):add(Target_N67796, OriginalImage) end)(erlang:get({This, imageBasicArrayList})),
+            (fun(Target_N67830) -> (erlang:get({Target_N67830, '$class'})):add(Target_N67830, ScaledImage) end)(erlang:get({This, scaledImageBasicArrayList})),
+            (fun(Target_N67864) -> (erlang:get({Target_N67864, '$class'})):add(Target_N67864, ScaleX) end)(erlang:get({This, scaleXBasicArrayList})),
+            (fun(Target_N67898) -> (erlang:get({Target_N67898, '$class'})):add(Target_N67898, ScaleY) end)(erlang:get({This, scaleYBasicArrayList})),
             throw({'$return', ScaledImage})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
@@ -106,19 +106,19 @@ createImage(This, ImageCache, OriginalImage, ScaleX, ScaleY, Cached) when is_num
 % throws Exception
 getScaledImage(This, ImageCache, OriginalImage, ScaleX, ScaleY, Width, Height, Cached) when is_number(ScaleX), is_number(ScaleY), is_integer(Width), is_integer(Height), is_boolean(Cached) ->
         try
-        erlang:put({local, ?MODULE, 'N68139', image}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+        erlang:put({local, ?MODULE, 'N68148', image}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
         case Cached of
             true ->
-            erlang:put({local, ?MODULE, 'N68139', image}, (erlang:get({ImageCache, '$class'})):get(ImageCache, atom_to_list(erlang:get({This, '$class'})), Width, Height));
+            erlang:put({local, ?MODULE, 'N68148', image}, (erlang:get({ImageCache, '$class'})):get(ImageCache, 'Class':getName(erlang:get({This, '$class'})), Width, Height));
             false ->
-            erlang:put({local, ?MODULE, 'N68139', image}, (erlang:get({ImageCache, '$class'})):get(ImageCache, erlang:get({erlang:get({This, commonStrings}), 'CREATE_IMAGE'}), Width, Height))
+            erlang:put({local, ?MODULE, 'N68148', image}, (erlang:get({ImageCache, '$class'})):get(ImageCache, erlang:get({erlang:get({This, commonStrings}), 'CREATE_IMAGE'}), Width, Height))
         end,
-        case (fun(Target_N68365) -> (erlang:get({Target_N68365, '$class'})):isMutable(Target_N68365) end)(erlang:get({local, ?MODULE, 'N68139', image})) of
+        case (fun(Target_N68375) -> (erlang:get({Target_N68375, '$class'})):isMutable(Target_N68375) end)(erlang:get({local, ?MODULE, 'N68148', image})) of
             true ->
             Matrix = 'Matrix':new(),
-            (erlang:get({This, '$class'})):scale(This, erlang:get({local, ?MODULE, 'N68139', image}), Matrix, ScaleX, ScaleY),
-            (fun(Target_N68515) -> (erlang:get({Target_N68515, '$class'})):drawImage(Target_N68515, OriginalImage, 0, 0, erlang:get({This, anchor})) end)((fun(Target_N68522) -> (erlang:get({Target_N68522, '$class'})):getGraphics(Target_N68522) end)(erlang:get({local, ?MODULE, 'N68139', image}))),
-            throw({'$return', erlang:get({local, ?MODULE, 'N68139', image})});
+            (erlang:get({This, '$class'})):scale(This, erlang:get({local, ?MODULE, 'N68148', image}), Matrix, ScaleX, ScaleY),
+            (fun(Target_N68525) -> (erlang:get({Target_N68525, '$class'})):drawImage(Target_N68525, OriginalImage, 0, 0, erlang:get({This, anchor})) end)((fun(Target_N68532) -> (erlang:get({Target_N68532, '$class'})):getGraphics(Target_N68532) end)(erlang:get({local, ?MODULE, 'N68148', image}))),
+            throw({'$return', erlang:get({local, ?MODULE, 'N68148', image})});
             false ->
             erlang:error({'Exception', "Not Mutable"})
         end

@@ -62,6 +62,9 @@ new(CanvasNode) ->
     This.
 
 '$init'(This, CanvasNode) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(CanvasNode, 'CanvasJPanel')), '$ctor_N69021'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66642} -> apply(?MODULE, AllBinaryCtor_N66642, [This, CanvasNode]);
+        false ->
     init_fields(This),
         erlang:put({This, grid}, 'Grid':new()),
         erlang:put({erlang:get({This, grid}), grid}, (fun(Target_N66708) -> (erlang:get({Target_N66708, '$class'})):createXY(Target_N66708, 0, 0) end)('PointFactory':getInstance())),
@@ -109,8 +112,17 @@ new(CanvasNode) ->
             false ->
             erlang:error({'Exception', allbinary_java:string_concat(["Frame Element Not Found but Found: ", Name])})
         end
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N69021'(This, CanvasJPanel) ->
+    init_fields(This),
+        erlang:put({This, angle}, (erlang:get({CanvasJPanel, '$class'})):getAngle(CanvasJPanel)),
+        erlang:put({This, graphicItemHashMap}, (erlang:get({CanvasJPanel, '$class'})):getGraphicItemHashMap(CanvasJPanel)),
+        erlang:put({This, dimension}, (erlang:get({CanvasJPanel, '$class'})):getCanvasDimension(CanvasJPanel)),
+        erlang:put({This, grid}, 'Grid':new((erlang:get({CanvasJPanel, '$class'})):getGrid(CanvasJPanel))),
+        erlang:put({This, angle}, (erlang:get({CanvasJPanel, '$class'})):getAngle(CanvasJPanel)).
 
 
 getAngle(This) ->

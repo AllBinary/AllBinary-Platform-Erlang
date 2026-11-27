@@ -40,6 +40,9 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'UserEmailEventConfigurationInterface')), '$ctor_N66303'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N65869} -> apply(?MODULE, AllBinaryCtor_N65869, [This, Node]);
+        false ->
     init_fields(This),
         ChildNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
         HashMap = (fun(Target_N65931) -> (erlang:get({Target_N65931, '$class'})):createHashMap(Target_N65931) end)('StdUtil':getInstance()),
@@ -48,8 +51,13 @@ new(Node) ->
         EventListenerClassPath = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), ChildNodeList),
         (erlang:get({HashMap, '$class'})):put(HashMap, erlang:get(allbinary_java:static_key('UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), EventListenerClassPath),
         (erlang:get({This, '$class'})):setUserEmailEventConfigurationInterface(This, 'UserEmailEventConfiguration':new(HashMap))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66303'(This, UserEmailEventConfigurationInterface) ->
+    init_fields(This),
+        (erlang:get({This, '$class'})):setUserEmailEventConfigurationInterface(This, UserEmailEventConfigurationInterface).
 
 
 % throws Exception

@@ -47,6 +47,9 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'UserEmailEventsConfigurationInterface')), '$ctor_N66617'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66129} -> apply(?MODULE, AllBinaryCtor_N66129, [This, Node]);
+        false ->
     init_fields(This),
         erlang:put({This, userEmailEventsConfigurationInterface}, 'UserEmailEventsConfiguration':new()),
         ChildNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
@@ -57,8 +60,13 @@ new(Node) ->
             UserEmailEventConfigurationView = 'UserEmailEventConfigurationView':new(UserEmailConfigurationNode),
             (fun(Target_N66467) -> (erlang:get({Target_N66467, '$class'})):addUserEmailEventConfiguration(Target_N66467, (erlang:get({UserEmailEventConfigurationView, '$class'})):getUserEmailEventConfigurationInterface(UserEmailEventConfigurationView)) end)(erlang:get({This, userEmailEventsConfigurationInterface}))
         end, lists:seq(0, Size - 1))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66617'(This, UserEmailEventsConfigurationInterface) ->
+    init_fields(This),
+        erlang:put({This, userEmailEventsConfigurationInterface}, UserEmailEventsConfigurationInterface).
 
 
 getUserEmailEventsConfigurationInterface(This) ->

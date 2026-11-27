@@ -113,24 +113,10 @@ getInstance(This, RootCategoryInterface, ParentCategoryInterface, CategoryName) 
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getInstance(This, RootCategoryInterface, ParentCategoryInterface, Node) ->
-        try
-        try
-            case (fun(Target_N67575) -> (erlang:get({Target_N67575, '$class'})):contains(Target_N67575, erlang:get({'LogConfigTypeFactory':getInstance(), 'CATEGORY'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N67634) -> (erlang:get({Target_N67634, '$class'})):putF(Target_N67634, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "getInstance(CategoryInterface, CategoryInterface, Node)") end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(Node),
-            throw({'$return', 'Category':new(RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67818) -> (erlang:get({Target_N67818, '$class'})):contains(Target_N67818, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N67877) -> (erlang:get({Target_N67877, '$class'})):put(Target_N67877, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface, Node, int)", E) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            throw({'$return', undefined})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'HashMap')), getInstance__LCategoryInterface_2LCategoryInterface_2LHashMap_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N67556} -> apply(?MODULE, AllBinaryOverload_N67556, [This, RootCategoryInterface, ParentCategoryInterface, Node]);
+        false -> getInstance__LCategoryInterface_2LCategoryInterface_2LNode_2(This, RootCategoryInterface, ParentCategoryInterface, Node)
+    end
 % unreachable Java overload getInstance(CategoryInterface rootCategoryInterface, CategoryInterface parentCategoryInterface, HashMap categoryPropertiesHashMap) has the same guards as an earlier clause
 .
 

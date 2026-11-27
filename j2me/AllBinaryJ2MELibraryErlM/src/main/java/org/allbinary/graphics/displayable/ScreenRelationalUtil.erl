@@ -1,6 +1,6 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.displayable
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 
 -module('ScreenRelationalUtil').
 -allbinary_package('org.allbinary.graphics.displayable').
@@ -38,13 +38,13 @@ getScaleWHA(This, AWidth, AHeight, Add) when is_integer(AWidth), is_integer(AHei
         Last = (erlang:get({DisplayInfoSingleton, '$class'})):getLast(DisplayInfoSingleton),
         Width = float(array:get(erlang:get({DisplayInfoSingleton, 'WIDTH'}), Last)),
         Height = float(array:get(erlang:get({DisplayInfoSingleton, 'HEIGHT'}), Last)),
-        erlang:put({local, ?MODULE, 'N65918', largestSize}, Width),
-        case (erlang:get({local, ?MODULE, 'N65918', largestSize}) < Height) of
+        erlang:put({local, ?MODULE, 'N65920', largestSize}, Width),
+        case (erlang:get({local, ?MODULE, 'N65920', largestSize}) < Height) of
             true ->
-            erlang:put({local, ?MODULE, 'N65918', largestSize}, Height);
+            erlang:put({local, ?MODULE, 'N65920', largestSize}, Height);
             false -> ok
         end,
-        Scale = ((erlang:get({local, ?MODULE, 'N65918', largestSize})) / float(AWidth)),
+        Scale = ((erlang:get({local, ?MODULE, 'N65920', largestSize})) / float(AWidth)),
         Scale.
 
 getScaledHeight(This, AWidth, AHeight) when is_integer(AWidth), is_integer(AHeight) ->

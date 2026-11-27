@@ -39,6 +39,9 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'FtpConfigurationInterface')), '$ctor_N66388'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N65834} -> apply(?MODULE, AllBinaryCtor_N65834, [This, Node]);
+        false ->
     init_fields(This),
         (erlang:get({This, '$class'})):setFtpConfigurationInterface(This, 'FtpConfiguration':new()),
         ChileNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
@@ -50,8 +53,13 @@ new(Node) ->
         (fun(Target_N66208) -> (erlang:get({Target_N66208, '$class'})):setPassword(Target_N66208, Password) end)((erlang:get({This, '$class'})):getFtpConfigurationInterface(This)),
         Path = 'DomNodeHelper':getTextNodeValue(erlang:get(allbinary_java:static_key('FtpConfigurationData', 'PATH')), ChileNodeList),
         (fun(Target_N66312) -> (erlang:get({Target_N66312, '$class'})):setPath(Target_N66312, Path) end)((erlang:get({This, '$class'})):getFtpConfigurationInterface(This))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66388'(This, FtpConfigurationInterface) ->
+    init_fields(This),
+        (erlang:get({This, '$class'})):setFtpConfigurationInterface(This, FtpConfigurationInterface).
 
 
 % throws Exception

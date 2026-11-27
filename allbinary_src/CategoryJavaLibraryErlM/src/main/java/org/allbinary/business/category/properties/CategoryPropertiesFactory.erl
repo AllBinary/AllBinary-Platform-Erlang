@@ -48,10 +48,18 @@ new(Node) ->
     init_fields(This),
         erlang:put({This, categoryPropertiesInterface}, 'CategoryProperties':new(Name));
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'HashMap')), '$ctor_N66068'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N65971} -> apply(?MODULE, AllBinaryCtor_N65971, [This, Node]);
+        false ->
     init_fields(This),
         erlang:put({This, categoryPropertiesInterface}, 'CategoryProperties':new(Node))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66068'(This, CategoryPropertiesHashMap) ->
+    init_fields(This),
+        erlang:put({This, categoryPropertiesInterface}, 'CategoryProperties':new(CategoryPropertiesHashMap)).
 
 
 

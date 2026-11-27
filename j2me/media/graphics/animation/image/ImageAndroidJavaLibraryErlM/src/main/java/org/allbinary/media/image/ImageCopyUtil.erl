@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.logic.communication.log.LogUtil
 
@@ -53,10 +53,10 @@ createImageForRotation(This, OriginalImage) ->
 % throws Exception
 createImage(This, OriginalImage) ->
         try
-        Image = (fun(Target_N66081) -> (erlang:get({Target_N66081, '$class'})):createImageWH(Target_N66081, (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage), (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage)) end)(erlang:get({This, imageCreationUtil})),
+        Image = (fun(Target_N66084) -> (erlang:get({Target_N66084, '$class'})):createImageWH(Target_N66084, (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage), (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage)) end)(erlang:get({This, imageCreationUtil})),
         case (erlang:get({Image, '$class'})):isMutable(Image) of
             true ->
-            (fun(Target_N66208) -> (erlang:get({Target_N66208, '$class'})):drawImage(Target_N66208, OriginalImage, 0, 0, erlang:get({This, anchor})) end)((erlang:get({Image, '$class'})):getGraphics(Image)),
+            (fun(Target_N66212) -> (erlang:get({Target_N66212, '$class'})):drawImage(Target_N66212, OriginalImage, 0, 0, erlang:get({This, anchor})) end)((erlang:get({Image, '$class'})):getGraphics(Image)),
             throw({'$return', Image});
             false ->
             erlang:error({'Exception', "Not Mutable"})
@@ -66,27 +66,27 @@ createImage(This, OriginalImage) ->
 % throws Exception
 createImageScale(This, OriginalImage, CanvasScale, Resize) when is_number(CanvasScale), is_boolean(Resize) ->
         try
-        erlang:put({local, ?MODULE, 'N66342', newWidth}, trunc((((erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage) * CanvasScale)))),
-        erlang:put({local, ?MODULE, 'N66342', newHeight}, trunc((((erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage) * CanvasScale)))),
+        erlang:put({local, ?MODULE, 'N66348', newWidth}, trunc((((erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage) * CanvasScale)))),
+        erlang:put({local, ?MODULE, 'N66348', newHeight}, trunc((((erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage) * CanvasScale)))),
         case Resize of
             true ->
-            case (erlang:get({local, ?MODULE, 'N66342', newWidth}) < erlang:get({local, ?MODULE, 'N66342', newHeight})) of
+            case (erlang:get({local, ?MODULE, 'N66348', newWidth}) < erlang:get({local, ?MODULE, 'N66348', newHeight})) of
                 true ->
-                erlang:put({local, ?MODULE, 'N66342', newWidth}, erlang:get({local, ?MODULE, 'N66342', newHeight}));
+                erlang:put({local, ?MODULE, 'N66348', newWidth}, erlang:get({local, ?MODULE, 'N66348', newHeight}));
                 false -> ok
             end,
-            case (erlang:get({local, ?MODULE, 'N66342', newHeight}) < erlang:get({local, ?MODULE, 'N66342', newWidth})) of
+            case (erlang:get({local, ?MODULE, 'N66348', newHeight}) < erlang:get({local, ?MODULE, 'N66348', newWidth})) of
                 true ->
-                erlang:put({local, ?MODULE, 'N66342', newHeight}, erlang:get({local, ?MODULE, 'N66342', newWidth}));
+                erlang:put({local, ?MODULE, 'N66348', newHeight}, erlang:get({local, ?MODULE, 'N66348', newWidth}));
                 false -> ok
             end;
             false -> ok
         end,
-        Image = (fun(Target_N66633) -> (erlang:get({Target_N66633, '$class'})):createImageWH(Target_N66633, erlang:get({local, ?MODULE, 'N66342', newWidth}), erlang:get({local, ?MODULE, 'N66342', newHeight})) end)(erlang:get({This, imageCreationUtil})),
+        Image = (fun(Target_N66639) -> (erlang:get({Target_N66639, '$class'})):createImageWH(Target_N66639, erlang:get({local, ?MODULE, 'N66348', newWidth}), erlang:get({local, ?MODULE, 'N66348', newHeight})) end)(erlang:get({This, imageCreationUtil})),
         case (erlang:get({Image, '$class'})):isMutable(Image) of
             true ->
-            HalfWidthDelta = allbinary_java:divide(((erlang:get({local, ?MODULE, 'N66342', newWidth}) - (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage))), 2),
-            HalfHeightDelta = allbinary_java:divide(((erlang:get({local, ?MODULE, 'N66342', newHeight}) - (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage))), 2),
+            HalfWidthDelta = allbinary_java:divide(((erlang:get({local, ?MODULE, 'N66348', newWidth}) - (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage))), 2),
+            HalfHeightDelta = allbinary_java:divide(((erlang:get({local, ?MODULE, 'N66348', newHeight}) - (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage))), 2),
             Graphics = (erlang:get({Image, '$class'})):getGraphics(Image),
             (erlang:get({Graphics, '$class'})):drawImage(Graphics, OriginalImage, HalfWidthDelta, HalfHeightDelta, erlang:get({This, anchor})),
             throw({'$return', Image});

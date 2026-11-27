@@ -39,7 +39,10 @@ new() ->
 
 % throws MoneyException
 getInstance(HashMap) ->
-        'Item':new(HashMap)
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(HashMap, 'HttpServletRequest')), getInstance__LHttpServletRequest_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65771} -> apply(?MODULE, AllBinaryOverload_N65771, [HashMap]);
+        false -> getInstance__LHashMap_2(HashMap)
+    end
 % unreachable Java overload getInstance(HttpServletRequest request) has the same guards as an earlier clause
 .
 

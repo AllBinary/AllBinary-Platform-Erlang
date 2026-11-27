@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer
 % import org.allbinary.animation.caption.CaptionAnimationHelperBase
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.waypoint.Waypoint2LogHelper
 % import org.allbinary.game.layer.waypoint.WaypointLogHelper
 % import org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper

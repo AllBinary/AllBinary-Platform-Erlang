@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.paint
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.graphics.displayable.CanvasStrings
@@ -85,8 +85,8 @@ getPaintableArrayInstance(This) ->
         erlang:get({This, paintableArray}).
 
 paint(This, Graphics) ->
-        (fun(Target_N67381) -> (erlang:get({Target_N67381, '$class'})):process(Target_N67381, Graphics) end)(erlang:get({This, myFontProcessor})),
-        HalfWidth = (fun(Target_N67430) -> (erlang:get({Target_N67430, '$class'})):getLastHalfWidth(Target_N67430) end)(erlang:get({This, displayInfoSingleton})),
+        (fun(Target_N67383) -> (erlang:get({Target_N67383, '$class'})):process(Target_N67383, Graphics) end)(erlang:get({This, myFontProcessor})),
+        HalfWidth = (fun(Target_N67432) -> (erlang:get({Target_N67432, '$class'})):getLastHalfWidth(Target_N67432) end)(erlang:get({This, displayInfoSingleton})),
         (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'ABOUT'}), (HalfWidth - erlang:get({This, aboutBeginWidth})), (2 * erlang:get({This, charHeight})), erlang:get({This, anchor})),
         InfoSize = array:size(erlang:get({This, info})),
         lists:foreach(fun(Index) ->

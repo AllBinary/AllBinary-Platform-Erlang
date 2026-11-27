@@ -5,10 +5,10 @@
 -module('NullCanvas').
 -allbinary_package('javax.microedition.lcdui').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--allbinary_super(['Canvas']).
+-allbinary_super(['MidpCanvas']).
 
 '$handle_undefined_function'(Function, Arguments) ->
-    apply('Canvas', Function, Arguments).
+    apply('MidpCanvas', Function, Arguments).
 
 static_init() ->
     erlang:put({?MODULE, 'NULL_CANVAS'}, 'NullCanvas':new()),
@@ -26,19 +26,19 @@ new() ->
     This.
 
 '$init'(This) ->
-    'Canvas':'$init'(This),
+    'MidpCanvas':'$init'(This),
     init_fields(This),
         ok.
 
 setFullScreenMode(This, Mode) when is_boolean(Mode) ->
         ok;
 setFullScreenMode(This, Argument1) ->
-    'Canvas':setFullScreenMode(This, Argument1).
+    'MidpCanvas':setFullScreenMode(This, Argument1).
 
 sizeChanged(This, W, H) when is_integer(W), is_integer(H) ->
         ok;
 sizeChanged(This, Argument1, Argument2) ->
-    'Canvas':sizeChanged(This, Argument1, Argument2).
+    'MidpCanvas':sizeChanged(This, Argument1, Argument2).
 
 getCommandStack(This) ->
         erlang:error({'RuntimeException'}).
@@ -86,20 +86,20 @@ destroy(This) ->
 setPaused(This, IsPaused) when is_boolean(IsPaused) ->
         erlang:error({'RuntimeException'});
 setPaused(This, Argument1) ->
-    'Canvas':setPaused(This, Argument1).
+    'MidpCanvas':setPaused(This, Argument1).
 
 pointerDragged(This, X, Y) when is_integer(X), is_integer(Y) ->
         ok;
 pointerDragged(This, Argument1, Argument2) ->
-    'Canvas':pointerDragged(This, Argument1, Argument2).
+    'MidpCanvas':pointerDragged(This, Argument1, Argument2).
 
 pointerPressed(This, X, Y) when is_integer(X), is_integer(Y) ->
         ok;
 pointerPressed(This, Argument1, Argument2) ->
-    'Canvas':pointerPressed(This, Argument1, Argument2).
+    'MidpCanvas':pointerPressed(This, Argument1, Argument2).
 
 pointerReleased(This, X, Y) when is_integer(X), is_integer(Y) ->
         ok;
 pointerReleased(This, Argument1, Argument2) ->
-    'Canvas':pointerReleased(This, Argument1, Argument2).
+    'MidpCanvas':pointerReleased(This, Argument1, Argument2).
 

@@ -14,7 +14,7 @@
 % package org.allbinary.graphics.form
 % import org.allbinary.game.configuration.feature.Features
 % import org.allbinary.game.configuration.feature.TouchFeatureFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.form.item.ABCustomItem
 
@@ -39,7 +39,7 @@ new() ->
 % throws Exception
 getInstance(Title, Items, Rectangle, FormType, Border, MoveForSmallScreen, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined), (is_tuple(Items) orelse Items =:= undefined), is_integer(Border), is_boolean(MoveForSmallScreen) ->
         try
-        case (fun(Target_N65754) -> (erlang:get({Target_N65754, '$class'})):isFeature(Target_N65754, erlang:get({'TouchFeatureFactory':getInstance(), 'TOUCH_ENABLED'})) end)('Features':getInstance()) of
+        case (fun(Target_N65755) -> (erlang:get({Target_N65755, '$class'})):isFeature(Target_N65755, erlang:get({'TouchFeatureFactory':getInstance(), 'TOUCH_ENABLED'})) end)('Features':getInstance()) of
             true ->
             ScrollSelectionForm = 'CommandCurrentSelectionForm':new(Title, Items, Border, MoveForSmallScreen, BackgroundBasicColor, ForegroundBasicColor),
             (erlang:get({ScrollSelectionForm, '$class'})):init(ScrollSelectionForm, Rectangle, FormType),

@@ -54,7 +54,7 @@ isValid(This, TagClass, ParentTag) ->
             (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "tags.HelperTag"),
             (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " as parent"),
             (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "and not: "),
-            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({ParentTag, '$class'}))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({ParentTag, '$class'}))),
             erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
             false -> ok
         end

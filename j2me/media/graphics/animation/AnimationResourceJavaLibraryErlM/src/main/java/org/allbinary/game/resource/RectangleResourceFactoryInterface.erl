@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.resource
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 
 -module('RectangleResourceFactoryInterface').
 -allbinary_package('org.allbinary.game.resource').

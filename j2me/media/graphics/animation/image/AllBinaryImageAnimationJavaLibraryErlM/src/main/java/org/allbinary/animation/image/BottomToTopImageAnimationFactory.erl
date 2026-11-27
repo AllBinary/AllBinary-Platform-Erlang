@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehaviorFactory
 % import org.allbinary.logic.math.PrimitiveIntUtil
@@ -42,8 +42,8 @@ new(Image, AnimationBehaviorFactory) ->
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        ScaledImage = (fun(Target_N65910) -> (erlang:get({Target_N65910, '$class'})):createImage(Target_N65910, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
-        'BottomToTopImageAnimation':new(ScaledImage, (fun(Target_N66059) -> (erlang:get({Target_N66059, '$class'})):getOrCreateInstance(Target_N66059) end)(erlang:get({This, animationBehaviorFactory})));
+        ScaledImage = (fun(Target_N65912) -> (erlang:get({Target_N65912, '$class'})):createImage(Target_N65912, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+        'BottomToTopImageAnimation':new(ScaledImage, (fun(Target_N66062) -> (erlang:get({Target_N66062, '$class'})):getOrCreateInstance(Target_N66062) end)(erlang:get({This, animationBehaviorFactory})));
 getInstance(This, Argument1) ->
     'BaseImageAnimationFactory':getInstance(This, Argument1).
 

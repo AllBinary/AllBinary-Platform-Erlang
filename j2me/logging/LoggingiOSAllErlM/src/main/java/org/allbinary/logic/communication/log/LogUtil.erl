@@ -54,9 +54,9 @@ putL(This, Log) ->
 
 putF(This, SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         erlang:put({local, ?MODULE, 'N66176', className}, erlang:get({'CommonStrings':getInstance(), 'EMPTY'})),
-        case (atom_to_list(erlang:get({AnyType, '$class'})) =/= undefined) of
+        case ('Class':getName(erlang:get({AnyType, '$class'})) =/= undefined) of
             true ->
-            erlang:put({local, ?MODULE, 'N66176', className}, allbinary_java:to_string((fun(Target_N66303) -> (erlang:get({Target_N66303, '$class'})):toString(Target_N66303) end)((fun(Target_N66310) -> (erlang:get({Target_N66310, '$class'})):append(Target_N66310, integer_to_list((fun(Target_N66418) -> (erlang:get({Target_N66418, '$class'})):hashCode(Target_N66418, AnyType) end)('TsUtil':getInstance()), 16)) end)((fun(Target_N66317) -> (erlang:get({Target_N66317, '$class'})):append(Target_N66317, erlang:get({'CommonSeps':getInstance(), 'COLON'})) end)((fun(Target_N66324) -> (erlang:get({Target_N66324, '$class'})):append(Target_N66324, atom_to_list(erlang:get({AnyType, '$class'}))) end)('StringMaker':new()))))));
+            erlang:put({local, ?MODULE, 'N66176', className}, allbinary_java:to_string((fun(Target_N66303) -> (erlang:get({Target_N66303, '$class'})):toString(Target_N66303) end)((fun(Target_N66310) -> (erlang:get({Target_N66310, '$class'})):append(Target_N66310, integer_to_list((fun(Target_N66418) -> (erlang:get({Target_N66418, '$class'})):hashCode(Target_N66418, AnyType) end)('TsUtil':getInstance()), 16)) end)((fun(Target_N66317) -> (erlang:get({Target_N66317, '$class'})):append(Target_N66317, erlang:get({'CommonSeps':getInstance(), 'COLON'})) end)((fun(Target_N66324) -> (erlang:get({Target_N66324, '$class'})):append(Target_N66324, 'Class':getName(erlang:get({AnyType, '$class'}))) end)('StringMaker':new()))))));
             false -> ok
         end,
         Message = (fun(Target_N66483) -> (erlang:get({Target_N66483, '$class'})):getS(Target_N66483, erlang:get({local, ?MODULE, 'N66176', className}), FunctionName, SpecialMessage) end)(erlang:get({This, logFormatUtil})),
@@ -72,9 +72,9 @@ putFS(This, SpecialMessage, ClassName, FunctionName) when (is_list(SpecialMessag
 
 put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         erlang:put({local, ?MODULE, 'N67203', className}, erlang:get({'CommonStrings':getInstance(), 'EMPTY'})),
-        case (atom_to_list(erlang:get({AnyType, '$class'})) =/= undefined) of
+        case ('Class':getName(erlang:get({AnyType, '$class'})) =/= undefined) of
             true ->
-            erlang:put({local, ?MODULE, 'N67203', className}, allbinary_java:to_string((fun(Target_N67330) -> (erlang:get({Target_N67330, '$class'})):toString(Target_N67330) end)((fun(Target_N67337) -> (erlang:get({Target_N67337, '$class'})):append(Target_N67337, integer_to_list((fun(Target_N67445) -> (erlang:get({Target_N67445, '$class'})):hashCode(Target_N67445, AnyType) end)('TsUtil':getInstance()), 16)) end)((fun(Target_N67344) -> (erlang:get({Target_N67344, '$class'})):append(Target_N67344, erlang:get({'CommonSeps':getInstance(), 'COLON'})) end)((fun(Target_N67351) -> (erlang:get({Target_N67351, '$class'})):append(Target_N67351, atom_to_list(erlang:get({AnyType, '$class'}))) end)('StringMaker':new()))))));
+            erlang:put({local, ?MODULE, 'N67203', className}, allbinary_java:to_string((fun(Target_N67330) -> (erlang:get({Target_N67330, '$class'})):toString(Target_N67330) end)((fun(Target_N67337) -> (erlang:get({Target_N67337, '$class'})):append(Target_N67337, integer_to_list((fun(Target_N67445) -> (erlang:get({Target_N67445, '$class'})):hashCode(Target_N67445, AnyType) end)('TsUtil':getInstance()), 16)) end)((fun(Target_N67344) -> (erlang:get({Target_N67344, '$class'})):append(Target_N67344, erlang:get({'CommonSeps':getInstance(), 'COLON'})) end)((fun(Target_N67351) -> (erlang:get({Target_N67351, '$class'})):append(Target_N67351, 'Class':getName(erlang:get({AnyType, '$class'}))) end)('StringMaker':new()))))));
             false -> ok
         end,
         Message = (fun(Target_N67510) -> (erlang:get({Target_N67510, '$class'})):get(Target_N67510, erlang:get({local, ?MODULE, 'N67203', className}), FunctionName, SpecialMessage, Exception) end)(erlang:get({This, logFormatUtil})),

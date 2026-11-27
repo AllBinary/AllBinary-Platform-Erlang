@@ -71,6 +71,9 @@ new(HttpServletRequest) ->
     This.
 
 '$init'(This, HttpServletRequest) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(HttpServletRequest, 'PageContext')), '$ctor_N66615'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66443} -> apply(?MODULE, AllBinaryCtor_N66443, [This, HttpServletRequest]);
+        false ->
         'RequestParams':'$init'(This, HttpServletRequest),
         init_fields(This),
         case (fun(Target_N66470) -> (erlang:get({Target_N66470, '$class'})):contains(Target_N66470, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
@@ -78,8 +81,18 @@ new(HttpServletRequest) ->
             (fun(Target_N66529) -> (erlang:get({Target_N66529, '$class'})):putF(Target_N66529, "Constructing from HttpServletRequest", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
             false -> ok
         end
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66615'(This, PageContext) ->
+        'RequestParams':'$init'(This, PageContext),
+        init_fields(This),
+        case (fun(Target_N66642) -> (erlang:get({Target_N66642, '$class'})):contains(Target_N66642, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            true ->
+            (fun(Target_N66701) -> (erlang:get({Target_N66701, '$class'})):putF(Target_N66701, "Constructing from PageContext", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
+            false -> ok
+        end.
 
 
 % throws Exception
@@ -352,7 +365,7 @@ toHashMap(This) ->
         lists:foreach(fun(I) ->
             Key = array:get(I, KeyArray),
             AnyType = (fun(Target_N74896) -> (erlang:get({Target_N74896, '$class'})):get(Target_N74896, Key) end)((erlang:get({This, '$class'})):getMap(This)),
-            ClassName = atom_to_list(erlang:get({AnyType, '$class'})),
+            ClassName = 'Class':getName(erlang:get({AnyType, '$class'})),
             case (fun(Target_N75008) -> (erlang:get({Target_N75008, '$class'})):contains(Target_N75008, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTPREQUEST'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
                 true ->
                 (fun(Target_N75067) -> (erlang:get({Target_N75067, '$class'})):putF(Target_N75067, allbinary_java:string_concat(["Request Param Class: ", ClassName]), This, "toHashMap") end)(erlang:get({This, logUtil}));

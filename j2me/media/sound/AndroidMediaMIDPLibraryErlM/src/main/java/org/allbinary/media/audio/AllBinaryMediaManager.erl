@@ -93,7 +93,7 @@ shutdown(SoundsFactoryInterface) ->
                             erlang:put({local, ?MODULE, 'N66582', androidMediaPlayerWrapper}, erlang:get({local, ?MODULE, 'N66582', player2})),
                             (fun(Target_N67230) -> (erlang:get({Target_N67230, '$class'})):waitForMediaPlayer(Target_N67230, (fun(Target_N67255) -> (erlang:get({Target_N67255, '$class'})):getMediaPlayer(Target_N67255) end)(erlang:get({local, ?MODULE, 'N66582', androidMediaPlayerWrapper}))) end)('MediaPlayerUtil':getInstance());
                             false ->
-                            erlang:error({'Exception', allbinary_java:string_concat(["Unknown Property Player: ", atom_to_list(erlang:get({erlang:get({local, ?MODULE, 'N66582', player}), '$class'}))])})
+                            erlang:error({'Exception', allbinary_java:string_concat(["Unknown Property Player: ", 'Class':getName(erlang:get({erlang:get({local, ?MODULE, 'N66582', player}), '$class'}))])})
                         end;
                         false -> ok
                     end;

@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.geological.resources
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.layer.RTSLayer
 % import org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable
@@ -57,17 +57,17 @@ updateMeasurement(This, Graphics) ->
 updateSelectionInfo(This) ->
         'WaypointInfoHudPaintable':updateSelectionInfo(This),
         RtsLayer = erlang:get({This, rtsLayerP}),
-        List = (fun(Target_N66258) -> (erlang:get({Target_N66258, '$class'})):getOccupyingGeographicMapCellPositionList(Target_N66258) end)(erlang:get({RtsLayer, geographicMapCellPositionAreaBase})),
-        erlang:put({local, ?MODULE, 'N66160', total}, 0),
-        erlang:put({local, ?MODULE, 'N66160', index}, (erlang:get({List, '$class'})):size(List)),
-        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66160', index}, erlang:get({local, ?MODULE, 'N66160', index}) - 1), erlang:get({local, ?MODULE, 'N66160', index}) end >= 0) of true ->
-            GeographicMapCellPosition = (erlang:get({List, '$class'})):get(List, erlang:get({local, ?MODULE, 'N66160', index})),
-            erlang:put({local, ?MODULE, 'N66160', total}, (erlang:get({local, ?MODULE, 'N66160', total}) + (fun(Target_N66414) -> (erlang:get({Target_N66414, '$class'})):getTotal(Target_N66414) end)((erlang:get({GeographicMapCellPosition, '$class'})):getGeologicalResource(GeographicMapCellPosition)))),
+        List = (fun(Target_N66260) -> (erlang:get({Target_N66260, '$class'})):getOccupyingGeographicMapCellPositionList(Target_N66260) end)(erlang:get({RtsLayer, geographicMapCellPositionAreaBase})),
+        erlang:put({local, ?MODULE, 'N66162', total}, 0),
+        erlang:put({local, ?MODULE, 'N66162', index}, (erlang:get({List, '$class'})):size(List)),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66162', index}, erlang:get({local, ?MODULE, 'N66162', index}) - 1), erlang:get({local, ?MODULE, 'N66162', index}) end >= 0) of true ->
+            GeographicMapCellPosition = (erlang:get({List, '$class'})):get(List, erlang:get({local, ?MODULE, 'N66162', index})),
+            erlang:put({local, ?MODULE, 'N66162', total}, (erlang:get({local, ?MODULE, 'N66162', total}) + (fun(Target_N66416) -> (erlang:get({Target_N66416, '$class'})):getTotal(Target_N66416) end)((erlang:get({GeographicMapCellPosition, '$class'})):getGeologicalResource(GeographicMapCellPosition)))),
             Loop();
         false -> ok end end)(),
-        (fun(Target_N66506) -> (erlang:get({Target_N66506, '$class'})):update(Target_N66506, (fun(Target_N66526) -> (erlang:get({Target_N66526, '$class'})):getCharArray(Target_N66526, erlang:get({local, ?MODULE, 'N66160', total})) end)((erlang:get({This, '$class'})):getPrimitiveLongUtil(This)), (fun(Target_N66556) -> (erlang:get({Target_N66556, '$class'})):getCurrentTotalDigits(Target_N66556) end)((erlang:get({This, '$class'})):getPrimitiveLongUtil(This))) end)(erlang:get({This, keyvalueDrawString})).
+        (fun(Target_N66508) -> (erlang:get({Target_N66508, '$class'})):update(Target_N66508, (fun(Target_N66528) -> (erlang:get({Target_N66528, '$class'})):getCharArray(Target_N66528, erlang:get({local, ?MODULE, 'N66162', total})) end)((erlang:get({This, '$class'})):getPrimitiveLongUtil(This)), (fun(Target_N66558) -> (erlang:get({Target_N66558, '$class'})):getCurrentTotalDigits(Target_N66558) end)((erlang:get({This, '$class'})):getPrimitiveLongUtil(This))) end)(erlang:get({This, keyvalueDrawString})).
 
 paint(This, Graphics) ->
         'WaypointInfoHudPaintable':paint(This, Graphics),
-        (fun(Target_N66643) -> (erlang:get({Target_N66643, '$class'})):paint(Target_N66643, Graphics, ((erlang:get({This, y}) + erlang:get({This, fontHeight})))) end)(erlang:get({This, keyvalueDrawString})).
+        (fun(Target_N66645) -> (erlang:get({Target_N66645, '$class'})):paint(Target_N66645, Graphics, ((erlang:get({This, y}) + erlang:get({This, fontHeight})))) end)(erlang:get({This, keyvalueDrawString})).
 

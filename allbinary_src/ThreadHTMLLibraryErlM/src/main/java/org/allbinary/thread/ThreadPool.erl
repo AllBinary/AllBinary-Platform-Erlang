@@ -83,12 +83,7 @@ runATask(This) ->
         end.
 
 init(This) ->
-        case (not erlang:get({This, isAlive})) of
-            true ->
-            erlang:put({This, isAlive}, true),
-            erlang:put({This, taskQueue}, 'BasicArrayListD':new());
-            false -> ok
-        end.
+    allbinary_cooperative_pool:init(This, 'BasicArrayListD').
 
 runTaskWithPriority(This, Task) ->
         case (not erlang:get({This, isAlive})) of
@@ -197,4 +192,12 @@ startTask(This, Task) ->
 
 completedTask(This, Task) ->
         ok.
+notify(This) -> allbinary_cooperative_pool:notify(This).
+
+notifyAll(This) -> allbinary_cooperative_pool:notify(This).
+
+runNext(This) -> allbinary_cooperative_pool:run_next(This, 'BasicArrayListD').
+
+runPending() -> allbinary_cooperative_pool:run_pending().
+
 

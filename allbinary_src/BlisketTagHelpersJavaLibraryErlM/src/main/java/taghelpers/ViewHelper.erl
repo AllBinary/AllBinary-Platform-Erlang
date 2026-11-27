@@ -64,7 +64,7 @@ view(This) ->
             erlang:put({local, ?MODULE, 'N66424', error}, "Failed to View: "),
             case (erlang:get({This, componentInterface}) =/= undefined) of
                 true ->
-                erlang:put({local, ?MODULE, 'N66424', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66424', error}), atom_to_list(erlang:get({erlang:get({This, componentInterface}), '$class'}))]));
+                erlang:put({local, ?MODULE, 'N66424', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66424', error}), 'Class':getName(erlang:get({erlang:get({This, componentInterface}), '$class'}))]));
                 false ->
                 erlang:put({local, ?MODULE, 'N66424', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66424', error}), "Unknown"]))
             end,
@@ -85,7 +85,7 @@ toXmlDoc(This) ->
             erlang:put({local, ?MODULE, 'N66783', error}, "Failed to View: "),
             case (erlang:get({This, componentInterface}) =/= undefined) of
                 true ->
-                erlang:put({local, ?MODULE, 'N66783', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66783', error}), atom_to_list(erlang:get({erlang:get({This, componentInterface}), '$class'}))]));
+                erlang:put({local, ?MODULE, 'N66783', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66783', error}), 'Class':getName(erlang:get({erlang:get({This, componentInterface}), '$class'}))]));
                 false ->
                 erlang:put({local, ?MODULE, 'N66783', error}, allbinary_java:string_concat([erlang:get({local, ?MODULE, 'N66783', error}), "Unknown"]))
             end,

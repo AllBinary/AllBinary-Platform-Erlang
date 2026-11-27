@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.media.image.ImageScaleUtil
 % import org.allbinary.string.CommonStrings
@@ -52,9 +52,9 @@ getInstance() ->
 
 update(This, OriginalImage, OriginalImageArray, XimageToShowArray, Unused, ScaleX, ScaleY, MaxScaleX, MaxScaleY) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined), (is_tuple(XimageToShowArray) orelse XimageToShowArray =:= undefined), is_integer(Unused), is_number(ScaleX), is_number(ScaleY), is_number(MaxScaleX), is_number(MaxScaleY) ->
         try
-            (fun(Target_N65990) -> (erlang:get({Target_N65990, '$class'})):scale2(Target_N65990, OriginalImage, OriginalImageArray, XimageToShowArray, Unused, ScaleX, ScaleY, MaxScaleX, MaxScaleY) end)(erlang:get({This, imageScaleUtil}))
+            (fun(Target_N65991) -> (erlang:get({Target_N65991, '$class'})):scale2(Target_N65991, OriginalImage, OriginalImageArray, XimageToShowArray, Unused, ScaleX, ScaleY, MaxScaleX, MaxScaleY) end)(erlang:get({This, imageScaleUtil}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N66092) -> (erlang:get({Target_N66092, '$class'})):put(Target_N66092, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'UPDATE'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66093) -> (erlang:get({Target_N66093, '$class'})):put(Target_N66093, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'UPDATE'}), E) end)(erlang:get({This, logUtil}))
         end;
 update(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8) ->
     'ScaleBaseProcessor':update(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8).

@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.Anchor
 % import android.graphics.Bitmap
 % import android.graphics.Canvas
@@ -50,16 +50,16 @@ new() ->
 % throws Exception
 createRotatedImage(This, OriginalImage, RotationInDegrees) when is_integer(RotationInDegrees) ->
         try
-        Image = (fun(Target_N65959) -> (erlang:get({Target_N65959, '$class'})):createImageWH(Target_N65959, (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage), (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage)) end)('ImageCreationUtil':getInstance()),
+        Image = (fun(Target_N65960) -> (erlang:get({Target_N65960, '$class'})):createImageWH(Target_N65960, (erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage), (erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage)) end)('ImageCreationUtil':getInstance()),
         case (erlang:get({Image, '$class'})):isMutable(Image) of
             true ->
             Bitmap = (erlang:get({(Image), '$class'})):getBitmap((Image)),
             Width = (erlang:get({Bitmap, '$class'})):getWidth(Bitmap),
             Height = (erlang:get({Bitmap, '$class'})):getHeight(Bitmap),
-            (fun(Target_N66253) -> (erlang:get({Target_N66253, '$class'})):setRotate(Target_N66253, float(RotationInDegrees), float(((Width bsr 1))), float(((Height bsr 1)))) end)(erlang:get({This, matrix})),
+            (fun(Target_N66255) -> (erlang:get({Target_N66255, '$class'})):setRotate(Target_N66255, float(RotationInDegrees), float(((Width bsr 1))), float(((Height bsr 1)))) end)(erlang:get({This, matrix})),
             Canvas = (erlang:get({(Image), '$class'})):getCanvas((Image)),
             (erlang:get({Canvas, '$class'})):concat(Canvas, erlang:get({This, matrix})),
-            (fun(Target_N66461) -> (erlang:get({Target_N66461, '$class'})):drawImage(Target_N66461, OriginalImage, 0, 0, erlang:get({This, anchor})) end)((erlang:get({Image, '$class'})):getGraphics(Image)),
+            (fun(Target_N66463) -> (erlang:get({Target_N66463, '$class'})):drawImage(Target_N66463, OriginalImage, 0, 0, erlang:get({This, anchor})) end)((erlang:get({Image, '$class'})):getGraphics(Image)),
             throw({'$return', Image});
             false ->
             erlang:error({'Exception', "Not Mutable"})

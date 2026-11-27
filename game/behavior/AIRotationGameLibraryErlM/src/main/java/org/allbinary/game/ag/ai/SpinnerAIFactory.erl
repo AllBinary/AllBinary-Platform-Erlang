@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.ai
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.ai.ArtificialIntelligenceInterface
 % import org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface
 % import org.allbinary.game.input.GameInput
@@ -40,6 +40,6 @@ new() ->
 
 
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
-        Direction = array:from_list([erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))]),
+        Direction = array:from_list([erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT'))]),
         'SpinnerAI':new(Direction, OwnerLayerInterface, GameInput).
 

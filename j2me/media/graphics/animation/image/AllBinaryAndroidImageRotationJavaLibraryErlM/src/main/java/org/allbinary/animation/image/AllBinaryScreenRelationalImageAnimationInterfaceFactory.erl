@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.image.GameFeatureImageCacheFactory
 % import org.allbinary.animation.Animation
@@ -48,15 +48,15 @@ new(Image, AnimationBehaviorFactory) ->
         case (erlang:get({This, lastImage}) =/= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
             AndroidImageInterface = erlang:get({This, lastImage}),
-            (fun(Target_N66053) -> (erlang:get({Target_N66053, '$class'})):recycle(Target_N66053) end)((erlang:get({AndroidImageInterface, '$class'})):getBitmap(AndroidImageInterface));
+            (fun(Target_N66055) -> (erlang:get({Target_N66055, '$class'})):recycle(Target_N66055) end)((erlang:get({AndroidImageInterface, '$class'})):getBitmap(AndroidImageInterface));
             false -> ok
         end,
-        Scale = (fun(Target_N66096) -> (erlang:get({Target_N66096, '$class'})):getScaleImage(Target_N66096, Image) end)('ScreenRelationalUtil':getInstance()),
-        erlang:put({This, lastImage}, (fun(Target_N66161) -> (erlang:get({Target_N66161, '$class'})):createImage(Target_N66161, 'GameFeatureImageCacheFactory':getInstance(), (erlang:get({This, '$class'})):getImage(This), Scale, Scale, false) end)('ImageScaleUtil':getInstance())).
+        Scale = (fun(Target_N66098) -> (erlang:get({Target_N66098, '$class'})):getScaleImage(Target_N66098, Image) end)('ScreenRelationalUtil':getInstance()),
+        erlang:put({This, lastImage}, (fun(Target_N66163) -> (erlang:get({Target_N66163, '$class'})):createImage(Target_N66163, 'GameFeatureImageCacheFactory':getInstance(), (erlang:get({This, '$class'})):getImage(This), Scale, Scale, false) end)('ImageScaleUtil':getInstance())).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        'ImageAnimation':new(erlang:get({This, lastImage}), (fun(Target_N66352) -> (erlang:get({Target_N66352, '$class'})):getOrCreateInstance(Target_N66352) end)(erlang:get({This, animationBehaviorFactory})));
+        'ImageAnimation':new(erlang:get({This, lastImage}), (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):getOrCreateInstance(Target_N66355) end)(erlang:get({This, animationBehaviorFactory})));
 getInstance(This, Argument1) ->
     'BaseImageAnimationFactory':getInstance(This, Argument1).
 

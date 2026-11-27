@@ -55,18 +55,10 @@ isColorAllowed(This, Frame, Point, Color) when is_integer(Frame) ->
         erlang:error({'RuntimeException'}).
 
 isCollisionWithAvoidRectangles(This, Rectangle) ->
-        erlang:put({local, ?MODULE, 'N66199', isCollsionWithAvoidRectangles}, false),
-        AvoidVector = (erlang:get({This, '$class'})):getAvoidVector(This),
-        Size = (erlang:get({AvoidVector, '$class'})):size(AvoidVector),
-        lists:foreach(fun(Index) ->
-            AvoidRectangle = (erlang:get({AvoidVector, '$class'})):get(AvoidVector, Index),
-            case 'RectangleCollisionUtil':isCollision(AvoidRectangle, Rectangle) of
-                true ->
-                erlang:put({local, ?MODULE, 'N66199', isCollsionWithAvoidRectangles}, true);
-                false -> ok
-            end
-        end, lists:seq(0, Size - 1)),
-        erlang:get({local, ?MODULE, 'N66199', isCollsionWithAvoidRectangles})
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Rectangle, 'GPoint')), isCollisionWithAvoidRectangles__LGPoint_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66199} -> apply(?MODULE, AllBinaryOverload_N66199, [This, Rectangle]);
+        false -> isCollisionWithAvoidRectangles__LRectangle_2(This, Rectangle)
+    end
 % unreachable Java overload isCollisionWithAvoidRectangles(GPoint point) has the same guards as an earlier clause
 .
 

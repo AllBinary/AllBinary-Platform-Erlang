@@ -15,7 +15,7 @@
 % import javax.microedition.lcdui.Choice
 % import javax.microedition.lcdui.Command
 % import javax.microedition.lcdui.CommandListener
-% import javax.microedition.lcdui.Item
+% import javax.microedition.lcdui.MidpItem
 % import javax.microedition.lcdui.TextField
 % import org.allbinary.MIDPUtil
 % import org.allbinary.game.commands.GameCommandsFactory
@@ -60,11 +60,11 @@ new(CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_
 '$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
         'CommandForm':'$init'(This, CommandListener, Title, BackgrounBasicColor, ForegroundBasicColor),
         init_fields(This),
-        (fun(Target_N66419) -> (erlang:get({Target_N66419, '$class'})):putF(Target_N66419, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N66420) -> (erlang:get({Target_N66420, '$class'})):putF(Target_N66420, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
         (erlang:get({This, '$class'})):addConfiguration(This),
         GameFeatureFormUtil = 'GameFeatureFormUtil':getInstance(),
-        (erlang:get({GameFeatureFormUtil, '$class'})):addChoiceGroup(GameFeatureFormUtil, This, (fun(Target_N66571) -> (erlang:get({Target_N66571, '$class'})):get(Target_N66571) end)('GameFeatureChoiceGroups':getExclusiveInstance()), erlang:get(allbinary_java:static_key('Choice', 'EXCLUSIVE'))),
-        (erlang:get({GameFeatureFormUtil, '$class'})):addChoiceGroup(GameFeatureFormUtil, This, (fun(Target_N66637) -> (erlang:get({Target_N66637, '$class'})):get(Target_N66637) end)('GameFeatureChoiceGroups':getMultipleInstance()), erlang:get(allbinary_java:static_key('Choice', 'MULTIPLE'))),
+        (erlang:get({GameFeatureFormUtil, '$class'})):addChoiceGroup(GameFeatureFormUtil, This, (fun(Target_N66572) -> (erlang:get({Target_N66572, '$class'})):get(Target_N66572) end)('GameFeatureChoiceGroups':getExclusiveInstance()), erlang:get(allbinary_java:static_key('Choice', 'EXCLUSIVE'))),
+        (erlang:get({GameFeatureFormUtil, '$class'})):addChoiceGroup(GameFeatureFormUtil, This, (fun(Target_N66638) -> (erlang:get({Target_N66638, '$class'})):get(Target_N66638) end)('GameFeatureChoiceGroups':getMultipleInstance()), erlang:get(allbinary_java:static_key('Choice', 'MULTIPLE'))),
         (erlang:get({This, '$class'})):initCommands(This, CommandListener),
         (erlang:get({This, '$class'})):setItemStateListener(This, 'GameFeatureItemStateListener':new(This)),
         (erlang:get({This, '$class'})):addTextFieldsIfSimulated(This).
@@ -76,7 +76,7 @@ closeClientInformation(This, AbeClientInformation) ->
 
 addTextFieldsIfSimulated(This) ->
         Key = erlang:get({'OrientationData':getInstance(), 'ORIENTATION_SENSOR_INPUT'}),
-        Hashtable = (fun(Target_N67066) -> (erlang:get({Target_N67066, '$class'})):get(Target_N67066) end)('GameFeatureChoiceGroups':getExclusiveInstance()),
+        Hashtable = (fun(Target_N67067) -> (erlang:get({Target_N67067, '$class'})):get(Target_N67067) end)('GameFeatureChoiceGroups':getExclusiveInstance()),
         case (Hashtable =/= undefined) of
             true ->
             ListCanBeNull = (erlang:get({Hashtable, '$class'})):get(Hashtable, Key),
@@ -96,32 +96,32 @@ addTextFieldsIfSimulated(This) ->
 addTextFields(This) ->
         Hashtable = 'GameConfigurationTextInput':getHashtable(),
         Size = (erlang:get({Hashtable, '$class'})):size(Hashtable),
-        ObjectArray = (fun(Target_N67514) -> (erlang:get({Target_N67514, '$class'})):getKeysAsArray(Target_N67514, Hashtable) end)('HashtableUtil':getInstance()),
-        erlang:put({local, ?MODULE, 'N67373', gameConfigurationTextInput}, undefined),
-        erlang:put({local, ?MODULE, 'N67373', textField}, undefined),
+        ObjectArray = (fun(Target_N67515) -> (erlang:get({Target_N67515, '$class'})):getKeysAsArray(Target_N67515, Hashtable) end)('HashtableUtil':getInstance()),
+        erlang:put({local, ?MODULE, 'N67374', gameConfigurationTextInput}, undefined),
+        erlang:put({local, ?MODULE, 'N67374', textField}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N67373', gameConfigurationTextInput}, (erlang:get({Hashtable, '$class'})):get(Hashtable, array:get(Index, ObjectArray))),
-            erlang:put({local, ?MODULE, 'N67373', textField}, 'TextField':new((fun(Target_N67740) -> (erlang:get({Target_N67740, '$class'})):getLabel(Target_N67740) end)(erlang:get({local, ?MODULE, 'N67373', gameConfigurationTextInput})), (fun(Target_N67756) -> (erlang:get({Target_N67756, '$class'})):getText(Target_N67756) end)(erlang:get({local, ?MODULE, 'N67373', gameConfigurationTextInput})), 30, erlang:get(allbinary_java:static_key('TextField', 'ANY')))),
-            (fun(Target_N67799) -> (erlang:get({Target_N67799, '$class'})):appendItem(Target_N67799, This, erlang:get({local, ?MODULE, 'N67373', textField})) end)(erlang:get({This, meUtil}))
+            erlang:put({local, ?MODULE, 'N67374', gameConfigurationTextInput}, (erlang:get({Hashtable, '$class'})):get(Hashtable, array:get(Index, ObjectArray))),
+            erlang:put({local, ?MODULE, 'N67374', textField}, 'TextField':new((fun(Target_N67741) -> (erlang:get({Target_N67741, '$class'})):getLabel(Target_N67741) end)(erlang:get({local, ?MODULE, 'N67374', gameConfigurationTextInput})), (fun(Target_N67757) -> (erlang:get({Target_N67757, '$class'})):getText(Target_N67757) end)(erlang:get({local, ?MODULE, 'N67374', gameConfigurationTextInput})), 30, erlang:get(allbinary_java:static_key('TextField', 'ANY')))),
+            (fun(Target_N67800) -> (erlang:get({Target_N67800, '$class'})):appendItem(Target_N67800, This, erlang:get({local, ?MODULE, 'N67374', textField})) end)(erlang:get({This, meUtil}))
         end, lists:seq(0, Size - 1)).
 
 addConfiguration(This) ->
         METHOD_NAME = "addConfiguration",
         NAME = "Name: ",
-        List = (fun(Target_N68018) -> (erlang:get({Target_N68018, '$class'})):getOptionsBasicArrayList(Target_N68018) end)('GameConfigurationSingleton':getInstance()),
+        List = (fun(Target_N68019) -> (erlang:get({Target_N68019, '$class'})):getOptionsBasicArrayList(Target_N68019) end)('GameConfigurationSingleton':getInstance()),
         GAUGE_CHANGE = erlang:get({'MyCommandsFactory':getInstance(), 'GAUGE_CHANGE'}),
         StringMaker = 'StringMaker':new(),
         Size = (erlang:get({List, '$class'})):size(List),
-        erlang:put({local, ?MODULE, 'N67916', gameConfiguration}, undefined),
-        erlang:put({local, ?MODULE, 'N67916', gauge}, undefined),
+        erlang:put({local, ?MODULE, 'N67917', gameConfiguration}, undefined),
+        erlang:put({local, ?MODULE, 'N67917', gauge}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N67916', gameConfiguration}, array:get(Index, erlang:get({List, objectArray}))),
+            erlang:put({local, ?MODULE, 'N67917', gameConfiguration}, array:get(Index, erlang:get({List, objectArray}))),
             (erlang:get({StringMaker, '$class'})):delete(StringMaker, 0, (erlang:get({StringMaker, '$class'})):length(StringMaker)),
-            (fun(Target_N68373) -> (erlang:get({Target_N68373, '$class'})):putF(Target_N68373, (fun(Target_N68393) -> (erlang:get({Target_N68393, '$class'})):toString(Target_N68393) end)((fun(Target_N68400) -> (erlang:get({Target_N68400, '$class'})):append(Target_N68400, (fun(Target_N68436) -> (erlang:get({Target_N68436, '$class'})):toString(Target_N68436) end)(erlang:get({local, ?MODULE, 'N67916', gameConfiguration}))) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, NAME))), This, METHOD_NAME) end)(erlang:get({This, logUtil})),
-            erlang:put({local, ?MODULE, 'N67916', gauge}, 'GameConfigurationGauge':new(erlang:get({local, ?MODULE, 'N67916', gameConfiguration}))),
-            (fun(Target_N68512) -> (erlang:get({Target_N68512, '$class'})):setDefaultCommand(Target_N68512, GAUGE_CHANGE) end)(erlang:get({local, ?MODULE, 'N67916', gauge})),
-            (fun(Target_N68543) -> (erlang:get({Target_N68543, '$class'})):setItemCommandListener(Target_N68543, 'GameFeatureItemCommandListener':new(This)) end)(erlang:get({local, ?MODULE, 'N67916', gauge})),
-            (fun(Target_N68584) -> (erlang:get({Target_N68584, '$class'})):appendItem(Target_N68584, This, erlang:get({local, ?MODULE, 'N67916', gauge})) end)(erlang:get({This, meUtil}))
+            (fun(Target_N68374) -> (erlang:get({Target_N68374, '$class'})):putF(Target_N68374, (fun(Target_N68394) -> (erlang:get({Target_N68394, '$class'})):toString(Target_N68394) end)((fun(Target_N68401) -> (erlang:get({Target_N68401, '$class'})):append(Target_N68401, (fun(Target_N68437) -> (erlang:get({Target_N68437, '$class'})):toString(Target_N68437) end)(erlang:get({local, ?MODULE, 'N67917', gameConfiguration}))) end)((erlang:get({StringMaker, '$class'})):append(StringMaker, NAME))), This, METHOD_NAME) end)(erlang:get({This, logUtil})),
+            erlang:put({local, ?MODULE, 'N67917', gauge}, 'GameConfigurationGauge':new(erlang:get({local, ?MODULE, 'N67917', gameConfiguration}))),
+            (fun(Target_N68513) -> (erlang:get({Target_N68513, '$class'})):setDefaultCommand(Target_N68513, GAUGE_CHANGE) end)(erlang:get({local, ?MODULE, 'N67917', gauge})),
+            (fun(Target_N68544) -> (erlang:get({Target_N68544, '$class'})):setItemCommandListener(Target_N68544, 'GameFeatureItemCommandListener':new(This)) end)(erlang:get({local, ?MODULE, 'N67917', gauge})),
+            (fun(Target_N68585) -> (erlang:get({Target_N68585, '$class'})):appendItem(Target_N68585, This, erlang:get({local, ?MODULE, 'N67917', gauge})) end)(erlang:get({This, meUtil}))
         end, lists:seq(0, Size - 1)).
 
 initCommands(This, CmdListener) ->
@@ -134,33 +134,33 @@ initCommands(This, CmdListener) ->
 % throws Exception
 save(This, AbeClientInformation) ->
         Size = (erlang:get({This, '$class'})):size(This),
-        erlang:put({local, ?MODULE, 'N68927', item}, undefined),
+        erlang:put({local, ?MODULE, 'N68928', item}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N68927', item}, (erlang:get({This, '$class'})):get(This, Index)),
-            case allbinary_java:instance_of(erlang:get({local, ?MODULE, 'N68927', item}), 'GameConfigurationGauge') of
+            erlang:put({local, ?MODULE, 'N68928', item}, (erlang:get({This, '$class'})):get(This, Index)),
+            case allbinary_java:instance_of(erlang:get({local, ?MODULE, 'N68928', item}), 'GameConfigurationGauge') of
                 true ->
-                (fun(Target_N69155) -> (erlang:get({Target_N69155, '$class'})):update(Target_N69155, erlang:get({local, ?MODULE, 'N68927', item})) end)('GameConfigurationUtil':getInstance());
+                (fun(Target_N69157) -> (erlang:get({Target_N69157, '$class'})):update(Target_N69157, erlang:get({local, ?MODULE, 'N68928', item})) end)('GameConfigurationUtil':getInstance());
                 false ->
-                case allbinary_java:instance_of(erlang:get({local, ?MODULE, 'N68927', item}), 'TextField') of
+                case allbinary_java:instance_of(erlang:get({local, ?MODULE, 'N68928', item}), 'TextField') of
                 true ->
-                'GameConfigurationTextInput':update(erlang:get({local, ?MODULE, 'N68927', item}));
+                'GameConfigurationTextInput':update(erlang:get({local, ?MODULE, 'N68928', item}));
                 false -> ok
             end
             end
         end, lists:seq(0, Size - 1)),
-        (fun(Target_N69275) -> (erlang:get({Target_N69275, '$class'})):updateCompetitionValue(Target_N69275) end)('GameConfigurationUtil':getInstance()),
-        Hashtable = (fun(Target_N69318) -> (erlang:get({Target_N69318, '$class'})):createHashtable(Target_N69318) end)('StdUtil':getInstance()),
+        (fun(Target_N69277) -> (erlang:get({Target_N69277, '$class'})):updateCompetitionValue(Target_N69277) end)('GameConfigurationUtil':getInstance()),
+        Hashtable = (fun(Target_N69320) -> (erlang:get({Target_N69320, '$class'})):createHashtable(Target_N69320) end)('StdUtil':getInstance()),
         SCALE = erlang:get({'GameConfigurationCentral':getInstance(), 'SCALE'}),
-        (erlang:get({Hashtable, '$class'})):put(Hashtable, (erlang:get({SCALE, '$class'})):getName(SCALE), allbinary_java:to_string((fun(Target_N69488) -> (erlang:get({Target_N69488, '$class'})):intValue(Target_N69488) end)((erlang:get({SCALE, '$class'})):getValue(SCALE)))),
+        (erlang:get({Hashtable, '$class'})):put(Hashtable, (erlang:get({SCALE, '$class'})):getName(SCALE), allbinary_java:to_string((fun(Target_N69490) -> (erlang:get({Target_N69490, '$class'})):intValue(Target_N69490) end)((erlang:get({SCALE, '$class'})):getValue(SCALE)))),
         KeyValuePersistance = 'GameConfigurationPersistanceSingleton':getInstance(),
         (erlang:get({KeyValuePersistance, '$class'})):clear(KeyValuePersistance),
         (erlang:get({KeyValuePersistance, '$class'})):loadAll(KeyValuePersistance, AbeClientInformation),
         List = (erlang:get({KeyValuePersistance, '$class'})):getIds(KeyValuePersistance),
         (erlang:get({KeyValuePersistance, '$class'})):save(KeyValuePersistance, AbeClientInformation, Hashtable),
         Size2 = (erlang:get({List, '$class'})):size(List),
-        erlang:put({local, ?MODULE, 'N68927', integer}, undefined),
+        erlang:put({local, ?MODULE, 'N68928', integer}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N68927', integer}, array:get(Index, erlang:get({List, objectArray}))),
-            (erlang:get({KeyValuePersistance, '$class'})):delete(KeyValuePersistance, AbeClientInformation, (fun(Target_N69873) -> (erlang:get({Target_N69873, '$class'})):intValue(Target_N69873) end)(erlang:get({local, ?MODULE, 'N68927', integer})))
+            erlang:put({local, ?MODULE, 'N68928', integer}, array:get(Index, erlang:get({List, objectArray}))),
+            (erlang:get({KeyValuePersistance, '$class'})):delete(KeyValuePersistance, AbeClientInformation, (fun(Target_N69875) -> (erlang:get({Target_N69875, '$class'})):intValue(Target_N69875) end)(erlang:get({local, ?MODULE, 'N68928', integer})))
         end, lists:seq(0, Size2 - 1)).
 

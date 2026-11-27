@@ -21,7 +21,7 @@
 % import org.allbinary.game.layer.AllBinaryTiledLayer
 % import org.allbinary.graphics.GPoint
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.color.BasicColorFactory
 % import org.allbinary.graphics.color.ColorCompositeInterface
@@ -64,20 +64,20 @@ new(GeographicMapInterface, ViewPosition) ->
     This.
 
 '$init'(This, GeographicMapInterface, ViewPosition) ->
-        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new((fun(Target_N66610) -> (erlang:get({Target_N66610, '$class'})):createXY(Target_N66610, 0, (erlang:get({ViewPosition, '$class'})):getY(ViewPosition)) end)('PointFactory':getInstance()), (fun(Target_N66657) -> (erlang:get({Target_N66657, '$class'})):getWidth(Target_N66657) end)((erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)), (fun(Target_N66681) -> (erlang:get({Target_N66681, '$class'})):getHeight(Target_N66681) end)((erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface))), ViewPosition),
+        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'GameRectangle':new((fun(Target_N66612) -> (erlang:get({Target_N66612, '$class'})):createXY(Target_N66612, 0, (erlang:get({ViewPosition, '$class'})):getY(ViewPosition)) end)('PointFactory':getInstance()), (fun(Target_N66659) -> (erlang:get({Target_N66659, '$class'})):getWidth(Target_N66659) end)((erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)), (fun(Target_N66683) -> (erlang:get({Target_N66683, '$class'})):getHeight(Target_N66683) end)((erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface))), ViewPosition),
         init_fields(This),
         erlang:put({This, allBinaryTiledLayer}, (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)),
         erlang:put({This, geographicMapCellPositionFactory}, (erlang:get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface)),
-        erlang:put({This, animationInterface}, 'CircleFilledAnimation':new((fun(Target_N66824) -> (erlang:get({Target_N66824, '$class'})):getCellWidth(Target_N66824) end)(erlang:get({This, allBinaryTiledLayer})), (fun(Target_N66843) -> (erlang:get({Target_N66843, '$class'})):getCellHeight(Target_N66843) end)(erlang:get({This, allBinaryTiledLayer})), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}))),
+        erlang:put({This, animationInterface}, 'CircleFilledAnimation':new((fun(Target_N66826) -> (erlang:get({Target_N66826, '$class'})):getCellWidth(Target_N66826) end)(erlang:get({This, allBinaryTiledLayer})), (fun(Target_N66845) -> (erlang:get({Target_N66845, '$class'})):getCellHeight(Target_N66845) end)(erlang:get({This, allBinaryTiledLayer})), erlang:get({'BasicColorFactory':getInstance(), 'WHITE'}))),
         erlang:put({This, list}, 'BasicArrayListD':new()),
         erlang:put({This, basicColorList}, 'BasicArrayListD':new()),
         erlang:put({This, positionList}, 'BasicArrayListD':new()),
-        (fun(Target_N66993) -> (erlang:get({Target_N66993, '$class'})):addListener(Target_N66993, This) end)('GeographicMapCellPositionEventHandler':getInstance()),
+        (fun(Target_N66995) -> (erlang:get({Target_N66995, '$class'})):addListener(Target_N66995, This) end)('GeographicMapCellPositionEventHandler':getInstance()),
         (erlang:get({This, '$class'})):init(This).
 
 % throws Exception
 init(This) ->
-        (fun(Target_N67120) -> (erlang:get({Target_N67120, '$class'})):setPosition(Target_N67120, erlang:get({This, x}), erlang:get({This, y}), erlang:get({This, z})) end)(erlang:get({This, allBinaryTiledLayer})).
+        (fun(Target_N67122) -> (erlang:get({Target_N67122, '$class'})):setPosition(Target_N67122, erlang:get({This, x}), erlang:get({This, y}), erlang:get({This, z})) end)(erlang:get({This, allBinaryTiledLayer})).
 
 onEvent(This, EventObject) ->
         'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
@@ -85,60 +85,60 @@ onEvent(This, EventObject) ->
 % throws Exception
 onRemoveGeographicMapCellPositionEvent(This, GeographicMapCellPositionEvent) ->
         ColorCompositeInterface = (erlang:get({GeographicMapCellPositionEvent, '$class'})):getSource(GeographicMapCellPositionEvent),
-        Index = (fun(Target_N67405) -> (erlang:get({Target_N67405, '$class'})):indexOf(Target_N67405, ColorCompositeInterface) end)(erlang:get({This, list})),
+        Index = (fun(Target_N67407) -> (erlang:get({Target_N67407, '$class'})):indexOf(Target_N67407, ColorCompositeInterface) end)(erlang:get({This, list})),
         case (Index >= 0) of
             true ->
-            (fun(Target_N67475) -> (erlang:get({Target_N67475, '$class'})):removeAt(Target_N67475, Index) end)(erlang:get({This, list})),
-            (fun(Target_N67509) -> (erlang:get({Target_N67509, '$class'})):removeAt(Target_N67509, Index) end)(erlang:get({This, basicColorList})),
-            (fun(Target_N67543) -> (erlang:get({Target_N67543, '$class'})):removeAt(Target_N67543, Index) end)(erlang:get({This, positionList}));
+            (fun(Target_N67477) -> (erlang:get({Target_N67477, '$class'})):removeAt(Target_N67477, Index) end)(erlang:get({This, list})),
+            (fun(Target_N67511) -> (erlang:get({Target_N67511, '$class'})):removeAt(Target_N67511, Index) end)(erlang:get({This, basicColorList})),
+            (fun(Target_N67545) -> (erlang:get({Target_N67545, '$class'})):removeAt(Target_N67545, Index) end)(erlang:get({This, positionList}));
             false -> ok
         end.
 
 % throws Exception
 onGeographicMapCellPositionEvent(This, GeographicMapCellPositionEvent) ->
         ColorCompositeInterface = (erlang:get({GeographicMapCellPositionEvent, '$class'})):getSource(GeographicMapCellPositionEvent),
-        erlang:put({local, ?MODULE, 'N67647', layerIndex}, (-1)),
-        Size = (fun(Target_N67764) -> (erlang:get({Target_N67764, '$class'})):size(Target_N67764) end)(erlang:get({This, list})),
-        erlang:put({local, ?MODULE, 'N67647', nextColorCompositeInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N67649', layerIndex}, (-1)),
+        Size = (fun(Target_N67766) -> (erlang:get({Target_N67766, '$class'})):size(Target_N67766) end)(erlang:get({This, list})),
+        erlang:put({local, ?MODULE, 'N67649', nextColorCompositeInterface}, undefined),
         try lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N67647', nextColorCompositeInterface}, (fun(Target_N67848) -> (erlang:get({Target_N67848, '$class'})):get(Target_N67848, Index) end)(erlang:get({This, list}))),
-            case (erlang:get({local, ?MODULE, 'N67647', nextColorCompositeInterface}) =:= ColorCompositeInterface) of
+            erlang:put({local, ?MODULE, 'N67649', nextColorCompositeInterface}, (fun(Target_N67850) -> (erlang:get({Target_N67850, '$class'})):get(Target_N67850, Index) end)(erlang:get({This, list}))),
+            case (erlang:get({local, ?MODULE, 'N67649', nextColorCompositeInterface}) =:= ColorCompositeInterface) of
                 true ->
-                erlang:put({local, ?MODULE, 'N67647', layerIndex}, Index),
+                erlang:put({local, ?MODULE, 'N67649', layerIndex}, Index),
                 throw('$break');
                 false -> ok
             end
         end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
-        GeographicMapCellPosition = (fun(Target_N68033) -> (erlang:get({Target_N68033, '$class'})):getInstance(Target_N68033, (erlang:get({GeographicMapCellPositionEvent, '$class'})):getGeographicMapCellPosition(GeographicMapCellPositionEvent)) end)(erlang:get({This, geographicMapCellPositionFactory})),
+        GeographicMapCellPosition = (fun(Target_N68035) -> (erlang:get({Target_N68035, '$class'})):getInstance(Target_N68035, (erlang:get({GeographicMapCellPositionEvent, '$class'})):getGeographicMapCellPosition(GeographicMapCellPositionEvent)) end)(erlang:get({This, geographicMapCellPositionFactory})),
         Point = (erlang:get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
-        case (erlang:get({local, ?MODULE, 'N67647', layerIndex}) =:= (-1)) of
+        case (erlang:get({local, ?MODULE, 'N67649', layerIndex}) =:= (-1)) of
             true ->
-            (fun(Target_N68216) -> (erlang:get({Target_N68216, '$class'})):add(Target_N68216, ColorCompositeInterface) end)(erlang:get({This, list})),
+            (fun(Target_N68218) -> (erlang:get({Target_N68218, '$class'})):add(Target_N68218, ColorCompositeInterface) end)(erlang:get({This, list})),
             BasicColor = (erlang:get({ColorCompositeInterface, '$class'})):getBasicColorP(ColorCompositeInterface),
-            (fun(Target_N68293) -> (erlang:get({Target_N68293, '$class'})):add(Target_N68293, BasicColor) end)(erlang:get({This, basicColorList})),
-            (fun(Target_N68327) -> (erlang:get({Target_N68327, '$class'})):add(Target_N68327, Point) end)(erlang:get({This, positionList})),
-            erlang:put({local, ?MODULE, 'N67647', layerIndex}, ((fun(Target_N68377) -> (erlang:get({Target_N68377, '$class'})):size(Target_N68377) end)(erlang:get({This, basicColorList})) - 1));
+            (fun(Target_N68295) -> (erlang:get({Target_N68295, '$class'})):add(Target_N68295, BasicColor) end)(erlang:get({This, basicColorList})),
+            (fun(Target_N68329) -> (erlang:get({Target_N68329, '$class'})):add(Target_N68329, Point) end)(erlang:get({This, positionList})),
+            erlang:put({local, ?MODULE, 'N67649', layerIndex}, ((fun(Target_N68379) -> (erlang:get({Target_N68379, '$class'})):size(Target_N68379) end)(erlang:get({This, basicColorList})) - 1));
             false ->
-            (fun(Target_N68163) -> (erlang:get({Target_N68163, '$class'})):set(Target_N68163, erlang:get({local, ?MODULE, 'N67647', layerIndex}), Point) end)(erlang:get({This, positionList}))
+            (fun(Target_N68165) -> (erlang:get({Target_N68165, '$class'})):set(Target_N68165, erlang:get({local, ?MODULE, 'N67649', layerIndex}), Point) end)(erlang:get({This, positionList}))
         end.
 
 paintDots(This, Graphics) ->
         LocalPositionList = erlang:get({This, positionList}),
         LocalBasicColorList = erlang:get({This, basicColorList}),
         Length = (erlang:get({LocalPositionList, '$class'})):size(LocalPositionList),
-        erlang:put({local, ?MODULE, 'N68476', point}, undefined),
-        erlang:put({local, ?MODULE, 'N68476', basicColor}, undefined),
-        erlang:put({local, ?MODULE, 'N68476', index}, Length),
-        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N68476', index}, erlang:get({local, ?MODULE, 'N68476', index}) - 1), erlang:get({local, ?MODULE, 'N68476', index}) end >= 0) of true ->
-            erlang:put({local, ?MODULE, 'N68476', point}, (erlang:get({LocalPositionList, '$class'})):get(LocalPositionList, erlang:get({local, ?MODULE, 'N68476', index}))),
-            erlang:put({local, ?MODULE, 'N68476', basicColor}, (erlang:get({LocalBasicColorList, '$class'})):get(LocalBasicColorList, erlang:get({local, ?MODULE, 'N68476', index}))),
-            (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N68818) -> (erlang:get({Target_N68818, '$class'})):intValue(Target_N68818) end)(erlang:get({local, ?MODULE, 'N68476', basicColor}))),
-            (fun(Target_N68840) -> (erlang:get({Target_N68840, '$class'})):setBasicColorP(Target_N68840, erlang:get({local, ?MODULE, 'N68476', basicColor})) end)(erlang:get({This, animationInterface})),
-            (fun(Target_N68878) -> (erlang:get({Target_N68878, '$class'})):paintXY(Target_N68878, Graphics, ((fun(Target_N68910) -> (erlang:get({Target_N68910, '$class'})):getX(Target_N68910) end)(erlang:get({local, ?MODULE, 'N68476', point})) + erlang:get({This, x})), ((fun(Target_N68946) -> (erlang:get({Target_N68946, '$class'})):getY(Target_N68946) end)(erlang:get({local, ?MODULE, 'N68476', point})) + erlang:get({This, y}))) end)(erlang:get({This, animationInterface})),
+        erlang:put({local, ?MODULE, 'N68478', point}, undefined),
+        erlang:put({local, ?MODULE, 'N68478', basicColor}, undefined),
+        erlang:put({local, ?MODULE, 'N68478', index}, Length),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N68478', index}, erlang:get({local, ?MODULE, 'N68478', index}) - 1), erlang:get({local, ?MODULE, 'N68478', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N68478', point}, (erlang:get({LocalPositionList, '$class'})):get(LocalPositionList, erlang:get({local, ?MODULE, 'N68478', index}))),
+            erlang:put({local, ?MODULE, 'N68478', basicColor}, (erlang:get({LocalBasicColorList, '$class'})):get(LocalBasicColorList, erlang:get({local, ?MODULE, 'N68478', index}))),
+            (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N68820) -> (erlang:get({Target_N68820, '$class'})):intValue(Target_N68820) end)(erlang:get({local, ?MODULE, 'N68478', basicColor}))),
+            (fun(Target_N68842) -> (erlang:get({Target_N68842, '$class'})):setBasicColorP(Target_N68842, erlang:get({local, ?MODULE, 'N68478', basicColor})) end)(erlang:get({This, animationInterface})),
+            (fun(Target_N68880) -> (erlang:get({Target_N68880, '$class'})):paintXY(Target_N68880, Graphics, ((fun(Target_N68912) -> (erlang:get({Target_N68912, '$class'})):getX(Target_N68912) end)(erlang:get({local, ?MODULE, 'N68478', point})) + erlang:get({This, x})), ((fun(Target_N68948) -> (erlang:get({Target_N68948, '$class'})):getY(Target_N68948) end)(erlang:get({local, ?MODULE, 'N68478', point})) + erlang:get({This, y}))) end)(erlang:get({This, animationInterface})),
             Loop();
         false -> ok end end)().
 
 paint(This, Graphics) ->
-        (fun(Target_N69088) -> (erlang:get({Target_N69088, '$class'})):paint(Target_N69088, Graphics) end)(erlang:get({This, allBinaryTiledLayer})),
+        (fun(Target_N69090) -> (erlang:get({Target_N69090, '$class'})):paint(Target_N69090, Graphics) end)(erlang:get({This, allBinaryTiledLayer})),
         (erlang:get({This, '$class'})):paintDots(This, Graphics).
 

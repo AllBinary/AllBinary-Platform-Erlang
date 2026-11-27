@@ -17,7 +17,7 @@
 % import org.allbinary.animation.NullIndexedAnimationFactory
 % import org.allbinary.game.combat.damage.ExplosionResources
 % import org.allbinary.game.multiplayer.layer.RemoteInfo
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.physics.movement.Movement
 % import org.allbinary.view.ViewPositionBase
 
@@ -35,7 +35,7 @@ init_fields(This) ->
 
 % throws Exception
 createDestroyed() ->
-        (fun(Target_N65835) -> (erlang:get({Target_N65835, '$class'})):getInstanceAnimation(Target_N65835, (fun(Target_N65895) -> (erlang:get({Target_N65895, '$class'})):getInstance(Target_N65895, 0) end)('NullIndexedAnimationFactory':getFactoryInstance())) end)((fun(Target_N65842) -> (erlang:get({Target_N65842, '$class'})):getProcedural(Target_N65842, erlang:get({'ExplosionResources':getInstance(), 'THIRD_EXPLOSION_RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())).
+        (fun(Target_N65836) -> (erlang:get({Target_N65836, '$class'})):getInstanceAnimation(Target_N65836, (fun(Target_N65896) -> (erlang:get({Target_N65896, '$class'})):getInstance(Target_N65896, 0) end)('NullIndexedAnimationFactory':getFactoryInstance())) end)((fun(Target_N65843) -> (erlang:get({Target_N65843, '$class'})):getProcedural(Target_N65843, erlang:get({'ExplosionResources':getInstance(), 'THIRD_EXPLOSION_RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())).
 
 new(Name, RemoteInfo, MultiPlayerType, Movement, AnimationInterface, DestroyedAnimationInterface, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined), is_integer(MultiPlayerType) ->
     allbinary_java:class_init(?MODULE),

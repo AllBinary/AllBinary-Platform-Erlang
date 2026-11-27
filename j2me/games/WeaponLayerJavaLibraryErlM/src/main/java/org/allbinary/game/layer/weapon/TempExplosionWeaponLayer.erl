@@ -3,7 +3,7 @@
 % import org.allbinary.animation.Animation
 % import org.allbinary.game.combat.weapon.WeaponProperties
 % import org.allbinary.game.multiplayer.layer.RemoteInfo
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.layer.AllBinaryLayerManager
 % import org.allbinary.physics.movement.Movement
 % import org.allbinary.time.GameTickTimeDelayHelperFactory
@@ -38,9 +38,9 @@ new(Name, Movement, AnimationInterface, Rectangle, ViewPosition, TimeDelay) when
 
 % throws Exception
 processTick(This, AllBinaryLayerManager) ->
-        case (fun(Target_N66301) -> (erlang:get({Target_N66301, '$class'})):isTime(Target_N66301, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, timeDelayHelper})) of
+        case (fun(Target_N66303) -> (erlang:get({Target_N66303, '$class'})):isTime(Target_N66303, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, timeDelayHelper})) of
             true ->
-            (fun(Target_N66355) -> (erlang:get({Target_N66355, '$class'})):collide(Target_N66355, This, This) end)((erlang:get({This, '$class'})):getCollidableInferface(This)),
+            (fun(Target_N66357) -> (erlang:get({Target_N66357, '$class'})):collide(Target_N66357, This, This) end)((erlang:get({This, '$class'})):getCollidableInferface(This)),
             erlang:put({This, totalDamage}, ((erlang:get({This, '$class'})):getInitDamage(This) + 1));
             false -> ok
         end,

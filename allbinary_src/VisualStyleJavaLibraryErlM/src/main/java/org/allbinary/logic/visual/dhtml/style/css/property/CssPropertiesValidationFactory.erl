@@ -41,17 +41,10 @@ new() ->
 
 % throws Exception
 getInstance(NodeList) ->
-        PropertiesVector = 'BasicArrayListD':new(),
-        lists:foreach(fun(Index) ->
-            Node = (erlang:get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N65917) -> (erlang:get({Target_N65917, '$class'})):compareTo(Target_N65917, erlang:get({'CssPropertyData':getInstance(), 'NAME'})) end)((erlang:get({Node, '$class'})):getNodeName(Node)) =:= 0) of
-                true ->
-                CssPropertyValidationInterface = 'CssPropertyValidationFactory':getInstance(Node),
-                (erlang:get({PropertiesVector, '$class'})):add(PropertiesVector, CssPropertyValidationInterface);
-                false -> ok
-            end
-        end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1)),
-        PropertiesVector
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(NodeList, 'HashMap')), getInstance__LHashMap_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65801} -> apply(?MODULE, AllBinaryOverload_N65801, [NodeList]);
+        false -> getInstance__LNodeList_2(NodeList)
+    end
 % unreachable Java overload getInstance(HashMap hashMap) has the same guards as an earlier clause
 .
 

@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.image
 % import java.io.InputStream
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.MIDPUtil
 
 -module('ImageFactory').
@@ -43,18 +43,18 @@ getInstance() ->
 
 % throws Exception
 createImageUrl(This, Url) when (is_list(Url) orelse Url =:= undefined) ->
-        'Image':createImage(Url).
+        'MidpImage':createImage(Url).
 
 % throws Exception
 createImage(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:= undefined), is_integer(Width), is_integer(Height) ->
-        (fun(Target_N65865) -> (erlang:get({Target_N65865, '$class'})):createImageWH(Target_N65865, Width, Height) end)('MIDPUtil':getInstance()).
+        (fun(Target_N65868) -> (erlang:get({Target_N65868, '$class'})):createImageWH(Target_N65868, Width, Height) end)('MIDPUtil':getInstance()).
 
 % throws Exception
 createImageFromInputStream(This, Key, InputStream) ->
-        Image = (fun(Target_N66035) -> (erlang:get({Target_N66035, '$class'})):createImageFromInputStream(Target_N66035, InputStream) end)('MIDPUtil':getInstance()),
+        Image = (fun(Target_N66039) -> (erlang:get({Target_N66039, '$class'})):createImageFromInputStream(Target_N66039, InputStream) end)('MIDPUtil':getInstance()),
         Image.
 
 % throws Exception
 createImageFromInputStream(This, InputStream) ->
-        (fun(Target_N66197) -> (erlang:get({Target_N66197, '$class'})):createImageFromInputStream(Target_N66197, InputStream) end)('MIDPUtil':getInstance()).
+        (fun(Target_N66203) -> (erlang:get({Target_N66203, '$class'})):createImageFromInputStream(Target_N66203, InputStream) end)('MIDPUtil':getInstance()).
 

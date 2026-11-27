@@ -38,10 +38,18 @@ new(TimeLastModified) ->
     This.
 
 '$init'(This, TimeLastModified) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(TimeLastModified, 'Node')), '$ctor_N65882'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N65814} -> apply(?MODULE, AllBinaryCtor_N65814, [This, TimeLastModified]);
+        false ->
     init_fields(This),
         (erlang:get({This, '$class'})):setTimeLastModified(This, TimeLastModified)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N65882'(This, Node) ->
+    init_fields(This),
+        (erlang:get({This, '$class'})):setTimeLastModified(This, 'TimeLastModified':new('DomNodeHelper':getTextNodeValue(Node))).
 
 
 % throws Exception

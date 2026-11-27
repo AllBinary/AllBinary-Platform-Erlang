@@ -79,6 +79,9 @@ new(BasketInterface, OrderHistory) ->
     This.
 
 '$init'(This, BasketInterface, OrderHistory) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(OrderHistory, 'HashMap')), '$ctor_N67535'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66728} -> apply(?MODULE, AllBinaryCtor_N66728, [This, BasketInterface, OrderHistory]);
+        false ->
         'Order':'$init'(This, (erlang:get({OrderHistory, '$class'})):getStoreName(OrderHistory), BasketInterface, (erlang:get({OrderHistory, '$class'})):getId(OrderHistory), (erlang:get({OrderHistory, '$class'})):getShippingMethod(OrderHistory), (erlang:get({OrderHistory, '$class'})):getSpecial(OrderHistory), (erlang:get({OrderHistory, '$class'})):getPaymentMethod(OrderHistory)),
         init_fields(This),
         erlang:put({This, userName}, (erlang:get({OrderHistory, '$class'})):getUserName(OrderHistory)),
@@ -98,8 +101,30 @@ new(BasketInterface, OrderHistory) ->
         'Order':setUserCancelComments(This, (erlang:get({OrderHistory, '$class'})):getUserCancelComments(OrderHistory)),
         'Order':setStoreComments(This, (erlang:get({OrderHistory, '$class'})):getStoreComments(OrderHistory)),
         'Order':setStoreCancelComments(This, (erlang:get({OrderHistory, '$class'})):getStoreCancelComments(OrderHistory))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N67535'(This, BasketInterface, OrderHistoryHashMap) ->
+        'Order':'$init'(This, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'})), BasketInterface, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderData', 'ID'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('ShippingMethodData', 'NAME'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get({'EntryData':getInstance(), 'SPECIAL'})), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('PaymentData', 'METHOD')))),
+        init_fields(This),
+        erlang:put({This, shippingAddress}, 'StreetAddress':new((erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'NAME'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'STREET'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'CITY'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'STATE'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'CODE'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('ShippingAddressData', 'COUNTRY'))))),
+        erlang:put({This, billingAddress}, 'StreetAddress':new((erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('BillingAddressData', 'NAME'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('BillingAddressData', 'STREET'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('BillingAddressData', 'CITY'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('BillingAddressData', 'STATE'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('BillingAddressData', 'CODE'))), (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('BillingAddressData', 'COUNTRY'))))),
+        erlang:put({This, payment}, 'Payment':new(OrderHistoryHashMap)),
+        erlang:put({This, userName}, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('UserData', 'USERNAME')))),
+        erlang:put({This, orderDate}, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'ORDERDATE')))),
+        erlang:put({This, shipDate}, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SHIPPEDDATE')))),
+        erlang:put({This, transDate}, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'TRANSDATE')))),
+        erlang:put({This, cancelDate}, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'CANCELDATE')))),
+        erlang:put({This, status}, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'STATUS')))),
+        erlang:put({This, subTotal}, 'Money':new((erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SUBTOTAL'))))),
+        erlang:put({This, total}, 'Money':new((erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'TOTAL'))))),
+        erlang:put({This, shippingCost}, 'Money':new((erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'SHIPPINGCOST'))))),
+        erlang:put({This, taxes}, 'Money':new((erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderHistoryData', 'TAX'))))),
+        'Order':setUserComments(This, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderData', 'CUSTOMERCOMMENT')))),
+        'Order':setUserCancelComments(This, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderData', 'CUSTOMERCANCELCOMMENT')))),
+        'Order':setStoreComments(This, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderData', 'STORECOMMENT')))),
+        'Order':setStoreCancelComments(This, (erlang:get({OrderHistoryHashMap, '$class'})):get(OrderHistoryHashMap, erlang:get(allbinary_java:static_key('OrderData', 'STORECANCELCOMMENT')))).
 
 
 setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->

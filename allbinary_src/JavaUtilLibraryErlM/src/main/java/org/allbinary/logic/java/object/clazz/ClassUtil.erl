@@ -37,14 +37,10 @@ new() ->
         ok.
 
 viewAll(AnyType, LineBreak) when (is_list(LineBreak) orelse LineBreak =:= undefined) ->
-        try
-        case (AnyType =/= undefined) of
-            true ->
-            throw({'$return', 'ClassUtil':viewAll(erlang:get({AnyType, '$class'}), LineBreak)});
-            false ->
-            throw({'$return', "Object Null"})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(AnyType, 'Class')), viewAll__LClass_2LString_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65746} -> apply(?MODULE, AllBinaryOverload_N65746, [AnyType, LineBreak]);
+        false -> viewAll__LAny_2LString_2(AnyType, LineBreak)
+    end
 % unreachable Java overload viewAll(Class myClass, String lineBreak) has the same guards as an earlier clause
 .
 

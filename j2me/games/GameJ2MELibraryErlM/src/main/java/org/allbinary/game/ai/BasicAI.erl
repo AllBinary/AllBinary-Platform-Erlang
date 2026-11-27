@@ -92,7 +92,7 @@ getGameInput(This) ->
         erlang:get({This, gameInput}).
 
 getName(This) ->
-        atom_to_list(erlang:get({This, '$class'})).
+        'Class':getName(erlang:get({This, '$class'})).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),

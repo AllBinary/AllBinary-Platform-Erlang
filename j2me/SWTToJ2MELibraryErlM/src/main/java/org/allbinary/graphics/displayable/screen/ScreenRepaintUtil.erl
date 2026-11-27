@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.displayable.screen
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import javax.microedition.lcdui.Displayable
 
 -module('ScreenRepaintUtil').

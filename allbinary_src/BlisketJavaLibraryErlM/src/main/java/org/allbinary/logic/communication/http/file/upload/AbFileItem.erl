@@ -96,7 +96,10 @@ getString(This) ->
 
 % throws Exception
 write(This, File) ->
-        erlang:error({'Exception', erlang:get({erlang:get({This, commonStrings}), 'NOT_IMPLEMENTED'})})
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(File, 'AbFile')), write__LAbFile_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N67096} -> apply(?MODULE, AllBinaryOverload_N67096, [This, File]);
+        false -> write__LFile_2(This, File)
+    end
 % unreachable Java overload write(AbFile file) has the same guards as an earlier clause
 .
 

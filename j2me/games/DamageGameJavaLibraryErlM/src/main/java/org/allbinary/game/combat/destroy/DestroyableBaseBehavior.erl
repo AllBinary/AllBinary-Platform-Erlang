@@ -42,7 +42,7 @@ getInstance() ->
         erlang:get(allbinary_java:static_key('DestroyableBaseBehavior', instance)).
 
 getName(This) ->
-        atom_to_list(erlang:get({This, '$class'})).
+        'Class':getName(erlang:get({This, '$class'})).
 
 % throws Exception
 isDestroyed(This) ->

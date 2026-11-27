@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.layer.hud.basic
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.graphics.hud.BasicHud
 % import org.allbinary.game.graphics.hud.BasicHudFactory
@@ -86,8 +86,8 @@ set(This, Value) when is_integer(Value) ->
             erlang:put({This, value}, 0);
             false -> ok
         end,
-        erlang:put({This, valueString}, (fun(Target_N67104) -> (erlang:get({Target_N67104, '$class'})):getCharArray(Target_N67104, erlang:get({This, value})) end)(erlang:get({This, primitiveLongUtil}))),
-        erlang:put({This, valueTotalDigits}, (fun(Target_N67157) -> (erlang:get({Target_N67157, '$class'})):getCurrentTotalDigits(Target_N67157) end)(erlang:get({This, primitiveLongUtil})));
+        erlang:put({This, valueString}, (fun(Target_N67106) -> (erlang:get({Target_N67106, '$class'})):getCharArray(Target_N67106, erlang:get({This, value})) end)(erlang:get({This, primitiveLongUtil}))),
+        erlang:put({This, valueTotalDigits}, (fun(Target_N67159) -> (erlang:get({Target_N67159, '$class'})):getCurrentTotalDigits(Target_N67159) end)(erlang:get({This, primitiveLongUtil})));
 set(This, Argument1) ->
     'BasicHud':set(This, Argument1).
 
@@ -100,12 +100,12 @@ paint(This, Graphics) ->
         'BasicHud':paintDX(This, Graphics, erlang:get({This, 'PREPEND_STRING'}), 0, array:size(erlang:get({This, 'PREPEND_STRING'})), erlang:get({This, valueString}), 0, erlang:get({This, valueTotalDigits}), erlang:get({This, offset})).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):process(Target_N67483, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N67485) -> (erlang:get({Target_N67485, '$class'})):process(Target_N67485, Graphics) end)(erlang:get({This, myFontProcessor})),
         CharArray = erlang:get({This, 'PREPEND_STRING'}),
         Len = array:size(erlang:get({This, 'PREPEND_STRING'})),
         CharArray2 = erlang:get({This, valueString}),
         Len2 = erlang:get({This, valueTotalDigits}),
-        (fun(Target_N67679) -> (erlang:get({Target_N67679, '$class'})):setBasicColorP(Target_N67679, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This)) end)(erlang:get({This, basicSetColorUtil})),
+        (fun(Target_N67681) -> (erlang:get({Target_N67681, '$class'})):setBasicColorP(Target_N67681, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This)) end)(erlang:get({This, basicSetColorUtil})),
         (erlang:get({Graphics, '$class'})):drawChars(Graphics, CharArray, 0, Len, X, Y, 0),
         (erlang:get({Graphics, '$class'})):drawChars(Graphics, CharArray2, 0, Len2, (X - erlang:get({This, offset})), Y, 0);
 paintXY(This, Argument1, Argument2, Argument3) ->

@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.paint
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
@@ -63,8 +63,8 @@ updateMeasurement(This, Graphics) ->
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics) ->
-        (fun(Target_N66400) -> (erlang:get({Target_N66400, '$class'})):process(Target_N66400, Graphics) end)(erlang:get({This, myFontProcessor})),
-        HalfWidth = (fun(Target_N66449) -> (erlang:get({Target_N66449, '$class'})):getLastHalfWidth(Target_N66449) end)(erlang:get({This, displayInfo})),
-        Height = (fun(Target_N66498) -> (erlang:get({Target_N66498, '$class'})):getLastHeight(Target_N66498) end)(erlang:get({This, displayInfo})),
+        (fun(Target_N66402) -> (erlang:get({Target_N66402, '$class'})):process(Target_N66402, Graphics) end)(erlang:get({This, myFontProcessor})),
+        HalfWidth = (fun(Target_N66451) -> (erlang:get({Target_N66451, '$class'})):getLastHalfWidth(Target_N66451) end)(erlang:get({This, displayInfo})),
+        Height = (fun(Target_N66500) -> (erlang:get({Target_N66500, '$class'})):getLastHeight(Target_N66500) end)(erlang:get({This, displayInfo})),
         (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'FULLSCREEN_TEXT'}), (HalfWidth - erlang:get({This, beginWidth})), (Height - erlang:get({This, 'Y'})), erlang:get({This, anchor})).
 

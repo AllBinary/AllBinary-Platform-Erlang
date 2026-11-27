@@ -194,7 +194,10 @@ getCacheSize(This) ->
         (fun(Target_N69382) -> (erlang:get({Target_N69382, '$class'})):get(Target_N69382, erlang:get(allbinary_java:static_key('CpuInfo', 'CACHESIZE'))) end)(erlang:get({This, cpuHashMap})).
 
 compareTo(This, CpuInterface) ->
-        true
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(CpuInterface, 'HardwareComponentInterface')), compareTo__LHardwareComponentInterface_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N69452} -> apply(?MODULE, AllBinaryOverload_N69452, [This, CpuInterface]);
+        false -> compareTo__LCpuInterface_2(This, CpuInterface)
+    end
 % unreachable Java overload compareTo(HardwareComponentInterface componentInterface) has the same guards as an earlier clause
 .
 

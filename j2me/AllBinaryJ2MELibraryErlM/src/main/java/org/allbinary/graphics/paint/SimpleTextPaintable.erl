@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.paint
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.graphics.color.BasicColor
@@ -63,9 +63,9 @@ updateMeasurement(This, Graphics) ->
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics) ->
-        (fun(Target_N66523) -> (erlang:get({Target_N66523, '$class'})):process(Target_N66523, Graphics) end)(erlang:get({This, myFontProcessor})),
-        Width = array:get(erlang:get({erlang:get({This, displayInfoSingleton}), 'WIDTH'}), (fun(Target_N66594) -> (erlang:get({Target_N66594, '$class'})):getLast(Target_N66594) end)(erlang:get({This, displayInfoSingleton}))),
-        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N66650) -> (erlang:get({Target_N66650, '$class'})):intValue(Target_N66650) end)((erlang:get({This, '$class'})):getBasicColorP(This))),
+        (fun(Target_N66525) -> (erlang:get({Target_N66525, '$class'})):process(Target_N66525, Graphics) end)(erlang:get({This, myFontProcessor})),
+        Width = array:get(erlang:get({erlang:get({This, displayInfoSingleton}), 'WIDTH'}), (fun(Target_N66596) -> (erlang:get({Target_N66596, '$class'})):getLast(Target_N66596) end)(erlang:get({This, displayInfoSingleton}))),
+        (erlang:get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N66652) -> (erlang:get({Target_N66652, '$class'})):intValue(Target_N66652) end)((erlang:get({This, '$class'})):getBasicColorP(This))),
         (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, text}), (((Width bsr 1)) - erlang:get({This, topScoresWidth})), erlang:get({This, fontHeight}), erlang:get({This, anchor})).
 
 setBasicColorP(This, BasicColor) ->

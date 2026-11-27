@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehaviorFactory
 % import org.allbinary.game.configuration.GameConfigurationCentral
@@ -65,14 +65,14 @@ init(This, Argument1, Argument2) ->
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         try
-        ScaledImage = (fun(Target_N66653) -> (erlang:get({Target_N66653, '$class'})):createImage(Target_N66653, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
-        CopyOfScaledImage = (fun(Target_N66796) -> (erlang:get({Target_N66796, '$class'})):createImage(Target_N66796, ScaledImage) end)('ImageCopyUtil':getInstance()),
+        ScaledImage = (fun(Target_N66656) -> (erlang:get({Target_N66656, '$class'})):createImage(Target_N66656, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+        CopyOfScaledImage = (fun(Target_N66800) -> (erlang:get({Target_N66800, '$class'})):createImage(Target_N66800, ScaledImage) end)('ImageCopyUtil':getInstance()),
         case ((erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
             true ->
-            (fun(Target_N67038) -> (erlang:get({Target_N67038, '$class'})):processAdjust(Target_N67038, This) end)(erlang:get({This, animationFactoryImageScaleUtil})),
-            throw({'$return', 'AllBinaryAdjustedHTMLImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance((erlang:get({This, '$class'})):getAngleIncrement(This)), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N67192) -> (erlang:get({Target_N67192, '$class'})):getOrCreateInstance(Target_N67192) end)(erlang:get({This, animationBehaviorFactory})))});
+            (fun(Target_N67043) -> (erlang:get({Target_N67043, '$class'})):processAdjust(Target_N67043, This) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+            throw({'$return', 'AllBinaryAdjustedHTMLImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance((erlang:get({This, '$class'})):getAngleIncrement(This)), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N67197) -> (erlang:get({Target_N67197, '$class'})):getOrCreateInstance(Target_N67197) end)(erlang:get({This, animationBehaviorFactory})))});
             false ->
-            throw({'$return', 'AllBinaryHTMLImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N67006) -> (erlang:get({Target_N67006, '$class'})):getOrCreateInstance(Target_N67006) end)(erlang:get({This, animationBehaviorFactory})))})
+            throw({'$return', 'AllBinaryHTMLImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance(erlang:get({This, angleIncrement})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N67011) -> (erlang:get({Target_N67011, '$class'})):getOrCreateInstance(Target_N67011) end)(erlang:get({This, animationBehaviorFactory})))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getInstance(This, Argument1) ->

@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
@@ -63,11 +63,11 @@ vibrate(This, Argument1, Argument2, Argument3) ->
     'AllBinaryVibrationME':vibrate(This, Argument1, Argument2, Argument3).
 
 paint(This, Graphics) ->
-        case (fun(Target_N66434) -> (erlang:get({Target_N66434, '$class'})):isTimeTNT(Target_N66434) end)(erlang:get({This, timeDelayHelper})) of
+        case (fun(Target_N66436) -> (erlang:get({Target_N66436, '$class'})):isTimeTNT(Target_N66436) end)(erlang:get({This, timeDelayHelper})) of
             true ->
             erlang:put({erlang:get({This, timeDelayHelper}), delay}, 'Integer':'MAX_VALUE'()),
-            (fun(Target_N66505) -> (erlang:get({Target_N66505, '$class'})):process(Target_N66505, Graphics) end)(erlang:get({This, myFontProcessor})),
-            (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'VIBRATING'}), ((fun(Target_N66571) -> (erlang:get({Target_N66571, '$class'})):getLastHalfWidth(Target_N66571) end)(erlang:get({This, displayInfoSingleton})) - ((erlang:get({This, width}) bsr 1))), 0, erlang:get({This, anchor}));
+            (fun(Target_N66507) -> (erlang:get({Target_N66507, '$class'})):process(Target_N66507, Graphics) end)(erlang:get({This, myFontProcessor})),
+            (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'VIBRATING'}), ((fun(Target_N66573) -> (erlang:get({Target_N66573, '$class'})):getLastHalfWidth(Target_N66573) end)(erlang:get({This, displayInfoSingleton})) - ((erlang:get({This, width}) bsr 1))), 0, erlang:get({This, anchor}));
             false -> ok
         end.
 

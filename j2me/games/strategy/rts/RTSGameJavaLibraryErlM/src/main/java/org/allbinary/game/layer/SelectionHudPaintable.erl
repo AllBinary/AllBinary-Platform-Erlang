@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.animation.Animation
@@ -51,8 +51,8 @@ init_fields(This) ->
     allbinary_java:init_field(This, width, 0),
     allbinary_java:init_field(This, height, 0),
     erlang:put({This, name}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    erlang:put({This, animationInterface}, (fun(Target_N66522) -> (erlang:get({Target_N66522, '$class'})):getInstance(Target_N66522, 0) end)('NullAnimationFactory':getFactoryInstance())),
-    erlang:put({This, backgroundColor}, (fun(Target_N66587) -> (erlang:get({Target_N66587, '$class'})):intValue(Target_N66587) end)(erlang:get({'BasicColorFactory':getInstance(), 'GREY'}))),
+    erlang:put({This, animationInterface}, (fun(Target_N66523) -> (erlang:get({Target_N66523, '$class'})):getInstance(Target_N66523, 0) end)('NullAnimationFactory':getFactoryInstance())),
+    erlang:put({This, backgroundColor}, (fun(Target_N66588) -> (erlang:get({Target_N66588, '$class'})):intValue(Target_N66588) end)(erlang:get({'BasicColorFactory':getInstance(), 'GREY'}))),
     ok.
 
 
@@ -138,7 +138,7 @@ getX(This) ->
         erlang:get({This, x}).
 
 paint(This, Graphics) ->
-        (fun(Target_N68203) -> (erlang:get({Target_N68203, '$class'})):process(Target_N68203, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N68205) -> (erlang:get({Target_N68205, '$class'})):process(Target_N68205, Graphics) end)(erlang:get({This, myFontProcessor})),
         (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, backgroundColor})),
         (erlang:get({Graphics, '$class'})):drawRect(Graphics, (erlang:get({This, '$class'})):getX(This), erlang:get({This, y}), (erlang:get({This, '$class'})):getWidth(This), (erlang:get({This, '$class'})):getHeight(This)),
         (erlang:get({Graphics, '$class'})):setColor(Graphics, (erlang:get({This, '$class'})):getColor(This)),

@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.item
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.form.item.ABCustomImageItem
 % import org.allbinary.animation.Animation
 % import org.allbinary.graphics.color.BasicColor
@@ -51,9 +51,9 @@ getLayerInterfaceFactoryInterface(This) ->
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         'ABCustomImageItem':paintXY(This, Graphics, X, Y),
-        erlang:put({local, ?MODULE, 'N66150', index}, array:size(erlang:get({This, animationArray}))),
-        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66150', index}, erlang:get({local, ?MODULE, 'N66150', index}) - 1), erlang:get({local, ?MODULE, 'N66150', index}) end >= 0) of true ->
-            (fun(Target_N66211) -> (erlang:get({Target_N66211, '$class'})):paintXY(Target_N66211, Graphics, X, Y) end)(array:get(erlang:get({local, ?MODULE, 'N66150', index}), erlang:get({This, animationArray}))),
+        erlang:put({local, ?MODULE, 'N66152', index}, array:size(erlang:get({This, animationArray}))),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66152', index}, erlang:get({local, ?MODULE, 'N66152', index}) - 1), erlang:get({local, ?MODULE, 'N66152', index}) end >= 0) of true ->
+            (fun(Target_N66213) -> (erlang:get({Target_N66213, '$class'})):paintXY(Target_N66213, Graphics, X, Y) end)(array:get(erlang:get({local, ?MODULE, 'N66152', index}), erlang:get({This, animationArray}))),
             Loop();
         false -> ok end end)();
 paintXY(This, Argument1, Argument2, Argument3) ->

@@ -45,28 +45,10 @@ new() ->
 
 % throws LicensingException
 getInstance(AbeClientInformation, FactoryName, ClassName, HashMap, HttpServletRequest) when (is_list(FactoryName) orelse FactoryName =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined) ->
-        try
-        LogUtil = 'LogUtil':getInstance(),
-        try
-            erlang:put({local, ?MODULE, 'N65976', params}, array:new(2, {default, undefined})),
-            erlang:put({local, ?MODULE, 'N65976', classes}, array:new(2, {default, undefined})),
-            AbeFactory = 'AbeFactory':getInstance(),
-            erlang:put({local, ?MODULE, 'N65976', classes}, array:set(0, erlang:get({HashMap, '$class'}), erlang:get({local, ?MODULE, 'N65976', classes}))),
-            erlang:put({local, ?MODULE, 'N65976', classes}, array:set(1, (erlang:get({AbeFactory, '$class'})):getClass(AbeFactory, AbeClientInformation, "javax.servlet.http.HttpServletRequest"), erlang:get({local, ?MODULE, 'N65976', classes}))),
-            erlang:put({local, ?MODULE, 'N65976', params}, array:set(0, HashMap, erlang:get({local, ?MODULE, 'N65976', params}))),
-            erlang:put({local, ?MODULE, 'N65976', params}, array:set(1, HttpServletRequest, erlang:get({local, ?MODULE, 'N65976', params}))),
-            AnyType = (erlang:get({AbeFactory, '$class'})):getInstance(AbeFactory, AbeClientInformation, ClassName, erlang:get({local, ?MODULE, 'N65976', classes}), erlang:get({local, ?MODULE, 'N65976', params})),
-            throw({'$return', AnyType})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:put({local, ?MODULE, 'N65976', error}, allbinary_java:string_concat([allbinary_java:string_concat([allbinary_java:string_concat(["Failed To Get Instance Args: HashMap=", (erlang:get({HashMap, '$class'})):toString(HashMap)]), " HttpServletRequest="]), HttpServletRequest])),
-            case (fun(Target_N66576) -> (erlang:get({Target_N66576, '$class'})):contains(Target_N66576, erlang:get({'LogConfigTypeFactory':getInstance(), 'TAGHELPERFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (erlang:get({LogUtil, '$class'})):put(LogUtil, erlang:get({local, ?MODULE, 'N65976', error}), allbinary_java:string_concat([FactoryName, "->HelperFactory"]), "getInstance(String, String, HashMap, PageContext)", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(HttpServletRequest, 'PageContext')), getInstance__LAbeClientInformationInterface_2LString_2LString_2LHashMap_2LPageContext_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65976} -> apply(?MODULE, AllBinaryOverload_N65976, [AbeClientInformation, FactoryName, ClassName, HashMap, HttpServletRequest]);
+        false -> getInstance__LAbeClientInformationInterface_2LString_2LString_2LHashMap_2LHttpServletRequest_2(AbeClientInformation, FactoryName, ClassName, HashMap, HttpServletRequest)
+    end
 % unreachable Java overload getInstance(AbeClientInformationInterface abeClientInformation, String factoryName, String className, HashMap hashMap, PageContext pageContext) has the same guards as an earlier clause
 .
 

@@ -80,7 +80,7 @@ compareTo(This, PathFindingNodeCostInfo) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({This, '$class'}))),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonLabels':getInstance(), 'COLON_SEP'})),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "CostFromStart: "),
         (erlang:get({StringBuffer, '$class'})):appendlong(StringBuffer, erlang:get({This, costFromStartP})),

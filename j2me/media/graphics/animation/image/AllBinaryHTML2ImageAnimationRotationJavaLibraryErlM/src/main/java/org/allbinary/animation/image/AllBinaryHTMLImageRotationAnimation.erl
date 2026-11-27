@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.math.AngleInfo
 % import org.allbinary.graphics.color.BasicColor
@@ -60,7 +60,7 @@ new(OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_inte
         erlang:put({This, originalImage}, OriginalImage),
         erlang:put({This, imageToShow}, Image),
         erlang:put({This, twoImages}, array:set(0, Image, erlang:get({This, twoImages}))),
-        erlang:put({This, twoImages}, array:set(1, (fun(Target_N66482) -> (erlang:get({Target_N66482, '$class'})):createImage(Target_N66482, Image) end)('ImageCopyUtil':getInstance()), erlang:get({This, twoImages}))),
+        erlang:put({This, twoImages}, array:set(1, (fun(Target_N66487) -> (erlang:get({Target_N66487, '$class'})):createImage(Target_N66487, Image) end)('ImageCopyUtil':getInstance()), erlang:get({This, twoImages}))),
         erlang:put({This, canvasSurfaceArray}, array:set(0, (erlang:get({This, '$class'})):getCanvasSurface(This, array:get(0, erlang:get({This, twoImages}))), erlang:get({This, canvasSurfaceArray}))),
         erlang:put({This, canvasSurfaceArray}, array:set(1, (erlang:get({This, '$class'})):getCanvasSurface(This, array:get(1, erlang:get({This, twoImages}))), erlang:get({This, canvasSurfaceArray}))).
 
@@ -70,32 +70,32 @@ getCanvasSurface(This, Image) ->
         PlayN = 'PlayN':getInstance(),
         HtmlGraphics = (erlang:get({PlayN, '$class'})):graphics(PlayN),
         Canvas = (erlang:get({HtmlGraphics, '$class'})):get(HtmlGraphics, CanvasImage),
-        (erlang:get({Canvas, '$class'})):translate(Canvas, allbinary_java:divide((fun(Target_N67122) -> (erlang:get({Target_N67122, '$class'})):getWidth(Target_N67122) end)(erlang:get({This, originalImage})), 2), allbinary_java:divide((fun(Target_N67150) -> (erlang:get({Target_N67150, '$class'})):getHeight(Target_N67150) end)(erlang:get({This, originalImage})), 2)),
+        (erlang:get({Canvas, '$class'})):translate(Canvas, allbinary_java:divide((fun(Target_N67129) -> (erlang:get({Target_N67129, '$class'})):getWidth(Target_N67129) end)(erlang:get({This, originalImage})), 2), allbinary_java:divide((fun(Target_N67157) -> (erlang:get({Target_N67157, '$class'})):getHeight(Target_N67157) end)(erlang:get({This, originalImage})), 2)),
         Canvas.
 
 setBasicColorP(This, BasicColor) ->
-        erlang:put({local, ?MODULE, 'N67238', changed}, false),
-        case (((erlang:get({This, '$class'})):getBasicColorP(This) =:= undefined) orelse ((fun(Target_N67303) -> (erlang:get({Target_N67303, '$class'})):intValue(Target_N67303) end)((erlang:get({This, '$class'})):getBasicColorP(This)) =/= (erlang:get({BasicColor, '$class'})):intValue(BasicColor))) of
+        erlang:put({local, ?MODULE, 'N67246', changed}, false),
+        case (((erlang:get({This, '$class'})):getBasicColorP(This) =:= undefined) orelse ((fun(Target_N67311) -> (erlang:get({Target_N67311, '$class'})):intValue(Target_N67311) end)((erlang:get({This, '$class'})):getBasicColorP(This)) =/= (erlang:get({BasicColor, '$class'})):intValue(BasicColor))) of
             true ->
-            erlang:put({local, ?MODULE, 'N67238', changed}, true);
+            erlang:put({local, ?MODULE, 'N67246', changed}, true);
             false -> ok
         end,
         'ImageBaseRotationAnimation':setBasicColorP(This, BasicColor),
-        case erlang:get({local, ?MODULE, 'N67238', changed}) of
+        case erlang:get({local, ?MODULE, 'N67246', changed}) of
             true ->
             (erlang:get({This, '$class'})):updateImage(This);
             false -> ok
         end.
 
 setAlpha(This, Alpha) when is_integer(Alpha) ->
-        erlang:put({local, ?MODULE, 'N67473', changed}, false),
+        erlang:put({local, ?MODULE, 'N67481', changed}, false),
         case (erlang:get({This, alphaP}) =/= Alpha) of
             true ->
-            erlang:put({local, ?MODULE, 'N67473', changed}, true);
+            erlang:put({local, ?MODULE, 'N67481', changed}, true);
             false -> ok
         end,
         'ImageBaseRotationAnimation':setAlpha(This, Alpha),
-        case erlang:get({local, ?MODULE, 'N67473', changed}) of
+        case erlang:get({local, ?MODULE, 'N67481', changed}) of
             true ->
             erlang:put({This, alphaProcessor}, 'AlphaProcessor':getInstance()),
             (erlang:get({This, '$class'})):updateImage(This);
@@ -115,9 +115,9 @@ previousRotation(This) ->
 updateImage(This) ->
         CanvasSurface = array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, canvasSurfaceArray})),
         (erlang:get({CanvasSurface, '$class'})):save(CanvasSurface),
-        (fun(Target_N67901) -> (erlang:get({Target_N67901, '$class'})):rotateImageCanvasSurfaceClear(Target_N67901, erlang:get({This, originalImage}), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), CanvasSurface, ((fun(Target_N67970) -> (erlang:get({Target_N67970, '$class'})):getAngle(Target_N67970) end)(erlang:get({This, angleInfo})) + 90)) end)(erlang:get({This, imageRotationUtil})),
-        (fun(Target_N68000) -> (erlang:get({Target_N68000, '$class'})):setAlpha(Target_N68000, erlang:get({This, imageModifierUtil}), erlang:get({This, originalImage}), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), erlang:get({This, alphaP})) end)(erlang:get({This, alphaProcessor})),
-        (fun(Target_N68085) -> (erlang:get({Target_N68085, '$class'})):drawImage(Target_N68085, erlang:get({This, originalImage}), erlang:get({This, imageToShow}), CanvasSurface) end)(erlang:get({This, imageRotationUtil})),
+        (fun(Target_N67909) -> (erlang:get({Target_N67909, '$class'})):rotateImageCanvasSurfaceClear(Target_N67909, erlang:get({This, originalImage}), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), CanvasSurface, ((fun(Target_N67978) -> (erlang:get({Target_N67978, '$class'})):getAngle(Target_N67978) end)(erlang:get({This, angleInfo})) + 90)) end)(erlang:get({This, imageRotationUtil})),
+        (fun(Target_N68008) -> (erlang:get({Target_N68008, '$class'})):setAlpha(Target_N68008, erlang:get({This, imageModifierUtil}), erlang:get({This, originalImage}), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), erlang:get({This, alphaP})) end)(erlang:get({This, alphaProcessor})),
+        (fun(Target_N68093) -> (erlang:get({Target_N68093, '$class'})):drawImage(Target_N68093, erlang:get({This, originalImage}), erlang:get({This, imageToShow}), CanvasSurface) end)(erlang:get({This, imageRotationUtil})),
         (erlang:get({CanvasSurface, '$class'})):restore(CanvasSurface),
         (erlang:get({This, '$class'})):swap(This).
 

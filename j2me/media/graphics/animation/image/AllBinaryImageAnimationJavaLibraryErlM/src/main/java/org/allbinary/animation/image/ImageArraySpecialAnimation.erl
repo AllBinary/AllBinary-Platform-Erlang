@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.animation.special.SpecialAnimationInterface
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
@@ -53,7 +53,7 @@ getLoopCount(This) ->
         erlang:get({This, loopCount}).
 
 setLastFrame(This) ->
-        (fun(Target_N66053) -> (erlang:get({Target_N66053, '$class'})):setIndex(Target_N66053, ((fun(Target_N66077) -> (erlang:get({Target_N66077, '$class'})):getSize(Target_N66077) end)(erlang:get({This, circularIndexUtil})) - 1)) end)(erlang:get({This, circularIndexUtil})).
+        (fun(Target_N66055) -> (erlang:get({Target_N66055, '$class'})):setIndex(Target_N66055, ((fun(Target_N66079) -> (erlang:get({Target_N66079, '$class'})):getSize(Target_N66079) end)(erlang:get({This, circularIndexUtil})) - 1)) end)(erlang:get({This, circularIndexUtil})).
 
 reset(This) ->
         (erlang:get({This, '$class'})):setFrame(This, ((erlang:get({This, '$class'})):getSize(This) - 1)),
@@ -62,7 +62,7 @@ reset(This) ->
 nextFrame(This) ->
         case ((erlang:get({This, '$class'})):getFrame(This) > 0) of
             true ->
-            case (fun(Target_N66269) -> (erlang:get({Target_N66269, '$class'})):isTime(Target_N66269, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, timeDelayHelper})) of
+            case (fun(Target_N66271) -> (erlang:get({Target_N66271, '$class'})):isTime(Target_N66271, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, timeDelayHelper})) of
                 true ->
                 (erlang:get({This, '$class'})):previousFrame(This),
                 case ((erlang:get({This, '$class'})):getFrame(This) =:= 0) of
@@ -86,11 +86,11 @@ isComplete(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        erlang:put({local, ?MODULE, 'N66581', x}, X),
-        erlang:put({local, ?MODULE, 'N66581', y}, Y),
-        erlang:put({local, ?MODULE, 'N66581', x}, ((fun(Target_N66608) -> (erlang:get({Target_N66608, '$class'})):getLastHalfWidth(Target_N66608) end)('DisplayInfoSingleton':getInstance()) - (((fun(Target_N66639) -> (erlang:get({Target_N66639, '$class'})):getWidth(Target_N66639) end)((erlang:get({This, '$class'})):getImage(This, (fun(Target_N66658) -> (erlang:get({Target_N66658, '$class'})):getIndex(Target_N66658) end)(erlang:get({This, circularIndexUtil})))) bsr 1)))),
-        erlang:put({local, ?MODULE, 'N66581', y}, 5),
-        'ImageArrayAnimation':paintXY(This, Graphics, erlang:get({local, ?MODULE, 'N66581', x}), erlang:get({local, ?MODULE, 'N66581', y}));
+        erlang:put({local, ?MODULE, 'N66583', x}, X),
+        erlang:put({local, ?MODULE, 'N66583', y}, Y),
+        erlang:put({local, ?MODULE, 'N66583', x}, ((fun(Target_N66610) -> (erlang:get({Target_N66610, '$class'})):getLastHalfWidth(Target_N66610) end)('DisplayInfoSingleton':getInstance()) - (((fun(Target_N66641) -> (erlang:get({Target_N66641, '$class'})):getWidth(Target_N66641) end)((erlang:get({This, '$class'})):getImage(This, (fun(Target_N66660) -> (erlang:get({Target_N66660, '$class'})):getIndex(Target_N66660) end)(erlang:get({This, circularIndexUtil})))) bsr 1)))),
+        erlang:put({local, ?MODULE, 'N66583', y}, 5),
+        'ImageArrayAnimation':paintXY(This, Graphics, erlang:get({local, ?MODULE, 'N66583', x}), erlang:get({local, ?MODULE, 'N66583', y}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'ImageArrayAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

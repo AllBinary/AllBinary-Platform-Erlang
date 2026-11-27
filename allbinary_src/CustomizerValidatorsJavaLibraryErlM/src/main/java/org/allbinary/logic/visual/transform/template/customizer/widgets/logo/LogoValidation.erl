@@ -72,13 +72,23 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'HashMap')), '$ctor_N66768'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66478} -> apply(?MODULE, AllBinaryCtor_N66478, [This, Node]);
+        false ->
     'Validation':'$init'(This),
     init_fields(This),
         erlang:put({This, isFile}, false),
         erlang:put({This, logoAbPath}, 'AbPath':new((fun(Target_N66541) -> (erlang:get({Target_N66541, '$class'})):getNodeValue(Target_N66541) end)('DomSearchHelper':getNode(erlang:get({'LogoData':getInstance(), 'IMAGEPATH'}), (erlang:get({Node, '$class'})):getChildNodes(Node))), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
         erlang:put({This, logoFile}, (fun(Target_N66654) -> (erlang:get({Target_N66654, '$class'})):getNodeValue(Target_N66654) end)('DomSearchHelper':getNode(erlang:get({'LogoData':getInstance(), 'IMAGEFILENAME'}), (erlang:get({Node, '$class'})):getChildNodes(Node))))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66768'(This, HashMap) ->
+    'Validation':'$init'(This),
+    init_fields(This),
+        erlang:put({This, isFile}, true),
+        (erlang:get({This, '$class'})):getFormData(This, HashMap).
 
 
 % throws Exception

@@ -42,6 +42,9 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'TransformInfoInterface')), '$ctor_N67917'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66028} -> apply(?MODULE, AllBinaryCtor_N66028, [This, Node]);
+        false ->
     init_fields(This),
         case (fun(Target_N66039) -> (erlang:get({Target_N66039, '$class'})):contains(Target_N66039, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
@@ -96,8 +99,14 @@ new(Node) ->
             false ->
             erlang:put({This, mappedName}, (fun(Target_N67805) -> (erlang:get({Target_N67805, '$class'})):getName(Target_N67805) end)((erlang:get({This, '$class'})):getTransformInfoInterface(This)))
         end
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N67917'(This, TransformInfoInterface) ->
+    init_fields(This),
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
+        erlang:put({This, mappedName}, (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)).
 
 
 new(Name, MappedName) when (is_list(Name) orelse Name =:= undefined), (is_list(MappedName) orelse MappedName =:= undefined) ->

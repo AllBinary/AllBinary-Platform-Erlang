@@ -28,12 +28,16 @@ getInstance() ->
 
 getPixelBuffer(This, SvgPath, PathX, PathY, PixelBuffer, Width, Height) when (is_list(SvgPath) orelse SvgPath =:= undefined), (is_tuple(PathX) orelse PathX =:= undefined), (is_tuple(PathY) orelse PathY =:= undefined), (is_tuple(PixelBuffer) orelse PixelBuffer =:= undefined), is_integer(Width), is_integer(Height) ->
         erlang:put({local, ?MODULE, 'N65679', pixelBuffer}, PixelBuffer),
+        try
         PointCount = 'PathParser':parsePath(SvgPath, PathX, PathY, array:size(PathX)),
         lists:foreach(fun(I) ->
             erlang:put({local, ?MODULE, 'N65679', pixelBuffer}, array:set(I, 16#FFFFFFFF, erlang:get({local, ?MODULE, 'N65679', pixelBuffer})))
         end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N65679', pixelBuffer})) - 1)),
         (fun(Target_N65894) -> (erlang:get({Target_N65894, '$class'})):fillPolygon(Target_N65894, PathX, PathY, PointCount, erlang:get({local, ?MODULE, 'N65679', pixelBuffer}), Width, Height, 16#FFFF00FF) end)('PolygonRasterizer':getInstance()),
-        erlang:get({local, ?MODULE, 'N65679', pixelBuffer}).
+        erlang:get({local, ?MODULE, 'N65679', pixelBuffer})
+        after
+            allbinary_java:publish_array_update(PixelBuffer, erlang:get({local, ?MODULE, 'N65679', pixelBuffer})),
+            ok end.
 
 fillPolygon(This, PolyX, PolyY, NumPoints, Buffer, Width, Height, ColorRGB) when (is_tuple(PolyX) orelse PolyX =:= undefined), (is_tuple(PolyY) orelse PolyY =:= undefined), is_integer(NumPoints), (is_tuple(Buffer) orelse Buffer =:= undefined), is_integer(Width), is_integer(Height), is_integer(ColorRGB) ->
         erlang:put({local, ?MODULE, 'N66151', buffer}, Buffer),
@@ -127,7 +131,10 @@ fillPolygon(This, PolyX, PolyY, NumPoints, Buffer, Width, Height, ColorRGB) when
                 end, lists:seq(erlang:get({local, ?MODULE, 'N66151', startX}), erlang:get({local, ?MODULE, 'N66151', endX})))
             end, lists:seq(0, erlang:get({local, ?MODULE, 'N66151', intersectCount}) - 1, 2)) catch throw:'$break' -> ok end
         end, lists:seq(erlang:get({local, ?MODULE, 'N66151', minY}), erlang:get({local, ?MODULE, 'N66151', maxY})))
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch throw:{'$return', ReturnValue} -> ReturnValue
+        after
+            allbinary_java:publish_array_update(Buffer, erlang:get({local, ?MODULE, 'N66151', buffer})),
+            ok end.
 
 main(This, Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         Width = 100,

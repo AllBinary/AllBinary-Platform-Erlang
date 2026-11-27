@@ -17,7 +17,7 @@
 % import android.graphics.Color
 % import android.graphics.Matrix
 % import android.graphics.Paint
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.microemu.android.device.AndroidImageInterface
 
 -module('AndroidImageUtil').
@@ -53,14 +53,14 @@ paintBitmap(This, Bitmap, OriginalBitmap, Paint) ->
 
 paint(This, Image, OriginalImage, Paint) ->
         AndroidImage = Image,
-        (fun(Target_N66178) -> (erlang:get({Target_N66178, '$class'})):eraseColor(Target_N66178, erlang:get(allbinary_java:static_key('Color', 'TRANSPARENT'))) end)((erlang:get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
+        (fun(Target_N66179) -> (erlang:get({Target_N66179, '$class'})):eraseColor(Target_N66179, erlang:get(allbinary_java:static_key('Color', 'TRANSPARENT'))) end)((erlang:get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
         Canvas = (erlang:get({AndroidImage, '$class'})):getCanvas(AndroidImage),
         OriginalAndroidImage = OriginalImage,
         (erlang:get({Canvas, '$class'})):drawBitmap(Canvas, (erlang:get({OriginalAndroidImage, '$class'})):getBitmap(OriginalAndroidImage), 0.0, 0.0, Paint).
 
 rotate(This, Image, OriginalImage, Matrix, Paint) ->
         AndroidImage = Image,
-        (fun(Target_N66538) -> (erlang:get({Target_N66538, '$class'})):eraseColor(Target_N66538, erlang:get(allbinary_java:static_key('Color', 'TRANSPARENT'))) end)((erlang:get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
+        (fun(Target_N66541) -> (erlang:get({Target_N66541, '$class'})):eraseColor(Target_N66541, erlang:get(allbinary_java:static_key('Color', 'TRANSPARENT'))) end)((erlang:get({AndroidImage, '$class'})):getBitmap(AndroidImage)),
         Canvas = (erlang:get({AndroidImage, '$class'})):getCanvas(AndroidImage),
         (erlang:get({Canvas, '$class'})):concat(Canvas, Matrix),
         OriginalAndroidImage = OriginalImage,

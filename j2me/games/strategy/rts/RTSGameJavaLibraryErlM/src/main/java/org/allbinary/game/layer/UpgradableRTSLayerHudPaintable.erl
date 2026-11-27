@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
 % import org.allbinary.logic.java.character.CharArrayFactory
@@ -43,7 +43,7 @@ init_fields(This) ->
     allbinary_java:init_field(This, charWidth, 0),
     allbinary_java:init_field(This, percentComplete, 0),
     allbinary_java:init_field(This, percentCompleteX, 0),
-    erlang:put({This, percentCompleteArray}, (fun(Target_N67141) -> (erlang:get({Target_N67141, '$class'})):getZeroCharArray(Target_N67141) end)('CharArrayFactory':getInstance())),
+    erlang:put({This, percentCompleteArray}, (fun(Target_N67143) -> (erlang:get({Target_N67143, '$class'})):getZeroCharArray(Target_N67143) end)('CharArrayFactory':getInstance())),
     allbinary_java:init_field(This, currentTotalDigits, 0),
     ok.
 
@@ -85,7 +85,7 @@ update(This) ->
 
 updateSelectionInfo(This) ->
         RtsLayer = (erlang:get({This, '$class'})):getRtsLayer(This),
-        (fun(Target_N66943) -> (erlang:get({Target_N66943, '$class'})):update(Target_N66943, RtsLayer) end)(erlang:get({This, rtsLayerCompositePaintableLateInit})),
+        (fun(Target_N66945) -> (erlang:get({Target_N66945, '$class'})):update(Target_N66945, RtsLayer) end)(erlang:get({This, rtsLayerCompositePaintableLateInit})),
         (erlang:get({This, '$class'})):setAnimationInterface(This, (erlang:get({RtsLayer, '$class'})):getVerticleBuildAnimationInterface(RtsLayer)),
         (erlang:get({This, '$class'})):setName(This, (erlang:get({RtsLayer, '$class'})):getName(RtsLayer)).
 
@@ -103,15 +103,15 @@ updateInfo(This) ->
             erlang:put({This, percentCompleteX}, 16)
         end
         end,
-        erlang:put({This, percentCompleteArray}, (fun(Target_N67467) -> (erlang:get({Target_N67467, '$class'})):getCharArray(Target_N67467, erlang:get({This, percentComplete})) end)((erlang:get({This, '$class'})):getPrimitiveLongUtil(This))),
-        erlang:put({This, currentTotalDigits}, (fun(Target_N67520) -> (erlang:get({Target_N67520, '$class'})):getCurrentTotalDigits(Target_N67520) end)((erlang:get({This, '$class'})):getPrimitiveLongUtil(This))).
+        erlang:put({This, percentCompleteArray}, (fun(Target_N67469) -> (erlang:get({Target_N67469, '$class'})):getCharArray(Target_N67469, erlang:get({This, percentComplete})) end)((erlang:get({This, '$class'})):getPrimitiveLongUtil(This))),
+        erlang:put({This, currentTotalDigits}, (fun(Target_N67522) -> (erlang:get({Target_N67522, '$class'})):getCurrentTotalDigits(Target_N67522) end)((erlang:get({This, '$class'})):getPrimitiveLongUtil(This))).
 
 paint(This, Graphics) ->
         'SelectionHudPaintable':paint(This, Graphics),
-        (fun(Target_N67610) -> (erlang:get({Target_N67610, '$class'})):paint(Target_N67610, Graphics) end)(erlang:get({This, rtsLayerCompositePaintableLateInit})),
+        (fun(Target_N67612) -> (erlang:get({Target_N67612, '$class'})):paint(Target_N67612, Graphics) end)(erlang:get({This, rtsLayerCompositePaintableLateInit})),
         (erlang:get({Graphics, '$class'})):drawChars(Graphics, erlang:get({This, percentCompleteArray}), 0, erlang:get({This, currentTotalDigits}), (erlang:get({This, imageX}) + erlang:get({This, percentCompleteX})), erlang:get({This, costY}), 0),
         (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'PERCENT'}), erlang:get({This, percentCompleteX2}), erlang:get({This, costY}), 0),
-        (fun(Target_N67799) -> (erlang:get({Target_N67799, '$class'})):paintXY(Target_N67799, Graphics, erlang:get({This, imageX}), erlang:get({This, y})) end)((erlang:get({This, '$class'})):getAnimationInterface(This)).
+        (fun(Target_N67801) -> (erlang:get({Target_N67801, '$class'})):paintXY(Target_N67801, Graphics, erlang:get({This, imageX}), erlang:get({This, y})) end)((erlang:get({This, '$class'})):getAnimationInterface(This)).
 
 setRtsLayer(This, RtsLayer) ->
         erlang:put({This, rtsLayer}, RtsLayer).

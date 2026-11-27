@@ -45,7 +45,7 @@ static_init() ->
 
 init_fields(This) ->
     erlang:put({This, logUtil}, 'LogUtil':getInstance()),
-    erlang:put({This, keyArray}, array:from_list(['KeySingletonFactory':getInstance(erlang:get(allbinary_java:static_key('KeyEvent', 'VK_0')))])),
+    erlang:put({This, keyArray}, array:from_list(['KeySingletonFactory':getInstance(erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_0')))])),
     allbinary_java:init_field(This, keyboardActionScriptInputJPanel, undefined),
     allbinary_java:init_field(This, press, false),
     allbinary_java:init_field(This, release, false),

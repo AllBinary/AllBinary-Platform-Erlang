@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.ai.scroller
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.ai.BasicAI
 % import org.allbinary.game.identification.BasicGroupFactory
 % import org.allbinary.game.input.GameInput
@@ -52,22 +52,22 @@ new(Hashtable, OwnerLayerInterface, GameInput) ->
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        erlang:put({local, ?MODULE, 'N66217', maxDistance}, 0),
-        erlang:put({local, ?MODULE, 'N66217', farAllbinaryLayer}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
+        erlang:put({local, ?MODULE, 'N66218', maxDistance}, 0),
+        erlang:put({local, ?MODULE, 'N66218', farAllbinaryLayer}, erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))),
         GroupLayerManagerListener = 'GroupLayerManagerListener':getInstance(),
         List = (erlang:get({GroupLayerManagerListener, '$class'})):getList(GroupLayerManagerListener, erlang:get({'BasicGroupFactory':getInstance(), 'ENEMY'})),
         Size = (erlang:get({List, '$class'})):size(List),
-        erlang:put({local, ?MODULE, 'N66217', allBinaryLayer}, undefined),
-        erlang:put({local, ?MODULE, 'N66217', ownerLayerInterface}, undefined),
+        erlang:put({local, ?MODULE, 'N66218', allBinaryLayer}, undefined),
+        erlang:put({local, ?MODULE, 'N66218', ownerLayerInterface}, undefined),
         try lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N66217', allBinaryLayer}, (erlang:get({List, '$class'})):get(List, Index)),
-            case ((fun(Target_N66593) -> (erlang:get({Target_N66593, '$class'})):getType(Target_N66593) end)(erlang:get({local, ?MODULE, 'N66217', allBinaryLayer})) =/= 'WeaponLayer':getStaticType()) of
+            erlang:put({local, ?MODULE, 'N66218', allBinaryLayer}, (erlang:get({List, '$class'})):get(List, Index)),
+            case ((fun(Target_N66594) -> (erlang:get({Target_N66594, '$class'})):getType(Target_N66594) end)(erlang:get({local, ?MODULE, 'N66218', allBinaryLayer})) =/= 'WeaponLayer':getStaticType()) of
                 true ->
-                Distance = (erlang:get({This, '$class'})):getXYDistance(This, erlang:get({local, ?MODULE, 'N66217', allBinaryLayer})),
-                case (Distance > erlang:get({local, ?MODULE, 'N66217', maxDistance})) of
+                Distance = (erlang:get({This, '$class'})):getXYDistance(This, erlang:get({local, ?MODULE, 'N66218', allBinaryLayer})),
+                case (Distance > erlang:get({local, ?MODULE, 'N66218', maxDistance})) of
                     true ->
-                    erlang:put({local, ?MODULE, 'N66217', maxDistance}, Distance),
-                    erlang:put({local, ?MODULE, 'N66217', farAllbinaryLayer}, erlang:get({local, ?MODULE, 'N66217', allBinaryLayer})),
+                    erlang:put({local, ?MODULE, 'N66218', maxDistance}, Distance),
+                    erlang:put({local, ?MODULE, 'N66218', farAllbinaryLayer}, erlang:get({local, ?MODULE, 'N66218', allBinaryLayer})),
                     case (Distance > erlang:get({This, allowedDistance})) of
                         true ->
                         throw('$break');
@@ -78,26 +78,26 @@ processAI(This, AllBinaryLayerManager) ->
                 false -> ok
             end
         end, lists:seq(0, Size - 1)) catch throw:'$break' -> ok end,
-        case (erlang:get({local, ?MODULE, 'N66217', maxDistance}) > erlang:get({This, allowedDistance})) of
+        case (erlang:get({local, ?MODULE, 'N66218', maxDistance}) > erlang:get({This, allowedDistance})) of
             true ->
-            case (erlang:get({local, ?MODULE, 'N66217', farAllbinaryLayer}) =/= erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))) of
+            case (erlang:get({local, ?MODULE, 'N66218', farAllbinaryLayer}) =/= erlang:get(allbinary_java:static_key('AllBinaryLayer', 'NULL_ALLBINARY_LAYER'))) of
                 true ->
-                erlang:put({local, ?MODULE, 'N66217', ownerLayerInterface}, (erlang:get({This, '$class'})):getOwnerLayerInterface(This)),
-                case ((fun(Target_N66969) -> (erlang:get({Target_N66969, '$class'})):getXP(Target_N66969) end)(erlang:get({local, ?MODULE, 'N66217', farAllbinaryLayer})) < (fun(Target_N66985) -> (erlang:get({Target_N66985, '$class'})):getXP(Target_N66985) end)(erlang:get({local, ?MODULE, 'N66217', ownerLayerInterface}))) of
+                erlang:put({local, ?MODULE, 'N66218', ownerLayerInterface}, (erlang:get({This, '$class'})):getOwnerLayerInterface(This)),
+                case ((fun(Target_N66970) -> (erlang:get({Target_N66970, '$class'})):getXP(Target_N66970) end)(erlang:get({local, ?MODULE, 'N66218', farAllbinaryLayer})) < (fun(Target_N66986) -> (erlang:get({Target_N66986, '$class'})):getXP(Target_N66986) end)(erlang:get({local, ?MODULE, 'N66218', ownerLayerInterface}))) of
                     true ->
-                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'LEFT')));
+                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT')));
                     false ->
-                    case ((fun(Target_N67009) -> (erlang:get({Target_N67009, '$class'})):getXP(Target_N67009) end)(erlang:get({local, ?MODULE, 'N66217', farAllbinaryLayer})) > (fun(Target_N67025) -> (erlang:get({Target_N67025, '$class'})):getXP(Target_N67025) end)(erlang:get({local, ?MODULE, 'N66217', ownerLayerInterface}))) of
+                    case ((fun(Target_N67010) -> (erlang:get({Target_N67010, '$class'})):getXP(Target_N67010) end)(erlang:get({local, ?MODULE, 'N66218', farAllbinaryLayer})) > (fun(Target_N67026) -> (erlang:get({Target_N67026, '$class'})):getXP(Target_N67026) end)(erlang:get({local, ?MODULE, 'N66218', ownerLayerInterface}))) of
                     true ->
-                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')));
+                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT')));
                     false ->
-                    case ((fun(Target_N67049) -> (erlang:get({Target_N67049, '$class'})):getYP(Target_N67049) end)(erlang:get({local, ?MODULE, 'N66217', farAllbinaryLayer})) > (fun(Target_N67065) -> (erlang:get({Target_N67065, '$class'})):getYP(Target_N67065) end)(erlang:get({local, ?MODULE, 'N66217', ownerLayerInterface}))) of
+                    case ((fun(Target_N67050) -> (erlang:get({Target_N67050, '$class'})):getYP(Target_N67050) end)(erlang:get({local, ?MODULE, 'N66218', farAllbinaryLayer})) > (fun(Target_N67066) -> (erlang:get({Target_N67066, '$class'})):getYP(Target_N67066) end)(erlang:get({local, ?MODULE, 'N66218', ownerLayerInterface}))) of
                     true ->
-                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'UP')));
+                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'UP')));
                     false ->
-                    case ((fun(Target_N67089) -> (erlang:get({Target_N67089, '$class'})):getYP(Target_N67089) end)(erlang:get({local, ?MODULE, 'N66217', farAllbinaryLayer})) < (fun(Target_N67105) -> (erlang:get({Target_N67105, '$class'})):getYP(Target_N67105) end)(erlang:get({local, ?MODULE, 'N66217', ownerLayerInterface}))) of
+                    case ((fun(Target_N67090) -> (erlang:get({Target_N67090, '$class'})):getYP(Target_N67090) end)(erlang:get({local, ?MODULE, 'N66218', farAllbinaryLayer})) < (fun(Target_N67106) -> (erlang:get({Target_N67106, '$class'})):getYP(Target_N67106) end)(erlang:get({local, ?MODULE, 'N66218', ownerLayerInterface}))) of
                     true ->
-                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'DOWN')));
+                    (erlang:get({This, '$class'})):processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'DOWN')));
                     false -> ok
                 end
                 end

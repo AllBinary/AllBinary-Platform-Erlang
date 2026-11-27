@@ -60,6 +60,9 @@ new(Payment) ->
     This.
 
 '$init'(This, Payment) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Payment, 'ServletRequest')), '$ctor_N67872'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66457} -> apply(?MODULE, AllBinaryCtor_N66457, [This, Payment]);
+        false ->
     init_fields(This),
         erlang:put({This, name}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'NAME')))),
         erlang:put({This, type}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'TYPE')))),
@@ -84,8 +87,26 @@ new(Payment) ->
         erlang:put({This, checkType}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'CHECKTYPE')))),
         erlang:put({This, driversLicense}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'DRIVERSLICENSE')))),
         erlang:put({This, magneticInkCheckReader}, (erlang:get({Payment, '$class'})):get(Payment, erlang:get(allbinary_java:static_key('PaymentData', 'MAGNETICINKCHECKREADER'))))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N67872'(This, Request) ->
+    init_fields(This),
+        erlang:put({This, name}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'NAME')))),
+        erlang:put({This, type}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'TYPE')))),
+        erlang:put({This, expiration}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'EXPIRATION')))),
+        erlang:put({This, number}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'NUMBER')))),
+        erlang:put({This, tenderType}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'TENDERTYPE')))),
+        erlang:put({This, transactionType}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'TRANSACTIONTYPE')))),
+        erlang:put({This, aba}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'ABA')))),
+        erlang:put({This, account}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'ACCOUNT')))),
+        erlang:put({This, accountType}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'ACCOUNTTYPE')))),
+        erlang:put({This, authorizationCode}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'AUTHORIZATIONCODE')))),
+        erlang:put({This, checkNumber}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'CHECKNUMBER')))),
+        erlang:put({This, checkType}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'CHECKTYPE')))),
+        erlang:put({This, driversLicense}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'DRIVERSLICENSE')))),
+        erlang:put({This, magneticInkCheckReader}, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('PaymentData', 'MAGNETICINKCHECKREADER')))).
 
 
 new() ->

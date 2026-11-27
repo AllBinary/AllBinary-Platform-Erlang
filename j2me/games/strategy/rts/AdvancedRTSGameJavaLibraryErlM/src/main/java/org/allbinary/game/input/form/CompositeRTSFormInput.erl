@@ -15,7 +15,7 @@
 % import org.allbinary.game.layer.RTSPlayerLayerInterface
 % import org.allbinary.graphics.form.item.ABCustomItem
 % import org.allbinary.string.CommonStrings
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
 % import org.allbinary.graphics.GPoint

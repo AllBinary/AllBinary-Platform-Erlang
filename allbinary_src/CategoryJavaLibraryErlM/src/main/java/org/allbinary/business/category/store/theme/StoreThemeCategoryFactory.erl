@@ -120,19 +120,10 @@ getInstance(This, CategoryPath, Level) when (is_list(CategoryPath) orelse Catego
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getInstance(This, Node, Level) when is_integer(Level) ->
-        try
-        try
-            CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(Node),
-            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68554) -> (erlang:get({Target_N68554, '$class'})):contains(Target_N68554, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N68613) -> (erlang:get({Target_N68613, '$class'})):put(Target_N68613, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(Node, int)", E) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            throw({'$return', undefined})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'HashMap')), getInstance__LHashMap_2I}, {false, undefined}]) of
+        {true, AllBinaryOverload_N68403} -> apply(?MODULE, AllBinaryOverload_N68403, [This, Node, Level]);
+        false -> getInstance__LNode_2I(This, Node, Level)
+    end
 % unreachable Java overload getInstance(HashMap categoryPropertiesHashMap, INT level) has the same guards as an earlier clause
 .
 
@@ -196,19 +187,10 @@ getInstance(This, RootCategoryInterface, ParentCategoryInterface, CategoryPath) 
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getInstance(This, RootCategoryInterface, ParentCategoryInterface, Node) ->
-        try
-        try
-            CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(Node),
-            throw({'$return', 'StoreThemeCategory':new(erlang:get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68916) -> (erlang:get({Target_N68916, '$class'})):contains(Target_N68916, erlang:get({'LogConfigTypeFactory':getInstance(), 'ENTITYFACTORYERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N68975) -> (erlang:get({Target_N68975, '$class'})):put(Target_N68975, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface, Node, int)", E) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            throw({'$return', undefined})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'HashMap')), getInstance__LCategoryInterface_2LCategoryInterface_2LHashMap_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N68757} -> apply(?MODULE, AllBinaryOverload_N68757, [This, RootCategoryInterface, ParentCategoryInterface, Node]);
+        false -> getInstance__LCategoryInterface_2LCategoryInterface_2LNode_2(This, RootCategoryInterface, ParentCategoryInterface, Node)
+    end
 % unreachable Java overload getInstance(CategoryInterface rootCategoryInterface, CategoryInterface parentCategoryInterface, HashMap categoryPropertiesHashMap) has the same guards as an earlier clause
 .
 

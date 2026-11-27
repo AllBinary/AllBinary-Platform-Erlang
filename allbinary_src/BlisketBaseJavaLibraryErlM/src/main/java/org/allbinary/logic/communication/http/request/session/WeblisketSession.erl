@@ -50,9 +50,24 @@ new(HashMap, PageContext) ->
     This.
 
 '$init'(This, HashMap, PageContext) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(PageContext, 'HttpServletRequest')), '$ctor_N66371'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66264} -> apply(?MODULE, AllBinaryCtor_N66264, [This, HashMap, PageContext]);
+        false ->
         '$init'(This, HashMap, (erlang:get({PageContext, '$class'})):getRequest(PageContext))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66371'(This, HashMap, HttpServletRequest) ->
+    init_fields(This),
+        PropertiesHashMap = HashMap,
+        Request = HttpServletRequest,
+        erlang:put({This, session}, (erlang:get({Request, '$class'})):getSession(Request, true)),
+        case ((erlang:get({This, '$class'})):getStoreName(This) =:= undefined) of
+            true ->
+            (erlang:get({This, '$class'})):setStoreName(This, (erlang:get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'})));
+            false -> ok
+        end.
 
 
 getId(This) ->

@@ -52,12 +52,12 @@ get(This) ->
             ResourceUtil = 'ResourceUtil':getInstance(),
             InputStream = (erlang:get({ResourceUtil, '$class'})):getResourceAsStream(ResourceUtil, erlang:get({This, 'FILE_NAME'})),
             InputStreamReader = 'InputStreamReader':new(InputStream),
-            Chars = array:new(30, {default, 0}),
-            Size = (erlang:get({InputStreamReader, '$class'})):read(InputStreamReader, Chars),
+            erlang:put({local, ?MODULE, 'N65945', chars}, array:new(30, {default, 0})),
+            Size = (erlang:get({InputStreamReader, '$class'})):read(InputStreamReader, erlang:get({local, ?MODULE, 'N65945', chars})),
             erlang:put({local, ?MODULE, 'N65945', partnerString}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
             case (Size > 0) of
                 true ->
-                erlang:put({local, ?MODULE, 'N65945', partnerString}, allbinary_java:to_string(Chars, 0, Size));
+                erlang:put({local, ?MODULE, 'N65945', partnerString}, allbinary_java:to_string(erlang:get({local, ?MODULE, 'N65945', chars}), 0, Size));
                 false -> ok
             end,
             (erlang:get({InputStreamReader, '$class'})):close(InputStreamReader),

@@ -66,27 +66,10 @@ isValid(This, AnyType) ->
 
 % throws Exception
 log(FileItem) ->
-        LogUtil = 'LogUtil':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        CommonSeps = 'CommonSeps':getInstance(),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "FileItem Log:"),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Content Type:"),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({FileItem, '$class'})):getContentType(FileItem)),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Field Name:"),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({FileItem, '$class'})):getFieldName(FileItem)),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Name:"),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (erlang:get({FileItem, '$class'})):getName(FileItem)),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Size:"),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Not Calculated Yet"),
-        case (fun(Target_N66901) -> (erlang:get({Target_N66901, '$class'})):contains(Target_N66901, erlang:get({'LogConfigTypeFactory':getInstance(), 'HTTP'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-            true ->
-            (erlang:get({LogUtil, '$class'})):putF(LogUtil, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), getInstance(), "log()");
-            false -> ok
-        end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(FileItem, 'FileItem')), log__LFileItem_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66305} -> apply(?MODULE, AllBinaryOverload_N66305, [FileItem]);
+        false -> log__LFileItemStream_2(FileItem)
+    end
 % unreachable Java overload log(FileItem fileItem) has the same guards as an earlier clause
 .
 

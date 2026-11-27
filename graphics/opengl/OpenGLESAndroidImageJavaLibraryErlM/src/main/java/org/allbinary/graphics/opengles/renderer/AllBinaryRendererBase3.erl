@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.opengles.renderer
 % import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.image.opengles.OpenGLESImage
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.util.BasicArrayListD
@@ -39,8 +39,8 @@ new() ->
 
 % throws Exception
 update(This, Gl) ->
-        (fun Loop() -> case ((fun(Target_N65925) -> (erlang:get({Target_N65925, '$class'})):size(Target_N65925) end)(erlang:get({This, list})) > 0) of true ->
-            OpenGLESImage = (fun(Target_N65810) -> (erlang:get({Target_N65810, '$class'})):removeAt(Target_N65810, 0) end)(erlang:get({This, list})),
+        (fun Loop() -> case ((fun(Target_N65926) -> (erlang:get({Target_N65926, '$class'})):size(Target_N65926) end)(erlang:get({This, list})) > 0) of true ->
+            OpenGLESImage = (fun(Target_N65811) -> (erlang:get({Target_N65811, '$class'})):removeAt(Target_N65811, 0) end)(erlang:get({This, list})),
             case (OpenGLESImage =/= undefined) of
                 true ->
                 (erlang:get({OpenGLESImage, '$class'})):set(OpenGLESImage, Gl);
@@ -50,5 +50,5 @@ update(This, Gl) ->
         false -> ok end end)().
 
 add(This, Image) ->
-        (fun(Target_N66020) -> (erlang:get({Target_N66020, '$class'})):add(Target_N66020, Image) end)(erlang:get({This, list})).
+        (fun(Target_N66021) -> (erlang:get({Target_N66021, '$class'})):add(Target_N66021, Image) end)(erlang:get({This, list})).
 

@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.form.item
 % import javax.microedition.lcdui.Command
-% import javax.microedition.lcdui.ImageItem
+% import javax.microedition.lcdui.MidpImageItem
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
 % import org.allbinary.graphics.form.ScreenInfo
@@ -47,35 +47,35 @@ new(VisitorInterface) ->
 getInstance(This, Vector, BackgroundBasicColor, ForegroundBasicColor) ->
         VectorUtil = 'VectorUtil':getInstance(),
         Size = (erlang:get({VectorUtil, '$class'})):getSize(VectorUtil, Vector),
-        (fun(Target_N66147) -> (erlang:get({Target_N66147, '$class'})):clear(Target_N66147) end)(erlang:get({This, list})),
-        erlang:put({local, ?MODULE, 'N66029', textItem}, undefined),
-        erlang:put({local, ?MODULE, 'N66029', priorityLimit}, 7),
+        (fun(Target_N66148) -> (erlang:get({Target_N66148, '$class'})):clear(Target_N66148) end)(erlang:get({This, list})),
+        erlang:put({local, ?MODULE, 'N66030', textItem}, undefined),
+        erlang:put({local, ?MODULE, 'N66030', priorityLimit}, 7),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
         IsLargeEnoughDisplayForBigMenu = ((((erlang:get({DisplayInfo, '$class'})):isPortrait(DisplayInfo) andalso ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) >= erlang:get({'ScreenInfo':getInstance(), 'MEDIUM_WIDTH'})))) orelse (((not (erlang:get({DisplayInfo, '$class'})):isPortrait(DisplayInfo)) andalso ((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) >= erlang:get({'ScreenInfo':getInstance(), 'MEDIUM_WIDTH'}))))),
         case ((not IsLargeEnoughDisplayForBigMenu) andalso (Size > 3)) of
             true ->
-            erlang:put({local, ?MODULE, 'N66029', priorityLimit}, 3);
+            erlang:put({local, ?MODULE, 'N66030', priorityLimit}, 3);
             false -> ok
         end,
-        erlang:put({local, ?MODULE, 'N66029', command}, undefined),
+        erlang:put({local, ?MODULE, 'N66030', command}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N66029', command}, (erlang:get({VectorUtil, '$class'})):elementAt(VectorUtil, Vector, Index)),
-            case ((fun(Target_N66624) -> (erlang:get({Target_N66624, '$class'})):getPriority(Target_N66624) end)(erlang:get({local, ?MODULE, 'N66029', command})) < erlang:get({local, ?MODULE, 'N66029', priorityLimit})) of
+            erlang:put({local, ?MODULE, 'N66030', command}, (erlang:get({VectorUtil, '$class'})):elementAt(VectorUtil, Vector, Index)),
+            case ((fun(Target_N66625) -> (erlang:get({Target_N66625, '$class'})):getPriority(Target_N66625) end)(erlang:get({local, ?MODULE, 'N66030', command})) < erlang:get({local, ?MODULE, 'N66030', priorityLimit})) of
                 true ->
-                ABoolean = (fun(Target_N66668) -> (erlang:get({Target_N66668, '$class'})):visit(Target_N66668, erlang:get({local, ?MODULE, 'N66029', command})) end)(erlang:get({This, visitorInterface})),
+                ABoolean = (fun(Target_N66669) -> (erlang:get({Target_N66669, '$class'})):visit(Target_N66669, erlang:get({local, ?MODULE, 'N66030', command})) end)(erlang:get({This, visitorInterface})),
                 case (erlang:get({ABoolean, '$class'})):booleanValue(ABoolean) of
                     true ->
-                    erlang:put({local, ?MODULE, 'N66029', textItem}, 'CommandTextItem':new(erlang:get({local, ?MODULE, 'N66029', command}), erlang:get(allbinary_java:static_key('ImageItem', 'LAYOUT_DEFAULT')), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), BackgroundBasicColor, ForegroundBasicColor)),
-                    (fun(Target_N66850) -> (erlang:get({Target_N66850, '$class'})):add(Target_N66850, erlang:get({local, ?MODULE, 'N66029', textItem})) end)(erlang:get({This, list}));
+                    erlang:put({local, ?MODULE, 'N66030', textItem}, 'CommandTextItem':new(erlang:get({local, ?MODULE, 'N66030', command}), erlang:get(allbinary_java:static_key('MidpImageItem', 'LAYOUT_DEFAULT')), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), BackgroundBasicColor, ForegroundBasicColor)),
+                    (fun(Target_N66852) -> (erlang:get({Target_N66852, '$class'})):add(Target_N66852, erlang:get({local, ?MODULE, 'N66030', textItem})) end)(erlang:get({This, list}));
                     false -> ok
                 end;
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        erlang:put({local, ?MODULE, 'N66029', textItemArray}, array:new((fun(Target_N66991) -> (erlang:get({Target_N66991, '$class'})):size(Target_N66991) end)(erlang:get({This, list})), {default, undefined})),
-        Size2 = array:size(erlang:get({local, ?MODULE, 'N66029', textItemArray})),
+        erlang:put({local, ?MODULE, 'N66030', textItemArray}, array:new((fun(Target_N66993) -> (erlang:get({Target_N66993, '$class'})):size(Target_N66993) end)(erlang:get({This, list})), {default, undefined})),
+        Size2 = array:size(erlang:get({local, ?MODULE, 'N66030', textItemArray})),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N66029', textItemArray}, array:set(Index, array:get(Index, erlang:get({erlang:get({This, list}), objectArray})), erlang:get({local, ?MODULE, 'N66029', textItemArray})))
+            erlang:put({local, ?MODULE, 'N66030', textItemArray}, array:set(Index, array:get(Index, erlang:get({erlang:get({This, list}), objectArray})), erlang:get({local, ?MODULE, 'N66030', textItemArray})))
         end, lists:seq(0, Size2 - 1)),
-        erlang:get({local, ?MODULE, 'N66029', textItemArray}).
+        erlang:get({local, ?MODULE, 'N66030', textItemArray}).
 

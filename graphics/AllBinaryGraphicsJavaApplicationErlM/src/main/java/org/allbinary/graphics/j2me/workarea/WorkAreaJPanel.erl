@@ -40,6 +40,10 @@
 % import java.awt.event.KeyAdapter
 % import java.awt.event.KeyEvent
 % import javax.swing.JPanel
+% import org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface
+% import org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel
+% import org.allbinary.graphics.j2me.workarea.WorkAreaDom
+% import org.allbinary.graphics.j2me.workarea.WorkAreaJPanel.WorkAreaJPanel_Anon_initComponents_1
 
 -module('WorkAreaJPanel').
 -allbinary_package('org.allbinary.graphics.j2me.workarea').
@@ -87,10 +91,10 @@ new(Name, Dimension, X, Y) when (is_list(Name) orelse Name =:= undefined), is_in
             (erlang:get({This, '$class'})):initMyComponents(This, Dimension),
             erlang:put({This, workAreaJTreeJPanel}, 'WorkAreaJTreeJPanel':new(erlang:get({This, name}))),
             CanvasJPanel = 'CanvasJPanel':new(erlang:get({This, workAreaJTreeJPanel}), (erlang:get({This, '$class'})):getSize(This), X, Y),
-            (fun(Target_N66912) -> (erlang:get({Target_N66912, '$class'})):add(Target_N66912, CanvasJPanel) end)(erlang:get({This, canvasJPanelList})),
+            (fun(Target_N67003) -> (erlang:get({Target_N67003, '$class'})):add(Target_N67003, CanvasJPanel) end)(erlang:get({This, canvasJPanelList})),
             erlang:put({This, selectedFrame}, 0),
-            (fun(Target_N66970) -> (erlang:get({Target_N66970, '$class'})):set(Target_N66970, erlang:get({This, workAreaJTreeJPanel})) end)(erlang:get({This, propertiesJPanel})),
-            (fun(Target_N67007) -> (erlang:get({Target_N67007, '$class'})):add(Target_N67007, CanvasJPanel) end)(erlang:get({This, canvasHolderJPanel}))
+            (fun(Target_N67061) -> (erlang:get({Target_N67061, '$class'})):set(Target_N67061, erlang:get({This, workAreaJTreeJPanel})) end)(erlang:get({This, propertiesJPanel})),
+            (fun(Target_N67098) -> (erlang:get({Target_N67098, '$class'})):add(Target_N67098, CanvasJPanel) end)(erlang:get({This, canvasHolderJPanel}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end.
@@ -114,15 +118,15 @@ new(WorkAreaDom, Dimension) ->
             lists:foreach(fun(Index) ->
                 Node = (erlang:get({CanvasNodeList, '$class'})):get(CanvasNodeList, Index),
                 CanvasJPanel = 'CanvasJPanel':new(erlang:get({This, workAreaJTreeJPanel}), (erlang:get({This, '$class'})):getSize(This), 'CanvasDom':new(Node)),
-                (fun(Target_N67523) -> (erlang:get({Target_N67523, '$class'})):add(Target_N67523, CanvasJPanel) end)(erlang:get({This, canvasJPanelList}))
+                (fun(Target_N67614) -> (erlang:get({Target_N67614, '$class'})):add(Target_N67614, CanvasJPanel) end)(erlang:get({This, canvasJPanelList}))
             end, lists:seq(0, NumberOfFrames - 1)),
             erlang:put({This, selectedFrame}, 0),
-            (fun(Target_N67647) -> (erlang:get({Target_N67647, '$class'})):add(Target_N67647, (erlang:get({This, '$class'})):getCurrentFrame(This)) end)(erlang:get({This, canvasHolderJPanel})),
-            (fun(Target_N67696) -> (erlang:get({Target_N67696, '$class'})):set(Target_N67696, erlang:get({This, workAreaJTreeJPanel})) end)(erlang:get({This, propertiesJPanel}))
+            (fun(Target_N67738) -> (erlang:get({Target_N67738, '$class'})):add(Target_N67738, (erlang:get({This, '$class'})):getCurrentFrame(This)) end)(erlang:get({This, canvasHolderJPanel})),
+            (fun(Target_N67787) -> (erlang:get({Target_N67787, '$class'})):set(Target_N67787, erlang:get({This, workAreaJTreeJPanel})) end)(erlang:get({This, propertiesJPanel}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             case 'LOGGING':contains(erlang:get(allbinary_java:static_key('LOGGING', 'LOADINGERROR'))) of
                 true ->
-                (fun(Target_N67788) -> (erlang:get({Target_N67788, '$class'})):put(Target_N67788, "Constructor Error", This, "WorkAreaJPanel", E) end)(erlang:get({This, logUtil}));
+                (fun(Target_N67879) -> (erlang:get({Target_N67879, '$class'})):put(Target_N67879, "Constructor Error", This, "WorkAreaJPanel", E) end)(erlang:get({This, logUtil}));
                 false -> ok
             end,
             erlang:error(E)
@@ -131,48 +135,48 @@ new(WorkAreaDom, Dimension) ->
 initMyComponents(This, Dimension) ->
         erlang:put({This, workAreaJTreeJPanel}, 'WorkAreaJTreeJPanel':new(erlang:get({This, name}))),
         erlang:put({This, canvasHolderJPanel}, 'JPanel':new()),
-        (fun(Target_N68018) -> (erlang:get({Target_N68018, '$class'})):setSize(Target_N68018, Dimension) end)(erlang:get({This, canvasHolderJPanel})),
-        (fun(Target_N68052) -> (erlang:get({Target_N68052, '$class'})):setLayout(Target_N68052, 'GridLayout':new(1, 1)) end)(erlang:get({This, canvasHolderJPanel})),
+        (fun(Target_N68109) -> (erlang:get({Target_N68109, '$class'})):setSize(Target_N68109, Dimension) end)(erlang:get({This, canvasHolderJPanel})),
+        (fun(Target_N68143) -> (erlang:get({Target_N68143, '$class'})):setLayout(Target_N68143, 'GridLayout':new(1, 1)) end)(erlang:get({This, canvasHolderJPanel})),
         (erlang:get({This, '$class'})):setSize(This, Dimension),
         erlang:put({This, canvasJPanelList}, 'LinkedList':new()),
         GridBagLayout = 'GridBagLayout':new(),
-        erlang:put({local, ?MODULE, 'N67929', gridBagConstraints}, 'GridBagConstraints':new()),
-        (fun(Target_N68237) -> (erlang:get({Target_N68237, '$class'})):setLayout(Target_N68237, GridBagLayout) end)(erlang:get({This, innerJPanel})),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), gridx}, 0),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), gridy}, 0),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), gridwidth}, 1),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), fill}, erlang:get(allbinary_java:static_key('GridBagConstraints', 'BOTH'))),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), weightx}, 0.05),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), weighty}, 0.05),
+        erlang:put({local, ?MODULE, 'N68020', gridBagConstraints}, 'GridBagConstraints':new()),
+        (fun(Target_N68328) -> (erlang:get({Target_N68328, '$class'})):setLayout(Target_N68328, GridBagLayout) end)(erlang:get({This, innerJPanel})),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), gridx}, 0),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), gridy}, 0),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), gridwidth}, 1),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), fill}, erlang:get(allbinary_java:static_key('GridBagConstraints', 'BOTH'))),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), weightx}, 0.05),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), weighty}, 0.05),
         ToolJPanel = 'ToolJPanel':new(),
-        (erlang:get({GridBagLayout, '$class'})):setConstraints(GridBagLayout, ToolJPanel, erlang:get({local, ?MODULE, 'N67929', gridBagConstraints})),
-        (fun(Target_N68543) -> (erlang:get({Target_N68543, '$class'})):add(Target_N68543, ToolJPanel) end)(erlang:get({This, innerJPanel})),
-        erlang:put({local, ?MODULE, 'N67929', gridBagConstraints}, 'GridBagConstraints':new()),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), gridx}, 1),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), gridy}, 0),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), gridwidth}, 6),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), fill}, erlang:get(allbinary_java:static_key('GridBagConstraints', 'BOTH'))),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), weightx}, 1),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), weighty}, 1),
-        (erlang:get({GridBagLayout, '$class'})):setConstraints(GridBagLayout, erlang:get({This, canvasHolderJPanel}), erlang:get({local, ?MODULE, 'N67929', gridBagConstraints})),
-        (fun(Target_N68838) -> (erlang:get({Target_N68838, '$class'})):add(Target_N68838, erlang:get({This, canvasHolderJPanel})) end)(erlang:get({This, innerJPanel})),
-        erlang:put({local, ?MODULE, 'N67929', gridBagConstraints}, 'GridBagConstraints':new()),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), gridx}, 8),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), gridy}, 0),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), gridwidth}, erlang:get(allbinary_java:static_key('GridBagConstraints', 'REMAINDER'))),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), fill}, erlang:get(allbinary_java:static_key('GridBagConstraints', 'BOTH'))),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), weightx}, 0.1),
-        erlang:put({erlang:get({local, ?MODULE, 'N67929', gridBagConstraints}), weighty}, 0.1),
+        (erlang:get({GridBagLayout, '$class'})):setConstraints(GridBagLayout, ToolJPanel, erlang:get({local, ?MODULE, 'N68020', gridBagConstraints})),
+        (fun(Target_N68634) -> (erlang:get({Target_N68634, '$class'})):add(Target_N68634, ToolJPanel) end)(erlang:get({This, innerJPanel})),
+        erlang:put({local, ?MODULE, 'N68020', gridBagConstraints}, 'GridBagConstraints':new()),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), gridx}, 1),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), gridy}, 0),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), gridwidth}, 6),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), fill}, erlang:get(allbinary_java:static_key('GridBagConstraints', 'BOTH'))),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), weightx}, 1),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), weighty}, 1),
+        (erlang:get({GridBagLayout, '$class'})):setConstraints(GridBagLayout, erlang:get({This, canvasHolderJPanel}), erlang:get({local, ?MODULE, 'N68020', gridBagConstraints})),
+        (fun(Target_N68929) -> (erlang:get({Target_N68929, '$class'})):add(Target_N68929, erlang:get({This, canvasHolderJPanel})) end)(erlang:get({This, innerJPanel})),
+        erlang:put({local, ?MODULE, 'N68020', gridBagConstraints}, 'GridBagConstraints':new()),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), gridx}, 8),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), gridy}, 0),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), gridwidth}, erlang:get(allbinary_java:static_key('GridBagConstraints', 'REMAINDER'))),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), fill}, erlang:get(allbinary_java:static_key('GridBagConstraints', 'BOTH'))),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), weightx}, 0.1),
+        erlang:put({erlang:get({local, ?MODULE, 'N68020', gridBagConstraints}), weighty}, 0.1),
         erlang:put({This, propertiesJPanel}, 'PropertiesJPanel':new()),
-        (erlang:get({GridBagLayout, '$class'})):setConstraints(GridBagLayout, erlang:get({This, propertiesJPanel}), erlang:get({local, ?MODULE, 'N67929', gridBagConstraints})),
-        (fun(Target_N69184) -> (erlang:get({Target_N69184, '$class'})):add(Target_N69184, erlang:get({This, propertiesJPanel})) end)(erlang:get({This, innerJPanel})),
+        (erlang:get({GridBagLayout, '$class'})):setConstraints(GridBagLayout, erlang:get({This, propertiesJPanel}), erlang:get({local, ?MODULE, 'N68020', gridBagConstraints})),
+        (fun(Target_N69275) -> (erlang:get({Target_N69275, '$class'})):add(Target_N69275, erlang:get({This, propertiesJPanel})) end)(erlang:get({This, innerJPanel})),
         'MyCanvasEventService':addListener(This).
 
 getCanvasHashMap(This) ->
-        CanvasJPanelHashMap = (fun(Target_N69319) -> (erlang:get({Target_N69319, '$class'})):createHashMap(Target_N69319) end)('StdUtil':getInstance()),
-        Size = (fun(Target_N69377) -> (erlang:get({Target_N69377, '$class'})):size(Target_N69377) end)(erlang:get({This, canvasJPanelList})),
+        CanvasJPanelHashMap = (fun(Target_N69410) -> (erlang:get({Target_N69410, '$class'})):createHashMap(Target_N69410) end)('StdUtil':getInstance()),
+        Size = (fun(Target_N69468) -> (erlang:get({Target_N69468, '$class'})):size(Target_N69468) end)(erlang:get({This, canvasJPanelList})),
         lists:foreach(fun(Index) ->
-            CanvasJPanel = (fun(Target_N69437) -> (erlang:get({Target_N69437, '$class'})):get(Target_N69437, Index) end)(erlang:get({This, canvasJPanelList})),
+            CanvasJPanel = (fun(Target_N69528) -> (erlang:get({Target_N69528, '$class'})):get(Target_N69528, Index) end)(erlang:get({This, canvasJPanelList})),
             (erlang:get({CanvasJPanelHashMap, '$class'})):put(CanvasJPanelHashMap, (erlang:get({CanvasJPanel, '$class'})):getTreeNode(CanvasJPanel), Index)
         end, lists:seq(0, Size - 1)),
         CanvasJPanelHashMap.
@@ -195,19 +199,19 @@ setName(This, Argument1) ->
     'JPanel':setName(This, Argument1).
 
 disableCanvas(This) ->
-        (fun(Target_N69938) -> (erlang:get({Target_N69938, '$class'})):removeAll(Target_N69938) end)(erlang:get({This, canvasHolderJPanel})).
+        (fun(Target_N70029) -> (erlang:get({Target_N70029, '$class'})):removeAll(Target_N70029) end)(erlang:get({This, canvasHolderJPanel})).
 
 enableCanvas(This) ->
-        (fun(Target_N69986) -> (erlang:get({Target_N69986, '$class'})):add(Target_N69986, (erlang:get({This, '$class'})):getCurrentFrame(This)) end)(erlang:get({This, canvasHolderJPanel})).
+        (fun(Target_N70077) -> (erlang:get({Target_N70077, '$class'})):add(Target_N70077, (erlang:get({This, '$class'})):getCurrentFrame(This)) end)(erlang:get({This, canvasHolderJPanel})).
 
 deselect(This) ->
         'JPanel':setVisible(This, false).
 
 select(This) ->
         'JPanel':setVisible(This, true),
-        case ((fun(Target_N70133) -> (erlang:get({Target_N70133, '$class'})):getComponentCount(Target_N70133) end)(erlang:get({This, canvasHolderJPanel})) =:= 1) of
+        case ((fun(Target_N70224) -> (erlang:get({Target_N70224, '$class'})):getComponentCount(Target_N70224) end)(erlang:get({This, canvasHolderJPanel})) =:= 1) of
             true ->
-            Component = (fun(Target_N70180) -> (erlang:get({Target_N70180, '$class'})):getComponent(Target_N70180, 0) end)(erlang:get({This, canvasHolderJPanel})),
+            Component = (fun(Target_N70271) -> (erlang:get({Target_N70271, '$class'})):getComponent(Target_N70271, 0) end)(erlang:get({This, canvasHolderJPanel})),
             case (Component =/= undefined) of
                 true ->
                 (erlang:get({Component, '$class'})):repaint(Component);
@@ -217,35 +221,31 @@ select(This) ->
         end.
 
 changeZoom(This, Factor) when is_integer(Factor) ->
-        Size = (fun(Target_N70315) -> (erlang:get({Target_N70315, '$class'})):size(Target_N70315) end)(erlang:get({This, canvasJPanelList})),
+        Size = (fun(Target_N70406) -> (erlang:get({Target_N70406, '$class'})):size(Target_N70406) end)(erlang:get({This, canvasJPanelList})),
         lists:foreach(fun(Index) ->
-            CanvasJPanel = (fun(Target_N70368) -> (erlang:get({Target_N70368, '$class'})):get(Target_N70368, Index) end)(erlang:get({This, canvasJPanelList})),
-            (fun(Target_N70426) -> (erlang:get({Target_N70426, '$class'})):setZoom(Target_N70426, ((fun(Target_N70455) -> (erlang:get({Target_N70455, '$class'})):getZoom(Target_N70455) end)((erlang:get({CanvasJPanel, '$class'})):getGrid(CanvasJPanel)) + Factor)) end)((erlang:get({CanvasJPanel, '$class'})):getGrid(CanvasJPanel))
+            CanvasJPanel = (fun(Target_N70459) -> (erlang:get({Target_N70459, '$class'})):get(Target_N70459, Index) end)(erlang:get({This, canvasJPanelList})),
+            (fun(Target_N70517) -> (erlang:get({Target_N70517, '$class'})):setZoom(Target_N70517, ((fun(Target_N70546) -> (erlang:get({Target_N70546, '$class'})):getZoom(Target_N70546) end)((erlang:get({CanvasJPanel, '$class'})):getGrid(CanvasJPanel)) + Factor)) end)((erlang:get({CanvasJPanel, '$class'})):getGrid(CanvasJPanel))
         end, lists:seq(0, Size - 1));
 changeZoom(This, Argument1) ->
     'JPanel':changeZoom(This, Argument1).
 
 getCurrentFrame(This) ->
-        (fun(Target_N70608) -> (erlang:get({Target_N70608, '$class'})):get(Target_N70608, erlang:get({This, selectedFrame})) end)(erlang:get({This, canvasJPanelList})).
+        (fun(Target_N70699) -> (erlang:get({Target_N70699, '$class'})):get(Target_N70699, erlang:get({This, selectedFrame})) end)(erlang:get({This, canvasJPanelList})).
 
 initDuplicate(This, NewCanvasJPanel) ->
         case (NewCanvasJPanel =/= undefined) of
             true ->
-            (fun(Target_N70708) -> (erlang:get({Target_N70708, '$class'})):add(Target_N70708, NewCanvasJPanel) end)(erlang:get({This, canvasJPanelList})),
-            (erlang:get({This, '$class'})):select(This, ((fun(Target_N70758) -> (erlang:get({Target_N70758, '$class'})):size(Target_N70758) end)(erlang:get({This, canvasJPanelList})) - 1));
+            (fun(Target_N70799) -> (erlang:get({Target_N70799, '$class'})):add(Target_N70799, NewCanvasJPanel) end)(erlang:get({This, canvasJPanelList})),
+            (erlang:get({This, '$class'})):select(This, ((fun(Target_N70849) -> (erlang:get({Target_N70849, '$class'})):size(Target_N70849) end)(erlang:get({This, canvasJPanelList})) - 1));
             false -> ok
         end.
 
 % throws Exception
 duplicate(This, TreeNode) ->
-        CanvasJPanelHashMap = (erlang:get({This, '$class'})):getCanvasHashMap(This),
-        case (erlang:get({CanvasJPanelHashMap, '$class'})):containsKey(CanvasJPanelHashMap, TreeNode) of
-            true ->
-            FrameInteger = (erlang:get({CanvasJPanelHashMap, '$class'})):get(CanvasJPanelHashMap, TreeNode),
-            CanvasJPanel = (fun(Target_N70986) -> (erlang:get({Target_N70986, '$class'})):get(Target_N70986, (erlang:get({FrameInteger, '$class'})):intValue(FrameInteger)) end)(erlang:get({This, canvasJPanelList})),
-            (erlang:get({This, '$class'})):initDuplicate(This, (erlang:get({CanvasJPanel, '$class'})):duplicate(CanvasJPanel));
-            false -> ok
-        end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(TreeNode, 'MyCanvasEvent')), duplicate__LMyCanvasEvent_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N70916} -> apply(?MODULE, AllBinaryOverload_N70916, [This, TreeNode]);
+        false -> duplicate__LMutableTreeNode_2(This, TreeNode)
+    end
 % unreachable Java overload duplicate(MyCanvasEvent evt) has the same guards as an earlier clause
 .
 
@@ -255,7 +255,7 @@ duplicate__LMutableTreeNode_2(This, TreeNode) ->
         case (erlang:get({CanvasJPanelHashMap, '$class'})):containsKey(CanvasJPanelHashMap, TreeNode) of
             true ->
             FrameInteger = (erlang:get({CanvasJPanelHashMap, '$class'})):get(CanvasJPanelHashMap, TreeNode),
-            CanvasJPanel = (fun(Target_N70986) -> (erlang:get({Target_N70986, '$class'})):get(Target_N70986, (erlang:get({FrameInteger, '$class'})):intValue(FrameInteger)) end)(erlang:get({This, canvasJPanelList})),
+            CanvasJPanel = (fun(Target_N71077) -> (erlang:get({Target_N71077, '$class'})):get(Target_N71077, (erlang:get({FrameInteger, '$class'})):intValue(FrameInteger)) end)(erlang:get({This, canvasJPanelList})),
             (erlang:get({This, '$class'})):initDuplicate(This, (erlang:get({CanvasJPanel, '$class'})):duplicate(CanvasJPanel));
             false -> ok
         end.
@@ -299,43 +299,40 @@ autoMirror(This) ->
         (erlang:get({This, '$class'})):initDuplicate(This, NewCanvasJPanel).
 
 select(This, Index) when is_integer(Index) ->
-        case (Index < (fun(Target_N72095) -> (erlang:get({Target_N72095, '$class'})):size(Target_N72095) end)(erlang:get({This, canvasJPanelList}))) of
+        case (Index < (fun(Target_N72186) -> (erlang:get({Target_N72186, '$class'})):size(Target_N72186) end)(erlang:get({This, canvasJPanelList}))) of
             true ->
-            CanvasJPanel = (fun(Target_N72134) -> (erlang:get({Target_N72134, '$class'})):get(Target_N72134, Index) end)(erlang:get({This, canvasJPanelList})),
+            CanvasJPanel = (fun(Target_N72225) -> (erlang:get({Target_N72225, '$class'})):get(Target_N72225, Index) end)(erlang:get({This, canvasJPanelList})),
             case (CanvasJPanel =/= undefined) of
                 true ->
-                (fun(Target_N72216) -> (erlang:get({Target_N72216, '$class'})):removeAll(Target_N72216) end)(erlang:get({This, canvasHolderJPanel})),
-                (fun(Target_N72239) -> (erlang:get({Target_N72239, '$class'})):add(Target_N72239, CanvasJPanel) end)(erlang:get({This, canvasHolderJPanel})),
+                (fun(Target_N72307) -> (erlang:get({Target_N72307, '$class'})):removeAll(Target_N72307) end)(erlang:get({This, canvasHolderJPanel})),
+                (fun(Target_N72330) -> (erlang:get({Target_N72330, '$class'})):add(Target_N72330, CanvasJPanel) end)(erlang:get({This, canvasHolderJPanel})),
                 erlang:put({This, selectedFrame}, Index),
                 (erlang:get({CanvasJPanel, '$class'})):changed(CanvasJPanel),
-                (fun(Target_N72321) -> (erlang:get({Target_N72321, '$class'})):repaint(Target_N72321) end)(erlang:get({This, canvasHolderJPanel})),
+                (fun(Target_N72412) -> (erlang:get({Target_N72412, '$class'})):repaint(Target_N72412) end)(erlang:get({This, canvasHolderJPanel})),
                 (erlang:get({CanvasJPanel, '$class'})):repaint(CanvasJPanel);
                 false -> ok
             end;
             false -> ok
         end;
 select(This, TreeNode) ->
-        CanvasJPanelHashMap = (erlang:get({This, '$class'})):getCanvasHashMap(This),
-        FrameInteger = (erlang:get({CanvasJPanelHashMap, '$class'})):get(CanvasJPanelHashMap, TreeNode),
-        case (FrameInteger =/= undefined) of
-            true ->
-            (erlang:get({This, '$class'})):select(This, (erlang:get({FrameInteger, '$class'})):intValue(FrameInteger));
-            false -> ok
-        end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(TreeNode, 'MyCanvasEvent')), select__LMyCanvasEvent_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N72495} -> apply(?MODULE, AllBinaryOverload_N72495, [This, TreeNode]);
+        false -> select__LMutableTreeNode_2(This, TreeNode)
+    end
 % unreachable Java overload select(MyCanvasEvent evt) has the same guards as an earlier clause
 .
 
 select__I(This, Index) when is_integer(Index) ->
-        case (Index < (fun(Target_N72095) -> (erlang:get({Target_N72095, '$class'})):size(Target_N72095) end)(erlang:get({This, canvasJPanelList}))) of
+        case (Index < (fun(Target_N72186) -> (erlang:get({Target_N72186, '$class'})):size(Target_N72186) end)(erlang:get({This, canvasJPanelList}))) of
             true ->
-            CanvasJPanel = (fun(Target_N72134) -> (erlang:get({Target_N72134, '$class'})):get(Target_N72134, Index) end)(erlang:get({This, canvasJPanelList})),
+            CanvasJPanel = (fun(Target_N72225) -> (erlang:get({Target_N72225, '$class'})):get(Target_N72225, Index) end)(erlang:get({This, canvasJPanelList})),
             case (CanvasJPanel =/= undefined) of
                 true ->
-                (fun(Target_N72216) -> (erlang:get({Target_N72216, '$class'})):removeAll(Target_N72216) end)(erlang:get({This, canvasHolderJPanel})),
-                (fun(Target_N72239) -> (erlang:get({Target_N72239, '$class'})):add(Target_N72239, CanvasJPanel) end)(erlang:get({This, canvasHolderJPanel})),
+                (fun(Target_N72307) -> (erlang:get({Target_N72307, '$class'})):removeAll(Target_N72307) end)(erlang:get({This, canvasHolderJPanel})),
+                (fun(Target_N72330) -> (erlang:get({Target_N72330, '$class'})):add(Target_N72330, CanvasJPanel) end)(erlang:get({This, canvasHolderJPanel})),
                 erlang:put({This, selectedFrame}, Index),
                 (erlang:get({CanvasJPanel, '$class'})):changed(CanvasJPanel),
-                (fun(Target_N72321) -> (erlang:get({Target_N72321, '$class'})):repaint(Target_N72321) end)(erlang:get({This, canvasHolderJPanel})),
+                (fun(Target_N72412) -> (erlang:get({Target_N72412, '$class'})):repaint(Target_N72412) end)(erlang:get({This, canvasHolderJPanel})),
                 (erlang:get({CanvasJPanel, '$class'})):repaint(CanvasJPanel);
                 false -> ok
             end;
@@ -353,7 +350,7 @@ select__LMutableTreeNode_2(This, TreeNode) ->
 
 select__LMyCanvasEvent_2(This, Evt) ->
         (erlang:get({This, '$class'})):select(This, (erlang:get({Evt, '$class'})):getTreeNode(Evt)),
-        (fun(Target_N74696) -> (erlang:get({Target_N74696, '$class'})):setStatus(Target_N74696, "Frame Selected") end)('StatusFactory':getInstance()).
+        (fun(Target_N74583) -> (erlang:get({Target_N74583, '$class'})):setStatus(Target_N74583, "Frame Selected") end)('StatusFactory':getInstance()).
 
 
 getDocument() ->
@@ -361,43 +358,39 @@ getDocument() ->
 
 % throws Exception
 toDocument(This) ->
-        erlang:put(allbinary_java:static_key('WorkAreaJPanel', document), (fun(Target_N72703) -> (erlang:get({Target_N72703, '$class'})):createDocument(Target_N72703) end)('DomHelper':getInstance())),
-        WorkAreaNode = (fun(Target_N72740) -> (erlang:get({Target_N72740, '$class'})):createElement(Target_N72740, erlang:get(allbinary_java:static_key('WorkAreaDom', 'WORKAREA'))) end)(erlang:get(allbinary_java:static_key('WorkAreaJPanel', document))),
-        NameNode = (fun(Target_N72810) -> (erlang:get({Target_N72810, '$class'})):createElement(Target_N72810, erlang:get(allbinary_java:static_key('WorkAreaDom', 'NAME'))) end)(erlang:get(allbinary_java:static_key('WorkAreaJPanel', document))),
-        NameTextNode = (fun(Target_N72880) -> (erlang:get({Target_N72880, '$class'})):createTextNode(Target_N72880, erlang:get({This, name})) end)(erlang:get(allbinary_java:static_key('WorkAreaJPanel', document))),
+        erlang:put(allbinary_java:static_key('WorkAreaJPanel', document), (fun(Target_N72794) -> (erlang:get({Target_N72794, '$class'})):createDocument(Target_N72794) end)('DomHelper':getInstance())),
+        WorkAreaNode = (fun(Target_N72831) -> (erlang:get({Target_N72831, '$class'})):createElement(Target_N72831, erlang:get(allbinary_java:static_key('WorkAreaDom', 'WORKAREA'))) end)(erlang:get(allbinary_java:static_key('WorkAreaJPanel', document))),
+        NameNode = (fun(Target_N72901) -> (erlang:get({Target_N72901, '$class'})):createElement(Target_N72901, erlang:get(allbinary_java:static_key('WorkAreaDom', 'NAME'))) end)(erlang:get(allbinary_java:static_key('WorkAreaJPanel', document))),
+        NameTextNode = (fun(Target_N72971) -> (erlang:get({Target_N72971, '$class'})):createTextNode(Target_N72971, erlang:get({This, name})) end)(erlang:get(allbinary_java:static_key('WorkAreaJPanel', document))),
         (erlang:get({NameNode, '$class'})):appendChild(NameNode, NameTextNode),
-        FramesNode = (fun(Target_N72976) -> (erlang:get({Target_N72976, '$class'})):createElement(Target_N72976, erlang:get(allbinary_java:static_key('WorkAreaDom', 'FRAMES'))) end)(erlang:get(allbinary_java:static_key('WorkAreaJPanel', document))),
-        Size = (fun(Target_N73053) -> (erlang:get({Target_N73053, '$class'})):size(Target_N73053) end)(erlang:get({This, canvasJPanelList})),
+        FramesNode = (fun(Target_N73067) -> (erlang:get({Target_N73067, '$class'})):createElement(Target_N73067, erlang:get(allbinary_java:static_key('WorkAreaDom', 'FRAMES'))) end)(erlang:get(allbinary_java:static_key('WorkAreaJPanel', document))),
+        Size = (fun(Target_N73144) -> (erlang:get({Target_N73144, '$class'})):size(Target_N73144) end)(erlang:get({This, canvasJPanelList})),
         lists:foreach(fun(Index) ->
-            CanvasJPanel = (fun(Target_N73106) -> (erlang:get({Target_N73106, '$class'})):get(Target_N73106, Index) end)(erlang:get({This, canvasJPanelList})),
+            CanvasJPanel = (fun(Target_N73197) -> (erlang:get({Target_N73197, '$class'})):get(Target_N73197, Index) end)(erlang:get({This, canvasJPanelList})),
             (erlang:get({FramesNode, '$class'})):appendChild(FramesNode, (erlang:get({CanvasJPanel, '$class'})):toDom(CanvasJPanel))
         end, lists:seq(0, Size - 1)),
         (erlang:get({WorkAreaNode, '$class'})):appendChild(WorkAreaNode, NameNode),
         (erlang:get({WorkAreaNode, '$class'})):appendChild(WorkAreaNode, FramesNode),
-        (fun(Target_N73331) -> (erlang:get({Target_N73331, '$class'})):appendChild(Target_N73331, WorkAreaNode) end)(erlang:get(allbinary_java:static_key('WorkAreaJPanel', document))),
+        (fun(Target_N73422) -> (erlang:get({Target_N73422, '$class'})):appendChild(Target_N73422, WorkAreaNode) end)(erlang:get(allbinary_java:static_key('WorkAreaJPanel', document))),
         erlang:get(allbinary_java:static_key('WorkAreaJPanel', document)).
 
 initComponents(This) ->
         erlang:put({This, innerJPanel}, 'JPanel':new()),
         (erlang:get({This, '$class'})):setLayout(This, 'GridLayout':new(1, 1)),
-        (fun(Target_N73493) -> (erlang:get({Target_N73493, '$class'})):addKeyListener(Target_N73493, 'KeyAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % keyTyped
-%             ok % keyPressed
-%             ok % keyReleased
-) end)(erlang:get({This, innerJPanel})),
+        (fun(Target_N73584) -> (erlang:get({Target_N73584, '$class'})):addKeyListener(Target_N73584, 'WorkAreaJPanel_Anon_initComponents_1':new(This)) end)(erlang:get({This, innerJPanel})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, innerJPanel})).
 
 innerJPanelKeyReleased(This, Evt) ->
-        (fun(Target_N73799) -> (erlang:get({Target_N73799, '$class'})):setStatus(Target_N73799, "Key Pressed1") end)('StatusFactory':getInstance()).
+        (fun(Target_N73686) -> (erlang:get({Target_N73686, '$class'})):setStatus(Target_N73686, "Key Pressed1") end)('StatusFactory':getInstance()).
 
 innerJPanelKeyPressed(This, Evt) ->
-        (fun(Target_N73901) -> (erlang:get({Target_N73901, '$class'})):setStatus(Target_N73901, "Key Pressed2") end)('StatusFactory':getInstance()).
+        (fun(Target_N73788) -> (erlang:get({Target_N73788, '$class'})):setStatus(Target_N73788, "Key Pressed2") end)('StatusFactory':getInstance()).
 
 innerJPanelKeyTyped(This, Evt) ->
-        (fun(Target_N74003) -> (erlang:get({Target_N74003, '$class'})):setStatus(Target_N74003, "Key Pressed3") end)('StatusFactory':getInstance()).
+        (fun(Target_N73890) -> (erlang:get({Target_N73890, '$class'})):setStatus(Target_N73890, "Key Pressed3") end)('StatusFactory':getInstance()).
 
 keyPressed(This, KeyEvent) ->
-        (fun(Target_N74105) -> (erlang:get({Target_N74105, '$class'})):keyPressed(Target_N74105, KeyEvent) end)((erlang:get({This, '$class'})):getCurrentFrame(This)).
+        (fun(Target_N73992) -> (erlang:get({Target_N73992, '$class'})):keyPressed(Target_N73992, KeyEvent) end)((erlang:get({This, '$class'})):getCurrentFrame(This)).
 
 keyReleased(This, KeyEvent) ->
         ok.
@@ -409,9 +402,9 @@ delete(This, Evt) ->
         CanvasJPanelHashMap = (erlang:get({This, '$class'})):getCanvasHashMap(This),
         case (erlang:get({CanvasJPanelHashMap, '$class'})):containsKey(CanvasJPanelHashMap, (erlang:get({Evt, '$class'})):getTreeNode(Evt)) of
             true ->
-            (fun(Target_N74351) -> (erlang:get({Target_N74351, '$class'})):removeAll(Target_N74351) end)(erlang:get({This, canvasHolderJPanel})),
+            (fun(Target_N74238) -> (erlang:get({Target_N74238, '$class'})):removeAll(Target_N74238) end)(erlang:get({This, canvasHolderJPanel})),
             FrameInt = (erlang:get({CanvasJPanelHashMap, '$class'})):get(CanvasJPanelHashMap, (erlang:get({Evt, '$class'})):getTreeNode(Evt)),
-            (fun(Target_N74448) -> (erlang:get({Target_N74448, '$class'})):remove(Target_N74448, (erlang:get({FrameInt, '$class'})):intValue(FrameInt)) end)(erlang:get({This, canvasJPanelList})),
+            (fun(Target_N74335) -> (erlang:get({Target_N74335, '$class'})):remove(Target_N74335, (erlang:get({FrameInt, '$class'})):intValue(FrameInt)) end)(erlang:get({This, canvasJPanelList})),
             (erlang:get({This, '$class'})):select(This, (erlang:get({FrameInt, '$class'})):intValue(FrameInt));
             false -> ok
         end.
@@ -422,14 +415,14 @@ rotate(This, Evt) ->
         CanvasJPanelHashMap = (erlang:get({This, '$class'})):getCanvasHashMap(This),
         TreeNode = (erlang:get({Evt, '$class'})):getTreeNode(Evt),
         FrameInt = (erlang:get({CanvasJPanelHashMap, '$class'})):get(CanvasJPanelHashMap, (erlang:get({Evt, '$class'})):getTreeNode(Evt)),
-        CanvasJPanel = (fun(Target_N74942) -> (erlang:get({Target_N74942, '$class'})):get(Target_N74942, (erlang:get({FrameInt, '$class'})):intValue(FrameInt)) end)(erlang:get({This, canvasJPanelList})),
+        CanvasJPanel = (fun(Target_N74829) -> (erlang:get({Target_N74829, '$class'})):get(Target_N74829, (erlang:get({FrameInt, '$class'})):intValue(FrameInt)) end)(erlang:get({This, canvasJPanelList})),
         case (CanvasJPanel =/= undefined) of
             true ->
             (erlang:get({CanvasJPanel, '$class'})):addAngle(CanvasJPanel, (erlang:get({Evt, '$class'})):getAngle(Evt)),
             (erlang:get({This, '$class'})):select(This, (erlang:get({FrameInt, '$class'})):intValue(FrameInt));
             false -> ok
         end,
-        (fun(Target_N75108) -> (erlang:get({Target_N75108, '$class'})):setStatus(Target_N75108, "Canvas Rotated") end)('StatusFactory':getInstance()).
+        (fun(Target_N74995) -> (erlang:get({Target_N74995, '$class'})):setStatus(Target_N74995, "Canvas Rotated") end)('StatusFactory':getInstance()).
 
 explode(This, Evt) ->
         (erlang:get({This, '$class'})):explodeAll(This).
@@ -452,7 +445,7 @@ run(This) ->
             (fun Loop() -> case true of true ->
                 case (erlang:get({This, '$class'})):isPlaying(This) of
                     true ->
-                    Size = (fun(Target_N75591) -> (erlang:get({Target_N75591, '$class'})):size(Target_N75591) end)(erlang:get({This, canvasJPanelList})),
+                    Size = (fun(Target_N75478) -> (erlang:get({Target_N75478, '$class'})):size(Target_N75478) end)(erlang:get({This, canvasJPanelList})),
                     try lists:foreach(fun(Index) ->
                         case (not (erlang:get({This, '$class'})):isPlaying(This)) of
                             true ->

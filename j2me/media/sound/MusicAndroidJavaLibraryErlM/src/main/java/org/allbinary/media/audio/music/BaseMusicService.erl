@@ -10,6 +10,8 @@
 % import org.allbinary.string.CommonStateStrings
 % import org.allbinary.string.CommonStrings
 % import org.allbinary.thread.ARunnable
+% import org.allbinary.media.audio.music.MusicStrings
+% import org.allbinary.media.audio.music.BaseMusicService.MusicRunnable
 
 -module('BaseMusicService').
 -allbinary_package('org.allbinary.media.audio.music').
@@ -44,48 +46,48 @@ new() ->
 
 
 onBind(This, Intent) ->
-        (fun(Target_N66223) -> (erlang:get({Target_N66223, '$class'})):putF(Target_N66223, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'BIND'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N66270) -> (erlang:get({Target_N66270, '$class'})):putF(Target_N66270, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'BIND'})) end)(erlang:get({This, logUtil})),
         undefined.
 
 onCreate(This) ->
-        (fun(Target_N66373) -> (erlang:get({Target_N66373, '$class'})):putF(Target_N66373, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'CREATE'})) end)(erlang:get({This, logUtil})).
+        (fun(Target_N66420) -> (erlang:get({Target_N66420, '$class'})):putF(Target_N66420, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'CREATE'})) end)(erlang:get({This, logUtil})).
 
 onDestroy(This) ->
-        (fun(Target_N66480) -> (erlang:get({Target_N66480, '$class'})):putF(Target_N66480, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'DESTROY'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N66527) -> (erlang:get({Target_N66527, '$class'})):putF(Target_N66527, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'DESTROY'})) end)(erlang:get({This, logUtil})),
         case (erlang:get({This, player}) =/= erlang:get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) of
             true ->
-            (fun(Target_N66591) -> (erlang:get({Target_N66591, '$class'})):putF(Target_N66591, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'PAUSE'})) end)(erlang:get({This, logUtil})),
-            (fun(Target_N66658) -> (erlang:get({Target_N66658, '$class'})):stop(Target_N66658) end)(erlang:get({This, player})),
-            (fun(Target_N66681) -> (erlang:get({Target_N66681, '$class'})):reset(Target_N66681) end)(erlang:get({This, player})),
-            (fun(Target_N66704) -> (erlang:get({Target_N66704, '$class'})):release(Target_N66704) end)(erlang:get({This, player}));
+            (fun(Target_N66638) -> (erlang:get({Target_N66638, '$class'})):putF(Target_N66638, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'PAUSE'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N66705) -> (erlang:get({Target_N66705, '$class'})):stop(Target_N66705) end)(erlang:get({This, player})),
+            (fun(Target_N66728) -> (erlang:get({Target_N66728, '$class'})):reset(Target_N66728) end)(erlang:get({This, player})),
+            (fun(Target_N66751) -> (erlang:get({Target_N66751, '$class'})):release(Target_N66751) end)(erlang:get({This, player}));
             false -> ok
         end.
 
 pause(This) ->
         case (erlang:get({This, player}) =/= erlang:get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) of
             true ->
-            (fun(Target_N66810) -> (erlang:get({Target_N66810, '$class'})):putF(Target_N66810, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'PAUSE'})) end)(erlang:get({This, logUtil})),
-            (fun(Target_N66877) -> (erlang:get({Target_N66877, '$class'})):pause(Target_N66877) end)(erlang:get({This, player}));
+            (fun(Target_N66857) -> (erlang:get({Target_N66857, '$class'})):putF(Target_N66857, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'PAUSE'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N66924) -> (erlang:get({Target_N66924, '$class'})):pause(Target_N66924) end)(erlang:get({This, player}));
             false -> ok
         end.
 
 resume(This) ->
-        case ((erlang:get({This, player}) =/= erlang:get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) andalso (not (fun(Target_N66968) -> (erlang:get({Target_N66968, '$class'})):isPlaying(Target_N66968) end)(erlang:get({This, player})))) of
+        case ((erlang:get({This, player}) =/= erlang:get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) andalso (not (fun(Target_N67015) -> (erlang:get({Target_N67015, '$class'})):isPlaying(Target_N67015) end)(erlang:get({This, player})))) of
             true ->
-            (fun(Target_N66997) -> (erlang:get({Target_N66997, '$class'})):putF(Target_N66997, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'RESUME'})) end)(erlang:get({This, logUtil})),
-            (fun(Target_N67064) -> (erlang:get({Target_N67064, '$class'})):start(Target_N67064) end)(erlang:get({This, player}));
+            (fun(Target_N67044) -> (erlang:get({Target_N67044, '$class'})):putF(Target_N67044, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'RESUME'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N67111) -> (erlang:get({Target_N67111, '$class'})):start(Target_N67111) end)(erlang:get({This, player}));
             false -> ok
         end.
 
 start(This) ->
         erlang:put({This, player}, 'MediaPlayer':create(This, erlang:get({This, songId}))),
-        (fun(Target_N67168) -> (erlang:get({Target_N67168, '$class'})):setVolume(Target_N67168, ((float(erlang:get({This, leftVolume}))) / 100.0), ((float(erlang:get({This, rightVolume}))) / 100.0)) end)(erlang:get({This, player})),
-        (fun(Target_N67258) -> (erlang:get({Target_N67258, '$class'})):setLooping(Target_N67258, false) end)(erlang:get({This, player})),
-        (fun(Target_N67288) -> (erlang:get({Target_N67288, '$class'})):start(Target_N67288) end)(erlang:get({This, player})).
+        (fun(Target_N67215) -> (erlang:get({Target_N67215, '$class'})):setVolume(Target_N67215, ((float(erlang:get({This, leftVolume}))) / 100.0), ((float(erlang:get({This, rightVolume}))) / 100.0)) end)(erlang:get({This, player})),
+        (fun(Target_N67305) -> (erlang:get({Target_N67305, '$class'})):setLooping(Target_N67305, false) end)(erlang:get({This, player})),
+        (fun(Target_N67335) -> (erlang:get({Target_N67335, '$class'})):start(Target_N67335) end)(erlang:get({This, player})).
 
 onStart(This, Intent, Startid) when is_integer(Startid) ->
         (erlang:get({This, '$class'})):onStartCommandIntent(This, Intent),
-        (fun(Target_N67366) -> (erlang:get({Target_N67366, '$class'})):putF(Target_N67366, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'START'})) end)(erlang:get({This, logUtil}));
+        (fun(Target_N67413) -> (erlang:get({Target_N67413, '$class'})):putF(Target_N67413, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'START'})) end)(erlang:get({This, logUtil}));
 onStart(This, Argument1, Argument2) ->
     'Service':onStart(This, Argument1, Argument2).
 
@@ -97,12 +99,12 @@ onStartCommand(This, Argument1, Argument2, Argument3) ->
 
 onStartCommandIntent(This, Intent) ->
         try
-        (fun(Target_N67670) -> (erlang:get({Target_N67670, '$class'})):putF(Target_N67670, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'ON_START_COMMAND'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N67717) -> (erlang:get({Target_N67717, '$class'})):putF(Target_N67717, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'ON_START_COMMAND'})) end)(erlang:get({This, logUtil})),
         MusicStrings = 'MusicStrings':getInstance(),
         case (Intent =/= undefined) of
             true ->
             Command = (erlang:get({Intent, '$class'})):getIntExtra(Intent, erlang:get({erlang:get({This, commonStateStrings}), 'ON_START_COMMAND'}), (-1)),
-            (fun(Target_N67922) -> (erlang:get({Target_N67922, '$class'})):putF(Target_N67922, (erlang:get({'CommonLabels':getInstance(), 'COMMAND_LABEL'}) + Command), This, erlang:get({erlang:get({This, commonStateStrings}), 'ON_START_COMMAND'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N67969) -> (erlang:get({Target_N67969, '$class'})):putF(Target_N67969, (erlang:get({'CommonLabels':getInstance(), 'COMMAND_LABEL'}) + Command), This, erlang:get({erlang:get({This, commonStateStrings}), 'ON_START_COMMAND'})) end)(erlang:get({This, logUtil})),
             case (Command =:= 1) of
                 true ->
                 (erlang:get({This, '$class'})):pause(This),
@@ -124,10 +126,10 @@ onStartCommandIntent(This, Intent) ->
         case (erlang:get({This, songId}) =/= (-1)) of
             true ->
             erlang:garbage_collect(),
-            case ((erlang:get({This, player}) =/= erlang:get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) andalso (fun(Target_N68390) -> (erlang:get({Target_N68390, '$class'})):isPlaying(Target_N68390) end)(erlang:get({This, player}))) of
+            case ((erlang:get({This, player}) =/= erlang:get(allbinary_java:static_key('NullAndroidCanvas', 'NULL_MEDIA_PLAYER'))) andalso (fun(Target_N68437) -> (erlang:get({Target_N68437, '$class'})):isPlaying(Target_N68437) end)(erlang:get({This, player}))) of
                 true ->
                 Player = erlang:get({This, player}),
-                (fun(Target_N68463) -> (erlang:get({Target_N68463, '$class'})):putF(Target_N68463, erlang:get({This, 'ALREADY_PLAYING'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'ON_START_COMMAND'})) end)(erlang:get({This, logUtil})),
+                (fun(Target_N68510) -> (erlang:get({Target_N68510, '$class'})):putF(Target_N68510, erlang:get({This, 'ALREADY_PLAYING'}), This, erlang:get({erlang:get({This, commonStateStrings}), 'ON_START_COMMAND'})) end)(erlang:get({This, logUtil})),
                 Runnable = 'MusicRunnable':new(This, Player, Intent),
                 Thread = 'Thread':new(Runnable),
                 (erlang:get({Thread, '$class'})):start(Thread),
@@ -138,5 +140,4 @@ onStartCommandIntent(This, Intent) ->
             false -> ok
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
-% Java nested class MusicRunnable: move it to its own module 'MusicRunnable'
 

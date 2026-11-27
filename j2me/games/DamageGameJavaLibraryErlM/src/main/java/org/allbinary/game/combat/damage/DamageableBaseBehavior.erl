@@ -41,7 +41,7 @@ getInstance() ->
         erlang:get(allbinary_java:static_key('DamageableBaseBehavior', instance)).
 
 getName(This) ->
-        atom_to_list(erlang:get({This, '$class'})).
+        'Class':getName(erlang:get({This, '$class'})).
 
 % throws Exception
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->

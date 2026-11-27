@@ -67,24 +67,10 @@ new() ->
         (erlang:get({This, '$class'})):setTableName(This, erlang:get({This, tableName})).
 
 insert(This, Category) ->
-        try
-            CategoryVector = (erlang:get({Category, '$class'})):toVector(Category),
-            Values = 'BasicArrayListD':new(),
-            (erlang:get({Values, '$class'})):add(Values, (erlang:get({CategoryVector, '$class'})):get(CategoryVector, 0)),
-            (erlang:get({Values, '$class'})):add(Values, (erlang:get({CategoryVector, '$class'})):get(CategoryVector, 1)),
-            'AbSqlBean':insert(This, Values),
-            case (fun(Target_N66497) -> (erlang:get({Target_N66497, '$class'})):contains(Target_N66497, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N66556) -> (erlang:get({Target_N66556, '$class'})):putF(Target_N66556, erlang:get({erlang:get({This, commonStrings}), 'SUCCESS'}), This, erlang:get(allbinary_java:static_key('AbSqlBean', 'INSERT'))) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66627) -> (erlang:get({Target_N66627, '$class'})):contains(Target_N66627, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N66686) -> (erlang:get({Target_N66686, '$class'})):put(Target_N66686, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, erlang:get(allbinary_java:static_key('AbSqlBean', 'INSERT')), E) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end
-        end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Category, 'BasicArrayList')), insert__LBasicArrayList_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66278} -> apply(?MODULE, AllBinaryOverload_N66278, [This, Category]);
+        false -> insert__LCategory_2(This, Category)
+    end
 % unreachable Java overload insert(BasicArrayList values) has the same guards as an earlier clause
 .
 

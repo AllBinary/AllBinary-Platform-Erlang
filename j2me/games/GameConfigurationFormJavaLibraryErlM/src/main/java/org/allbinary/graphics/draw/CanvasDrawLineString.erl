@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.draw
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.graphics.font.MyFontProcessor
 % import org.allbinary.graphics.font.UpdateMyFontInterface
@@ -55,6 +55,6 @@ updateMeasurement(This, Graphics) ->
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics, String, Line) when (is_list(String) orelse String =:= undefined), is_integer(Line) ->
-        (fun(Target_N66278) -> (erlang:get({Target_N66278, '$class'})):process(Target_N66278, Graphics) end)(erlang:get({This, myFontProcessor})),
-        (fun(Target_N66312) -> (erlang:get({Target_N66312, '$class'})):drawCenterString(Target_N66312, Graphics, String, 0, string:length(String), erlang:get({This, x}), (erlang:get({This, y}) + ((Line * erlang:get({This, fontHeight}))))) end)(erlang:get({This, drawStringUtil})).
+        (fun(Target_N66280) -> (erlang:get({Target_N66280, '$class'})):process(Target_N66280, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N66314) -> (erlang:get({Target_N66314, '$class'})):drawCenterString(Target_N66314, Graphics, String, 0, string:length(String), erlang:get({This, x}), (erlang:get({This, y}) + ((Line * erlang:get({This, fontHeight}))))) end)(erlang:get({This, drawStringUtil})).
 

@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.image.GameFeatureImageCacheFactory
 
 -module('ImageJ2MEScaleUtil').
@@ -43,14 +43,18 @@ new() ->
 
 % throws Exception
 scaleArray(This, Images, Width, Height) when (is_tuple(Images) orelse Images =:= undefined), is_integer(Width), is_integer(Height) ->
-        erlang:put({local, ?MODULE, 'N65763', images}, Images),
+        erlang:put({local, ?MODULE, 'N65764', images}, Images),
+        try
         lists:foreach(fun(Index) ->
-            Image = array:get(Index, erlang:get({local, ?MODULE, 'N65763', images})),
-            erlang:put({local, ?MODULE, 'N65763', images}, array:set(Index, (fun(Target_N65853) -> (erlang:get({Target_N65853, '$class'})):createImage2(Target_N65853, 'GameFeatureImageCacheFactory':getInstance(), Image, (float(Width) / 2.0), float((erlang:get({Image, '$class'})):getWidth(Image)), float(Height), float((erlang:get({Image, '$class'})):getHeight(Image)), false) end)('ImageScaleUtil':getInstance()), erlang:get({local, ?MODULE, 'N65763', images})))
-        end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N65763', images})) - 1)),
-        erlang:get({local, ?MODULE, 'N65763', images}).
+            Image = array:get(Index, erlang:get({local, ?MODULE, 'N65764', images})),
+            erlang:put({local, ?MODULE, 'N65764', images}, array:set(Index, (fun(Target_N65855) -> (erlang:get({Target_N65855, '$class'})):createImage2(Target_N65855, 'GameFeatureImageCacheFactory':getInstance(), Image, (float(Width) / 2.0), float((erlang:get({Image, '$class'})):getWidth(Image)), float(Height), float((erlang:get({Image, '$class'})):getHeight(Image)), false) end)('ImageScaleUtil':getInstance()), erlang:get({local, ?MODULE, 'N65764', images})))
+        end, lists:seq(0, array:size(erlang:get({local, ?MODULE, 'N65764', images})) - 1)),
+        erlang:get({local, ?MODULE, 'N65764', images})
+        after
+            allbinary_java:publish_array_update(Images, erlang:get({local, ?MODULE, 'N65764', images})),
+            ok end.
 
 % throws Exception
 scale(This, Image, Width, Height) when is_integer(Width), is_integer(Height) ->
-        (fun(Target_N66185) -> (erlang:get({Target_N66185, '$class'})):createImage2(Target_N66185, 'GameFeatureImageCacheFactory':getInstance(), Image, float(Width), float((erlang:get({Image, '$class'})):getWidth(Image)), float(Height), float((erlang:get({Image, '$class'})):getHeight(Image)), false) end)('ImageScaleUtil':getInstance()).
+        (fun(Target_N66189) -> (erlang:get({Target_N66189, '$class'})):createImage2(Target_N66189, 'GameFeatureImageCacheFactory':getInstance(), Image, float(Width), float((erlang:get({Image, '$class'})):getWidth(Image)), float(Height), float((erlang:get({Image, '$class'})):getHeight(Image)), false) end)('ImageScaleUtil':getInstance()).
 

@@ -40,16 +40,10 @@ new() ->
 
 % throws Exception
 getInstance(CssElementStyleNodeList) ->
-        Styles = 'BasicArrayListD':new(),
-        Size = (erlang:get({CssElementStyleNodeList, '$class'})):size(CssElementStyleNodeList),
-        erlang:put({local, ?MODULE, 'N65771', cssElementStyleNode}, undefined),
-        erlang:put({local, ?MODULE, 'N65771', cssValidationInterface}, undefined),
-        lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N65771', cssElementStyleNode}, (erlang:get({CssElementStyleNodeList, '$class'})):get(CssElementStyleNodeList, Index)),
-            erlang:put({local, ?MODULE, 'N65771', cssValidationInterface}, 'CssElementValidationFactory':getInstance(erlang:get({local, ?MODULE, 'N65771', cssElementStyleNode}))),
-            (erlang:get({Styles, '$class'})):add(Styles, erlang:get({local, ?MODULE, 'N65771', cssValidationInterface}))
-        end, lists:seq(0, Size - 1)),
-        Styles
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(CssElementStyleNodeList, 'HashMap')), getInstance__LHashMap_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65771} -> apply(?MODULE, AllBinaryOverload_N65771, [CssElementStyleNodeList]);
+        false -> getInstance__LBasicArrayList_2(CssElementStyleNodeList)
+    end
 % unreachable Java overload getInstance(HashMap hashMap) has the same guards as an earlier clause
 .
 

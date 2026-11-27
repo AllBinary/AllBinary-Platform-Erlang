@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehaviorFactory
 % import org.allbinary.game.configuration.feature.Features
@@ -67,7 +67,7 @@ getCanvasImage(This) ->
         Features = 'Features':getInstance(),
         case (erlang:get({This, resizeCanvasForRotation}) andalso (not (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})))) of
             true ->
-            throw({'$return', (fun(Target_N66866) -> (erlang:get({Target_N66866, '$class'})):createImageScale(Target_N66866, (erlang:get({This, '$class'})):getImage(This), 1.44, false) end)('ImageCopyUtil':getInstance())});
+            throw({'$return', (fun(Target_N66869) -> (erlang:get({Target_N66869, '$class'})):createImageScale(Target_N66869, (erlang:get({This, '$class'})):getImage(This), 1.44, false) end)('ImageCopyUtil':getInstance())});
             false ->
             throw({'$return', (erlang:get({This, '$class'})):getImage(This)})
         end
@@ -78,16 +78,16 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
         try
         ImageCopyUtil = 'ImageCopyUtil':getInstance(),
         CanvasImage = (erlang:get({This, '$class'})):getCanvasImage(This),
-        erlang:put({local, ?MODULE, 'N66949', scaledImage}, (fun(Target_N67063) -> (erlang:get({Target_N67063, '$class'})):createImage(Target_N67063, CanvasImage, erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil}))),
+        erlang:put({local, ?MODULE, 'N66953', scaledImage}, (fun(Target_N67068) -> (erlang:get({Target_N67068, '$class'})):createImage(Target_N67068, CanvasImage, erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil}))),
         OpenGLUtil = 'OpenGLUtil':getInstance(),
-        erlang:put({local, ?MODULE, 'N66949', scaledImage}, (erlang:get({OpenGLUtil, '$class'})):addImage(OpenGLUtil, erlang:get({local, ?MODULE, 'N66949', scaledImage}))),
-        CopyOfScaledImage = (erlang:get({ImageCopyUtil, '$class'})):createImageForRotation(ImageCopyUtil, erlang:get({local, ?MODULE, 'N66949', scaledImage})),
+        erlang:put({local, ?MODULE, 'N66953', scaledImage}, (erlang:get({OpenGLUtil, '$class'})):addImage(OpenGLUtil, erlang:get({local, ?MODULE, 'N66953', scaledImage}))),
+        CopyOfScaledImage = (erlang:get({ImageCopyUtil, '$class'})):createImageForRotation(ImageCopyUtil, erlang:get({local, ?MODULE, 'N66953', scaledImage})),
         case ((erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
             true ->
-            (fun(Target_N67531) -> (erlang:get({Target_N67531, '$class'})):processAdjust(Target_N67531, This) end)(erlang:get({This, animationFactoryImageScaleUtil})),
-            throw({'$return', 'AllBinaryAdjustedJ2SEImageRotationAnimation':new(erlang:get({local, ?MODULE, 'N66949', scaledImage}), CopyOfScaledImage, 'AngleInfo':getInstance(erlang:get({This, angleIncrementP})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N67685) -> (erlang:get({Target_N67685, '$class'})):getOrCreateInstance(Target_N67685) end)(erlang:get({This, animationBehaviorFactory})))});
+            (fun(Target_N67538) -> (erlang:get({Target_N67538, '$class'})):processAdjust(Target_N67538, This) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+            throw({'$return', 'AllBinaryAdjustedJ2SEImageRotationAnimation':new(erlang:get({local, ?MODULE, 'N66953', scaledImage}), CopyOfScaledImage, 'AngleInfo':getInstance(erlang:get({This, angleIncrementP})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N67692) -> (erlang:get({Target_N67692, '$class'})):getOrCreateInstance(Target_N67692) end)(erlang:get({This, animationBehaviorFactory})))});
             false ->
-            throw({'$return', 'AllBinaryJ2SEImageRotationAnimation':new(erlang:get({local, ?MODULE, 'N66949', scaledImage}), CopyOfScaledImage, 'AngleInfo':getInstance(erlang:get({This, angleIncrementP})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N67499) -> (erlang:get({Target_N67499, '$class'})):getOrCreateInstance(Target_N67499) end)(erlang:get({This, animationBehaviorFactory})))})
+            throw({'$return', 'AllBinaryJ2SEImageRotationAnimation':new(erlang:get({local, ?MODULE, 'N66953', scaledImage}), CopyOfScaledImage, 'AngleInfo':getInstance(erlang:get({This, angleIncrementP})), erlang:get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (fun(Target_N67506) -> (erlang:get({Target_N67506, '$class'})):getOrCreateInstance(Target_N67506) end)(erlang:get({This, animationBehaviorFactory})))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getInstance(This, Argument1) ->

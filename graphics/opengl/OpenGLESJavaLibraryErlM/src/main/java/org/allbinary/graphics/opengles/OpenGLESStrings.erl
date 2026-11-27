@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.opengles
 % import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 
 -module('OpenGLESStrings').

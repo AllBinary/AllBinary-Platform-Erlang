@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.paint
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.AppletUtil
 % import org.allbinary.graphics.Anchor
@@ -60,7 +60,7 @@ new() ->
 '$init'(This) ->
     'Paintable':'$init'(This),
     init_fields(This),
-        case (fun(Target_N66296) -> (erlang:get({Target_N66296, '$class'})):isTouch(Target_N66296) end)('TouchScreenFactory':getInstance()) of
+        case (fun(Target_N66297) -> (erlang:get({Target_N66297, '$class'})):isTouch(Target_N66297) end)('TouchScreenFactory':getInstance()) of
             true ->
             erlang:put({This, startString}, erlang:get({This, 'PRESS_START'}));
             false ->
@@ -74,12 +74,12 @@ new() ->
 
 updateMeasurement(This, Graphics) ->
         Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
-        erlang:put({This, beginWidth}, (((fun(Target_N66652) -> (erlang:get({Target_N66652, '$class'})):stringWidth(Target_N66652, erlang:get({This, startString})) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1))),
+        erlang:put({This, beginWidth}, (((fun(Target_N66654) -> (erlang:get({Target_N66654, '$class'})):stringWidth(Target_N66654, erlang:get({This, startString})) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1))),
         erlang:put({This, line}, (((4 * 'MyFontProcessor':defaultCharWidth(Font))) + (((erlang:get({Font, '$class'})):getHeight(Font) bsr 1)))),
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paint(This, Graphics) ->
-        case (fun(Target_N66894) -> (erlang:get({Target_N66894, '$class'})):isTimeTNT(Target_N66894) end)(erlang:get({This, timeDelayHelper})) of
+        case (fun(Target_N66896) -> (erlang:get({Target_N66896, '$class'})):isTimeTNT(Target_N66896) end)(erlang:get({This, timeDelayHelper})) of
             true ->
             case (erlang:get({This, '$class'})):isFlash(This) of
                 true ->
@@ -91,8 +91,8 @@ paint(This, Graphics) ->
         end,
         case (erlang:get({This, '$class'})):isFlash(This) of
             true ->
-            (fun(Target_N67016) -> (erlang:get({Target_N67016, '$class'})):process(Target_N67016, Graphics) end)(erlang:get({This, myFontProcessor})),
-            (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, startString}), ((fun(Target_N67082) -> (erlang:get({Target_N67082, '$class'})):getLastHalfWidth(Target_N67082) end)(erlang:get({This, displayInfo})) - erlang:get({This, beginWidth})), ((fun(Target_N67111) -> (erlang:get({Target_N67111, '$class'})):getLastHeight(Target_N67111) end)(erlang:get({This, displayInfo})) - erlang:get({This, line})), erlang:get({This, anchor}));
+            (fun(Target_N67018) -> (erlang:get({Target_N67018, '$class'})):process(Target_N67018, Graphics) end)(erlang:get({This, myFontProcessor})),
+            (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, startString}), ((fun(Target_N67084) -> (erlang:get({Target_N67084, '$class'})):getLastHalfWidth(Target_N67084) end)(erlang:get({This, displayInfo})) - erlang:get({This, beginWidth})), ((fun(Target_N67113) -> (erlang:get({Target_N67113, '$class'})):getLastHeight(Target_N67113) end)(erlang:get({This, displayInfo})) - erlang:get({This, line})), erlang:get({This, anchor}));
             false -> ok
         end.
 

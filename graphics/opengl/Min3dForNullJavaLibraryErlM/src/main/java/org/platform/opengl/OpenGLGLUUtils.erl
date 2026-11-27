@@ -34,7 +34,10 @@ makeByteBuffer(This, Bmp, Flip) when is_boolean(Flip) ->
         erlang:error({'RuntimeException'}).
 
 texImage2D(This, Gl, GlVersion, Target, Level, GenerateMipMap, OpenGLESImage, Border, Flip) when (is_list(GlVersion) orelse GlVersion =:= undefined), is_integer(Target), is_integer(Level), is_boolean(GenerateMipMap), is_integer(Border), is_boolean(Flip) ->
-        erlang:error({'RuntimeException'})
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(OpenGLESImage, 'OpenGLBitmap')), texImage2D__LGL10_2LString_2IIZLOpenGLBitmap_2IZ}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65884} -> apply(?MODULE, AllBinaryOverload_N65884, [This, Gl, GlVersion, Target, Level, GenerateMipMap, OpenGLESImage, Border, Flip]);
+        false -> texImage2D__LGL10_2LString_2IIZLOpenGLESImage_2IZ(This, Gl, GlVersion, Target, Level, GenerateMipMap, OpenGLESImage, Border, Flip)
+    end
 % unreachable Java overload texImage2D(GL10 gl, String glVersion, INT target, INT level, BOOLEAN generateMipMap, OpenGLBitmap bitmap, INT border, BOOLEAN flip) has the same guards as an earlier clause
 .
 

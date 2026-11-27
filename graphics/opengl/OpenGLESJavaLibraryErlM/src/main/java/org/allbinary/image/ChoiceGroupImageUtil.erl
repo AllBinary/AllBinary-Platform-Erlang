@@ -15,7 +15,7 @@
 % import javax.microedition.khronos.opengles.GL
 % import javax.microedition.lcdui.ChoiceGroupImageFactory
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.opengles.OpenGLFeatureFactory
 % import org.allbinary.game.configuration.feature.Features
 
@@ -47,32 +47,23 @@ getInstance() ->
 init(This) ->
         Features = 'Features':getInstance(),
         ChoiceGroupFactory = 'ChoiceGroupImageFactory':getInstance(),
-        erlang:put({local, ?MODULE, 'N65856', imageArray}, (erlang:get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory)),
+        erlang:put({local, ?MODULE, 'N65857', imageArray}, (erlang:get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory)),
         case (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
             true ->
             PreResourceImageUtil = 'PreResourceImageUtil':getInstance(),
-            Size = array:size(erlang:get({local, ?MODULE, 'N65856', imageArray})),
+            Size = array:size(erlang:get({local, ?MODULE, 'N65857', imageArray})),
             lists:foreach(fun(Index) ->
-                erlang:put({local, ?MODULE, 'N65856', imageArray}, array:set(Index, (erlang:get({PreResourceImageUtil, '$class'})):encapsulate(PreResourceImageUtil, array:get(Index, erlang:get({local, ?MODULE, 'N65856', imageArray}))), erlang:get({local, ?MODULE, 'N65856', imageArray})))
+                erlang:put({local, ?MODULE, 'N65857', imageArray}, array:set(Index, (erlang:get({PreResourceImageUtil, '$class'})):encapsulate(PreResourceImageUtil, array:get(Index, erlang:get({local, ?MODULE, 'N65857', imageArray}))), erlang:get({local, ?MODULE, 'N65857', imageArray})))
             end, lists:seq(0, Size - 1)),
-            (erlang:get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, erlang:get({local, ?MODULE, 'N65856', imageArray}));
+            (erlang:get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, erlang:get({local, ?MODULE, 'N65857', imageArray}));
             false -> ok
         end.
 
 update(This, Gl) ->
-        Features = 'Features':getInstance(),
-        ChoiceGroupFactory = 'ChoiceGroupImageFactory':getInstance(),
-        ImageArray = (erlang:get({ChoiceGroupFactory, '$class'})):getImageArray(ChoiceGroupFactory),
-        case (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
-            true ->
-            PreResourceImageUtil = 'PreResourceImageUtil':getInstance(),
-            Size = array:size(ImageArray),
-            lists:foreach(fun(Index) ->
-                (erlang:get({PreResourceImageUtil, '$class'})):updateGL(PreResourceImageUtil, Gl, array:get(Index, ImageArray))
-            end, lists:seq(0, Size - 1));
-            false -> ok
-        end,
-        (erlang:get({ChoiceGroupFactory, '$class'})):init(ChoiceGroupFactory, ImageArray)
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Gl, 'Graphics')), update__LGraphics_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66361} -> apply(?MODULE, AllBinaryOverload_N66361, [This, Gl]);
+        false -> update__LGL_2(This, Gl)
+    end
 % unreachable Java overload update(Graphics graphics) has the same guards as an earlier clause
 .
 

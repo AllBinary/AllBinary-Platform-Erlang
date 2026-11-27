@@ -1,7 +1,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.form
 % import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.RectangleFactory
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.color.BasicColorFactory
@@ -54,11 +54,11 @@ new(Title, Items, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Titl
 % throws Exception
 init(This, Rectangle, FormType) ->
         erlang:put({This, rectangle}, Rectangle),
-        Point = (fun(Target_N66608) -> (erlang:get({Target_N66608, '$class'})):getPoint(Target_N66608) end)(erlang:get({This, rectangle})),
+        Point = (fun(Target_N66610) -> (erlang:get({Target_N66610, '$class'})):getPoint(Target_N66610) end)(erlang:get({This, rectangle})),
         erlang:put({This, x}, (erlang:get({Point, '$class'})):getX(Point)),
         erlang:put({This, y}, (erlang:get({Point, '$class'})):getY(Point)),
         erlang:put({This, formType}, FormType).
 
 getWidth(This) ->
-        (fun(Target_N66833) -> (erlang:get({Target_N66833, '$class'})):getWidth(Target_N66833) end)(erlang:get({This, rectangle})).
+        (fun(Target_N66836) -> (erlang:get({Target_N66836, '$class'})):getWidth(Target_N66836) end)(erlang:get({This, rectangle})).
 

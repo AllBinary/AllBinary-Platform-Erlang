@@ -70,15 +70,16 @@ readAsString(This, FileName) when (is_list(FileName) orelse FileName =:= undefin
         (erlang:get({This, '$class'})):readAsString(This, FileName, Bytes).
 
 readAsString(This, FileName, Bytes) when (is_list(FileName) orelse FileName =:= undefined), (is_tuple(Bytes) orelse Bytes =:= undefined) ->
+        erlang:put({local, ?MODULE, 'N66556', bytes}, Bytes),
         try
         erlang:put({local, ?MODULE, 'N66556', closeable}, erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
         try
             IdFile = 'FileInputStream':new(FileName),
             erlang:put({local, ?MODULE, 'N66556', closeable}, IdFile),
-            Size = (erlang:get({IdFile, '$class'})):read(IdFile, Bytes),
+            Size = (erlang:get({IdFile, '$class'})):read(IdFile, erlang:get({local, ?MODULE, 'N66556', bytes})),
             case (Size > 0) of
                 true ->
-                throw({'$return', allbinary_java:to_string(Bytes, 0, Size)});
+                throw({'$return', allbinary_java:to_string(erlang:get({local, ?MODULE, 'N66556', bytes}), 0, Size)});
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->

@@ -1,6 +1,6 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.DisposalUtil
 % import org.allbinary.platform.graphics.PlatformBitmapBase
 % import org.microemu.device.swt.SwtImmutableImage
@@ -36,7 +36,7 @@ getImage(This) ->
 
 getDepth(This) ->
         try
-        case (fun(Target_N65903) -> (erlang:get({Target_N65903, '$class'})):isMutable(Target_N65903) end)(erlang:get({This, image})) of
+        case (fun(Target_N65907) -> (erlang:get({Target_N65907, '$class'})):isMutable(Target_N65907) end)(erlang:get({This, image})) of
             true ->
             MutableImage = erlang:get({This, image}),
             throw({'$return', (erlang:get({MutableImage, '$class'})):getDepth(MutableImage)});
@@ -47,7 +47,7 @@ getDepth(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getPixels(This, Pixels, Offset, Stride, X, Y, Width, Height) when (is_tuple(Pixels) orelse Pixels =:= undefined), is_integer(Offset), is_integer(Stride), is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height) ->
-        case (fun(Target_N66120) -> (erlang:get({Target_N66120, '$class'})):isMutable(Target_N66120) end)(erlang:get({This, image})) of
+        case (fun(Target_N66124) -> (erlang:get({Target_N66124, '$class'})):isMutable(Target_N66124) end)(erlang:get({This, image})) of
             true ->
             MutableImage = erlang:get({This, image}),
             (erlang:get({MutableImage, '$class'})):getRGB(MutableImage, Pixels, Offset, Stride, X, Y, Width, Height);
@@ -59,16 +59,16 @@ getPixels(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6
     'PlatformBitmapBase':getPixels(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 setPixels(This, Pixels, Offset, Stride, X, Y, Width, Height) when (is_tuple(Pixels) orelse Pixels =:= undefined), is_integer(Offset), is_integer(Stride), is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height) ->
-        (fun(Target_N66553) -> (erlang:get({Target_N66553, '$class'})):setRGB2(Target_N66553, Pixels, Offset, Height, X, Y, Width, Height) end)(erlang:get({This, image}));
+        (fun(Target_N66557) -> (erlang:get({Target_N66557, '$class'})):setRGB2(Target_N66557, Pixels, Offset, Height, X, Y, Width, Height) end)(erlang:get({This, image}));
 setPixels(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7) ->
     'PlatformBitmapBase':setPixels(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7).
 
 getWidth(This) ->
-        (fun(Target_N66759) -> (erlang:get({Target_N66759, '$class'})):getWidth(Target_N66759) end)(erlang:get({This, image})).
+        (fun(Target_N66763) -> (erlang:get({Target_N66763, '$class'})):getWidth(Target_N66763) end)(erlang:get({This, image})).
 
 getHeight(This) ->
-        (fun(Target_N66819) -> (erlang:get({Target_N66819, '$class'})):getHeight(Target_N66819) end)(erlang:get({This, image})).
+        (fun(Target_N66823) -> (erlang:get({Target_N66823, '$class'})):getHeight(Target_N66823) end)(erlang:get({This, image})).
 
 recycle(This) ->
-        (fun(Target_N66879) -> (erlang:get({Target_N66879, '$class'})):disposeImage(Target_N66879, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
+        (fun(Target_N66883) -> (erlang:get({Target_N66883, '$class'})):disposeImage(Target_N66883, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
 

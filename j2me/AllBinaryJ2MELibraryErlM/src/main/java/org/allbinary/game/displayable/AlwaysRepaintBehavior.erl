@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.configuration.feature.Features
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
 % import org.allbinary.graphics.opengles.OpenGLFeatureFactory
@@ -56,7 +56,7 @@ repaint(This, Canvas) ->
         OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
         case (erlang:get({Features, '$class'})):isFeature(Features, erlang:get({OpenGLFeatureFactory, 'OPENGL'})) of
             true ->
-            (fun(Target_N66213) -> (erlang:get({Target_N66213, '$class'})):process(Target_N66213) end)('DisplayInfoSingleton':getInstance());
+            (fun(Target_N66214) -> (erlang:get({Target_N66214, '$class'})):process(Target_N66214) end)('DisplayInfoSingleton':getInstance());
             false ->
             Thread = 'Thread':new('RepaintRunnable':new(Canvas), erlang:get({This, 'NAME'})),
             (erlang:get({Thread, '$class'})):start(Thread)

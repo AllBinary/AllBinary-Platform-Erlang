@@ -54,12 +54,24 @@ new(TransformInfoInterface, AbPath) ->
     This.
 
 '$init'(This, TransformInfoInterface, AbPath) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(AbPath, 'Node')), '$ctor_N66275'}, {(allbinary_java:instance_of(AbPath, 'HashMap')), '$ctor_N66408'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66142} -> apply(?MODULE, AllBinaryCtor_N66142, [This, TransformInfoInterface, AbPath]);
+        false ->
     init_fields(This),
         erlang:put({This, categoryPropertiesInterface}, 'RootStoreThemeCategoryProperties':new(TransformInfoInterface, AbPath))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 
-% unreachable Java constructor overload with the same guards as an earlier clause
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66275'(This, TransformInfoInterface, Node) ->
+    init_fields(This),
+        erlang:put({This, categoryPropertiesInterface}, 'RootStoreThemeCategoryProperties':new(TransformInfoInterface, Node)).
+
+'$ctor_N66408'(This, TransformInfoInterface, CategoryPropertiesHashMap) ->
+    init_fields(This),
+        erlang:put({This, categoryPropertiesInterface}, 'RootStoreThemeCategoryProperties':new(TransformInfoInterface, CategoryPropertiesHashMap)).
 
 
 

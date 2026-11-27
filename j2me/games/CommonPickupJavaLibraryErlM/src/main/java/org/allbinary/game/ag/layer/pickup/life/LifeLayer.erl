@@ -16,7 +16,7 @@
 % import org.allbinary.game.ag.life.Life
 % import org.allbinary.game.ag.life.LifeVisitorInterface
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.layer.AllBinaryLayer
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.view.ViewPosition
@@ -43,7 +43,7 @@ new() ->
     This.
 
 '$init'(This) ->
-        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
+        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'GameRectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
         init_fields(This).
 
 paint(This, Graphics) ->

@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.IndexedAnimation
 
 -module('IndexedAnimationToImageArrayUtil').
@@ -36,10 +36,10 @@ new() ->
 % throws Exception
 getInstance(Width, Height, SequentialAnimationInterface) when is_integer(Width), is_integer(Height) ->
         Size = (erlang:get({SequentialAnimationInterface, '$class'})):getAnimationSize(SequentialAnimationInterface),
-        erlang:put({local, ?MODULE, 'N65628', imageArray}, array:new(Size, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N65629', imageArray}, array:new(Size, {default, undefined})),
         lists:foreach(fun(Index) ->
             (erlang:get({SequentialAnimationInterface, '$class'})):setFrame(SequentialAnimationInterface, Index),
-            erlang:put({local, ?MODULE, 'N65628', imageArray}, array:set(Index, (fun(Target_N65800) -> (erlang:get({Target_N65800, '$class'})):getInstanceWH(Target_N65800, Width, Height, SequentialAnimationInterface) end)('AnimationFrameToImageUtil':getInstance()), erlang:get({local, ?MODULE, 'N65628', imageArray})))
+            erlang:put({local, ?MODULE, 'N65629', imageArray}, array:set(Index, (fun(Target_N65803) -> (erlang:get({Target_N65803, '$class'})):getInstanceWH(Target_N65803, Width, Height, SequentialAnimationInterface) end)('AnimationFrameToImageUtil':getInstance()), erlang:get({local, ?MODULE, 'N65629', imageArray})))
         end, lists:seq(0, Size - 1)),
-        erlang:get({local, ?MODULE, 'N65628', imageArray}).
+        erlang:get({local, ?MODULE, 'N65629', imageArray}).
 

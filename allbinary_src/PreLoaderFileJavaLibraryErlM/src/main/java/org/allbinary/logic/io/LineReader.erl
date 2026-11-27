@@ -42,11 +42,11 @@ new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
 '$init'(This, FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
     init_fields(This),
         try
-            Bytes = array:new(100000, {default, 0}),
+            erlang:put({local, ?MODULE, 'N65938', bytes}, array:new(100000, {default, 0})),
             erlang:put({This, fileName}, FileName),
             erlang:put({This, idFile}, 'AbFileInputStream':new(FileName)),
-            (fun(Target_N66075) -> (erlang:get({Target_N66075, '$class'})):read(Target_N66075, Bytes) end)(erlang:get({This, idFile})),
-            erlang:put({This, string}, allbinary_java:to_string(Bytes))
+            (fun(Target_N66075) -> (erlang:get({Target_N66075, '$class'})):read(Target_N66075, erlang:get({local, ?MODULE, 'N65938', bytes})) end)(erlang:get({This, idFile})),
+            erlang:put({This, string}, allbinary_java:to_string(erlang:get({local, ?MODULE, 'N65938', bytes})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             (fun(Target_N66164) -> (erlang:get({Target_N66164, '$class'})):put(Target_N66164, allbinary_java:string_concat(["File: ", FileName]), This, "LineReader", E) end)(erlang:get({This, logUtil})),
             begin

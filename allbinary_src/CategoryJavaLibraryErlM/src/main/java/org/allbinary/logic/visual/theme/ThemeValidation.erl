@@ -94,6 +94,9 @@ new(TransformInfoInterface, HashMap) ->
     This.
 
 '$init'(This, TransformInfoInterface, HashMap) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(TransformInfoInterface, 'StoreThemeCategoryInterface') andalso allbinary_java:instance_of(HashMap, 'Node')), '$ctor_N68254'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N67460} -> apply(?MODULE, AllBinaryCtor_N67460, [This, TransformInfoInterface, HashMap]);
+        false ->
     init_fields(This),
         erlang:put({This, transformInfoInterface}, TransformInfoInterface),
         CategoryThemeAbPath = 'AbPath':new((erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'ThemeData':getInstance(), 'PATH'})), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
@@ -114,8 +117,22 @@ new(TransformInfoInterface, HashMap) ->
             false -> ok
         end,
         (erlang:get({This, '$class'})):init(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N68254'(This, StoreThemeCategoryInterface, Node) ->
+    init_fields(This),
+        erlang:put({This, transformInfoInterface}, (erlang:get({StoreThemeCategoryInterface, '$class'})):getTransformInfoInterface(StoreThemeCategoryInterface)),
+        erlang:put({This, categoryAbPath}, (erlang:get({StoreThemeCategoryInterface, '$class'})):getPath(StoreThemeCategoryInterface)),
+        ThemeNameNode = 'DomSearchHelper':getNode(erlang:get({'ThemeData':getInstance(), 'NAME'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
+        ValueNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DomData', 'VALUE')), (erlang:get({ThemeNameNode, '$class'})):getChildNodes(ThemeNameNode)),
+        erlang:put({This, themeName}, 'DomNodeHelper':getTextNodeValue(ValueNode)),
+        PreviewImageNameNode = 'DomSearchHelper':getNode(erlang:get({'ThemeData':getInstance(), 'PREVIEW_IMAGE_NAME'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
+        PreviewImageNameValueNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DomData', 'VALUE')), (erlang:get({PreviewImageNameNode, '$class'})):getChildNodes(PreviewImageNameNode)),
+        erlang:put({This, themePreviewImageName}, 'DomNodeHelper':getTextNodeValue(PreviewImageNameValueNode)),
+        erlang:put({This, webAppAbPath}, (erlang:get({StoreThemeCategoryInterface, '$class'})):getWebAppPath(StoreThemeCategoryInterface)),
+        (erlang:get({This, '$class'})):init(This, StoreThemeCategoryInterface).
 
 
 % throws Exception

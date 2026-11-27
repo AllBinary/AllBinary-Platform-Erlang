@@ -121,6 +121,9 @@ new(Request) ->
     This.
 
 '$init'(This, Request) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Request, 'HashMap')), '$ctor_N68976'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N68715} -> apply(?MODULE, AllBinaryCtor_N68715, [This, Request]);
+        false ->
     init_fields(This),
         (erlang:get({This, '$class'})):getFormData(This, (fun(Target_N68738) -> (erlang:get({Target_N68738, '$class'})):toHashMap(Target_N68738) end)('RequestParams':new(Request))),
         case (fun(Target_N68775) -> (erlang:get({Target_N68775, '$class'})):contains(Target_N68775, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
@@ -129,8 +132,20 @@ new(Request) ->
             false -> ok
         end,
         (erlang:get({This, '$class'})):setContextConfigurationInterface(This, (fun(Target_N68886) -> (erlang:get({Target_N68886, '$class'})):getInstance(Target_N68886, "Admin") end)('ContextConfigurationInterfaceFactory':getInstance()))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N68976'(This, HashMap) ->
+    init_fields(This),
+        (erlang:get({This, '$class'})):getFormData(This, HashMap),
+        DomDocumentString = (erlang:get({HashMap, '$class'})):get(HashMap, erlang:get({'StoreFrontData':getInstance(), 'CONFIGURATION'})),
+        case (DomDocumentString =:= undefined) of
+            true ->
+            Document = 'DomDocumentHelper':create(DomDocumentString),
+            (erlang:get({This, '$class'})):setContextConfigurationInterface(This, (fun(Target_N69199) -> (erlang:get({Target_N69199, '$class'})):getInstance(Target_N69199, Document) end)('ContextConfigurationInterfaceFactory':getInstance()));
+            false -> ok
+        end.
 
 
 isColumn(This, ColumnName) when (is_list(ColumnName) orelse ColumnName =:= undefined) ->

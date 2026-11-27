@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.paint.PaintableInterface
 
 -module('PaintableToImageUtil').
@@ -40,7 +40,7 @@ new() ->
 
 % throws Exception
 getImage(PaintableInterface, Width, Height) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N65727) -> (erlang:get({Target_N65727, '$class'})):get(Target_N65727, atom_to_list(erlang:get({erlang:get(allbinary_java:static_key('PaintableToImageUtil', instance)), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
+        Image = (fun(Target_N65728) -> (erlang:get({Target_N65728, '$class'})):get(Target_N65728, 'Class':getName(erlang:get({erlang:get(allbinary_java:static_key('PaintableToImageUtil', instance)), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
         Graphics = (erlang:get({Image, '$class'})):getGraphics(Image),
         (erlang:get({PaintableInterface, '$class'})):paint(PaintableInterface, Graphics),
         Image.

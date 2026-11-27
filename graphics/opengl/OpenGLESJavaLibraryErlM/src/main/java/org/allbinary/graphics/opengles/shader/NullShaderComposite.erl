@@ -16,6 +16,12 @@
 % import org.allbinary.graphics.opengles.NullOpenGLProcessorFactory
 % import org.allbinary.graphics.opengles.OpenGLCapabilities
 % import org.allbinary.graphics.opengles.OpenGLProcessor
+% import org.allbinary.graphics.opengles.shader.ShaderComposite
+% import org.allbinary.graphics.opengles.shader.NullShaderComposite.NullShaderComposite_Anon_instance_1
+% import org.allbinary.graphics.opengles.shader.Shader
+% import org.allbinary.graphics.opengles.shader.CompositeShaderUpdater
+% import org.allbinary.graphics.opengles.shader.ShaderInitializer
+% import org.allbinary.graphics.opengles.shader.ModelViewProjection
 
 -module('NullShaderComposite').
 -allbinary_package('org.allbinary.graphics.opengles.shader').
@@ -26,9 +32,7 @@
     apply('ShaderComposite', Function, Arguments).
 
 static_init() ->
-    erlang:put({?MODULE, instance}, 'NullShaderComposite':new(erlang:get({'OpenGLCapabilities':getInstance(), 'VERSION_2_0'}), array:from_list(['Shader':new(), 'Shader':new()]), 'CompositeShaderUpdater':getInstance(), 'ShaderInitializer':getInstance(), 'ModelViewProjection':getInstance(), 'NullOpenGLProcessorFactory':getInstance(), 'NullOpenGLProcessorFactory':getInstance(), 'NullOpenGLProcessorFactory':getInstance()) % Java anonymous class body: implement it as a module
-%         ok % init
-),
+    erlang:put({?MODULE, instance}, 'NullShaderComposite_Anon_instance_1':new(erlang:get({'OpenGLCapabilities':getInstance(), 'VERSION_2_0'}), array:from_list(['Shader':new(), 'Shader':new()]), 'CompositeShaderUpdater':getInstance(), 'ShaderInitializer':getInstance(), 'ModelViewProjection':getInstance(), 'NullOpenGLProcessorFactory':getInstance(), 'NullOpenGLProcessorFactory':getInstance(), 'NullOpenGLProcessorFactory':getInstance())),
     ok.
 
 init_fields(This) ->

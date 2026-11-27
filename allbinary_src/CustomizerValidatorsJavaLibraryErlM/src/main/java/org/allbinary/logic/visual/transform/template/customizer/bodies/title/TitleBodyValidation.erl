@@ -77,6 +77,9 @@ new(Document) ->
     This.
 
 '$init'(This, Document) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Document, 'HashMap')), '$ctor_N67493'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66724} -> apply(?MODULE, AllBinaryCtor_N66724, [This, Document]);
+        false ->
     'Validation':'$init'(This),
     init_fields(This),
         case (fun(Target_N66735) -> (erlang:get({Target_N66735, '$class'})):contains(Target_N66735, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
@@ -101,8 +104,19 @@ new(Document) ->
                 false -> ok
             end
         end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N67493'(This, HashMap) ->
+    'Validation':'$init'(This),
+    init_fields(This),
+        case (fun(Target_N67504) -> (erlang:get({Target_N67504, '$class'})):contains(Target_N67504, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            true ->
+            (fun(Target_N67563) -> (erlang:get({Target_N67563, '$class'})):putF(Target_N67563, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "Constructor(hashmap)") end)(erlang:get({This, logUtil}));
+            false -> ok
+        end,
+        (erlang:get({This, '$class'})):getFormData(This, HashMap).
 
 
 % throws Exception

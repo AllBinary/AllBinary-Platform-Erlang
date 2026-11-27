@@ -14,6 +14,10 @@
 % package org.allbinary.animation
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.media.ScaleProperties
+% import org.allbinary.animation.AnimationInterfaceFactoryInterface
+% import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface
+% import org.allbinary.animation.NullAnimationFactory.NullAnimationFactory_Anon_NULL_ANIMATION_1
+% import org.allbinary.animation.Animation
 
 -module('NullAnimationFactory').
 -allbinary_package('org.allbinary.animation').
@@ -28,9 +32,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, 'NULL_ANIMATION'}, 'Animation':new() % Java anonymous class body: implement it as a module
-%         ok % paintXY
-),
+    erlang:put({This, 'NULL_ANIMATION'}, 'NullAnimationFactory_Anon_NULL_ANIMATION_1':new()),
     erlang:put({This, 'EMPTY_ARRAY'}, array:new(0, {default, undefined})),
     ok.
 

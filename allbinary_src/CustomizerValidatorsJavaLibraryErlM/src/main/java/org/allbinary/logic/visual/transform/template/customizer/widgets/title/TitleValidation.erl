@@ -56,10 +56,18 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'HashMap')), '$ctor_N66065'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N65996} -> apply(?MODULE, AllBinaryCtor_N65996, [This, Node]);
+        false ->
         'TitleView':'$init'(This, Node),
         init_fields(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66065'(This, HashMap) ->
+        'TitleView':'$init'(This, HashMap),
+        init_fields(This).
 
 
 isValid(This) ->

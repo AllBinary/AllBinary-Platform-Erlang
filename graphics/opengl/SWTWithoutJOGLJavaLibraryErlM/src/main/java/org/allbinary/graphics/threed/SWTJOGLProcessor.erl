@@ -12,8 +12,11 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.threed
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.midlet.MIDlet
+% import org.allbinary.graphics.threed.SWTJOGLProcessor.SWTJOGLProcessor_Anon_glHolder_1
+% import org.allbinary.graphics.threed.GLHolder
+% import org.allbinary.graphics.threed.RatioProcessor
 
 -module('SWTJOGLProcessor').
 -allbinary_package('org.allbinary.graphics.threed').
@@ -26,9 +29,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, glHolder}, 'GLHolder':new() % Java anonymous class body: implement it as a module
-%         ok % run
-),
+    erlang:put({This, glHolder}, 'SWTJOGLProcessor_Anon_glHolder_1':new()),
     ok.
 
 new() ->

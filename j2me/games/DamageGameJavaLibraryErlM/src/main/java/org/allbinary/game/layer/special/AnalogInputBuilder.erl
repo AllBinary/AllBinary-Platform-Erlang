@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.special
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.input.GameInputProcessor
 
 -module('AnalogInputBuilder').
@@ -41,20 +41,28 @@ getInstance() ->
         erlang:get(allbinary_java:static_key('AnalogInputBuilder', instance)).
 
 disable(This, InputProcessorArray, CollidableDestroyableDamageableLayer) when (is_tuple(InputProcessorArray) orelse InputProcessorArray =:= undefined) ->
-        erlang:put({local, ?MODULE, 'N65751', inputProcessorArray}, InputProcessorArray),
-        erlang:put({local, ?MODULE, 'N65751', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'UP')), 'SpecialUpGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65751', inputProcessorArray}))),
-        erlang:put({local, ?MODULE, 'N65751', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'DOWN')), 'SpecialDownGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65751', inputProcessorArray}))),
-        erlang:put({local, ?MODULE, 'N65751', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')), 'SpecialRightGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65751', inputProcessorArray}))),
-        erlang:put({local, ?MODULE, 'N65751', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'LEFT')), 'SpecialLeftGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65751', inputProcessorArray}))),
-        erlang:put({local, ?MODULE, 'N65751', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM0')), 'Special1GameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65751', inputProcessorArray}))),
-        erlang:put({local, ?MODULE, 'N65751', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM5')), 'Special3GameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65751', inputProcessorArray}))).
+        erlang:put({local, ?MODULE, 'N65752', inputProcessorArray}, InputProcessorArray),
+        try
+        erlang:put({local, ?MODULE, 'N65752', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'UP')), 'SpecialUpGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65752', inputProcessorArray}))),
+        erlang:put({local, ?MODULE, 'N65752', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'DOWN')), 'SpecialDownGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65752', inputProcessorArray}))),
+        erlang:put({local, ?MODULE, 'N65752', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT')), 'SpecialRightGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65752', inputProcessorArray}))),
+        erlang:put({local, ?MODULE, 'N65752', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT')), 'SpecialLeftGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65752', inputProcessorArray}))),
+        erlang:put({local, ?MODULE, 'N65752', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM0')), 'Special1GameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65752', inputProcessorArray}))),
+        erlang:put({local, ?MODULE, 'N65752', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM5')), 'Special3GameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N65752', inputProcessorArray})))
+        after
+            allbinary_java:publish_array_update(InputProcessorArray, erlang:get({local, ?MODULE, 'N65752', inputProcessorArray})),
+            ok end.
 
 enable(This, InputProcessorArray, CollidableDestroyableDamageableLayer) when (is_tuple(InputProcessorArray) orelse InputProcessorArray =:= undefined) ->
-        erlang:put({local, ?MODULE, 'N66200', inputProcessorArray}, InputProcessorArray),
-        erlang:put({local, ?MODULE, 'N66200', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'UP')), 'SpecialAnalogUpGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66200', inputProcessorArray}))),
-        erlang:put({local, ?MODULE, 'N66200', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'DOWN')), 'SpecialAnalogDownGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66200', inputProcessorArray}))),
-        erlang:put({local, ?MODULE, 'N66200', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')), 'SpecialAnalogRightGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66200', inputProcessorArray}))),
-        erlang:put({local, ?MODULE, 'N66200', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'LEFT')), 'SpecialAnalogLeftGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66200', inputProcessorArray}))),
-        erlang:put({local, ?MODULE, 'N66200', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM0')), 'SpecialAnalogLeftTriggerGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66200', inputProcessorArray}))),
-        erlang:put({local, ?MODULE, 'N66200', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM5')), 'SpecialAnalogRightTriggerGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66200', inputProcessorArray}))).
+        erlang:put({local, ?MODULE, 'N66207', inputProcessorArray}, InputProcessorArray),
+        try
+        erlang:put({local, ?MODULE, 'N66207', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'UP')), 'SpecialAnalogUpGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66207', inputProcessorArray}))),
+        erlang:put({local, ?MODULE, 'N66207', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'DOWN')), 'SpecialAnalogDownGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66207', inputProcessorArray}))),
+        erlang:put({local, ?MODULE, 'N66207', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT')), 'SpecialAnalogRightGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66207', inputProcessorArray}))),
+        erlang:put({local, ?MODULE, 'N66207', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT')), 'SpecialAnalogLeftGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66207', inputProcessorArray}))),
+        erlang:put({local, ?MODULE, 'N66207', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM0')), 'SpecialAnalogLeftTriggerGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66207', inputProcessorArray}))),
+        erlang:put({local, ?MODULE, 'N66207', inputProcessorArray}, array:set(erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM5')), 'SpecialAnalogRightTriggerGameInputProcessor':new(CollidableDestroyableDamageableLayer), erlang:get({local, ?MODULE, 'N66207', inputProcessorArray})))
+        after
+            allbinary_java:publish_array_update(InputProcessorArray, erlang:get({local, ?MODULE, 'N66207', inputProcessorArray})),
+            ok end.
 

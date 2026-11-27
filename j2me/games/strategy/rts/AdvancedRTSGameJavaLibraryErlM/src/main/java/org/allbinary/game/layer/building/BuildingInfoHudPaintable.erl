@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.building
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.ag.layer.hud.basic.NumberStringHud
 % import org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory
@@ -25,6 +25,8 @@
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.font.MyFontProcessor
 % import org.allbinary.logic.math.MathUtil
+% import org.allbinary.game.layer.building.BuildingInfoHudPaintable.BuildingNumberHud
+% import org.allbinary.game.layer.building.BuildingLayer
 
 -module('BuildingInfoHudPaintable').
 -allbinary_package('org.allbinary.game.layer.building').
@@ -64,62 +66,61 @@ new() ->
     'SelectionHudPaintable':'$init'(This),
     init_fields(This),
         NumberStringHudFactory = 'NumberStringHudFactory':getInstance(),
-        erlang:put({local, ?MODULE, 'N66426', productivityHud}, erlang:get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
-        erlang:put({local, ?MODULE, 'N66426', efficiencyHud}, erlang:get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
-        erlang:put({local, ?MODULE, 'N66426', healthHud}, erlang:get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
-        erlang:put({local, ?MODULE, 'N66426', maxHealthHud}, erlang:get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
+        erlang:put({local, ?MODULE, 'N66474', productivityHud}, erlang:get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
+        erlang:put({local, ?MODULE, 'N66474', efficiencyHud}, erlang:get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
+        erlang:put({local, ?MODULE, 'N66474', healthHud}, erlang:get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
+        erlang:put({local, ?MODULE, 'N66474', maxHealthHud}, erlang:get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
         try
             BasicHudFactory = 'BasicHudFactory':getInstance(),
             BasicColor = (erlang:get({This, '$class'})):getBasicColorP(This),
             TextX = erlang:get({This, textX}),
             Y = erlang:get({This, y}),
-            erlang:put({local, ?MODULE, 'N66426', productivityHud}, 'BuildingNumberHud':new("Productivity:", 999, BasicHudFactory, BasicColor, TextX, Y, 1, 0, true)),
-            erlang:put({local, ?MODULE, 'N66426', efficiencyHud}, 'BuildingNumberHud':new("Efficiency:", 999, BasicHudFactory, BasicColor, TextX, Y, 2, 0, false)),
-            erlang:put({local, ?MODULE, 'N66426', healthHud}, 'BuildingNumberHud':new(erlang:get({This, 'HEALTH'}), 99999, BasicHudFactory, BasicColor, TextX, Y, 3, 0, true)),
-            erlang:put({local, ?MODULE, 'N66426', maxHealthHud}, 'BuildingNumberHud':new("/ ", 99999, BasicHudFactory, BasicColor, TextX, Y, 3, (string:length(erlang:get({This, 'HEALTH'})) + 1), false))
+            erlang:put({local, ?MODULE, 'N66474', productivityHud}, 'BuildingNumberHud':new("Productivity:", 999, BasicHudFactory, BasicColor, TextX, Y, 1, 0, true)),
+            erlang:put({local, ?MODULE, 'N66474', efficiencyHud}, 'BuildingNumberHud':new("Efficiency:", 999, BasicHudFactory, BasicColor, TextX, Y, 2, 0, false)),
+            erlang:put({local, ?MODULE, 'N66474', healthHud}, 'BuildingNumberHud':new(erlang:get({This, 'HEALTH'}), 99999, BasicHudFactory, BasicColor, TextX, Y, 3, 0, true)),
+            erlang:put({local, ?MODULE, 'N66474', maxHealthHud}, 'BuildingNumberHud':new("/ ", 99999, BasicHudFactory, BasicColor, TextX, Y, 3, (string:length(erlang:get({This, 'HEALTH'})) + 1), false))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (fun(Target_N67273) -> (erlang:get({Target_N67273, '$class'})):put(Target_N67273, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N67321) -> (erlang:get({Target_N67321, '$class'})):put(Target_N67321, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end,
-        erlang:put({This, productivityHud}, erlang:get({local, ?MODULE, 'N66426', productivityHud})),
-        erlang:put({This, efficiencyHud}, erlang:get({local, ?MODULE, 'N66426', efficiencyHud})),
-        erlang:put({This, healthHud}, erlang:get({local, ?MODULE, 'N66426', healthHud})),
-        erlang:put({This, maxHealthHud}, erlang:get({local, ?MODULE, 'N66426', maxHealthHud})).
+        erlang:put({This, productivityHud}, erlang:get({local, ?MODULE, 'N66474', productivityHud})),
+        erlang:put({This, efficiencyHud}, erlang:get({local, ?MODULE, 'N66474', efficiencyHud})),
+        erlang:put({This, healthHud}, erlang:get({local, ?MODULE, 'N66474', healthHud})),
+        erlang:put({This, maxHealthHud}, erlang:get({local, ?MODULE, 'N66474', maxHealthHud})).
 
 updateMeasurement(This, Graphics) ->
         Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
-        TotalLength = (string:length(erlang:get({This, 'HEALTH'})) + (fun(Target_N68542) -> (erlang:get({Target_N68542, '$class'})):getTotalDigits(Target_N68542, erlang:get({This, currentHealth})) end)('MathUtil':getInstance())),
-        (fun(Target_N68596) -> (erlang:get({Target_N68596, '$class'})):setX(Target_N68596, (erlang:get({This, textX}) + 'MyFontProcessor':defaultStringWidth(Font, TotalLength))) end)(erlang:get({This, maxHealthHud})),
+        TotalLength = (string:length(erlang:get({This, 'HEALTH'})) + (fun(Target_N67635) -> (erlang:get({Target_N67635, '$class'})):getTotalDigits(Target_N67635, erlang:get({This, currentHealth})) end)('MathUtil':getInstance())),
+        (fun(Target_N67689) -> (erlang:get({Target_N67689, '$class'})):setX(Target_N67689, (erlang:get({This, textX}) + 'MyFontProcessor':defaultStringWidth(Font, TotalLength))) end)(erlang:get({This, maxHealthHud})),
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 setBasicColorP(This, BasicColor) ->
         'SelectionHudPaintable':setBasicColorP(This, BasicColor),
-        (fun(Target_N68798) -> (erlang:get({Target_N68798, '$class'})):setBasicColorP(Target_N68798, BasicColor) end)(erlang:get({This, productivityHud})),
-        (fun(Target_N68832) -> (erlang:get({Target_N68832, '$class'})):setBasicColorP(Target_N68832, BasicColor) end)(erlang:get({This, efficiencyHud})),
-        (fun(Target_N68866) -> (erlang:get({Target_N68866, '$class'})):setBasicColorP(Target_N68866, BasicColor) end)(erlang:get({This, healthHud})),
-        (fun(Target_N68900) -> (erlang:get({Target_N68900, '$class'})):setBasicColorP(Target_N68900, BasicColor) end)(erlang:get({This, maxHealthHud})).
+        (fun(Target_N67891) -> (erlang:get({Target_N67891, '$class'})):setBasicColorP(Target_N67891, BasicColor) end)(erlang:get({This, productivityHud})),
+        (fun(Target_N67925) -> (erlang:get({Target_N67925, '$class'})):setBasicColorP(Target_N67925, BasicColor) end)(erlang:get({This, efficiencyHud})),
+        (fun(Target_N67959) -> (erlang:get({Target_N67959, '$class'})):setBasicColorP(Target_N67959, BasicColor) end)(erlang:get({This, healthHud})),
+        (fun(Target_N67993) -> (erlang:get({Target_N67993, '$class'})):setBasicColorP(Target_N67993, BasicColor) end)(erlang:get({This, maxHealthHud})).
 
 paint(This, Graphics) ->
         'SelectionHudPaintable':paint(This, Graphics),
-        (fun(Target_N69016) -> (erlang:get({Target_N69016, '$class'})):process(Target_N69016, Graphics) end)(erlang:get({This, myFontProcessor})),
-        (fun(Target_N69050) -> (erlang:get({Target_N69050, '$class'})):paint(Target_N69050, Graphics) end)(erlang:get({This, productivityHud})),
-        (fun(Target_N69084) -> (erlang:get({Target_N69084, '$class'})):paint(Target_N69084, Graphics) end)(erlang:get({This, efficiencyHud})),
-        (fun(Target_N69118) -> (erlang:get({Target_N69118, '$class'})):paint(Target_N69118, Graphics) end)(erlang:get({This, healthHud})),
-        (fun(Target_N69152) -> (erlang:get({Target_N69152, '$class'})):paint(Target_N69152, Graphics) end)(erlang:get({This, maxHealthHud})),
-        (fun(Target_N69186) -> (erlang:get({Target_N69186, '$class'})):paintXY(Target_N69186, Graphics, erlang:get({This, imageX}), erlang:get({This, y})) end)((erlang:get({This, '$class'})):getAnimationInterface(This)).
+        (fun(Target_N68109) -> (erlang:get({Target_N68109, '$class'})):process(Target_N68109, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N68143) -> (erlang:get({Target_N68143, '$class'})):paint(Target_N68143, Graphics) end)(erlang:get({This, productivityHud})),
+        (fun(Target_N68177) -> (erlang:get({Target_N68177, '$class'})):paint(Target_N68177, Graphics) end)(erlang:get({This, efficiencyHud})),
+        (fun(Target_N68211) -> (erlang:get({Target_N68211, '$class'})):paint(Target_N68211, Graphics) end)(erlang:get({This, healthHud})),
+        (fun(Target_N68245) -> (erlang:get({Target_N68245, '$class'})):paint(Target_N68245, Graphics) end)(erlang:get({This, maxHealthHud})),
+        (fun(Target_N68279) -> (erlang:get({Target_N68279, '$class'})):paintXY(Target_N68279, Graphics, erlang:get({This, imageX}), erlang:get({This, y})) end)((erlang:get({This, '$class'})):getAnimationInterface(This)).
 
 updateSelectionInfo(This) ->
         BuildingLayer = erlang:get({This, rtsLayer}),
         (erlang:get({This, '$class'})):setName(This, (erlang:get({BuildingLayer, '$class'})):getName(BuildingLayer)),
         (erlang:get({This, '$class'})):setAnimationInterface(This, (erlang:get({BuildingLayer, '$class'})):getVerticleBuildAnimationInterface(BuildingLayer)),
-        (fun(Target_N69423) -> (erlang:get({Target_N69423, '$class'})):set(Target_N69423, (erlang:get({BuildingLayer, '$class'})):getProductivity(BuildingLayer)) end)(erlang:get({This, productivityHud})),
-        (fun(Target_N69465) -> (erlang:get({Target_N69465, '$class'})):set(Target_N69465, allbinary_java:divide((erlang:get({BuildingLayer, '$class'})):getEfficiency(BuildingLayer), 100)) end)(erlang:get({This, efficiencyHud})),
-        erlang:put({This, currentHealth}, (fun(Target_N69531) -> (erlang:get({Target_N69531, '$class'})):getHealth(Target_N69531) end)((erlang:get({BuildingLayer, '$class'})):getHealthInterface(BuildingLayer))),
-        (fun(Target_N69560) -> (erlang:get({Target_N69560, '$class'})):set(Target_N69560, erlang:get({This, currentHealth})) end)(erlang:get({This, healthHud})),
+        (fun(Target_N68516) -> (erlang:get({Target_N68516, '$class'})):set(Target_N68516, (erlang:get({BuildingLayer, '$class'})):getProductivity(BuildingLayer)) end)(erlang:get({This, productivityHud})),
+        (fun(Target_N68558) -> (erlang:get({Target_N68558, '$class'})):set(Target_N68558, allbinary_java:divide((erlang:get({BuildingLayer, '$class'})):getEfficiency(BuildingLayer), 100)) end)(erlang:get({This, efficiencyHud})),
+        erlang:put({This, currentHealth}, (fun(Target_N68624) -> (erlang:get({Target_N68624, '$class'})):getHealth(Target_N68624) end)((erlang:get({BuildingLayer, '$class'})):getHealthInterface(BuildingLayer))),
+        (fun(Target_N68653) -> (erlang:get({Target_N68653, '$class'})):set(Target_N68653, erlang:get({This, currentHealth})) end)(erlang:get({This, healthHud})),
         erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
-        (fun(Target_N69628) -> (erlang:get({Target_N69628, '$class'})):set(Target_N69628, (fun(Target_N69648) -> (erlang:get({Target_N69648, '$class'})):getMaxHealth(Target_N69648) end)((erlang:get({BuildingLayer, '$class'})):getHealthInterface(BuildingLayer))) end)(erlang:get({This, maxHealthHud})).
+        (fun(Target_N68721) -> (erlang:get({Target_N68721, '$class'})):set(Target_N68721, (fun(Target_N68741) -> (erlang:get({Target_N68741, '$class'})):getMaxHealth(Target_N68741) end)((erlang:get({BuildingLayer, '$class'})):getHealthInterface(BuildingLayer))) end)(erlang:get({This, maxHealthHud})).
 
 setRtsLayer(This, RtsLayer) ->
         erlang:put({This, rtsLayer}, RtsLayer).
-% Java nested class BuildingNumberHud: move it to its own module 'BuildingNumberHud'
 

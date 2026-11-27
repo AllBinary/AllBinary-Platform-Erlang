@@ -17,7 +17,7 @@
 % import org.allbinary.bounds.LayerBounds
 % import org.allbinary.game.ai.BasicAI
 % import org.allbinary.game.input.GameInput
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.layer.AllBinaryLayer
 % import org.allbinary.layer.AllBinaryLayerManager
 
@@ -50,10 +50,10 @@ new(OwnerLayerInterface, GameInput, LayerBounds, BoundsVisitorInterface) ->
         erlang:put({This, boundsVisitorInterface}, BoundsVisitorInterface).
 
 paint(This, Graphics) ->
-        Rectange = (fun(Target_N66113) -> (erlang:get({Target_N66113, '$class'})):getRectangleP(Target_N66113) end)(erlang:get({This, layerBounds})),
-        (erlang:get({Graphics, '$class'})):drawRect(Graphics, (fun(Target_N66168) -> (erlang:get({Target_N66168, '$class'})):getX(Target_N66168) end)((erlang:get({Rectange, '$class'})):getPoint(Rectange)), (fun(Target_N66192) -> (erlang:get({Target_N66192, '$class'})):getY(Target_N66192) end)((erlang:get({Rectange, '$class'})):getPoint(Rectange)), (erlang:get({Rectange, '$class'})):getWidth(Rectange), (erlang:get({Rectange, '$class'})):getHeight(Rectange)).
+        Rectange = (fun(Target_N66114) -> (erlang:get({Target_N66114, '$class'})):getRectangleP(Target_N66114) end)(erlang:get({This, layerBounds})),
+        (erlang:get({Graphics, '$class'})):drawRect(Graphics, (fun(Target_N66170) -> (erlang:get({Target_N66170, '$class'})):getX(Target_N66170) end)((erlang:get({Rectange, '$class'})):getPoint(Rectange)), (fun(Target_N66194) -> (erlang:get({Target_N66194, '$class'})):getY(Target_N66194) end)((erlang:get({Rectange, '$class'})):getPoint(Rectange)), (erlang:get({Rectange, '$class'})):getWidth(Rectange), (erlang:get({Rectange, '$class'})):getHeight(Rectange)).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
-        (fun(Target_N66299) -> (erlang:get({Target_N66299, '$class'})):visit(Target_N66299, erlang:get({This, boundsVisitorInterface})) end)(erlang:get({This, layerBounds})).
+        (fun(Target_N66301) -> (erlang:get({Target_N66301, '$class'})):visit(Target_N66301, erlang:get({This, boundsVisitorInterface})) end)(erlang:get({This, layerBounds})).
 

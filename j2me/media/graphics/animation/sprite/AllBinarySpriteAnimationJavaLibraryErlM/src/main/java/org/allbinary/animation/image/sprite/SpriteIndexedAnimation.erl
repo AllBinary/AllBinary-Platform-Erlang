@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image.sprite
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.game.Sprite
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.animation.IndexedAnimation
@@ -56,7 +56,7 @@ new(Sprite, Image, BasicColorArray, AnimationBehavior) when (is_tuple(BasicColor
         erlang:put({This, basicColorArray}, BasicColorArray),
         case ((array:size(erlang:get({This, basicColorArray})) =/= 0) andalso ((erlang:get({This, '$class'})):getSize(This) =/= array:size(erlang:get({This, basicColorArray})))) of
             true ->
-            erlang:error({'Exception', (fun(Target_N66230) -> (erlang:get({Target_N66230, '$class'})):toString(Target_N66230) end)((fun(Target_N66237) -> (erlang:get({Target_N66237, '$class'})):appendint(Target_N66237, array:size(erlang:get({This, basicColorArray}))) end)((fun(Target_N66244) -> (erlang:get({Target_N66244, '$class'})):append(Target_N66244, "!=") end)((fun(Target_N66251) -> (erlang:get({Target_N66251, '$class'})):appendint(Target_N66251, (erlang:get({This, '$class'})):getSize(This)) end)((fun(Target_N66258) -> (erlang:get({Target_N66258, '$class'})):append(Target_N66258, erlang:get({'CommonLabels':getInstance(), 'TOTAL_LABEL'})) end)('StringMaker':new())))))});
+            erlang:error({'Exception', (fun(Target_N66232) -> (erlang:get({Target_N66232, '$class'})):toString(Target_N66232) end)((fun(Target_N66239) -> (erlang:get({Target_N66239, '$class'})):appendint(Target_N66239, array:size(erlang:get({This, basicColorArray}))) end)((fun(Target_N66246) -> (erlang:get({Target_N66246, '$class'})):append(Target_N66246, "!=") end)((fun(Target_N66253) -> (erlang:get({Target_N66253, '$class'})):appendint(Target_N66253, (erlang:get({This, '$class'})):getSize(This)) end)((fun(Target_N66260) -> (erlang:get({Target_N66260, '$class'})):append(Target_N66260, erlang:get({'CommonLabels':getInstance(), 'TOTAL_LABEL'})) end)('StringMaker':new())))))});
             false -> ok
         end.
 
@@ -86,40 +86,40 @@ getBasicColorP(This) ->
 
 paintFrame(This, Graphics, Frame, X, Y) when is_integer(Frame), is_integer(X), is_integer(Y) ->
         (erlang:get({This, '$class'})):setFrame(This, Frame),
-        (fun(Target_N66971) -> (erlang:get({Target_N66971, '$class'})):setPosition(Target_N66971, X, Y) end)(erlang:get({This, sprite})),
-        (fun(Target_N67013) -> (erlang:get({Target_N67013, '$class'})):paint(Target_N67013, Graphics) end)(erlang:get({This, sprite}));
+        (fun(Target_N66974) -> (erlang:get({Target_N66974, '$class'})):setPosition(Target_N66974, X, Y) end)(erlang:get({This, sprite})),
+        (fun(Target_N67016) -> (erlang:get({Target_N67016, '$class'})):paint(Target_N67016, Graphics) end)(erlang:get({This, sprite}));
 paintFrame(This, Argument1, Argument2, Argument3, Argument4) ->
     'IndexedAnimation':paintFrame(This, Argument1, Argument2, Argument3, Argument4).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N67163) -> (erlang:get({Target_N67163, '$class'})):setPosition(Target_N67163, X, Y) end)(erlang:get({This, sprite})),
-        (fun(Target_N67205) -> (erlang:get({Target_N67205, '$class'})):paint(Target_N67205, Graphics) end)(erlang:get({This, sprite}));
+        (fun(Target_N67166) -> (erlang:get({Target_N67166, '$class'})):setPosition(Target_N67166, X, Y) end)(erlang:get({This, sprite})),
+        (fun(Target_N67208) -> (erlang:get({Target_N67208, '$class'})):paint(Target_N67208, Graphics) end)(erlang:get({This, sprite}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paint(This, Graphics) ->
-        (fun(Target_N67342) -> (erlang:get({Target_N67342, '$class'})):paint(Target_N67342, Graphics) end)(erlang:get({This, sprite})).
+        (fun(Target_N67345) -> (erlang:get({Target_N67345, '$class'})):paint(Target_N67345, Graphics) end)(erlang:get({This, sprite})).
 
 nextFrame(This) ->
-        (fun(Target_N67428) -> (erlang:get({Target_N67428, '$class'})):nextFrame(Target_N67428) end)(erlang:get({This, sprite})).
+        (fun(Target_N67431) -> (erlang:get({Target_N67431, '$class'})):nextFrame(Target_N67431) end)(erlang:get({This, sprite})).
 
 previousFrame(This) ->
-        (fun(Target_N67487) -> (erlang:get({Target_N67487, '$class'})):prevFrame(Target_N67487) end)(erlang:get({This, sprite})).
+        (fun(Target_N67490) -> (erlang:get({Target_N67490, '$class'})):prevFrame(Target_N67490) end)(erlang:get({This, sprite})).
 
 getSize(This) ->
-        (fun(Target_N67546) -> (erlang:get({Target_N67546, '$class'})):getRawFrameCount(Target_N67546) end)(erlang:get({This, sprite})).
+        (fun(Target_N67549) -> (erlang:get({Target_N67549, '$class'})):getRawFrameCount(Target_N67549) end)(erlang:get({This, sprite})).
 
 setFrame(This, Frame) when is_integer(Frame) ->
-        (fun(Target_N67610) -> (erlang:get({Target_N67610, '$class'})):setFrame(Target_N67610, Frame) end)(erlang:get({This, sprite}));
+        (fun(Target_N67613) -> (erlang:get({Target_N67613, '$class'})):setFrame(Target_N67613, Frame) end)(erlang:get({This, sprite}));
 setFrame(This, Argument1) ->
     'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        (fun(Target_N67703) -> (erlang:get({Target_N67703, '$class'})):getFrame(Target_N67703) end)(erlang:get({This, sprite})).
+        (fun(Target_N67706) -> (erlang:get({Target_N67706, '$class'})):getFrame(Target_N67706) end)(erlang:get({This, sprite})).
 
 isLastFrame(This) ->
         try
-        case ((fun(Target_N67767) -> (erlang:get({Target_N67767, '$class'})):getFrame(Target_N67767) end)(erlang:get({This, sprite})) =:= ((erlang:get({This, '$class'})):getSize(This) - 1)) of
+        case ((fun(Target_N67770) -> (erlang:get({Target_N67770, '$class'})):getFrame(Target_N67770) end)(erlang:get({This, sprite})) =:= ((erlang:get({This, '$class'})):getSize(This) - 1)) of
             true ->
             throw({'$return', true});
             false ->

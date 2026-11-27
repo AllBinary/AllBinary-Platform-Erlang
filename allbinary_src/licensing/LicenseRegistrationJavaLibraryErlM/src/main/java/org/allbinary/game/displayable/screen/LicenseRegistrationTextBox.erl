@@ -14,7 +14,7 @@
 % package org.allbinary.game.displayable.screen
 % import javax.microedition.lcdui.Command
 % import javax.microedition.lcdui.CommandListener
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import javax.microedition.lcdui.TextField
 % import org.allbinary.string.CommonStrings
@@ -57,7 +57,7 @@ new(CmdListener, BackgrounBasicColor, ForegroundBasicColor) ->
     This.
 
 '$init'(This, CmdListener, BackgrounBasicColor, ForegroundBasicColor) ->
-        'CustomTextBox':'$init'(This, CmdListener, "Enter Registration Code:", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 60, erlang:get(allbinary_java:static_key('TextField', 'ANY')), 'Font':getDefaultFont(), BackgrounBasicColor, ForegroundBasicColor),
+        'CustomTextBox':'$init'(This, CmdListener, "Enter Registration Code:", erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 60, erlang:get(allbinary_java:static_key('TextField', 'ANY')), 'MidpFont':getDefaultFont(), BackgrounBasicColor, ForegroundBasicColor),
         init_fields(This).
 
 initCommands(This, CmdListener) ->
@@ -72,7 +72,7 @@ open(This) ->
             VirtualKeyboardEventHandler = 'VirtualKeyboardEventHandler':getInstance(),
             (erlang:get({VirtualKeyboardEventHandler, '$class'})):fireEvent(VirtualKeyboardEventHandler, erlang:get({VirtualKeyboardEventHandler, 'SHOW_EVENT'}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N66942) -> (erlang:get({Target_N66942, '$class'})):put(Target_N66942, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "open", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66944) -> (erlang:get({Target_N66944, '$class'})):put(Target_N66944, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "open", E) end)(erlang:get({This, logUtil}))
         end,
         'CustomTextBox':open(This),
         erlang:put({This, paintable}, 'NullPaintable':getInstance()),
@@ -84,7 +84,7 @@ close(This) ->
             VirtualKeyboardEventHandler = 'VirtualKeyboardEventHandler':getInstance(),
             (erlang:get({VirtualKeyboardEventHandler, '$class'})):fireEvent(VirtualKeyboardEventHandler, erlang:get({VirtualKeyboardEventHandler, 'HIDE_EVENT'}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N67214) -> (erlang:get({Target_N67214, '$class'})):put(Target_N67214, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "open", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N67216) -> (erlang:get({Target_N67216, '$class'})):put(Target_N67216, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "open", E) end)(erlang:get({This, logUtil}))
         end,
         erlang:put({This, paintable}, erlang:get({This, pleaseWaitPaintable})),
         (erlang:get({This, '$class'})):repaint(This),
@@ -92,7 +92,7 @@ close(This) ->
 
 paint(This, Graphics) ->
         'CustomTextBox':paint(This, Graphics),
-        (fun(Target_N67416) -> (erlang:get({Target_N67416, '$class'})):paint(Target_N67416, Graphics) end)(erlang:get({This, paintable})).
+        (fun(Target_N67418) -> (erlang:get({Target_N67418, '$class'})):paint(Target_N67418, Graphics) end)(erlang:get({This, paintable})).
 
 submit(This) ->
         CommandListener = (erlang:get({This, '$class'})):getCustomCommandListener(This),

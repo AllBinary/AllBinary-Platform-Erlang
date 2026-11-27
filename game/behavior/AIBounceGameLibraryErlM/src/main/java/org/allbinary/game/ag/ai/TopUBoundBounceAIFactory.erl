@@ -20,7 +20,7 @@
 % import org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface
 % import org.allbinary.graphics.GPoint
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
 % import org.allbinary.layer.AllBinaryLayer
 % import org.allbinary.util.ABHashtable
@@ -49,11 +49,11 @@ new() ->
 getInstance(This, Hashtable, OwnerLayerInterface, GameInput) ->
         VelocityInterfaceCompositeInterface = OwnerLayerInterface,
         VelocityInterface = (erlang:get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface),
-        MaxDistancePerTick = (((erlang:get({VelocityInterface, '$class'})):getMaxForwardVelocity(VelocityInterface) bsr (fun(Target_N66099) -> (erlang:get({Target_N66099, '$class'})):getScaledFactor(Target_N66099) end)((erlang:get({VelocityInterface, '$class'})):getVelocityXBasicDecimalP(VelocityInterface)))),
+        MaxDistancePerTick = (((erlang:get({VelocityInterface, '$class'})):getMaxForwardVelocity(VelocityInterface) bsr (fun(Target_N66100) -> (erlang:get({Target_N66100, '$class'})):getScaledFactor(Target_N66100) end)((erlang:get({VelocityInterface, '$class'})):getVelocityXBasicDecimalP(VelocityInterface)))),
         HalfWidth = ((((erlang:get({OwnerLayerInterface, '$class'})):getWidth(OwnerLayerInterface) * 2) + MaxDistancePerTick) + 1),
         HalfHeight = ((((erlang:get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface) * 2) + MaxDistancePerTick) + 1),
-        Point = (fun(Target_N66317) -> (erlang:get({Target_N66317, '$class'})):createXY(Target_N66317, HalfWidth, (HalfHeight + 60)) end)('PointFactory':getInstance()),
+        Point = (fun(Target_N66318) -> (erlang:get({Target_N66318, '$class'})):createXY(Target_N66318, HalfWidth, (HalfHeight + 60)) end)('PointFactory':getInstance()),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        Rectangle = 'Rectangle':new(Point, ((((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - HalfWidth) - (erlang:get({Point, '$class'})):getX(Point))), ((((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - HalfHeight) - (erlang:get({Point, '$class'})):getY(Point)))),
+        Rectangle = 'GameRectangle':new(Point, ((((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - HalfWidth) - (erlang:get({Point, '$class'})):getX(Point))), ((((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - HalfHeight) - (erlang:get({Point, '$class'})):getY(Point)))),
         'BoundBounceAI':new(OwnerLayerInterface, GameInput, 'TopULayerBounds':new(Rectangle), 'ReverseVelocityBoundsVisitor':new(OwnerLayerInterface)).
 

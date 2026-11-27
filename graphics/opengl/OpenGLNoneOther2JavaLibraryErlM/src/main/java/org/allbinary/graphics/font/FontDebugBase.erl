@@ -1,6 +1,6 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.font
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import org.allbinary.logic.string.StringMaker
 
 -module('FontDebugBase').

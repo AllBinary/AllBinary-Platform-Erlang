@@ -48,16 +48,17 @@ new() ->
 
 % throws Exception
 get(This, InputStream, OutputStream, Buffer) when (is_tuple(Buffer) orelse Buffer =:= undefined) ->
+        erlang:put({local, ?MODULE, 'N65899', buffer}, Buffer),
         erlang:put({local, ?MODULE, 'N65899', len}, 0),
         try (fun Loop() -> case true of true ->
-            erlang:put({local, ?MODULE, 'N65899', len}, (erlang:get({InputStream, '$class'})):read(InputStream, Buffer, 0, array:size(Buffer))),
+            erlang:put({local, ?MODULE, 'N65899', len}, (erlang:get({InputStream, '$class'})):read(InputStream, erlang:get({local, ?MODULE, 'N65899', buffer}), 0, array:size(erlang:get({local, ?MODULE, 'N65899', buffer})))),
             case (erlang:get({local, ?MODULE, 'N65899', len}) =/= (-1)) of
                 true ->
                 ok;
                 false ->
                 throw('$break')
             end,
-            (erlang:get({OutputStream, '$class'})):write(OutputStream, Buffer, 0, erlang:get({local, ?MODULE, 'N65899', len})),
+            (erlang:get({OutputStream, '$class'})):write(OutputStream, erlang:get({local, ?MODULE, 'N65899', buffer}), 0, erlang:get({local, ?MODULE, 'N65899', len})),
             Loop();
         false -> ok end end)() catch throw:'$break' -> ok end,
         OutputStream.

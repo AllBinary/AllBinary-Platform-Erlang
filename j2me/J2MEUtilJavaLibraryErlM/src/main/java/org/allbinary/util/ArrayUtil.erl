@@ -83,6 +83,7 @@ copyOfboolean(This, Original, NewLength) when (is_tuple(Original) orelse Origina
 
 reverse(This, IntArray) when (is_tuple(IntArray) orelse IntArray =:= undefined) ->
         erlang:put({local, ?MODULE, 'N68345', intArray}, IntArray),
+        try
         Length = (array:size(erlang:get({local, ?MODULE, 'N68345', intArray})) - 1),
         erlang:put({local, ?MODULE, 'N68345', temp}, 0),
         Size = (Length div 2),
@@ -90,10 +91,14 @@ reverse(This, IntArray) when (is_tuple(IntArray) orelse IntArray =:= undefined) 
             erlang:put({local, ?MODULE, 'N68345', temp}, array:get(Index, erlang:get({local, ?MODULE, 'N68345', intArray}))),
             erlang:put({local, ?MODULE, 'N68345', intArray}, array:set(Index, array:get((Length - Index), erlang:get({local, ?MODULE, 'N68345', intArray})), erlang:get({local, ?MODULE, 'N68345', intArray}))),
             erlang:put({local, ?MODULE, 'N68345', intArray}, array:set((Length - Index), erlang:get({local, ?MODULE, 'N68345', temp}), erlang:get({local, ?MODULE, 'N68345', intArray})))
-        end, lists:seq(0, Size)).
+        end, lists:seq(0, Size))
+        after
+            allbinary_java:publish_array_update(IntArray, erlang:get({local, ?MODULE, 'N68345', intArray})),
+            ok end.
 
 flip(This, IntArray, Width, Height) when (is_tuple(IntArray) orelse IntArray =:= undefined), is_integer(Width), is_integer(Height) ->
         erlang:put({local, ?MODULE, 'N68757', intArray}, IntArray),
+        try
         Length = (Height - 1),
         erlang:put({local, ?MODULE, 'N68757', temp}, 0),
         erlang:put({local, ?MODULE, 'N68757', index}, 0),
@@ -106,7 +111,10 @@ flip(This, IntArray, Width, Height) when (is_tuple(IntArray) orelse IntArray =:=
                 erlang:put({local, ?MODULE, 'N68757', intArray}, array:set(erlang:get({local, ?MODULE, 'N68757', index}), array:get((erlang:get({local, ?MODULE, 'N68757', rowIndex}) + X), erlang:get({local, ?MODULE, 'N68757', intArray})), erlang:get({local, ?MODULE, 'N68757', intArray}))),
                 erlang:put({local, ?MODULE, 'N68757', intArray}, array:set((erlang:get({local, ?MODULE, 'N68757', rowIndex}) + X), erlang:get({local, ?MODULE, 'N68757', temp}), erlang:get({local, ?MODULE, 'N68757', intArray})))
             end, lists:seq(0, Width - 1))
-        end, lists:seq(0, (Length div 2))).
+        end, lists:seq(0, (Length div 2)))
+        after
+            allbinary_java:publish_array_update(IntArray, erlang:get({local, ?MODULE, 'N68757', intArray})),
+            ok end.
 
 toStringFromTwoDimensionaArray(This, TwoDimensionalIntArray) when (is_tuple(TwoDimensionalIntArray) orelse TwoDimensionalIntArray =:= undefined) ->
         StringBuffer = 'StringMaker':new(),

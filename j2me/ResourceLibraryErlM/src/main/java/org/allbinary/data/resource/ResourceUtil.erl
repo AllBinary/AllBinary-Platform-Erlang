@@ -51,7 +51,7 @@ setLoadingPaths(This, Path, Ext) when (is_list(Path) orelse Path =:= undefined),
         (fun(Target_N65988) -> (erlang:get({Target_N65988, '$class'})):putF(Target_N65988, erlang:get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'}), This, "setLoadingPaths") end)(erlang:get({This, logUtil})).
 
 setClassLoader(This, ClassLoader) ->
-        (fun(Target_N66107) -> (erlang:get({Target_N66107, '$class'})):putF(Target_N66107, (fun(Target_N66127) -> (erlang:get({Target_N66127, '$class'})):toString(Target_N66127) end)((fun(Target_N66134) -> (erlang:get({Target_N66134, '$class'})):append(Target_N66134, atom_to_list(erlang:get({ClassLoader, '$class'}))) end)((fun(Target_N66141) -> (erlang:get({Target_N66141, '$class'})):append(Target_N66141, "Resource Loader: ") end)('StringMaker':new()))), This, "setClassLoader") end)(erlang:get({This, logUtil})),
+        (fun(Target_N66107) -> (erlang:get({Target_N66107, '$class'})):putF(Target_N66107, (fun(Target_N66127) -> (erlang:get({Target_N66127, '$class'})):toString(Target_N66127) end)((fun(Target_N66134) -> (erlang:get({Target_N66134, '$class'})):append(Target_N66134, 'Class':getName(erlang:get({ClassLoader, '$class'}))) end)((fun(Target_N66141) -> (erlang:get({Target_N66141, '$class'})):append(Target_N66141, "Resource Loader: ") end)('StringMaker':new()))), This, "setClassLoader") end)(erlang:get({This, logUtil})),
         erlang:put(allbinary_java:static_key('ResourceUtil', classLoader), ClassLoader).
 
 % throws Exception

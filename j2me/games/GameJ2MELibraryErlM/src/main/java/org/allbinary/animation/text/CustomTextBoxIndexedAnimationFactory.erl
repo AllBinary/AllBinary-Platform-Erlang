@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.animation.text
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.TextField
 % import org.allbinary.graphics.form.item.CustomTextBox
 % import org.allbinary.animation.Animation
@@ -54,8 +54,8 @@ new(FontSize, MaxLength) when is_integer(FontSize), is_integer(MaxLength) ->
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         AbToGBUtil = 'ABToGBUtil':getInstance(),
         AbCanvas = erlang:get({AbToGBUtil, abCanvas}),
-        Font = 'Font':getFont(erlang:get(allbinary_java:static_key('Font', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('Font', 'STYLE_PLAIN')), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})),
-        CustomTextBox = 'CustomTextBox2':new((erlang:get({AbCanvas, '$class'})):getCustomCommandListener(AbCanvas), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({This, maxLength}), erlang:get(allbinary_java:static_key('TextField', 'ANY')), Font, (fun(Target_N66550) -> (erlang:get({Target_N66550, '$class'})):getBackgroundBasicColor(Target_N66550) end)((erlang:get({AbCanvas, '$class'})):getLayerManager(AbCanvas)), (fun(Target_N66574) -> (erlang:get({Target_N66574, '$class'})):getForegroundBasicColor(Target_N66574) end)((erlang:get({AbCanvas, '$class'})):getLayerManager(AbCanvas))),
+        Font = 'MidpFont':getFont(erlang:get(allbinary_java:static_key('MidpFont', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('MidpFont', 'STYLE_PLAIN')), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})),
+        CustomTextBox = 'CustomTextBox2':new((erlang:get({AbCanvas, '$class'})):getCustomCommandListener(AbCanvas), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), erlang:get({This, maxLength}), erlang:get(allbinary_java:static_key('TextField', 'ANY')), Font, (fun(Target_N66555) -> (erlang:get({Target_N66555, '$class'})):getBackgroundBasicColor(Target_N66555) end)((erlang:get({AbCanvas, '$class'})):getLayerManager(AbCanvas)), (fun(Target_N66579) -> (erlang:get({Target_N66579, '$class'})):getForegroundBasicColor(Target_N66579) end)((erlang:get({AbCanvas, '$class'})):getLayerManager(AbCanvas))),
         'CustomTextBoxIndexedAnimation':new(CustomTextBox).
 
 setInitialScale(This, ScaleProperties) ->

@@ -12,9 +12,9 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.item
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.Animation
 % import org.allbinary.graphics.font.MyFontProcessor
 % import org.allbinary.graphics.font.UpdateMyFontInterface
@@ -57,9 +57,9 @@ updateMeasurement(This, Graphics) ->
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N66279) -> (erlang:get({Target_N66279, '$class'})):process(Target_N66279, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N66284) -> (erlang:get({Target_N66284, '$class'})):process(Target_N66284, Graphics) end)(erlang:get({This, myFontProcessor})),
         'Animation':paintXY(This, Graphics, X, Y),
-        AdjustedCostY = ((fun(Target_N66374) -> (erlang:get({Target_N66374, '$class'})):getHeight(Target_N66374) end)(erlang:get({This, image})) - erlang:get({This, fontHeight})),
+        AdjustedCostY = ((fun(Target_N66379) -> (erlang:get({Target_N66379, '$class'})):getHeight(Target_N66379) end)(erlang:get({This, image})) - erlang:get({This, fontHeight})),
         (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, text}), X, (Y + AdjustedCostY), 0);
 paintXY(This, Argument1, Argument2, Argument3) ->
     'Animation':paintXY(This, Argument1, Argument2, Argument3).

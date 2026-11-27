@@ -23,6 +23,7 @@
 % import org.allbinary.logic.system.SoftwareInformation
 % import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 % import org.allbinary.thread.SecondaryThreadPool
+% import org.allbinary.game.score.BasicHighScoresFactory.BasicHighScoresFactory_Anon_fetchHighScoresPreload_1
 
 -module('BasicHighScoresFactory').
 -allbinary_package('org.allbinary.game.score').
@@ -59,13 +60,11 @@ new(AbeClientInformation, SoftwareInformation) ->
         erlang:put({This, softwareInformation}, SoftwareInformation).
 
 fetchHighScores(This, GameInfo, HighScoresResultsListener) ->
-        (fun(Target_N66429) -> (erlang:get({Target_N66429, '$class'})):putF(Target_N66429, "Getting Remote/Local HighScores", This, erlang:get({This, 'FETCH'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N66451) -> (erlang:get({Target_N66451, '$class'})):putF(Target_N66451, "Getting Remote/Local HighScores", This, erlang:get({This, 'FETCH'})) end)(erlang:get({This, logUtil})),
         (erlang:get({This, '$class'})):fetchHighScoresPreload(This, GameInfo, HighScoresResultsListener, true).
 
 fetchHighScoresPreload(This, GameInfo, HighScoresResultsListener, Preload) when is_boolean(Preload) ->
-        (fun(Target_N66587) -> (erlang:get({Target_N66587, '$class'})):runTask(Target_N66587, 'ARunnable':new() % Java anonymous class body: implement it as a module
-%             ok % run
-) end)('SecondaryThreadPool':getInstance());
+        (fun(Target_N66609) -> (erlang:get({Target_N66609, '$class'})):runTask(Target_N66609, 'BasicHighScoresFactory_Anon_fetchHighScoresPreload_1':new(GameInfo, Preload, HighScoresResultsListener, This)) end)('SecondaryThreadPool':getInstance());
 fetchHighScoresPreload(This, Argument1, Argument2, Argument3) ->
     'HighScoresBase':fetchHighScoresPreload(This, Argument1, Argument2, Argument3).
 

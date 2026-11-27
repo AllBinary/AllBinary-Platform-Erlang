@@ -38,10 +38,18 @@ new(TimeCreated) ->
     This.
 
 '$init'(This, TimeCreated) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(TimeCreated, 'Node')), '$ctor_N65882'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N65814} -> apply(?MODULE, AllBinaryCtor_N65814, [This, TimeCreated]);
+        false ->
     init_fields(This),
         (erlang:get({This, '$class'})):setTimeCreated(This, TimeCreated)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N65882'(This, Node) ->
+    init_fields(This),
+        (erlang:get({This, '$class'})):setTimeCreated(This, 'TimeCreated':new('DomNodeHelper':getTextNodeValue(Node))).
 
 
 % throws Exception

@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.bounds
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 
 -module('TopULayerBounds').
 -allbinary_package('org.allbinary.bounds').
@@ -38,17 +38,17 @@ new(Rectangle) ->
         init_fields(This).
 
 visit(This, BoundsVisitorInterface) ->
-        case ((erlang:get({BoundsVisitorInterface, '$class'})):getX(BoundsVisitorInterface) > (fun(Target_N65703) -> (erlang:get({Target_N65703, '$class'})):getMaxX(Target_N65703) end)(erlang:get({This, rectangle}))) of
+        case ((erlang:get({BoundsVisitorInterface, '$class'})):getX(BoundsVisitorInterface) > (fun(Target_N65705) -> (erlang:get({Target_N65705, '$class'})):getMaxX(Target_N65705) end)(erlang:get({This, rectangle}))) of
             true ->
             (erlang:get({BoundsVisitorInterface, '$class'})):maxX(BoundsVisitorInterface);
             false -> ok
         end,
-        case ((erlang:get({BoundsVisitorInterface, '$class'})):getX(BoundsVisitorInterface) < (fun(Target_N65774) -> (erlang:get({Target_N65774, '$class'})):getX(Target_N65774) end)((fun(Target_N65781) -> (erlang:get({Target_N65781, '$class'})):getPoint(Target_N65781) end)(erlang:get({This, rectangle})))) of
+        case ((erlang:get({BoundsVisitorInterface, '$class'})):getX(BoundsVisitorInterface) < (fun(Target_N65776) -> (erlang:get({Target_N65776, '$class'})):getX(Target_N65776) end)((fun(Target_N65783) -> (erlang:get({Target_N65783, '$class'})):getPoint(Target_N65783) end)(erlang:get({This, rectangle})))) of
             true ->
             (erlang:get({BoundsVisitorInterface, '$class'})):minX(BoundsVisitorInterface);
             false -> ok
         end,
-        case ((erlang:get({BoundsVisitorInterface, '$class'})):getY(BoundsVisitorInterface) < (fun(Target_N65853) -> (erlang:get({Target_N65853, '$class'})):getY(Target_N65853) end)((fun(Target_N65860) -> (erlang:get({Target_N65860, '$class'})):getPoint(Target_N65860) end)(erlang:get({This, rectangle})))) of
+        case ((erlang:get({BoundsVisitorInterface, '$class'})):getY(BoundsVisitorInterface) < (fun(Target_N65855) -> (erlang:get({Target_N65855, '$class'})):getY(Target_N65855) end)((fun(Target_N65862) -> (erlang:get({Target_N65862, '$class'})):getPoint(Target_N65862) end)(erlang:get({This, rectangle})))) of
             true ->
             (erlang:get({BoundsVisitorInterface, '$class'})):minY(BoundsVisitorInterface);
             false -> ok

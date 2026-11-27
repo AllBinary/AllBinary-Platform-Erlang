@@ -64,6 +64,9 @@ new(DatabaseHashMap, PropertiesHashMap, PageContext) ->
     This.
 
 '$init'(This, DatabaseHashMap, PropertiesHashMap, PageContext) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(DatabaseHashMap, 'StoreFrontInterface')), '$ctor_N66780'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66302} -> apply(?MODULE, AllBinaryCtor_N66302, [This, DatabaseHashMap, PropertiesHashMap, PageContext]);
+        false ->
         'TransformInfoHttp':'$init'(This, DatabaseHashMap, PropertiesHashMap, PageContext),
         init_fields(This),
         case (fun(Target_N66345) -> (erlang:get({Target_N66345, '$class'})):contains(Target_N66345, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
@@ -77,8 +80,19 @@ new(DatabaseHashMap, PropertiesHashMap, PageContext) ->
             false -> ok
         end,
         (erlang:get({This, '$class'})):setStoreName(This, (erlang:get({DatabaseHashMap, '$class'})):get(DatabaseHashMap, erlang:get({'StoreFrontData':getInstance(), 'NAME'})))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66780'(This, StoreFrontInterface, PropertiesHashMap, PageContext) ->
+        'TransformInfoHttp':'$init'(This, PropertiesHashMap, PageContext),
+        init_fields(This),
+        case (fun(Target_N66815) -> (erlang:get({Target_N66815, '$class'})):contains(Target_N66815, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            true ->
+            (fun(Target_N66874) -> (erlang:get({Target_N66874, '$class'})):putF(Target_N66874, allbinary_java:string_concat(["Properties HashMap: ", (erlang:get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
+            false -> ok
+        end,
+        (erlang:get({This, '$class'})):setStoreName(This, (erlang:get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)).
 
 
 % throws Exception

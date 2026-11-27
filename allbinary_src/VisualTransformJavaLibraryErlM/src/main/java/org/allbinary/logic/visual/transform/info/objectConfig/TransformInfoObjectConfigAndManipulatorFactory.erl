@@ -57,19 +57,10 @@ new() ->
 
 % throws Exception
 getInstance(This, AbeClientInformation, TransformInfoInterface, ObjectConfigFileAbPath) ->
-        try
-        try
-            Data = (fun(Target_N66187) -> (erlang:get({Target_N66187, '$class'})):get(Target_N66187, ObjectConfigFileAbPath) end)('CryptFileReader':new(erlang:get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), erlang:get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
-            throw({'$return', (erlang:get({This, '$class'})):getInstance(This, AbeClientInformation, TransformInfoInterface, 'DomDocumentHelper':create(Data))})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66361) -> (erlang:get({Target_N66361, '$class'})):contains(Target_N66361, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEWERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N66420) -> (erlang:get({Target_N66420, '$class'})):put(Target_N66420, "Could Not Load Object Config", getInstance(), erlang:get({erlang:get({This, commonStrings}), 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            erlang:error(E)
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(ObjectConfigFileAbPath, 'Document')), getInstance__LAbeClientInformationInterface_2LTransformInfoInterface_2LDocument_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66160} -> apply(?MODULE, AllBinaryOverload_N66160, [This, AbeClientInformation, TransformInfoInterface, ObjectConfigFileAbPath]);
+        false -> getInstance__LAbeClientInformationInterface_2LTransformInfoInterface_2LAbPath_2(This, AbeClientInformation, TransformInfoInterface, ObjectConfigFileAbPath)
+    end
 % unreachable Java overload getInstance(AbeClientInformationInterface abeClientInformation, TransformInfoInterface transformInfoInterface, Document document) has the same guards as an earlier clause
 .
 

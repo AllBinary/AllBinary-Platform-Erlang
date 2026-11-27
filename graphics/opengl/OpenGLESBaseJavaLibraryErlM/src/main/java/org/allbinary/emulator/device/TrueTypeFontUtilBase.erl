@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.emulator.device
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import org.allbinary.AvianUtil
 % import org.allbinary.logic.string.StringUtil
 
@@ -29,7 +29,7 @@ init_fields(This) ->
     erlang:put({This, characterArray}, array:new(1, {default, 0})),
     erlang:put({This, size}, string:length(erlang:get({This, pattern}))),
     erlang:put({This, lastCapIndex}, allbinary_java:index_of(erlang:get({This, pattern}), $Z)),
-    erlang:put({This, currentFont}, 'Font':getDefaultFont()),
+    erlang:put({This, currentFont}, 'MidpFont':getDefaultFont()),
     allbinary_java:init_field(This, scale, 0),
     allbinary_java:init_field(This, 'CELLS_PER_ROW', 0),
     allbinary_java:init_field(This, fontSize, 0),
@@ -49,16 +49,16 @@ new(Scale) when is_integer(Scale) ->
 
 '$init'(This, Scale) when is_integer(Scale) ->
     init_fields(This),
-        erlang:put({local, ?MODULE, 'N67974', shortPattern}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+        erlang:put({local, ?MODULE, 'N67977', shortPattern}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
         case 'AvianUtil':isAvian() of
             true ->
-            erlang:put({local, ?MODULE, 'N67974', shortPatterAsByteArray}, array:from_list([32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 33, 36, 37, 96, (-62), (-84), (-62), (-84), 34, (-62), (-93), (-62), (-93), 94, 38, 42, 40, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 64, 126, 44, 47, 60, 62, 92, 124, (-62), (-82), (-62), (-82), (-62), (-87), (-62), (-87)])),
-            erlang:put({local, ?MODULE, 'N67974', shortPattern}, allbinary_java:to_string(erlang:get({local, ?MODULE, 'N67974', shortPatterAsByteArray})));
+            erlang:put({local, ?MODULE, 'N67977', shortPatterAsByteArray}, array:from_list([32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 33, 36, 37, 96, (-62), (-84), (-62), (-84), 34, (-62), (-93), (-62), (-93), 94, 38, 42, 40, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 64, 126, 44, 47, 60, 62, 92, 124, (-62), (-82), (-62), (-82), (-62), (-87), (-62), (-87)])),
+            erlang:put({local, ?MODULE, 'N67977', shortPattern}, allbinary_java:to_string(erlang:get({local, ?MODULE, 'N67977', shortPatterAsByteArray})));
             false ->
-            erlang:put({local, ?MODULE, 'N67974', shortPatterAsByteArray}, array:from_list([32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 33, 36, 37, 96, (-62), (-84), 34, (-62), (-93), 94, 38, 42, 40, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 64, 126, 44, 47, 60, 62, 92, 124, (-62), (-82), (-62), (-87)])),
-            erlang:put({local, ?MODULE, 'N67974', shortPattern}, allbinary_java:to_string(erlang:get({local, ?MODULE, 'N67974', shortPatterAsByteArray})))
+            erlang:put({local, ?MODULE, 'N67977', shortPatterAsByteArray}, array:from_list([32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 33, 36, 37, 96, (-62), (-84), 34, (-62), (-93), 94, 38, 42, 40, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 64, 126, 44, 47, 60, 62, 92, 124, (-62), (-82), (-62), (-87)])),
+            erlang:put({local, ?MODULE, 'N67977', shortPattern}, allbinary_java:to_string(erlang:get({local, ?MODULE, 'N67977', shortPatterAsByteArray})))
         end,
-        erlang:put({This, shortPattern}, erlang:get({local, ?MODULE, 'N67974', shortPattern})),
+        erlang:put({This, shortPattern}, erlang:get({local, ?MODULE, 'N67977', shortPattern})),
         erlang:put({This, scale}, Scale),
         erlang:put({This, 'CELLS_PER_ROW'}, 16),
         erlang:put({This, fontSize}, (((20 + 6)) * erlang:get({This, scale}))),
@@ -68,62 +68,62 @@ new(Scale) when is_integer(Scale) ->
         erlang:put({This, actualCellsPerRow}, (erlang:get({This, textureSize}) div erlang:get({This, cellSize}))).
 
 getAsTextureSize(This, TextureSize) when is_integer(TextureSize) ->
-        erlang:put({local, ?MODULE, 'N69625', textureSize}, TextureSize),
-        case (erlang:get({local, ?MODULE, 'N69625', textureSize}) =< 64) of
+        erlang:put({local, ?MODULE, 'N69628', textureSize}, TextureSize),
+        case (erlang:get({local, ?MODULE, 'N69628', textureSize}) =< 64) of
             true ->
-            erlang:put({local, ?MODULE, 'N69625', textureSize}, 64);
+            erlang:put({local, ?MODULE, 'N69628', textureSize}, 64);
             false ->
-            case (erlang:get({local, ?MODULE, 'N69625', textureSize}) =< 128) of
+            case (erlang:get({local, ?MODULE, 'N69628', textureSize}) =< 128) of
             true ->
-            erlang:put({local, ?MODULE, 'N69625', textureSize}, 128);
+            erlang:put({local, ?MODULE, 'N69628', textureSize}, 128);
             false ->
-            case (erlang:get({local, ?MODULE, 'N69625', textureSize}) =< 256) of
+            case (erlang:get({local, ?MODULE, 'N69628', textureSize}) =< 256) of
             true ->
-            erlang:put({local, ?MODULE, 'N69625', textureSize}, 256);
+            erlang:put({local, ?MODULE, 'N69628', textureSize}, 256);
             false ->
-            case (erlang:get({local, ?MODULE, 'N69625', textureSize}) =< 512) of
+            case (erlang:get({local, ?MODULE, 'N69628', textureSize}) =< 512) of
             true ->
-            erlang:put({local, ?MODULE, 'N69625', textureSize}, 512);
+            erlang:put({local, ?MODULE, 'N69628', textureSize}, 512);
             false ->
-            case (erlang:get({local, ?MODULE, 'N69625', textureSize}) =< 1024) of
+            case (erlang:get({local, ?MODULE, 'N69628', textureSize}) =< 1024) of
             true ->
-            erlang:put({local, ?MODULE, 'N69625', textureSize}, 1024);
+            erlang:put({local, ?MODULE, 'N69628', textureSize}, 1024);
             false -> ok
         end
         end
         end
         end
         end,
-        erlang:get({local, ?MODULE, 'N69625', textureSize}).
+        erlang:get({local, ?MODULE, 'N69628', textureSize}).
 
 getCellSize(This, CellSize) when is_integer(CellSize) ->
-        erlang:put({local, ?MODULE, 'N69924', cellSize}, CellSize),
-        case (erlang:get({local, ?MODULE, 'N69924', cellSize}) =< 16) of
+        erlang:put({local, ?MODULE, 'N69927', cellSize}, CellSize),
+        case (erlang:get({local, ?MODULE, 'N69927', cellSize}) =< 16) of
             true ->
-            erlang:put({local, ?MODULE, 'N69924', cellSize}, 16);
+            erlang:put({local, ?MODULE, 'N69927', cellSize}, 16);
             false ->
-            case (erlang:get({local, ?MODULE, 'N69924', cellSize}) =< 32) of
+            case (erlang:get({local, ?MODULE, 'N69927', cellSize}) =< 32) of
             true ->
-            erlang:put({local, ?MODULE, 'N69924', cellSize}, 32);
+            erlang:put({local, ?MODULE, 'N69927', cellSize}, 32);
             false ->
-            case (erlang:get({local, ?MODULE, 'N69924', cellSize}) =< 64) of
+            case (erlang:get({local, ?MODULE, 'N69927', cellSize}) =< 64) of
             true ->
-            erlang:put({local, ?MODULE, 'N69924', cellSize}, 64);
+            erlang:put({local, ?MODULE, 'N69927', cellSize}, 64);
             false ->
-            case (erlang:get({local, ?MODULE, 'N69924', cellSize}) =< 128) of
+            case (erlang:get({local, ?MODULE, 'N69927', cellSize}) =< 128) of
             true ->
-            erlang:put({local, ?MODULE, 'N69924', cellSize}, 128);
+            erlang:put({local, ?MODULE, 'N69927', cellSize}, 128);
             false ->
-            case (erlang:get({local, ?MODULE, 'N69924', cellSize}) =< 256) of
+            case (erlang:get({local, ?MODULE, 'N69927', cellSize}) =< 256) of
             true ->
-            erlang:put({local, ?MODULE, 'N69924', cellSize}, 256);
+            erlang:put({local, ?MODULE, 'N69927', cellSize}, 256);
             false -> ok
         end
         end
         end
         end
         end,
-        erlang:get({local, ?MODULE, 'N69924', cellSize}).
+        erlang:get({local, ?MODULE, 'N69927', cellSize}).
 
 getYOffset(This) ->
         ((((erlang:get({This, scale}) - 1)) * erlang:get({This, cellSize}))).

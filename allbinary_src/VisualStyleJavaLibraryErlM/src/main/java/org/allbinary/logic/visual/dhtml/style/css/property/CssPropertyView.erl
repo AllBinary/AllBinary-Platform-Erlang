@@ -46,10 +46,18 @@ new(Node) ->
     init_fields(This),
         erlang:put({This, cssProperty}, 'CssProperty':new(Name));
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'CssProperty')), '$ctor_N65985'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N65889} -> apply(?MODULE, AllBinaryCtor_N65889, [This, Node]);
+        false ->
     init_fields(This),
         erlang:put({This, cssProperty}, 'CssProperty':new(Node))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N65985'(This, CssProperty) ->
+    init_fields(This),
+        erlang:put({This, cssProperty}, CssProperty).
 
 
 

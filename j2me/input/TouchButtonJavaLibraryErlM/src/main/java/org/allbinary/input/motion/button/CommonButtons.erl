@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.input.motion.button
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
 
 -module('CommonButtons').
@@ -44,25 +44,25 @@ new() ->
 '$init'(This) ->
     init_fields(This),
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        erlang:put({local, ?MODULE, 'N65874', commonButtonSize}, 128),
-        try (fun Loop() -> case (erlang:get({local, ?MODULE, 'N65874', commonButtonSize}) > 64) of true ->
-            TotalColumns = allbinary_java:divide((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo), erlang:get({local, ?MODULE, 'N65874', commonButtonSize})),
-            TotalRows = allbinary_java:divide((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo), erlang:get({local, ?MODULE, 'N65874', commonButtonSize})),
-            erlang:put({local, ?MODULE, 'N65874', max}, TotalColumns),
-            case (TotalRows > erlang:get({local, ?MODULE, 'N65874', max})) of
+        erlang:put({local, ?MODULE, 'N65877', commonButtonSize}, 128),
+        try (fun Loop() -> case (erlang:get({local, ?MODULE, 'N65877', commonButtonSize}) > 64) of true ->
+            TotalColumns = allbinary_java:divide((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo), erlang:get({local, ?MODULE, 'N65877', commonButtonSize})),
+            TotalRows = allbinary_java:divide((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo), erlang:get({local, ?MODULE, 'N65877', commonButtonSize})),
+            erlang:put({local, ?MODULE, 'N65877', max}, TotalColumns),
+            case (TotalRows > erlang:get({local, ?MODULE, 'N65877', max})) of
                 true ->
-                erlang:put({local, ?MODULE, 'N65874', max}, TotalRows);
+                erlang:put({local, ?MODULE, 'N65877', max}, TotalRows);
                 false -> ok
             end,
-            case (erlang:get({local, ?MODULE, 'N65874', max}) > 9) of
+            case (erlang:get({local, ?MODULE, 'N65877', max}) > 9) of
                 true ->
                 throw('$break');
                 false -> ok
             end,
-            erlang:put({local, ?MODULE, 'N65874', commonButtonSize}, (erlang:get({local, ?MODULE, 'N65874', commonButtonSize}) bsr 1)),
+            erlang:put({local, ?MODULE, 'N65877', commonButtonSize}, (erlang:get({local, ?MODULE, 'N65877', commonButtonSize}) bsr 1)),
             Loop();
         false -> ok end end)() catch throw:'$break' -> ok end,
-        erlang:put({This, 'STANDARD_BUTTON_SIZE'}, erlang:get({local, ?MODULE, 'N65874', commonButtonSize})),
-        erlang:put({This, 'NORMAL_BUTTON'}, 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), erlang:get({This, 'STANDARD_BUTTON_SIZE'}), erlang:get({This, 'STANDARD_BUTTON_SIZE'}))),
-        erlang:put({This, 'LARGE_BUTTON'}, 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), (erlang:get({This, 'STANDARD_BUTTON_SIZE'}) bsl 1), (erlang:get({This, 'STANDARD_BUTTON_SIZE'}) bsl 1))).
+        erlang:put({This, 'STANDARD_BUTTON_SIZE'}, erlang:get({local, ?MODULE, 'N65877', commonButtonSize})),
+        erlang:put({This, 'NORMAL_BUTTON'}, 'GameRectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), erlang:get({This, 'STANDARD_BUTTON_SIZE'}), erlang:get({This, 'STANDARD_BUTTON_SIZE'}))),
+        erlang:put({This, 'LARGE_BUTTON'}, 'GameRectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), (erlang:get({This, 'STANDARD_BUTTON_SIZE'}) bsl 1), (erlang:get({This, 'STANDARD_BUTTON_SIZE'}) bsl 1))).
 

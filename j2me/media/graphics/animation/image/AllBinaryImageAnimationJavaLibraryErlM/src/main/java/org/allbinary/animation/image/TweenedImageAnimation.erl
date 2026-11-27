@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.DisposalUtil
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.animation.IndexedAnimation
@@ -60,18 +60,18 @@ getAnimationSize(This) ->
         (erlang:get({This, '$class'})):getSize(This).
 
 nextFrame(This) ->
-        (fun(Target_N66353) -> (erlang:get({Target_N66353, '$class'})):next(Target_N66353) end)(erlang:get({This, circularIndexUtil})).
+        (fun(Target_N66356) -> (erlang:get({Target_N66356, '$class'})):next(Target_N66356) end)(erlang:get({This, circularIndexUtil})).
 
 previousFrame(This) ->
-        (fun(Target_N66412) -> (erlang:get({Target_N66412, '$class'})):previous(Target_N66412) end)(erlang:get({This, circularIndexUtil})).
+        (fun(Target_N66415) -> (erlang:get({Target_N66415, '$class'})):previous(Target_N66415) end)(erlang:get({This, circularIndexUtil})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (fun(Target_N66471) -> (erlang:get({Target_N66471, '$class'})):setIndex(Target_N66471, Index) end)(erlang:get({This, circularIndexUtil}));
+        (fun(Target_N66474) -> (erlang:get({Target_N66474, '$class'})):setIndex(Target_N66474, Index) end)(erlang:get({This, circularIndexUtil}));
 setFrame(This, Argument1) ->
     'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        (fun(Target_N66557) -> (erlang:get({Target_N66557, '$class'})):getIndex(Target_N66557) end)(erlang:get({This, circularIndexUtil})).
+        (fun(Target_N66560) -> (erlang:get({Target_N66560, '$class'})):getIndex(Target_N66560) end)(erlang:get({This, circularIndexUtil})).
 
 getSize(This) ->
         erlang:get({This, totalFrames}).
@@ -94,9 +94,9 @@ paintXY(This, Argument1, Argument2, Argument3) ->
 
 % throws Exception
 close(This) ->
-        (fun(Target_N67123) -> (erlang:get({Target_N67123, '$class'})):disposeImage(Target_N67123, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
+        (fun(Target_N67126) -> (erlang:get({Target_N67126, '$class'})):disposeImage(Target_N67126, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
 
 % throws Throwable
 finalize(This) ->
-        (fun(Target_N67201) -> (erlang:get({Target_N67201, '$class'})):disposeImage(Target_N67201, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
+        (fun(Target_N67204) -> (erlang:get({Target_N67204, '$class'})):disposeImage(Target_N67204, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
 

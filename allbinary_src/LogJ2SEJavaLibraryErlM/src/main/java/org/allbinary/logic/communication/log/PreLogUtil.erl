@@ -43,9 +43,9 @@ put(SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) orelse 
 
 putOE(SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         erlang:put({local, ?MODULE, 'N65885', className}, erlang:get({'CommonStrings':getInstance(), 'EMPTY'})),
-        case (atom_to_list(erlang:get({AnyType, '$class'})) =/= undefined) of
+        case ('Class':getName(erlang:get({AnyType, '$class'})) =/= undefined) of
             true ->
-            erlang:put({local, ?MODULE, 'N65885', className}, allbinary_java:to_string(atom_to_list(erlang:get({AnyType, '$class'}))));
+            erlang:put({local, ?MODULE, 'N65885', className}, allbinary_java:to_string('Class':getName(erlang:get({AnyType, '$class'}))));
             false -> ok
         end,
         Message = (fun(Target_N66061) -> (erlang:get({Target_N66061, '$class'})):get(Target_N66061, erlang:get({local, ?MODULE, 'N65885', className}), FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),

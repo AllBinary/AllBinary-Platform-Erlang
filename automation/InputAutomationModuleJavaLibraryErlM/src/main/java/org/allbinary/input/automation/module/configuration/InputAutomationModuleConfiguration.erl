@@ -90,7 +90,7 @@ new(InputAutomationModuleInterface) ->
 '$init'(This, InputAutomationModuleInterface) ->
     init_fields(This),
         (erlang:get({This, '$class'})):setInputAutomationModuleInterface(This, InputAutomationModuleInterface),
-        (erlang:get({This, '$class'})):setClassName(This, atom_to_list(erlang:get({erlang:get({This, inputAutomationModuleInterface}), '$class'}))).
+        (erlang:get({This, '$class'})):setClassName(This, 'Class':getName(erlang:get({erlang:get({This, inputAutomationModuleInterface}), '$class'}))).
 
 % throws Exception
 init(This, AbeClientInformation, Node) ->

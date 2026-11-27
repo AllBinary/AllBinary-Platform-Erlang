@@ -12,9 +12,9 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.multiplayer.layer
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.view.ViewPositionBase
 
 -module('MultiPlayerGameLayer').

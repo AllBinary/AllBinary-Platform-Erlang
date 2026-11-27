@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.paint
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.graphics.color.BasicColor
@@ -39,7 +39,7 @@ init_fields(This) ->
     erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     erlang:put({This, 'COPYRIGHT'}, "AllBinary Copyright (c) 2011"),
     erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'WHITE'})),
-    erlang:put({This, color}, (fun(Target_N66200) -> (erlang:get({Target_N66200, '$class'})):intValue(Target_N66200) end)(erlang:get({This, basicColor}))),
+    erlang:put({This, color}, (fun(Target_N66201) -> (erlang:get({Target_N66201, '$class'})):intValue(Target_N66201) end)(erlang:get({This, basicColor}))),
     erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     allbinary_java:init_field(This, 'COPYRIGHT_Y', 0),
     allbinary_java:init_field(This, beginWidth, 0),
@@ -75,9 +75,9 @@ getBasicColorP(This) ->
         erlang:get({This, basicColor}).
 
 paint(This, Graphics) ->
-        (fun(Target_N66775) -> (erlang:get({Target_N66775, '$class'})):process(Target_N66775, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N66777) -> (erlang:get({Target_N66777, '$class'})):process(Target_N66777, Graphics) end)(erlang:get({This, myFontProcessor})),
         (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, color})),
-        HalfWidth = (fun(Target_N66862) -> (erlang:get({Target_N66862, '$class'})):getLastHalfWidth(Target_N66862) end)(erlang:get({This, displayInfo})),
-        Height = (fun(Target_N66911) -> (erlang:get({Target_N66911, '$class'})):getLastHeight(Target_N66911) end)(erlang:get({This, displayInfo})),
+        HalfWidth = (fun(Target_N66864) -> (erlang:get({Target_N66864, '$class'})):getLastHalfWidth(Target_N66864) end)(erlang:get({This, displayInfo})),
+        Height = (fun(Target_N66913) -> (erlang:get({Target_N66913, '$class'})):getLastHeight(Target_N66913) end)(erlang:get({This, displayInfo})),
         (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'COPYRIGHT'}), (HalfWidth - erlang:get({This, beginWidth})), (Height - erlang:get({This, 'COPYRIGHT_Y'})), erlang:get({This, anchor})).
 

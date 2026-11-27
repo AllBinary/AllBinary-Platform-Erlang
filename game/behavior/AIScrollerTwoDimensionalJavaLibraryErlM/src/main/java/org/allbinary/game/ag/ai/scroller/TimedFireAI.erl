@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.ai.scroller
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.ai.BasicAI
 % import org.allbinary.game.input.GameInput
 % import org.allbinary.layer.AllBinaryLayer
@@ -30,7 +30,7 @@
     apply('BasicAI', Function, Arguments).
 
 static_init() ->
-    erlang:put({?MODULE, 'TIME'}, (fun(Target_N65842) -> (erlang:get({Target_N65842, '$class'})):getAt(Target_N65842, 1) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'TIME'}, (fun(Target_N65843) -> (erlang:get({Target_N65843, '$class'})):getAt(Target_N65843, 1) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
@@ -54,9 +54,9 @@ new(Delay, OwnerLayerInterface, GameInput) when is_integer(Delay) ->
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
         TimeFiredInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
-        case ((fun(Target_N66171) -> (erlang:get({Target_N66171, '$class'})):isTime(Target_N66171, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, maxFireDelayTimeHelper})) andalso (((erlang:get({TimeFiredInterface, '$class'})):getLastFireTime(TimeFiredInterface) + erlang:get({erlang:get({This, maxFireDelayTimeHelper}), delay})) < (fun(Target_N66261) -> (erlang:get({Target_N66261, '$class'})):getStartTime(Target_N66261) end)(erlang:get({This, maxFireDelayTimeHelper})))) of
+        case ((fun(Target_N66172) -> (erlang:get({Target_N66172, '$class'})):isTime(Target_N66172, erlang:get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) end)(erlang:get({This, maxFireDelayTimeHelper})) andalso (((erlang:get({TimeFiredInterface, '$class'})):getLastFireTime(TimeFiredInterface) + erlang:get({erlang:get({This, maxFireDelayTimeHelper}), delay})) < (fun(Target_N66262) -> (erlang:get({Target_N66262, '$class'})):getStartTime(Target_N66262) end)(erlang:get({This, maxFireDelayTimeHelper})))) of
             true ->
-            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
+            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM1'))),
             erlang:put({erlang:get({This, maxFireDelayTimeHelper}), delay}, erlang:get({This, delay}));
             false -> ok
         end.

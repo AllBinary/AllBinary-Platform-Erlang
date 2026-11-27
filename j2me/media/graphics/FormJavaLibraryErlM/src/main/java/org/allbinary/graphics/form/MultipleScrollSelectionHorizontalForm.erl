@@ -1,9 +1,9 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.form
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.J2MEUtil
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.color.BasicColorFactory
 % import org.allbinary.graphics.font.MyFontProcessor
@@ -28,7 +28,7 @@
 init_fields(This) ->
     erlang:put({This, rectPaintable}, 'NullPaintable':getInstance()),
     erlang:put({This, multipleScrollSelectionHorizontalFormTypeItemIndexPaintable}, 'ItemIndexPaintable':getInstance()),
-    erlang:put({This, backgroundColor}, (fun(Target_N66498) -> (erlang:get({Target_N66498, '$class'})):intValue(Target_N66498) end)(erlang:get({'BasicColorFactory':getInstance(), 'TRANSPARENT_GREY'}))),
+    erlang:put({This, backgroundColor}, (fun(Target_N66501) -> (erlang:get({Target_N66501, '$class'})):intValue(Target_N66501) end)(erlang:get({'BasicColorFactory':getInstance(), 'TRANSPARENT_GREY'}))),
     erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     erlang:put({This, logged}, false),
     erlang:put({This, fontHeight}, 0),
@@ -62,7 +62,7 @@ new(Title, Items, FormPaintableFactory, Border, BackgroundBasicColor, Foreground
 
 fillRect(This, Graphics) ->
         (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, backgroundColor})),
-        (erlang:get({Graphics, '$class'})):fillRect(Graphics, erlang:get({This, x}), erlang:get({This, y}), (fun(Target_N67063) -> (erlang:get({Target_N67063, '$class'})):getWidth(Target_N67063) end)(erlang:get({This, rectangle})), (fun(Target_N67082) -> (erlang:get({Target_N67082, '$class'})):getHeight(Target_N67082) end)(erlang:get({This, rectangle}))).
+        (erlang:get({Graphics, '$class'})):fillRect(Graphics, erlang:get({This, x}), erlang:get({This, y}), (fun(Target_N67066) -> (erlang:get({Target_N67066, '$class'})):getWidth(Target_N67066) end)(erlang:get({This, rectangle})), (fun(Target_N67085) -> (erlang:get({Target_N67085, '$class'})):getHeight(Target_N67085) end)(erlang:get({This, rectangle}))).
 
 % throws Exception
 init(This, Rectangle, FormType) ->
@@ -92,18 +92,18 @@ updateMeasurement(This, Graphics) ->
 
 % throws Exception
 paintHorizontal(This, Graphics, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
-        erlang:put({local, ?MODULE, 'N67746', dx}, Dx),
-        Dx2 = ((erlang:get({This, '$class'})):paintItem(This, Graphics, Index, Item, erlang:get({local, ?MODULE, 'N67746', dx}), Dy) + erlang:get({This, border})),
-        (fun(Target_N67850) -> (erlang:get({Target_N67850, '$class'})):paint(Target_N67850, Graphics, Index, erlang:get({local, ?MODULE, 'N67746', dx}), Dy) end)(erlang:get({This, paintable})),
-        erlang:put({local, ?MODULE, 'N67746', dx}, Dx2),
-        erlang:get({local, ?MODULE, 'N67746', dx});
+        erlang:put({local, ?MODULE, 'N67751', dx}, Dx),
+        Dx2 = ((erlang:get({This, '$class'})):paintItem(This, Graphics, Index, Item, erlang:get({local, ?MODULE, 'N67751', dx}), Dy) + erlang:get({This, border})),
+        (fun(Target_N67855) -> (erlang:get({Target_N67855, '$class'})):paint(Target_N67855, Graphics, Index, erlang:get({local, ?MODULE, 'N67751', dx}), Dy) end)(erlang:get({This, paintable})),
+        erlang:put({local, ?MODULE, 'N67751', dx}, Dx2),
+        erlang:get({local, ?MODULE, 'N67751', dx});
 paintHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'ScrollSelectionForm':paintHorizontal(This, Argument1, Argument2, Argument3, Argument4, Argument5).
 
 % throws Exception
 paintVertical(This, Graphics, Index, Item, Dx, Dy) when is_integer(Index), is_integer(Dx), is_integer(Dy) ->
         (erlang:get({This, '$class'})):paintItem(This, Graphics, Index, Item, Dx, Dy),
-        (fun(Target_N68141) -> (erlang:get({Target_N68141, '$class'})):paint(Target_N68141, Graphics, Index, Dx, Dy) end)(erlang:get({This, paintable})),
+        (fun(Target_N68146) -> (erlang:get({Target_N68146, '$class'})):paint(Target_N68146, Graphics, Index, Dx, Dy) end)(erlang:get({This, paintable})),
         Dx;
 paintVertical(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'ScrollSelectionForm':paintVertical(This, Argument1, Argument2, Argument3, Argument4, Argument5).
@@ -113,28 +113,28 @@ getStartIndex(This) ->
 
 paint(This, Graphics) ->
         try
-            (fun(Target_N68420) -> (erlang:get({Target_N68420, '$class'})):process(Target_N68420, Graphics) end)(erlang:get({This, myFontProcessor})),
+            (fun(Target_N68425) -> (erlang:get({Target_N68425, '$class'})):process(Target_N68425, Graphics) end)(erlang:get({This, myFontProcessor})),
             Start = (erlang:get({This, '$class'})):getStartIndex(This),
             Size = (erlang:get({This, '$class'})):size(This),
-            erlang:put({local, ?MODULE, 'N68401', dx}, erlang:get({This, x})),
+            erlang:put({local, ?MODULE, 'N68406', dx}, erlang:get({This, x})),
             Dy = erlang:get({This, y}),
-            (fun(Target_N68611) -> (erlang:get({Target_N68611, '$class'})):paint(Target_N68611, Graphics) end)(erlang:get({This, rectPaintable})),
+            (fun(Target_N68616) -> (erlang:get({Target_N68616, '$class'})):paint(Target_N68616, Graphics) end)(erlang:get({This, rectPaintable})),
             (erlang:get({Graphics, '$class'})):drawString(Graphics, (erlang:get({This, '$class'})):getTitle(This), erlang:get({This, x}), (erlang:get({This, y}) - erlang:get({This, fontHeight})), 0),
-            erlang:put({local, ?MODULE, 'N68401', item}, undefined),
+            erlang:put({local, ?MODULE, 'N68406', item}, undefined),
             lists:foreach(fun(Index) ->
-                erlang:put({local, ?MODULE, 'N68401', item}, (erlang:get({This, '$class'})):get(This, Index)),
-                case (erlang:get({local, ?MODULE, 'N68401', dx}) >= (fun(Target_N68807) -> (erlang:get({Target_N68807, '$class'})):getMaxX(Target_N68807) end)(erlang:get({This, rectangle}))) of
+                erlang:put({local, ?MODULE, 'N68406', item}, (erlang:get({This, '$class'})):get(This, Index)),
+                case (erlang:get({local, ?MODULE, 'N68406', dx}) >= (fun(Target_N68812) -> (erlang:get({Target_N68812, '$class'})):getMaxX(Target_N68812) end)(erlang:get({This, rectangle}))) of
                     true ->
                     case erlang:get({This, logged}) of
                         true ->
                         ok;
                         false ->
                         erlang:put({This, logged}, true),
-                        'PreLogUtil':put((fun(Target_N68895) -> (erlang:get({Target_N68895, '$class'})):toString(Target_N68895) end)((fun(Target_N68902) -> (erlang:get({Target_N68902, '$class'})):appendint(Target_N68902, trunc((fun(Target_N68938) -> (erlang:get({Target_N68938, '$class'})):getMaxX(Target_N68938) end)(erlang:get({This, rectangle})))) end)((fun(Target_N68909) -> (erlang:get({Target_N68909, '$class'})):append(Target_N68909, "painting beyond maxx: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, canvasStrings}), 'PAINT'}))
+                        'PreLogUtil':put((fun(Target_N68900) -> (erlang:get({Target_N68900, '$class'})):toString(Target_N68900) end)((fun(Target_N68907) -> (erlang:get({Target_N68907, '$class'})):appendint(Target_N68907, trunc((fun(Target_N68943) -> (erlang:get({Target_N68943, '$class'})):getMaxX(Target_N68943) end)(erlang:get({This, rectangle})))) end)((fun(Target_N68914) -> (erlang:get({Target_N68914, '$class'})):append(Target_N68914, "painting beyond maxx: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, canvasStrings}), 'PAINT'}))
                     end;
                     false -> ok
                 end,
-                erlang:put({local, ?MODULE, 'N68401', dx}, (fun(Target_N69009) -> (erlang:get({Target_N69009, '$class'})):paint(Target_N69009, Graphics, Index, erlang:get({local, ?MODULE, 'N68401', item}), erlang:get({local, ?MODULE, 'N68401', dx}), Dy) end)(erlang:get({This, multipleScrollSelectionHorizontalFormTypeItemIndexPaintable})))
+                erlang:put({local, ?MODULE, 'N68406', dx}, (fun(Target_N69014) -> (erlang:get({Target_N69014, '$class'})):paint(Target_N69014, Graphics, Index, erlang:get({local, ?MODULE, 'N68406', item}), erlang:get({local, ?MODULE, 'N68406', dx}), Dy) end)(erlang:get({This, multipleScrollSelectionHorizontalFormTypeItemIndexPaintable})))
             end, lists:seq(Start, Size - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             'PreLogUtil':put(erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, canvasStrings}), 'PAINT'}))

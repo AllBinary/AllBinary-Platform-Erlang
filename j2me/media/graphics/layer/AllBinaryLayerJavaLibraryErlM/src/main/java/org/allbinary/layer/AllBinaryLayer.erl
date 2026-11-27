@@ -14,9 +14,9 @@
 % package org.allbinary.layer
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.identification.BasicGroupFactory
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.RectangleFactory
 % import org.allbinary.graphics.opengles.OpenGLFeatureUtil
 % import org.allbinary.TsUtil
@@ -62,15 +62,15 @@ new(Name, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined
 '$init'(This, Name, Rectangle, ViewPosition) when (is_list(Name) orelse Name =:= undefined) ->
         'Layer':'$init'(This, (erlang:get({Rectangle, '$class'})):getWidth(Rectangle), (erlang:get({Rectangle, '$class'})):getHeight(Rectangle)),
         init_fields(This),
-        erlang:put({local, ?MODULE, 'N66294', localName}, undefined),
-        erlang:put({local, ?MODULE, 'N66294', localName}, (fun(Target_N66391) -> (erlang:get({Target_N66391, '$class'})):toString(Target_N66391) end)((fun(Target_N66398) -> (erlang:get({Target_N66398, '$class'})):append(Target_N66398, integer_to_list((fun(Target_N66490) -> (erlang:get({Target_N66490, '$class'})):hashCode(Target_N66490, This) end)('TsUtil':getInstance()), 16)) end)((fun(Target_N66405) -> (erlang:get({Target_N66405, '$class'})):append(Target_N66405, erlang:get({'CommonSeps':getInstance(), 'COLON'})) end)((fun(Target_N66412) -> (erlang:get({Target_N66412, '$class'})):append(Target_N66412, Name) end)('StringMaker':new()))))),
-        erlang:put({This, name}, erlang:get({local, ?MODULE, 'N66294', localName})),
+        erlang:put({local, ?MODULE, 'N66295', localName}, undefined),
+        erlang:put({local, ?MODULE, 'N66295', localName}, (fun(Target_N66392) -> (erlang:get({Target_N66392, '$class'})):toString(Target_N66392) end)((fun(Target_N66399) -> (erlang:get({Target_N66399, '$class'})):append(Target_N66399, integer_to_list((fun(Target_N66491) -> (erlang:get({Target_N66491, '$class'})):hashCode(Target_N66491, This) end)('TsUtil':getInstance()), 16)) end)((fun(Target_N66406) -> (erlang:get({Target_N66406, '$class'})):append(Target_N66406, erlang:get({'CommonSeps':getInstance(), 'COLON'})) end)((fun(Target_N66413) -> (erlang:get({Target_N66413, '$class'})):append(Target_N66413, Name) end)('StringMaker':new()))))),
+        erlang:put({This, name}, erlang:get({local, ?MODULE, 'N66295', localName})),
         Point = (erlang:get({Rectangle, '$class'})):getPoint(Rectangle),
         (erlang:get({This, '$class'})):setPosition(This, (erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point), (erlang:get({Point, '$class'})):getZ(Point)),
         (erlang:get({This, '$class'})):setHalfWidth(This, (((erlang:get({This, '$class'})):getWidth(This) bsr 1))),
         (erlang:get({This, '$class'})):setHalfHeight(This, (((erlang:get({This, '$class'})):getHeight(This) bsr 1))),
         erlang:put({This, viewPosition}, ViewPosition),
-        (fun(Target_N66794) -> (erlang:get({Target_N66794, '$class'})):setAllbinaryLayer(Target_N66794, This) end)(erlang:get({This, viewPosition})).
+        (fun(Target_N66795) -> (erlang:get({Target_N66795, '$class'})):setAllbinaryLayer(Target_N66795, This) end)(erlang:get({This, viewPosition})).
 
 setPosition(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         'Layer':setPosition(This, X, Y, Z);
@@ -168,7 +168,7 @@ implmentsCollidableInterface(This) ->
         false.
 
 implementsThreedInterface(This) ->
-        (fun(Target_N68812) -> (erlang:get({Target_N68812, '$class'})):isAnyThreed(Target_N68812) end)('OpenGLFeatureUtil':getInstance()).
+        (fun(Target_N68814) -> (erlang:get({Target_N68814, '$class'})):isAnyThreed(Target_N68814) end)('OpenGLFeatureUtil':getInstance()).
 
 getType(This) ->
         (-1).

@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.part
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.NullAnimationFactory
@@ -39,7 +39,7 @@ static_init() ->
 init_fields(This) ->
     erlang:put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
     erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})),
-    erlang:put({This, animationInterface}, (fun(Target_N66113) -> (erlang:get({Target_N66113, '$class'})):getInstance(Target_N66113, 0) end)('NullAnimationFactory':getFactoryInstance())),
+    erlang:put({This, animationInterface}, (fun(Target_N66114) -> (erlang:get({Target_N66114, '$class'})):getInstance(Target_N66114, 0) end)('NullAnimationFactory':getFactoryInstance())),
     allbinary_java:init_field(This, total, 0),
     erlang:put({This, totalString}, erlang:get({'NullUtil':getInstance(), 'NULL_CHAR_ARRAY'})),
     allbinary_java:init_field(This, xOffset, 0),
@@ -62,7 +62,7 @@ new(Total, CountedPickedUpLayerInterfaceFactory) when is_integer(Total) ->
 
 updateMeasurement(This, Graphics) ->
         Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
-        (erlang:get({This, '$class'})):setXOffset(This, ((erlang:get({Font, '$class'})):charsWidth(Font, erlang:get({This, totalString}), 0, (fun(Target_N66605) -> (erlang:get({Target_N66605, '$class'})):getCurrentTotalDigits(Target_N66605) end)(erlang:get({This, primitiveLongUtil}))) + (((erlang:get({Font, '$class'})):getSize(Font) bsr 1)))),
+        (erlang:get({This, '$class'})):setXOffset(This, ((erlang:get({Font, '$class'})):charsWidth(Font, erlang:get({This, totalString}), 0, (fun(Target_N66607) -> (erlang:get({Target_N66607, '$class'})):getCurrentTotalDigits(Target_N66607) end)(erlang:get({This, primitiveLongUtil}))) + (((erlang:get({Font, '$class'})):getSize(Font) bsr 1)))),
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 init(This, Total, CountedPickedUpLayerInterfaceFactory) when is_integer(Total) ->
@@ -75,7 +75,7 @@ getInstance(This, Hashtable, X, Y, Z) when is_integer(X), is_integer(Y), is_inte
         case (erlang:get({This, total}) > 0) of
             true ->
             (erlang:get({This, '$class'})):setTotal(This, (erlang:get({This, total}) - 1)),
-            throw({'$return', (fun(Target_N66983) -> (erlang:get({Target_N66983, '$class'})):getNextInstance(Target_N66983, Hashtable, X, Y, Z) end)((erlang:get({This, '$class'})):getCountedPickedUpLayerInterfaceFactory(This))});
+            throw({'$return', (fun(Target_N66985) -> (erlang:get({Target_N66985, '$class'})):getNextInstance(Target_N66985, Hashtable, X, Y, Z) end)((erlang:get({This, '$class'})):getCountedPickedUpLayerInterfaceFactory(This))});
             false ->
             erlang:error({'Exception', "No more left. Could use a listener to automatically remove"})
         end
@@ -86,11 +86,11 @@ getTotal(This) ->
 
 setTotal(This, Total) when is_integer(Total) ->
         erlang:put({This, total}, Total),
-        erlang:put({This, totalString}, (fun(Target_N67275) -> (erlang:get({Target_N67275, '$class'})):getCharArray(Target_N67275, Total) end)(erlang:get({This, primitiveLongUtil}))),
+        erlang:put({This, totalString}, (fun(Target_N67277) -> (erlang:get({Target_N67277, '$class'})):getCharArray(Target_N67277, Total) end)(erlang:get({This, primitiveLongUtil}))),
         erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})).
 
 paint(This, Graphics) ->
-        (fun(Target_N67397) -> (erlang:get({Target_N67397, '$class'})):process(Target_N67397, Graphics) end)(erlang:get({This, myFontProcessor})).
+        (fun(Target_N67399) -> (erlang:get({Target_N67399, '$class'})):process(Target_N67399, Graphics) end)(erlang:get({This, myFontProcessor})).
 
 paintThreed(This, Graphics) ->
         ok.

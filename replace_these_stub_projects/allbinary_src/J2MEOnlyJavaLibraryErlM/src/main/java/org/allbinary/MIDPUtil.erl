@@ -15,8 +15,8 @@
 % import java.io.IOException
 % import java.io.InputStream
 % import javax.microedition.lcdui.Form
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.Item
+% import javax.microedition.lcdui.MidpImage
+% import javax.microedition.lcdui.MidpItem
 % import javax.microedition.media.Manager
 % import javax.microedition.media.MediaException
 % import javax.microedition.media.Player
@@ -47,14 +47,14 @@ getInstance() ->
         erlang:get(allbinary_java:static_key('MIDPUtil', instance)).
 
 createImageWH(This, Width, Height) when is_integer(Width), is_integer(Height) ->
-        'Image':createImage(Width, Height).
+        'MidpImage':createImage(Width, Height).
 
 createImageFromByteArray(This, ImageData, ImageOffset, ImageLength) when (is_tuple(ImageData) orelse ImageData =:= undefined), is_integer(ImageOffset), is_integer(ImageLength) ->
-        'Image':createImage(ImageData, ImageOffset, ImageLength).
+        'MidpImage':createImage(ImageData, ImageOffset, ImageLength).
 
 % throws IOException
 createImageFromInputStream(This, InputStream) ->
-        'Image':createImage(InputStream).
+        'MidpImage':createImage(InputStream).
 
 % throws IOException, MediaException
 createPlayerFromInputStream(This, InputStream, Type) when (is_list(Type) orelse Type =:= undefined) ->

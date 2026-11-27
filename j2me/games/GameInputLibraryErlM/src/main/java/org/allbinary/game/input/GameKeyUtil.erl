@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.input
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 
 -module('GameKeyUtil').
 -allbinary_package('org.allbinary.game.input').
@@ -38,7 +38,7 @@ new() ->
 
 isDirectionKey(This, Key) when is_integer(Key) ->
         try
-        case ((((Key =:= erlang:get(allbinary_java:static_key('Canvas', 'UP'))) orelse (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'DOWN')))) orelse (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'LEFT')))) orelse (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'RIGHT')))) of
+        case ((((Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'UP'))) orelse (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'DOWN')))) orelse (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT')))) orelse (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT')))) of
             true ->
             throw({'$return', true});
             false ->

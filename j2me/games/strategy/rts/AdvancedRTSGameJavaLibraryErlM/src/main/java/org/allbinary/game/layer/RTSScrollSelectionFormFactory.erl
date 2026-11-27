@@ -14,7 +14,7 @@
 % package org.allbinary.game.layer
 % import org.allbinary.graphics.form.item.ABCustomItem
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.color.BasicColorFactory
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
 % import org.allbinary.graphics.form.FormTypeFactory
@@ -48,6 +48,6 @@ getInstance(FormLabel, Items) when (is_list(FormLabel) orelse FormLabel =:= unde
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
         MenuX = (erlang:get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) + (erlang:get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper)),
         Width = ((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - ((MenuX * 2))),
-        MenuRectangle = 'Rectangle':new((fun(Target_N66224) -> (erlang:get({Target_N66224, '$class'})):createXY(Target_N66224, MenuX, 16) end)('PointFactory':getInstance()), Width, erlang:get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'})),
+        MenuRectangle = 'GameRectangle':new((fun(Target_N66226) -> (erlang:get({Target_N66226, '$class'})):createXY(Target_N66226, MenuX, 16) end)('PointFactory':getInstance()), Width, erlang:get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'})),
         'MultipleScrollSelectionHorizontalForm':createForm(FormLabel, Items, MenuRectangle, erlang:get({'FormTypeFactory':getInstance(), 'HORIZONTAL_FORM'}), 0, erlang:get({BasicColorFactory, 'BLACK'}), erlang:get({BasicColorFactory, 'WHITE'})).
 

@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.image
 % import java.io.InputStream
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.string.StringMaker
@@ -31,7 +31,7 @@
 init_fields(This) ->
     erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     erlang:put({This, imageFactory}, 'ImageFactory':getInstance()),
-    erlang:put({This, hashtable}, (fun(Target_N65982) -> (erlang:get({Target_N65982, '$class'})):createHashtable(Target_N65982) end)('StdUtil':getInstance())),
+    erlang:put({This, hashtable}, (fun(Target_N65983) -> (erlang:get({Target_N65983, '$class'})):createHashtable(Target_N65983) end)('StdUtil':getInstance())),
     erlang:put({This, 'SIZE'}, 128),
     erlang:put({This, widths}, array:new(erlang:get({This, 'SIZE'}), {default, 0})),
     erlang:put({This, heights}, array:new(erlang:get({This, 'SIZE'}), {default, 0})),
@@ -60,7 +60,7 @@ new() ->
 
 getImage(This, ResourceId) ->
         try
-        ImageCanBeNull = (fun(Target_N66730) -> (erlang:get({Target_N66730, '$class'})):get(Target_N66730, ResourceId) end)(erlang:get({This, hashtable})),
+        ImageCanBeNull = (fun(Target_N66731) -> (erlang:get({Target_N66731, '$class'})):get(Target_N66731, ResourceId) end)(erlang:get({This, hashtable})),
         case (ImageCanBeNull =:= undefined) of
             true ->
             throw({'$return', erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))});
@@ -71,31 +71,31 @@ getImage(This, ResourceId) ->
 
 releaseAll(This) ->
         lists:foreach(fun(Index) ->
-            (fun(Target_N66915) -> (erlang:get({Target_N66915, '$class'})):clear(Target_N66915) end)(array:get(Index, erlang:get({This, availableListOfList}))),
-            (fun(Target_N66950) -> (erlang:get({Target_N66950, '$class'})):addAllList(Target_N66950, array:get(Index, erlang:get({This, listOfList}))) end)(array:get(Index, erlang:get({This, availableListOfList})))
+            (fun(Target_N66918) -> (erlang:get({Target_N66918, '$class'})):clear(Target_N66918) end)(array:get(Index, erlang:get({This, availableListOfList}))),
+            (fun(Target_N66953) -> (erlang:get({Target_N66953, '$class'})):addAllList(Target_N66953, array:get(Index, erlang:get({This, listOfList}))) end)(array:get(Index, erlang:get({This, availableListOfList})))
         end, lists:seq((array:size(erlang:get({This, listOfList})) - 1), 0, -1)),
-        (fun(Target_N67097) -> (erlang:get({Target_N67097, '$class'})):putF(Target_N67097, (fun(Target_N67117) -> (erlang:get({Target_N67117, '$class'})):toString(Target_N67117) end)((fun(Target_N67124) -> (erlang:get({Target_N67124, '$class'})):append(Target_N67124, (erlang:get({This, '$class'})):toString(This)) end)((fun(Target_N67131) -> (erlang:get({Target_N67131, '$class'})):append(Target_N67131, "ImageCache: ") end)('StringMaker':new()))), This, "releaseAll") end)(erlang:get({This, logUtil})).
+        (fun(Target_N67100) -> (erlang:get({Target_N67100, '$class'})):putF(Target_N67100, (fun(Target_N67120) -> (erlang:get({Target_N67120, '$class'})):toString(Target_N67120) end)((fun(Target_N67127) -> (erlang:get({Target_N67127, '$class'})):append(Target_N67127, (erlang:get({This, '$class'})):toString(This)) end)((fun(Target_N67134) -> (erlang:get({Target_N67134, '$class'})):append(Target_N67134, "ImageCache: ") end)('StringMaker':new()))), This, "releaseAll") end)(erlang:get({This, logUtil})).
 
 getIndexWH(This, Width, Height) when is_integer(Width), is_integer(Height) ->
         try
-        erlang:put({local, ?MODULE, 'N67201', foundIndex}, (-1)),
+        erlang:put({local, ?MODULE, 'N67204', foundIndex}, (-1)),
         Size = array:size(erlang:get({This, widths})),
         lists:foreach(fun(Index) ->
             case ((array:get(Index, erlang:get({This, widths})) =:= Width) andalso (array:get(Index, erlang:get({This, heights})) =:= Height)) of
                 true ->
-                erlang:put({local, ?MODULE, 'N67201', foundIndex}, Index),
-                throw({'$return', erlang:get({local, ?MODULE, 'N67201', foundIndex})});
+                erlang:put({local, ?MODULE, 'N67204', foundIndex}, Index),
+                throw({'$return', erlang:get({local, ?MODULE, 'N67204', foundIndex})});
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        erlang:get({local, ?MODULE, 'N67201', foundIndex})
+        erlang:get({local, ?MODULE, 'N67204', foundIndex})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getFromAvailable(This, FoundIndex, Width, Height) when is_integer(FoundIndex), is_integer(Width), is_integer(Height) ->
         try
         case (FoundIndex =/= (-1)) of
             true ->
-            case ((fun(Target_N67600) -> (erlang:get({Target_N67600, '$class'})):size(Target_N67600) end)(array:get(FoundIndex, erlang:get({This, availableListOfList}))) > 0) of
+            case ((fun(Target_N67603) -> (erlang:get({Target_N67603, '$class'})):size(Target_N67603) end)(array:get(FoundIndex, erlang:get({This, availableListOfList}))) > 0) of
                 true ->
                 List = array:get(FoundIndex, erlang:get({This, availableListOfList})),
                 throw({'$return', (erlang:get({List, '$class'})):removeAt(List, ((erlang:get({List, '$class'})):size(List) - 1))});
@@ -116,19 +116,19 @@ getWithKey(This, Key) ->
 
 % throws Exception
 createImage(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:= undefined), is_integer(Width), is_integer(Height) ->
-        (fun(Target_N68089) -> (erlang:get({Target_N68089, '$class'})):createImage(Target_N68089, Caller, Width, Height) end)(erlang:get({This, imageFactory})).
+        (fun(Target_N68096) -> (erlang:get({Target_N68096, '$class'})):createImage(Target_N68096, Caller, Width, Height) end)(erlang:get({This, imageFactory})).
 
 % throws Exception
 createImageFromInputStream(This, Key, InputStream) ->
-        (fun(Target_N68247) -> (erlang:get({Target_N68247, '$class'})):createImageFromInputStream(Target_N68247, Key, InputStream) end)(erlang:get({This, imageFactory})).
+        (fun(Target_N68255) -> (erlang:get({Target_N68255, '$class'})):createImageFromInputStream(Target_N68255, Key, InputStream) end)(erlang:get({This, imageFactory})).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
         lists:foreach(fun(Index) ->
             Width = array:get(Index, erlang:get({This, widths})),
             Height = array:get(Index, erlang:get({This, heights})),
-            Total = (fun(Target_N68556) -> (erlang:get({Target_N68556, '$class'})):size(Target_N68556) end)(array:get(Index, erlang:get({This, listOfList}))),
-            TotalAvailable = (fun(Target_N68617) -> (erlang:get({Target_N68617, '$class'})):size(Target_N68617) end)(array:get(Index, erlang:get({This, availableListOfList}))),
+            Total = (fun(Target_N68565) -> (erlang:get({Target_N68565, '$class'})):size(Target_N68565) end)(array:get(Index, erlang:get({This, listOfList}))),
+            TotalAvailable = (fun(Target_N68626) -> (erlang:get({Target_N68626, '$class'})):size(Target_N68626) end)(array:get(Index, erlang:get({This, availableListOfList}))),
             (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " w: "),
             (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, Width),
             (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " h: "),

@@ -2,7 +2,7 @@
 % package org.allbinary.graphics
 % import java.io.IOException
 % import java.io.InputStream
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.image.ImageFactory
 % import org.allbinary.platform.graphics.PlatformBitmapBaseFactory
 % import org.allbinary.platform.graphics.PlatformBitmapBase
@@ -39,13 +39,13 @@ getInstance() ->
         erlang:get(allbinary_java:static_key('OpenGLBitmapFactory', instance)).
 
 createBitmap(This, Width, Height, Config) when is_integer(Width), is_integer(Height) ->
-        'OpenGLBitmap':new('Image':createImage(Width, Height));
+        'OpenGLBitmap':new('MidpImage':createImage(Width, Height));
 createBitmap(This, Argument1, Argument2, Argument3) ->
     'PlatformBitmapBaseFactory':createBitmap(This, Argument1, Argument2, Argument3).
 
 % throws Exception
 decodeStream(This, InputStream) ->
-        'OpenGLBitmap':new((fun(Target_N66057) -> (erlang:get({Target_N66057, '$class'})):createImageFromInputStream(Target_N66057, InputStream) end)('ImageFactory':getInstance())).
+        'OpenGLBitmap':new((fun(Target_N66059) -> (erlang:get({Target_N66059, '$class'})):createImageFromInputStream(Target_N66059, InputStream) end)('ImageFactory':getInstance())).
 
 createBitmap(This, Image) ->
         'OpenGLBitmap':new(Image).

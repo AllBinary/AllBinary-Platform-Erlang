@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import javax.microedition.lcdui.NullCanvas
 % import org.allbinary.game.input.PlayerGameInput
 % import org.allbinary.graphics.displayable.MyCanvas
@@ -50,7 +50,7 @@ new(GameKeyEventList, PlayerInputId, GameCanvas) when is_integer(PlayerInputId) 
         erlang:put({This, canvas}, GameCanvas).
 
 onMotionGestureEvent(This, MotionGestureEvent) ->
-        (fun(Target_N66089) -> (erlang:get({Target_N66089, '$class'})):add(Target_N66089, MotionGestureEvent) end)(erlang:get({This, motionGestureEventList})).
+        (fun(Target_N66092) -> (erlang:get({Target_N66092, '$class'})):add(Target_N66092, MotionGestureEvent) end)(erlang:get({This, motionGestureEventList})).
 
 onScrolledMotionGestureEvent(This, MotionGestureEvent) ->
         ok.

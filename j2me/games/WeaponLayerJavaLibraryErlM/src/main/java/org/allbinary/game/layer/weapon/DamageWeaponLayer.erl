@@ -14,7 +14,7 @@
 % package org.allbinary.game.layer.weapon
 % import org.allbinary.animation.Animation
 % import org.allbinary.game.multiplayer.layer.RemoteInfo
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.physics.movement.Movement
 % import org.allbinary.view.ViewPositionBase
 

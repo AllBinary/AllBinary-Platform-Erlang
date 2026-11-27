@@ -12,7 +12,7 @@
 % 
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.displayable.screen
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import javax.microedition.lcdui.Command
 % import javax.microedition.lcdui.CommandListener
 % import org.allbinary.logic.communication.log.LogUtil
@@ -50,9 +50,9 @@ getInstance() ->
 
 process(This, MidletCommandListener, Command, Canvas) ->
         try
-            (fun(Target_N66054) -> (erlang:get({Target_N66054, '$class'})):removeAt(Target_N66054, 0) end)(erlang:get({This, list}))
+            (fun(Target_N66055) -> (erlang:get({Target_N66055, '$class'})):removeAt(Target_N66055, 0) end)(erlang:get({This, list}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (fun(Target_N66150) -> (erlang:get({Target_N66150, '$class'})):put(Target_N66150, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66151) -> (erlang:get({Target_N66151, '$class'})):put(Target_N66151, erlang:get({CommonStrings, 'EXCEPTION'}), This, erlang:get({CommonStrings, 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
         end.
 

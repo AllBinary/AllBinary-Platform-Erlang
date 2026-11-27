@@ -22,7 +22,7 @@
 % import org.allbinary.media.audio.BuildingSound
 % import org.allbinary.string.CommonStrings
 % import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.hud.event.GameNotificationEvent
 % import org.allbinary.game.layer.hud.event.GameNotificationEventHandler

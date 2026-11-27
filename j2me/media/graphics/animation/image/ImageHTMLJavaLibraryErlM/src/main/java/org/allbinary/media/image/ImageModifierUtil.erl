@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.color.BasicColor
 % import org.microemu.device.playn.PlaynMutableImage
 % import playn.core.CanvasImage

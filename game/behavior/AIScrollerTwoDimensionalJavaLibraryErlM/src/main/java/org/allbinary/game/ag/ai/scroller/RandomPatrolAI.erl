@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.ai.scroller
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.input.GameInput
 % import org.allbinary.game.rand.MyRandomFactory
 % import org.allbinary.layer.AllBinaryLayer
@@ -45,7 +45,7 @@ new(Hashtable, OwnerLayerInterface, GameInput) ->
         (erlang:get({This, '$class'})):updateRandomDistance(This).
 
 updateRandomDistance(This) ->
-        erlang:put({This, currentDistance}, (fun(Target_N65994) -> (erlang:get({Target_N65994, '$class'})):getAbsoluteNextInt(Target_N65994, (fun(Target_N66019) -> (erlang:get({Target_N66019, '$class'})):intValue(Target_N66019) end)(erlang:get({This, maxDistance}))) end)('MyRandomFactory':getInstance())).
+        erlang:put({This, currentDistance}, (fun(Target_N65995) -> (erlang:get({Target_N65995, '$class'})):getAbsoluteNextInt(Target_N65995, (fun(Target_N66020) -> (erlang:get({Target_N66020, '$class'})):intValue(Target_N66020) end)(erlang:get({This, maxDistance}))) end)('MyRandomFactory':getInstance())).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
@@ -53,7 +53,7 @@ processAI(This, AllBinaryLayerManager) ->
         'BasePatrolAI':processKeyAI(This, erlang:get({This, keyDirection})),
         case erlang:get({This, changedDirection}) of
             true ->
-            'BasePatrolAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
+            'BasePatrolAI':processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM1'))),
             (erlang:get({This, '$class'})):updateRandomDistance(This),
             erlang:put({This, changedDirection}, false);
             false -> ok

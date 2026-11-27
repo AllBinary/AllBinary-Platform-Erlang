@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.geographic.map
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.image.PaintableToImageUtil
@@ -47,8 +47,8 @@ new(GeographicMapInterface, ViewPosition) ->
 
 % throws Exception
 init(This) ->
-        AWidth = (fun(Target_N65957) -> (erlang:get({Target_N65957, '$class'})):getWidth(Target_N65957) end)(erlang:get({This, allBinaryTiledLayer})),
-        AHeight = (fun(Target_N65999) -> (erlang:get({Target_N65999, '$class'})):getHeight(Target_N65999) end)(erlang:get({This, allBinaryTiledLayer})),
+        AWidth = (fun(Target_N65959) -> (erlang:get({Target_N65959, '$class'})):getWidth(Target_N65959) end)(erlang:get({This, allBinaryTiledLayer})),
+        AHeight = (fun(Target_N66001) -> (erlang:get({Target_N66001, '$class'})):getHeight(Target_N66001) end)(erlang:get({This, allBinaryTiledLayer})),
         erlang:put({This, image}, 'PaintableToImageUtil':getImage(erlang:get({This, allBinaryTiledLayer}), AWidth, AHeight)).
 
 paint(This, Graphics) ->

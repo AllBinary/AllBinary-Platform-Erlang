@@ -81,6 +81,9 @@ new(TransformInfoInterface, CategoryAbPath) ->
     This.
 
 '$init'(This, TransformInfoInterface, CategoryAbPath) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(CategoryAbPath, 'Node')), '$ctor_N67282'}, {(allbinary_java:instance_of(CategoryAbPath, 'HashMap')), '$ctor_N67719'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66933} -> apply(?MODULE, AllBinaryCtor_N66933, [This, TransformInfoInterface, CategoryAbPath]);
+        false ->
     init_fields(This),
         erlang:put({This, transformInfoInterface}, TransformInfoInterface),
         erlang:put({This, abPath}, CategoryAbPath),
@@ -93,10 +96,41 @@ new(TransformInfoInterface, CategoryAbPath) ->
         end,
         (erlang:get({This, '$class'})):initPath(This),
         (erlang:get({This, '$class'})):log(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 
-% unreachable Java constructor overload with the same guards as an earlier clause
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N67282'(This, TransformInfoInterface, Node) ->
+    init_fields(This),
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
+        CategoryPath = 'CategoryUtil':getNameFromNode(Node),
+        erlang:put({This, abPath}, 'AbPath':new(CategoryPath, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+        erlang:put({This, category}, (fun(Target_N67464) -> (erlang:get({Target_N67464, '$class'})):getNameFromPath(Target_N67464, CategoryPath) end)(erlang:get({This, pathData}))),
+        case (fun(Target_N67499) -> (erlang:get({Target_N67499, '$class'})):isEmpty(Target_N67499, erlang:get({This, category})) end)('StringValidationUtil':getInstance()) of
+            true ->
+            erlang:put({This, isRealRoot}, true),
+            erlang:put({This, category}, erlang:get({'CategoryData':getInstance(), 'ROOTCATEGORY'}));
+            false -> ok
+        end,
+        (erlang:get({This, '$class'})):initPath(This),
+        (erlang:get({This, '$class'})):log(This).
+
+'$ctor_N67719'(This, TransformInfoInterface, CategoryPropertiesHashMap) ->
+    init_fields(This),
+        erlang:put({This, transformInfoInterface}, TransformInfoInterface),
+        CategoryPath = allbinary_java:to_string((erlang:get({CategoryPropertiesHashMap, '$class'})):get(CategoryPropertiesHashMap, erlang:get({'CategoryData':getInstance(), 'NAME'}))),
+        erlang:put({This, abPath}, 'AbPath':new(CategoryPath, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
+        erlang:put({This, category}, (fun(Target_N67944) -> (erlang:get({Target_N67944, '$class'})):getNameFromPath(Target_N67944, CategoryPath) end)(erlang:get({This, pathData}))),
+        case (fun(Target_N67979) -> (erlang:get({Target_N67979, '$class'})):isEmpty(Target_N67979, erlang:get({This, category})) end)('StringValidationUtil':getInstance()) of
+            true ->
+            erlang:put({This, isRealRoot}, true),
+            erlang:put({This, category}, erlang:get({'CategoryData':getInstance(), 'ROOTCATEGORY'}));
+            false -> ok
+        end,
+        (erlang:get({This, '$class'})):initPath(This),
+        (erlang:get({This, '$class'})):log(This).
 
 
 

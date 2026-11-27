@@ -1,15 +1,15 @@
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import javax.microedition.lcdui.Graphics
 
 -module('NullDisplayable').
 -allbinary_package('org.allbinary.game.displayable.canvas').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--allbinary_super(['Canvas']).
+-allbinary_super(['MidpCanvas']).
 
 '$handle_undefined_function'(Function, Arguments) ->
-    apply('Canvas', Function, Arguments).
+    apply('MidpCanvas', Function, Arguments).
 
 static_init() ->
     erlang:put({?MODULE, 'SINGLETON'}, 'NullDisplayable':new()),
@@ -30,7 +30,7 @@ new() ->
     This.
 
 '$init'(This) ->
-    'Canvas':'$init'(This),
+    'MidpCanvas':'$init'(This),
     init_fields(This),
         ok.
 

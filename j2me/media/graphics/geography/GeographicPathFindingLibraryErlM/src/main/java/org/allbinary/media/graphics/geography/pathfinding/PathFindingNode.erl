@@ -54,7 +54,7 @@ setGeographicMapCellPositionP(This, GeographicMapCellPosition) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({This, '$class'}))),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({'CommonLabels':getInstance(), 'COLON_SEP'})),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Path: "),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66413) -> (erlang:get({Target_N66413, '$class'})):toString(Target_N66413) end)(erlang:get({This, geographicMapCellPosition}))),

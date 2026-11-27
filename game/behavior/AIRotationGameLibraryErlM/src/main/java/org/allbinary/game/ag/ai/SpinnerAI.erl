@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.ai
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.ai.BasicAI
 % import org.allbinary.game.input.GameInput
 % import org.allbinary.layer.AllBinaryLayer
@@ -51,7 +51,7 @@ processAI(This, AllBinaryLayerManager) ->
             'BasicAI':processKeyAI(This, array:get(0, erlang:get({This, direction}))),
             erlang:put({This, isEven}, false);
             false ->
-            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
+            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM1'))),
             erlang:put({This, isEven}, true)
         end.
 

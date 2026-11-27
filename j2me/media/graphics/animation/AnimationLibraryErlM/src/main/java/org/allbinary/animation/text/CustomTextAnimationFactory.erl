@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.animation.text
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehaviorFactory
 % import org.allbinary.animation.AnimationInterfaceFactoryInterface
@@ -60,26 +60,26 @@ new(Text, FontSize, AnimationBehaviorFactory) when (is_list(Text) orelse Text =:
         erlang:put({erlang:get({This, scaleProperties}), scaleHeight}, (FontSize - ((FontSize div 4)))),
         erlang:put({This, initScaleHeight}, erlang:get({erlang:get({This, scaleProperties}), scaleHeight})),
         erlang:put({This, animationBehaviorFactory}, AnimationBehaviorFactory),
-        erlang:put({This, font}, 'Font':getFont(erlang:get(allbinary_java:static_key('Font', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('Font', 'STYLE_PLAIN')), erlang:get({This, initScaleHeight}))).
+        erlang:put({This, font}, 'MidpFont':getFont(erlang:get(allbinary_java:static_key('MidpFont', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('MidpFont', 'STYLE_PLAIN')), erlang:get({This, initScaleHeight}))).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        erlang:put({local, ?MODULE, 'N66800', customTextAnimation}, undefined),
+        erlang:put({local, ?MODULE, 'N66805', customTextAnimation}, undefined),
         case ((erlang:get({This, dx}) =/= 0) orelse (erlang:get({This, dy}) =/= 0)) of
             true ->
-            erlang:put({local, ?MODULE, 'N66800', customTextAnimation}, 'AdjustCustomTextAnimation':new(erlang:get({This, text}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight}), erlang:get({This, dx}), erlang:get({This, dy}), (fun(Target_N67056) -> (erlang:get({Target_N67056, '$class'})):getOrCreateInstance(Target_N67056) end)(erlang:get({This, animationBehaviorFactory}))));
+            erlang:put({local, ?MODULE, 'N66805', customTextAnimation}, 'AdjustCustomTextAnimation':new(erlang:get({This, text}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight}), erlang:get({This, dx}), erlang:get({This, dy}), (fun(Target_N67061) -> (erlang:get({Target_N67061, '$class'})):getOrCreateInstance(Target_N67061) end)(erlang:get({This, animationBehaviorFactory}))));
             false ->
-            erlang:put({local, ?MODULE, 'N66800', customTextAnimation}, 'CustomTextAnimation':new(erlang:get({This, text}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight}), (fun(Target_N66946) -> (erlang:get({Target_N66946, '$class'})):getOrCreateInstance(Target_N66946) end)(erlang:get({This, animationBehaviorFactory}))))
+            erlang:put({local, ?MODULE, 'N66805', customTextAnimation}, 'CustomTextAnimation':new(erlang:get({This, text}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight}), (fun(Target_N66951) -> (erlang:get({Target_N66951, '$class'})):getOrCreateInstance(Target_N66951) end)(erlang:get({This, animationBehaviorFactory}))))
         end,
-        (fun(Target_N67085) -> (erlang:get({Target_N67085, '$class'})):setBasicColorP(Target_N67085, erlang:get({This, basicColor})) end)(erlang:get({local, ?MODULE, 'N66800', customTextAnimation})),
-        erlang:get({local, ?MODULE, 'N66800', customTextAnimation}).
+        (fun(Target_N67090) -> (erlang:get({Target_N67090, '$class'})):setBasicColorP(Target_N67090, erlang:get({This, basicColor})) end)(erlang:get({local, ?MODULE, 'N66805', customTextAnimation})),
+        erlang:get({local, ?MODULE, 'N66805', customTextAnimation}).
 
 setInitialScale(This, ScaleProperties) ->
         ok.
 
 getWidth(This) ->
-        (fun(Target_N67265) -> (erlang:get({Target_N67265, '$class'})):stringWidth(Target_N67265, erlang:get({This, text})) end)(erlang:get({This, font})).
+        (fun(Target_N67270) -> (erlang:get({Target_N67270, '$class'})):stringWidth(Target_N67270, erlang:get({This, text})) end)(erlang:get({This, font})).
 
 getHeight(This) ->
-        (fun(Target_N67332) -> (erlang:get({Target_N67332, '$class'})):getHeight(Target_N67332) end)(erlang:get({This, font})).
+        (fun(Target_N67337) -> (erlang:get({Target_N67337, '$class'})):getHeight(Target_N67337) end)(erlang:get({This, font})).
 

@@ -14,7 +14,7 @@
 % package org.allbinary.graphics.form
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.canvas.Processor
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.font.MyFontProcessor
 % import org.allbinary.graphics.font.UpdateMyFontInterface
@@ -78,7 +78,7 @@ init(This, Rectangle, FormType) ->
             true ->
             ok;
             false ->
-            (fun(Target_N66670) -> (erlang:get({Target_N66670, '$class'})):putF(Target_N66670, erlang:get({FormTypeFactory, 'UNK'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66671) -> (erlang:get({Target_N66671, '$class'})):putF(Target_N66671, erlang:get({FormTypeFactory, 'UNK'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})) end)(erlang:get({This, logUtil}))
         end
         end
         end
@@ -89,19 +89,19 @@ updateMeasurement(This, Graphics) ->
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 processTempHorizontalForm(This) ->
-        erlang:put({This, dx}, ((erlang:get({This, x}) - 30) + (((fun(Target_N67266) -> (erlang:get({Target_N67266, '$class'})):getWidth(Target_N67266) end)(erlang:get({This, rectangle})) bsr 1)))),
+        erlang:put({This, dx}, ((erlang:get({This, x}) - 30) + (((fun(Target_N67268) -> (erlang:get({Target_N67268, '$class'})):getWidth(Target_N67268) end)(erlang:get({This, rectangle})) bsr 1)))),
         erlang:put({This, dy}, erlang:get({This, y})).
 
 processHorizontalForm(This) ->
         Size = (erlang:get({This, '$class'})):size(This),
-        erlang:put({local, ?MODULE, 'N67335', totalWidth}, 0),
-        erlang:put({local, ?MODULE, 'N67335', item}, undefined),
+        erlang:put({local, ?MODULE, 'N67337', totalWidth}, 0),
+        erlang:put({local, ?MODULE, 'N67337', item}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N67335', item}, (erlang:get({This, '$class'})):get(This, Index)),
-            erlang:put({local, ?MODULE, 'N67335', totalWidth}, (erlang:get({local, ?MODULE, 'N67335', totalWidth}) + ((fun(Target_N67504) -> (erlang:get({Target_N67504, '$class'})):getMinimumWidth(Target_N67504) end)(erlang:get({local, ?MODULE, 'N67335', item})) + erlang:get({This, border}))))
+            erlang:put({local, ?MODULE, 'N67337', item}, (erlang:get({This, '$class'})):get(This, Index)),
+            erlang:put({local, ?MODULE, 'N67337', totalWidth}, (erlang:get({local, ?MODULE, 'N67337', totalWidth}) + ((fun(Target_N67506) -> (erlang:get({Target_N67506, '$class'})):getMinimumWidth(Target_N67506) end)(erlang:get({local, ?MODULE, 'N67337', item})) + erlang:get({This, border}))))
         end, lists:seq(0, Size - 1)),
-        erlang:put({This, dx}, ((erlang:get({This, x}) + (((fun(Target_N67644) -> (erlang:get({Target_N67644, '$class'})):getWidth(Target_N67644) end)(erlang:get({This, rectangle})) bsr 1))) - ((erlang:get({local, ?MODULE, 'N67335', totalWidth}) bsr 1)))),
-        erlang:put({This, dy}, (erlang:get({This, y}) + (((fun(Target_N67734) -> (erlang:get({Target_N67734, '$class'})):getHeight(Target_N67734) end)(erlang:get({This, rectangle})) bsr 1)))),
+        erlang:put({This, dx}, ((erlang:get({This, x}) + (((fun(Target_N67646) -> (erlang:get({Target_N67646, '$class'})):getWidth(Target_N67646) end)(erlang:get({This, rectangle})) bsr 1))) - ((erlang:get({local, ?MODULE, 'N67337', totalWidth}) bsr 1)))),
+        erlang:put({This, dy}, (erlang:get({This, y}) + (((fun(Target_N67736) -> (erlang:get({Target_N67736, '$class'})):getHeight(Target_N67736) end)(erlang:get({This, rectangle})) bsr 1)))),
         case erlang:get({This, moveForSmallScreen}) of
             true ->
             MaxTitleHeight = 175,
@@ -114,22 +114,22 @@ processHorizontalForm(This) ->
         end.
 
 processVerticalForm(This) ->
-        erlang:put({local, ?MODULE, 'N67892', totalHeight}, 0),
+        erlang:put({local, ?MODULE, 'N67894', totalHeight}, 0),
         Size = (erlang:get({This, '$class'})):size(This),
-        erlang:put({local, ?MODULE, 'N67892', item2}, undefined),
+        erlang:put({local, ?MODULE, 'N67894', item2}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N67892', item2}, (erlang:get({This, '$class'})):get(This, Index)),
-            case (erlang:get({This, maxWidth}) < (fun(Target_N68060) -> (erlang:get({Target_N68060, '$class'})):getMinimumWidth(Target_N68060) end)(erlang:get({local, ?MODULE, 'N67892', item2}))) of
+            erlang:put({local, ?MODULE, 'N67894', item2}, (erlang:get({This, '$class'})):get(This, Index)),
+            case (erlang:get({This, maxWidth}) < (fun(Target_N68062) -> (erlang:get({Target_N68062, '$class'})):getMinimumWidth(Target_N68062) end)(erlang:get({local, ?MODULE, 'N67894', item2}))) of
                 true ->
-                erlang:put({This, maxWidth}, (fun(Target_N68100) -> (erlang:get({Target_N68100, '$class'})):getMinimumWidth(Target_N68100) end)(erlang:get({local, ?MODULE, 'N67892', item2})));
+                erlang:put({This, maxWidth}, (fun(Target_N68102) -> (erlang:get({Target_N68102, '$class'})):getMinimumWidth(Target_N68102) end)(erlang:get({local, ?MODULE, 'N67894', item2})));
                 false -> ok
             end,
-            erlang:put({local, ?MODULE, 'N67892', totalHeight}, (erlang:get({local, ?MODULE, 'N67892', totalHeight}) + ((fun(Target_N68140) -> (erlang:get({Target_N68140, '$class'})):getMinimumHeight(Target_N68140) end)(erlang:get({local, ?MODULE, 'N67892', item2})) + erlang:get({This, border}))))
+            erlang:put({local, ?MODULE, 'N67894', totalHeight}, (erlang:get({local, ?MODULE, 'N67894', totalHeight}) + ((fun(Target_N68142) -> (erlang:get({Target_N68142, '$class'})):getMinimumHeight(Target_N68142) end)(erlang:get({local, ?MODULE, 'N67894', item2})) + erlang:get({This, border}))))
         end, lists:seq(0, Size - 1)),
-        erlang:put({This, dx}, (allbinary_java:divide((((fun(Target_N68268) -> (erlang:get({Target_N68268, '$class'})):getWidth(Target_N68268) end)(erlang:get({This, rectangle})) - erlang:get({This, maxWidth}))), 2))),
+        erlang:put({This, dx}, (allbinary_java:divide((((fun(Target_N68270) -> (erlang:get({Target_N68270, '$class'})):getWidth(Target_N68270) end)(erlang:get({This, rectangle})) - erlang:get({This, maxWidth}))), 2))),
         case ((erlang:get({This, '$class'})):size(This) > 0) of
             true ->
-            erlang:put({This, dy}, (erlang:get({This, y}) + (allbinary_java:divide((((fun(Target_N68425) -> (erlang:get({Target_N68425, '$class'})):getHeight(Target_N68425) end)(erlang:get({This, rectangle})) - erlang:get({local, ?MODULE, 'N67892', totalHeight}))), 2)))),
+            erlang:put({This, dy}, (erlang:get({This, y}) + (allbinary_java:divide((((fun(Target_N68427) -> (erlang:get({Target_N68427, '$class'})):getHeight(Target_N68427) end)(erlang:get({This, rectangle})) - erlang:get({local, ?MODULE, 'N67894', totalHeight}))), 2)))),
             case erlang:get({This, moveForSmallScreen}) of
                 true ->
                 MaxTitleHeight = 175,
@@ -170,23 +170,23 @@ getDy(This) ->
 
 paint(This, Graphics) ->
         try
-            (fun(Target_N69218) -> (erlang:get({Target_N69218, '$class'})):process(Target_N69218) end)(erlang:get({This, processor})),
-            erlang:put({local, ?MODULE, 'N69199', delta}, 0),
-            erlang:put({local, ?MODULE, 'N69199', deltaX}, (erlang:get({This, '$class'})):getDx(This)),
-            erlang:put({local, ?MODULE, 'N69199', deltaY}, (erlang:get({This, '$class'})):getDy(This)),
+            (fun(Target_N69220) -> (erlang:get({Target_N69220, '$class'})):process(Target_N69220) end)(erlang:get({This, processor})),
+            erlang:put({local, ?MODULE, 'N69201', delta}, 0),
+            erlang:put({local, ?MODULE, 'N69201', deltaX}, (erlang:get({This, '$class'})):getDx(This)),
+            erlang:put({local, ?MODULE, 'N69201', deltaY}, (erlang:get({This, '$class'})):getDy(This)),
             Size = (erlang:get({This, '$class'})):size(This),
             FormTypeFactory = 'FormTypeFactory':getInstance(),
-            erlang:put({local, ?MODULE, 'N69199', item}, undefined),
+            erlang:put({local, ?MODULE, 'N69201', item}, undefined),
             lists:foreach(fun(Index) ->
-                erlang:put({local, ?MODULE, 'N69199', item}, (erlang:get({This, '$class'})):get(This, Index)),
-                DiffX = (fun(Target_N69509) -> (erlang:get({Target_N69509, '$class'})):getDx(Target_N69509, Index, erlang:get({local, ?MODULE, 'N69199', item}), erlang:get({This, dx}), erlang:get({This, dy})) end)(erlang:get({This, preItemIndexDx})),
+                erlang:put({local, ?MODULE, 'N69201', item}, (erlang:get({This, '$class'})):get(This, Index)),
+                DiffX = (fun(Target_N69511) -> (erlang:get({Target_N69511, '$class'})):getDx(Target_N69511, Index, erlang:get({local, ?MODULE, 'N69201', item}), erlang:get({This, dx}), erlang:get({This, dy})) end)(erlang:get({This, preItemIndexDx})),
                 case (Index =:= (erlang:get({This, '$class'})):getSelectedIndex(This)) of
                     true ->
-                    erlang:put({local, ?MODULE, 'N69199', delta}, (erlang:get({This, '$class'})):paintItem(This, Graphics, Index, erlang:get({local, ?MODULE, 'N69199', item}), (erlang:get({local, ?MODULE, 'N69199', deltaX}) + DiffX), erlang:get({local, ?MODULE, 'N69199', deltaY}))),
-                    (fun(Target_N69862) -> (erlang:get({Target_N69862, '$class'})):paint(Target_N69862, Graphics, Index, (erlang:get({local, ?MODULE, 'N69199', deltaX}) + DiffX), erlang:get({local, ?MODULE, 'N69199', deltaY})) end)(erlang:get({This, paintable}));
+                    erlang:put({local, ?MODULE, 'N69201', delta}, (erlang:get({This, '$class'})):paintItem(This, Graphics, Index, erlang:get({local, ?MODULE, 'N69201', item}), (erlang:get({local, ?MODULE, 'N69201', deltaX}) + DiffX), erlang:get({local, ?MODULE, 'N69201', deltaY}))),
+                    (fun(Target_N69864) -> (erlang:get({Target_N69864, '$class'})):paint(Target_N69864, Graphics, Index, (erlang:get({local, ?MODULE, 'N69201', deltaX}) + DiffX), erlang:get({local, ?MODULE, 'N69201', deltaY})) end)(erlang:get({This, paintable}));
                     false ->
-                    erlang:put({local, ?MODULE, 'N69199', delta}, (erlang:get({This, '$class'})):paintUnselectedItem(This, Graphics, Index, erlang:get({local, ?MODULE, 'N69199', item}), (erlang:get({local, ?MODULE, 'N69199', deltaX}) + DiffX), erlang:get({local, ?MODULE, 'N69199', deltaY}))),
-                    (fun(Target_N69700) -> (erlang:get({Target_N69700, '$class'})):paint(Target_N69700, Graphics, Index, (erlang:get({local, ?MODULE, 'N69199', deltaX}) + DiffX), erlang:get({local, ?MODULE, 'N69199', deltaY})) end)(erlang:get({This, paintable}))
+                    erlang:put({local, ?MODULE, 'N69201', delta}, (erlang:get({This, '$class'})):paintUnselectedItem(This, Graphics, Index, erlang:get({local, ?MODULE, 'N69201', item}), (erlang:get({local, ?MODULE, 'N69201', deltaX}) + DiffX), erlang:get({local, ?MODULE, 'N69201', deltaY}))),
+                    (fun(Target_N69702) -> (erlang:get({Target_N69702, '$class'})):paint(Target_N69702, Graphics, Index, (erlang:get({local, ?MODULE, 'N69201', deltaX}) + DiffX), erlang:get({local, ?MODULE, 'N69201', deltaY})) end)(erlang:get({This, paintable}))
                 end,
                 case (erlang:get({This, formType}) =:= erlang:get({FormTypeFactory, 'TEMP_HORIZONTAL_FORM'})) of
                     true ->
@@ -194,11 +194,11 @@ paint(This, Graphics) ->
                     false ->
                     case (erlang:get({This, formType}) =:= erlang:get({FormTypeFactory, 'HORIZONTAL_FORM'})) of
                     true ->
-                    erlang:put({local, ?MODULE, 'N69199', deltaX}, erlang:get({local, ?MODULE, 'N69199', delta}));
+                    erlang:put({local, ?MODULE, 'N69201', deltaX}, erlang:get({local, ?MODULE, 'N69201', delta}));
                     false ->
                     case (erlang:get({This, formType}) =:= erlang:get({FormTypeFactory, 'VERTICAL_CENTER_FORM'})) of
                     true ->
-                    erlang:put({local, ?MODULE, 'N69199', deltaY}, erlang:get({local, ?MODULE, 'N69199', delta}));
+                    erlang:put({local, ?MODULE, 'N69201', deltaY}, erlang:get({local, ?MODULE, 'N69201', delta}));
                     false ->
                     erlang:error({'Exception', erlang:get({FormTypeFactory, 'UNK'})})
                 end
@@ -206,6 +206,6 @@ paint(This, Graphics) ->
                 end
             end, lists:seq(0, Size - 1))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N70231) -> (erlang:get({Target_N70231, '$class'})):put(Target_N70231, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, canvasStrings}), 'PAINT'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N70233) -> (erlang:get({Target_N70233, '$class'})):put(Target_N70233, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, canvasStrings}), 'PAINT'}), E) end)(erlang:get({This, logUtil}))
         end.
 

@@ -12,8 +12,8 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.score
-% import javax.microedition.lcdui.Canvas
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpCanvas
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.input.event.GameKeyEventHandler
 % import org.allbinary.game.input.event.GameKeyEventUtil
@@ -61,10 +61,10 @@ updateMeasurement(This, Graphics) ->
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
 open(This) ->
-        (fun(Target_N66436) -> (erlang:get({Target_N66436, '$class'})):addListener(Target_N66436, This) end)('GameKeyEventHandler':getInstance()).
+        (fun(Target_N66439) -> (erlang:get({Target_N66439, '$class'})):addListener(Target_N66439, This) end)('GameKeyEventHandler':getInstance()).
 
 close(This) ->
-        (fun(Target_N66510) -> (erlang:get({Target_N66510, '$class'})):removeListener(Target_N66510, This) end)('GameKeyEventHandler':getInstance()).
+        (fun(Target_N66513) -> (erlang:get({Target_N66513, '$class'})):removeListener(Target_N66513, This) end)('GameKeyEventHandler':getInstance()).
 
 update(This) ->
         List = (erlang:get({This, '$class'})):getGameKeyEventList(This),
@@ -72,23 +72,23 @@ update(This) ->
         lists:foreach(fun(Index) ->
             AnyType = array:get(Index, erlang:get({List, objectArray})),
             Key = 'GameKeyEventUtil':getKey(AnyType),
-            case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
+            case (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT'))) of
                 true ->
-                (fun(Target_N66914) -> (erlang:get({Target_N66914, '$class'})):nextGameLevel(Target_N66914) end)((fun(Target_N66921) -> (erlang:get({Target_N66921, '$class'})):getGameInfo(Target_N66921) end)((erlang:get({This, '$class'})):getHighScoresCanvas(This)));
+                (fun(Target_N66919) -> (erlang:get({Target_N66919, '$class'})):nextGameLevel(Target_N66919) end)((fun(Target_N66926) -> (erlang:get({Target_N66926, '$class'})):getGameInfo(Target_N66926) end)((erlang:get({This, '$class'})):getHighScoresCanvas(This)));
                 false ->
-                case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))) of
+                case (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT'))) of
                 true ->
-                (fun(Target_N66871) -> (erlang:get({Target_N66871, '$class'})):previousGameLevel(Target_N66871) end)((fun(Target_N66878) -> (erlang:get({Target_N66878, '$class'})):getGameInfo(Target_N66878) end)((erlang:get({This, '$class'})):getHighScoresCanvas(This)));
+                (fun(Target_N66876) -> (erlang:get({Target_N66876, '$class'})):previousGameLevel(Target_N66876) end)((fun(Target_N66883) -> (erlang:get({Target_N66883, '$class'})):getGameInfo(Target_N66883) end)((erlang:get({This, '$class'})):getHighScoresCanvas(This)));
                 false -> ok
             end
             end,
-            (fun(Target_N66952) -> (erlang:get({Target_N66952, '$class'})):executeUpdate(Target_N66952) end)((erlang:get({This, '$class'})):getHighScoresCanvas(This))
+            (fun(Target_N66957) -> (erlang:get({Target_N66957, '$class'})):executeUpdate(Target_N66957) end)((erlang:get({This, '$class'})):getHighScoresCanvas(This))
         end, lists:seq(0, Size - 1)),
         (erlang:get({List, '$class'})):clear(List).
 
 paint(This, Graphics) ->
-        (fun(Target_N67101) -> (erlang:get({Target_N67101, '$class'})):process(Target_N67101, Graphics) end)(erlang:get({This, myFontProcessor})),
-        Width = (fun(Target_N67150) -> (erlang:get({Target_N67150, '$class'})):getLastWidth(Target_N67150) end)(erlang:get({This, displayInfoSingleton})),
-        TopScoresWidth = (((fun(Target_N67210) -> (erlang:get({Target_N67210, '$class'})):stringWidth(Target_N67210, erlang:get({This, 'INSTRUCTIONS'})) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1)),
+        (fun(Target_N67106) -> (erlang:get({Target_N67106, '$class'})):process(Target_N67106, Graphics) end)(erlang:get({This, myFontProcessor})),
+        Width = (fun(Target_N67155) -> (erlang:get({Target_N67155, '$class'})):getLastWidth(Target_N67155) end)(erlang:get({This, displayInfoSingleton})),
+        TopScoresWidth = (((fun(Target_N67215) -> (erlang:get({Target_N67215, '$class'})):stringWidth(Target_N67215, erlang:get({This, 'INSTRUCTIONS'})) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1)),
         (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'INSTRUCTIONS'}), (((Width bsr 1)) - TopScoresWidth), (erlang:get({This, fontHeight}) * 2), erlang:get({This, anchor})).
 

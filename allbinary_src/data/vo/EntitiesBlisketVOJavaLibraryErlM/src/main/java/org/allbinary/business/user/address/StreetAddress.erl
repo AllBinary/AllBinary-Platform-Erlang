@@ -65,6 +65,9 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'StreetAddress')), '$ctor_N67241'}, {(allbinary_java:instance_of(Node, 'HttpServletRequest')), '$ctor_N67593'}, {(allbinary_java:instance_of(Node, 'HashMap')), '$ctor_N68380'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66381} -> apply(?MODULE, AllBinaryCtor_N66381, [This, Node]);
+        false ->
     init_fields(This),
         NameNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('StreetAddressData', 'NAME')), (erlang:get({Node, '$class'})):getChildNodes(Node)),
         erlang:put({This, name}, 'DomNodeHelper':getTextNodeValue(NameNode)),
@@ -79,12 +82,54 @@ new(Node) ->
         CountryNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('StreetAddressData', 'COUNTRY')), (erlang:get({Node, '$class'})):getChildNodes(Node)),
         erlang:put({This, country}, 'DomNodeHelper':getTextNodeValue(CountryNode)),
         (erlang:get({This, '$class'})):log(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 
-% unreachable Java constructor overload with the same guards as an earlier clause
+% no separate public constructor clause for guards already emitted
 
-% unreachable Java constructor overload with the same guards as an earlier clause
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N67241'(This, StreetAddress) ->
+    init_fields(This),
+        erlang:put({This, id}, (erlang:get({StreetAddress, '$class'})):getId(StreetAddress)),
+        erlang:put({This, name}, (erlang:get({StreetAddress, '$class'})):getName(StreetAddress)),
+        erlang:put({This, street}, (erlang:get({StreetAddress, '$class'})):getStreet(StreetAddress)),
+        erlang:put({This, city}, (erlang:get({StreetAddress, '$class'})):getCity(StreetAddress)),
+        erlang:put({This, state}, (erlang:get({StreetAddress, '$class'})):getState(StreetAddress)),
+        erlang:put({This, code}, (erlang:get({StreetAddress, '$class'})):getCode(StreetAddress)),
+        erlang:put({This, country}, (erlang:get({StreetAddress, '$class'})):getCountry(StreetAddress)),
+        erlang:put({This, isDefault}, (erlang:get({StreetAddress, '$class'})):isDefault(StreetAddress)),
+        (erlang:get({This, '$class'})):log(This).
+
+'$ctor_N67593'(This, Request) ->
+    init_fields(This),
+        (erlang:get({This, '$class'})):setId(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('StreetAddressData', 'ID')))),
+        (erlang:get({This, '$class'})):setName(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('StreetAddressData', 'NAME')))),
+        (erlang:get({This, '$class'})):setStreet(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('StreetAddressData', 'STREET')))),
+        (erlang:get({This, '$class'})):setCity(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('StreetAddressData', 'CITY')))),
+        (erlang:get({This, '$class'})):setState(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('StreetAddressData', 'STATE')))),
+        (erlang:get({This, '$class'})):setCode(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('StreetAddressData', 'CODE')))),
+        (erlang:get({This, '$class'})):setCountry(This, (erlang:get({Request, '$class'})):getParameter(Request, erlang:get(allbinary_java:static_key('StreetAddressData', 'COUNTRY')))),
+        (erlang:get({This, '$class'})):log(This).
+
+'$ctor_N68380'(This, Address) ->
+    init_fields(This),
+        erlang:put({This, id}, (erlang:get({Address, '$class'})):get(Address, erlang:get(allbinary_java:static_key('StreetAddressData', 'ID')))),
+        erlang:put({This, name}, (erlang:get({Address, '$class'})):get(Address, erlang:get(allbinary_java:static_key('StreetAddressData', 'NAME')))),
+        erlang:put({This, street}, (erlang:get({Address, '$class'})):get(Address, erlang:get(allbinary_java:static_key('StreetAddressData', 'STREET')))),
+        erlang:put({This, city}, (erlang:get({Address, '$class'})):get(Address, erlang:get(allbinary_java:static_key('StreetAddressData', 'CITY')))),
+        erlang:put({This, state}, (erlang:get({Address, '$class'})):get(Address, erlang:get(allbinary_java:static_key('StreetAddressData', 'STATE')))),
+        erlang:put({This, code}, (erlang:get({Address, '$class'})):get(Address, erlang:get(allbinary_java:static_key('StreetAddressData', 'CODE')))),
+        erlang:put({This, country}, (erlang:get({Address, '$class'})):get(Address, erlang:get(allbinary_java:static_key('StreetAddressData', 'COUNTRY')))),
+        Def = (erlang:get({Address, '$class'})):get(Address, erlang:get(allbinary_java:static_key('StreetAddressData', 'DEFAULT'))),
+        case ((Def =/= undefined) andalso ((erlang:get({Def, '$class'})):compareTo(Def, erlang:get(allbinary_java:static_key('StreetAddressData', 'DEFAULT'))) =:= 0)) of
+            true ->
+            erlang:put({This, isDefault}, true);
+            false ->
+            erlang:put({This, isDefault}, false)
+        end,
+        (erlang:get({This, '$class'})):log(This).
 
 
 

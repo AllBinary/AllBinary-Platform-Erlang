@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.image.ImageCache
 % import org.allbinary.logic.communication.log.PreLogUtil
@@ -64,22 +64,22 @@ createImage(This, ImageCache, OriginalImage, ScaleX, ScaleY, Cached) when is_num
 % throws Exception
 createImageInternal(This, OriginalImage, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
         try
-        Image = (fun(Target_N66740) -> (erlang:get({Target_N66740, '$class'})):getInstance(Target_N66740, trunc((((erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage) * ScaleX))), trunc((((erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage) * ScaleY)))) end)('ImageCreationUtil':getInstance()),
+        Image = (fun(Target_N66747) -> (erlang:get({Target_N66747, '$class'})):getInstance(Target_N66747, trunc((((erlang:get({OriginalImage, '$class'})):getWidth(OriginalImage) * ScaleX))), trunc((((erlang:get({OriginalImage, '$class'})):getHeight(OriginalImage) * ScaleY)))) end)('ImageCreationUtil':getInstance()),
         case (erlang:get({Image, '$class'})):isMutable(Image) of
             true ->
-            erlang:put({local, ?MODULE, 'N66714', originalPlayNImage}, undefined),
+            erlang:put({local, ?MODULE, 'N66721', originalPlayNImage}, undefined),
             case (erlang:get({OriginalImage, '$class'})):isMutable(OriginalImage) of
                 true ->
-                erlang:put({local, ?MODULE, 'N66714', originalHTMLImage}, OriginalImage),
-                erlang:put({local, ?MODULE, 'N66714', originalPlayNImage}, (fun(Target_N67195) -> (erlang:get({Target_N67195, '$class'})):getImage(Target_N67195) end)(erlang:get({local, ?MODULE, 'N66714', originalHTMLImage})));
+                erlang:put({local, ?MODULE, 'N66721', originalHTMLImage}, OriginalImage),
+                erlang:put({local, ?MODULE, 'N66721', originalPlayNImage}, (fun(Target_N67203) -> (erlang:get({Target_N67203, '$class'})):getImage(Target_N67203) end)(erlang:get({local, ?MODULE, 'N66721', originalHTMLImage})));
                 false ->
-                erlang:put({local, ?MODULE, 'N66714', originalHTMLImage}, OriginalImage),
-                erlang:put({local, ?MODULE, 'N66714', originalPlayNImage}, (fun(Target_N67069) -> (erlang:get({Target_N67069, '$class'})):getImage(Target_N67069) end)(erlang:get({local, ?MODULE, 'N66714', originalHTMLImage})))
+                erlang:put({local, ?MODULE, 'N66721', originalHTMLImage}, OriginalImage),
+                erlang:put({local, ?MODULE, 'N66721', originalPlayNImage}, (fun(Target_N67077) -> (erlang:get({Target_N67077, '$class'})):getImage(Target_N67077) end)(erlang:get({local, ?MODULE, 'N66721', originalHTMLImage})))
             end,
             HtmlImage = Image,
             CanvasImage = (erlang:get({HtmlImage, '$class'})):getImage(HtmlImage),
             CanvasSurface = (erlang:get({HtmlImage, '$class'})):getCanvasSurface(HtmlImage, CanvasImage),
-            (erlang:get({CanvasSurface, '$class'})):drawImage(CanvasSurface, erlang:get({local, ?MODULE, 'N66714', originalPlayNImage}), 0, 0, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image), 0, 0, (fun(Target_N67494) -> (erlang:get({Target_N67494, '$class'})):width(Target_N67494) end)(erlang:get({local, ?MODULE, 'N66714', originalPlayNImage})), (fun(Target_N67510) -> (erlang:get({Target_N67510, '$class'})):height(Target_N67510) end)(erlang:get({local, ?MODULE, 'N66714', originalPlayNImage}))),
+            (erlang:get({CanvasSurface, '$class'})):drawImage(CanvasSurface, erlang:get({local, ?MODULE, 'N66721', originalPlayNImage}), 0, 0, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image), 0, 0, (fun(Target_N67502) -> (erlang:get({Target_N67502, '$class'})):width(Target_N67502) end)(erlang:get({local, ?MODULE, 'N66721', originalPlayNImage})), (fun(Target_N67518) -> (erlang:get({Target_N67518, '$class'})):height(Target_N67518) end)(erlang:get({local, ?MODULE, 'N66721', originalPlayNImage}))),
             throw({'$return', Image});
             false ->
             erlang:error({'Exception', "Not Mutable"})

@@ -19,7 +19,7 @@
 % import org.allbinary.graphics.form.item.ABCustomItem
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.direction.DirectionFactory
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
 % import org.allbinary.graphics.GPoint

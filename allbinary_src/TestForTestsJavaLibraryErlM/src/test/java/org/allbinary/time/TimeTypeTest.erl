@@ -4,6 +4,7 @@
 % import org.junit.jupiter.api.Assertions
 % import org.junit.jupiter.api.DisplayName
 % import org.junit.jupiter.api.Test
+% import org.allbinary.time.TimeTypeTest.TestableTimeTypeUtil
 
 -module('TimeTypeTest').
 -allbinary_package('org.allbinary.time').
@@ -82,5 +83,4 @@ getInstance_returns_same_singleton(This) ->
         A = 'TimeTypeUtil':getInstance(),
         B = 'TimeTypeUtil':getInstance(),
         'Assertions':assertSame(A, B).
-% Java nested class TestableTimeTypeUtil: move it to its own module 'TestableTimeTypeUtil'
 

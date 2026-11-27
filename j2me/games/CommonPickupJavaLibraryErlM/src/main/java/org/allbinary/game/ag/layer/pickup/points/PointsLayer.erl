@@ -15,7 +15,7 @@
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.score.ScoreableInterface
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.layer.AllBinaryLayer
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.view.ViewPosition
@@ -41,7 +41,7 @@ new(Points) when is_integer(Points) ->
     This.
 
 '$init'(This, Points) when is_integer(Points) ->
-        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
+        'AllBinaryLayer':'$init'(This, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'GameRectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
         init_fields(This),
         erlang:put({This, points}, Points).
 

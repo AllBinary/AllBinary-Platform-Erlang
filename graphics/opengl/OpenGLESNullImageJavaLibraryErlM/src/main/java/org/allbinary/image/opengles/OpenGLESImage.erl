@@ -14,7 +14,7 @@
 % package org.allbinary.image.opengles
 % import javax.microedition.khronos.opengles.GL
 % import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.platform.graphics.PlatformBitmapBase
 % import org.allbinary.platform.graphics.PlatformBitmapBaseFactory
@@ -27,11 +27,11 @@
 -allbinary_package('org.allbinary.image.opengles').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 % implements OpenGLSurfaceChangedInterface
--allbinary_super(['Image']).
+-allbinary_super(['MidpImage']).
 -allbinary_implements(['OpenGLSurfaceChangedInterface']).
 
 '$handle_undefined_function'(Function, Arguments) ->
-    apply('Image', Function, Arguments).
+    apply('MidpImage', Function, Arguments).
 
 static_init() ->
     erlang:put({?MODULE, 'NULL_OPENGL_IMAGE'}, 'OpenGLESImage':new(erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), erlang:get(allbinary_java:static_key('PlatformBitmapBaseFactory', 'NULL_PLATFORM_BITMAP_BASE_FACTORY')), erlang:get(allbinary_java:static_key('PlatformTextureBaseFactory', 'NULL_PLATFORM_TEXTURE_BASE_FACTORY')))),
@@ -57,7 +57,7 @@ new(Image, BitmapFactory, TextureFactory) ->
     This.
 
 '$init'(This, Image, BitmapFactory, TextureFactory) ->
-    'Image':'$init'(This),
+    'MidpImage':'$init'(This),
     init_fields(This),
         erlang:put({This, openGLBitmap}, (erlang:get({BitmapFactory, '$class'})):createBitmap(BitmapFactory, Image)),
         erlang:put({This, textureFactory}, TextureFactory).
@@ -72,12 +72,12 @@ initTexture(This, Gl) ->
 drawRegion(This, Gl, ViewHeight, X_src, Y_src, Width, Height, X, Y, Z) when is_integer(ViewHeight), is_number(X_src), is_number(Y_src), is_number(Width), is_number(Height), is_integer(X), is_integer(Y), is_integer(Z) ->
         ok;
 drawRegion(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8, Argument9) ->
-    'Image':drawRegion(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8, Argument9).
+    'MidpImage':drawRegion(This, Argument1, Argument2, Argument3, Argument4, Argument5, Argument6, Argument7, Argument8, Argument9).
 
 draw(This, Gl, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         ok;
 draw(This, Argument1, Argument2, Argument3, Argument4) ->
-    'Image':draw(This, Argument1, Argument2, Argument3, Argument4).
+    'MidpImage':draw(This, Argument1, Argument2, Argument3, Argument4).
 
 getType(This) ->
         erlang:get(allbinary_java:static_key('OpenGLESImage', 'TYPE')).

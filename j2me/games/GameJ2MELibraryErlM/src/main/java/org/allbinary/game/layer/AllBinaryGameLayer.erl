@@ -14,7 +14,7 @@
 % package org.allbinary.game.layer
 % import javax.microedition.khronos.opengles.GL
 % import javax.microedition.lcdui.Graphics
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.color.BasicColorFactory
 % import org.allbinary.graphics.color.BasicColorSetUtil
@@ -109,13 +109,13 @@ onChangeEvent(This, LayerManagerEvent) ->
         end.
 
 paintFirst(This, Graphics) ->
-        (fun(Target_N67399) -> (erlang:get({Target_N67399, '$class'})):paint(Target_N67399, Graphics) end)(erlang:get({This, paintable})).
+        (fun(Target_N67401) -> (erlang:get({Target_N67401, '$class'})):paint(Target_N67401, Graphics) end)(erlang:get({This, paintable})).
 
 paintDebug(This, Graphics) ->
         ViewPosition = (erlang:get({This, '$class'})):getViewPosition(This),
         ViewX = (erlang:get({ViewPosition, '$class'})):getX(ViewPosition),
         ViewY = (erlang:get({ViewPosition, '$class'})):getY(ViewPosition),
-        (fun(Target_N67626) -> (erlang:get({Target_N67626, '$class'})):setBasicColorP(Target_N67626, Graphics, erlang:get({This, 'RED'})) end)(erlang:get({This, basicSetColorUtil})),
+        (fun(Target_N67628) -> (erlang:get({Target_N67628, '$class'})):setBasicColorP(Target_N67628, Graphics, erlang:get({This, 'RED'})) end)(erlang:get({This, basicSetColorUtil})),
         (erlang:get({Graphics, '$class'})):drawRect(Graphics, ViewX, ViewY, (erlang:get({This, '$class'})):getWidth(This), (erlang:get({This, '$class'})):getHeight(This)).
 
 setWidth(This, Width) when is_integer(Width) ->

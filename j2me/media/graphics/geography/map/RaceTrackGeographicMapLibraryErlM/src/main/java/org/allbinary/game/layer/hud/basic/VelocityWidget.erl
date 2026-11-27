@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.hud.basic
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.graphics.opengles.OpenGLFeatureUtil
 % import org.allbinary.game.graphics.hud.BasicHud
@@ -62,9 +62,9 @@ new(PowerOfTenVelocity, Location, Direction, BasicColor) when is_integer(PowerOf
 
 updateMeasurement(This, Graphics) ->
         Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
-        erlang:put({This, updateMaxWidth}, ((erlang:get({Font, '$class'})):getSize(Font) * (((5 + (fun(Target_N66639) -> (erlang:get({Target_N66639, '$class'})):getTotalDigits(Target_N66639, erlang:get({This, powerOfTenVelocity})) end)('MathUtil':getInstance())) + 1)))),
+        erlang:put({This, updateMaxWidth}, ((erlang:get({Font, '$class'})):getSize(Font) * (((5 + (fun(Target_N66641) -> (erlang:get({Target_N66641, '$class'})):getTotalDigits(Target_N66641, erlang:get({This, powerOfTenVelocity})) end)('MathUtil':getInstance())) + 1)))),
         'BasicHud':updateMeasurement(This, Graphics),
-        erlang:put({This, offset}, ('MyFontProcessor':defaultStringWidth(Font, (fun(Target_N66760) -> (erlang:get({Target_N66760, '$class'})):getMaxDigits(Target_N66760) end)(erlang:get({This, primitiveLongUtil}))) + 'MyFontProcessor':defaultStringWidth(Font, 2))),
+        erlang:put({This, offset}, ('MyFontProcessor':defaultStringWidth(Font, (fun(Target_N66762) -> (erlang:get({Target_N66762, '$class'})):getMaxDigits(Target_N66762) end)(erlang:get({This, primitiveLongUtil}))) + 'MyFontProcessor':defaultStringWidth(Font, 2))),
         erlang:put({This, offset2}, ((erlang:get({This, offset}) - 'MyFontProcessor':defaultStringWidth(Font, erlang:get({This, totalDigits}))) - 'MyFontProcessor':defaultStringWidth(Font, 2))).
 
 get(This) ->
@@ -85,12 +85,12 @@ set(This, Value) when is_integer(Value) ->
         end,
         case (LastVelocity =/= erlang:get({This, velocity})) of
             true ->
-            erlang:put({This, string}, (fun(Target_N67286) -> (erlang:get({Target_N67286, '$class'})):getCharArray(Target_N67286, (erlang:get({This, velocity}) * 18)) end)(erlang:get({This, primitiveLongUtil}))),
-            case (fun(Target_N67337) -> (erlang:get({Target_N67337, '$class'})):isAnyThreed(Target_N67337) end)('OpenGLFeatureUtil':getInstance()) of
+            erlang:put({This, string}, (fun(Target_N67288) -> (erlang:get({Target_N67288, '$class'})):getCharArray(Target_N67288, (erlang:get({This, velocity}) * 18)) end)(erlang:get({This, primitiveLongUtil}))),
+            case (fun(Target_N67339) -> (erlang:get({Target_N67339, '$class'})):isAnyThreed(Target_N67339) end)('OpenGLFeatureUtil':getInstance()) of
                 true ->
-                erlang:put({This, totalDigits}, ((fun(Target_N67434) -> (erlang:get({Target_N67434, '$class'})):getCurrentTotalDigits(Target_N67434) end)(erlang:get({This, primitiveLongUtil})) + 1));
+                erlang:put({This, totalDigits}, ((fun(Target_N67436) -> (erlang:get({Target_N67436, '$class'})):getCurrentTotalDigits(Target_N67436) end)(erlang:get({This, primitiveLongUtil})) + 1));
                 false ->
-                erlang:put({This, totalDigits}, (fun(Target_N67384) -> (erlang:get({Target_N67384, '$class'})):getCurrentTotalDigits(Target_N67384) end)(erlang:get({This, primitiveLongUtil})))
+                erlang:put({This, totalDigits}, (fun(Target_N67386) -> (erlang:get({Target_N67386, '$class'})):getCurrentTotalDigits(Target_N67386) end)(erlang:get({This, primitiveLongUtil})))
             end,
             erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor}));
             false -> ok

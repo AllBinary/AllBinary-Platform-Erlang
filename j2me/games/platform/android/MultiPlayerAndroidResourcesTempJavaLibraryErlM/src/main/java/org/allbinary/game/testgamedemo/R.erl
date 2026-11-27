@@ -23,10 +23,4 @@ new() ->
 '$init'(This) ->
     init_fields(This).
 
-% Java nested class attr: move it to its own module 'attr'
-% Java nested class drawable: move it to its own module 'drawable'
-% Java nested class id: move it to its own module 'id'
-% Java nested class layout: move it to its own module 'layout'
-% Java nested class raw: move it to its own module 'raw'
-% Java nested class Jstring: move it to its own module 'Jstring'
 

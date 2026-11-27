@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.DisposalUtil
 % import org.allbinary.animation.AnimationBehavior
@@ -50,11 +50,11 @@ new(OriginalImageArray, AngleInfo, AnimationBehavior) when (is_tuple(OriginalIma
     This.
 
 '$init'(This, OriginalImageArray, AngleInfo, AnimationBehavior) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined) ->
-        'RotationAnimation':'$init'(This, AngleInfo, 'CircularIndexUtil':createInstance(allbinary_java:divide(360, (fun(Target_N66130) -> (erlang:get({Target_N66130, '$class'})):getAngleIncrement(Target_N66130) end)((erlang:get({AngleInfo, '$class'})):getAngleIncrementInfo(AngleInfo)))), AnimationBehavior),
+        'RotationAnimation':'$init'(This, AngleInfo, 'CircularIndexUtil':createInstance(allbinary_java:divide(360, (fun(Target_N66134) -> (erlang:get({Target_N66134, '$class'})):getAngleIncrement(Target_N66134) end)((erlang:get({AngleInfo, '$class'})):getAngleIncrementInfo(AngleInfo)))), AnimationBehavior),
         init_fields(This),
         erlang:put({This, originalImageArray}, OriginalImageArray),
-        (erlang:get({This, '$class'})):setImageArray(This, (fun(Target_N66214) -> (erlang:get({Target_N66214, '$class'})):getImageArray(Target_N66214, OriginalImageArray) end)(erlang:get({This, imageModifierUtil}))),
-        erlang:put({This, currentImage}, array:get((fun(Target_N66268) -> (erlang:get({Target_N66268, '$class'})):getIndex(Target_N66268) end)(erlang:get({This, circularIndexUtil})), erlang:get({This, imageArray}))).
+        (erlang:get({This, '$class'})):setImageArray(This, (fun(Target_N66218) -> (erlang:get({Target_N66218, '$class'})):getImageArray(Target_N66218, OriginalImageArray) end)(erlang:get({This, imageModifierUtil}))),
+        erlang:put({This, currentImage}, array:get((fun(Target_N66272) -> (erlang:get({Target_N66272, '$class'})):getIndex(Target_N66272) end)(erlang:get({This, circularIndexUtil})), erlang:get({This, imageArray}))).
 
 % throws Exception
 getAnimationSize(This) ->
@@ -64,9 +64,9 @@ setAlpha(This, Alpha) when is_integer(Alpha) ->
         case (erlang:get({This, alphaP}) =/= Alpha) of
             true ->
             'RotationAnimation':setAlpha(This, Alpha),
-            (fun(Target_N66542) -> (erlang:get({Target_N66542, '$class'})):reset(Target_N66542) end)(erlang:get({This, imageModifierUtil})),
-            Index = (fun(Target_N66580) -> (erlang:get({Target_N66580, '$class'})):getIndex(Target_N66580) end)(erlang:get({This, circularIndexUtil})),
-            (fun(Target_N66614) -> (erlang:get({Target_N66614, '$class'})):setAlpha(Target_N66614, array:get(Index, erlang:get({This, originalImageArray})), array:get(Index, erlang:get({This, imageArray})), Index, erlang:get({This, alphaP})) end)(erlang:get({This, imageModifierUtil}));
+            (fun(Target_N66547) -> (erlang:get({Target_N66547, '$class'})):reset(Target_N66547) end)(erlang:get({This, imageModifierUtil})),
+            Index = (fun(Target_N66585) -> (erlang:get({Target_N66585, '$class'})):getIndex(Target_N66585) end)(erlang:get({This, circularIndexUtil})),
+            (fun(Target_N66619) -> (erlang:get({Target_N66619, '$class'})):setAlpha(Target_N66619, array:get(Index, erlang:get({This, originalImageArray})), array:get(Index, erlang:get({This, imageArray})), Index, erlang:get({This, alphaP})) end)(erlang:get({This, imageModifierUtil}));
             false -> ok
         end;
 setAlpha(This, Argument1) ->
@@ -74,20 +74,20 @@ setAlpha(This, Argument1) ->
 
 nextRotation(This) ->
         'RotationAnimation':nextRotation(This),
-        Index = (fun(Target_N66797) -> (erlang:get({Target_N66797, '$class'})):getIndex(Target_N66797) end)(erlang:get({This, circularIndexUtil})),
-        (fun(Target_N66831) -> (erlang:get({Target_N66831, '$class'})):setAlpha(Target_N66831, array:get(Index, erlang:get({This, originalImageArray})), array:get(Index, erlang:get({This, imageArray})), Index, erlang:get({This, alphaP})) end)(erlang:get({This, imageModifierUtil})),
+        Index = (fun(Target_N66802) -> (erlang:get({Target_N66802, '$class'})):getIndex(Target_N66802) end)(erlang:get({This, circularIndexUtil})),
+        (fun(Target_N66836) -> (erlang:get({Target_N66836, '$class'})):setAlpha(Target_N66836, array:get(Index, erlang:get({This, originalImageArray})), array:get(Index, erlang:get({This, imageArray})), Index, erlang:get({This, alphaP})) end)(erlang:get({This, imageModifierUtil})),
         erlang:put({This, currentImage}, array:get(Index, erlang:get({This, imageArray}))).
 
 previousRotation(This) ->
         'RotationAnimation':previousRotation(This),
-        Index = (fun(Target_N67031) -> (erlang:get({Target_N67031, '$class'})):getIndex(Target_N67031) end)(erlang:get({This, circularIndexUtil})),
-        (fun(Target_N67065) -> (erlang:get({Target_N67065, '$class'})):setAlpha(Target_N67065, array:get(Index, erlang:get({This, originalImageArray})), array:get(Index, erlang:get({This, imageArray})), Index, erlang:get({This, alphaP})) end)(erlang:get({This, imageModifierUtil})),
+        Index = (fun(Target_N67036) -> (erlang:get({Target_N67036, '$class'})):getIndex(Target_N67036) end)(erlang:get({This, circularIndexUtil})),
+        (fun(Target_N67070) -> (erlang:get({Target_N67070, '$class'})):setAlpha(Target_N67070, array:get(Index, erlang:get({This, originalImageArray})), array:get(Index, erlang:get({This, imageArray})), Index, erlang:get({This, alphaP})) end)(erlang:get({This, imageModifierUtil})),
         erlang:put({This, currentImage}, array:get(Index, erlang:get({This, imageArray}))).
 
 setFrame(This, Index2) when is_integer(Index2) ->
         'RotationAnimation':setFrame(This, Index2),
-        Index = (fun(Target_N67276) -> (erlang:get({Target_N67276, '$class'})):getIndex(Target_N67276) end)(erlang:get({This, circularIndexUtil})),
-        (fun(Target_N67310) -> (erlang:get({Target_N67310, '$class'})):setAlpha(Target_N67310, array:get(Index, erlang:get({This, originalImageArray})), array:get(Index, erlang:get({This, imageArray})), Index, erlang:get({This, alphaP})) end)(erlang:get({This, imageModifierUtil})),
+        Index = (fun(Target_N67281) -> (erlang:get({Target_N67281, '$class'})):getIndex(Target_N67281) end)(erlang:get({This, circularIndexUtil})),
+        (fun(Target_N67315) -> (erlang:get({Target_N67315, '$class'})):setAlpha(Target_N67315, array:get(Index, erlang:get({This, originalImageArray})), array:get(Index, erlang:get({This, imageArray})), Index, erlang:get({This, alphaP})) end)(erlang:get({This, imageModifierUtil})),
         erlang:put({This, currentImage}, array:get(Index, erlang:get({This, imageArray})));
 setFrame(This, Argument1) ->
     'RotationAnimation':setFrame(This, Argument1).

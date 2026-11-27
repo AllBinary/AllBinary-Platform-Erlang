@@ -14,7 +14,7 @@
 % package org.allbinary.game.layer
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.animation.RotationAnimation
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.logic.math.BasicDecimal
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
 % import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking

@@ -1,7 +1,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.opengles
 % import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.image.opengles.OpenGLStrings
 % import org.allbinary.logic.string.StringMaker
 % import org.allbinary.logic.communication.log.ForcedLogUtil

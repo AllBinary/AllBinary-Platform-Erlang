@@ -28,6 +28,8 @@
 % import javax.swing.JPanel
 % import javax.swing.JScrollPane
 % import javax.swing.JTree
+% import org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript
+% import org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel.GenericProfileActionScriptJPanel_Anon_initComponents_1
 
 -module('GenericProfileActionScriptJPanel').
 -allbinary_package('org.allbinary.input.automation.module.generic.configuration.profile.actions.script').
@@ -59,14 +61,14 @@ new() ->
 '$init'(This) ->
     'JPanel':'$init'(This),
     init_fields(This),
-        (fun(Target_N66230) -> (erlang:get({Target_N66230, '$class'})):putF(Target_N66230, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N66307) -> (erlang:get({Target_N66307, '$class'})):putF(Target_N66307, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil})),
         (erlang:get({This, '$class'})):initComponents(This).
 
 updateJTree(This) ->
         DefaultTreeModel = 'DefaultTreeModel':new((erlang:get({This, '$class'})):getGenericProfileActionScript(This)),
-        (fun(Target_N66391) -> (erlang:get({Target_N66391, '$class'})):setModel(Target_N66391, DefaultTreeModel) end)((erlang:get({This, '$class'})):getActionScriptJTree(This)),
+        (fun(Target_N66468) -> (erlang:get({Target_N66468, '$class'})):setModel(Target_N66468, DefaultTreeModel) end)((erlang:get({This, '$class'})):getActionScriptJTree(This)),
         (erlang:get({This, '$class'})):repaint(This),
-        (fun(Target_N66440) -> (erlang:get({Target_N66440, '$class'})):putF(Target_N66440, "Updated UI", This, "updateJTree") end)(erlang:get({This, logUtil})).
+        (fun(Target_N66517) -> (erlang:get({Target_N66517, '$class'})):putF(Target_N66517, "Updated UI", This, "updateJTree") end)(erlang:get({This, logUtil})).
 
 getGenericProfileActionScript(This) ->
         erlang:get({This, genericProfileActionScript}).
@@ -84,19 +86,16 @@ initComponents(This) ->
         erlang:put({This, jScrollPane1}, 'JScrollPane':new()),
         erlang:put({This, actionScriptJTree}, 'JTree':new()),
         (erlang:get({This, '$class'})):setLayout(This, 'GridLayout':new(1, 0)),
-        (fun(Target_N66840) -> (erlang:get({Target_N66840, '$class'})):setPreferredSize(Target_N66840, 'Dimension':new(500, 500)) end)(erlang:get({This, actionScriptJTree})),
-        (fun(Target_N66889) -> (erlang:get({Target_N66889, '$class'})):addMouseListener(Target_N66889, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mouseClicked
-%             ok % mouseReleased
-) end)(erlang:get({This, actionScriptJTree})),
-        (fun(Target_N67066) -> (erlang:get({Target_N67066, '$class'})):setViewportView(Target_N67066, erlang:get({This, actionScriptJTree})) end)(erlang:get({This, jScrollPane1})),
+        (fun(Target_N66917) -> (erlang:get({Target_N66917, '$class'})):setPreferredSize(Target_N66917, 'Dimension':new(500, 500)) end)(erlang:get({This, actionScriptJTree})),
+        (fun(Target_N66966) -> (erlang:get({Target_N66966, '$class'})):addMouseListener(Target_N66966, 'GenericProfileActionScriptJPanel_Anon_initComponents_1':new(This)) end)(erlang:get({This, actionScriptJTree})),
+        (fun(Target_N67007) -> (erlang:get({Target_N67007, '$class'})):setViewportView(Target_N67007, erlang:get({This, actionScriptJTree})) end)(erlang:get({This, jScrollPane1})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, jScrollPane1})).
 
 actionScriptJTreeMouseReleased(This, Evt) ->
         Button = (erlang:get({Evt, '$class'})):getButton(Evt),
         case (Button =:= erlang:get(allbinary_java:static_key('MouseEvent', 'BUTTON3'))) of
             true ->
-            TreePath = (fun(Target_N67246) -> (erlang:get({Target_N67246, '$class'})):getSelectionPath(Target_N67246) end)((erlang:get({This, '$class'})):getActionScriptJTree(This)),
+            TreePath = (fun(Target_N67187) -> (erlang:get({Target_N67187, '$class'})):getSelectionPath(Target_N67187) end)((erlang:get({This, '$class'})):getActionScriptJTree(This)),
             case (TreePath =/= undefined) of
                 true ->
                 AnyType = (erlang:get({TreePath, '$class'})):getLastPathComponent(TreePath),

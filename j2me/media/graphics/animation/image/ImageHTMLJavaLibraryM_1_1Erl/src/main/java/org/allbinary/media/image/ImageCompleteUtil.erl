@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.logic.communication.log.PreLogUtil
 % import org.allbinary.string.CommonStrings
 % import org.allbinary.time.TimeDelayHelper

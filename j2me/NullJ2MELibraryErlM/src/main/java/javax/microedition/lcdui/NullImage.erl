@@ -19,7 +19,7 @@
 
 static_init() ->
     erlang:put({?MODULE, 'NULL_IMAGE_ARRAY'}, array:new(0, {default, undefined})),
-    erlang:put({?MODULE, 'NULL_IMAGE'}, 'Image':new()),
+    erlang:put({?MODULE, 'NULL_IMAGE'}, 'MidpImage':new()),
     ok.
 
 init_fields(This) ->

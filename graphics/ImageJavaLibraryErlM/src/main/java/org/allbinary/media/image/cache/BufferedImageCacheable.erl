@@ -51,7 +51,7 @@ setBufferedImage(This, BufferedImage) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({This, '$class'}))),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " "),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66199) -> (erlang:get({Target_N66199, '$class'})):toString(Target_N66199) end)((erlang:get({This, '$class'})):getKey(This))),
         (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).

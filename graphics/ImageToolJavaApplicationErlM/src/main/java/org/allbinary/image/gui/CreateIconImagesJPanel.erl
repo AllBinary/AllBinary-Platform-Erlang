@@ -31,6 +31,8 @@
 % import javax.swing.GroupLayout
 % import javax.swing.JButton
 % import javax.swing.JPanel
+% import org.allbinary.image.gui.CreateIconImagesJPanel.CreateIconImagesJPanel_Anon_process_1
+% import org.allbinary.image.gui.CreateIconImagesJPanel.CreateIconImagesJPanel_Anon_initComponents_1
 
 -module('CreateIconImagesJPanel').
 -allbinary_package('org.allbinary.image.gui').
@@ -62,12 +64,12 @@ new(ImageProcessorInput) ->
         init_fields(This),
         (erlang:get({This, '$class'})):initComponents(This),
         erlang:put({This, imageProcessorInput}, ImageProcessorInput),
-        erlang:put({local, ?MODULE, 'N66244', numberStringArray}, array:new(101, {default, undefined})),
-        erlang:put({local, ?MODULE, 'N66244', numberStringArray}, array:set(0, allbinary_java:to_string((-1)), erlang:get({local, ?MODULE, 'N66244', numberStringArray}))),
+        erlang:put({local, ?MODULE, 'N66288', numberStringArray}, array:new(101, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N66288', numberStringArray}, array:set(0, allbinary_java:to_string((-1)), erlang:get({local, ?MODULE, 'N66288', numberStringArray}))),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N66244', numberStringArray}, array:set(Index, allbinary_java:to_string(Index), erlang:get({local, ?MODULE, 'N66244', numberStringArray})))
+            erlang:put({local, ?MODULE, 'N66288', numberStringArray}, array:set(Index, allbinary_java:to_string(Index), erlang:get({local, ?MODULE, 'N66288', numberStringArray})))
         end, lists:seq(1, 100 - 1)),
-        Araster = (fun(Target_N66548) -> (erlang:get({Target_N66548, '$class'})):getAlphaRaster(Target_N66548) end)(array:get(0, (fun(Target_N66562) -> (erlang:get({Target_N66562, '$class'})):getBufferedImageArray(Target_N66562) end)(erlang:get({This, imageProcessorInput})))),
+        Araster = (fun(Target_N66592) -> (erlang:get({Target_N66592, '$class'})):getAlphaRaster(Target_N66592) end)(array:get(0, (fun(Target_N66606) -> (erlang:get({Target_N66606, '$class'})):getBufferedImageArray(Target_N66606) end)(erlang:get({This, imageProcessorInput})))),
         case (Araster =:= undefined) of
             true ->
             io:format("~ts~n", [allbinary_java:to_string("there is no Alpha channel!!!!!!!!!")]);
@@ -76,9 +78,7 @@ new(ImageProcessorInput) ->
         end.
 
 process(This) ->
-        (fun(Target_N66766) -> (erlang:get({Target_N66766, '$class'})):start(Target_N66766) end)('Thread':new() % Java anonymous class body: implement it as a module
-%             ok % run
-).
+        (fun(Target_N66810) -> (erlang:get({Target_N66810, '$class'})):start(Target_N66810) end)('CreateIconImagesJPanel_Anon_process_1':new(This)).
 
 getImageProcessorInput(This) ->
         erlang:get({This, imageProcessorInput}).
@@ -88,14 +88,12 @@ setImageProcessorInput(This, ImageProcessorInput) ->
 
 initComponents(This) ->
         erlang:put({This, aboveJButton}, 'JButton':new()),
-        (fun(Target_N68849) -> (erlang:get({Target_N68849, '$class'})):setText(Target_N68849, "Process") end)(erlang:get({This, aboveJButton})),
-        (fun(Target_N68879) -> (erlang:get({Target_N68879, '$class'})):addActionListener(Target_N68879, 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-) end)(erlang:get({This, aboveJButton})),
+        (fun(Target_N67012) -> (erlang:get({Target_N67012, '$class'})):setText(Target_N67012, "Process") end)(erlang:get({This, aboveJButton})),
+        (fun(Target_N67042) -> (erlang:get({Target_N67042, '$class'})):addActionListener(Target_N67042, 'CreateIconImagesJPanel_Anon_initComponents_1':new(This)) end)(erlang:get({This, aboveJButton})),
         Layout = 'GroupLayout':new(This),
         (erlang:get({This, '$class'})):setLayout(This, Layout),
-        (erlang:get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N69076) -> (erlang:get({Target_N69076, '$class'})):addGroup(Target_N69076, (fun(Target_N69128) -> (erlang:get({Target_N69128, '$class'})):addGap(Target_N69128, 0, 335, 'Short':'MAX_VALUE'()) end)((fun(Target_N69135) -> (erlang:get({Target_N69135, '$class'})):addComponent(Target_N69135, erlang:get({This, aboveJButton})) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
-        (erlang:get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N69223) -> (erlang:get({Target_N69223, '$class'})):addGroup(Target_N69223, (fun(Target_N69275) -> (erlang:get({Target_N69275, '$class'})):addContainerGap(Target_N69275, 286, 'Short':'MAX_VALUE'()) end)((fun(Target_N69282) -> (erlang:get({Target_N69282, '$class'})):addComponent(Target_N69282, erlang:get({This, aboveJButton})) end)((fun(Target_N69289) -> (erlang:get({Target_N69289, '$class'})):addContainerGap(Target_N69289) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
+        (erlang:get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N67171) -> (erlang:get({Target_N67171, '$class'})):addGroup(Target_N67171, (fun(Target_N67223) -> (erlang:get({Target_N67223, '$class'})):addGap(Target_N67223, 0, 335, 'Short':'MAX_VALUE'()) end)((fun(Target_N67230) -> (erlang:get({Target_N67230, '$class'})):addComponent(Target_N67230, erlang:get({This, aboveJButton})) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))),
+        (erlang:get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N67318) -> (erlang:get({Target_N67318, '$class'})):addGroup(Target_N67318, (fun(Target_N67370) -> (erlang:get({Target_N67370, '$class'})):addContainerGap(Target_N67370, 286, 'Short':'MAX_VALUE'()) end)((fun(Target_N67377) -> (erlang:get({Target_N67377, '$class'})):addComponent(Target_N67377, erlang:get({This, aboveJButton})) end)((fun(Target_N67384) -> (erlang:get({Target_N67384, '$class'})):addContainerGap(Target_N67384) end)((erlang:get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((erlang:get({Layout, '$class'})):createParallelGroup(Layout, erlang:get({erlang:get(allbinary_java:static_key('GroupLayout', 'Alignment')), 'LEADING'})))).
 
 aboveJButtonActionPerformed(This, Evt) ->
         (erlang:get({This, '$class'})):process(This).

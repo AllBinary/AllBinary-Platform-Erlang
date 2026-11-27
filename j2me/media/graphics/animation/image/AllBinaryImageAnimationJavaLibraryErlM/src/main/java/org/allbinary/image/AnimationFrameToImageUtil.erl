@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.Animation
 
 -module('AnimationFrameToImageUtil').
@@ -43,7 +43,7 @@ getInstance() ->
 
 % throws Exception
 getInstanceTranslate(This, Width, Height, AnimationInterface) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N65776) -> (erlang:get({Target_N65776, '$class'})):get(Target_N65776, atom_to_list(erlang:get({erlang:get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)), '$class'})), ((((Width * 3)) bsr 1)), ((((Height * 3)) bsr 1))) end)('GameFeatureImageCacheFactory':getInstance()),
+        Image = (fun(Target_N65777) -> (erlang:get({Target_N65777, '$class'})):get(Target_N65777, 'Class':getName(erlang:get({erlang:get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)), '$class'})), ((((Width * 3)) bsr 1)), ((((Height * 3)) bsr 1))) end)('GameFeatureImageCacheFactory':getInstance()),
         Graphics = (erlang:get({Image, '$class'})):getGraphics(Image),
         TranlateX = ((Width bsr 2)),
         TranlateY = ((Height bsr 2)),
@@ -54,7 +54,7 @@ getInstanceTranslate(This, Width, Height, AnimationInterface) when is_integer(Wi
 
 % throws Exception
 getInstanceWH(This, Width, Height, AnimationInterface) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N66287) -> (erlang:get({Target_N66287, '$class'})):get(Target_N66287, atom_to_list(erlang:get({erlang:get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
+        Image = (fun(Target_N66290) -> (erlang:get({Target_N66290, '$class'})):get(Target_N66290, 'Class':getName(erlang:get({erlang:get(allbinary_java:static_key('AnimationFrameToImageUtil', instance)), '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
         Graphics = (erlang:get({Image, '$class'})):getGraphics(Image),
         (erlang:get({AnimationInterface, '$class'})):paintXY(AnimationInterface, Graphics, 0, 0),
         Image.

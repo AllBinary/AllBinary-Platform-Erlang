@@ -58,7 +58,7 @@ getInventoryItemView(This, InventoryTag) ->
                 StringBuffer = 'StringMaker':new(),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "InventoryItemView and not: "),
-                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({(erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({(erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
                 erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
                 false -> ok
             end,
@@ -81,7 +81,7 @@ getDownloadableInventoryItemView(This, InventoryTag) ->
                 StringBuffer = 'StringMaker':new(),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "DownloadableInventoryItemView and not: "),
-                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({(erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({(erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
                 erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
                 false -> ok
             end,
@@ -104,7 +104,7 @@ getRequestMapInterface(This, InventoryTag) ->
                 StringBuffer = 'StringMaker':new(),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "specific TYPE_ID and not: "),
-                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({(erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({(erlang:get({InventoryTag, '$class'})):getHelper(InventoryTag), '$class'}))),
                 erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
                 false -> ok
             end,
@@ -122,7 +122,7 @@ checkForValidationViewHelper(This, HelperObject) ->
             (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Must have "),
             (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "ValidationViewHelper"),
             (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "and not: "),
-            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({HelperObject, '$class'}))),
+            (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({HelperObject, '$class'}))),
             erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)});
             false -> ok
         end.

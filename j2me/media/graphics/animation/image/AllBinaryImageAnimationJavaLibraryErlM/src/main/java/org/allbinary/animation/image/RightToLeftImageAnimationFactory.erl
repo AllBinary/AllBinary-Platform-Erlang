@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehaviorFactory
 % import org.allbinary.logic.math.PrimitiveIntUtil
@@ -43,13 +43,13 @@ new(Image, Dx, Dy, AnimationBehaviorFactory) when is_integer(Dx), is_integer(Dy)
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         try
-        ScaledImage = (fun(Target_N65970) -> (erlang:get({Target_N65970, '$class'})):createImage(Target_N65970, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+        ScaledImage = (fun(Target_N65972) -> (erlang:get({Target_N65972, '$class'})):createImage(Target_N65972, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
         case ((erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
             true ->
-            (fun(Target_N66220) -> (erlang:get({Target_N66220, '$class'})):processAdjust(Target_N66220, This) end)(erlang:get({This, animationFactoryImageScaleUtil})),
-            throw({'$return', 'AdjustedRightToLeftImageAnimation':new(ScaledImage, erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N66308) -> (erlang:get({Target_N66308, '$class'})):getOrCreateInstance(Target_N66308) end)(erlang:get({This, animationBehaviorFactory})))});
+            (fun(Target_N66223) -> (erlang:get({Target_N66223, '$class'})):processAdjust(Target_N66223, This) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+            throw({'$return', 'AdjustedRightToLeftImageAnimation':new(ScaledImage, erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dx}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), dy}), (fun(Target_N66311) -> (erlang:get({Target_N66311, '$class'})):getOrCreateInstance(Target_N66311) end)(erlang:get({This, animationBehaviorFactory})))});
             false ->
-            throw({'$return', 'RightToLeftImageAnimation':new(ScaledImage, (fun(Target_N66188) -> (erlang:get({Target_N66188, '$class'})):getOrCreateInstance(Target_N66188) end)(erlang:get({This, animationBehaviorFactory})))})
+            throw({'$return', 'RightToLeftImageAnimation':new(ScaledImage, (fun(Target_N66191) -> (erlang:get({Target_N66191, '$class'})):getOrCreateInstance(Target_N66191) end)(erlang:get({This, animationBehaviorFactory})))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end;
 getInstance(This, Argument1) ->

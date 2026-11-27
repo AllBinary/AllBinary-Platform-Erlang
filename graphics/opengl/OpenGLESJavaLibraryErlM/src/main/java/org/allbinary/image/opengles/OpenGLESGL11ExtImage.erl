@@ -16,7 +16,7 @@
 % import javax.microedition.khronos.opengles.GL10
 % import javax.microedition.khronos.opengles.GL11
 % import javax.microedition.khronos.opengles.GL11Ext
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
 % import org.allbinary.graphics.displayable.event.DisplayChangeEvent
 % import org.allbinary.graphics.opengles.OpenGLLogUtil
@@ -54,10 +54,10 @@ new(Image, BitmapFactory, TextureFactory) ->
 
 onDisplayChangeEvent(This, DisplayChangeEvent) ->
         try
-            (fun(Target_N66321) -> (erlang:get({Target_N66321, '$class'})):putF(Target_N66321, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "onResize") end)(erlang:get({This, logUtil})),
-            erlang:put({This, a}, ((fun(Target_N66392) -> (erlang:get({Target_N66392, '$class'})):getLastHeight(Target_N66392) end)('DisplayInfoSingleton':getInstance()) - (erlang:get({This, '$class'})):getHeight(This)))
+            (fun(Target_N66323) -> (erlang:get({Target_N66323, '$class'})):putF(Target_N66323, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "onResize") end)(erlang:get({This, logUtil})),
+            erlang:put({This, a}, ((fun(Target_N66394) -> (erlang:get({Target_N66394, '$class'})):getLastHeight(Target_N66394) end)('DisplayInfoSingleton':getInstance()) - (erlang:get({This, '$class'})):getHeight(This)))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N66445) -> (erlang:get({Target_N66445, '$class'})):put(Target_N66445, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "onResize", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66447) -> (erlang:get({Target_N66447, '$class'})):put(Target_N66447, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "onResize", E) end)(erlang:get({This, logUtil}))
         end.
 
 set(This, Gl) ->
@@ -65,10 +65,10 @@ set(This, Gl) ->
         Gl11 = Gl,
         case 'OpenGLESImage':initTexture(This, Gl11) of
             true ->
-            (fun(Target_N66709) -> (erlang:get({Target_N66709, '$class'})):load(Target_N66709, Gl11, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), 0, This, 0, true) end)(erlang:get({This, textureFactory})),
+            (fun(Target_N66711) -> (erlang:get({Target_N66711, '$class'})):load(Target_N66711, Gl11, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), 0, This, 0, true) end)(erlang:get({This, textureFactory})),
             (erlang:get({Gl11, '$class'})):glTexParameteriv(Gl11, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D')), erlang:get(allbinary_java:static_key('GL11Ext', 'GL_TEXTURE_CROP_RECT_OES')), erlang:get({This, rectangle}), 0),
             (erlang:get({Gl11, '$class'})):glDisable(Gl11, erlang:get(allbinary_java:static_key('GL10', 'GL_TEXTURE_2D'))),
-            (fun(Target_N66887) -> (erlang:get({Target_N66887, '$class'})):logError(Target_N66887, Gl11, This) end)('OpenGLLogUtil':getInstance());
+            (fun(Target_N66889) -> (erlang:get({Target_N66889, '$class'})):logError(Target_N66889, Gl11, This) end)('OpenGLLogUtil':getInstance());
             false -> ok
         end.
 

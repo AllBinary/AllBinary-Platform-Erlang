@@ -58,18 +58,7 @@ new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= 
         erlang:put({This, numThreads}, NumThreads).
 
 init(This) ->
-        case (not erlang:get({This, isAlive})) of
-            true ->
-            erlang:put({This, isAlive}, true),
-            erlang:put({This, taskQueue}, 'BasicArrayListD':new()),
-            erlang:put({local, ?MODULE, 'N66488', pooledThread}, undefined),
-            lists:foreach(fun(I) ->
-                erlang:put({local, ?MODULE, 'N66488', pooledThread}, 'PooledThread':new(This)),
-                (fun(Target_N66653) -> (erlang:get({Target_N66653, '$class'})):setPriority(Target_N66653, erlang:get({This, priority})) end)(erlang:get({local, ?MODULE, 'N66488', pooledThread})),
-                (fun(Target_N66687) -> (erlang:get({Target_N66687, '$class'})):start(Target_N66687) end)(erlang:get({local, ?MODULE, 'N66488', pooledThread}))
-            end, lists:seq(0, erlang:get({This, numThreads}) - 1));
-            false -> ok
-        end.
+    allbinary_cooperative_pool:init(This, 'BasicArrayListD').
 
 % throws Exception
 runAPriorityTask(This) ->
@@ -206,4 +195,12 @@ completedTask(This, Task) ->
 
 createName(This) ->
         (fun(Target_N68637) -> (erlang:get({Target_N68637, '$class'})):toString(Target_N68637) end)((fun(Target_N68644) -> (erlang:get({Target_N68644, '$class'})):appendint(Target_N68644, allbinary_java:first(erlang:get({This, threadID}), erlang:put({This, threadID}, erlang:get({This, threadID}) + 1))) end)((fun(Target_N68651) -> (erlang:get({Target_N68651, '$class'})):append(Target_N68651, erlang:get(allbinary_java:static_key('ThreadPool', 'ROOT_NAME'))) end)((fun(Target_N68658) -> (erlang:get({Target_N68658, '$class'})):append(Target_N68658, erlang:get({This, poolName})) end)('StringMaker':new())))).
+notify(This) -> allbinary_cooperative_pool:notify(This).
+
+notifyAll(This) -> allbinary_cooperative_pool:notify(This).
+
+runNext(This) -> allbinary_cooperative_pool:run_next(This, 'BasicArrayListD').
+
+runPending() -> allbinary_cooperative_pool:run_pending().
+
 

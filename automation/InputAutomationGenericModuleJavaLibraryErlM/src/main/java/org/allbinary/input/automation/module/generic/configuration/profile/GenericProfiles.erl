@@ -66,10 +66,10 @@ new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
         erlang:put({This, hashMap}, (fun(Target_N66550) -> (erlang:get({Target_N66550, '$class'})):createHashMap(Target_N66550) end)('StdUtil':getInstance())),
         case (fun(Target_N66579) -> (erlang:get({Target_N66579, '$class'})):isFile(Target_N66579) end)('JavaFile':new(FileName)) of
             true ->
-            Bytes = array:new(100000, {default, 0}),
+            erlang:put({local, ?MODULE, 'N66464', bytes}, array:new(100000, {default, 0})),
             IdFile = 'FileInputStream':new(FileName),
-            Length = (erlang:get({IdFile, '$class'})):read(IdFile, Bytes),
-            Data = allbinary_java:to_string(Bytes),
+            Length = (erlang:get({IdFile, '$class'})):read(IdFile, erlang:get({local, ?MODULE, 'N66464', bytes})),
+            Data = allbinary_java:to_string(erlang:get({local, ?MODULE, 'N66464', bytes})),
             EndIndex = allbinary_java:last_index_of(Data, $>),
             Document = 'DomDocumentHelper':create(string:slice(Data, 0, ((EndIndex + 1)) - (0))),
             NodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get(allbinary_java:static_key('GenericProfilesData', 'NAME'))),

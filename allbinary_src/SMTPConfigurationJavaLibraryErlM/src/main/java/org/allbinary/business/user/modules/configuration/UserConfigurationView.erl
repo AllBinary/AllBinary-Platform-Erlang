@@ -43,6 +43,9 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'UserConfigurationInterface')), '$ctor_N66707'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66014} -> apply(?MODULE, AllBinaryCtor_N66014, [This, Node]);
+        false ->
     init_fields(This),
         erlang:put({This, userConfigurationInterface}, 'UserConfiguration':new()),
         ChildNodeList = (erlang:get({Node, '$class'})):getChildNodes(Node),
@@ -56,8 +59,13 @@ new(Node) ->
         TimeLastModifiedNode = 'DomSearchHelper':getNode(erlang:get({'EntryData':getInstance(), 'LASTMODIFIED'}), ChildNodeList),
         TimeLastModifiedView = 'TimeLastModifiedView':new(TimeLastModifiedNode),
         (fun(Target_N66623) -> (erlang:get({Target_N66623, '$class'})):setTimeLastModified(Target_N66623, (erlang:get({TimeLastModifiedView, '$class'})):getTimeLastModified(TimeLastModifiedView)) end)(erlang:get({This, userConfigurationInterface}))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66707'(This, UserConfigurationInterface) ->
+    init_fields(This),
+        erlang:put({This, userConfigurationInterface}, UserConfigurationInterface).
 
 
 getUserConfigurationInterface(This) ->

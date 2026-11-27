@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image.sprite
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.game.Sprite
 % import org.allbinary.animation.AnimationBehavior
 
@@ -45,7 +45,7 @@ new(Sprite, Image, Dx, Dy, AnimationBehavior) when is_integer(Dx), is_integer(Dy
         erlang:put({This, dy}, Dy).
 
 paintXY(This, G, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N65992) -> (erlang:get({Target_N65992, '$class'})):setPosition(Target_N65992, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy}))) end)(erlang:get({This, sprite})),
+        (fun(Target_N65994) -> (erlang:get({Target_N65994, '$class'})):setPosition(Target_N65994, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy}))) end)(erlang:get({This, sprite})),
         (erlang:get({This, '$class'})):paint(This, G);
 paintXY(This, Argument1, Argument2, Argument3) ->
     'AllBinarySpriteRotationAnimation':paintXY(This, Argument1, Argument2, Argument3).

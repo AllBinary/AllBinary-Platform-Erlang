@@ -98,21 +98,21 @@ run(This) ->
                         (erlang:get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, erlang:get(allbinary_java:static_key('InputEvent', 'BUTTON3_MASK'))),
                         timer:sleep(300),
                         (erlang:get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('InputEvent', 'BUTTON3_MASK'))),
-                        (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, erlang:get(allbinary_java:static_key('KeyEvent', 'VK_1'))),
+                        (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_1'))),
                         timer:sleep(300),
-                        (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('KeyEvent', 'VK_1'))),
-                        (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, erlang:get(allbinary_java:static_key('KeyEvent', 'VK_2'))),
+                        (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_1'))),
+                        (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_2'))),
                         timer:sleep(300),
-                        (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('KeyEvent', 'VK_2'))),
-                        (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, erlang:get(allbinary_java:static_key('KeyEvent', 'VK_3'))),
+                        (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_2'))),
+                        (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_3'))),
                         timer:sleep(300),
-                        (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('KeyEvent', 'VK_3'))),
-                        (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, erlang:get(allbinary_java:static_key('KeyEvent', 'VK_4'))),
+                        (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_3'))),
+                        (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_4'))),
                         timer:sleep(300),
-                        (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('KeyEvent', 'VK_4'))),
-                        (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, erlang:get(allbinary_java:static_key('KeyEvent', 'VK_F1'))),
+                        (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_4'))),
+                        (erlang:get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_F1'))),
                         timer:sleep(300),
-                        (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('KeyEvent', 'VK_F1')));
+                        (erlang:get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, erlang:get(allbinary_java:static_key('AwtKeyConstants', 'VK_F1')));
                         false -> ok
                     end
                 end, lists:seq(0, Size - 1));

@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.microemu.device.playn.PlaynImmutableImage
 % import org.microemu.device.playn.PlaynMutableImage
@@ -52,29 +52,29 @@ new() ->
 
 % throws Exception
 scaleArray(This, Images, Width, Height) when (is_tuple(Images) orelse Images =:= undefined), is_integer(Width), is_integer(Height) ->
-        erlang:put({local, ?MODULE, 'N66003', scaledImages}, array:new(array:size(Images), {default, undefined})),
-        erlang:put({local, ?MODULE, 'N66003', index}, array:size(Images)),
-        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66003', index}, erlang:get({local, ?MODULE, 'N66003', index}) - 1), erlang:get({local, ?MODULE, 'N66003', index}) end >= 0) of true ->
-            erlang:put({local, ?MODULE, 'N66003', scaledImages}, array:set(erlang:get({local, ?MODULE, 'N66003', index}), (erlang:get({This, '$class'})):scale(This, array:get(erlang:get({local, ?MODULE, 'N66003', index}), Images), Width, Height), erlang:get({local, ?MODULE, 'N66003', scaledImages}))),
+        erlang:put({local, ?MODULE, 'N66004', scaledImages}, array:new(array:size(Images), {default, undefined})),
+        erlang:put({local, ?MODULE, 'N66004', index}, array:size(Images)),
+        (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66004', index}, erlang:get({local, ?MODULE, 'N66004', index}) - 1), erlang:get({local, ?MODULE, 'N66004', index}) end >= 0) of true ->
+            erlang:put({local, ?MODULE, 'N66004', scaledImages}, array:set(erlang:get({local, ?MODULE, 'N66004', index}), (erlang:get({This, '$class'})):scale(This, array:get(erlang:get({local, ?MODULE, 'N66004', index}), Images), Width, Height), erlang:get({local, ?MODULE, 'N66004', scaledImages}))),
             Loop();
         false -> ok end end)(),
-        erlang:get({local, ?MODULE, 'N66003', scaledImages}).
+        erlang:get({local, ?MODULE, 'N66004', scaledImages}).
 
 % throws Exception
 scale(This, Image, Width, Height) when is_integer(Width), is_integer(Height) ->
-        erlang:put({local, ?MODULE, 'N66329', originalPlayNImage}, undefined),
+        erlang:put({local, ?MODULE, 'N66334', originalPlayNImage}, undefined),
         case (erlang:get({Image, '$class'})):isMutable(Image) of
             true ->
-            erlang:put({local, ?MODULE, 'N66329', originalHTMLImage}, Image),
-            erlang:put({local, ?MODULE, 'N66329', originalPlayNImage}, (fun(Target_N66577) -> (erlang:get({Target_N66577, '$class'})):getImage(Target_N66577) end)(erlang:get({local, ?MODULE, 'N66329', originalHTMLImage})));
+            erlang:put({local, ?MODULE, 'N66334', originalHTMLImage}, Image),
+            erlang:put({local, ?MODULE, 'N66334', originalPlayNImage}, (fun(Target_N66582) -> (erlang:get({Target_N66582, '$class'})):getImage(Target_N66582) end)(erlang:get({local, ?MODULE, 'N66334', originalHTMLImage})));
             false ->
-            erlang:put({local, ?MODULE, 'N66329', originalHTMLImage}, Image),
-            erlang:put({local, ?MODULE, 'N66329', originalPlayNImage}, (fun(Target_N66467) -> (erlang:get({Target_N66467, '$class'})):getImage(Target_N66467) end)(erlang:get({local, ?MODULE, 'N66329', originalHTMLImage})))
+            erlang:put({local, ?MODULE, 'N66334', originalHTMLImage}, Image),
+            erlang:put({local, ?MODULE, 'N66334', originalPlayNImage}, (fun(Target_N66472) -> (erlang:get({Target_N66472, '$class'})):getImage(Target_N66472) end)(erlang:get({local, ?MODULE, 'N66334', originalHTMLImage})))
         end,
-        ScaledImage = 'Image':createImageWH(Width, Height),
+        ScaledImage = 'MidpImage':createImageWH(Width, Height),
         HtmlImage = ScaledImage,
         ScaledPlayNImage = (erlang:get({HtmlImage, '$class'})):getImage(HtmlImage),
-        Canvas = (fun(Target_N66810) -> (erlang:get({Target_N66810, '$class'})):get(Target_N66810, ScaledPlayNImage) end)(((fun(Target_N66823) -> (erlang:get({Target_N66823, '$class'})):graphics(Target_N66823) end)('PlayN':getInstance()))),
-        (erlang:get({Canvas, '$class'})):drawScale(Canvas, erlang:get({local, ?MODULE, 'N66329', originalPlayNImage}), 0, 0, (erlang:get({ScaledImage, '$class'})):getWidth(ScaledImage), (erlang:get({ScaledImage, '$class'})):getHeight(ScaledImage), 0, 0, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image)),
+        Canvas = (fun(Target_N66817) -> (erlang:get({Target_N66817, '$class'})):get(Target_N66817, ScaledPlayNImage) end)(((fun(Target_N66830) -> (erlang:get({Target_N66830, '$class'})):graphics(Target_N66830) end)('PlayN':getInstance()))),
+        (erlang:get({Canvas, '$class'})):drawScale(Canvas, erlang:get({local, ?MODULE, 'N66334', originalPlayNImage}), 0, 0, (erlang:get({ScaledImage, '$class'})):getWidth(ScaledImage), (erlang:get({ScaledImage, '$class'})):getHeight(ScaledImage), 0, 0, (erlang:get({Image, '$class'})):getWidth(Image), (erlang:get({Image, '$class'})):getHeight(Image)),
         ScaledImage.
 

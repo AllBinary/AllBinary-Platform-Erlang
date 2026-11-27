@@ -93,7 +93,7 @@ put(This, SpecialMessage, ClassName, FunctionName, Exception) when (is_list(Spec
 put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
         try
         try
-            Data = (fun(Target_N66704) -> (erlang:get({Target_N66704, '$class'})):get(Target_N66704, SpecialMessage, atom_to_list(erlang:get({AnyType, '$class'})), FunctionName, Exception) end)(erlang:get({This, logFormatUtil})),
+            Data = (fun(Target_N66704) -> (erlang:get({Target_N66704, '$class'})):get(Target_N66704, SpecialMessage, 'Class':getName(erlang:get({AnyType, '$class'})), FunctionName, Exception) end)(erlang:get({This, logFormatUtil})),
             (erlang:get({This, '$class'})):showDialog(This, Data),
             io:format("~ts~n", [allbinary_java:to_string(Data)]),
             throw({'$return', Data})

@@ -45,7 +45,10 @@ new() ->
 
 % throws LicensingException
 getInstance(This, HashMap, PageContext) ->
-        'HelperFactory':getInstance(erlang:get(allbinary_java:static_key('AuthenticationHelperFactory', 'FACTORYNAME')), erlang:get(allbinary_java:static_key('AuthenticationHelperFactory', 'CLASSNAME')), HashMap, PageContext)
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(PageContext, 'HttpServletRequest')), getInstance__LHashMap_2LHttpServletRequest_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65796} -> apply(?MODULE, AllBinaryOverload_N65796, [This, HashMap, PageContext]);
+        false -> getInstance__LHashMap_2LPageContext_2(This, HashMap, PageContext)
+    end
 % unreachable Java overload getInstance(HashMap hashMap, HttpServletRequest httpServletRequest) has the same guards as an earlier clause
 .
 

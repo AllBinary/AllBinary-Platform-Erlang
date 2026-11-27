@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.image.GameFeatureImageCacheFactory
 
 -module('ImageCreationUtil').
@@ -43,11 +43,11 @@ new() ->
 
 % throws Exception
 createImageWH(This, Width, Height) when is_integer(Width), is_integer(Height) ->
-        Image = (fun(Target_N65785) -> (erlang:get({Target_N65785, '$class'})):get(Target_N65785, atom_to_list(erlang:get({This, '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
+        Image = (fun(Target_N65786) -> (erlang:get({Target_N65786, '$class'})):get(Target_N65786, 'Class':getName(erlang:get({This, '$class'})), Width, Height) end)('GameFeatureImageCacheFactory':getInstance()),
         Image.
 
 % throws Exception
 createImage(This, Width, Height, MaxScaleX, MaxScaleY) when is_integer(Width), is_integer(Height), is_number(MaxScaleX), is_number(MaxScaleY) ->
-        Image = (fun(Target_N65977) -> (erlang:get({Target_N65977, '$class'})):get(Target_N65977, atom_to_list(erlang:get({This, '$class'})), (trunc(((float(Width) * MaxScaleX))) + 1), (trunc(((float(Height) * MaxScaleY))) + 1)) end)('GameFeatureImageCacheFactory':getInstance()),
+        Image = (fun(Target_N65980) -> (erlang:get({Target_N65980, '$class'})):get(Target_N65980, 'Class':getName(erlang:get({This, '$class'})), (trunc(((float(Width) * MaxScaleX))) + 1), (trunc(((float(Height) * MaxScaleY))) + 1)) end)('GameFeatureImageCacheFactory':getInstance()),
         Image.
 

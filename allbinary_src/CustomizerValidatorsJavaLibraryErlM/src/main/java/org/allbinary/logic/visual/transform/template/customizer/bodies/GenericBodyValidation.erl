@@ -66,6 +66,9 @@ new(Document) ->
     This.
 
 '$init'(This, Document) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Document, 'HashMap')), '$ctor_N66710'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66326} -> apply(?MODULE, AllBinaryCtor_N66326, [This, Document]);
+        false ->
     'Validation':'$init'(This),
     init_fields(This),
         NodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get({'BodyData':getInstance(), 'NAME'})),
@@ -74,8 +77,14 @@ new(Document) ->
             ABodyValueNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DomData', 'VALUE')), (erlang:get({ABodyNode, '$class'})):getChildNodes(ABodyNode)),
             erlang:put({This, body}, 'DomNodeHelper':getTextNodeValue(ABodyValueNode))
         end, lists:seq(0, (erlang:get({NodeList, '$class'})):getLength(NodeList) - 1))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66710'(This, HashMap) ->
+    'Validation':'$init'(This),
+    init_fields(This),
+        (erlang:get({This, '$class'})):getFormData(This, HashMap).
 
 
 % throws Exception

@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.platform.graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 
 -module('PlatformBitmapBaseFactory').
 -allbinary_package('org.allbinary.platform.graphics').

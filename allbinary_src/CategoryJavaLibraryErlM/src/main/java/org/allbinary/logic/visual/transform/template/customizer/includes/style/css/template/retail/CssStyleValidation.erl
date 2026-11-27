@@ -65,11 +65,20 @@ new(Document) ->
     This.
 
 '$init'(This, Document) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Document, 'HashMap')), '$ctor_N66412'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66304} -> apply(?MODULE, AllBinaryCtor_N66304, [This, Document]);
+        false ->
     'Validation':'$init'(This),
     init_fields(This),
         erlang:put({This, cssStyleElementVector}, (fun(Target_N66330) -> (erlang:get({Target_N66330, '$class'})):getInstance(Target_N66330, Document) end)('StylesValidationFactory':getInstance()))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66412'(This, HashMap) ->
+    'Validation':'$init'(This),
+    init_fields(This),
+        erlang:put({This, cssStyleElementVector}, 'StylesValidationFactory':getInstance(HashMap)).
 
 
 isValid(This) ->

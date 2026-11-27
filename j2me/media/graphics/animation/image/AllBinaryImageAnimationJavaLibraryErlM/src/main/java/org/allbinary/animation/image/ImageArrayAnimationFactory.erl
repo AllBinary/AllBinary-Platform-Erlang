@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.animation.AnimationBehaviorFactory
@@ -53,7 +53,7 @@ getInstance(This, InstanceId) when is_integer(InstanceId) ->
         try
         case ((erlang:get({This, dx}) =/= 0) orelse (erlang:get({This, dy}) =/= 0)) of
             true ->
-            throw({'$return', 'AdjustedImageArrayAnimation':new(erlang:get({This, imageArray}), erlang:get({This, dx}), erlang:get({This, dy}), (fun(Target_N66316) -> (erlang:get({Target_N66316, '$class'})):getOrCreateInstance(Target_N66316) end)(erlang:get({This, animationBehaviorFactory})))});
+            throw({'$return', 'AdjustedImageArrayAnimation':new(erlang:get({This, imageArray}), erlang:get({This, dx}), erlang:get({This, dy}), (fun(Target_N66319) -> (erlang:get({Target_N66319, '$class'})):getOrCreateInstance(Target_N66319) end)(erlang:get({This, animationBehaviorFactory})))});
             false ->
             throw({'$return', 'ImageArrayAnimation':new(erlang:get({This, imageArray}), 'AnimationBehavior':getInstance())})
         end

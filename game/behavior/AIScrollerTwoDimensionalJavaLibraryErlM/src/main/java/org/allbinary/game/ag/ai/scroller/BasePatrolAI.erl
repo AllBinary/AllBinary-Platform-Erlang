@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.ai.scroller
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.ai.BasicAI
 % import org.allbinary.game.input.GameInput
 % import org.allbinary.game.physics.velocity.BasicVelocityProperties
@@ -31,18 +31,18 @@
     apply('BasicAI', Function, Arguments).
 
 static_init() ->
-    erlang:put({?MODULE, 'MAX_DISTANCE'}, (fun(Target_N65892) -> (erlang:get({Target_N65892, '$class'})):getAt(Target_N65892, 2) end)('SmallIntegerSingletonFactory':getInstance())),
-    erlang:put({?MODULE, 'DIRECTION_ARRAY'}, (fun(Target_N65961) -> (erlang:get({Target_N65961, '$class'})):getAt(Target_N65961, 3) end)('SmallIntegerSingletonFactory':getInstance())),
-    erlang:put({?MODULE, 'FIRING_DISTANCE'}, (fun(Target_N66030) -> (erlang:get({Target_N66030, '$class'})):getAt(Target_N66030, 4) end)('SmallIntegerSingletonFactory':getInstance())),
-    erlang:put({?MODULE, 'SPEED'}, (fun(Target_N66095) -> (erlang:get({Target_N66095, '$class'})):getAt(Target_N66095, 5) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'MAX_DISTANCE'}, (fun(Target_N65893) -> (erlang:get({Target_N65893, '$class'})):getAt(Target_N65893, 2) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'DIRECTION_ARRAY'}, (fun(Target_N65962) -> (erlang:get({Target_N65962, '$class'})):getAt(Target_N65962, 3) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'FIRING_DISTANCE'}, (fun(Target_N66031) -> (erlang:get({Target_N66031, '$class'})):getAt(Target_N66031, 4) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'SPEED'}, (fun(Target_N66096) -> (erlang:get({Target_N66096, '$class'})):getAt(Target_N66096, 5) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
     allbinary_java:init_field(This, maxDistance, undefined),
     allbinary_java:init_field(This, currentDistance, 0),
     allbinary_java:init_field(This, xTotalDistance, 0),
-    erlang:put({This, lastKeyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))),
-    erlang:put({This, keyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))),
+    erlang:put({This, lastKeyDirection}, erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT'))),
+    erlang:put({This, keyDirection}, erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT'))),
     ok.
 
 
@@ -57,7 +57,7 @@ new(Hashtable, OwnerLayerInterface, GameInput) ->
         'BasicAI':'$init'(This, OwnerLayerInterface, GameInput),
         init_fields(This),
         erlang:put({This, maxDistance}, (erlang:get({Hashtable, '$class'})):get(Hashtable, erlang:get(allbinary_java:static_key('BasePatrolAI', 'MAX_DISTANCE')))),
-        erlang:put({This, currentDistance}, (fun(Target_N66432) -> (erlang:get({Target_N66432, '$class'})):intValue(Target_N66432) end)(erlang:get({This, maxDistance}))).
+        erlang:put({This, currentDistance}, (fun(Target_N66435) -> (erlang:get({Target_N66435, '$class'})):intValue(Target_N66435) end)(erlang:get({This, maxDistance}))).
 
 update(This) ->
         (erlang:get({This, '$class'})):updateTotalDistance(This),
@@ -66,7 +66,7 @@ update(This) ->
 updateTotalDistance(This) ->
         VelocityInterfaceCompositeInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
         VelocityProperties = (erlang:get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface),
-        erlang:put({This, xTotalDistance}, (erlang:get({This, xTotalDistance}) + (fun(Target_N66760) -> (erlang:get({Target_N66760, '$class'})):getScaled(Target_N66760) end)((erlang:get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties)))).
+        erlang:put({This, xTotalDistance}, (erlang:get({This, xTotalDistance}) + (fun(Target_N66763) -> (erlang:get({Target_N66763, '$class'})):getScaled(Target_N66763) end)((erlang:get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties)))).
 
 changeDirectionIfReachedPacingAreaMax(This) ->
         MathUtil = 'MathUtil':getInstance(),
@@ -78,15 +78,15 @@ changeDirectionIfReachedPacingAreaMax(This) ->
         end.
 
 nextDirection(This) ->
-        case (erlang:get({This, lastKeyDirection}) =:= erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))) of
+        case (erlang:get({This, lastKeyDirection}) =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT'))) of
             true ->
-            erlang:put({This, keyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))),
+            erlang:put({This, keyDirection}, erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT'))),
             erlang:put({This, lastKeyDirection}, erlang:get({This, keyDirection})),
             erlang:put({This, xTotalDistance}, 0);
             false ->
-            case (erlang:get({This, lastKeyDirection}) =:= erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
+            case (erlang:get({This, lastKeyDirection}) =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT'))) of
             true ->
-            erlang:put({This, keyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))),
+            erlang:put({This, keyDirection}, erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT'))),
             erlang:put({This, lastKeyDirection}, erlang:get({This, keyDirection})),
             erlang:put({This, xTotalDistance}, 0);
             false -> ok

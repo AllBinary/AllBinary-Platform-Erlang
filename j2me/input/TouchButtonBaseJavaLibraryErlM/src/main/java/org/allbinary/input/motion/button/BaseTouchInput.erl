@@ -41,5 +41,5 @@ getList(This) ->
         (fun(Target_N65796) -> (erlang:get({Target_N65796, '$class'})):getImmutableInstance(Target_N65796) end)(erlang:get({This, basicArrayListUtil})).
 
 toString(This) ->
-        atom_to_list(erlang:get({This, '$class'})).
+        'Class':getName(erlang:get({This, '$class'})).
 

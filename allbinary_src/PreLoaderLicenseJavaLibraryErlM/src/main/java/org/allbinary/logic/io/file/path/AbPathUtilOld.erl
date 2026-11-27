@@ -69,7 +69,10 @@ getExtension(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefin
         Extension;
 % throws Exception
 getExtension(This, AbFilePath) ->
-        (erlang:get({This, '$class'})):getExtension(This, (erlang:get({AbFilePath, '$class'})):toString(AbFilePath))
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(AbFilePath, 'AbPath')), getExtension__LAbPath_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66236} -> apply(?MODULE, AllBinaryOverload_N66236, [This, AbFilePath]);
+        false -> getExtension__LAbFilePath_2(This, AbFilePath)
+    end
 % unreachable Java overload getExtension(AbPath abPath) has the same guards as an earlier clause
 .
 
@@ -116,7 +119,10 @@ getWithoutExtension(This, FilePath) when (is_list(FilePath) orelse FilePath =:= 
         PathWithoutExtension;
 % throws Exception
 getWithoutExtension(This, AbFilePath) ->
-        (erlang:get({This, '$class'})):getWithoutExtension(This, (erlang:get({AbFilePath, '$class'})):toString(AbFilePath))
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(AbFilePath, 'AbPath')), getWithoutExtension__LAbPath_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66809} -> apply(?MODULE, AllBinaryOverload_N66809, [This, AbFilePath]);
+        false -> getWithoutExtension__LAbFilePath_2(This, AbFilePath)
+    end
 % unreachable Java overload getWithoutExtension(AbPath abPath) has the same guards as an earlier clause
 .
 

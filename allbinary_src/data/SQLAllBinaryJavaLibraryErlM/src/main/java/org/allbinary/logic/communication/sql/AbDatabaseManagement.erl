@@ -51,10 +51,18 @@ new(DatabaseConnectionInfoInterface) ->
     This.
 
 '$init'(This, DatabaseConnectionInfoInterface) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(DatabaseConnectionInfoInterface, 'DbConnectionInfo')), '$ctor_N66641'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66571} -> apply(?MODULE, AllBinaryCtor_N66571, [This, DatabaseConnectionInfoInterface]);
+        false ->
         'AbSqlBean':'$init'(This, DatabaseConnectionInfoInterface),
         init_fields(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66641'(This, ConnectionInfo) ->
+        'AbSqlBean':'$init'(This, ConnectionInfo),
+        init_fields(This).
 
 
 getHostName(This) ->

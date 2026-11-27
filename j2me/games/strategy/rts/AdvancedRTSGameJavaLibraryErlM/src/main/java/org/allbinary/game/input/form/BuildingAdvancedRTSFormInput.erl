@@ -20,7 +20,7 @@
 % import org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler
 % import org.allbinary.game.layer.waypoint.WaypointCellPositionHistory
 % import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.NullPathFindingLayer
 % import org.allbinary.game.layer.hud.event.GameNotificationEvent

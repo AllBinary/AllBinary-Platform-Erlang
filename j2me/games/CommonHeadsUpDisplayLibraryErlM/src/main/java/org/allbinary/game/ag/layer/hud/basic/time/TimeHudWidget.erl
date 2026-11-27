@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.layer.hud.basic.time
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.graphics.hud.BasicHud
 % import org.allbinary.graphics.color.BasicColor
@@ -64,12 +64,12 @@ updateMeasurement(This, Graphics) ->
         'BasicHud':updateMeasurement(This, Graphics).
 
 update(This) ->
-        (fun(Target_N66726) -> (erlang:get({Target_N66726, '$class'})):update(Target_N66726) end)(erlang:get({This, timer})),
+        (fun(Target_N66728) -> (erlang:get({Target_N66728, '$class'})):update(Target_N66728) end)(erlang:get({This, timer})),
         (erlang:get({This, '$class'})):set(This).
 
 set(This) ->
-        erlang:put({This, string}, (fun(Target_N66804) -> (erlang:get({Target_N66804, '$class'})):getTimeChars(Target_N66804) end)(erlang:get({This, timer}))),
-        erlang:put({This, totalDigits}, (fun(Target_N66847) -> (erlang:get({Target_N66847, '$class'})):getCurrentTotalDigits(Target_N66847) end)(erlang:get({This, timer}))).
+        erlang:put({This, string}, (fun(Target_N66806) -> (erlang:get({Target_N66806, '$class'})):getTimeChars(Target_N66806) end)(erlang:get({This, timer}))),
+        erlang:put({This, totalDigits}, (fun(Target_N66849) -> (erlang:get({Target_N66849, '$class'})):getCurrentTotalDigits(Target_N66849) end)(erlang:get({This, timer}))).
 
 getTimer(This) ->
         erlang:get({This, timer}).

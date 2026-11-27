@@ -47,24 +47,10 @@ new() ->
 
 % throws Exception
 getInstance(This, HttpServletRequest) ->
-        try
-        CommonStrings = 'CommonStrings':getInstance(),
-        try
-            case (fun(Target_N66111) -> (erlang:get({Target_N66111, '$class'})):contains(Target_N66111, erlang:get({'LogConfigTypeFactory':getInstance(), 'PAYMENT'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N66170) -> (erlang:get({Target_N66170, '$class'})):putF(Target_N66170, "Getting", This, erlang:get({CommonStrings, 'GET_INSTANCE'})) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            throw({'$return', (erlang:get({This, '$class'})):getInstance(This, (fun(Target_N66234) -> (erlang:get({Target_N66234, '$class'})):toHashMap(Target_N66234) end)('RequestParams':new(HttpServletRequest)))})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66283) -> (erlang:get({Target_N66283, '$class'})):contains(Target_N66283, erlang:get({'LogConfigTypeFactory':getInstance(), 'PAYMENTERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N66342) -> (erlang:get({Target_N66342, '$class'})):put(Target_N66342, erlang:get({CommonStrings, 'EXCEPTION'}), This, "getInstance(HttpServletRequest)", E) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            erlang:error(E)
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(HttpServletRequest, 'BasicPaymentType')), getInstance__LBasicPaymentType_2}, {(allbinary_java:instance_of(HttpServletRequest, 'HashMap')), getInstance__LHashMap_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66042} -> apply(?MODULE, AllBinaryOverload_N66042, [This, HttpServletRequest]);
+        false -> getInstance__LHttpServletRequest_2(This, HttpServletRequest)
+    end
 % unreachable Java overload getInstance(BasicPaymentType paymentType) has the same guards as an earlier clause
 
 % unreachable Java overload getInstance(HashMap hashMap) has the same guards as an earlier clause

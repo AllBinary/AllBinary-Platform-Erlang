@@ -74,12 +74,22 @@ new(GenericProfileActionsJPanel, AbPath, Name) when (is_list(Name) orelse Name =
     This.
 
 '$init'(This, GenericProfileActionsJPanel, AbPath, Name) when (is_list(Name) orelse Name =:= undefined) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(AbPath, 'FileInputStream')), '$ctor_N66771'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66617} -> apply(?MODULE, AllBinaryCtor_N66617, [This, GenericProfileActionsJPanel, AbPath, Name]);
+        false ->
     init_fields(This),
         (erlang:get({This, '$class'})):setName(This, Name),
         (erlang:get({This, '$class'})):init(This, GenericProfileActionsJPanel),
         (erlang:get({This, '$class'})):load(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66771'(This, GenericProfileActionsJPanel, FileInputStream, Name) when (is_list(Name) orelse Name =:= undefined) ->
+    init_fields(This),
+        (erlang:get({This, '$class'})):setName(This, Name),
+        (erlang:get({This, '$class'})):init(This, GenericProfileActionsJPanel),
+        (erlang:get({This, '$class'})):fileInit(This, FileInputStream).
 
 
 % throws Exception
@@ -111,9 +121,9 @@ load(This) ->
 
 % throws Exception
 fileInit(This, FileInputStream) ->
-        Bytes = array:new(100000, {default, 0}),
-        Length = (erlang:get({FileInputStream, '$class'})):read(FileInputStream, Bytes),
-        Data = allbinary_java:to_string(Bytes),
+        erlang:put({local, ?MODULE, 'N67716', bytes}, array:new(100000, {default, 0})),
+        Length = (erlang:get({FileInputStream, '$class'})):read(FileInputStream, erlang:get({local, ?MODULE, 'N67716', bytes})),
+        Data = allbinary_java:to_string(erlang:get({local, ?MODULE, 'N67716', bytes})),
         EndIndex = allbinary_java:last_index_of(Data, $>),
         Document = 'DomDocumentHelper':create(string:slice(Data, 0, ((EndIndex + 1)) - (0))),
         NameNodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get(allbinary_java:static_key('GenericProfileActionsData', 'NAME'))),

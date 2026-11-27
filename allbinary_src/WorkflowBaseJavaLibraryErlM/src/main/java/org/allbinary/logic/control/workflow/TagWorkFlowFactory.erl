@@ -71,7 +71,7 @@ getInstance(This, AbeClientInformation, PropertiesHashMap, PageContext) ->
                 (fun(Target_N66825) -> (erlang:get({Target_N66825, '$class'})):append(Target_N66825, "Failed To Get Instance: ") end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})),
                 (fun(Target_N66852) -> (erlang:get({Target_N66852, '$class'})):append(Target_N66852, erlang:get({local, ?MODULE, 'N66125', workFlowClassName})) end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})),
                 (fun(Target_N66883) -> (erlang:get({Target_N66883, '$class'})):append(Target_N66883, "->") end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})),
-                (fun(Target_N66910) -> (erlang:get({Target_N66910, '$class'})):append(Target_N66910, atom_to_list(erlang:get({erlang:get(allbinary_java:static_key('TagWorkFlowFactory', instance)), '$class'}))) end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})),
+                (fun(Target_N66910) -> (erlang:get({Target_N66910, '$class'})):append(Target_N66910, 'Class':getName(erlang:get({erlang:get(allbinary_java:static_key('TagWorkFlowFactory', instance)), '$class'}))) end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})),
                 erlang:put({local, ?MODULE, 'N66125', commonStrings}, 'CommonStrings':getInstance()),
                 (fun(Target_N67015) -> (erlang:get({Target_N67015, '$class'})):put(Target_N67015, (fun(Target_N67035) -> (erlang:get({Target_N67035, '$class'})):toString(Target_N67035) end)(erlang:get({local, ?MODULE, 'N66125', stringBuffer})), This, erlang:get({erlang:get({local, ?MODULE, 'N66125', commonStrings}), 'GET_INSTANCE'}), E) end)(erlang:get({This, logUtil}));
                 false -> ok

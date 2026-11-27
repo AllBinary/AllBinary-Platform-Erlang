@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.image
 % import java.io.InputStream
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 
 -module('ImageFactory').
 -allbinary_package('org.allbinary.image').
@@ -42,18 +42,18 @@ getInstance() ->
 
 % throws Exception
 createImageUrl(This, Url) when (is_list(Url) orelse Url =:= undefined) ->
-        'Image':createImage(Url).
+        'MidpImage':createImage(Url).
 
 % throws Exception
 createImage(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:= undefined), is_integer(Width), is_integer(Height) ->
-        'Image':createImageWH(Width, Height).
+        'MidpImage':createImageWH(Width, Height).
 
 % throws Exception
 createImageFromInputStream(This, Key, InputStream) ->
-        Image = 'Image':createImageFromInputStream(InputStream),
+        Image = 'MidpImage':createImageFromInputStream(InputStream),
         Image.
 
 % throws Exception
 createImageFromInputStream(This, InputStream) ->
-        'Image':createImageFromInputStream(InputStream).
+        'MidpImage':createImageFromInputStream(InputStream).
 

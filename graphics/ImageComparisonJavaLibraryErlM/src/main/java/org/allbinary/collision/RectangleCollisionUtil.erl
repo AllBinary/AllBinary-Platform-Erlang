@@ -35,14 +35,10 @@ new() ->
         ok.
 
 isCollision(Rectangle, Point) ->
-        try
-        case (((((erlang:get({Point, '$class'})):getX(Point) > ((trunc(erlang:get({Rectangle, x})) + (erlang:get({Rectangle, '$class'})):getWidth(Rectangle)))) orelse ((erlang:get({Point, '$class'})):getY(Point) > ((trunc(erlang:get({Rectangle, y})) + (erlang:get({Rectangle, '$class'})):getHeight(Rectangle))))) orelse ((erlang:get({Point, '$class'})):getX(Point) < erlang:get({Rectangle, x}))) orelse ((erlang:get({Point, '$class'})):getY(Point) < erlang:get({Rectangle, y}))) of
-            true ->
-            throw({'$return', false});
-            false ->
-            throw({'$return', true})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Point, 'Rectangle')), isCollision__LRectangle_2LRectangle_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65637} -> apply(?MODULE, AllBinaryOverload_N65637, [Rectangle, Point]);
+        false -> isCollision__LRectangle_2LGPoint_2(Rectangle, Point)
+    end
 % unreachable Java overload isCollision(Rectangle rectangle1, Rectangle rectangle2) has the same guards as an earlier clause
 .
 

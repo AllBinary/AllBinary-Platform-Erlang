@@ -12,11 +12,11 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.configuration.feature.Features
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.RectangleFactory
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
 % import org.allbinary.graphics.font.MyFontProcessor
@@ -58,14 +58,14 @@ updateMeasurement(This, Graphics) ->
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
         Features = 'Features':getInstance(),
         IsOpenGL = (erlang:get({Features, '$class'})):isDefault(Features, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
-        TOTAL_CHAR_WIDTH = case ((fun(Target_N66438) -> (erlang:get({Target_N66438, '$class'})):isJOGL(Target_N66438) end)('SWTJOGLProcessor':getInstance()) andalso IsOpenGL) of true -> 2; false -> 3 end,
+        TOTAL_CHAR_WIDTH = case ((fun(Target_N66442) -> (erlang:get({Target_N66442, '$class'})):isJOGL(Target_N66442) end)('SWTJOGLProcessor':getInstance()) andalso IsOpenGL) of true -> 2; false -> 3 end,
         Width = 'MyFontProcessor':defaultStringWidth(Font, TOTAL_CHAR_WIDTH),
         PointFactory = 'PointFactory':getInstance(),
         case ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) < 320) of
             true ->
-            erlang:put({This, popupMenuRectangle}, 'Rectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 0, 25), Width, ((((erlang:get({Font, '$class'})):getHeight(Font) * 4)) + 2)));
+            erlang:put({This, popupMenuRectangle}, 'GameRectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 0, 25), Width, ((((erlang:get({Font, '$class'})):getHeight(Font) * 4)) + 2)));
             false ->
-            erlang:put({This, popupMenuRectangle}, 'Rectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 0, ((erlang:get({DisplayInfo, '$class'})):getLastHalfHeight(DisplayInfo) - 70)), Width, (((erlang:get({Font, '$class'})):getHeight(Font) * 5))))
+            erlang:put({This, popupMenuRectangle}, 'GameRectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 0, ((erlang:get({DisplayInfo, '$class'})):getLastHalfHeight(DisplayInfo) - 70)), Width, (((erlang:get({Font, '$class'})):getHeight(Font) * 5))))
         end.
 
 getPopupMenuRectangle(This) ->

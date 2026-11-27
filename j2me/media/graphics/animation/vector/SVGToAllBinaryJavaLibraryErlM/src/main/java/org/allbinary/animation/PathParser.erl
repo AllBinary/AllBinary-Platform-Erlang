@@ -62,6 +62,7 @@ tokenize(D) when (is_list(D) orelse D =:= undefined) ->
 parsePath(D, OutX, OutY, MaxPoints) when (is_list(D) orelse D =:= undefined), (is_tuple(OutX) orelse OutX =:= undefined), (is_tuple(OutY) orelse OutY =:= undefined), is_integer(MaxPoints) ->
         erlang:put({local, ?MODULE, 'N66755', outX}, OutX),
         erlang:put({local, ?MODULE, 'N66755', outY}, OutY),
+        try
         Tokens = tokenize(D),
         Count = array:from_list([0]),
         FixedPoint = 'FixedPoint':getInstance(),
@@ -191,7 +192,11 @@ parsePath(D, OutX, OutY, MaxPoints) when (is_list(D) orelse D =:= undefined), (i
             false -> ok end end)(),
             Loop();
         false -> ok end end)(),
-        array:get(0, Count).
+        array:get(0, Count)
+        after
+            allbinary_java:publish_array_update(OutX, erlang:get({local, ?MODULE, 'N66755', outX})),
+            allbinary_java:publish_array_update(OutY, erlang:get({local, ?MODULE, 'N66755', outY})),
+            ok end.
 
 isCommand(Tok) when (is_list(Tok) orelse Tok =:= undefined) ->
         C = lists:nth((0) + 1, Tok),

@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.game.configuration.feature.Features
 % import org.allbinary.graphics.opengles.OpenGLFeatureFactory
 % import org.allbinary.image.opengles.OpenGLESImage
@@ -52,7 +52,7 @@ new() ->
 rotateImage(This, OriginalImage, Image, TotalAngle) when is_integer(TotalAngle) ->
         try
         OriginalImage2 = OriginalImage,
-        case (fun(Target_N66100) -> (erlang:get({Target_N66100, '$class'})):isFeature(Target_N66100, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)(erlang:get({This, features})) of
+        case (fun(Target_N66102) -> (erlang:get({Target_N66102, '$class'})):isFeature(Target_N66102, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)(erlang:get({This, features})) of
             true ->
             case ((erlang:get({Image, '$class'})):getType(Image) >= erlang:get(allbinary_java:static_key('OpenGLESImage', 'TYPE'))) of
                 true ->
@@ -65,14 +65,14 @@ rotateImage(This, OriginalImage, Image, TotalAngle) when is_integer(TotalAngle) 
             false -> ok
         end,
         OriginalSwtImage = ((erlang:get({OriginalImage2, '$class'})):getImage(OriginalImage2)),
-        erlang:put({local, ?MODULE, 'N66054', gc}, undefined),
-        erlang:put({local, ?MODULE, 'N66054', copySwtImage}, undefined),
+        erlang:put({local, ?MODULE, 'N66055', gc}, undefined),
+        erlang:put({local, ?MODULE, 'N66055', copySwtImage}, undefined),
         case (erlang:get({Image, '$class'})):isMutable(Image) of
             true ->
             SwtImage = Image,
-            erlang:put({local, ?MODULE, 'N66054', copySwtImage}, (erlang:get({SwtImage, '$class'})):getImage(SwtImage)),
-            erlang:put({local, ?MODULE, 'N66054', gc}, (erlang:get({SwtImage, '$class'})):getGc(SwtImage)),
-            (fun(Target_N66883) -> (erlang:get({Target_N66883, '$class'})):rotateImage(Target_N66883, OriginalSwtImage, erlang:get({local, ?MODULE, 'N66054', copySwtImage}), erlang:get({local, ?MODULE, 'N66054', gc}), TotalAngle) end)(erlang:get({This, imageSwtRotationUtil}));
+            erlang:put({local, ?MODULE, 'N66055', copySwtImage}, (erlang:get({SwtImage, '$class'})):getImage(SwtImage)),
+            erlang:put({local, ?MODULE, 'N66055', gc}, (erlang:get({SwtImage, '$class'})):getGc(SwtImage)),
+            (fun(Target_N66885) -> (erlang:get({Target_N66885, '$class'})):rotateImage(Target_N66885, OriginalSwtImage, erlang:get({local, ?MODULE, 'N66055', copySwtImage}), erlang:get({local, ?MODULE, 'N66055', gc}), TotalAngle) end)(erlang:get({This, imageSwtRotationUtil}));
             false ->
             'PreLogUtil':put(allbinary_java:string_concat(["No rotation for: ", (erlang:get({Image, '$class'})):toString(Image)]), This, "rotateImage")
         end

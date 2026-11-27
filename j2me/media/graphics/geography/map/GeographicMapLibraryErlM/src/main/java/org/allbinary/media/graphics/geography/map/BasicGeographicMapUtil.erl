@@ -100,6 +100,7 @@ createAllBinaryTiledLayerArray(This, GeographicMapInterfaceArray) when (is_tuple
 
 getAllBinaryTiledLayerArray(This, GeographicMapInterfaceArray, TiledLayerArray, StartIndex) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(TiledLayerArray) orelse TiledLayerArray =:= undefined), is_integer(StartIndex) ->
         erlang:put({local, ?MODULE, 'N67009', tiledLayerArray}, TiledLayerArray),
+        try
         erlang:put({local, ?MODULE, 'N67009', geographicMapInterface}, undefined),
         Size = array:size(GeographicMapInterfaceArray),
         erlang:put({local, ?MODULE, 'N67009', count}, 0),
@@ -109,7 +110,10 @@ getAllBinaryTiledLayerArray(This, GeographicMapInterfaceArray, TiledLayerArray, 
             erlang:put({local, ?MODULE, 'N67009', tiledLayerArray}, array:set(allbinary_java:first(erlang:get({local, ?MODULE, 'N67009', count}), erlang:put({local, ?MODULE, 'N67009', count}, erlang:get({local, ?MODULE, 'N67009', count}) + 1)), (fun(Target_N67194) -> (erlang:get({Target_N67194, '$class'})):getAllBinaryTiledLayer(Target_N67194) end)(erlang:get({local, ?MODULE, 'N67009', geographicMapInterface})), erlang:get({local, ?MODULE, 'N67009', tiledLayerArray}))),
             Loop();
         false -> ok end end)(),
-        erlang:get({local, ?MODULE, 'N67009', tiledLayerArray}).
+        erlang:get({local, ?MODULE, 'N67009', tiledLayerArray})
+        after
+            allbinary_java:publish_array_update(TiledLayerArray, erlang:get({local, ?MODULE, 'N67009', tiledLayerArray})),
+            ok end.
 
 move(This, GeographicMapInterfaceArray, Dx, Dy) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
         erlang:put({local, ?MODULE, 'N67404', geographicMapInterface}, undefined),

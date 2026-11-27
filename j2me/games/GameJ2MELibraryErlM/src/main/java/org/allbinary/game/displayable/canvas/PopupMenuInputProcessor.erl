@@ -12,11 +12,11 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.input.GameInputStrings
 % import org.allbinary.game.input.event.GameKeyEvent
 % import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.displayable.MyCanvas
 % import org.allbinary.input.motion.gesture.MotionGestureInput
 % import org.allbinary.input.motion.gesture.TouchMotionGestureFactory
@@ -62,7 +62,7 @@ init(This, Rectangle) ->
 % throws Exception
 processInput(This, Key) when is_integer(Key) ->
         try
-        case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'KEY_STAR'))) of
+        case (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_STAR'))) of
             true ->
             GameCanvas = (erlang:get({This, '$class'})):getCanvas(This),
             (erlang:get({GameCanvas, '$class'})):toggleMenu(GameCanvas),
@@ -81,14 +81,14 @@ processInputList(This) ->
             MotionInputsIndex = (erlang:get({This, '$class'})):processMotionInputs(This),
             List = (erlang:get({This, '$class'})):getGameKeyEventList(This),
             Size = (erlang:get({List, '$class'})):size(List),
-            erlang:put({local, ?MODULE, 'N66676', key}, 0),
-            erlang:put({local, ?MODULE, 'N66676', gameKeyEvent}, undefined),
+            erlang:put({local, ?MODULE, 'N66682', key}, 0),
+            erlang:put({local, ?MODULE, 'N66682', gameKeyEvent}, undefined),
             try lists:foreach(fun(Index) ->
-                erlang:put({local, ?MODULE, 'N66676', gameKeyEvent}, array:get(Index, erlang:get({List, objectArray}))),
-                case (erlang:get({local, ?MODULE, 'N66676', gameKeyEvent}) =/= undefined) of
+                erlang:put({local, ?MODULE, 'N66682', gameKeyEvent}, array:get(Index, erlang:get({List, objectArray}))),
+                case (erlang:get({local, ?MODULE, 'N66682', gameKeyEvent}) =/= undefined) of
                     true ->
-                    erlang:put({local, ?MODULE, 'N66676', key}, (fun(Target_N66982) -> (erlang:get({Target_N66982, '$class'})):getKey(Target_N66982) end)(erlang:get({local, ?MODULE, 'N66676', gameKeyEvent}))),
-                    case ((erlang:get({This, '$class'})):processInput(This, erlang:get({local, ?MODULE, 'N66676', key})) =:= 1) of
+                    erlang:put({local, ?MODULE, 'N66682', key}, (fun(Target_N66988) -> (erlang:get({Target_N66988, '$class'})):getKey(Target_N66988) end)(erlang:get({local, ?MODULE, 'N66682', gameKeyEvent}))),
+                    case ((erlang:get({This, '$class'})):processInput(This, erlang:get({local, ?MODULE, 'N66682', key})) =:= 1) of
                         true ->
                         throw('$break');
                         false -> ok
@@ -104,21 +104,21 @@ processInputList(This) ->
                 throw({'$return', (-1)})
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N67222) -> (erlang:get({Target_N67222, '$class'})):put(Target_N67222, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'GameInputStrings':getInstance(), 'PROCESS_INPUT'}), E) end)(erlang:get({This, logUtil})),
+            (fun(Target_N67228) -> (erlang:get({Target_N67228, '$class'})):put(Target_N67228, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'GameInputStrings':getInstance(), 'PROCESS_INPUT'}), E) end)(erlang:get({This, logUtil})),
             throw({'$return', (-1)})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 processMotionInputs(This) ->
-        LastIndex = ((fun(Target_N67404) -> (erlang:get({Target_N67404, '$class'})):size(Target_N67404) end)(erlang:get({This, motionGestureEventList})) - 1),
+        LastIndex = ((fun(Target_N67410) -> (erlang:get({Target_N67410, '$class'})):size(Target_N67410) end)(erlang:get({This, motionGestureEventList})) - 1),
         case (LastIndex >= 0) of
             true ->
             MotionGestureEvent = array:get(LastIndex, erlang:get({erlang:get({This, motionGestureEventList}), objectArray})),
             (erlang:get({This, '$class'})):processMotionInput(This, MotionGestureEvent);
             false -> ok
         end,
-        (fun(Target_N67574) -> (erlang:get({Target_N67574, '$class'})):clear(Target_N67574) end)(erlang:get({This, motionGestureEventList})),
+        (fun(Target_N67580) -> (erlang:get({Target_N67580, '$class'})):clear(Target_N67580) end)(erlang:get({This, motionGestureEventList})),
         LastIndex.
 
 % throws Exception
@@ -126,7 +126,7 @@ processMotionInput(This, MotionGestureEvent) ->
         try
         case (MotionGestureEvent =:= undefined) of
             true ->
-            (fun(Target_N67674) -> (erlang:get({Target_N67674, '$class'})):putF(Target_N67674, "Exception: Bug", This, erlang:get({erlang:get({This, gameInputStrings}), 'PROCESS_MOTION_INPUT'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N67680) -> (erlang:get({Target_N67680, '$class'})):putF(Target_N67680, "Exception: Bug", This, erlang:get({erlang:get({This, gameInputStrings}), 'PROCESS_MOTION_INPUT'})) end)(erlang:get({This, logUtil})),
             throw({'$return', ok});
             false -> ok
         end,
@@ -135,10 +135,10 @@ processMotionInput(This, MotionGestureEvent) ->
         case (MotionGestureInput =:= erlang:get({TouchMotionGestureFactory, 'RELEASED'})) of
             true ->
             Point = (erlang:get({MotionGestureEvent, '$class'})):getCurrentPoint(MotionGestureEvent),
-            RectPoint = (fun(Target_N67928) -> (erlang:get({Target_N67928, '$class'})):getPoint(Target_N67928) end)(erlang:get({This, rectangle})),
-            case (fun(Target_N67970) -> (erlang:get({Target_N67970, '$class'})):isInside(Target_N67970, (erlang:get({RectPoint, '$class'})):getX(RectPoint), (erlang:get({RectPoint, '$class'})):getY(RectPoint), ((fun(Target_N68026) -> (erlang:get({Target_N68026, '$class'})):getMaxX(Target_N68026) end)(erlang:get({This, rectangle})) + 20), (fun(Target_N68054) -> (erlang:get({Target_N68054, '$class'})):getMaxY(Target_N68054) end)(erlang:get({This, rectangle})), (erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point)) end)(erlang:get({This, rectangleCollisionUtil})) of
+            RectPoint = (fun(Target_N67934) -> (erlang:get({Target_N67934, '$class'})):getPoint(Target_N67934) end)(erlang:get({This, rectangle})),
+            case (fun(Target_N67976) -> (erlang:get({Target_N67976, '$class'})):isInside(Target_N67976, (erlang:get({RectPoint, '$class'})):getX(RectPoint), (erlang:get({RectPoint, '$class'})):getY(RectPoint), ((fun(Target_N68032) -> (erlang:get({Target_N68032, '$class'})):getMaxX(Target_N68032) end)(erlang:get({This, rectangle})) + 20), (fun(Target_N68060) -> (erlang:get({Target_N68060, '$class'})):getMaxY(Target_N68060) end)(erlang:get({This, rectangle})), (erlang:get({Point, '$class'})):getX(Point), (erlang:get({Point, '$class'})):getY(Point)) end)(erlang:get({This, rectangleCollisionUtil})) of
                 true ->
-                case (fun(Target_N68115) -> (erlang:get({Target_N68115, '$class'})):isTimeTNT(Target_N68115) end)(erlang:get({This, clickTimeHelper})) of
+                case (fun(Target_N68121) -> (erlang:get({Target_N68121, '$class'})):isTimeTNT(Target_N68121) end)(erlang:get({This, clickTimeHelper})) of
                     true ->
                     GameCanvas = (erlang:get({This, '$class'})):getCanvas(This),
                     (erlang:get({GameCanvas, '$class'})):toggleMenu(GameCanvas);

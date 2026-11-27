@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.image
 % import java.io.InputStream
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.TsUtil
 % import org.allbinary.logic.communication.log.LogUtil
@@ -59,30 +59,30 @@ new() ->
 
 % throws Exception
 get(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:= undefined), is_integer(Width), is_integer(Height) ->
-        erlang:put({local, ?MODULE, 'N66187', foundIndex}, (erlang:get({This, '$class'})):getIndexWH(This, Width, Height)),
-        erlang:put({local, ?MODULE, 'N66187', image}, (erlang:get({This, '$class'})):getFromAvailable(This, erlang:get({local, ?MODULE, 'N66187', foundIndex}), Width, Height)),
-        case (erlang:get({local, ?MODULE, 'N66187', image}) =:= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
+        erlang:put({local, ?MODULE, 'N66188', foundIndex}, (erlang:get({This, '$class'})):getIndexWH(This, Width, Height)),
+        erlang:put({local, ?MODULE, 'N66188', image}, (erlang:get({This, '$class'})):getFromAvailable(This, erlang:get({local, ?MODULE, 'N66188', foundIndex}), Width, Height)),
+        case (erlang:get({local, ?MODULE, 'N66188', image}) =:= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
             erlang:put({This, volume}, (erlang:get({This, volume}) + (Width * Height))),
             case (erlang:get({This, volume}) > 32000) of
                 true ->
-                (fun(Target_N66422) -> (erlang:get({Target_N66422, '$class'})):gc(Target_N66422) end)(erlang:get({This, tsUtil})),
+                (fun(Target_N66424) -> (erlang:get({Target_N66424, '$class'})):gc(Target_N66424) end)(erlang:get({This, tsUtil})),
                 erlang:put({This, volume}, 0);
                 false -> ok
             end,
-            erlang:put({local, ?MODULE, 'N66187', image}, (erlang:get({This, '$class'})):createImage(This, Caller, Width, Height)),
-            case (erlang:get({local, ?MODULE, 'N66187', foundIndex}) =:= (-1)) of
+            erlang:put({local, ?MODULE, 'N66188', image}, (erlang:get({This, '$class'})):createImage(This, Caller, Width, Height)),
+            case (erlang:get({local, ?MODULE, 'N66188', foundIndex}) =:= (-1)) of
                 true ->
-                erlang:put({local, ?MODULE, 'N66187', foundIndex}, erlang:get({This, nextIndex})),
+                erlang:put({local, ?MODULE, 'N66188', foundIndex}, erlang:get({This, nextIndex})),
                 erlang:put({This, widths}, array:set(erlang:get({This, nextIndex}), Width, erlang:get({This, widths}))),
                 erlang:put({This, heights}, array:set(erlang:get({This, nextIndex}), Height, erlang:get({This, heights}))),
                 erlang:put({This, nextIndex}, erlang:get({This, nextIndex}) + 1);
                 false -> ok
             end,
-            (fun(Target_N66706) -> (erlang:get({Target_N66706, '$class'})):add(Target_N66706, erlang:get({local, ?MODULE, 'N66187', image})) end)(array:get(erlang:get({local, ?MODULE, 'N66187', foundIndex}), erlang:get({This, listOfList})));
+            (fun(Target_N66708) -> (erlang:get({Target_N66708, '$class'})):add(Target_N66708, erlang:get({local, ?MODULE, 'N66188', image})) end)(array:get(erlang:get({local, ?MODULE, 'N66188', foundIndex}), erlang:get({This, listOfList})));
             false -> ok
         end,
-        erlang:get({local, ?MODULE, 'N66187', image});
+        erlang:get({local, ?MODULE, 'N66188', image});
 get(This, Argument1, Argument2, Argument3) ->
     'ImageCacheBase':get(This, Argument1, Argument2, Argument3).
 
@@ -90,26 +90,26 @@ get(This, Argument1, Argument2, Argument3) ->
 get(This, Key) ->
         ResourceUtil = 'ResourceUtil':getInstance(),
         ResourceId = (erlang:get({ResourceUtil, '$class'})):getResourceId(ResourceUtil, Key),
-        erlang:put({local, ?MODULE, 'N66875', image}, (erlang:get({This, '$class'})):getImage(This, ResourceId)),
-        case (erlang:get({local, ?MODULE, 'N66875', image}) =:= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
+        erlang:put({local, ?MODULE, 'N66878', image}, (erlang:get({This, '$class'})):getImage(This, ResourceId)),
+        case (erlang:get({local, ?MODULE, 'N66878', image}) =:= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
             InputStream = undefined,
             try
-                (fun(Target_N67144) -> (erlang:get({Target_N67144, '$class'})):putF(Target_N67144, 'Memory':getInfo(), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
-                erlang:put({local, ?MODULE, 'N66875', image}, (erlang:get({This, '$class'})):createImage(This, Key, InputStream))
+                (fun(Target_N67148) -> (erlang:get({Target_N67148, '$class'})):putF(Target_N67148, 'Memory':getInfo(), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
+                erlang:put({local, ?MODULE, 'N66878', image}, (erlang:get({This, '$class'})):createImage(This, Key, InputStream))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (fun(Target_N67267) -> (erlang:get({Target_N67267, '$class'})):put(Target_N67267, "Exception: Trying Again After GC", This, erlang:get({erlang:get({This, commonStrings}), 'GET'}), E) end)(erlang:get({This, logUtil})),
-                (fun(Target_N67327) -> (erlang:get({Target_N67327, '$class'})):putF(Target_N67327, (fun(Target_N67347) -> (erlang:get({Target_N67347, '$class'})):toString(Target_N67347) end)((fun(Target_N67354) -> (erlang:get({Target_N67354, '$class'})):append(Target_N67354, (erlang:get({InputStream, '$class'})):toString(InputStream)) end)((fun(Target_N67361) -> (erlang:get({Target_N67361, '$class'})):append(Target_N67361, "InputStream: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
-                (fun(Target_N67437) -> (erlang:get({Target_N67437, '$class'})):gc(Target_N67437) end)(erlang:get({This, tsUtil})),
-                (fun(Target_N67460) -> (erlang:get({Target_N67460, '$class'})):gc(Target_N67460) end)(erlang:get({This, tsUtil})),
-                (fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):putF(Target_N67483, 'Memory':getInfo(), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
+                (fun(Target_N67271) -> (erlang:get({Target_N67271, '$class'})):put(Target_N67271, "Exception: Trying Again After GC", This, erlang:get({erlang:get({This, commonStrings}), 'GET'}), E) end)(erlang:get({This, logUtil})),
+                (fun(Target_N67331) -> (erlang:get({Target_N67331, '$class'})):putF(Target_N67331, (fun(Target_N67351) -> (erlang:get({Target_N67351, '$class'})):toString(Target_N67351) end)((fun(Target_N67358) -> (erlang:get({Target_N67358, '$class'})):append(Target_N67358, (erlang:get({InputStream, '$class'})):toString(InputStream)) end)((fun(Target_N67365) -> (erlang:get({Target_N67365, '$class'})):append(Target_N67365, "InputStream: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
+                (fun(Target_N67441) -> (erlang:get({Target_N67441, '$class'})):gc(Target_N67441) end)(erlang:get({This, tsUtil})),
+                (fun(Target_N67464) -> (erlang:get({Target_N67464, '$class'})):gc(Target_N67464) end)(erlang:get({This, tsUtil})),
+                (fun(Target_N67487) -> (erlang:get({Target_N67487, '$class'})):putF(Target_N67487, 'Memory':getInfo(), This, erlang:get({erlang:get({This, commonStrings}), 'GET'})) end)(erlang:get({This, logUtil})),
                 timer:sleep(100),
-                erlang:put({local, ?MODULE, 'N66875', image}, (erlang:get({This, '$class'})):createImage(This, Key, InputStream))
+                erlang:put({local, ?MODULE, 'N66878', image}, (erlang:get({This, '$class'})):createImage(This, Key, InputStream))
             end,
-            (fun(Target_N67643) -> (erlang:get({Target_N67643, '$class'})):put(Target_N67643, ResourceId, erlang:get({local, ?MODULE, 'N66875', image})) end)(erlang:get({This, hashtable}));
+            (fun(Target_N67647) -> (erlang:get({Target_N67647, '$class'})):put(Target_N67647, ResourceId, erlang:get({local, ?MODULE, 'N66878', image})) end)(erlang:get({This, hashtable}));
             false -> ok
         end,
-        erlang:get({local, ?MODULE, 'N66875', image}).
+        erlang:get({local, ?MODULE, 'N66878', image}).
 
 getIndex(This, Key) ->
         try
@@ -123,13 +123,13 @@ getIndex(This, Key) ->
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
-        (fun(Target_N68053) -> (erlang:get({Target_N68053, '$class'})):putF(Target_N68053, (fun(Target_N68073) -> (erlang:get({Target_N68073, '$class'})):toString(Target_N68073) end)((fun(Target_N68080) -> (erlang:get({Target_N68080, '$class'})):append(Target_N68080, (fun(Target_N68116) -> (erlang:get({Target_N68116, '$class'})):toString(Target_N68116, Key) end)('StringUtil':getInstance())) end)((fun(Target_N68087) -> (erlang:get({Target_N68087, '$class'})):append(Target_N68087, "unable to find key: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N68058) -> (erlang:get({Target_N68058, '$class'})):putF(Target_N68058, (fun(Target_N68078) -> (erlang:get({Target_N68078, '$class'})):toString(Target_N68078) end)((fun(Target_N68085) -> (erlang:get({Target_N68085, '$class'})):append(Target_N68085, (fun(Target_N68121) -> (erlang:get({Target_N68121, '$class'})):toString(Target_N68121, Key) end)('StringUtil':getInstance())) end)((fun(Target_N68092) -> (erlang:get({Target_N68092, '$class'})):append(Target_N68092, "unable to find key: ") end)('StringMaker':new()))), This, erlang:get({erlang:get({This, commonStrings}), 'RUN'})) end)(erlang:get({This, logUtil})),
         erlang:error({'RuntimeException'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 createImage(This, Key, InputStream) ->
-        'Image':createImageLater(Key, (-1), (-1)).
+        'MidpImage':createImageLater(Key, (-1), (-1)).
 
 isLazy(This) ->
         erlang:error({'RuntimeException'}).

@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.hud.basic
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.AnimationInterface
 % import org.allbinary.game.health.HealthInterface
 % import org.allbinary.graphics.Anchor
@@ -42,14 +42,14 @@ new(AnimationInterface, HealthInterface, Location, Direction) when is_integer(Lo
 '$init'(This, AnimationInterface, HealthInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
         'HealthGraphic':'$init'(This, AnimationInterface, HealthInterface, Location, Direction),
         init_fields(This),
-        erlang:put({This, image}, array:new((fun(Target_N65876) -> (erlang:get({Target_N65876, '$class'})):getMaxHealth(Target_N65876) end)(erlang:get({This, healthInterface})), {default, undefined})),
+        erlang:put({This, image}, array:new((fun(Target_N65879) -> (erlang:get({Target_N65879, '$class'})):getMaxHealth(Target_N65879) end)(erlang:get({This, healthInterface})), {default, undefined})),
         ImageCacheFactory = 'ImageCacheFactory':getInstance(),
         lists:foreach(fun(NumOfHealth) ->
             erlang:put({This, image}, array:set(NumOfHealth, (erlang:get({ImageCacheFactory, '$class'})):get(ImageCacheFactory, This, (NumOfHealth + (1 * 10)), 10), erlang:get({This, image})))
         end, lists:seq(0, erlang:get({This, max}))),
         lists:foreach(fun(NumOfHealth) ->
             lists:foreach(fun(Index) ->
-                (fun(Target_N66120) -> (erlang:get({Target_N66120, '$class'})):paint(Target_N66120, (fun(Target_N66140) -> (erlang:get({Target_N66140, '$class'})):getGraphics(Target_N66140) end)(array:get(NumOfHealth, erlang:get({This, image}))), (NumOfHealth * 10), 0) end)(erlang:get({This, animationInterface}))
+                (fun(Target_N66123) -> (erlang:get({Target_N66123, '$class'})):paint(Target_N66123, (fun(Target_N66143) -> (erlang:get({Target_N66143, '$class'})):getGraphics(Target_N66143) end)(array:get(NumOfHealth, erlang:get({This, image}))), (NumOfHealth * 10), 0) end)(erlang:get({This, animationInterface}))
             end, lists:seq(0, NumOfHealth - 1))
         end, lists:seq(0, erlang:get({This, max}))).
 

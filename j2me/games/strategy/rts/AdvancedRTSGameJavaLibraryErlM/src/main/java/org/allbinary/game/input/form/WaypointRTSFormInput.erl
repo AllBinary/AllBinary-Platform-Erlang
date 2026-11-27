@@ -28,7 +28,7 @@
 % import org.allbinary.graphics.form.item.ABCustomItem
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.AllBinaryTiledLayer
 % import org.allbinary.game.layer.GeographicMapCellPositionAreaBase

@@ -12,8 +12,8 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.unit
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.ImageItem
+% import javax.microedition.lcdui.MidpImage
+% import javax.microedition.lcdui.MidpImageItem
 % import org.allbinary.game.layer.RTSGameStrings
 % import org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem
 % import org.allbinary.game.layer.item.RTSLayerTextAnimation
@@ -60,20 +60,20 @@ new(Resources) when (is_tuple(Resources) orelse Resources =:= undefined) ->
 
 % throws Exception
 createFlagItem(This, FlagResources, LayerInterfaceFactoryInterface) ->
-        erlang:put({local, ?MODULE, 'N66398', name}, erlang:get({FlagResources, 'NAME'})),
-        Index = allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66398', name}), erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
+        erlang:put({local, ?MODULE, 'N66400', name}, erlang:get({FlagResources, 'NAME'})),
+        Index = allbinary_java:index_of(erlang:get({local, ?MODULE, 'N66400', name}), erlang:get({erlang:get({This, commonSeps}), 'SPACE'})),
         case (Index >= 0) of
             true ->
-            erlang:put({local, ?MODULE, 'N66398', name}, string:slice(erlang:get({local, ?MODULE, 'N66398', name}), Index));
+            erlang:put({local, ?MODULE, 'N66400', name}, string:slice(erlang:get({local, ?MODULE, 'N66400', name}), Index));
             false -> ok
         end,
-        (erlang:get({This, '$class'})):createNamedFlagItem(This, FlagResources, erlang:get({local, ?MODULE, 'N66398', name}), LayerInterfaceFactoryInterface).
+        (erlang:get({This, '$class'})):createNamedFlagItem(This, FlagResources, erlang:get({local, ?MODULE, 'N66400', name}), LayerInterfaceFactoryInterface).
 
 % throws Exception
 createNamedFlagItem(This, FlagResources, Name, LayerInterfaceFactoryInterface) when (is_list(Name) orelse Name =:= undefined) ->
         IMAGE_CACHE = 'GameFeatureImageCacheFactory':getInstance(),
         Image = (erlang:get({IMAGE_CACHE, '$class'})):getWithKey(IMAGE_CACHE, erlang:get({FlagResources, 'RESOURCE_ICON'})),
-        Item = 'LayerInterfaceFactoryImageItem':new(Name, Image, erlang:get(allbinary_java:static_key('ImageItem', 'LAYOUT_DEFAULT')), erlang:get({FlagResources, 'NAME'}), erlang:get({This, basicColor}), array:from_list(['RTSLayerTextAnimation':new(erlang:get({'RTSGameStrings':getInstance(), 'DRAGGABLE'}), Image)]), LayerInterfaceFactoryInterface),
+        Item = 'LayerInterfaceFactoryImageItem':new(Name, Image, erlang:get(allbinary_java:static_key('MidpImageItem', 'LAYOUT_DEFAULT')), erlang:get({FlagResources, 'NAME'}), erlang:get({This, basicColor}), array:from_list(['RTSLayerTextAnimation':new(erlang:get({'RTSGameStrings':getInstance(), 'DRAGGABLE'}), Image)]), LayerInterfaceFactoryInterface),
         Item.
 
 % throws Exception

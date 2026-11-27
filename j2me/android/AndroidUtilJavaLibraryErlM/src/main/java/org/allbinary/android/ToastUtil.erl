@@ -5,6 +5,7 @@
 % import android.widget.Toast
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.string.CommonStrings
+% import org.allbinary.android.ToastUtil.MakeToast
 
 -module('ToastUtil').
 -allbinary_package('org.allbinary.android').
@@ -34,5 +35,4 @@ getInstance() ->
 
 makeToast(This, View, Context, Message, Time) when (is_list(Message) orelse Message =:= undefined), is_integer(Time) ->
         (erlang:get({View, '$class'})):post(View, 'MakeToast':new(Context, Message, Time)).
-% Java nested class MakeToast: move it to its own module 'MakeToast'
 

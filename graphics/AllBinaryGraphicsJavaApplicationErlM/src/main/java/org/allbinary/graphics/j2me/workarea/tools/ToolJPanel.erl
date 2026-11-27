@@ -19,6 +19,24 @@
 % import javax.swing.JButton
 % import javax.swing.JList
 % import javax.swing.JPanel
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_1
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_2
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_3
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_4
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_5
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_6
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_7
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_8
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_9
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_10
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_11
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_12
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_13
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_14
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_15
+% import org.allbinary.graphics.j2me.workarea.tools.ToolJPanel.ToolJPanel_Anon_initComponents_16
+% import org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem
+% import org.allbinary.graphics.j2me.workarea.tools.ToolFactory
 
 -module('ToolJPanel').
 -allbinary_package('org.allbinary.graphics.j2me.workarea.tools').
@@ -82,151 +100,119 @@ initComponents(This) ->
         erlang:put({This, colorJPanel}, 'JPanel':new()),
         erlang:put({This, colorJList}, 'JList':new()),
         (erlang:get({This, '$class'})):setLayout(This, 'GridLayout':new(17, 1)),
-        (fun(Target_N66416) -> (erlang:get({Target_N66416, '$class'})):setFont(Target_N66416, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, lineJButton})),
-        (fun(Target_N66470) -> (erlang:get({Target_N66470, '$class'})):setText(Target_N66470, 'LinesGraphicItem':getStaticName()) end)(erlang:get({This, lineJButton})),
-        (fun(Target_N66509) -> (erlang:get({Target_N66509, '$class'})):addMouseListener(Target_N66509, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mouseClicked
-) end)(erlang:get({This, lineJButton})),
+        (fun(Target_N66914) -> (erlang:get({Target_N66914, '$class'})):setFont(Target_N66914, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, lineJButton})),
+        (fun(Target_N66968) -> (erlang:get({Target_N66968, '$class'})):setText(Target_N66968, 'LinesGraphicItem':getStaticName()) end)(erlang:get({This, lineJButton})),
+        (fun(Target_N67007) -> (erlang:get({Target_N67007, '$class'})):addMouseListener(Target_N67007, 'ToolJPanel_Anon_initComponents_1':new(This)) end)(erlang:get({This, lineJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, lineJButton})),
-        (fun(Target_N66641) -> (erlang:get({Target_N66641, '$class'})):setFont(Target_N66641, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, rectJButton})),
-        (fun(Target_N66694) -> (erlang:get({Target_N66694, '$class'})):setText(Target_N66694, "Rect") end)(erlang:get({This, rectJButton})),
-        (fun(Target_N66724) -> (erlang:get({Target_N66724, '$class'})):addMouseListener(Target_N66724, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mouseClicked
-) end)(erlang:get({This, rectJButton})),
+        (fun(Target_N67071) -> (erlang:get({Target_N67071, '$class'})):setFont(Target_N67071, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, rectJButton})),
+        (fun(Target_N67124) -> (erlang:get({Target_N67124, '$class'})):setText(Target_N67124, "Rect") end)(erlang:get({This, rectJButton})),
+        (fun(Target_N67154) -> (erlang:get({Target_N67154, '$class'})):addMouseListener(Target_N67154, 'ToolJPanel_Anon_initComponents_2':new(This)) end)(erlang:get({This, rectJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, rectJButton})),
-        (fun(Target_N66859) -> (erlang:get({Target_N66859, '$class'})):setFont(Target_N66859, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, arcJButton})),
-        (fun(Target_N66912) -> (erlang:get({Target_N66912, '$class'})):setText(Target_N66912, "Arc") end)(erlang:get({This, arcJButton})),
-        (fun(Target_N66942) -> (erlang:get({Target_N66942, '$class'})):addMouseListener(Target_N66942, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, arcJButton})),
+        (fun(Target_N67221) -> (erlang:get({Target_N67221, '$class'})):setFont(Target_N67221, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, arcJButton})),
+        (fun(Target_N67274) -> (erlang:get({Target_N67274, '$class'})):setText(Target_N67274, "Arc") end)(erlang:get({This, arcJButton})),
+        (fun(Target_N67304) -> (erlang:get({Target_N67304, '$class'})):addMouseListener(Target_N67304, 'ToolJPanel_Anon_initComponents_3':new(This)) end)(erlang:get({This, arcJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, arcJButton})),
-        (fun(Target_N67077) -> (erlang:get({Target_N67077, '$class'})):setFont(Target_N67077, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, stringJButton})),
-        (fun(Target_N67130) -> (erlang:get({Target_N67130, '$class'})):setText(Target_N67130, "String") end)(erlang:get({This, stringJButton})),
-        (fun(Target_N67160) -> (erlang:get({Target_N67160, '$class'})):addMouseListener(Target_N67160, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, stringJButton})),
+        (fun(Target_N67371) -> (erlang:get({Target_N67371, '$class'})):setFont(Target_N67371, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, stringJButton})),
+        (fun(Target_N67424) -> (erlang:get({Target_N67424, '$class'})):setText(Target_N67424, "String") end)(erlang:get({This, stringJButton})),
+        (fun(Target_N67454) -> (erlang:get({Target_N67454, '$class'})):addMouseListener(Target_N67454, 'ToolJPanel_Anon_initComponents_4':new(This)) end)(erlang:get({This, stringJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, stringJButton})),
-        (fun(Target_N67295) -> (erlang:get({Target_N67295, '$class'})):setFont(Target_N67295, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, charJButton})),
-        (fun(Target_N67348) -> (erlang:get({Target_N67348, '$class'})):setText(Target_N67348, "Char") end)(erlang:get({This, charJButton})),
-        (fun(Target_N67378) -> (erlang:get({Target_N67378, '$class'})):addMouseListener(Target_N67378, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, charJButton})),
+        (fun(Target_N67521) -> (erlang:get({Target_N67521, '$class'})):setFont(Target_N67521, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, charJButton})),
+        (fun(Target_N67574) -> (erlang:get({Target_N67574, '$class'})):setText(Target_N67574, "Char") end)(erlang:get({This, charJButton})),
+        (fun(Target_N67604) -> (erlang:get({Target_N67604, '$class'})):addMouseListener(Target_N67604, 'ToolJPanel_Anon_initComponents_5':new(This)) end)(erlang:get({This, charJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, charJButton})),
-        (fun(Target_N67513) -> (erlang:get({Target_N67513, '$class'})):setFont(Target_N67513, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, roundRectJButton})),
-        (fun(Target_N67566) -> (erlang:get({Target_N67566, '$class'})):setText(Target_N67566, "Round Rect") end)(erlang:get({This, roundRectJButton})),
-        (fun(Target_N67596) -> (erlang:get({Target_N67596, '$class'})):addMouseListener(Target_N67596, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, roundRectJButton})),
+        (fun(Target_N67671) -> (erlang:get({Target_N67671, '$class'})):setFont(Target_N67671, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, roundRectJButton})),
+        (fun(Target_N67724) -> (erlang:get({Target_N67724, '$class'})):setText(Target_N67724, "Round Rect") end)(erlang:get({This, roundRectJButton})),
+        (fun(Target_N67754) -> (erlang:get({Target_N67754, '$class'})):addMouseListener(Target_N67754, 'ToolJPanel_Anon_initComponents_6':new(This)) end)(erlang:get({This, roundRectJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, roundRectJButton})),
-        (fun(Target_N67731) -> (erlang:get({Target_N67731, '$class'})):setFont(Target_N67731, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, imageJButton})),
-        (fun(Target_N67784) -> (erlang:get({Target_N67784, '$class'})):setText(Target_N67784, "Image") end)(erlang:get({This, imageJButton})),
-        (fun(Target_N67814) -> (erlang:get({Target_N67814, '$class'})):addMouseListener(Target_N67814, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, imageJButton})),
+        (fun(Target_N67821) -> (erlang:get({Target_N67821, '$class'})):setFont(Target_N67821, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, imageJButton})),
+        (fun(Target_N67874) -> (erlang:get({Target_N67874, '$class'})):setText(Target_N67874, "Image") end)(erlang:get({This, imageJButton})),
+        (fun(Target_N67904) -> (erlang:get({Target_N67904, '$class'})):addMouseListener(Target_N67904, 'ToolJPanel_Anon_initComponents_7':new(This)) end)(erlang:get({This, imageJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, imageJButton})),
-        (fun(Target_N67949) -> (erlang:get({Target_N67949, '$class'})):setFont(Target_N67949, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, fillArcJButton})),
-        (fun(Target_N68002) -> (erlang:get({Target_N68002, '$class'})):setText(Target_N68002, "Fill Arc") end)(erlang:get({This, fillArcJButton})),
-        (fun(Target_N68032) -> (erlang:get({Target_N68032, '$class'})):addMouseListener(Target_N68032, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, fillArcJButton})),
+        (fun(Target_N67971) -> (erlang:get({Target_N67971, '$class'})):setFont(Target_N67971, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, fillArcJButton})),
+        (fun(Target_N68024) -> (erlang:get({Target_N68024, '$class'})):setText(Target_N68024, "Fill Arc") end)(erlang:get({This, fillArcJButton})),
+        (fun(Target_N68054) -> (erlang:get({Target_N68054, '$class'})):addMouseListener(Target_N68054, 'ToolJPanel_Anon_initComponents_8':new(This)) end)(erlang:get({This, fillArcJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, fillArcJButton})),
-        (fun(Target_N68167) -> (erlang:get({Target_N68167, '$class'})):setFont(Target_N68167, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, fillRectJButton})),
-        (fun(Target_N68220) -> (erlang:get({Target_N68220, '$class'})):setText(Target_N68220, "Fill Rect") end)(erlang:get({This, fillRectJButton})),
-        (fun(Target_N68250) -> (erlang:get({Target_N68250, '$class'})):addMouseListener(Target_N68250, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, fillRectJButton})),
+        (fun(Target_N68121) -> (erlang:get({Target_N68121, '$class'})):setFont(Target_N68121, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, fillRectJButton})),
+        (fun(Target_N68174) -> (erlang:get({Target_N68174, '$class'})):setText(Target_N68174, "Fill Rect") end)(erlang:get({This, fillRectJButton})),
+        (fun(Target_N68204) -> (erlang:get({Target_N68204, '$class'})):addMouseListener(Target_N68204, 'ToolJPanel_Anon_initComponents_9':new(This)) end)(erlang:get({This, fillRectJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, fillRectJButton})),
-        (fun(Target_N68385) -> (erlang:get({Target_N68385, '$class'})):setFont(Target_N68385, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, fillRoundRectJButton})),
-        (fun(Target_N68438) -> (erlang:get({Target_N68438, '$class'})):setText(Target_N68438, "Fill Rnd Rect") end)(erlang:get({This, fillRoundRectJButton})),
-        (fun(Target_N68468) -> (erlang:get({Target_N68468, '$class'})):addMouseListener(Target_N68468, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, fillRoundRectJButton})),
+        (fun(Target_N68271) -> (erlang:get({Target_N68271, '$class'})):setFont(Target_N68271, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, fillRoundRectJButton})),
+        (fun(Target_N68324) -> (erlang:get({Target_N68324, '$class'})):setText(Target_N68324, "Fill Rnd Rect") end)(erlang:get({This, fillRoundRectJButton})),
+        (fun(Target_N68354) -> (erlang:get({Target_N68354, '$class'})):addMouseListener(Target_N68354, 'ToolJPanel_Anon_initComponents_10':new(This)) end)(erlang:get({This, fillRoundRectJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, fillRoundRectJButton})),
-        (fun(Target_N68603) -> (erlang:get({Target_N68603, '$class'})):setFont(Target_N68603, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedLineJButton})),
-        (fun(Target_N68656) -> (erlang:get({Target_N68656, '$class'})):setText(Target_N68656, "Dot Line") end)(erlang:get({This, dottedLineJButton})),
-        (fun(Target_N68686) -> (erlang:get({Target_N68686, '$class'})):addMouseListener(Target_N68686, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, dottedLineJButton})),
+        (fun(Target_N68421) -> (erlang:get({Target_N68421, '$class'})):setFont(Target_N68421, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedLineJButton})),
+        (fun(Target_N68474) -> (erlang:get({Target_N68474, '$class'})):setText(Target_N68474, "Dot Line") end)(erlang:get({This, dottedLineJButton})),
+        (fun(Target_N68504) -> (erlang:get({Target_N68504, '$class'})):addMouseListener(Target_N68504, 'ToolJPanel_Anon_initComponents_11':new(This)) end)(erlang:get({This, dottedLineJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, dottedLineJButton})),
-        (fun(Target_N68821) -> (erlang:get({Target_N68821, '$class'})):setFont(Target_N68821, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedRectButton})),
-        (fun(Target_N68874) -> (erlang:get({Target_N68874, '$class'})):setText(Target_N68874, "Dot Rect") end)(erlang:get({This, dottedRectButton})),
-        (fun(Target_N68904) -> (erlang:get({Target_N68904, '$class'})):addMouseListener(Target_N68904, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, dottedRectButton})),
+        (fun(Target_N68571) -> (erlang:get({Target_N68571, '$class'})):setFont(Target_N68571, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedRectButton})),
+        (fun(Target_N68624) -> (erlang:get({Target_N68624, '$class'})):setText(Target_N68624, "Dot Rect") end)(erlang:get({This, dottedRectButton})),
+        (fun(Target_N68654) -> (erlang:get({Target_N68654, '$class'})):addMouseListener(Target_N68654, 'ToolJPanel_Anon_initComponents_12':new(This)) end)(erlang:get({This, dottedRectButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, dottedRectButton})),
-        (fun(Target_N69039) -> (erlang:get({Target_N69039, '$class'})):setFont(Target_N69039, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedArcJButton})),
-        (fun(Target_N69092) -> (erlang:get({Target_N69092, '$class'})):setText(Target_N69092, "Dot Arc") end)(erlang:get({This, dottedArcJButton})),
-        (fun(Target_N69122) -> (erlang:get({Target_N69122, '$class'})):addMouseListener(Target_N69122, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, dottedArcJButton})),
+        (fun(Target_N68721) -> (erlang:get({Target_N68721, '$class'})):setFont(Target_N68721, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedArcJButton})),
+        (fun(Target_N68774) -> (erlang:get({Target_N68774, '$class'})):setText(Target_N68774, "Dot Arc") end)(erlang:get({This, dottedArcJButton})),
+        (fun(Target_N68804) -> (erlang:get({Target_N68804, '$class'})):addMouseListener(Target_N68804, 'ToolJPanel_Anon_initComponents_13':new(This)) end)(erlang:get({This, dottedArcJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, dottedArcJButton})),
-        (fun(Target_N69257) -> (erlang:get({Target_N69257, '$class'})):setFont(Target_N69257, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedFillRectJButton})),
-        (fun(Target_N69310) -> (erlang:get({Target_N69310, '$class'})):setText(Target_N69310, "Dot Fill Rect") end)(erlang:get({This, dottedFillRectJButton})),
-        (fun(Target_N69340) -> (erlang:get({Target_N69340, '$class'})):addMouseListener(Target_N69340, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, dottedFillRectJButton})),
+        (fun(Target_N68871) -> (erlang:get({Target_N68871, '$class'})):setFont(Target_N68871, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedFillRectJButton})),
+        (fun(Target_N68924) -> (erlang:get({Target_N68924, '$class'})):setText(Target_N68924, "Dot Fill Rect") end)(erlang:get({This, dottedFillRectJButton})),
+        (fun(Target_N68954) -> (erlang:get({Target_N68954, '$class'})):addMouseListener(Target_N68954, 'ToolJPanel_Anon_initComponents_14':new(This)) end)(erlang:get({This, dottedFillRectJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, dottedFillRectJButton})),
-        (fun(Target_N69475) -> (erlang:get({Target_N69475, '$class'})):setFont(Target_N69475, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedFillArcJButton})),
-        (fun(Target_N69528) -> (erlang:get({Target_N69528, '$class'})):setText(Target_N69528, "Dot Fill Arc") end)(erlang:get({This, dottedFillArcJButton})),
-        (fun(Target_N69558) -> (erlang:get({Target_N69558, '$class'})):addMouseListener(Target_N69558, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, dottedFillArcJButton})),
+        (fun(Target_N69021) -> (erlang:get({Target_N69021, '$class'})):setFont(Target_N69021, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedFillArcJButton})),
+        (fun(Target_N69074) -> (erlang:get({Target_N69074, '$class'})):setText(Target_N69074, "Dot Fill Arc") end)(erlang:get({This, dottedFillArcJButton})),
+        (fun(Target_N69104) -> (erlang:get({Target_N69104, '$class'})):addMouseListener(Target_N69104, 'ToolJPanel_Anon_initComponents_15':new(This)) end)(erlang:get({This, dottedFillArcJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, dottedFillArcJButton})),
-        (fun(Target_N69693) -> (erlang:get({Target_N69693, '$class'})):setFont(Target_N69693, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedFillRountRectJButton})),
-        (fun(Target_N69746) -> (erlang:get({Target_N69746, '$class'})):setText(Target_N69746, "Dot Fill Rnd Rect") end)(erlang:get({This, dottedFillRountRectJButton})),
-        (fun(Target_N69776) -> (erlang:get({Target_N69776, '$class'})):addMouseListener(Target_N69776, 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mousePressed
-) end)(erlang:get({This, dottedFillRountRectJButton})),
+        (fun(Target_N69171) -> (erlang:get({Target_N69171, '$class'})):setFont(Target_N69171, 'Font':new("Dialog", 0, 10)) end)(erlang:get({This, dottedFillRountRectJButton})),
+        (fun(Target_N69224) -> (erlang:get({Target_N69224, '$class'})):setText(Target_N69224, "Dot Fill Rnd Rect") end)(erlang:get({This, dottedFillRountRectJButton})),
+        (fun(Target_N69254) -> (erlang:get({Target_N69254, '$class'})):addMouseListener(Target_N69254, 'ToolJPanel_Anon_initComponents_16':new(This)) end)(erlang:get({This, dottedFillRountRectJButton})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, dottedFillRountRectJButton})),
-        (fun(Target_N69911) -> (erlang:get({Target_N69911, '$class'})):setLayout(Target_N69911, 'GridLayout':new(1, 1)) end)(erlang:get({This, colorJPanel})),
-        (fun(Target_N69960) -> (erlang:get({Target_N69960, '$class'})):add(Target_N69960, erlang:get({This, colorJList})) end)(erlang:get({This, colorJPanel})),
+        (fun(Target_N69321) -> (erlang:get({Target_N69321, '$class'})):setLayout(Target_N69321, 'GridLayout':new(1, 1)) end)(erlang:get({This, colorJPanel})),
+        (fun(Target_N69370) -> (erlang:get({Target_N69370, '$class'})):add(Target_N69370, erlang:get({This, colorJList})) end)(erlang:get({This, colorJPanel})),
         (erlang:get({This, '$class'})):add(This, erlang:get({This, colorJPanel})).
 
 dottedFillRountRectJButtonMousePressed(This, Evt) ->
-        (fun(Target_N70052) -> (erlang:get({Target_N70052, '$class'})):setSelectedTool(Target_N70052, (fun(Target_N70077) -> (erlang:get({Target_N70077, '$class'})):getText(Target_N70077) end)(erlang:get({This, dottedFillRountRectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N69462) -> (erlang:get({Target_N69462, '$class'})):setSelectedTool(Target_N69462, (fun(Target_N69487) -> (erlang:get({Target_N69487, '$class'})):getText(Target_N69487) end)(erlang:get({This, dottedFillRountRectJButton}))) end)('ToolFactory':getInstance()).
 
 dottedFillArcJButtonMousePressed(This, Evt) ->
-        (fun(Target_N70169) -> (erlang:get({Target_N70169, '$class'})):setSelectedTool(Target_N70169, (fun(Target_N70194) -> (erlang:get({Target_N70194, '$class'})):getText(Target_N70194) end)(erlang:get({This, dottedFillArcJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N69579) -> (erlang:get({Target_N69579, '$class'})):setSelectedTool(Target_N69579, (fun(Target_N69604) -> (erlang:get({Target_N69604, '$class'})):getText(Target_N69604) end)(erlang:get({This, dottedFillArcJButton}))) end)('ToolFactory':getInstance()).
 
 dottedFillRectJButtonMousePressed(This, Evt) ->
-        (fun(Target_N70286) -> (erlang:get({Target_N70286, '$class'})):setSelectedTool(Target_N70286, (fun(Target_N70311) -> (erlang:get({Target_N70311, '$class'})):getText(Target_N70311) end)(erlang:get({This, dottedFillRectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N69696) -> (erlang:get({Target_N69696, '$class'})):setSelectedTool(Target_N69696, (fun(Target_N69721) -> (erlang:get({Target_N69721, '$class'})):getText(Target_N69721) end)(erlang:get({This, dottedFillRectJButton}))) end)('ToolFactory':getInstance()).
 
 dottedArcJButtonMousePressed(This, Evt) ->
-        (fun(Target_N70403) -> (erlang:get({Target_N70403, '$class'})):setSelectedTool(Target_N70403, (fun(Target_N70428) -> (erlang:get({Target_N70428, '$class'})):getText(Target_N70428) end)(erlang:get({This, dottedArcJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N69813) -> (erlang:get({Target_N69813, '$class'})):setSelectedTool(Target_N69813, (fun(Target_N69838) -> (erlang:get({Target_N69838, '$class'})):getText(Target_N69838) end)(erlang:get({This, dottedArcJButton}))) end)('ToolFactory':getInstance()).
 
 dottedRectButtonMousePressed(This, Evt) ->
-        (fun(Target_N70520) -> (erlang:get({Target_N70520, '$class'})):setSelectedTool(Target_N70520, (fun(Target_N70545) -> (erlang:get({Target_N70545, '$class'})):getText(Target_N70545) end)(erlang:get({This, dottedRectButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N69930) -> (erlang:get({Target_N69930, '$class'})):setSelectedTool(Target_N69930, (fun(Target_N69955) -> (erlang:get({Target_N69955, '$class'})):getText(Target_N69955) end)(erlang:get({This, dottedRectButton}))) end)('ToolFactory':getInstance()).
 
 dottedLineJButtonMousePressed(This, Evt) ->
-        (fun(Target_N70637) -> (erlang:get({Target_N70637, '$class'})):setSelectedTool(Target_N70637, (fun(Target_N70662) -> (erlang:get({Target_N70662, '$class'})):getText(Target_N70662) end)(erlang:get({This, dottedLineJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70047) -> (erlang:get({Target_N70047, '$class'})):setSelectedTool(Target_N70047, (fun(Target_N70072) -> (erlang:get({Target_N70072, '$class'})):getText(Target_N70072) end)(erlang:get({This, dottedLineJButton}))) end)('ToolFactory':getInstance()).
 
 fillRoundRectJButtonMousePressed(This, Evt) ->
-        (fun(Target_N70754) -> (erlang:get({Target_N70754, '$class'})):setSelectedTool(Target_N70754, (fun(Target_N70779) -> (erlang:get({Target_N70779, '$class'})):getText(Target_N70779) end)(erlang:get({This, fillRoundRectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70164) -> (erlang:get({Target_N70164, '$class'})):setSelectedTool(Target_N70164, (fun(Target_N70189) -> (erlang:get({Target_N70189, '$class'})):getText(Target_N70189) end)(erlang:get({This, fillRoundRectJButton}))) end)('ToolFactory':getInstance()).
 
 fillRectJButtonMousePressed(This, Evt) ->
-        (fun(Target_N70871) -> (erlang:get({Target_N70871, '$class'})):setSelectedTool(Target_N70871, (fun(Target_N70896) -> (erlang:get({Target_N70896, '$class'})):getText(Target_N70896) end)(erlang:get({This, fillRectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70281) -> (erlang:get({Target_N70281, '$class'})):setSelectedTool(Target_N70281, (fun(Target_N70306) -> (erlang:get({Target_N70306, '$class'})):getText(Target_N70306) end)(erlang:get({This, fillRectJButton}))) end)('ToolFactory':getInstance()).
 
 fillArcJButtonMousePressed(This, Evt) ->
-        (fun(Target_N70988) -> (erlang:get({Target_N70988, '$class'})):setSelectedTool(Target_N70988, (fun(Target_N71013) -> (erlang:get({Target_N71013, '$class'})):getText(Target_N71013) end)(erlang:get({This, fillArcJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70398) -> (erlang:get({Target_N70398, '$class'})):setSelectedTool(Target_N70398, (fun(Target_N70423) -> (erlang:get({Target_N70423, '$class'})):getText(Target_N70423) end)(erlang:get({This, fillArcJButton}))) end)('ToolFactory':getInstance()).
 
 imageJButtonMousePressed(This, Evt) ->
-        (fun(Target_N71105) -> (erlang:get({Target_N71105, '$class'})):setSelectedTool(Target_N71105, (fun(Target_N71130) -> (erlang:get({Target_N71130, '$class'})):getText(Target_N71130) end)(erlang:get({This, imageJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70515) -> (erlang:get({Target_N70515, '$class'})):setSelectedTool(Target_N70515, (fun(Target_N70540) -> (erlang:get({Target_N70540, '$class'})):getText(Target_N70540) end)(erlang:get({This, imageJButton}))) end)('ToolFactory':getInstance()).
 
 roundRectJButtonMousePressed(This, Evt) ->
-        (fun(Target_N71222) -> (erlang:get({Target_N71222, '$class'})):setSelectedTool(Target_N71222, (fun(Target_N71247) -> (erlang:get({Target_N71247, '$class'})):getText(Target_N71247) end)(erlang:get({This, roundRectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70632) -> (erlang:get({Target_N70632, '$class'})):setSelectedTool(Target_N70632, (fun(Target_N70657) -> (erlang:get({Target_N70657, '$class'})):getText(Target_N70657) end)(erlang:get({This, roundRectJButton}))) end)('ToolFactory':getInstance()).
 
 charJButtonMousePressed(This, Evt) ->
-        (fun(Target_N71339) -> (erlang:get({Target_N71339, '$class'})):setSelectedTool(Target_N71339, (fun(Target_N71364) -> (erlang:get({Target_N71364, '$class'})):getText(Target_N71364) end)(erlang:get({This, charJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70749) -> (erlang:get({Target_N70749, '$class'})):setSelectedTool(Target_N70749, (fun(Target_N70774) -> (erlang:get({Target_N70774, '$class'})):getText(Target_N70774) end)(erlang:get({This, charJButton}))) end)('ToolFactory':getInstance()).
 
 stringJButtonMousePressed(This, Evt) ->
-        (fun(Target_N71456) -> (erlang:get({Target_N71456, '$class'})):setSelectedTool(Target_N71456, (fun(Target_N71481) -> (erlang:get({Target_N71481, '$class'})):getText(Target_N71481) end)(erlang:get({This, stringJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70866) -> (erlang:get({Target_N70866, '$class'})):setSelectedTool(Target_N70866, (fun(Target_N70891) -> (erlang:get({Target_N70891, '$class'})):getText(Target_N70891) end)(erlang:get({This, stringJButton}))) end)('ToolFactory':getInstance()).
 
 arcJButtonMousePressed(This, Evt) ->
-        (fun(Target_N71573) -> (erlang:get({Target_N71573, '$class'})):setSelectedTool(Target_N71573, (fun(Target_N71598) -> (erlang:get({Target_N71598, '$class'})):getText(Target_N71598) end)(erlang:get({This, arcJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N70983) -> (erlang:get({Target_N70983, '$class'})):setSelectedTool(Target_N70983, (fun(Target_N71008) -> (erlang:get({Target_N71008, '$class'})):getText(Target_N71008) end)(erlang:get({This, arcJButton}))) end)('ToolFactory':getInstance()).
 
 rectJButtonMouseClicked(This, Evt) ->
-        (fun(Target_N71690) -> (erlang:get({Target_N71690, '$class'})):setSelectedTool(Target_N71690, (fun(Target_N71715) -> (erlang:get({Target_N71715, '$class'})):getText(Target_N71715) end)(erlang:get({This, rectJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N71100) -> (erlang:get({Target_N71100, '$class'})):setSelectedTool(Target_N71100, (fun(Target_N71125) -> (erlang:get({Target_N71125, '$class'})):getText(Target_N71125) end)(erlang:get({This, rectJButton}))) end)('ToolFactory':getInstance()).
 
 lineJButtonMouseClicked(This, Evt) ->
-        (fun(Target_N71807) -> (erlang:get({Target_N71807, '$class'})):setSelectedTool(Target_N71807, (fun(Target_N71832) -> (erlang:get({Target_N71832, '$class'})):getText(Target_N71832) end)(erlang:get({This, lineJButton}))) end)('ToolFactory':getInstance()).
+        (fun(Target_N71217) -> (erlang:get({Target_N71217, '$class'})):setSelectedTool(Target_N71217, (fun(Target_N71242) -> (erlang:get({Target_N71242, '$class'})):getText(Target_N71242) end)(erlang:get({This, lineJButton}))) end)('ToolFactory':getInstance()).
 

@@ -12,9 +12,9 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.graphics.form.item.ABCustomImageItem
 % import org.allbinary.logic.java.character.CharArrayFactory
@@ -41,9 +41,9 @@ init_fields(This) ->
     erlang:put({This, 'COST'}, "Cost"),
     erlang:put({This, 'DOLLAR'}, "$"),
     erlang:put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    erlang:put({This, costString}, (fun(Target_N66201) -> (erlang:get({Target_N66201, '$class'})):getZeroCharArray(Target_N66201) end)('CharArrayFactory':getInstance())),
+    erlang:put({This, costString}, (fun(Target_N66203) -> (erlang:get({Target_N66203, '$class'})):getZeroCharArray(Target_N66203) end)('CharArrayFactory':getInstance())),
     allbinary_java:init_field(This, costLength, 0),
-    erlang:put({This, levelString}, (fun(Target_N66286) -> (erlang:get({Target_N66286, '$class'})):getZeroCharArray(Target_N66286) end)('CharArrayFactory':getInstance())),
+    erlang:put({This, levelString}, (fun(Target_N66288) -> (erlang:get({Target_N66288, '$class'})):getZeroCharArray(Target_N66288) end)('CharArrayFactory':getInstance())),
     allbinary_java:init_field(This, levelLength, 0),
     allbinary_java:init_field(This, adjustedCostLabelY, 0),
     allbinary_java:init_field(This, adjustedCostX, 0),
@@ -69,17 +69,17 @@ new(Label, Img, Layout, AltText, BasicColor, RtsInterface) when (is_list(Label) 
 updateMeasurement(This, Graphics) ->
         Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
         FontHeight = (erlang:get({Font, '$class'})):getHeight(Font),
-        erlang:put({local, ?MODULE, 'N66753', imageHeight}, 0),
+        erlang:put({local, ?MODULE, 'N66756', imageHeight}, 0),
         Image = (erlang:get({This, '$class'})):getImage(This),
         case (Image =/= erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))) of
             true ->
-            erlang:put({local, ?MODULE, 'N66753', imageHeight}, (erlang:get({Image, '$class'})):getHeight(Image));
+            erlang:put({local, ?MODULE, 'N66756', imageHeight}, (erlang:get({Image, '$class'})):getHeight(Image));
             false -> ok
         end,
-        erlang:put({This, adjustedCostLabelY}, (((-erlang:get({This, yOffset})) + erlang:get({local, ?MODULE, 'N66753', imageHeight})) - ((3 * FontHeight)))),
-        erlang:put({This, adjustedCostY}, (((-erlang:get({This, yOffset})) + erlang:get({local, ?MODULE, 'N66753', imageHeight})) - ((2 * FontHeight)))),
+        erlang:put({This, adjustedCostLabelY}, (((-erlang:get({This, yOffset})) + erlang:get({local, ?MODULE, 'N66756', imageHeight})) - ((3 * FontHeight)))),
+        erlang:put({This, adjustedCostY}, (((-erlang:get({This, yOffset})) + erlang:get({local, ?MODULE, 'N66756', imageHeight})) - ((2 * FontHeight)))),
         erlang:put({This, adjustedCostX}, (2 + ((string:length(erlang:get({This, 'DOLLAR'})) * ((FontHeight - 1)))))),
-        erlang:put({This, adjustedLevelY}, (((-erlang:get({This, yOffset})) + erlang:get({local, ?MODULE, 'N66753', imageHeight})) - FontHeight)),
+        erlang:put({This, adjustedLevelY}, (((-erlang:get({This, yOffset})) + erlang:get({local, ?MODULE, 'N66756', imageHeight})) - FontHeight)),
         erlang:put({This, adjustedLevelX}, (2 + ((string:length(erlang:get({This, 'LEVEL'})) * ((FontHeight - 1)))))),
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
@@ -87,11 +87,11 @@ getRtsInterface(This) ->
         erlang:get({This, rtsInterface}).
 
 update(This) ->
-        erlang:put({This, costString}, (fun(Target_N67536) -> (erlang:get({Target_N67536, '$class'})):getCharArray(Target_N67536, (fun(Target_N67556) -> (erlang:get({Target_N67556, '$class'})):getUpgradeCost(Target_N67556) end)((erlang:get({This, '$class'})):getRtsInterface(This))) end)(erlang:get({This, primitiveLongUtil}))),
-        erlang:put({This, levelString}, (fun(Target_N67601) -> (erlang:get({Target_N67601, '$class'})):getCharArray(Target_N67601, (fun(Target_N67621) -> (erlang:get({Target_N67621, '$class'})):getLevel(Target_N67621) end)((erlang:get({This, '$class'})):getRtsInterface(This))) end)(erlang:get({This, primitiveLongUtil}))).
+        erlang:put({This, costString}, (fun(Target_N67541) -> (erlang:get({Target_N67541, '$class'})):getCharArray(Target_N67541, (fun(Target_N67561) -> (erlang:get({Target_N67561, '$class'})):getUpgradeCost(Target_N67561) end)((erlang:get({This, '$class'})):getRtsInterface(This))) end)(erlang:get({This, primitiveLongUtil}))),
+        erlang:put({This, levelString}, (fun(Target_N67606) -> (erlang:get({Target_N67606, '$class'})):getCharArray(Target_N67606, (fun(Target_N67626) -> (erlang:get({Target_N67626, '$class'})):getLevel(Target_N67626) end)((erlang:get({This, '$class'})):getRtsInterface(This))) end)(erlang:get({This, primitiveLongUtil}))).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N67676) -> (erlang:get({Target_N67676, '$class'})):process(Target_N67676, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N67681) -> (erlang:get({Target_N67681, '$class'})):process(Target_N67681, Graphics) end)(erlang:get({This, myFontProcessor})),
         'ABCustomImageItem':paintXY(This, Graphics, X, Y),
         Xa = (X + 2),
         (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'COST'}), Xa, (Y + erlang:get({This, adjustedCostLabelY})), 0),

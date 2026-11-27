@@ -40,13 +40,13 @@
 % import org.allbinary.direction.DirectionFactory
 % import org.allbinary.game.combat.damage.DamageFloaters
 % import org.allbinary.game.health.Health
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.GeographicMapCellPositionAreaBase
 % import org.allbinary.game.layer.NullPathFindingLayer
 % import org.allbinary.game.tracking.TrackingEvent
 % import org.allbinary.game.tracking.TrackingEventHandler
 % import org.allbinary.game.tracking.TrackingEventListenerInterface
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.paint.Paintable
 % import org.allbinary.layer.AllBinaryLayerManager
 % import org.allbinary.media.audio.SecondaryPlayerQueueFactory
@@ -103,7 +103,7 @@ new(RemoteInfo, BuildingPropertiesFactory, AdvancedRTSProperties, GroupInterface
         'AdvancedRTSGameLayer':'$init'(This, RemoteInfo, erlang:get(allbinary_java:static_key('NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')), AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, RtsFormInput, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, 'TileLayerPositionIntoViewPosition':new()),
         init_fields(This),
         (erlang:get({This, '$class'})):setCollidableInferface(This, 'CollidableRTSBehavior':new(true)),
-        (fun(Target_N67924) -> (erlang:get({Target_N67924, '$class'})):setWaypoint(Target_N67924, 'Waypoint':new(This, 'SelectSound':getInstance())) end)((erlang:get({This, '$class'})):getWaypointBehavior(This)),
+        (fun(Target_N67925) -> (erlang:get({Target_N67925, '$class'})):setWaypoint(Target_N67925, 'Waypoint':new(This, 'SelectSound':getInstance())) end)((erlang:get({This, '$class'})):getWaypointBehavior(This)),
         erlang:put({This, damageFloaters}, (erlang:get({BuildingPropertiesFactory, '$class'})):getDamageFloaters(BuildingPropertiesFactory, This)),
         erlang:put({This, damageFloatersPaintableInterface}, erlang:get({BuildingPropertiesFactory, damageFloatersPaintableInterface})),
         erlang:put({This, healthBar}, (erlang:get({BuildingPropertiesFactory, '$class'})):getHealthBar(BuildingPropertiesFactory, This)),
@@ -130,7 +130,7 @@ initVisibility(This, RtsPlayerLayerInterface) ->
 % throws Exception
 construct(This, RtsPlayerLayerInterface) ->
         'AdvancedRTSGameLayer':construct(This, RtsPlayerLayerInterface),
-        (fun(Target_N69077) -> (erlang:get({Target_N69077, '$class'})):addListenerInterface(Target_N69077, This) end)('TrackingEventHandler':getInstance()).
+        (fun(Target_N69079) -> (erlang:get({Target_N69079, '$class'})):addListenerInterface(Target_N69079, This) end)('TrackingEventHandler':getInstance()).
 
 onMovement(This, TrackingEvent) ->
         try
@@ -141,72 +141,72 @@ onMovement(This, TrackingEvent) ->
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N69368) -> (erlang:get({Target_N69368, '$class'})):put(Target_N69368, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "onMovement", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N69370) -> (erlang:get({Target_N69370, '$class'})):put(Target_N69370, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "onMovement", E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 processBuiltTick(This, AllBinaryLayerManager) ->
-        case (fun(Target_N69566) -> (erlang:get({Target_N69566, '$class'})):isDamaged(Target_N69566) end)((erlang:get({This, '$class'})):getHealthInterface(This)) of
+        case (fun(Target_N69568) -> (erlang:get({Target_N69568, '$class'})):isDamaged(Target_N69568) end)((erlang:get({This, '$class'})):getHealthInterface(This)) of
             true ->
             (erlang:get({This, '$class'})):setAnimationInterface(This, erlang:get({This, destroyAnimationInterface}));
             false -> ok
         end,
-        case (not (fun(Target_N69629) -> (erlang:get({Target_N69629, '$class'})):isAlive(Target_N69629) end)((erlang:get({This, '$class'})):getHealthInterface(This))) of
+        case (not (fun(Target_N69631) -> (erlang:get({Target_N69631, '$class'})):isAlive(Target_N69631) end)((erlang:get({This, '$class'})):getHealthInterface(This))) of
             true ->
             case (erlang:get({This, '$class'})):isReadyForExplosion(This) of
                 true ->
-                CurrentFrame = (fun(Target_N69928) -> (erlang:get({Target_N69928, '$class'})):getFrame(Target_N69928) end)(erlang:get({This, destroyAnimationInterface})),
-                Size = ((fun(Target_N69981) -> (erlang:get({Target_N69981, '$class'})):getSize(Target_N69981) end)(erlang:get({This, destroyAnimationInterface})) - 1),
-                case ((CurrentFrame =:= Size) andalso (not (fun(Target_N70049) -> (erlang:get({Target_N70049, '$class'})):isTimeTNT(Target_N70049) end)(erlang:get({This, timeDelayHelper})))) of
+                CurrentFrame = (fun(Target_N69930) -> (erlang:get({Target_N69930, '$class'})):getFrame(Target_N69930) end)(erlang:get({This, destroyAnimationInterface})),
+                Size = ((fun(Target_N69983) -> (erlang:get({Target_N69983, '$class'})):getSize(Target_N69983) end)(erlang:get({This, destroyAnimationInterface})) - 1),
+                case ((CurrentFrame =:= Size) andalso (not (fun(Target_N70051) -> (erlang:get({Target_N70051, '$class'})):isTimeTNT(Target_N70051) end)(erlang:get({This, timeDelayHelper})))) of
                     true ->
-                    case (not (fun(Target_N70116) -> (erlang:get({Target_N70116, '$class'})):isAlive(Target_N70116) end)((erlang:get({This, '$class'})):getHealthInterface(This))) of
+                    case (not (fun(Target_N70118) -> (erlang:get({Target_N70118, '$class'})):isAlive(Target_N70118) end)((erlang:get({This, '$class'})):getHealthInterface(This))) of
                         true ->
                         (erlang:get({This, '$class'})):setDestroyed(This, true);
                         false -> ok
                     end;
                     false ->
-                    (fun(Target_N70078) -> (erlang:get({Target_N70078, '$class'})):nextFrame(Target_N70078) end)(erlang:get({This, destroyAnimationInterface}))
+                    (fun(Target_N70080) -> (erlang:get({Target_N70080, '$class'})):nextFrame(Target_N70080) end)(erlang:get({This, destroyAnimationInterface}))
                 end;
                 false ->
                 (erlang:get({This, '$class'})):setAnimationInterface(This, erlang:get({This, destroyAnimationInterface})),
-                (fun(Target_N69742) -> (erlang:get({Target_N69742, '$class'})):add(Target_N69742, 'ExplosionBasicSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
-                (fun(Target_N69793) -> (erlang:get({Target_N69793, '$class'})):onSmallShakeEvent(Target_N69793) end)(erlang:get({This, shakeListener})),
-                (fun(Target_N69816) -> (erlang:get({Target_N69816, '$class'})):vibrate(Target_N69816, erlang:get({This, duration}), 0, 0) end)(erlang:get({This, vibration})),
-                (fun(Target_N69861) -> (erlang:get({Target_N69861, '$class'})):setStartTimeTNT(Target_N69861) end)(erlang:get({This, timeDelayHelper})),
+                (fun(Target_N69744) -> (erlang:get({Target_N69744, '$class'})):add(Target_N69744, 'ExplosionBasicSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
+                (fun(Target_N69795) -> (erlang:get({Target_N69795, '$class'})):onSmallShakeEvent(Target_N69795) end)(erlang:get({This, shakeListener})),
+                (fun(Target_N69818) -> (erlang:get({Target_N69818, '$class'})):vibrate(Target_N69818, erlang:get({This, duration}), 0, 0) end)(erlang:get({This, vibration})),
+                (fun(Target_N69863) -> (erlang:get({Target_N69863, '$class'})):setStartTimeTNT(Target_N69863) end)(erlang:get({This, timeDelayHelper})),
                 (erlang:get({This, '$class'})):setReadyForExplosion(This, true)
             end;
             false ->
             'AdvancedRTSGameLayer':processBuiltTick(This, AllBinaryLayerManager)
         end,
-        (fun(Target_N70190) -> (erlang:get({Target_N70190, '$class'})):nextFrame(Target_N70190) end)(erlang:get({This, indexedButShouldBeRotationAnimationInterface})).
+        (fun(Target_N70192) -> (erlang:get({Target_N70192, '$class'})):nextFrame(Target_N70192) end)(erlang:get({This, indexedButShouldBeRotationAnimationInterface})).
 
 calculateEfficiency(This) ->
         erlang:get({This, efficiencyPerLevel}).
 
 getCost(This) ->
-        Total = (fun(Target_N70340) -> (erlang:get({Target_N70340, '$class'})):getCostExponential(Target_N70340, trunc((((erlang:get({This, '$class'})):getLevel(This) * (erlang:get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
+        Total = (fun(Target_N70342) -> (erlang:get({Target_N70342, '$class'})):getCostExponential(Target_N70342, trunc((((erlang:get({This, '$class'})):getLevel(This) * (erlang:get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
         Total.
 
 getDowngradeCost(This) ->
-        DowngradeCost = (fun(Target_N70493) -> (erlang:get({Target_N70493, '$class'})):getCostExponential(Target_N70493, trunc((((((erlang:get({This, '$class'})):getLevel(This) - 1)) * (erlang:get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
-        (fun(Target_N70587) -> (erlang:get({Target_N70587, '$class'})):putF(Target_N70587, allbinary_java:string_concat(["Cost: ", DowngradeCost]), This, "getDowngradeCost") end)(erlang:get({This, logUtil})),
+        DowngradeCost = (fun(Target_N70495) -> (erlang:get({Target_N70495, '$class'})):getCostExponential(Target_N70495, trunc((((((erlang:get({This, '$class'})):getLevel(This) - 1)) * (erlang:get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
+        (fun(Target_N70589) -> (erlang:get({Target_N70589, '$class'})):putF(Target_N70589, allbinary_java:string_concat(["Cost: ", DowngradeCost]), This, "getDowngradeCost") end)(erlang:get({This, logUtil})),
         ((DowngradeCost * 9) div 10).
 
 getUpgradeCost(This) ->
-        UpgradeCost = (fun(Target_N70727) -> (erlang:get({Target_N70727, '$class'})):getCostExponential(Target_N70727, trunc((((((erlang:get({This, '$class'})):getLevel(This) + 1)) * (erlang:get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
+        UpgradeCost = (fun(Target_N70729) -> (erlang:get({Target_N70729, '$class'})):getCostExponential(Target_N70729, trunc((((((erlang:get({This, '$class'})):getLevel(This) + 1)) * (erlang:get({This, '$class'})):getBuildingLevelCost(This))))) end)('RTSLayerUtil':getInstance()),
         UpgradeCost.
 
 downgrade(This) ->
         'AdvancedRTSGameLayer':downgrade(This),
         (erlang:get({This, '$class'})):setProductivity(This, ((erlang:get({This, '$class'})):getProductivity(This) - 1)),
         (erlang:get({This, '$class'})):setEfficiency(This, ((erlang:get({This, '$class'})):getEfficiency(This) - (erlang:get({This, '$class'})):calculateEfficiency(This))),
-        (fun(Target_N70980) -> (erlang:get({Target_N70980, '$class'})):setMaxHealth(Target_N70980, ((fun(Target_N71004) -> (erlang:get({Target_N71004, '$class'})):getMaxHealth(Target_N71004) end)((erlang:get({This, '$class'})):getHealthInterface(This)) - (((((erlang:get({This, '$class'})):getLevel(This) + 1)) * 100)))) end)((erlang:get({This, '$class'})):getHealthInterface(This)).
+        (fun(Target_N70982) -> (erlang:get({Target_N70982, '$class'})):setMaxHealth(Target_N70982, ((fun(Target_N71006) -> (erlang:get({Target_N71006, '$class'})):getMaxHealth(Target_N71006) end)((erlang:get({This, '$class'})):getHealthInterface(This)) - (((((erlang:get({This, '$class'})):getLevel(This) + 1)) * 100)))) end)((erlang:get({This, '$class'})):getHealthInterface(This)).
 
 upgrade(This) ->
         'AdvancedRTSGameLayer':upgrade(This),
         (erlang:get({This, '$class'})):setProductivity(This, ((erlang:get({This, '$class'})):getProductivity(This) + 1)),
         (erlang:get({This, '$class'})):setEfficiency(This, ((erlang:get({This, '$class'})):getEfficiency(This) + (erlang:get({This, '$class'})):calculateEfficiency(This))),
-        (fun(Target_N71201) -> (erlang:get({Target_N71201, '$class'})):setMaxHealth(Target_N71201, ((fun(Target_N71225) -> (erlang:get({Target_N71225, '$class'})):getMaxHealth(Target_N71225) end)((erlang:get({This, '$class'})):getHealthInterface(This)) + (((erlang:get({This, '$class'})):getLevel(This) * 100)))) end)((erlang:get({This, '$class'})):getHealthInterface(This)).
+        (fun(Target_N71203) -> (erlang:get({Target_N71203, '$class'})):setMaxHealth(Target_N71203, ((fun(Target_N71227) -> (erlang:get({Target_N71227, '$class'})):getMaxHealth(Target_N71227) end)((erlang:get({This, '$class'})):getHealthInterface(This)) + (((erlang:get({This, '$class'})):getLevel(This) * 100)))) end)((erlang:get({This, '$class'})):getHealthInterface(This)).
 
 getBuildingLevelCost(This) ->
         erlang:get({This, buildingLevelCost}).
@@ -234,36 +234,36 @@ setEfficiency(This, Argument1) ->
 
 % throws Exception
 generateMoveOutOfBuildAreaPaths(This) ->
-        OccupyList = (fun(Target_N71680) -> (erlang:get({Target_N71680, '$class'})):getOccupyingGeographicMapCellPositionList(Target_N71680) end)(erlang:get({This, geographicMapCellPositionAreaBase})),
-        SurroundList = (fun(Target_N71733) -> (erlang:get({Target_N71733, '$class'})):getSurroundingGeographicMapCellPositionList(Target_N71733) end)(erlang:get({This, geographicMapCellPositionAreaBase})),
+        OccupyList = (fun(Target_N71682) -> (erlang:get({Target_N71682, '$class'})):getOccupyingGeographicMapCellPositionList(Target_N71682) end)(erlang:get({This, geographicMapCellPositionAreaBase})),
+        SurroundList = (fun(Target_N71735) -> (erlang:get({Target_N71735, '$class'})):getSurroundingGeographicMapCellPositionList(Target_N71735) end)(erlang:get({This, geographicMapCellPositionAreaBase})),
         NO_DIRECTION = erlang:get({'DirectionFactory':getInstance(), 'NO_DIRECTION'}),
         GeographicMapDirectionUtil = 'GeographicMapDirectionUtil':getInstance(),
-        erlang:put({local, ?MODULE, 'N71654', pathsList}, undefined),
-        erlang:put({local, ?MODULE, 'N71654', occupyGeographicMapCellPosition}, undefined),
-        erlang:put({local, ?MODULE, 'N71654', surroundGeographicMapCellPosition}, undefined),
-        erlang:put({local, ?MODULE, 'N71654', list}, undefined),
+        erlang:put({local, ?MODULE, 'N71656', pathsList}, undefined),
+        erlang:put({local, ?MODULE, 'N71656', occupyGeographicMapCellPosition}, undefined),
+        erlang:put({local, ?MODULE, 'N71656', surroundGeographicMapCellPosition}, undefined),
+        erlang:put({local, ?MODULE, 'N71656', list}, undefined),
         lists:foreach(fun(Index2) ->
-            erlang:put({local, ?MODULE, 'N71654', pathsList}, 'BasicArrayListD':new()),
-            erlang:put({local, ?MODULE, 'N71654', occupyGeographicMapCellPosition}, (erlang:get({OccupyList, '$class'})):get(OccupyList, Index2)),
+            erlang:put({local, ?MODULE, 'N71656', pathsList}, 'BasicArrayListD':new()),
+            erlang:put({local, ?MODULE, 'N71656', occupyGeographicMapCellPosition}, (erlang:get({OccupyList, '$class'})):get(OccupyList, Index2)),
             lists:foreach(fun(Index) ->
-                erlang:put({local, ?MODULE, 'N71654', surroundGeographicMapCellPosition}, (erlang:get({SurroundList, '$class'})):get(SurroundList, Index)),
-                case ((erlang:get({GeographicMapDirectionUtil, '$class'})):getEightDirectionFromCellPositionToAdjacentCellPosition(GeographicMapDirectionUtil, erlang:get({local, ?MODULE, 'N71654', surroundGeographicMapCellPosition}), erlang:get({local, ?MODULE, 'N71654', occupyGeographicMapCellPosition})) =/= NO_DIRECTION) of
+                erlang:put({local, ?MODULE, 'N71656', surroundGeographicMapCellPosition}, (erlang:get({SurroundList, '$class'})):get(SurroundList, Index)),
+                case ((erlang:get({GeographicMapDirectionUtil, '$class'})):getEightDirectionFromCellPositionToAdjacentCellPosition(GeographicMapDirectionUtil, erlang:get({local, ?MODULE, 'N71656', surroundGeographicMapCellPosition}), erlang:get({local, ?MODULE, 'N71656', occupyGeographicMapCellPosition})) =/= NO_DIRECTION) of
                     true ->
-                    erlang:put({local, ?MODULE, 'N71654', list}, 'BasicArrayListS':new(1)),
-                    (fun(Target_N72240) -> (erlang:get({Target_N72240, '$class'})):add(Target_N72240, erlang:get({local, ?MODULE, 'N71654', surroundGeographicMapCellPosition})) end)(erlang:get({local, ?MODULE, 'N71654', list})),
-                    (fun(Target_N72275) -> (erlang:get({Target_N72275, '$class'})):add(Target_N72275, erlang:get({local, ?MODULE, 'N71654', list})) end)(erlang:get({local, ?MODULE, 'N71654', pathsList}));
+                    erlang:put({local, ?MODULE, 'N71656', list}, 'BasicArrayListS':new(1)),
+                    (fun(Target_N72242) -> (erlang:get({Target_N72242, '$class'})):add(Target_N72242, erlang:get({local, ?MODULE, 'N71656', surroundGeographicMapCellPosition})) end)(erlang:get({local, ?MODULE, 'N71656', list})),
+                    (fun(Target_N72277) -> (erlang:get({Target_N72277, '$class'})):add(Target_N72277, erlang:get({local, ?MODULE, 'N71656', list})) end)(erlang:get({local, ?MODULE, 'N71656', pathsList}));
                     false -> ok
                 end
             end, lists:seq(((erlang:get({SurroundList, '$class'})):size(SurroundList) - 1), 0, -1)),
-            (fun(Target_N72396) -> (erlang:get({Target_N72396, '$class'})):put(Target_N72396, erlang:get({local, ?MODULE, 'N71654', occupyGeographicMapCellPosition}), erlang:get({local, ?MODULE, 'N71654', pathsList})) end)(erlang:get({This, pathsHashtable}))
+            (fun(Target_N72398) -> (erlang:get({Target_N72398, '$class'})):put(Target_N72398, erlang:get({local, ?MODULE, 'N71656', occupyGeographicMapCellPosition}), erlang:get({local, ?MODULE, 'N71656', pathsList})) end)(erlang:get({This, pathsHashtable}))
         end, lists:seq(((erlang:get({OccupyList, '$class'})):size(OccupyList) - 1), 0, -1)).
 
 getMoveOutOfBuildAreaPath(This, GeographicMapCellPosition) ->
-        PathsList = (fun(Target_N72575) -> (erlang:get({Target_N72575, '$class'})):get(Target_N72575, GeographicMapCellPosition) end)(erlang:get({This, pathsHashtable})),
+        PathsList = (fun(Target_N72577) -> (erlang:get({Target_N72577, '$class'})):get(Target_N72577, GeographicMapCellPosition) end)(erlang:get({This, pathsHashtable})),
         PathsList.
 
 getEndGeographicMapCellPositionList(This) ->
-        (fun(Target_N72713) -> (erlang:get({Target_N72713, '$class'})):getSurroundingGeographicMapCellPositionList(Target_N72713) end)(erlang:get({This, geographicMapCellPositionAreaBase})).
+        (fun(Target_N72715) -> (erlang:get({Target_N72715, '$class'})):getSurroundingGeographicMapCellPositionList(Target_N72715) end)(erlang:get({This, geographicMapCellPositionAreaBase})).
 
 shouldHandleStartSameAsEnd(This) ->
         false.
@@ -272,18 +272,18 @@ paint(This, Graphics) ->
         case (erlang:get({This, '$class'})):isVisible(This) of
             true ->
             'AdvancedRTSGameLayer':paint(This, Graphics),
-            (fun(Target_N72867) -> (erlang:get({Target_N72867, '$class'})):paint(Target_N72867, Graphics) end)(erlang:get({This, damageFloatersPaintableInterface})),
-            (fun(Target_N72901) -> (erlang:get({Target_N72901, '$class'})):paint(Target_N72901, Graphics) end)(erlang:get({This, healthBar}));
+            (fun(Target_N72869) -> (erlang:get({Target_N72869, '$class'})):paint(Target_N72869, Graphics) end)(erlang:get({This, damageFloatersPaintableInterface})),
+            (fun(Target_N72903) -> (erlang:get({Target_N72903, '$class'})):paint(Target_N72903, Graphics) end)(erlang:get({This, healthBar}));
             false -> ok
         end.
 
 % throws Exception
 damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
         'AdvancedRTSGameLayer':damage(This, Damage, DamageType),
-        (fun(Target_N73035) -> (erlang:get({Target_N73035, '$class'})):add(Target_N73035, Damage) end)(erlang:get({This, damageFloaters})),
+        (fun(Target_N73037) -> (erlang:get({Target_N73037, '$class'})):add(Target_N73037, Damage) end)(erlang:get({This, damageFloaters})),
         case (Damage > 0) of
             true ->
-            (fun(Target_N73089) -> (erlang:get({Target_N73089, '$class'})):damage(Target_N73089, Damage) end)((erlang:get({This, '$class'})):getHealthInterface(This));
+            (fun(Target_N73091) -> (erlang:get({Target_N73091, '$class'})):damage(Target_N73091, Damage) end)((erlang:get({This, '$class'})):getHealthInterface(This));
             false -> ok
         end;
 damage(This, Argument1, Argument2) ->
@@ -298,48 +298,48 @@ getDamage(This, Argument1) ->
 addVisibility(This) ->
         GeographicMapCellPositionArea = erlang:get({This, geographicMapCellPositionAreaBase}),
         OccupyList = (erlang:get({GeographicMapCellPositionArea, '$class'})):getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionArea),
-        (fun(Target_N73385) -> (erlang:get({Target_N73385, '$class'})):addStationaryCellPositions(Target_N73385, OccupyList) end)('VisibleCellPositionsSingleton':getInstance()),
+        (fun(Target_N73387) -> (erlang:get({Target_N73387, '$class'})):addStationaryCellPositions(Target_N73387, OccupyList) end)('VisibleCellPositionsSingleton':getInstance()),
         SurroundList = (erlang:get({GeographicMapCellPositionArea, '$class'})):getSurroundingGeographicMapCellPositionList(GeographicMapCellPositionArea),
-        (fun(Target_N73474) -> (erlang:get({Target_N73474, '$class'})):addStationaryCellPositions(Target_N73474, SurroundList) end)('VisibleCellPositionsSingleton':getInstance()).
+        (fun(Target_N73476) -> (erlang:get({Target_N73476, '$class'})):addStationaryCellPositions(Target_N73476, SurroundList) end)('VisibleCellPositionsSingleton':getInstance()).
 
 removeVisibility(This) ->
-        OccupyList = (fun(Target_N73553) -> (erlang:get({Target_N73553, '$class'})):getOccupyingGeographicMapCellPositionList(Target_N73553) end)(erlang:get({This, geographicMapCellPositionAreaBase})),
-        (fun(Target_N73591) -> (erlang:get({Target_N73591, '$class'})):removeStationaryCellPositions(Target_N73591, OccupyList) end)('VisibleCellPositionsSingleton':getInstance()),
-        SurroundList = (fun(Target_N73645) -> (erlang:get({Target_N73645, '$class'})):getSurroundingGeographicMapCellPositionList(Target_N73645) end)(erlang:get({This, geographicMapCellPositionAreaBase})),
-        (fun(Target_N73683) -> (erlang:get({Target_N73683, '$class'})):removeStationaryCellPositions(Target_N73683, SurroundList) end)('VisibleCellPositionsSingleton':getInstance()).
+        OccupyList = (fun(Target_N73555) -> (erlang:get({Target_N73555, '$class'})):getOccupyingGeographicMapCellPositionList(Target_N73555) end)(erlang:get({This, geographicMapCellPositionAreaBase})),
+        (fun(Target_N73593) -> (erlang:get({Target_N73593, '$class'})):removeStationaryCellPositions(Target_N73593, OccupyList) end)('VisibleCellPositionsSingleton':getInstance()),
+        SurroundList = (fun(Target_N73647) -> (erlang:get({Target_N73647, '$class'})):getSurroundingGeographicMapCellPositionList(Target_N73647) end)(erlang:get({This, geographicMapCellPositionAreaBase})),
+        (fun(Target_N73685) -> (erlang:get({Target_N73685, '$class'})):removeStationaryCellPositions(Target_N73685, SurroundList) end)('VisibleCellPositionsSingleton':getInstance()).
 
 % throws Exception
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         'AdvancedRTSGameLayer':setDestroyed(This, Destroyed),
         case (erlang:get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N73792) -> (erlang:get({Target_N73792, '$class'})):removeAll(Target_N73792, This) end)('DropCellPositionHistory':getInstance()),
-            (fun(Target_N73826) -> (erlang:get({Target_N73826, '$class'})):removeListener(Target_N73826, This) end)('TrackingEventHandler':getInstance()),
+            (fun(Target_N73794) -> (erlang:get({Target_N73794, '$class'})):removeAll(Target_N73794, This) end)('DropCellPositionHistory':getInstance()),
+            (fun(Target_N73828) -> (erlang:get({Target_N73828, '$class'})):removeListener(Target_N73828, This) end)('TrackingEventHandler':getInstance()),
             case erlang:get({This, local}) of
                 true ->
                 (erlang:get({This, '$class'})):removeVisibility(This);
                 false -> ok
             end,
-            case (not (fun(Target_N73901) -> (erlang:get({Target_N73901, '$class'})):isAlive(Target_N73901) end)((erlang:get({This, '$class'})):getHealthInterface(This))) of
+            case (not (fun(Target_N73903) -> (erlang:get({Target_N73903, '$class'})):isAlive(Target_N73903) end)((erlang:get({This, '$class'})):getHealthInterface(This))) of
                 true ->
-                Damage = (fun(Target_N73944) -> (erlang:get({Target_N73944, '$class'})):getMaxHealth(Target_N73944) end)((erlang:get({This, '$class'})):getHealthInterface(This)),
+                Damage = (fun(Target_N73946) -> (erlang:get({Target_N73946, '$class'})):getMaxHealth(Target_N73946) end)((erlang:get({This, '$class'})):getHealthInterface(This)),
                 case (Damage > 10) of
                     true ->
-                    (fun(Target_N74003) -> (erlang:get({Target_N74003, '$class'})):add(Target_N74003, 'ExplosionBasicSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
+                    (fun(Target_N74005) -> (erlang:get({Target_N74005, '$class'})):add(Target_N74005, 'ExplosionBasicSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
                     case (Damage < 100) of
                         true ->
-                        (fun(Target_N74285) -> (erlang:get({Target_N74285, '$class'})):onSmallShakeEvent(Target_N74285) end)(erlang:get({This, shakeListener})),
-                        (fun(Target_N74308) -> (erlang:get({Target_N74308, '$class'})):vibrate(Target_N74308, erlang:get({This, duration}), 0, 0) end)(erlang:get({This, vibration}));
+                        (fun(Target_N74287) -> (erlang:get({Target_N74287, '$class'})):onSmallShakeEvent(Target_N74287) end)(erlang:get({This, shakeListener})),
+                        (fun(Target_N74310) -> (erlang:get({Target_N74310, '$class'})):vibrate(Target_N74310, erlang:get({This, duration}), 0, 0) end)(erlang:get({This, vibration}));
                         false ->
                         case (Damage < 1000) of
                         true ->
-                        (fun(Target_N74200) -> (erlang:get({Target_N74200, '$class'})):onMediumShakeEvent(Target_N74200) end)(erlang:get({This, shakeListener})),
-                        (fun(Target_N74223) -> (erlang:get({Target_N74223, '$class'})):vibrate(Target_N74223, (erlang:get({This, duration}) * 2), 0, 0) end)(erlang:get({This, vibration}));
+                        (fun(Target_N74202) -> (erlang:get({Target_N74202, '$class'})):onMediumShakeEvent(Target_N74202) end)(erlang:get({This, shakeListener})),
+                        (fun(Target_N74225) -> (erlang:get({Target_N74225, '$class'})):vibrate(Target_N74225, (erlang:get({This, duration}) * 2), 0, 0) end)(erlang:get({This, vibration}));
                         false ->
                         case (Damage < 3000) of
                         true ->
-                        (fun(Target_N74115) -> (erlang:get({Target_N74115, '$class'})):onLargeShakeEvent(Target_N74115) end)(erlang:get({This, shakeListener})),
-                        (fun(Target_N74138) -> (erlang:get({Target_N74138, '$class'})):vibrate(Target_N74138, (erlang:get({This, duration}) * 4), 0, 0) end)(erlang:get({This, vibration}));
+                        (fun(Target_N74117) -> (erlang:get({Target_N74117, '$class'})):onLargeShakeEvent(Target_N74117) end)(erlang:get({This, shakeListener})),
+                        (fun(Target_N74140) -> (erlang:get({Target_N74140, '$class'})):vibrate(Target_N74140, (erlang:get({This, duration}) * 4), 0, 0) end)(erlang:get({This, vibration}));
                         false -> ok
                     end
                     end
@@ -355,7 +355,7 @@ setDestroyed(This, Argument1) ->
 
 createHudPaintable(This) ->
         BuildingInfoHudPaintable = 'BuildingInfoHudPaintable':getInstance(),
-        (erlang:get({BuildingInfoHudPaintable, '$class'})):setBasicColorP(BuildingInfoHudPaintable, (fun(Target_N74495) -> (erlang:get({Target_N74495, '$class'})):getForegroundBasicColor(Target_N74495) end)(erlang:get({This, allBinaryGameLayerManagerP}))),
+        (erlang:get({BuildingInfoHudPaintable, '$class'})):setBasicColorP(BuildingInfoHudPaintable, (fun(Target_N74497) -> (erlang:get({Target_N74497, '$class'})):getForegroundBasicColor(Target_N74497) end)(erlang:get({This, allBinaryGameLayerManagerP}))),
         (erlang:get({BuildingInfoHudPaintable, '$class'})):setRtsLayer(BuildingInfoHudPaintable, This),
         BuildingInfoHudPaintable.
 

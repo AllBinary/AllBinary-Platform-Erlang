@@ -28,7 +28,7 @@
 % import org.allbinary.logic.java.bool.BooleanFactory
 % import org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil
 % import org.allbinary.logic.system.security.licensing.LockedUtil
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
 % import org.allbinary.game.layer.hud.event.GameNotificationEvent
 % import org.allbinary.game.layer.hud.event.GameNotificationEventHandler

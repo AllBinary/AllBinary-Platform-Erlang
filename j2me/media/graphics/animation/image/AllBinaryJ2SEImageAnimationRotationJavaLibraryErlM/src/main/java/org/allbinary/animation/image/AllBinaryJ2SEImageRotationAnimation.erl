@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.DisposalUtil
 % import org.allbinary.animation.AnimationBehavior
@@ -66,17 +66,17 @@ new(OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_inte
         erlang:put({This, originalImageArray}, array:set(0, OriginalImage, erlang:get({This, originalImageArray}))),
         erlang:put({This, imageToShow}, Image),
         erlang:put({This, twoImages}, array:set(0, Image, erlang:get({This, twoImages}))),
-        erlang:put({This, twoImages}, array:set(1, (fun(Target_N66743) -> (erlang:get({Target_N66743, '$class'})):createImageForRotation(Target_N66743, Image) end)('ImageCopyUtil':getInstance()), erlang:get({This, twoImages}))).
+        erlang:put({This, twoImages}, array:set(1, (fun(Target_N66750) -> (erlang:get({Target_N66750, '$class'})):createImageForRotation(Target_N66750, Image) end)('ImageCopyUtil':getInstance()), erlang:get({This, twoImages}))).
 
 setBasicColorP(This, BasicColor) ->
-        erlang:put({local, ?MODULE, 'N66928', changed}, false),
-        case (((erlang:get({This, '$class'})):getBasicColorP(This) =:= undefined) orelse ((fun(Target_N66993) -> (erlang:get({Target_N66993, '$class'})):intValue(Target_N66993) end)((erlang:get({This, '$class'})):getBasicColorP(This)) =/= (erlang:get({BasicColor, '$class'})):intValue(BasicColor))) of
+        erlang:put({local, ?MODULE, 'N66937', changed}, false),
+        case (((erlang:get({This, '$class'})):getBasicColorP(This) =:= undefined) orelse ((fun(Target_N67002) -> (erlang:get({Target_N67002, '$class'})):intValue(Target_N67002) end)((erlang:get({This, '$class'})):getBasicColorP(This)) =/= (erlang:get({BasicColor, '$class'})):intValue(BasicColor))) of
             true ->
-            erlang:put({local, ?MODULE, 'N66928', changed}, true);
+            erlang:put({local, ?MODULE, 'N66937', changed}, true);
             false -> ok
         end,
         'ImageBaseRotationAnimation':setBasicColorP(This, BasicColor),
-        case erlang:get({local, ?MODULE, 'N66928', changed}) of
+        case erlang:get({local, ?MODULE, 'N66937', changed}) of
             true ->
             erlang:put({This, setColorProcessor}, 'SetColorProcessor':getInstance()),
             (erlang:get({This, '$class'})):updateImage(This);
@@ -84,14 +84,14 @@ setBasicColorP(This, BasicColor) ->
         end.
 
 changeBasicColor(This, BasicColor) ->
-        erlang:put({local, ?MODULE, 'N67210', changed}, false),
-        case (((erlang:get({This, '$class'})):getChangeBasicColor(This) =:= undefined) orelse ((fun(Target_N67275) -> (erlang:get({Target_N67275, '$class'})):intValue(Target_N67275) end)((erlang:get({This, '$class'})):getChangeBasicColor(This)) =/= (erlang:get({BasicColor, '$class'})):intValue(BasicColor))) of
+        erlang:put({local, ?MODULE, 'N67219', changed}, false),
+        case (((erlang:get({This, '$class'})):getChangeBasicColor(This) =:= undefined) orelse ((fun(Target_N67284) -> (erlang:get({Target_N67284, '$class'})):intValue(Target_N67284) end)((erlang:get({This, '$class'})):getChangeBasicColor(This)) =/= (erlang:get({BasicColor, '$class'})):intValue(BasicColor))) of
             true ->
-            erlang:put({local, ?MODULE, 'N67210', changed}, true);
+            erlang:put({local, ?MODULE, 'N67219', changed}, true);
             false -> ok
         end,
         'ImageBaseRotationAnimation':changeBasicColor(This, BasicColor),
-        case erlang:get({local, ?MODULE, 'N67210', changed}) of
+        case erlang:get({local, ?MODULE, 'N67219', changed}) of
             true ->
             erlang:put({This, changeColorProcessor}, 'ChangeColorProcessor':getInstance()),
             (erlang:get({This, '$class'})):updateImage(This);
@@ -99,14 +99,14 @@ changeBasicColor(This, BasicColor) ->
         end.
 
 setAlpha(This, Alpha) when is_integer(Alpha) ->
-        erlang:put({local, ?MODULE, 'N67496', changed}, false),
+        erlang:put({local, ?MODULE, 'N67505', changed}, false),
         case (erlang:get({This, alphaP}) =/= Alpha) of
             true ->
-            erlang:put({local, ?MODULE, 'N67496', changed}, true);
+            erlang:put({local, ?MODULE, 'N67505', changed}, true);
             false -> ok
         end,
         'ImageBaseRotationAnimation':setAlpha(This, Alpha),
-        case erlang:get({local, ?MODULE, 'N67496', changed}) of
+        case erlang:get({local, ?MODULE, 'N67505', changed}) of
             true ->
             erlang:put({This, alphaProcessor}, 'AlphaProcessor':getInstance()),
             (erlang:get({This, '$class'})):updateImage(This);
@@ -120,7 +120,7 @@ setScale(This, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
         erlang:put({This, scaleY}, ScaleY),
         case ((erlang:get({This, scaleX}) /= erlang:get({This, lastScaleX})) orelse (erlang:get({This, scaleY}) /= erlang:get({This, lastScaleY}))) of
             true ->
-            (fun(Target_N67872) -> (erlang:get({Target_N67872, '$class'})):update(Target_N67872, erlang:get({This, realOriginalImage}), erlang:get({This, originalImageArray}), erlang:get({This, twoImages}), erlang:get({This, bufferedImageIndex}), erlang:get({This, scaleX}), erlang:get({This, scaleY}), erlang:get({This, maxScaleX}), erlang:get({This, maxScaleY})) end)(erlang:get({This, scaleProcessor})),
+            (fun(Target_N67881) -> (erlang:get({Target_N67881, '$class'})):update(Target_N67881, erlang:get({This, realOriginalImage}), erlang:get({This, originalImageArray}), erlang:get({This, twoImages}), erlang:get({This, bufferedImageIndex}), erlang:get({This, scaleX}), erlang:get({This, scaleY}), erlang:get({This, maxScaleX}), erlang:get({This, maxScaleY})) end)(erlang:get({This, scaleProcessor})),
             (erlang:get({This, '$class'})):updateImage(This);
             false -> ok
         end,
@@ -132,7 +132,7 @@ setScale(This, Argument1, Argument2) ->
 setMaxScale(This, MaxScaleX, MaxScaleY) when is_number(MaxScaleX), is_number(MaxScaleY) ->
         erlang:put({This, maxScaleX}, MaxScaleX),
         erlang:put({This, maxScaleY}, MaxScaleY),
-        (fun(Target_N68205) -> (erlang:get({Target_N68205, '$class'})):update(Target_N68205, erlang:get({This, realOriginalImage}), erlang:get({This, originalImageArray}), erlang:get({This, twoImages}), erlang:get({This, bufferedImageIndex}), erlang:get({This, scaleX}), erlang:get({This, scaleY}), erlang:get({This, maxScaleX}), erlang:get({This, maxScaleY})) end)(erlang:get({This, scaleProcessor})),
+        (fun(Target_N68214) -> (erlang:get({Target_N68214, '$class'})):update(Target_N68214, erlang:get({This, realOriginalImage}), erlang:get({This, originalImageArray}), erlang:get({This, twoImages}), erlang:get({This, bufferedImageIndex}), erlang:get({This, scaleX}), erlang:get({This, scaleY}), erlang:get({This, maxScaleX}), erlang:get({This, maxScaleY})) end)(erlang:get({This, scaleProcessor})),
         (erlang:get({This, '$class'})):updateImage(This);
 setMaxScale(This, Argument1, Argument2) ->
     'ImageBaseRotationAnimation':setMaxScale(This, Argument1, Argument2).
@@ -146,10 +146,10 @@ previousRotation(This) ->
         (erlang:get({This, '$class'})):updateImage(This).
 
 updateImage(This) ->
-        (fun(Target_N68545) -> (erlang:get({Target_N68545, '$class'})):rotateImage(Target_N68545, array:get(0, erlang:get({This, originalImageArray})), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), ((fun(Target_N68614) -> (erlang:get({Target_N68614, '$class'})):getAngle(Target_N68614) end)(erlang:get({This, angleInfo})) + 90)) end)(erlang:get({This, imageRotationUtil})),
-        (fun(Target_N68644) -> (erlang:get({Target_N68644, '$class'})):updateAlpha(Target_N68644, erlang:get({This, imageModifierUtil}), erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), 0, erlang:get({This, alphaP})) end)(erlang:get({This, alphaProcessor})),
-        (fun(Target_N68738) -> (erlang:get({Target_N68738, '$class'})):updateColor(Target_N68738, erlang:get({This, imageModifierUtil}), erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), 0, erlang:get({This, basicColor})) end)(erlang:get({This, setColorProcessor})),
-        (fun(Target_N68832) -> (erlang:get({Target_N68832, '$class'})):updateColor(Target_N68832, erlang:get({This, imageModifierUtil}), erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), 0, erlang:get({This, changeBasicColorP})) end)(erlang:get({This, changeColorProcessor})),
+        (fun(Target_N68554) -> (erlang:get({Target_N68554, '$class'})):rotateImage(Target_N68554, array:get(0, erlang:get({This, originalImageArray})), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), ((fun(Target_N68623) -> (erlang:get({Target_N68623, '$class'})):getAngle(Target_N68623) end)(erlang:get({This, angleInfo})) + 90)) end)(erlang:get({This, imageRotationUtil})),
+        (fun(Target_N68653) -> (erlang:get({Target_N68653, '$class'})):updateAlpha(Target_N68653, erlang:get({This, imageModifierUtil}), erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), 0, erlang:get({This, alphaP})) end)(erlang:get({This, alphaProcessor})),
+        (fun(Target_N68747) -> (erlang:get({Target_N68747, '$class'})):updateColor(Target_N68747, erlang:get({This, imageModifierUtil}), erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), 0, erlang:get({This, basicColor})) end)(erlang:get({This, setColorProcessor})),
+        (fun(Target_N68841) -> (erlang:get({Target_N68841, '$class'})):updateColor(Target_N68841, erlang:get({This, imageModifierUtil}), erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE')), array:get(erlang:get({This, bufferedImageIndex}), erlang:get({This, twoImages})), 0, erlang:get({This, changeBasicColorP})) end)(erlang:get({This, changeColorProcessor})),
         (erlang:get({This, '$class'})):swap(This).
 
 setFrame(This, Index) when is_integer(Index) ->

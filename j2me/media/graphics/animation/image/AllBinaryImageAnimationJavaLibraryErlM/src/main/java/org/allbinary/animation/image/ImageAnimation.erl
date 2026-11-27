@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.DisposalUtil
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.animation.IndexedAnimation
@@ -85,9 +85,9 @@ getImage(This) ->
 
 % throws Exception
 close(This) ->
-        (fun(Target_N66565) -> (erlang:get({Target_N66565, '$class'})):disposeImage(Target_N66565, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
+        (fun(Target_N66569) -> (erlang:get({Target_N66569, '$class'})):disposeImage(Target_N66569, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
 
 % throws Throwable
 finalize(This) ->
-        (fun(Target_N66647) -> (erlang:get({Target_N66647, '$class'})):disposeImage(Target_N66647, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
+        (fun(Target_N66651) -> (erlang:get({Target_N66651, '$class'})):disposeImage(Target_N66651, erlang:get({This, image})) end)('DisposalUtil':getInstance()).
 

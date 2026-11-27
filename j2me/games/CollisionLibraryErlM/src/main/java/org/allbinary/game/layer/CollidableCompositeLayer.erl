@@ -18,7 +18,7 @@
 % import org.allbinary.game.collision.CollidableBaseBehaviorFactory
 % import org.allbinary.game.collision.CollidableInterfaceCompositeInterface
 % import org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.RectangleFactory
 % import org.allbinary.logic.communication.log.ForcedLogUtil
 % import org.allbinary.logic.string.StringMaker
@@ -42,7 +42,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, collidableInferface}, (fun(Target_N66310) -> (erlang:get({Target_N66310, '$class'})):createBehavior(Target_N66310) end)('CollidableNeverCollideBehaviorFactory':getInstance())),
+    erlang:put({This, collidableInferface}, (fun(Target_N66311) -> (erlang:get({Target_N66311, '$class'})):createBehavior(Target_N66311) end)('CollidableNeverCollideBehaviorFactory':getInstance())),
     ok.
 
 
@@ -87,7 +87,7 @@ toStringAppend(This, StringBuffer) ->
         CommonSeps = 'CommonSeps':getInstance(),
         'AllBinaryGameLayer':toStringAppend(This, StringBuffer),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'NEW_LINE'})),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66995) -> (erlang:get({Target_N66995, '$class'})):toString(Target_N66995) end)((erlang:get({This, '$class'})):getCollidableInferface(This))).
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66997) -> (erlang:get({Target_N66997, '$class'})):toString(Target_N66997) end)((erlang:get({This, '$class'})):getCollidableInferface(This))).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),

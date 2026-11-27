@@ -38,7 +38,7 @@ new() ->
 
 
 getName(This) ->
-        atom_to_list(erlang:get({This, '$class'})).
+        'Class':getName(erlang:get({This, '$class'})).
 
 % throws Exception
 update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->

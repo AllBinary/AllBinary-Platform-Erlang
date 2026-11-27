@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.emulator.device
 % import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.image.opengles.OpenGLESImage
 

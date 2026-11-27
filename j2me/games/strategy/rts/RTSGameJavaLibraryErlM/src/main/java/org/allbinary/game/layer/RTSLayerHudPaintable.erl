@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.AndroidUtil
@@ -35,7 +35,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, weaponProperties}, (fun(Target_N65932) -> (erlang:get({Target_N65932, '$class'})):getArrayInstance(Target_N65932) end)('StringUtil':getInstance())),
+    erlang:put({This, weaponProperties}, (fun(Target_N65933) -> (erlang:get({Target_N65933, '$class'})):getArrayInstance(Target_N65933) end)('StringUtil':getInstance())),
     erlang:put({This, rtsLayer}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
     allbinary_java:init_field(This, costY, 0),
     allbinary_java:init_field(This, costY1, 0),
@@ -71,9 +71,9 @@ updateMeasurement(This, Graphics) ->
         end.
 
 updateSelectionInfo(This) ->
-        (erlang:get({This, '$class'})):setName(This, (fun(Target_N66570) -> (erlang:get({Target_N66570, '$class'})):getName(Target_N66570) end)((erlang:get({This, '$class'})):getRtsLayer(This))),
-        PartInterface = array:get(0, (fun(Target_N66620) -> (erlang:get({Target_N66620, '$class'})):getPartInterfaceArray(Target_N66620) end)((erlang:get({This, '$class'})):getRtsLayer(This))),
-        erlang:put({This, weaponProperties}, (fun(Target_N66683) -> (erlang:get({Target_N66683, '$class'})):toStringArray(Target_N66683) end)((erlang:get({PartInterface, '$class'})):getWeaponProperties(PartInterface))),
+        (erlang:get({This, '$class'})):setName(This, (fun(Target_N66572) -> (erlang:get({Target_N66572, '$class'})):getName(Target_N66572) end)((erlang:get({This, '$class'})):getRtsLayer(This))),
+        PartInterface = array:get(0, (fun(Target_N66622) -> (erlang:get({Target_N66622, '$class'})):getPartInterfaceArray(Target_N66622) end)((erlang:get({This, '$class'})):getRtsLayer(This))),
+        erlang:put({This, weaponProperties}, (fun(Target_N66685) -> (erlang:get({Target_N66685, '$class'})):toStringArray(Target_N66685) end)((erlang:get({PartInterface, '$class'})):getWeaponProperties(PartInterface))),
         erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})).
 
 paint(This, Graphics) ->

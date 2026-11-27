@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.layer.hud.basic.level
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.graphics.hud.BasicHud
 % import org.allbinary.graphics.color.BasicColorFactory
@@ -72,8 +72,8 @@ updateMeasurement(This, Graphics) ->
         'BasicHud':updateMeasurement(This, Graphics).
 
 update(This) ->
-        erlang:put({This, levelNumberCharArray}, (fun(Target_N66834) -> (erlang:get({Target_N66834, '$class'})):getCharArray(Target_N66834, erlang:get({This, level})) end)(erlang:get({This, primitiveLongUtil}))),
-        erlang:put({This, levelNumberTotalDigits}, (fun(Target_N66887) -> (erlang:get({Target_N66887, '$class'})):getCurrentTotalDigits(Target_N66887) end)(erlang:get({This, primitiveLongUtil}))).
+        erlang:put({This, levelNumberCharArray}, (fun(Target_N66836) -> (erlang:get({Target_N66836, '$class'})):getCharArray(Target_N66836, erlang:get({This, level})) end)(erlang:get({This, primitiveLongUtil}))),
+        erlang:put({This, levelNumberTotalDigits}, (fun(Target_N66889) -> (erlang:get({Target_N66889, '$class'})):getCurrentTotalDigits(Target_N66889) end)(erlang:get({This, primitiveLongUtil}))).
 
 setLevel(This, Level) when is_integer(Level) ->
         erlang:put({This, level}, Level),

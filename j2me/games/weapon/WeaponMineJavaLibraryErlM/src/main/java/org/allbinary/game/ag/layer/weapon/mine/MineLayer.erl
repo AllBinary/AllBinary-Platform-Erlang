@@ -17,7 +17,7 @@
 % import org.allbinary.game.layer.weapon.SimpleWeaponLayer
 % import org.allbinary.game.multiplayer.layer.RemoteInfo
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.layer.AllBinaryLayer
 % import org.allbinary.media.audio.SecondaryPlayerQueueFactory
 % import org.allbinary.physics.movement.NoMovementFactory
@@ -49,13 +49,13 @@ new(ViewPosition) ->
     This.
 
 '$init'(This, ViewPosition) ->
-        'SimpleWeaponLayer':'$init'(This, erlang:get(allbinary_java:static_key('MineLayer', 'NAME')), erlang:get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), (-1), (fun(Target_N66031) -> (erlang:get({Target_N66031, '$class'})):getMovmentInstance(Target_N66031) end)('NoMovementFactory':getInstance()), (fun(Target_N66055) -> (erlang:get({Target_N66055, '$class'})):getInstance(Target_N66055, 0) end)((fun(Target_N66062) -> (erlang:get({Target_N66062, '$class'})):get(Target_N66062, erlang:get({'MineWeaponResources':getInstance(), 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), 'SimpleWeaponLayer':createDestroyed(), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 10, 10), ViewPosition),
+        'SimpleWeaponLayer':'$init'(This, erlang:get(allbinary_java:static_key('MineLayer', 'NAME')), erlang:get(allbinary_java:static_key('RemoteInfo', 'REMOTE_INFO')), (-1), (fun(Target_N66032) -> (erlang:get({Target_N66032, '$class'})):getMovmentInstance(Target_N66032) end)('NoMovementFactory':getInstance()), (fun(Target_N66056) -> (erlang:get({Target_N66056, '$class'})):getInstance(Target_N66056, 0) end)((fun(Target_N66063) -> (erlang:get({Target_N66063, '$class'})):get(Target_N66063, erlang:get({'MineWeaponResources':getInstance(), 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), 'SimpleWeaponLayer':createDestroyed(), 'GameRectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 10, 10), ViewPosition),
         init_fields(This).
 
 initXYZ(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         (erlang:get({This, '$class'})):setPosition(This, (X + 5), (Y + 5), Z),
-        (fun(Target_N66376) -> (erlang:get({Target_N66376, '$class'})):addListener(Target_N66376, This) end)(erlang:get({This, viewPositionEventHandler})),
-        (fun(Target_N66417) -> (erlang:get({Target_N66417, '$class'})):add(Target_N66417, 'DropWeaponSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance());
+        (fun(Target_N66378) -> (erlang:get({Target_N66378, '$class'})):addListener(Target_N66378, This) end)(erlang:get({This, viewPositionEventHandler})),
+        (fun(Target_N66419) -> (erlang:get({Target_N66419, '$class'})):add(Target_N66419, 'DropWeaponSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance());
 initXYZ(This, Argument1, Argument2, Argument3) ->
     'SimpleWeaponLayer':initXYZ(This, Argument1, Argument2, Argument3).
 
@@ -74,7 +74,7 @@ setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         'SimpleWeaponLayer':setDestroyed(This, Destroyed),
         case (erlang:get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N66786) -> (erlang:get({Target_N66786, '$class'})):removeListener(Target_N66786, This) end)(erlang:get({This, viewPositionEventHandler}));
+            (fun(Target_N66788) -> (erlang:get({Target_N66788, '$class'})):removeListener(Target_N66788, This) end)(erlang:get({This, viewPositionEventHandler}));
             false -> ok
         end;
 setDestroyed(This, Argument1) ->

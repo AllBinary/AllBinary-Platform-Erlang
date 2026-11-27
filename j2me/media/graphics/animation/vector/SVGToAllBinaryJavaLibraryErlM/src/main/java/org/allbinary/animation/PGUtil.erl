@@ -29,6 +29,7 @@ getInstance() ->
 flattenCubicBezier(This, X0, Y0, X1, Y1, X2, Y2, X3, Y3, OutX, OutY, Count, MaxPoints) when is_integer(X0), is_integer(Y0), is_integer(X1), is_integer(Y1), is_integer(X2), is_integer(Y2), is_integer(X3), is_integer(Y3), (is_tuple(OutX) orelse OutX =:= undefined), (is_tuple(OutY) orelse OutY =:= undefined), (is_tuple(Count) orelse Count =:= undefined), is_integer(MaxPoints) ->
         erlang:put({local, ?MODULE, 'N65679', outX}, OutX),
         erlang:put({local, ?MODULE, 'N65679', outY}, OutY),
+        try
         FixedPoint = 'FixedPoint':getInstance(),
         Steps = 10,
         lists:foreach(fun(I) ->
@@ -47,5 +48,9 @@ flattenCubicBezier(This, X0, Y0, X1, Y1, X2, Y2, X3, Y3, OutX, OutY, Count, MaxP
                 array:set(0, array:get(0, Count) + 1, Count);
                 false -> ok
             end
-        end, lists:seq(1, Steps)).
+        end, lists:seq(1, Steps))
+        after
+            allbinary_java:publish_array_update(OutX, erlang:get({local, ?MODULE, 'N65679', outX})),
+            allbinary_java:publish_array_update(OutY, erlang:get({local, ?MODULE, 'N65679', outY})),
+            ok end.
 

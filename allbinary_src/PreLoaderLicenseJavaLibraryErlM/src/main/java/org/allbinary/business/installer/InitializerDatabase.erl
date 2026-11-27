@@ -58,6 +58,9 @@ new(AbeClientInformation, Map) ->
     This.
 
 '$init'(This, AbeClientInformation, Map) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Map, 'HashMap')), '$ctor_N67316'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66434} -> apply(?MODULE, AllBinaryCtor_N66434, [This, AbeClientInformation, Map]);
+        false ->
     init_fields(This),
         StringBuffer = 'StringMaker':new(),
         HashMap = (fun(Target_N66506) -> (erlang:get({Target_N66506, '$class'})):createHashMap(Target_N66506) end)('StdUtil':getInstance()),
@@ -76,8 +79,13 @@ new(AbeClientInformation, Map) ->
             (fun(Target_N67105) -> (erlang:get({Target_N67105, '$class'})):putF(Target_N67105, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, "getFormData()") end)(erlang:get({This, logUtil}))
         end, lists:seq(0, Size - 1)),
         (erlang:get({This, '$class'})):getFormData(This, AbeClientInformation, HashMap)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N67316'(This, AbeClientInformation, InitHashMap) ->
+    init_fields(This),
+        (erlang:get({This, '$class'})):getFormData(This, AbeClientInformation, InitHashMap).
 
 
 getFormData(This, AbeClientInformation, HashMap) ->

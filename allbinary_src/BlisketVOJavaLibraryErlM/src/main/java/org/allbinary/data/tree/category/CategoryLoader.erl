@@ -104,20 +104,10 @@ getDoc(This, CategoryInterface) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 get(This, CategoryInterface) ->
-        try
-        try
-            Document = (erlang:get({This, '$class'})):getDoc(This, CategoryInterface),
-            CategoryNode = 'DomSearchHelper':getNode(erlang:get({'CategoryData':getInstance(), 'NAME'}), (erlang:get({Document, '$class'})):getChildNodes(Document)),
-            throw({'$return', (erlang:get({This, '$class'})):addProperties(This, CategoryInterface, (erlang:get({CategoryNode, '$class'})):getChildNodes(CategoryNode))})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N67474) -> (erlang:get({Target_N67474, '$class'})):contains(Target_N67474, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N67533) -> (erlang:get({Target_N67533, '$class'})):put(Target_N67533, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, erlang:get({erlang:get({This, commonStrings}), 'GET'}), E) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            throw({'$return', undefined})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(CategoryInterface, 'Document')), get__LDocument_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N67266} -> apply(?MODULE, AllBinaryOverload_N67266, [This, CategoryInterface]);
+        false -> get__LCategoryInterface_2(This, CategoryInterface)
+    end
 % unreachable Java overload get(Document document) has the same guards as an earlier clause
 .
 
@@ -155,19 +145,10 @@ get__LDocument_2(This, Document) ->
 
 
 getAll(This, CategoryInterface) ->
-        try
-        try
-            Document = (erlang:get({This, '$class'})):getDoc(This, CategoryInterface),
-            throw({'$return', (erlang:get({This, '$class'})):getAll(This, Document)})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N68222) -> (erlang:get({Target_N68222, '$class'})):contains(Target_N68222, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N68281) -> (erlang:get({Target_N68281, '$class'})):put(Target_N68281, erlang:get({erlang:get({This, commonStrings}), 'FAILURE'}), This, erlang:get({erlang:get({This, commonStrings}), 'GET'}), E) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            throw({'$return', undefined})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(CategoryInterface, 'Document')), getAll__LDocument_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N68116} -> apply(?MODULE, AllBinaryOverload_N68116, [This, CategoryInterface]);
+        false -> getAll__LCategoryInterface_2(This, CategoryInterface)
+    end
 % unreachable Java overload getAll(Document document) has the same guards as an earlier clause
 .
 

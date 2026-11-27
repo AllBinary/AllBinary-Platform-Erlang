@@ -56,10 +56,18 @@ new(Document) ->
     This.
 
 '$init'(This, Document) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Document, 'HashMap')), '$ctor_N66005'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N65936} -> apply(?MODULE, AllBinaryCtor_N65936, [This, Document]);
+        false ->
         'CssStyleValidation':'$init'(This, Document),
         init_fields(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66005'(This, HashMap) ->
+        'CssStyleValidation':'$init'(This, HashMap),
+        init_fields(This).
 
 
 isValid(This) ->

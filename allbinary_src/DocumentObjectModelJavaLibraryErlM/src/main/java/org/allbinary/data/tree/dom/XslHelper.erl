@@ -53,16 +53,10 @@ new() ->
 
 % throws Exception
 translate(This, XsltStreamSource, XmlStreamSource, StreamResult) ->
-        try
-        try
-            TransformerFactory = 'TransformerFactory':newInstance(),
-            Transformer = (erlang:get({TransformerFactory, '$class'})):newTransformer(TransformerFactory, XsltStreamSource),
-            (erlang:get({Transformer, '$class'})):transform(Transformer, XmlStreamSource, StreamResult),
-            throw({'$return', (erlang:get({StreamResult, '$class'})):getOutputStream(StreamResult)})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(XsltStreamSource, 'URIResolver') andalso allbinary_java:instance_of(StreamResult, 'StreamSource')), translate__LURIResolver_2LStreamSource_2LStreamSource_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66023} -> apply(?MODULE, AllBinaryOverload_N66023, [This, XsltStreamSource, XmlStreamSource, StreamResult]);
+        false -> translate__LStreamSource_2LStreamSource_2LStreamResult_2(This, XsltStreamSource, XmlStreamSource, StreamResult)
+    end
 % unreachable Java overload translate(URIResolver resolver, StreamSource xsltStreamSource, StreamSource xmlStreamSource) has the same guards as an earlier clause
 .
 
@@ -119,14 +113,10 @@ translateTemplate(This, Templates, XmlStreamSource) ->
 
 % throws Exception
 translate(This, XsltStreamSource, XmlDocument) ->
-        try
-        try
-            OutputStream = 'ByteArrayOutputStream':new(),
-            throw({'$return', (fun(Target_N67177) -> (erlang:get({Target_N67177, '$class'})):toString(Target_N67177) end)((erlang:get({This, '$class'})):translate(This, XsltStreamSource, 'StreamSource':new('StringBufferInputStream':new('XmlDocumentHelper':toString(XmlDocument))), 'StreamResult':new(OutputStream)))})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(XmlDocument, 'StreamSource')), translate__LStreamSource_2LStreamSource_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N67112} -> apply(?MODULE, AllBinaryOverload_N67112, [This, XsltStreamSource, XmlDocument]);
+        false -> translate__LStreamSource_2LDocument_2(This, XsltStreamSource, XmlDocument)
+    end
 % unreachable Java overload translate(StreamSource xsltStreamSource, StreamSource xmlStreamSource) has the same guards as an earlier clause
 .
 

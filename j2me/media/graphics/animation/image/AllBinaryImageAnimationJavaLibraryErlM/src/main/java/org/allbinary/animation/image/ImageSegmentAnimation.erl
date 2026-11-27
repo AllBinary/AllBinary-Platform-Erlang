@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.util.CircularIndexUtil
 
@@ -47,27 +47,27 @@ new(Image, SequenceArray, AnimationBehavior) when (is_tuple(SequenceArray) orels
         init_fields(This),
         erlang:put({This, startX}, 0),
         erlang:put({This, startY}, 0),
-        erlang:put({This, drawWidth}, (fun(Target_N65965) -> (erlang:get({Target_N65965, '$class'})):getWidth(Target_N65965) end)((erlang:get({This, '$class'})):getImage(This))),
-        erlang:put({This, drawHeight}, (fun(Target_N66004) -> (erlang:get({Target_N66004, '$class'})):getHeight(Target_N66004) end)((erlang:get({This, '$class'})):getImage(This))),
+        erlang:put({This, drawWidth}, (fun(Target_N65966) -> (erlang:get({Target_N65966, '$class'})):getWidth(Target_N65966) end)((erlang:get({This, '$class'})):getImage(This))),
+        erlang:put({This, drawHeight}, (fun(Target_N66005) -> (erlang:get({Target_N66005, '$class'})):getHeight(Target_N66005) end)((erlang:get({This, '$class'})):getImage(This))),
         erlang:put({This, circularIndexUtil}, 'CircularIndexUtil':createInstance(erlang:get({This, drawHeight}))),
         erlang:put({This, sequenceArray}, SequenceArray).
 
 nextFrame(This) ->
-        (fun(Target_N66219) -> (erlang:get({Target_N66219, '$class'})):next(Target_N66219) end)(erlang:get({This, circularIndexUtil})).
+        (fun(Target_N66221) -> (erlang:get({Target_N66221, '$class'})):next(Target_N66221) end)(erlang:get({This, circularIndexUtil})).
 
 previousFrame(This) ->
-        (fun(Target_N66278) -> (erlang:get({Target_N66278, '$class'})):previous(Target_N66278) end)(erlang:get({This, circularIndexUtil})).
+        (fun(Target_N66280) -> (erlang:get({Target_N66280, '$class'})):previous(Target_N66280) end)(erlang:get({This, circularIndexUtil})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (fun(Target_N66337) -> (erlang:get({Target_N66337, '$class'})):setIndex(Target_N66337, Index) end)(erlang:get({This, circularIndexUtil}));
+        (fun(Target_N66339) -> (erlang:get({Target_N66339, '$class'})):setIndex(Target_N66339, Index) end)(erlang:get({This, circularIndexUtil}));
 setFrame(This, Argument1) ->
     'ImageAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        (fun(Target_N66423) -> (erlang:get({Target_N66423, '$class'})):getIndex(Target_N66423) end)(erlang:get({This, circularIndexUtil})).
+        (fun(Target_N66425) -> (erlang:get({Target_N66425, '$class'})):getIndex(Target_N66425) end)(erlang:get({This, circularIndexUtil})).
 
 getSize(This) ->
-        (fun(Target_N66483) -> (erlang:get({Target_N66483, '$class'})):getSize(Target_N66483) end)(erlang:get({This, circularIndexUtil})).
+        (fun(Target_N66485) -> (erlang:get({Target_N66485, '$class'})):getSize(Target_N66485) end)(erlang:get({This, circularIndexUtil})).
 
 setSequence(This, SequenceArray) when (is_tuple(SequenceArray) orelse SequenceArray =:= undefined) ->
         erlang:put({This, sequenceArray}, SequenceArray);

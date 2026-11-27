@@ -56,7 +56,7 @@ init(This, ClassLoader, PathString) when (is_list(PathString) orelse PathString 
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, "Setting Up AllBinary System Configuration Args: "),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, PathString),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " ClassLoader: "),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({ClassLoader, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({ClassLoader, '$class'}))),
         (fun(Target_N66312) -> (erlang:get({Target_N66312, '$class'})):putF(Target_N66312, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer), This, erlang:get({CommonStrings, 'INIT'})) end)(erlang:get({This, logUtil})),
         StringValidationUtil = 'StringValidationUtil':getInstance(),
         case (erlang:get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, PathString) of

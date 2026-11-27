@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.ai.scroller
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.ai.BasicAI
 % import org.allbinary.game.input.GameInput
 % import org.allbinary.game.layer.AllBinaryGameLayerManager
@@ -36,13 +36,13 @@
     apply('BasicAI', Function, Arguments).
 
 static_init() ->
-    erlang:put({?MODULE, 'SOUND'}, (fun(Target_N66364) -> (erlang:get({Target_N66364, '$class'})):getAt(Target_N66364, 433) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({?MODULE, 'SOUND'}, (fun(Target_N66366) -> (erlang:get({Target_N66366, '$class'})):getAt(Target_N66366, 433) end)('SmallIntegerSingletonFactory':getInstance())),
     ok.
 
 init_fields(This) ->
-    erlang:put({This, keyDirection}, erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))),
+    erlang:put({This, keyDirection}, erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT'))),
     erlang:put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
-    erlang:put({This, firingX}, (fun(Target_N66110) -> (erlang:get({Target_N66110, '$class'})):getLastHalfWidth(Target_N66110) end)(erlang:get({This, displayInfoSingleton}))),
+    erlang:put({This, firingX}, (fun(Target_N66112) -> (erlang:get({Target_N66112, '$class'})):getLastHalfWidth(Target_N66112) end)(erlang:get({This, displayInfoSingleton}))),
     erlang:put({This, firedIndex}, 0),
     erlang:put({This, 'MAX_FIRE'}, 28),
     erlang:put({This, timeDelayHelper}, 'TimeDelayHelper':new(240)),
@@ -71,30 +71,30 @@ new(Hashtable, OwnerLayerInterface, GameInput) ->
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
         'BasicAI':processKeyAI(This, erlang:get({This, keyDirection})),
-        case (fun(Target_N66729) -> (erlang:get({Target_N66729, '$class'})):isTimeTNT(Target_N66729) end)(erlang:get({This, timeDelayHelper})) of
+        case (fun(Target_N66731) -> (erlang:get({Target_N66731, '$class'})):isTimeTNT(Target_N66731) end)(erlang:get({This, timeDelayHelper})) of
             true ->
             LayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
             CurrentOwnerLayerX = (erlang:get({LayerInterface, '$class'})):getXP(LayerInterface),
             case (CurrentOwnerLayerX < (-(erlang:get({LayerInterface, '$class'})):getWidth(LayerInterface))) of
                 true ->
-                Y = (fun(Target_N66883) -> (erlang:get({Target_N66883, '$class'})):getAbsoluteNextIntAllowZero(Target_N66883, 50) end)('MyRandomFactory':getInstance()),
-                (erlang:get({LayerInterface, '$class'})):setPosition(LayerInterface, (((fun(Target_N66954) -> (erlang:get({Target_N66954, '$class'})):getLastWidth(Target_N66954) end)(erlang:get({This, displayInfoSingleton})) + (erlang:get({LayerInterface, '$class'})):getWidth(LayerInterface)) + 50), Y, (erlang:get({LayerInterface, '$class'})):getZP(LayerInterface)),
+                Y = (fun(Target_N66885) -> (erlang:get({Target_N66885, '$class'})):getAbsoluteNextIntAllowZero(Target_N66885, 50) end)('MyRandomFactory':getInstance()),
+                (erlang:get({LayerInterface, '$class'})):setPosition(LayerInterface, (((fun(Target_N66956) -> (erlang:get({Target_N66956, '$class'})):getLastWidth(Target_N66956) end)(erlang:get({This, displayInfoSingleton})) + (erlang:get({LayerInterface, '$class'})):getWidth(LayerInterface)) + 50), Y, (erlang:get({LayerInterface, '$class'})):getZP(LayerInterface)),
                 erlang:put({This, firedIndex}, 0),
-                erlang:put({This, firingX}, ((fun(Target_N67072) -> (erlang:get({Target_N67072, '$class'})):getLastHalfWidth(Target_N67072) end)(erlang:get({This, displayInfoSingleton})) + (fun(Target_N67091) -> (erlang:get({Target_N67091, '$class'})):getNextInt(Target_N67091, (fun(Target_N67116) -> (erlang:get({Target_N67116, '$class'})):getLastHalfWidth(Target_N67116) end)(erlang:get({This, displayInfoSingleton}))) end)('MyRandomFactory':getInstance()))),
-                (fun(Target_N67143) -> (erlang:get({Target_N67143, '$class'})):add(Target_N67143, erlang:get({This, sound})) end)(erlang:get({This, secondaryPlayerQueue}));
+                erlang:put({This, firingX}, ((fun(Target_N67074) -> (erlang:get({Target_N67074, '$class'})):getLastHalfWidth(Target_N67074) end)(erlang:get({This, displayInfoSingleton})) + (fun(Target_N67093) -> (erlang:get({Target_N67093, '$class'})):getNextInt(Target_N67093, (fun(Target_N67118) -> (erlang:get({Target_N67118, '$class'})):getLastHalfWidth(Target_N67118) end)(erlang:get({This, displayInfoSingleton}))) end)('MyRandomFactory':getInstance()))),
+                (fun(Target_N67145) -> (erlang:get({Target_N67145, '$class'})):add(Target_N67145, erlang:get({This, sound})) end)(erlang:get({This, secondaryPlayerQueue}));
                 false -> ok
             end,
             case ((CurrentOwnerLayerX < erlang:get({This, firingX})) andalso (CurrentOwnerLayerX > (-(erlang:get({LayerInterface, '$class'})):getWidth(LayerInterface)))) of
                 true ->
-                'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM1'))),
+                'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM1'))),
                 GameLayerManager = AllBinaryLayerManager,
-                erlang:put({local, ?MODULE, 'N66685', 'FIRE'}, ((((fun(Target_N67377) -> (erlang:get({Target_N67377, '$class'})):getCurrentLevel(Target_N67377) end)((erlang:get({GameLayerManager, '$class'})):getGameInfo(GameLayerManager)) + 12)) bsr 2)),
-                case (erlang:get({local, ?MODULE, 'N66685', 'FIRE'}) > erlang:get({This, 'MAX_FIRE'})) of
+                erlang:put({local, ?MODULE, 'N66687', 'FIRE'}, ((((fun(Target_N67380) -> (erlang:get({Target_N67380, '$class'})):getCurrentLevel(Target_N67380) end)((erlang:get({GameLayerManager, '$class'})):getGameInfo(GameLayerManager)) + 12)) bsr 2)),
+                case (erlang:get({local, ?MODULE, 'N66687', 'FIRE'}) > erlang:get({This, 'MAX_FIRE'})) of
                     true ->
-                    erlang:put({local, ?MODULE, 'N66685', 'FIRE'}, erlang:get({This, 'MAX_FIRE'}));
+                    erlang:put({local, ?MODULE, 'N66687', 'FIRE'}, erlang:get({This, 'MAX_FIRE'}));
                     false -> ok
                 end,
-                case (erlang:get({This, firedIndex}) > erlang:get({local, ?MODULE, 'N66685', 'FIRE'})) of
+                case (erlang:get({This, firedIndex}) > erlang:get({local, ?MODULE, 'N66687', 'FIRE'})) of
                     true ->
                     erlang:put({This, firedIndex}, 0),
                     erlang:put({This, firingX}, 'Integer':'MIN_VALUE'());

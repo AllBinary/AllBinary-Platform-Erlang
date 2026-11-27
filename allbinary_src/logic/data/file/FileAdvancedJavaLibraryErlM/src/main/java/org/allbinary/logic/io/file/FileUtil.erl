@@ -85,8 +85,10 @@ write(This, FilePath, String) when (is_list(FilePath) orelse FilePath =:= undefi
         end;
 % throws Exception
 write(This, InputStream, File) ->
-        DataOutputStream = (fun(Target_N66687) -> (erlang:get({Target_N66687, '$class'})):getInstanceForAbFile(Target_N66687, File) end)('DataOutputStreamFactory':getInstance()),
-        (erlang:get({This, '$class'})):write(This, InputStream, DataOutputStream)
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(File, 'AbDataOutputStream')), write__LInputStream_2LAbDataOutputStream_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66668} -> apply(?MODULE, AllBinaryOverload_N66668, [This, InputStream, File]);
+        false -> write__LInputStream_2LAbFile_2(This, InputStream, File)
+    end
 % unreachable Java overload write(InputStream inputStream, AbDataOutputStream dataOutputStream) has the same guards as an earlier clause
 .
 
@@ -132,14 +134,10 @@ write(This, InputStream, DataOutputStream, Buffer) when (is_tuple(Buffer) orelse
 
 % throws Exception
 copy(This, DataInputStream, DataOutputStream) ->
-        erlang:put({local, ?MODULE, 'N67330', dataOutputStream}, DataOutputStream),
-        try
-            erlang:put({local, ?MODULE, 'N67330', dataOutputStream}, (fun(Target_N67449) -> (erlang:get({Target_N67449, '$class'})):get(Target_N67449, DataInputStream, erlang:get({local, ?MODULE, 'N67330', dataOutputStream}), array:new(16384, {default, 0})) end)('StreamUtil':getInstance())),
-            (fun(Target_N67525) -> (erlang:get({Target_N67525, '$class'})):flush(Target_N67525) end)(erlang:get({local, ?MODULE, 'N67330', dataOutputStream}))
-        after
-            (fun(Target_N67349) -> (erlang:get({Target_N67349, '$class'})):close(Target_N67349, erlang:get({local, ?MODULE, 'N67330', dataOutputStream})) end)('StreamUtil':getInstance()),
-            (fun(Target_N67388) -> (erlang:get({Target_N67388, '$class'})):close(Target_N67388, DataInputStream) end)('StreamUtil':getInstance())
-        end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(DataInputStream, 'AbPath') andalso allbinary_java:instance_of(DataOutputStream, 'AbPath')), copy__LAbPath_2LAbPath_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N67330} -> apply(?MODULE, AllBinaryOverload_N67330, [This, DataInputStream, DataOutputStream]);
+        false -> copy__LAbFileInputStream_2LAbDataOutputStream_2(This, DataInputStream, DataOutputStream)
+    end
 % unreachable Java overload copy(AbPath fromAbPath, AbPath to) has the same guards as an earlier clause
 .
 

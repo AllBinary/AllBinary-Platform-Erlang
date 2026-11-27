@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.image.GameFeatureImageCacheFactory
 % import org.allbinary.logic.communication.log.LogUtil
 % import org.allbinary.logic.communication.log.PreLogUtil
@@ -50,14 +50,14 @@ new() ->
 
 % throws Exception
 waitForImage(This, Image, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (fun(Target_N66012) -> (erlang:get({Target_N66012, '$class'})):setStartTimeTNT(Target_N66012) end)(erlang:get({This, timeDelayHelper})),
+        (fun(Target_N66013) -> (erlang:get({Target_N66013, '$class'})):setStartTimeTNT(Target_N66013) end)(erlang:get({This, timeDelayHelper})),
         (erlang:get({This, '$class'})):waitForATime(This, Image, Name, erlang:get({This, timeDelayHelper}));
 waitForImage(This, Argument1, Argument2) ->
     'ImageCompleteUtil':waitForImage(This, Argument1, Argument2).
 
 % throws Exception
 handleTimeout(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        case (fun(Target_N66178) -> (erlang:get({Target_N66178, '$class'})):isTimeTNT(Target_N66178) end)(erlang:get({This, timeDelayHelper})) of
+        case (fun(Target_N66180) -> (erlang:get({Target_N66180, '$class'})):isTimeTNT(Target_N66180) end)(erlang:get({This, timeDelayHelper})) of
             true ->
             erlang:error({'Exception', allbinary_java:string_concat(["isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ", Name])});
             false -> ok
@@ -87,9 +87,9 @@ waitForATime(This, Argument1, Argument2, Argument3) ->
 
 % throws Exception
 waitForAll(This) ->
-        (fun(Target_N66791) -> (erlang:get({Target_N66791, '$class'})):setStartTimeTNT(Target_N66791) end)(erlang:get({This, allTimeDelayHelper})),
-        Hashtable = (fun(Target_N66829) -> (erlang:get({Target_N66829, '$class'})):getHashtableP(Target_N66829) end)('GameFeatureImageCacheFactory':getInstance()),
-        ObjectArray = (fun(Target_N66906) -> (erlang:get({Target_N66906, '$class'})):getKeysAsArray(Target_N66906, Hashtable) end)('HashtableUtil':getInstance()),
+        (fun(Target_N66794) -> (erlang:get({Target_N66794, '$class'})):setStartTimeTNT(Target_N66794) end)(erlang:get({This, allTimeDelayHelper})),
+        Hashtable = (fun(Target_N66832) -> (erlang:get({Target_N66832, '$class'})):getHashtableP(Target_N66832) end)('GameFeatureImageCacheFactory':getInstance()),
+        ObjectArray = (fun(Target_N66909) -> (erlang:get({Target_N66909, '$class'})):getKeysAsArray(Target_N66909, Hashtable) end)('HashtableUtil':getInstance()),
         Size = array:size(ObjectArray),
         'PreLogUtil':put(allbinary_java:string_concat(["Image Total: ", Size]), This, "waitForAll"),
         lists:foreach(fun(Index) ->

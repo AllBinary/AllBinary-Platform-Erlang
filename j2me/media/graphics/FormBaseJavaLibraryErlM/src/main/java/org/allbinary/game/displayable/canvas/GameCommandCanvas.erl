@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
 % import javax.microedition.lcdui.CommandListener
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import javax.microedition.lcdui.NullCommandListener
 % import org.allbinary.canvas.Processor
@@ -32,7 +32,7 @@
 % import org.allbinary.game.input.event.UpGameKeyEventHandler
 % import org.allbinary.game.input.mapping.InputToGameKeyMapping
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.displayable.CanvasStrings
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
@@ -81,11 +81,11 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, repaintProcessor}, (fun(Target_N67235) -> (erlang:get({Target_N67235, '$class'})):create(Target_N67235, This) end)('ScreenRepaintProcessorFactory':getInstance())),
+    erlang:put({This, repaintProcessor}, (fun(Target_N67237) -> (erlang:get({Target_N67237, '$class'})):create(Target_N67237, This) end)('ScreenRepaintProcessorFactory':getInstance())),
     erlang:put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
     allbinary_java:init_field(This, foregroundBasicColor, undefined),
     allbinary_java:init_field(This, backgroundBasicColor, undefined),
-    erlang:put({This, inputToGameKeyMapping}, (fun(Target_N67455) -> (erlang:get({Target_N67455, '$class'})):getInputMapping(Target_N67455) end)((fun(Target_N67462) -> (erlang:get({Target_N67462, '$class'})):getPersistentInputMappingInstance(Target_N67462) end)('PlatformInputMappingFactory':getInstance()))),
+    erlang:put({This, inputToGameKeyMapping}, (fun(Target_N67457) -> (erlang:get({Target_N67457, '$class'})):getInputMapping(Target_N67457) end)((fun(Target_N67464) -> (erlang:get({Target_N67464, '$class'})):getPersistentInputMappingInstance(Target_N67464) end)('PlatformInputMappingFactory':getInstance()))),
     erlang:put({This, gameKeyFactory}, 'GameKeyFactory':getInstance()),
     erlang:put({This, gameKeyEventFactory}, 'GameKeyEventFactory':getInstance()),
     erlang:put({This, downGameKeyEventHandler}, 'DownGameKeyEventHandler':getInstance()),
@@ -98,7 +98,7 @@ init_fields(This) ->
     erlang:put({This, menuInputProcessor}, 'NoMenuInputProcessor':getInstance()),
     erlang:put({This, menuPaintable}, 'NullPaintable':getInstance()),
     erlang:put({This, menuForm}, 'PaintableForm':getNullPaintableForm()),
-    erlang:put({This, isSingleKeyRepeatableProcessing}, (fun(Target_N68034) -> (erlang:get({Target_N68034, '$class'})):isFeature(Target_N68034, erlang:get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_REPEAT_PRESS'})) end)('Features':getInstance())),
+    erlang:put({This, isSingleKeyRepeatableProcessing}, (fun(Target_N68036) -> (erlang:get({Target_N68036, '$class'})):isFeature(Target_N68036, erlang:get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_REPEAT_PRESS'})) end)('Features':getInstance())),
     erlang:put({This, fontHeight}, 0),
     ok.
 
@@ -116,14 +116,14 @@ new(CmdListener, Name, BackgroundBasicColor, ForegroundBasicColor) when (is_list
         erlang:put({This, repaintBehavior}, 'RepaintBehavior':getInstance()),
         erlang:put({This, foregroundBasicColor}, ForegroundBasicColor),
         erlang:put({This, backgroundBasicColor}, BackgroundBasicColor),
-        erlang:put({This, foregroundColor}, (fun(Target_N68292) -> (erlang:get({Target_N68292, '$class'})):intValue(Target_N68292) end)(erlang:get({This, foregroundBasicColor}))),
-        erlang:put({This, backgroundColor}, (fun(Target_N68331) -> (erlang:get({Target_N68331, '$class'})):intValue(Target_N68331) end)(erlang:get({This, backgroundBasicColor}))),
+        erlang:put({This, foregroundColor}, (fun(Target_N68294) -> (erlang:get({Target_N68294, '$class'})):intValue(Target_N68294) end)(erlang:get({This, foregroundBasicColor}))),
+        erlang:put({This, backgroundColor}, (fun(Target_N68333) -> (erlang:get({Target_N68333, '$class'})):intValue(Target_N68333) end)(erlang:get({This, backgroundBasicColor}))),
         (erlang:get({This, '$class'})):initCommands(This, CmdListener),
         case (CmdListener =/= erlang:get(allbinary_java:static_key('NullCommandListener', 'NULL_COMMAND_LISTENER'))) of
             true ->
             try
                 (erlang:get({This, '$class'})):initMenu(This),
-                (fun(Target_N68441) -> (erlang:get({Target_N68441, '$class'})):process(Target_N68441) end)(erlang:get({This, repaintProcessor}))
+                (fun(Target_N68443) -> (erlang:get({Target_N68443, '$class'})):process(Target_N68443) end)(erlang:get({This, repaintProcessor}))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 erlang:error({'RuntimeException'})
             end;
@@ -133,13 +133,13 @@ new(CmdListener, Name, BackgroundBasicColor, ForegroundBasicColor) when (is_list
 updateMeasurement(This, Graphics) ->
         try
             Font = (erlang:get({Graphics, '$class'})):getFont(Graphics),
-            (fun(Target_N68696) -> (erlang:get({Target_N68696, '$class'})):putF(Target_N68696, (fun(Target_N68716) -> (erlang:get({Target_N68716, '$class'})):toString(Target_N68716) end)((fun(Target_N68723) -> (erlang:get({Target_N68723, '$class'})):appendint(Target_N68723, trunc((erlang:get({Font, '$class'})):getHeight(Font))) end)((fun(Target_N68730) -> (erlang:get({Target_N68730, '$class'})):append(Target_N68730, erlang:get({erlang:get({This, canvasStrings}), 'FD_HEIGHT'})) end)((fun(Target_N68737) -> (erlang:get({Target_N68737, '$class'})):appendint(Target_N68737, trunc('MyFontProcessor':defaultCharWidth(Font))) end)((fun(Target_N68744) -> (erlang:get({Target_N68744, '$class'})):append(Target_N68744, erlang:get({erlang:get({This, canvasStrings}), 'FD_WIDTH'})) end)((fun(Target_N68751) -> (erlang:get({Target_N68751, '$class'})):append(Target_N68751, erlang:get({erlang:get({This, commonStrings}), 'START'})) end)('StringMaker':new())))))), This, erlang:get({erlang:get({This, canvasStrings}), 'UPDATE_MEASUREMENT'})) end)(erlang:get({This, logUtil})),
+            (fun(Target_N68699) -> (erlang:get({Target_N68699, '$class'})):putF(Target_N68699, (fun(Target_N68719) -> (erlang:get({Target_N68719, '$class'})):toString(Target_N68719) end)((fun(Target_N68726) -> (erlang:get({Target_N68726, '$class'})):appendint(Target_N68726, trunc((erlang:get({Font, '$class'})):getHeight(Font))) end)((fun(Target_N68733) -> (erlang:get({Target_N68733, '$class'})):append(Target_N68733, erlang:get({erlang:get({This, canvasStrings}), 'FD_HEIGHT'})) end)((fun(Target_N68740) -> (erlang:get({Target_N68740, '$class'})):appendint(Target_N68740, trunc('MyFontProcessor':defaultCharWidth(Font))) end)((fun(Target_N68747) -> (erlang:get({Target_N68747, '$class'})):append(Target_N68747, erlang:get({erlang:get({This, canvasStrings}), 'FD_WIDTH'})) end)((fun(Target_N68754) -> (erlang:get({Target_N68754, '$class'})):append(Target_N68754, erlang:get({erlang:get({This, commonStrings}), 'START'})) end)('StringMaker':new())))))), This, erlang:get({erlang:get({This, canvasStrings}), 'UPDATE_MEASUREMENT'})) end)(erlang:get({This, logUtil})),
             erlang:put({This, fontHeight}, (erlang:get({Font, '$class'})):getHeight(Font)),
-            Rectangle = (erlang:get({This, '$class'})):createRectangle(This, (fun(Target_N68982) -> (erlang:get({Target_N68982, '$class'})):size(Target_N68982) end)(erlang:get({This, menuForm}))),
-            (fun(Target_N69022) -> (erlang:get({Target_N69022, '$class'})):init(Target_N69022, Rectangle, erlang:get({'FormTypeFactory':getInstance(), 'VERTICAL_CENTER_FORM'})) end)(erlang:get({This, menuForm})),
+            Rectangle = (erlang:get({This, '$class'})):createRectangle(This, (fun(Target_N68985) -> (erlang:get({Target_N68985, '$class'})):size(Target_N68985) end)(erlang:get({This, menuForm}))),
+            (fun(Target_N69026) -> (erlang:get({Target_N69026, '$class'})):init(Target_N69026, Rectangle, erlang:get({'FormTypeFactory':getInstance(), 'VERTICAL_CENTER_FORM'})) end)(erlang:get({This, menuForm})),
             (erlang:get({This, '$class'})):update(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N69111) -> (erlang:get({Target_N69111, '$class'})):put(Target_N69111, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, canvasStrings}), 'ON_DISPLAY_CHANGE_EVENT'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N69115) -> (erlang:get({Target_N69115, '$class'})):put(Target_N69115, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, canvasStrings}), 'ON_DISPLAY_CHANGE_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end,
         erlang:put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
@@ -147,7 +147,7 @@ onEvent(This, EventObject) ->
         'ForcedLogUtil':log(erlang:get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
 
 onDisplayChangeEvent(This, DisplayChangeEvent) ->
-        (fun(Target_N69420) -> (erlang:get({Target_N69420, '$class'})):putF(Target_N69420, (fun(Target_N69440) -> (erlang:get({Target_N69440, '$class'})):toString(Target_N69440) end)((fun(Target_N69447) -> (erlang:get({Target_N69447, '$class'})):append(Target_N69447, (fun(Target_N69498) -> (erlang:get({Target_N69498, '$class'})):toString(Target_N69498) end)('DisplayInfoSingleton':getInstance())) end)((fun(Target_N69454) -> (erlang:get({Target_N69454, '$class'})):append(Target_N69454, erlang:get({erlang:get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, canvasStrings}), 'ON_DISPLAY_CHANGE_EVENT'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N69424) -> (erlang:get({Target_N69424, '$class'})):putF(Target_N69424, (fun(Target_N69444) -> (erlang:get({Target_N69444, '$class'})):toString(Target_N69444) end)((fun(Target_N69451) -> (erlang:get({Target_N69451, '$class'})):append(Target_N69451, (fun(Target_N69502) -> (erlang:get({Target_N69502, '$class'})):toString(Target_N69502) end)('DisplayInfoSingleton':getInstance())) end)((fun(Target_N69458) -> (erlang:get({Target_N69458, '$class'})):append(Target_N69458, erlang:get({erlang:get({This, commonStrings}), 'START'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, canvasStrings}), 'ON_DISPLAY_CHANGE_EVENT'})) end)(erlang:get({This, logUtil})),
         erlang:put({This, myFontProcessor}, erlang:get({This, updateMyFontProcessor})).
 
 initCommands(This, CmdListener) ->
@@ -165,39 +165,39 @@ initMenu(This) ->
             erlang:put({This, menuPaintable}, 'FormPaintable':new(Form));
             false -> ok
         end,
-        (fun(Target_N70011) -> (erlang:get({Target_N70011, '$class'})):onChangeRepaint(Target_N70011, This) end)(erlang:get({This, repaintBehavior})).
+        (fun(Target_N70015) -> (erlang:get({Target_N70015, '$class'})):onChangeRepaint(Target_N70015, This) end)(erlang:get({This, repaintBehavior})).
 
 % throws Exception
 createForm(This) ->
-        Items = (fun(Target_N70091) -> (erlang:get({Target_N70091, '$class'})):getInstance(Target_N70091, (erlang:get({This, '$class'})):getCommandStack(This), erlang:get({This, backgroundBasicColor}), erlang:get({This, foregroundBasicColor})) end)('CommandTextItemArrayFactory':new('AllCommandsVisitor':new())),
+        Items = (fun(Target_N70095) -> (erlang:get({Target_N70095, '$class'})):getInstance(Target_N70095, (erlang:get({This, '$class'})):getCommandStack(This), erlang:get({This, backgroundBasicColor}), erlang:get({This, foregroundBasicColor})) end)('CommandTextItemArrayFactory':new('AllCommandsVisitor':new())),
         Rectangle = (erlang:get({This, '$class'})):createRectangle(This, array:size(Items)),
         'CommandCurrentSelectionFormFactory':getInstance(erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}), Items, Rectangle, erlang:get({'FormTypeFactory':getInstance(), 'VERTICAL_CENTER_FORM'}), 15, false, erlang:get({This, backgroundBasicColor}), erlang:get({This, foregroundBasicColor})).
 
 createRectangle(This, Size) when is_integer(Size) ->
         Height = (Size * erlang:get({This, fontHeight})),
-        StartY = ((allbinary_java:divide(((fun(Target_N70496) -> (erlang:get({Target_N70496, '$class'})):getLastHeight(Target_N70496) end)(erlang:get({This, displayInfo})) * 2), 3)) - Height),
+        StartY = ((allbinary_java:divide(((fun(Target_N70501) -> (erlang:get({Target_N70501, '$class'})):getLastHeight(Target_N70501) end)(erlang:get({This, displayInfo})) * 2), 3)) - Height),
         PointFactory = 'PointFactory':getInstance(),
-        Rectangle = 'Rectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 30, StartY), ((fun(Target_N70663) -> (erlang:get({Target_N70663, '$class'})):getLastWidth(Target_N70663) end)(erlang:get({This, displayInfo})) - 30), StartY),
+        Rectangle = 'GameRectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 30, StartY), ((fun(Target_N70669) -> (erlang:get({Target_N70669, '$class'})):getLastWidth(Target_N70669) end)(erlang:get({This, displayInfo})) - 30), StartY),
         Rectangle;
 createRectangle(This, Argument1) ->
     'MyCanvas':createRectangle(This, Argument1).
 
 open(This) ->
-        (fun(Target_N70785) -> (erlang:get({Target_N70785, '$class'})):putF(Target_N70785, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "open") end)(erlang:get({This, logUtil})),
-        (fun(Target_N70837) -> (erlang:get({Target_N70837, '$class'})):addListenerInterface(Target_N70837, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('BasicMotionGesturesHandler':getInstance()),
-        (fun(Target_N70879) -> (erlang:get({Target_N70879, '$class'})):addListener(Target_N70879, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('GameKeyEventHandler':getInstance()),
-        (fun(Target_N70921) -> (erlang:get({Target_N70921, '$class'})):addListenerInterface(Target_N70921, This) end)('DisplayChangeEventHandler':getInstance()).
+        (fun(Target_N70793) -> (erlang:get({Target_N70793, '$class'})):putF(Target_N70793, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, "open") end)(erlang:get({This, logUtil})),
+        (fun(Target_N70845) -> (erlang:get({Target_N70845, '$class'})):addListenerInterface(Target_N70845, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('BasicMotionGesturesHandler':getInstance()),
+        (fun(Target_N70887) -> (erlang:get({Target_N70887, '$class'})):addListener(Target_N70887, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('GameKeyEventHandler':getInstance()),
+        (fun(Target_N70929) -> (erlang:get({Target_N70929, '$class'})):addListenerInterface(Target_N70929, This) end)('DisplayChangeEventHandler':getInstance()).
 
 % throws Exception
 close(This) ->
-        (fun(Target_N70991) -> (erlang:get({Target_N70991, '$class'})):putF(Target_N70991, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CLOSE'})) end)(erlang:get({This, logUtil})),
-        (fun(Target_N71058) -> (erlang:get({Target_N71058, '$class'})):removeListener(Target_N71058, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('BasicMotionGesturesHandler':getInstance()),
-        (fun(Target_N71100) -> (erlang:get({Target_N71100, '$class'})):removeListener(Target_N71100, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('GameKeyEventHandler':getInstance()),
-        (fun(Target_N71142) -> (erlang:get({Target_N71142, '$class'})):removeListener(Target_N71142, This) end)('DisplayChangeEventHandler':getInstance()).
+        (fun(Target_N70999) -> (erlang:get({Target_N70999, '$class'})):putF(Target_N70999, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'CLOSE'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N71066) -> (erlang:get({Target_N71066, '$class'})):removeListener(Target_N71066, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('BasicMotionGesturesHandler':getInstance()),
+        (fun(Target_N71108) -> (erlang:get({Target_N71108, '$class'})):removeListener(Target_N71108, (erlang:get({This, '$class'})):getMenuInputProcessor(This)) end)('GameKeyEventHandler':getInstance()),
+        (fun(Target_N71150) -> (erlang:get({Target_N71150, '$class'})):removeListener(Target_N71150, This) end)('DisplayChangeEventHandler':getInstance()).
 
 % throws Exception
 update(This) ->
-        (fun(Target_N71223) -> (erlang:get({Target_N71223, '$class'})):process(Target_N71223) end)(erlang:get({This, repaintProcessor})).
+        (fun(Target_N71231) -> (erlang:get({Target_N71231, '$class'})):process(Target_N71231) end)(erlang:get({This, repaintProcessor})).
 
 getSourceId(This) ->
         erlang:get(allbinary_java:static_key('GameCommandCanvas', id)).
@@ -218,7 +218,7 @@ keyRepeated(This, Argument1) ->
     'MyCanvas':keyRepeated(This, Argument1).
 
 keyPressedByDevice(This, KeyCode, DeviceId) when is_integer(KeyCode), is_integer(DeviceId) ->
-        (fun(Target_N71606) -> (erlang:get({Target_N71606, '$class'})):putF(Target_N71606, (fun(Target_N71626) -> (erlang:get({Target_N71626, '$class'})):toString(Target_N71626) end)((fun(Target_N71633) -> (erlang:get({Target_N71633, '$class'})):appendint(Target_N71633, KeyCode) end)((fun(Target_N71640) -> (erlang:get({Target_N71640, '$class'})):append(Target_N71640, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'KEY_PRESSED'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N71614) -> (erlang:get({Target_N71614, '$class'})):putF(Target_N71614, (fun(Target_N71634) -> (erlang:get({Target_N71634, '$class'})):toString(Target_N71634) end)((fun(Target_N71641) -> (erlang:get({Target_N71641, '$class'})):appendint(Target_N71641, KeyCode) end)((fun(Target_N71648) -> (erlang:get({Target_N71648, '$class'})):append(Target_N71648, erlang:get({'CommonSeps':getInstance(), 'SPACE'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'KEY_PRESSED'})) end)(erlang:get({This, logUtil})),
         (erlang:get({This, '$class'})):addGameKeyEvent(This, KeyCode, 0, false);
 keyPressedByDevice(This, Argument1, Argument2) ->
     'MyCanvas':keyPressedByDevice(This, Argument1, Argument2).
@@ -239,42 +239,42 @@ keyRepeatedByDevice(This, Argument1, Argument2) ->
 
 addGameKeyEvent(This, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
         try
-            GameKey = (fun(Target_N72128) -> (erlang:get({Target_N72128, '$class'})):getInstanceForCanvas(Target_N72128, This, KeyCode) end)(erlang:get({This, inputToGameKeyMapping})),
+            GameKey = (fun(Target_N72136) -> (erlang:get({Target_N72136, '$class'})):getInstanceForCanvas(Target_N72136, This, KeyCode) end)(erlang:get({This, inputToGameKeyMapping})),
             case (GameKey =/= erlang:get({erlang:get({This, gameKeyFactory}), 'NONE'})) of
                 true ->
-                GameKeyEvent = (fun(Target_N72363) -> (erlang:get({Target_N72363, '$class'})):getInstanceForInput(Target_N72363, This, GameKey) end)(erlang:get({This, gameKeyEventFactory})),
-                (fun(Target_N72415) -> (erlang:get({Target_N72415, '$class'})):fireEvent(Target_N72415, GameKeyEvent) end)(erlang:get({This, downGameKeyEventHandler})),
-                (fun(Target_N72453) -> (erlang:get({Target_N72453, '$class'})):fireEvent(Target_N72453, GameKeyEvent) end)((fun(Target_N72460) -> (erlang:get({Target_N72460, '$class'})):getInstanceForDevice(Target_N72460, DeviceId) end)(erlang:get({This, downGameKeyEventHandler})));
+                GameKeyEvent = (fun(Target_N72371) -> (erlang:get({Target_N72371, '$class'})):getInstanceForInput(Target_N72371, This, GameKey) end)(erlang:get({This, gameKeyEventFactory})),
+                (fun(Target_N72423) -> (erlang:get({Target_N72423, '$class'})):fireEvent(Target_N72423, GameKeyEvent) end)(erlang:get({This, downGameKeyEventHandler})),
+                (fun(Target_N72461) -> (erlang:get({Target_N72461, '$class'})):fireEvent(Target_N72461, GameKeyEvent) end)((fun(Target_N72468) -> (erlang:get({Target_N72468, '$class'})):getInstanceForDevice(Target_N72468, DeviceId) end)(erlang:get({This, downGameKeyEventHandler})));
                 false ->
-                (fun(Target_N72224) -> (erlang:get({Target_N72224, '$class'})):putF(Target_N72224, (fun(Target_N72244) -> (erlang:get({Target_N72244, '$class'})):toString(Target_N72244) end)((fun(Target_N72251) -> (erlang:get({Target_N72251, '$class'})):appendint(Target_N72251, KeyCode) end)((fun(Target_N72258) -> (erlang:get({Target_N72258, '$class'})):append(Target_N72258, erlang:get({erlang:get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'})) end)(erlang:get({This, logUtil}))
+                (fun(Target_N72232) -> (erlang:get({Target_N72232, '$class'})):putF(Target_N72232, (fun(Target_N72252) -> (erlang:get({Target_N72252, '$class'})):toString(Target_N72252) end)((fun(Target_N72259) -> (erlang:get({Target_N72259, '$class'})):appendint(Target_N72259, KeyCode) end)((fun(Target_N72266) -> (erlang:get({Target_N72266, '$class'})):append(Target_N72266, erlang:get({erlang:get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'})) end)(erlang:get({This, logUtil}))
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N72525) -> (erlang:get({Target_N72525, '$class'})):put(Target_N72525, "Key Event Error", This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N72533) -> (erlang:get({Target_N72533, '$class'})):put(Target_N72533, "Key Event Error", This, erlang:get({erlang:get({This, gameInputStrings}), 'ADD_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end;
 addGameKeyEvent(This, Argument1, Argument2, Argument3) ->
     'MyCanvas':addGameKeyEvent(This, Argument1, Argument2, Argument3).
 
 removeGameKeyEvent(This, KeyCode, DeviceId, Repeated) when is_integer(KeyCode), is_integer(DeviceId), is_boolean(Repeated) ->
         try
-            GameKey = (fun(Target_N72718) -> (erlang:get({Target_N72718, '$class'})):getInstanceForCanvas(Target_N72718, This, KeyCode) end)(erlang:get({This, inputToGameKeyMapping})),
+            GameKey = (fun(Target_N72726) -> (erlang:get({Target_N72726, '$class'})):getInstanceForCanvas(Target_N72726, This, KeyCode) end)(erlang:get({This, inputToGameKeyMapping})),
             case (GameKey =/= erlang:get({erlang:get({This, gameKeyFactory}), 'NONE'})) of
                 true ->
-                GameKeyEvent = (fun(Target_N72953) -> (erlang:get({Target_N72953, '$class'})):getInstanceForInput(Target_N72953, This, GameKey) end)(erlang:get({This, gameKeyEventFactory})),
-                (fun(Target_N73005) -> (erlang:get({Target_N73005, '$class'})):fireEvent(Target_N73005, GameKeyEvent) end)(erlang:get({This, upGameKeyEventHandler})),
-                (fun(Target_N73043) -> (erlang:get({Target_N73043, '$class'})):fireEvent(Target_N73043, GameKeyEvent) end)((fun(Target_N73050) -> (erlang:get({Target_N73050, '$class'})):getInstanceForDevice(Target_N73050, DeviceId) end)(erlang:get({This, upGameKeyEventHandler})));
+                GameKeyEvent = (fun(Target_N72961) -> (erlang:get({Target_N72961, '$class'})):getInstanceForInput(Target_N72961, This, GameKey) end)(erlang:get({This, gameKeyEventFactory})),
+                (fun(Target_N73013) -> (erlang:get({Target_N73013, '$class'})):fireEvent(Target_N73013, GameKeyEvent) end)(erlang:get({This, upGameKeyEventHandler})),
+                (fun(Target_N73051) -> (erlang:get({Target_N73051, '$class'})):fireEvent(Target_N73051, GameKeyEvent) end)((fun(Target_N73058) -> (erlang:get({Target_N73058, '$class'})):getInstanceForDevice(Target_N73058, DeviceId) end)(erlang:get({This, upGameKeyEventHandler})));
                 false ->
-                (fun(Target_N72814) -> (erlang:get({Target_N72814, '$class'})):putF(Target_N72814, (fun(Target_N72834) -> (erlang:get({Target_N72834, '$class'})):toString(Target_N72834) end)((fun(Target_N72841) -> (erlang:get({Target_N72841, '$class'})):appendint(Target_N72841, KeyCode) end)((fun(Target_N72848) -> (erlang:get({Target_N72848, '$class'})):append(Target_N72848, erlang:get({erlang:get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'})) end)(erlang:get({This, logUtil}))
+                (fun(Target_N72822) -> (erlang:get({Target_N72822, '$class'})):putF(Target_N72822, (fun(Target_N72842) -> (erlang:get({Target_N72842, '$class'})):toString(Target_N72842) end)((fun(Target_N72849) -> (erlang:get({Target_N72849, '$class'})):appendint(Target_N72849, KeyCode) end)((fun(Target_N72856) -> (erlang:get({Target_N72856, '$class'})):append(Target_N72856, erlang:get({erlang:get({This, gameInputStrings}), 'NO_KEY'})) end)('StringMaker':new()))), This, erlang:get({erlang:get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'})) end)(erlang:get({This, logUtil}))
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N73115) -> (erlang:get({Target_N73115, '$class'})):put(Target_N73115, "Key Event Error", This, erlang:get({erlang:get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N73123) -> (erlang:get({Target_N73123, '$class'})):put(Target_N73123, "Key Event Error", This, erlang:get({erlang:get({This, gameInputStrings}), 'REMOVE_KEY_EVENT'}), E) end)(erlang:get({This, logUtil}))
         end;
 removeGameKeyEvent(This, Argument1, Argument2, Argument3) ->
     'MyCanvas':removeGameKeyEvent(This, Argument1, Argument2, Argument3).
 
 paint(This, Graphics) ->
-        (fun(Target_N73285) -> (erlang:get({Target_N73285, '$class'})):process(Target_N73285, Graphics) end)(erlang:get({This, myFontProcessor})),
-        (fun(Target_N73319) -> (erlang:get({Target_N73319, '$class'})):paint(Target_N73319, Graphics) end)(erlang:get({This, menuPaintable})),
-        (fun(Target_N73353) -> (erlang:get({Target_N73353, '$class'})):repaint(Target_N73353, This) end)(erlang:get({This, repaintBehavior})).
+        (fun(Target_N73293) -> (erlang:get({Target_N73293, '$class'})):process(Target_N73293, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N73327) -> (erlang:get({Target_N73327, '$class'})):paint(Target_N73327, Graphics) end)(erlang:get({This, menuPaintable})),
+        (fun(Target_N73361) -> (erlang:get({Target_N73361, '$class'})):repaint(Target_N73361, This) end)(erlang:get({This, repaintBehavior})).
 
 setMenuInputProcessor(This, MenuInputProcessor) ->
         erlang:put({This, menuInputProcessor}, MenuInputProcessor).

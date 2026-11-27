@@ -12,9 +12,9 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.item
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.game.layer.CostLayerInterfaceFactoryInterface
 % import org.allbinary.game.rts.technology.event.TechEventListenerInterface
 % import org.allbinary.string.CommonStrings
@@ -82,19 +82,19 @@ onTechEvent(This, Event) ->
             (erlang:get({This, '$class'})):update(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (fun(Target_N67074) -> (erlang:get({Target_N67074, '$class'})):put(Target_N67074, erlang:get({CommonStrings, 'EXCEPTION'}), This, "onTechEvent", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N67079) -> (erlang:get({Target_N67079, '$class'})):put(Target_N67079, erlang:get({CommonStrings, 'EXCEPTION'}), This, "onTechEvent", E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
 update(This) ->
         erlang:put({This, len}, 0),
-        erlang:put({This, costString}, (fun(Target_N67248) -> (erlang:get({Target_N67248, '$class'})):getCharArray(Target_N67248, (fun(Target_N67268) -> (erlang:get({Target_N67268, '$class'})):getCost(Target_N67268) end)(erlang:get({This, layerInterfaceFactoryInterface}))) end)(erlang:get({This, primitiveLongUtil}))),
-        erlang:put({This, len}, (fun(Target_N67309) -> (erlang:get({Target_N67309, '$class'})):getCurrentTotalDigits(Target_N67309) end)(erlang:get({This, primitiveLongUtil}))).
+        erlang:put({This, costString}, (fun(Target_N67253) -> (erlang:get({Target_N67253, '$class'})):getCharArray(Target_N67253, (fun(Target_N67273) -> (erlang:get({Target_N67273, '$class'})):getCost(Target_N67273) end)(erlang:get({This, layerInterfaceFactoryInterface}))) end)(erlang:get({This, primitiveLongUtil}))),
+        erlang:put({This, len}, (fun(Target_N67314) -> (erlang:get({Target_N67314, '$class'})):getCurrentTotalDigits(Target_N67314) end)(erlang:get({This, primitiveLongUtil}))).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N67369) -> (erlang:get({Target_N67369, '$class'})):process(Target_N67369, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N67374) -> (erlang:get({Target_N67374, '$class'})):process(Target_N67374, Graphics) end)(erlang:get({This, myFontProcessor})),
         'Animation':paintXY(This, Graphics, X, Y),
-        AdjustedCostY = ((fun(Target_N67464) -> (erlang:get({Target_N67464, '$class'})):getHeight(Target_N67464) end)(erlang:get({This, image})) - erlang:get({This, fontHeight})),
+        AdjustedCostY = ((fun(Target_N67469) -> (erlang:get({Target_N67469, '$class'})):getHeight(Target_N67469) end)(erlang:get({This, image})) - erlang:get({This, fontHeight})),
         Xa = (X + 2),
         (erlang:get({Graphics, '$class'})):drawString(Graphics, erlang:get({This, 'DOLLAR'}), Xa, (Y + AdjustedCostY), 0),
         (erlang:get({Graphics, '$class'})):drawChars(Graphics, erlang:get({This, costString}), 0, erlang:get({This, len}), (X + erlang:get({This, adjustedCostX})), (Y + AdjustedCostY), 0);

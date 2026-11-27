@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehaviorFactory
 % import org.allbinary.animation.AnimationInterfaceFactoryInterface
@@ -64,7 +64,7 @@ new(Image, SequenceArray, Width, Height, Dx, Dy, AnimationBehaviorFactory) when 
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        (fun(Target_N66809) -> (erlang:get({Target_N66809, '$class'})):getInstance(Target_N66809, InstanceId) end)('NullAnimationFactory':getFactoryInstance()).
+        (fun(Target_N66813) -> (erlang:get({Target_N66813, '$class'})):getInstance(Target_N66813, InstanceId) end)('NullAnimationFactory':getFactoryInstance()).
 
 getImage(This) ->
         erlang:get({This, image}).
@@ -94,8 +94,8 @@ toString(This) ->
         StringBuffer = 'StringMaker':new(),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, lists:flatten(io_lib:format("~s@~.16b", [erlang:get({This, '$class'}), erlang:phash2(This)]))),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonLabels, 'HEIGHT_LABEL'})),
-        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67650) -> (erlang:get({Target_N67650, '$class'})):getHeight(Target_N67650) end)(erlang:get({This, image})))),
+        (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N67655) -> (erlang:get({Target_N67655, '$class'})):getHeight(Target_N67655) end)(erlang:get({This, image})))),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({CommonSeps, 'SPACE'})),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67731) -> (erlang:get({Target_N67731, '$class'})):toString(Target_N67731) end)(erlang:get({This, animationFactoryInitializationVisitor}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67736) -> (erlang:get({Target_N67736, '$class'})):toString(Target_N67736) end)(erlang:get({This, animationFactoryInitializationVisitor}))),
         (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

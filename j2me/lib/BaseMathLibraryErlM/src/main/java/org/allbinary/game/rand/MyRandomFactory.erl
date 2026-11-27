@@ -73,6 +73,7 @@ shuffle(This, IntArray) when (is_tuple(IntArray) orelse IntArray =:= undefined) 
 
 shuffleTotal(This, IntArray, ShuffleTotal) when (is_tuple(IntArray) orelse IntArray =:= undefined), is_integer(ShuffleTotal) ->
         erlang:put({local, ?MODULE, 'N66656', intArray}, IntArray),
+        try
         Size = array:size(erlang:get({local, ?MODULE, 'N66656', intArray})),
         erlang:put({local, ?MODULE, 'N66656', randomIndex}, 0),
         erlang:put({local, ?MODULE, 'N66656', randomIndex2}, 0),
@@ -83,7 +84,10 @@ shuffleTotal(This, IntArray, ShuffleTotal) when (is_tuple(IntArray) orelse IntAr
             erlang:put({local, ?MODULE, 'N66656', value}, array:get(erlang:get({local, ?MODULE, 'N66656', randomIndex}), erlang:get({local, ?MODULE, 'N66656', intArray}))),
             erlang:put({local, ?MODULE, 'N66656', intArray}, array:set(erlang:get({local, ?MODULE, 'N66656', randomIndex}), array:get(erlang:get({local, ?MODULE, 'N66656', randomIndex2}), erlang:get({local, ?MODULE, 'N66656', intArray})), erlang:get({local, ?MODULE, 'N66656', intArray}))),
             erlang:put({local, ?MODULE, 'N66656', intArray}, array:set(erlang:get({local, ?MODULE, 'N66656', randomIndex2}), erlang:get({local, ?MODULE, 'N66656', value}), erlang:get({local, ?MODULE, 'N66656', intArray})))
-        end, lists:seq(0, ShuffleTotal - 1)).
+        end, lists:seq(0, ShuffleTotal - 1))
+        after
+            allbinary_java:publish_array_update(IntArray, erlang:get({local, ?MODULE, 'N66656', intArray})),
+            ok end.
 
 shuffle2(This, IntArray, IntArray2) when (is_tuple(IntArray) orelse IntArray =:= undefined), (is_tuple(IntArray2) orelse IntArray2 =:= undefined) ->
         (erlang:get({This, '$class'})):shuffle2Total(This, IntArray, IntArray2, (array:size(IntArray) * 7)).
@@ -91,6 +95,7 @@ shuffle2(This, IntArray, IntArray2) when (is_tuple(IntArray) orelse IntArray =:=
 shuffle2Total(This, IntArray, IntArray2, ShuffleTotal) when (is_tuple(IntArray) orelse IntArray =:= undefined), (is_tuple(IntArray2) orelse IntArray2 =:= undefined), is_integer(ShuffleTotal) ->
         erlang:put({local, ?MODULE, 'N67278', intArray}, IntArray),
         erlang:put({local, ?MODULE, 'N67278', intArray2}, IntArray2),
+        try
         Size = array:size(erlang:get({local, ?MODULE, 'N67278', intArray})),
         erlang:put({local, ?MODULE, 'N67278', randomIndex}, 0),
         erlang:put({local, ?MODULE, 'N67278', randomIndex2}, 0),
@@ -105,7 +110,11 @@ shuffle2Total(This, IntArray, IntArray2, ShuffleTotal) when (is_tuple(IntArray) 
             erlang:put({local, ?MODULE, 'N67278', intArray}, array:set(erlang:get({local, ?MODULE, 'N67278', randomIndex2}), erlang:get({local, ?MODULE, 'N67278', value}), erlang:get({local, ?MODULE, 'N67278', intArray}))),
             erlang:put({local, ?MODULE, 'N67278', intArray2}, array:set(erlang:get({local, ?MODULE, 'N67278', randomIndex}), array:get(erlang:get({local, ?MODULE, 'N67278', randomIndex2}), erlang:get({local, ?MODULE, 'N67278', intArray2})), erlang:get({local, ?MODULE, 'N67278', intArray2}))),
             erlang:put({local, ?MODULE, 'N67278', intArray2}, array:set(erlang:get({local, ?MODULE, 'N67278', randomIndex2}), erlang:get({local, ?MODULE, 'N67278', value2}), erlang:get({local, ?MODULE, 'N67278', intArray2})))
-        end, lists:seq(0, ShuffleTotal - 1)).
+        end, lists:seq(0, ShuffleTotal - 1))
+        after
+            allbinary_java:publish_array_update(IntArray, erlang:get({local, ?MODULE, 'N67278', intArray})),
+            allbinary_java:publish_array_update(IntArray2, erlang:get({local, ?MODULE, 'N67278', intArray2})),
+            ok end.
 
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         RandomFactory = 'MyRandomFactory':getInstance(),

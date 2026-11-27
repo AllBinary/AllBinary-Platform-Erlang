@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.image.AnimationFactoryInitializationVisitor
 % import org.allbinary.animation.image.BaseImageAnimationFactory
 % import org.allbinary.logic.communication.log.LogUtil
@@ -50,23 +50,23 @@ getInstance() ->
 
 % throws Exception
 createImage(This, Image, Width, Height, ScaleWidth, ScaleHeight) when is_integer(Width), is_integer(Height), is_integer(ScaleWidth), is_integer(ScaleHeight) ->
-        erlang:put({local, ?MODULE, 'N65999', scaledImage}, undefined),
+        erlang:put({local, ?MODULE, 'N66000', scaledImage}, undefined),
         case ((ScaleWidth =/= 0) andalso (ScaleHeight =/= 0)) of
             true ->
             ScaleX = ((float(ScaleWidth)) / (float(Width))),
             ScaleY = ((float(ScaleHeight)) / (float(Height))),
             case ((((ScaleX == 1.0) andalso (ScaleY == 1.0))) orelse (((ScaleX == 0.0) orelse (ScaleY == 0.0)))) of
                 true ->
-                erlang:put({local, ?MODULE, 'N65999', scaledImage}, Image);
+                erlang:put({local, ?MODULE, 'N66000', scaledImage}, Image);
                 false ->
                 ScaledWidth = trunc(((ScaleX * float(Width)))),
                 ScaledHeight = trunc(((ScaleY * float(Height)))),
-                erlang:put({local, ?MODULE, 'N65999', scaledImage}, (fun(Target_N66511) -> (erlang:get({Target_N66511, '$class'})):scale(Target_N66511, Image, ScaledWidth, ScaledHeight) end)(erlang:get({This, imageScaleUtil})))
+                erlang:put({local, ?MODULE, 'N66000', scaledImage}, (fun(Target_N66513) -> (erlang:get({Target_N66513, '$class'})):scale(Target_N66513, Image, ScaledWidth, ScaledHeight) end)(erlang:get({This, imageScaleUtil})))
             end;
             false ->
-            erlang:put({local, ?MODULE, 'N65999', scaledImage}, Image)
+            erlang:put({local, ?MODULE, 'N66000', scaledImage}, Image)
         end,
-        erlang:get({local, ?MODULE, 'N65999', scaledImage}).
+        erlang:get({local, ?MODULE, 'N66000', scaledImage}).
 
 % throws Exception
 processAdjust(This, BaseImageAnimationFactory) ->

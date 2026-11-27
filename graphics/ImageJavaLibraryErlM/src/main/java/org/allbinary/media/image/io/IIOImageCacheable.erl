@@ -54,7 +54,7 @@ setIioImage(This, IioImage) ->
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(erlang:get({This, '$class'}))),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'Class':getName(erlang:get({This, '$class'}))),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, " Reusable IIOImage"),
         (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
 

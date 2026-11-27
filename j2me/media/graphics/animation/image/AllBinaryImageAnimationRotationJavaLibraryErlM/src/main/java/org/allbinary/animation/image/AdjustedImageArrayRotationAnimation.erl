@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.math.AngleInfo
 
@@ -38,7 +38,7 @@ createAdjustedImageArrayRotationAnimationInfo(AnyType, AnimationBehavior) ->
 
 % throws Exception
 createAnimation(ImageArray, AngleInfo, TotalAngle, AnimationBehavior) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(TotalAngle) ->
-        'AdjustedImageArrayRotationAnimation':new(ImageArray, AngleInfo, TotalAngle, (-((fun(Target_N66018) -> (erlang:get({Target_N66018, '$class'})):getWidth(Target_N66018) end)(array:get(0, ImageArray)) bsr 2)), (-((fun(Target_N66060) -> (erlang:get({Target_N66060, '$class'})):getHeight(Target_N66060) end)(array:get(0, ImageArray)) bsr 2)), AnimationBehavior);
+        'AdjustedImageArrayRotationAnimation':new(ImageArray, AngleInfo, TotalAngle, (-((fun(Target_N66019) -> (erlang:get({Target_N66019, '$class'})):getWidth(Target_N66019) end)(array:get(0, ImageArray)) bsr 2)), (-((fun(Target_N66061) -> (erlang:get({Target_N66061, '$class'})):getHeight(Target_N66061) end)(array:get(0, ImageArray)) bsr 2)), AnimationBehavior);
 createAnimation(Argument1, Argument2, Argument3, Argument4) ->
     'ImageArrayRotationAnimation':createAnimation(Argument1, Argument2, Argument3, Argument4).
 

@@ -1,7 +1,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.opengles
 % import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.device.LoadTextures
 % import org.allbinary.device.OpenGLESGraphics
 % import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
@@ -63,19 +63,19 @@ onSurfaceCreated(This, Gl) ->
             case (not erlang:get({This, created})) of
                 true ->
                 erlang:put({This, created}, true),
-                'PreLogUtil':put(allbinary_java:string_concat([erlang:get({'CommonLabels':getInstance(), 'START_LABEL'}), (fun(Target_N66899) -> (erlang:get({Target_N66899, '$class'})):toString(Target_N66899) end)('OpenGLCapabilities':getInstance())]), This, erlang:get({erlang:get({This, renderStrings}), 'ON_SURFACE_CREATED'}));
+                'PreLogUtil':put(allbinary_java:string_concat([erlang:get({'CommonLabels':getInstance(), 'START_LABEL'}), (fun(Target_N66900) -> (erlang:get({Target_N66900, '$class'})):toString(Target_N66900) end)('OpenGLCapabilities':getInstance())]), This, erlang:get({erlang:get({This, renderStrings}), 'ON_SURFACE_CREATED'}));
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N66967) -> (erlang:get({Target_N66967, '$class'})):put(Target_N66967, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, renderStrings}), 'ON_SURFACE_CREATED'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66968) -> (erlang:get({Target_N66968, '$class'})):put(Target_N66968, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, renderStrings}), 'ON_SURFACE_CREATED'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 onSurfaceCreated(This, Gl, LoadTextures) ->
         try
             (erlang:get({LoadTextures, '$class'})):load(LoadTextures, Gl),
-            (fun(Target_N67159) -> (erlang:get({Target_N67159, '$class'})):logError(Target_N67159, Gl) end)('OpenGLLogUtil':getInstance())
+            (fun(Target_N67160) -> (erlang:get({Target_N67160, '$class'})):logError(Target_N67160, Gl) end)('OpenGLLogUtil':getInstance())
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N67210) -> (erlang:get({Target_N67210, '$class'})):put(Target_N67210, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, renderStrings}), 'ON_SURFACE_CREATED'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N67211) -> (erlang:get({Target_N67211, '$class'})):put(Target_N67211, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, renderStrings}), 'ON_SURFACE_CREATED'}), E) end)(erlang:get({This, logUtil}))
         end.
 
 % throws Exception
@@ -89,17 +89,17 @@ onSurfaceChanged(This, Gl, Graphics) ->
         (erlang:get({Graphics, '$class'})):update(Graphics),
         ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
         (erlang:get({ProgressCanvas, '$class'})):update(ProgressCanvas, Graphics),
-        (fun(Target_N67589) -> (erlang:get({Target_N67589, '$class'})):update(Target_N67589, Gl) end)(('OpenGLImageCacheFactory':getInstance())),
+        (fun(Target_N67590) -> (erlang:get({Target_N67590, '$class'})):update(Target_N67590, Gl) end)(('OpenGLImageCacheFactory':getInstance())),
         (erlang:get({This, '$class'})):processRunnables(This),
         (erlang:get({This, '$class'})):set(This, Gl).
 
 addImage(This, Image) ->
         try
-        EncapsulateImage = (fun(Target_N67791) -> (erlang:get({Target_N67791, '$class'})):encapsulate(Target_N67791, Image) end)(erlang:get({This, preResourceImageUtil})),
+        EncapsulateImage = (fun(Target_N67792) -> (erlang:get({Target_N67792, '$class'})):encapsulate(Target_N67792, Image) end)(erlang:get({This, preResourceImageUtil})),
         case (EncapsulateImage =/= Image) of
             true ->
             begin % synchronized
-                (fun(Target_N67877) -> (erlang:get({Target_N67877, '$class'})):add(Target_N67877, EncapsulateImage) end)(erlang:get({This, list}))
+                (fun(Target_N67879) -> (erlang:get({Target_N67879, '$class'})):add(Target_N67879, EncapsulateImage) end)(erlang:get({This, list}))
             end,
             throw({'$return', EncapsulateImage});
             false -> ok
@@ -109,36 +109,36 @@ addImage(This, Image) ->
 
 clear(This) ->
         begin % synchronized
-            (fun(Target_N68025) -> (erlang:get({Target_N68025, '$class'})):clear(Target_N68025) end)(erlang:get({This, list}))
+            (fun(Target_N68029) -> (erlang:get({Target_N68029, '$class'})):clear(Target_N68029) end)(erlang:get({This, list}))
         end.
 
 addRunnable(This, Runnable) ->
         begin % synchronized
-            case (not (fun(Target_N68103) -> (erlang:get({Target_N68103, '$class'})):contains(Target_N68103, Runnable) end)(erlang:get({This, runnableList}))) of
+            case (not (fun(Target_N68107) -> (erlang:get({Target_N68107, '$class'})):contains(Target_N68107, Runnable) end)(erlang:get({This, runnableList}))) of
                 true ->
-                (fun(Target_N68142) -> (erlang:get({Target_N68142, '$class'})):add(Target_N68142, Runnable) end)(erlang:get({This, runnableList})),
-                (fun(Target_N68180) -> (erlang:get({Target_N68180, '$class'})):add(Target_N68180, erlang:get({erlang:get({This, canvasStrings}), 'SCALED_IMAGES'})) end)(erlang:get({This, displayInfoSingleton}));
+                (fun(Target_N68146) -> (erlang:get({Target_N68146, '$class'})):add(Target_N68146, Runnable) end)(erlang:get({This, runnableList})),
+                (fun(Target_N68184) -> (erlang:get({Target_N68184, '$class'})):add(Target_N68184, erlang:get({erlang:get({This, canvasStrings}), 'SCALED_IMAGES'})) end)(erlang:get({This, displayInfoSingleton}));
                 false -> ok
             end
         end.
 
 processRunnables(This) ->
         begin % synchronized
-            erlang:put({local, ?MODULE, 'N68287', runnable}, undefined),
-            Size = (fun(Target_N68348) -> (erlang:get({Target_N68348, '$class'})):size(Target_N68348) end)(erlang:get({This, runnableList})),
+            erlang:put({local, ?MODULE, 'N68291', runnable}, undefined),
+            Size = (fun(Target_N68352) -> (erlang:get({Target_N68352, '$class'})):size(Target_N68352) end)(erlang:get({This, runnableList})),
             lists:foreach(fun(Index) ->
-                erlang:put({local, ?MODULE, 'N68287', runnable}, (fun(Target_N68405) -> (erlang:get({Target_N68405, '$class'})):get(Target_N68405, Index) end)(erlang:get({This, runnableList}))),
-                (fun(Target_N68449) -> (erlang:get({Target_N68449, '$class'})):run(Target_N68449) end)(erlang:get({local, ?MODULE, 'N68287', runnable}))
+                erlang:put({local, ?MODULE, 'N68291', runnable}, (fun(Target_N68409) -> (erlang:get({Target_N68409, '$class'})):get(Target_N68409, Index) end)(erlang:get({This, runnableList}))),
+                (fun(Target_N68453) -> (erlang:get({Target_N68453, '$class'})):run(Target_N68453) end)(erlang:get({local, ?MODULE, 'N68291', runnable}))
             end, lists:seq(0, Size - 1)),
-            (fun(Target_N68539) -> (erlang:get({Target_N68539, '$class'})):clear(Target_N68539) end)(erlang:get({This, runnableList}))
+            (fun(Target_N68543) -> (erlang:get({Target_N68543, '$class'})):clear(Target_N68543) end)(erlang:get({This, runnableList}))
         end.
 
 % throws Exception
 set(This, Gl) ->
-        Size = (fun(Target_N68616) -> (erlang:get({Target_N68616, '$class'})):size(Target_N68616) end)(erlang:get({This, list})),
-        erlang:put({local, ?MODULE, 'N68590', image}, undefined),
+        Size = (fun(Target_N68620) -> (erlang:get({Target_N68620, '$class'})):size(Target_N68620) end)(erlang:get({This, list})),
+        erlang:put({local, ?MODULE, 'N68594', image}, undefined),
         lists:foreach(fun(Index2) ->
-            erlang:put({local, ?MODULE, 'N68590', image}, (fun(Target_N68704) -> (erlang:get({Target_N68704, '$class'})):get(Target_N68704, Index2) end)(erlang:get({This, list}))),
-            (fun(Target_N68748) -> (erlang:get({Target_N68748, '$class'})):set(Target_N68748, Gl) end)(erlang:get({local, ?MODULE, 'N68590', image}))
+            erlang:put({local, ?MODULE, 'N68594', image}, (fun(Target_N68708) -> (erlang:get({Target_N68708, '$class'})):get(Target_N68708, Index2) end)(erlang:get({This, list}))),
+            (fun(Target_N68752) -> (erlang:get({Target_N68752, '$class'})):set(Target_N68752, Gl) end)(erlang:get({local, ?MODULE, 'N68594', image}))
         end, lists:seq(0, Size - 1)).
 

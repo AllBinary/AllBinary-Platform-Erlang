@@ -63,6 +63,9 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'HashMap')), '$ctor_N66763'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66299} -> apply(?MODULE, AllBinaryCtor_N66299, [This, Node]);
+        false ->
     init_fields(This),
         TitleTextNode = 'DomSearchHelper':getNode(erlang:get({'TitleData':getInstance(), 'TEXT'}), (erlang:get({Node, '$class'})):getChildNodes(Node)),
         ValueNode = 'DomSearchHelper':getNode(erlang:get(allbinary_java:static_key('DomData', 'VALUE')), (erlang:get({TitleTextNode, '$class'})):getChildNodes(TitleTextNode)),
@@ -77,8 +80,18 @@ new(Node) ->
             (fun(Target_N66665) -> (erlang:get({Target_N66665, '$class'})):putF(Target_N66665, allbinary_java:string_concat(["Title: ", (erlang:get({This, '$class'})):getTitle(This)]), This, "Consructor()") end)(erlang:get({This, logUtil}));
             false -> ok
         end
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66763'(This, HashMap) ->
+    init_fields(This),
+        case (fun(Target_N66774) -> (erlang:get({Target_N66774, '$class'})):contains(Target_N66774, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
+            true ->
+            (fun(Target_N66833) -> (erlang:get({Target_N66833, '$class'})):putF(Target_N66833, allbinary_java:string_concat(["HashMap: ", (erlang:get({HashMap, '$class'})):toString(HashMap)]), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'})) end)(erlang:get({This, logUtil}));
+            false -> ok
+        end,
+        (erlang:get({This, '$class'})):getFormData(This, HashMap).
 
 
 getTitle(This) ->

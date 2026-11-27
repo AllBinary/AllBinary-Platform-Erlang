@@ -14,7 +14,7 @@
 % package org.allbinary.animation.image
 % import javax.microedition.khronos.opengles.GL
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.animation.IndexedAnimation
 % import org.allbinary.animation.NullRotationAnimationFactory
@@ -69,7 +69,7 @@ new(LayoutIndex, InstanceId, ScaleProperties, AnimationInterfaceFactoryInterface
         ImageCache = 'ImageCacheFactory':getInstance(),
         (erlang:get({ImageCache, '$class'})):add(ImageCache, This),
         erlang:put({This, scaleProperties}, ScaleProperties),
-        erlang:put({This, 'NULL_INDEX_ANIMATION'}, (fun(Target_N66601) -> (erlang:get({Target_N66601, '$class'})):getInstance(Target_N66601, 0) end)('NullRotationAnimationFactory':getFactoryInstance())),
+        erlang:put({This, 'NULL_INDEX_ANIMATION'}, (fun(Target_N66602) -> (erlang:get({Target_N66602, '$class'})):getInstance(Target_N66602, 0) end)('NullRotationAnimationFactory':getFactoryInstance())),
         ok % Java nested type ActualRotationAnimation: move it to its own module
 ,
         erlang:put({This, animation}, 'ActualRotationAnimation':new(This)).
@@ -77,42 +77,42 @@ new(LayoutIndex, InstanceId, ScaleProperties, AnimationInterfaceFactoryInterface
 setRealAnimation(This) ->
         try
             Animation = erlang:get({This, animation}),
-            (fun(Target_N68031) -> (erlang:get({Target_N68031, '$class'})):setInitialScale(Target_N68031, erlang:get({This, scaleProperties})) end)(erlang:get({This, animationInterfaceFactoryInterface})),
-            erlang:put({This, animation}, (fun(Target_N68086) -> (erlang:get({Target_N68086, '$class'})):getInstance(Target_N68086, erlang:get({This, instanceId})) end)(erlang:get({This, animationInterfaceFactoryInterface}))),
-            (fun(Target_N68133) -> (erlang:get({Target_N68133, '$class'})):setState(Target_N68133, Animation) end)(erlang:get({This, animation}))
+            (fun(Target_N68032) -> (erlang:get({Target_N68032, '$class'})):setInitialScale(Target_N68032, erlang:get({This, scaleProperties})) end)(erlang:get({This, animationInterfaceFactoryInterface})),
+            erlang:put({This, animation}, (fun(Target_N68087) -> (erlang:get({Target_N68087, '$class'})):getInstance(Target_N68087, erlang:get({This, instanceId})) end)(erlang:get({This, animationInterfaceFactoryInterface}))),
+            (fun(Target_N68134) -> (erlang:get({Target_N68134, '$class'})):setState(Target_N68134, Animation) end)(erlang:get({This, animation}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N68179) -> (erlang:get({Target_N68179, '$class'})):put(Target_N68179, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get(allbinary_java:static_key('LazyImageRotationAnimation', 'SET_REAL_ANIMATION')), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N68180) -> (erlang:get({Target_N68180, '$class'})):put(Target_N68180, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get(allbinary_java:static_key('LazyImageRotationAnimation', 'SET_REAL_ANIMATION')), E) end)(erlang:get({This, logUtil}))
         end.
 
 setScale(This, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
-        (fun(Target_N68298) -> (erlang:get({Target_N68298, '$class'})):setScale(Target_N68298, ScaleX, ScaleY) end)(erlang:get({This, animation}));
+        (fun(Target_N68299) -> (erlang:get({Target_N68299, '$class'})):setScale(Target_N68299, ScaleX, ScaleY) end)(erlang:get({This, animation}));
 setScale(This, Argument1, Argument2) ->
     'RotationAnimation':setScale(This, Argument1, Argument2).
 
 getAnimationBehavior(This) ->
-        (fun(Target_N68423) -> (erlang:get({Target_N68423, '$class'})):getAnimationBehavior(Target_N68423) end)(erlang:get({This, animation})).
+        (fun(Target_N68424) -> (erlang:get({Target_N68424, '$class'})):getAnimationBehavior(Target_N68424) end)(erlang:get({This, animation})).
 
 % throws Exception
 set(This, Gl) ->
-        (fun(Target_N68487) -> (erlang:get({Target_N68487, '$class'})):set(Target_N68487, Gl) end)(erlang:get({This, animation})).
+        (fun(Target_N68488) -> (erlang:get({Target_N68488, '$class'})):set(Target_N68488, Gl) end)(erlang:get({This, animation})).
 
 setAlpha(This, Alpha) when is_integer(Alpha) ->
-        (fun(Target_N68595) -> (erlang:get({Target_N68595, '$class'})):setAlpha(Target_N68595, Alpha) end)(erlang:get({This, animation}));
+        (fun(Target_N68596) -> (erlang:get({Target_N68596, '$class'})):setAlpha(Target_N68596, Alpha) end)(erlang:get({This, animation}));
 setAlpha(This, Argument1) ->
     'RotationAnimation':setAlpha(This, Argument1).
 
 setDx(This, Dx) when is_integer(Dx) ->
-        (fun(Target_N68688) -> (erlang:get({Target_N68688, '$class'})):setDx(Target_N68688, Dx) end)(erlang:get({This, animation}));
+        (fun(Target_N68689) -> (erlang:get({Target_N68689, '$class'})):setDx(Target_N68689, Dx) end)(erlang:get({This, animation}));
 setDx(This, Argument1) ->
     'RotationAnimation':setDx(This, Argument1).
 
 setDy(This, Dy) when is_integer(Dy) ->
-        (fun(Target_N68781) -> (erlang:get({Target_N68781, '$class'})):setDy(Target_N68781, Dy) end)(erlang:get({This, animation}));
+        (fun(Target_N68782) -> (erlang:get({Target_N68782, '$class'})):setDy(Target_N68782, Dy) end)(erlang:get({This, animation}));
 setDy(This, Argument1) ->
     'RotationAnimation':setDy(This, Argument1).
 
 setMaxScale(This, MaxScaleX, MaxScaleY) when is_number(MaxScaleX), is_number(MaxScaleY) ->
-        (fun(Target_N68874) -> (erlang:get({Target_N68874, '$class'})):setMaxScale(Target_N68874, MaxScaleX, MaxScaleY) end)(erlang:get({This, animation}));
+        (fun(Target_N68875) -> (erlang:get({Target_N68875, '$class'})):setMaxScale(Target_N68875, MaxScaleX, MaxScaleY) end)(erlang:get({This, animation}));
 setMaxScale(This, Argument1, Argument2) ->
     'RotationAnimation':setMaxScale(This, Argument1, Argument2).
 
@@ -141,88 +141,88 @@ previousRotationZ(This) ->
         (erlang:get({RotationAnimation, '$class'})):previousRotationZ(RotationAnimation).
 
 changeBasicColor(This, BasicColor) ->
-        (fun(Target_N69697) -> (erlang:get({Target_N69697, '$class'})):changeBasicColor(Target_N69697, BasicColor) end)(erlang:get({This, animation})).
+        (fun(Target_N69698) -> (erlang:get({Target_N69698, '$class'})):changeBasicColor(Target_N69698, BasicColor) end)(erlang:get({This, animation})).
 
 getBasicColorP(This) ->
-        (fun(Target_N69794) -> (erlang:get({Target_N69794, '$class'})):getBasicColorP(Target_N69794) end)(erlang:get({This, animation})).
+        (fun(Target_N69795) -> (erlang:get({Target_N69795, '$class'})):getBasicColorP(Target_N69795) end)(erlang:get({This, animation})).
 
 getChangeBasicColor(This) ->
-        (fun(Target_N69858) -> (erlang:get({Target_N69858, '$class'})):getChangeBasicColor(Target_N69858) end)(erlang:get({This, animation})).
+        (fun(Target_N69859) -> (erlang:get({Target_N69859, '$class'})):getChangeBasicColor(Target_N69859) end)(erlang:get({This, animation})).
 
 getChangeColor(This) ->
-        (fun(Target_N69922) -> (erlang:get({Target_N69922, '$class'})):getChangeColor(Target_N69922) end)(erlang:get({This, animation})).
+        (fun(Target_N69923) -> (erlang:get({Target_N69923, '$class'})):getChangeColor(Target_N69923) end)(erlang:get({This, animation})).
 
 getColor(This) ->
-        (fun(Target_N69982) -> (erlang:get({Target_N69982, '$class'})):getColor(Target_N69982) end)(erlang:get({This, animation})).
+        (fun(Target_N69983) -> (erlang:get({Target_N69983, '$class'})):getColor(Target_N69983) end)(erlang:get({This, animation})).
 
 getDx(This) ->
-        (fun(Target_N70042) -> (erlang:get({Target_N70042, '$class'})):getDx(Target_N70042) end)(erlang:get({This, animation})).
+        (fun(Target_N70043) -> (erlang:get({Target_N70043, '$class'})):getDx(Target_N70043) end)(erlang:get({This, animation})).
 
 getDy(This) ->
-        (fun(Target_N70102) -> (erlang:get({Target_N70102, '$class'})):getDy(Target_N70102) end)(erlang:get({This, animation})).
+        (fun(Target_N70103) -> (erlang:get({Target_N70103, '$class'})):getDy(Target_N70103) end)(erlang:get({This, animation})).
 
 isThreed(This) ->
-        (fun(Target_N70162) -> (erlang:get({Target_N70162, '$class'})):isThreed(Target_N70162) end)(erlang:get({This, animation})).
+        (fun(Target_N70163) -> (erlang:get({Target_N70163, '$class'})):isThreed(Target_N70163) end)(erlang:get({This, animation})).
 
 % throws Exception
 nextFrame(This) ->
-        (fun(Target_N70222) -> (erlang:get({Target_N70222, '$class'})):nextFrame(Target_N70222) end)(erlang:get({This, animation})).
+        (fun(Target_N70223) -> (erlang:get({Target_N70223, '$class'})):nextFrame(Target_N70223) end)(erlang:get({This, animation})).
 
 reset(This) ->
-        (fun(Target_N70292) -> (erlang:get({Target_N70292, '$class'})):reset(Target_N70292) end)(erlang:get({This, animation})).
+        (fun(Target_N70293) -> (erlang:get({Target_N70293, '$class'})):reset(Target_N70293) end)(erlang:get({This, animation})).
 
 setFrame(This, Index) when is_integer(Index) ->
-        (fun(Target_N70351) -> (erlang:get({Target_N70351, '$class'})):setFrame(Target_N70351, Index) end)(erlang:get({This, animation}));
+        (fun(Target_N70352) -> (erlang:get({Target_N70352, '$class'})):setFrame(Target_N70352, Index) end)(erlang:get({This, animation}));
 setFrame(This, Argument1) ->
     'RotationAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        (fun(Target_N70444) -> (erlang:get({Target_N70444, '$class'})):getFrame(Target_N70444) end)(erlang:get({This, animation})).
+        (fun(Target_N70445) -> (erlang:get({Target_N70445, '$class'})):getFrame(Target_N70445) end)(erlang:get({This, animation})).
 
 % throws Exception
 getAnimationSize(This) ->
-        (fun(Target_N70504) -> (erlang:get({Target_N70504, '$class'})):getAnimationSize(Target_N70504) end)(erlang:get({This, animation})).
+        (fun(Target_N70505) -> (erlang:get({Target_N70505, '$class'})):getAnimationSize(Target_N70505) end)(erlang:get({This, animation})).
 
 getSize(This) ->
-        (fun(Target_N70575) -> (erlang:get({Target_N70575, '$class'})):getSize(Target_N70575) end)(erlang:get({This, animation})).
+        (fun(Target_N70576) -> (erlang:get({Target_N70576, '$class'})):getSize(Target_N70576) end)(erlang:get({This, animation})).
 
 previousFrame(This) ->
-        (fun(Target_N70635) -> (erlang:get({Target_N70635, '$class'})):previousFrame(Target_N70635) end)(erlang:get({This, animation})).
+        (fun(Target_N70636) -> (erlang:get({Target_N70636, '$class'})):previousFrame(Target_N70636) end)(erlang:get({This, animation})).
 
 isLastFrame(This) ->
-        (fun(Target_N70694) -> (erlang:get({Target_N70694, '$class'})):isLastFrame(Target_N70694) end)(erlang:get({This, animation})).
+        (fun(Target_N70695) -> (erlang:get({Target_N70695, '$class'})):isLastFrame(Target_N70695) end)(erlang:get({This, animation})).
 
 setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        (fun(Target_N70754) -> (erlang:get({Target_N70754, '$class'})):setSequence(Target_N70754, Sequence) end)(erlang:get({This, animation}));
+        (fun(Target_N70755) -> (erlang:get({Target_N70755, '$class'})):setSequence(Target_N70755, Sequence) end)(erlang:get({This, animation}));
 setSequence(This, Argument1) ->
     'RotationAnimation':setSequence(This, Argument1).
 
 getSequence(This) ->
-        (fun(Target_N70852) -> (erlang:get({Target_N70852, '$class'})):getSequence(Target_N70852) end)(erlang:get({This, animation})).
+        (fun(Target_N70853) -> (erlang:get({Target_N70853, '$class'})):getSequence(Target_N70853) end)(erlang:get({This, animation})).
 
 getWidth(This) ->
-        (fun(Target_N70917) -> (erlang:get({Target_N70917, '$class'})):getWidth(Target_N70917) end)(erlang:get({This, animation})).
+        (fun(Target_N70918) -> (erlang:get({Target_N70918, '$class'})):getWidth(Target_N70918) end)(erlang:get({This, animation})).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         try
-            (fun(Target_N70985) -> (erlang:get({Target_N70985, '$class'})):paintXY(Target_N70985, Graphics, X, Y) end)(erlang:get({This, animation}))
+            (fun(Target_N70986) -> (erlang:get({Target_N70986, '$class'})):paintXY(Target_N70986, Graphics, X, Y) end)(erlang:get({This, animation}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N71047) -> (erlang:get({Target_N71047, '$class'})):put(Target_N71047, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N71048) -> (erlang:get({Target_N71048, '$class'})):put(Target_N71048, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
         end;
 paintXY(This, Argument1, Argument2, Argument3) ->
     'RotationAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
         try
-            (fun(Target_N71255) -> (erlang:get({Target_N71255, '$class'})):paintThreedXYZ(Target_N71255, Graphics, X, Y, Z) end)(erlang:get({This, animation}))
+            (fun(Target_N71256) -> (erlang:get({Target_N71256, '$class'})):paintThreedXYZ(Target_N71256, Graphics, X, Y, Z) end)(erlang:get({This, animation}))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N71325) -> (erlang:get({Target_N71325, '$class'})):put(Target_N71325, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N71326) -> (erlang:get({Target_N71326, '$class'})):put(Target_N71326, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
         end;
 paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
     'RotationAnimation':paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4).
 
 toString(This) ->
         CommonSeps = 'CommonSeps':getInstance(),
-        Image = (fun(Target_N71610) -> (erlang:get({Target_N71610, '$class'})):getImage(Target_N71610) end)(erlang:get({This, animationInterfaceFactoryInterface})),
-        (fun(Target_N71648) -> (erlang:get({Target_N71648, '$class'})):toString(Target_N71648) end)((fun(Target_N71655) -> (erlang:get({Target_N71655, '$class'})):appendint(Target_N71655, trunc((erlang:get({Image, '$class'})):getHeight(Image))) end)((fun(Target_N71662) -> (erlang:get({Target_N71662, '$class'})):append(Target_N71662, erlang:get({CommonSeps, 'SPACE'})) end)((fun(Target_N71669) -> (erlang:get({Target_N71669, '$class'})):appendint(Target_N71669, trunc((erlang:get({Image, '$class'})):getWidth(Image))) end)((fun(Target_N71676) -> (erlang:get({Target_N71676, '$class'})):append(Target_N71676, erlang:get({CommonSeps, 'SPACE'})) end)((fun(Target_N71683) -> (erlang:get({Target_N71683, '$class'})):append(Target_N71683, (erlang:get({Image, '$class'})):getName(Image)) end)((fun(Target_N71690) -> (erlang:get({Target_N71690, '$class'})):append(Target_N71690, erlang:get({CommonSeps, 'SPACE'})) end)((fun(Target_N71697) -> (erlang:get({Target_N71697, '$class'})):append(Target_N71697, 'RotationAnimation':toString(This)) end)('StringMaker':new())))))))).
+        Image = (fun(Target_N71611) -> (erlang:get({Target_N71611, '$class'})):getImage(Target_N71611) end)(erlang:get({This, animationInterfaceFactoryInterface})),
+        (fun(Target_N71650) -> (erlang:get({Target_N71650, '$class'})):toString(Target_N71650) end)((fun(Target_N71657) -> (erlang:get({Target_N71657, '$class'})):appendint(Target_N71657, trunc((erlang:get({Image, '$class'})):getHeight(Image))) end)((fun(Target_N71664) -> (erlang:get({Target_N71664, '$class'})):append(Target_N71664, erlang:get({CommonSeps, 'SPACE'})) end)((fun(Target_N71671) -> (erlang:get({Target_N71671, '$class'})):appendint(Target_N71671, trunc((erlang:get({Image, '$class'})):getWidth(Image))) end)((fun(Target_N71678) -> (erlang:get({Target_N71678, '$class'})):append(Target_N71678, erlang:get({CommonSeps, 'SPACE'})) end)((fun(Target_N71685) -> (erlang:get({Target_N71685, '$class'})):append(Target_N71685, (erlang:get({Image, '$class'})):getName(Image)) end)((fun(Target_N71692) -> (erlang:get({Target_N71692, '$class'})):append(Target_N71692, erlang:get({CommonSeps, 'SPACE'})) end)((fun(Target_N71699) -> (erlang:get({Target_N71699, '$class'})):append(Target_N71699, 'RotationAnimation':toString(This)) end)('StringMaker':new())))))))).
 

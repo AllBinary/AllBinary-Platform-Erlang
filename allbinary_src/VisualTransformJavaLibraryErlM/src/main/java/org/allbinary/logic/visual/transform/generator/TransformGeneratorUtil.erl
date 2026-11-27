@@ -53,31 +53,10 @@ new() ->
 
 % throws Exception
 generate(This, AbeClientInformation, TransformInfoInterface, OwnerTransformInfoInterface) ->
-        try
-            case (fun(Target_N66219) -> (erlang:get({Target_N66219, '$class'})):contains(Target_N66219, erlang:get({'LogConfigTypeFactory':getInstance(), 'VIEW'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N66278) -> (erlang:get({Target_N66278, '$class'})):putF(Target_N66278, allbinary_java:string_concat(["Generating View: ", (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "generate()") end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            ComponentInterface = (fun(Target_N66347) -> (erlang:get({Target_N66347, '$class'})):getInstance(Target_N66347, AbeClientInformation, (erlang:get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface), OwnerTransformInfoInterface) end)('TransformFactory':getInstance()),
-            Result = (erlang:get({ComponentInterface, '$class'})):view(ComponentInterface),
-            HttpTransformInfoInterface = (erlang:get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface),
-            InputOutputTypeData = 'InputOutputTypeData':getInstance(),
-            case (allbinary_java:index_of(Result, "<HTML>") >= 0) of
-                true ->
-                (fun(Target_N66676) -> (erlang:get({Target_N66676, '$class'})):put(Target_N66676, erlang:get({InputOutputTypeData, 'NAME'}), erlang:get({InputOutputTypeData, 'DEFAULT'})) end)((erlang:get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface));
-                false ->
-                (fun(Target_N66606) -> (erlang:get({Target_N66606, '$class'})):put(Target_N66606, erlang:get({InputOutputTypeData, 'NAME'}), erlang:get({InputOutputTypeData, 'DEFAULT_FRAGMENT'})) end)((erlang:get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface))
-            end,
-            (fun(Target_N66742) -> (erlang:get({Target_N66742, '$class'})):process(Target_N66742, Result) end)('StoreFileGenerator':new((erlang:get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface)))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (fun(Target_N66808) -> (erlang:get({Target_N66808, '$class'})):contains(Target_N66808, erlang:get({'LogConfigTypeFactory':getInstance(), 'SQLTAGSERROR'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
-                true ->
-                (fun(Target_N66867) -> (erlang:get({Target_N66867, '$class'})):put(Target_N66867, "Failed to generate a view", This, "generate()", E) end)(erlang:get({This, logUtil}));
-                false -> ok
-            end,
-            erlang:error(E)
-        end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(TransformInfoInterface, 'TransformInfoDomNode')), generate__LAbeClientInformationInterface_2LTransformInfoDomNode_2LTransformInfoInterface_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66200} -> apply(?MODULE, AllBinaryOverload_N66200, [This, AbeClientInformation, TransformInfoInterface, OwnerTransformInfoInterface]);
+        false -> generate__LAbeClientInformationInterface_2LTransformInfoInterface_2LTransformInfoInterface_2(This, AbeClientInformation, TransformInfoInterface, OwnerTransformInfoInterface)
+    end
 % unreachable Java overload generate(AbeClientInformationInterface abeClientInformation, TransformInfoDomNode transformInfoDomNode, TransformInfoInterface ownerTransformInfoInterface) has the same guards as an earlier clause
 .
 

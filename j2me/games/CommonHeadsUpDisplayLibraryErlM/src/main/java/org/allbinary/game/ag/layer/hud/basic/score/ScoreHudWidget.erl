@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.layer.hud.basic.score
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.game.ag.layer.hud.basic.NumberStringHud
 % import org.allbinary.graphics.color.BasicColor

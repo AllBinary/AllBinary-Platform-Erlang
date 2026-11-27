@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehaviorFactory
 
@@ -41,8 +41,8 @@ new(Image, SequenceArray, AnimationBehaviorFactory) when (is_tuple(SequenceArray
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        ScaledImage = (fun(Target_N65901) -> (erlang:get({Target_N65901, '$class'})):createImage(Target_N65901, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
-        'TopToBottomImageAnimation':new(ScaledImage, (erlang:get({This, '$class'})):getSequenceArray(This), (fun(Target_N66061) -> (erlang:get({Target_N66061, '$class'})):getOrCreateInstance(Target_N66061) end)(erlang:get({This, animationBehaviorFactory})));
+        ScaledImage = (fun(Target_N65903) -> (erlang:get({Target_N65903, '$class'})):createImage(Target_N65903, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactoryImageScaleUtil})),
+        'TopToBottomImageAnimation':new(ScaledImage, (erlang:get({This, '$class'})):getSequenceArray(This), (fun(Target_N66064) -> (erlang:get({Target_N66064, '$class'})):getOrCreateInstance(Target_N66064) end)(erlang:get({This, animationBehaviorFactory})));
 getInstance(This, Argument1) ->
     'BaseImageAnimationFactory':getInstance(This, Argument1).
 

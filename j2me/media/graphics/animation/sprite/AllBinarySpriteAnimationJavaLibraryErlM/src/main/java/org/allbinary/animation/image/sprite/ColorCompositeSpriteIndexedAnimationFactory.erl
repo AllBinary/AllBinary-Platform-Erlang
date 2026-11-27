@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image.sprite
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.game.Sprite
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationBehaviorFactory
@@ -52,8 +52,8 @@ new(Image, BasicColorArray, Width, Height, AnimationBehaviorFactory) when (is_tu
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        Sprite = (fun(Target_N66220) -> (erlang:get({Target_N66220, '$class'})):createImage(Target_N66220, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactorySpriteScaleUtil})),
-        'SpriteIndexedAnimation':new(Sprite, (erlang:get({This, '$class'})):getImage(This), erlang:get({This, basicColorArray}), (fun(Target_N66391) -> (erlang:get({Target_N66391, '$class'})):getOrCreateInstance(Target_N66391) end)(erlang:get({This, animationBehaviorFactory})));
+        Sprite = (fun(Target_N66222) -> (erlang:get({Target_N66222, '$class'})):createImage(Target_N66222, (erlang:get({This, '$class'})):getImage(This), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), width}), erlang:get({erlang:get({This, animationFactoryInitializationVisitor}), height}), erlang:get({erlang:get({This, scaleProperties}), scaleWidth}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight})) end)(erlang:get({This, animationFactorySpriteScaleUtil})),
+        'SpriteIndexedAnimation':new(Sprite, (erlang:get({This, '$class'})):getImage(This), erlang:get({This, basicColorArray}), (fun(Target_N66393) -> (erlang:get({Target_N66393, '$class'})):getOrCreateInstance(Target_N66393) end)(erlang:get({This, animationBehaviorFactory})));
 getInstance(This, Argument1) ->
     'BaseImageAnimationFactory':getInstance(This, Argument1).
 

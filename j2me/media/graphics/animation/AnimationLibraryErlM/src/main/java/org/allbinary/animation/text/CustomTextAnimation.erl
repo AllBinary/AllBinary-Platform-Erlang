@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.animation.text
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.graphics.font.FontDebugFactory
@@ -49,14 +49,14 @@ new(Text, FontSize, AnimationBehavior) when (is_list(Text) orelse Text =:= undef
         'TextAnimation':'$init'(This, Text, AnimationBehavior),
         init_fields(This),
         erlang:put({This, fontSize}, FontSize),
-        erlang:put({This, font}, 'Font':getFont(erlang:get(allbinary_java:static_key('Font', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('Font', 'STYLE_PLAIN')), FontSize)).
+        erlang:put({This, font}, 'MidpFont':getFont(erlang:get(allbinary_java:static_key('MidpFont', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('MidpFont', 'STYLE_PLAIN')), FontSize)).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N66173) -> (erlang:get({Target_N66173, '$class'})):process(Target_N66173, Graphics) end)(erlang:get({This, myFontProcessor})),
+        (fun(Target_N66178) -> (erlang:get({Target_N66178, '$class'})):process(Target_N66178, Graphics) end)(erlang:get({This, myFontProcessor})),
         ExistingFont = (erlang:get({Graphics, '$class'})):getFont(Graphics),
-        (fun(Target_N66257) -> (erlang:get({Target_N66257, '$class'})):setFont(Target_N66257, erlang:get({This, font}), Graphics) end)(erlang:get({This, fontDebugFactory})),
+        (fun(Target_N66263) -> (erlang:get({Target_N66263, '$class'})):setFont(Target_N66263, erlang:get({This, font}), Graphics) end)(erlang:get({This, fontDebugFactory})),
         'TextAnimation':paintXYNoUpdate(This, Graphics, X, Y),
-        (fun(Target_N66348) -> (erlang:get({Target_N66348, '$class'})):setFont(Target_N66348, ExistingFont, Graphics) end)(erlang:get({This, fontDebugFactory}));
+        (fun(Target_N66354) -> (erlang:get({Target_N66354, '$class'})):setFont(Target_N66354, ExistingFont, Graphics) end)(erlang:get({This, fontDebugFactory}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'TextAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
@@ -67,7 +67,7 @@ setScale(This, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
             false -> ok
         end,
         erlang:put({This, hasChanged}, true),
-        erlang:put({This, font}, 'Font':getFont(erlang:get(allbinary_java:static_key('Font', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('Font', 'STYLE_PLAIN')), trunc(((float(erlang:get({This, fontSize})) * ScaleX)))));
+        erlang:put({This, font}, 'MidpFont':getFont(erlang:get(allbinary_java:static_key('MidpFont', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('MidpFont', 'STYLE_PLAIN')), trunc(((float(erlang:get({This, fontSize})) * ScaleX)))));
 setScale(This, Argument1, Argument2) ->
     'TextAnimation':setScale(This, Argument1, Argument2).
 
@@ -93,12 +93,12 @@ getText(This) ->
 getWidth(This) ->
         case erlang:get({This, hasChanged}) of
             true ->
-            erlang:put({This, textWidth}, (fun(Target_N67180) -> (erlang:get({Target_N67180, '$class'})):stringWidth(Target_N67180, array:get(0, erlang:get({This, textArrayP}))) end)(erlang:get({This, font}))),
+            erlang:put({This, textWidth}, (fun(Target_N67189) -> (erlang:get({Target_N67189, '$class'})):stringWidth(Target_N67189, array:get(0, erlang:get({This, textArrayP}))) end)(erlang:get({This, font}))),
             erlang:put({This, hasChanged}, false);
             false -> ok
         end,
         erlang:get({This, textWidth}).
 
 getFontHeight(This) ->
-        (fun(Target_N67305) -> (erlang:get({Target_N67305, '$class'})):getHeight(Target_N67305) end)(erlang:get({This, font})).
+        (fun(Target_N67314) -> (erlang:get({Target_N67314, '$class'})):getHeight(Target_N67314) end)(erlang:get({This, font})).
 

@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.media.image
 % import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.graphics.Anchor
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.string.CommonStrings
@@ -24,6 +24,7 @@
 % import playn.core.Canvas
 % import playn.core.CanvasImage
 % import playn.core.util.Callback
+% import org.allbinary.media.image.ImageModifierUtil.ImageModifierUtil_Anon_handleImage_1
 
 -module('ImageModifierUtil').
 -allbinary_package('org.allbinary.media.image').
@@ -89,12 +90,12 @@ setAlpha3(This, Image, Alpha) when is_number(Alpha) ->
 getImageArray(This, OriginalImageArray) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined) ->
         Size = array:size(OriginalImageArray),
         erlang:put({This, alphaArray}, array:new(Size, {default, false})),
-        erlang:put({local, ?MODULE, 'N67708', imageArray}, array:new(Size, {default, undefined})),
+        erlang:put({local, ?MODULE, 'N67742', imageArray}, array:new(Size, {default, undefined})),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N67708', imageArray}, array:set(Index, array:get(Index, OriginalImageArray), erlang:get({local, ?MODULE, 'N67708', imageArray}))),
-            (erlang:get({This, '$class'})):handleImage(This, erlang:get({local, ?MODULE, 'N67708', imageArray}), Index, array:get(Index, OriginalImageArray))
+            erlang:put({local, ?MODULE, 'N67742', imageArray}, array:set(Index, array:get(Index, OriginalImageArray), erlang:get({local, ?MODULE, 'N67742', imageArray}))),
+            (erlang:get({This, '$class'})):handleImage(This, erlang:get({local, ?MODULE, 'N67742', imageArray}), Index, array:get(Index, OriginalImageArray))
         end, lists:seq(0, Size - 1)),
-        erlang:get({local, ?MODULE, 'N67708', imageArray}).
+        erlang:get({local, ?MODULE, 'N67742', imageArray}).
 
 handleImage(This, ImageArray, Index, Image) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Index) ->
         Image3 = (erlang:get({(Image), '$class'})):getImage((Image)),
@@ -104,26 +105,27 @@ handleImage(This, ImageArray, Index, Image) when (is_tuple(ImageArray) orelse Im
                 true ->
                 (erlang:get({This, '$class'})):copy(This, ImageArray, Index, Image, Image3);
                 false ->
-                Callback = 'Callback':new() % Java anonymous class body: implement it as a module
-%                     ok % onSuccess
-%                     ok % onFailure
-,
+                Callback = 'ImageModifierUtil_Anon_handleImage_1':new(Image, ImageArray, Index, Image3, This),
                 (erlang:get({Image3, '$class'})):addCallback(Image3, Callback)
             end;
             false ->
-            (fun(Target_N68264) -> (erlang:get({Target_N68264, '$class'})):putF(Target_N68264, (erlang:get({erlang:get({This, resourceCallbackStrings}), 'NULL'}) + (erlang:get({Image, '$class'})):isMutable(Image)), This, erlang:get({erlang:get({This, resourceCallbackStrings}), 'HANDLE_IMAGE'})) end)(erlang:get({This, logUtil}))
+            (fun(Target_N68302) -> (erlang:get({Target_N68302, '$class'})):putF(Target_N68302, (erlang:get({erlang:get({This, resourceCallbackStrings}), 'NULL'}) + (erlang:get({Image, '$class'})):isMutable(Image)), This, erlang:get({erlang:get({This, resourceCallbackStrings}), 'HANDLE_IMAGE'})) end)(erlang:get({This, logUtil}))
         end.
 
 copy(This, ImageArray, Index, Image, Image3) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Index) ->
-        erlang:put({local, ?MODULE, 'N69193', imageArray}, ImageArray),
+        erlang:put({local, ?MODULE, 'N68772', imageArray}, ImageArray),
         try
-            Image2 = 'Image':createImage((erlang:get({Image3, '$class'})):width(Image3), (erlang:get({Image3, '$class'})):height(Image3)),
+        try
+            Image2 = 'MidpImage':createImage((erlang:get({Image3, '$class'})):width(Image3), (erlang:get({Image3, '$class'})):height(Image3)),
             Graphics = (erlang:get({Image2, '$class'})):getGraphics(Image2),
             (erlang:get({Graphics, '$class'})):drawImage(Graphics, Image, 0, 0, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
-            erlang:put({local, ?MODULE, 'N69193', imageArray}, array:set(Index, Image2, erlang:get({local, ?MODULE, 'N69193', imageArray})))
+            erlang:put({local, ?MODULE, 'N68772', imageArray}, array:set(Index, Image2, erlang:get({local, ?MODULE, 'N68772', imageArray})))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N69455) -> (erlang:get({Target_N69455, '$class'})):putF(Target_N69455, (erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'}) + erlang:get({erlang:get({This, resourceCallbackStrings}), 'DONE'})), This, erlang:get({erlang:get({This, resourceCallbackStrings}), 'HANDLE_IMAGE'})) end)(erlang:get({This, logUtil}))
-        end.
+            (fun(Target_N69036) -> (erlang:get({Target_N69036, '$class'})):putF(Target_N69036, (erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'}) + erlang:get({erlang:get({This, resourceCallbackStrings}), 'DONE'})), This, erlang:get({erlang:get({This, resourceCallbackStrings}), 'HANDLE_IMAGE'})) end)(erlang:get({This, logUtil}))
+        end
+        after
+            allbinary_java:publish_array_update(ImageArray, erlang:get({local, ?MODULE, 'N68772', imageArray})),
+            ok end.
 
 reset(This) ->
         Size = array:size(erlang:get({This, alphaArray})),

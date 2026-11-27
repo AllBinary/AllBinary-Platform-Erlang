@@ -34,6 +34,7 @@ new() ->
 % throws Exception
 getCellTypeAt(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
         erlang:put({local, ?MODULE, 'N65599', geographicMapCellTypeArray}, GeographicMapCellTypeArray),
+        try
         Size = array:size(GeographicMapInterfaceArray),
         erlang:put({local, ?MODULE, 'N65599', cellType}, erlang:get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'))),
         erlang:put({local, ?MODULE, 'N65599', index}, Size),
@@ -42,5 +43,8 @@ getCellTypeAt(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, Geo
             erlang:put({local, ?MODULE, 'N65599', geographicMapCellTypeArray}, array:set(erlang:get({local, ?MODULE, 'N65599', index}), erlang:get({local, ?MODULE, 'N65599', cellType}), erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray}))),
             Loop();
         false -> ok end end)(),
-        erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray}).
+        erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray})
+        after
+            allbinary_java:publish_array_update(GeographicMapCellTypeArray, erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray})),
+            ok end.
 

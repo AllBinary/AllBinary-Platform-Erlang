@@ -43,12 +43,15 @@ new(AbeClientInformation, File) ->
     This.
 
 '$init'(This, AbeClientInformation, File) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(File, 'Document')), '$ctor_N66922'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66013} -> apply(?MODULE, AllBinaryCtor_N66013, [This, AbeClientInformation, File]);
+        false ->
     init_fields(This),
         (erlang:get({This, '$class'})):setHashMap(This, 'HashMap':new()),
-        Bytes = array:new(100000, {default, 0}),
+        erlang:put({local, ?MODULE, 'N66013', bytes}, array:new(100000, {default, 0})),
         IdFile = 'FileInputStream':new(File),
-        Length = (erlang:get({IdFile, '$class'})):read(IdFile, Bytes),
-        Data = allbinary_java:to_string(Bytes),
+        Length = (erlang:get({IdFile, '$class'})):read(IdFile, erlang:get({local, ?MODULE, 'N66013', bytes})),
+        Data = allbinary_java:to_string(erlang:get({local, ?MODULE, 'N66013', bytes})),
         EndIndex = allbinary_java:last_index_of(Data, $>),
         Document = 'DomDocumentHelper':create(string:slice(Data, 0, ((EndIndex + 1)) - (0))),
         NodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get(allbinary_java:static_key('NewInputAutomationModulesData', 'NAME'))),
@@ -62,8 +65,19 @@ new(AbeClientInformation, File) ->
             end, lists:seq(0, (erlang:get({NameNodeList, '$class'})):getLength(NameNodeList) - 1));
             false -> ok
         end
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66922'(This, AbeClientInformation, Document) ->
+    init_fields(This),
+        (erlang:get({This, '$class'})):setHashMap(This, 'HashMap':new()),
+        NameNodeList = (erlang:get({Document, '$class'})):getElementsByTagName(Document, erlang:get(allbinary_java:static_key('InputAutomationModuleData', 'NAME'))),
+        (fun(Target_N67032) -> (erlang:get({Target_N67032, '$class'})):putF(Target_N67032, allbinary_java:string_concat(["Number Of Module(s) Specified: ", (erlang:get({NameNodeList, '$class'})):getLength(NameNodeList)]), This, "Contructor") end)(erlang:get({This, logUtil})),
+        lists:foreach(fun(Index) ->
+            Node = (erlang:get({NameNodeList, '$class'})):item(NameNodeList, Index),
+            (erlang:get({This, '$class'})):add(This, 'InputAutomationModuleConfiguration':new(AbeClientInformation, Node))
+        end, lists:seq(0, (erlang:get({NameNodeList, '$class'})):getLength(NameNodeList) - 1)).
 
 
 new(InputAutomationModuleConfigurationList) ->

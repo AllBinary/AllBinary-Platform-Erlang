@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.media.graphics.geography.map
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import javax.microedition.lcdui.Graphics
 % import org.allbinary.util.BasicArrayList
 % import org.allbinary.util.BasicArrayListD
@@ -51,7 +51,7 @@ init_fields(This) ->
     allbinary_java:init_field(This, totalVisited, 0),
     erlang:put({This, halfWidth}, 0),
     erlang:put({This, fontHeight}, 0),
-    erlang:put({This, 'RED'}, (fun(Target_N71119) -> (erlang:get({Target_N71119, '$class'})):intValue(Target_N71119) end)(erlang:get({'BasicColorFactory':getInstance(), 'RED'}))),
+    erlang:put({This, 'RED'}, (fun(Target_N71121) -> (erlang:get({Target_N71121, '$class'})):intValue(Target_N71121) end)(erlang:get({'BasicColorFactory':getInstance(), 'RED'}))),
     ok.
 
 
@@ -80,23 +80,23 @@ getTotalNotVisited(This) ->
         ((erlang:get({This, '$class'})):getSize(This) - erlang:get({This, totalVisited})).
 
 getSize(This) ->
-        (fun(Target_N66961) -> (erlang:get({Target_N66961, '$class'})):size(Target_N66961) end)(erlang:get({This, list})).
+        (fun(Target_N66963) -> (erlang:get({Target_N66963, '$class'})):size(Target_N66963) end)(erlang:get({This, list})).
 
 trackAll(This, List) ->
         Size = (erlang:get({List, '$class'})):size(List),
-        (fun(Target_N67056) -> (erlang:get({Target_N67056, '$class'})):ensureCapacity(Target_N67056, Size) end)(erlang:get({This, list})),
-        (fun(Target_N67090) -> (erlang:get({Target_N67090, '$class'})):ensureCapacity(Target_N67090, Size) end)(erlang:get({This, visitedList})),
-        erlang:put({local, ?MODULE, 'N66999', geographicMapCellPosition}, undefined),
+        (fun(Target_N67058) -> (erlang:get({Target_N67058, '$class'})):ensureCapacity(Target_N67058, Size) end)(erlang:get({This, list})),
+        (fun(Target_N67092) -> (erlang:get({Target_N67092, '$class'})):ensureCapacity(Target_N67092, Size) end)(erlang:get({This, visitedList})),
+        erlang:put({local, ?MODULE, 'N67001', geographicMapCellPosition}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N66999', geographicMapCellPosition}, (erlang:get({List, '$class'})):get(List, Index)),
-            (erlang:get({This, '$class'})):track(This, erlang:get({local, ?MODULE, 'N66999', geographicMapCellPosition}))
+            erlang:put({local, ?MODULE, 'N67001', geographicMapCellPosition}, (erlang:get({List, '$class'})):get(List, Index)),
+            (erlang:get({This, '$class'})):track(This, erlang:get({local, ?MODULE, 'N67001', geographicMapCellPosition}))
         end, lists:seq(0, Size - 1)).
 
 track(This, GeographicMapCellPosition) ->
-        case (not (fun(Target_N67363) -> (erlang:get({Target_N67363, '$class'})):contains(Target_N67363, GeographicMapCellPosition) end)(erlang:get({This, list}))) of
+        case (not (fun(Target_N67365) -> (erlang:get({Target_N67365, '$class'})):contains(Target_N67365, GeographicMapCellPosition) end)(erlang:get({This, list}))) of
             true ->
-            (fun(Target_N67402) -> (erlang:get({Target_N67402, '$class'})):add(Target_N67402, GeographicMapCellPosition) end)(erlang:get({This, list})),
-            (fun(Target_N67436) -> (erlang:get({Target_N67436, '$class'})):add(Target_N67436, erlang:get({erlang:get({This, booleanFactory}), 'FALSE'})) end)(erlang:get({This, visitedList}));
+            (fun(Target_N67404) -> (erlang:get({Target_N67404, '$class'})):add(Target_N67404, GeographicMapCellPosition) end)(erlang:get({This, list})),
+            (fun(Target_N67438) -> (erlang:get({Target_N67438, '$class'})):add(Target_N67438, erlang:get({erlang:get({This, booleanFactory}), 'FALSE'})) end)(erlang:get({This, visitedList}));
             false -> ok
         end.
 
@@ -123,10 +123,10 @@ getFirstUnvisited(This) ->
         LocalList = erlang:get({This, list}),
         LocalVisitedList = erlang:get({This, visitedList}),
         Size = (erlang:get({LocalVisitedList, '$class'})):size(LocalVisitedList),
-        erlang:put({local, ?MODULE, 'N67888', value}, undefined),
+        erlang:put({local, ?MODULE, 'N67890', value}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N67888', value}, (fun(Target_N68085) -> (erlang:get({Target_N68085, '$class'})):get(Target_N68085, Index) end)(erlang:get({This, visitedList}))),
-            case (erlang:get({local, ?MODULE, 'N67888', value}) =:= erlang:get({erlang:get({This, booleanFactory}), 'FALSE'})) of
+            erlang:put({local, ?MODULE, 'N67890', value}, (fun(Target_N68087) -> (erlang:get({Target_N68087, '$class'})):get(Target_N68087, Index) end)(erlang:get({This, visitedList}))),
+            case (erlang:get({local, ?MODULE, 'N67890', value}) =:= erlang:get({erlang:get({This, booleanFactory}), 'FALSE'})) of
                 true ->
                 throw({'$return', (erlang:get({LocalList, '$class'})):get(LocalList, Index)});
                 false -> ok
@@ -139,10 +139,10 @@ getFirstUnvisitedIndex(This) ->
         try
         LocalVisitedList = erlang:get({This, visitedList}),
         Size = (erlang:get({LocalVisitedList, '$class'})):size(LocalVisitedList),
-        erlang:put({local, ?MODULE, 'N68339', value}, undefined),
+        erlang:put({local, ?MODULE, 'N68341', value}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N68339', value}, (fun(Target_N68477) -> (erlang:get({Target_N68477, '$class'})):get(Target_N68477, Index) end)(erlang:get({This, visitedList}))),
-            case (erlang:get({local, ?MODULE, 'N68339', value}) =:= erlang:get({erlang:get({This, booleanFactory}), 'FALSE'})) of
+            erlang:put({local, ?MODULE, 'N68341', value}, (fun(Target_N68479) -> (erlang:get({Target_N68479, '$class'})):get(Target_N68479, Index) end)(erlang:get({This, visitedList}))),
+            case (erlang:get({local, ?MODULE, 'N68341', value}) =:= erlang:get({erlang:get({This, booleanFactory}), 'FALSE'})) of
                 true ->
                 throw({'$return', Index});
                 false -> ok
@@ -155,12 +155,12 @@ getInPathButNotTracked(This, PathList) ->
         InPathButNotTrackedList = 'BasicArrayListD':new(),
         LocalList = erlang:get({This, list}),
         Size = (erlang:get({PathList, '$class'})):size(PathList),
-        erlang:put({local, ?MODULE, 'N68665', geographicMapCellPosition}, undefined),
+        erlang:put({local, ?MODULE, 'N68667', geographicMapCellPosition}, undefined),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N68665', geographicMapCellPosition}, (erlang:get({PathList, '$class'})):get(PathList, Index)),
-            case (not (erlang:get({LocalList, '$class'})):contains(LocalList, erlang:get({local, ?MODULE, 'N68665', geographicMapCellPosition}))) of
+            erlang:put({local, ?MODULE, 'N68667', geographicMapCellPosition}, (erlang:get({PathList, '$class'})):get(PathList, Index)),
+            case (not (erlang:get({LocalList, '$class'})):contains(LocalList, erlang:get({local, ?MODULE, 'N68667', geographicMapCellPosition}))) of
                 true ->
-                (erlang:get({InPathButNotTrackedList, '$class'})):add(InPathButNotTrackedList, erlang:get({local, ?MODULE, 'N68665', geographicMapCellPosition}));
+                (erlang:get({InPathButNotTrackedList, '$class'})):add(InPathButNotTrackedList, erlang:get({local, ?MODULE, 'N68667', geographicMapCellPosition}));
                 false -> ok
             end
         end, lists:seq(0, Size - 1)),
@@ -168,10 +168,10 @@ getInPathButNotTracked(This, PathList) ->
 
 isVisited(This, GeographicMapCellPosition) ->
         try
-        Index = (fun(Target_N69114) -> (erlang:get({Target_N69114, '$class'})):indexOf(Target_N69114, GeographicMapCellPosition) end)(erlang:get({This, list})),
+        Index = (fun(Target_N69116) -> (erlang:get({Target_N69116, '$class'})):indexOf(Target_N69116, GeographicMapCellPosition) end)(erlang:get({This, list})),
         case (Index =/= (-1)) of
             true ->
-            Value = (fun(Target_N69203) -> (erlang:get({Target_N69203, '$class'})):get(Target_N69203, Index) end)(erlang:get({This, visitedList})),
+            Value = (fun(Target_N69205) -> (erlang:get({Target_N69205, '$class'})):get(Target_N69205, Index) end)(erlang:get({This, visitedList})),
             case (Value =:= erlang:get({erlang:get({This, booleanFactory}), 'TRUE'})) of
                 true ->
                 throw({'$return', true});
@@ -185,15 +185,15 @@ isVisited(This, GeographicMapCellPosition) ->
 
 visit(This, GeographicMapCellPosition) ->
         try
-        Index = (fun(Target_N69391) -> (erlang:get({Target_N69391, '$class'})):indexOf(Target_N69391, GeographicMapCellPosition) end)(erlang:get({This, list})),
-        erlang:put({local, ?MODULE, 'N69365', value}, undefined),
+        Index = (fun(Target_N69393) -> (erlang:get({Target_N69393, '$class'})):indexOf(Target_N69393, GeographicMapCellPosition) end)(erlang:get({This, list})),
+        erlang:put({local, ?MODULE, 'N69367', value}, undefined),
         case (Index =/= (-1)) of
             true ->
-            erlang:put({local, ?MODULE, 'N69365', value}, (fun(Target_N69511) -> (erlang:get({Target_N69511, '$class'})):get(Target_N69511, Index) end)(erlang:get({This, visitedList}))),
+            erlang:put({local, ?MODULE, 'N69367', value}, (fun(Target_N69513) -> (erlang:get({Target_N69513, '$class'})):get(Target_N69513, Index) end)(erlang:get({This, visitedList}))),
             TRUE = erlang:get({erlang:get({This, booleanFactory}), 'TRUE'}),
-            case (erlang:get({local, ?MODULE, 'N69365', value}) =/= TRUE) of
+            case (erlang:get({local, ?MODULE, 'N69367', value}) =/= TRUE) of
                 true ->
-                (fun(Target_N69630) -> (erlang:get({Target_N69630, '$class'})):set(Target_N69630, Index, TRUE) end)(erlang:get({This, visitedList})),
+                (fun(Target_N69632) -> (erlang:get({Target_N69632, '$class'})):set(Target_N69632, Index, TRUE) end)(erlang:get({This, visitedList})),
                 erlang:put({This, totalVisited}, erlang:get({This, totalVisited}) + 1),
                 throw({'$return', true});
                 false -> ok
@@ -255,38 +255,38 @@ paintNotVisitedRelativeToPoint(This, Graphics, TiledLayer, Point) ->
         Y = ((erlang:get({Point, '$class'})):getY(Point) - (erlang:get({TiledLayer, '$class'})):getYP(TiledLayer)),
         case (erlang:get({This, halfWidth}) =:= 0) of
             true ->
-            erlang:put({This, halfWidth}, (((fun(Target_N70818) -> (erlang:get({Target_N70818, '$class'})):stringWidth(Target_N70818, erlang:get({This, 'MISSED_INFO'})) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1)));
+            erlang:put({This, halfWidth}, (((fun(Target_N70820) -> (erlang:get({Target_N70820, '$class'})):stringWidth(Target_N70820, erlang:get({This, 'MISSED_INFO'})) end)((erlang:get({Graphics, '$class'})):getFont(Graphics)) bsr 1)));
             false -> ok
         end,
         Height = (2 * erlang:get({This, fontHeight})),
-        (fun(Target_N70924) -> (erlang:get({Target_N70924, '$class'})):paintXY(Target_N70924, Graphics, (X + erlang:get({This, halfWidth})), (Y + (Height))) end)(erlang:get({This, animation})).
+        (fun(Target_N70926) -> (erlang:get({Target_N70926, '$class'})):paintXY(Target_N70926, Graphics, (X + erlang:get({This, halfWidth})), (Y + (Height))) end)(erlang:get({This, animation})).
 
 paintNotVisited(This, Graphics, GeographicMapInterface) ->
         try
-            (fun(Target_N71181) -> (erlang:get({Target_N71181, '$class'})):process(Target_N71181, Graphics) end)(erlang:get({This, myFontProcessor})),
+            (fun(Target_N71183) -> (erlang:get({Target_N71183, '$class'})):process(Target_N71183, Graphics) end)(erlang:get({This, myFontProcessor})),
             (erlang:get({Graphics, '$class'})):setColor(Graphics, erlang:get({This, 'RED'})),
             LocalVisitedList = erlang:get({This, visitedList}),
             Size = (erlang:get({LocalVisitedList, '$class'})):size(LocalVisitedList),
-            erlang:put({local, ?MODULE, 'N71162', geographicMapCellPosition}, undefined),
-            erlang:put({local, ?MODULE, 'N71162', isCellVisitedBoolean}, undefined),
-            erlang:put({local, ?MODULE, 'N71162', index}, Size),
-            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N71162', index}, erlang:get({local, ?MODULE, 'N71162', index}) - 1), erlang:get({local, ?MODULE, 'N71162', index}) end >= 0) of true ->
-                erlang:put({local, ?MODULE, 'N71162', geographicMapCellPosition}, (fun(Target_N71421) -> (erlang:get({Target_N71421, '$class'})):get(Target_N71421, erlang:get({local, ?MODULE, 'N71162', index})) end)(erlang:get({This, list}))),
-                erlang:put({local, ?MODULE, 'N71162', isCellVisitedBoolean}, (erlang:get({LocalVisitedList, '$class'})):get(LocalVisitedList, erlang:get({local, ?MODULE, 'N71162', index}))),
-                case (not (fun(Target_N71525) -> (erlang:get({Target_N71525, '$class'})):booleanValue(Target_N71525) end)(erlang:get({local, ?MODULE, 'N71162', isCellVisitedBoolean}))) of
+            erlang:put({local, ?MODULE, 'N71164', geographicMapCellPosition}, undefined),
+            erlang:put({local, ?MODULE, 'N71164', isCellVisitedBoolean}, undefined),
+            erlang:put({local, ?MODULE, 'N71164', index}, Size),
+            (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N71164', index}, erlang:get({local, ?MODULE, 'N71164', index}) - 1), erlang:get({local, ?MODULE, 'N71164', index}) end >= 0) of true ->
+                erlang:put({local, ?MODULE, 'N71164', geographicMapCellPosition}, (fun(Target_N71423) -> (erlang:get({Target_N71423, '$class'})):get(Target_N71423, erlang:get({local, ?MODULE, 'N71164', index})) end)(erlang:get({This, list}))),
+                erlang:put({local, ?MODULE, 'N71164', isCellVisitedBoolean}, (erlang:get({LocalVisitedList, '$class'})):get(LocalVisitedList, erlang:get({local, ?MODULE, 'N71164', index}))),
+                case (not (fun(Target_N71527) -> (erlang:get({Target_N71527, '$class'})):booleanValue(Target_N71527) end)(erlang:get({local, ?MODULE, 'N71164', isCellVisitedBoolean}))) of
                     true ->
-                    (erlang:get({This, '$class'})):paintNotVisitedRelativeToPoint(This, Graphics, (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface), (fun(Target_N71586) -> (erlang:get({Target_N71586, '$class'})):getPoint(Target_N71586) end)(erlang:get({local, ?MODULE, 'N71162', geographicMapCellPosition})));
+                    (erlang:get({This, '$class'})):paintNotVisitedRelativeToPoint(This, Graphics, (erlang:get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface), (fun(Target_N71588) -> (erlang:get({Target_N71588, '$class'})):getPoint(Target_N71588) end)(erlang:get({local, ?MODULE, 'N71164', geographicMapCellPosition})));
                     false -> ok
                 end,
                 Loop();
             false -> ok end end)()
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (fun(Target_N71732) -> (erlang:get({Target_N71732, '$class'})):put(Target_N71732, erlang:get({CommonStrings, 'EXCEPTION'}), This, "paintNotVisited", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N71734) -> (erlang:get({Target_N71734, '$class'})):put(Target_N71734, erlang:get({CommonStrings, 'EXCEPTION'}), This, "paintNotVisited", E) end)(erlang:get({This, logUtil}))
         end.
 
 init(This) ->
-        (fun(Target_N71887) -> (erlang:get({Target_N71887, '$class'})):clear(Target_N71887) end)(erlang:get({This, list})),
-        (fun(Target_N71910) -> (erlang:get({Target_N71910, '$class'})):clear(Target_N71910) end)(erlang:get({This, visitedList})),
+        (fun(Target_N71889) -> (erlang:get({Target_N71889, '$class'})):clear(Target_N71889) end)(erlang:get({This, list})),
+        (fun(Target_N71912) -> (erlang:get({Target_N71912, '$class'})):clear(Target_N71912) end)(erlang:get({This, visitedList})),
         erlang:put({This, totalVisited}, 0).
 

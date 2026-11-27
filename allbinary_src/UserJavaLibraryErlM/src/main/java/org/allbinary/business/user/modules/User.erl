@@ -97,11 +97,20 @@ new(Request) ->
     This.
 
 '$init'(This, Request) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Request, 'HashMap')), '$ctor_N67623'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N67460} -> apply(?MODULE, AllBinaryCtor_N67460, [This, Request]);
+        false ->
     init_fields(This),
         (erlang:get({This, '$class'})):getFormData(This, (fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):toHashMap(Target_N67483) end)('RequestParams':new(Request))),
         erlang:put({This, userConfigurationInterface}, 'UserConfigurationInterfaceFactory':getInstance((erlang:get({This, '$class'})):getRole(This)))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N67623'(This, UserHashMap) ->
+    init_fields(This),
+        (erlang:get({This, '$class'})):getFormData(This, UserHashMap),
+        erlang:put({This, userConfigurationInterface}, 'UserConfigurationInterfaceFactory':getInstance((erlang:get({This, '$class'})):getRole(This))).
 
 
 % throws Exception

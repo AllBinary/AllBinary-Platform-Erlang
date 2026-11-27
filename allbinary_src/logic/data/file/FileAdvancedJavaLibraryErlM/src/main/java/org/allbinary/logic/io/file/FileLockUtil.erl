@@ -91,16 +91,10 @@ getAllOrNone(This, Vector) ->
 
 % throws Exception
 getLock(This, File) ->
-        try
-        try
-            throw({'$return', (erlang:get({This, '$class'})):getLock(This, 'AbFileOutputStream':createFromAbFileAppend(File, true))})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N66974) -> (erlang:get({Target_N66974, '$class'})):put(Target_N66974, "Exception returns null", This, "getLock", E) end)(erlang:get({This, logUtil})),
-            throw({'$return', undefined})
-        after
-            ok
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(File, 'AbFileOutputStream')), getLock__LAbFileOutputStream_2}, {(allbinary_java:instance_of(File, 'FileChannel')), getLock__LFileChannel_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66891} -> apply(?MODULE, AllBinaryOverload_N66891, [This, File]);
+        false -> getLock__LAbFile_2(This, File)
+    end
 % unreachable Java overload getLock(AbFileOutputStream fileOutputStream) has the same guards as an earlier clause
 
 % unreachable Java overload getLock(FileChannel fileChannel) has the same guards as an earlier clause

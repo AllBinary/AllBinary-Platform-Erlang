@@ -27,6 +27,8 @@
 % import java.awt.event.WindowAdapter
 % import java.awt.event.WindowEvent
 % import javax.swing.JDialog
+% import org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog.NewWorkAreaJDialog_Anon_init_1
+% import org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog.NewWorkAreaJDialog_Anon_initComponents_1
 
 -module('NewWorkAreaJDialog').
 -allbinary_package('org.allbinary.graphics.j2me.dialog').
@@ -63,20 +65,18 @@ new(Parent, Modal, Dimension, NewName) when is_boolean(Modal), (is_list(NewName)
             erlang:put({This, nameJTextField}, 'JTextField':new(NewName)),
             erlang:put({This, dimension}, Dimension),
             SubmitButton = 'JButton':new("Ok"),
-            (erlang:get({SubmitButton, '$class'})):addActionListener(SubmitButton, 'ActionListener':new() % Java anonymous class body: implement it as a module
-%                 ok % actionPerformed
-),
+            (erlang:get({SubmitButton, '$class'})):addActionListener(SubmitButton, 'NewWorkAreaJDialog_Anon_init_1':new(This)),
             (erlang:get({This, '$class'})):setSize(This, 150, 100),
-            (fun(Target_N66548) -> (erlang:get({Target_N66548, '$class'})):setLayout(Target_N66548, 'GridLayout':new(5, 2)) end)((erlang:get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66597) -> (erlang:get({Target_N66597, '$class'})):add(Target_N66597, 'JLabel':new("Please enter")) end)((erlang:get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66642) -> (erlang:get({Target_N66642, '$class'})):add(Target_N66642, 'JLabel':new(" the size.")) end)((erlang:get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66687) -> (erlang:get({Target_N66687, '$class'})):add(Target_N66687, 'JLabel':new("Name:")) end)((erlang:get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66732) -> (erlang:get({Target_N66732, '$class'})):add(Target_N66732, erlang:get({This, nameJTextField})) end)((erlang:get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66769) -> (erlang:get({Target_N66769, '$class'})):add(Target_N66769, 'JLabel':new("X: ")) end)((erlang:get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66814) -> (erlang:get({Target_N66814, '$class'})):add(Target_N66814, erlang:get({This, xSizeJTextField})) end)((erlang:get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66851) -> (erlang:get({Target_N66851, '$class'})):add(Target_N66851, 'JLabel':new("Y: ")) end)((erlang:get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66896) -> (erlang:get({Target_N66896, '$class'})):add(Target_N66896, erlang:get({This, ySizeJTextField})) end)((erlang:get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66933) -> (erlang:get({Target_N66933, '$class'})):add(Target_N66933, SubmitButton) end)((erlang:get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66503) -> (erlang:get({Target_N66503, '$class'})):setLayout(Target_N66503, 'GridLayout':new(5, 2)) end)((erlang:get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66552) -> (erlang:get({Target_N66552, '$class'})):add(Target_N66552, 'JLabel':new("Please enter")) end)((erlang:get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66597) -> (erlang:get({Target_N66597, '$class'})):add(Target_N66597, 'JLabel':new(" the size.")) end)((erlang:get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66642) -> (erlang:get({Target_N66642, '$class'})):add(Target_N66642, 'JLabel':new("Name:")) end)((erlang:get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66687) -> (erlang:get({Target_N66687, '$class'})):add(Target_N66687, erlang:get({This, nameJTextField})) end)((erlang:get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66724) -> (erlang:get({Target_N66724, '$class'})):add(Target_N66724, 'JLabel':new("X: ")) end)((erlang:get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66769) -> (erlang:get({Target_N66769, '$class'})):add(Target_N66769, erlang:get({This, xSizeJTextField})) end)((erlang:get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66806) -> (erlang:get({Target_N66806, '$class'})):add(Target_N66806, 'JLabel':new("Y: ")) end)((erlang:get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66851) -> (erlang:get({Target_N66851, '$class'})):add(Target_N66851, erlang:get({This, ySizeJTextField})) end)((erlang:get({This, '$class'})):getContentPane(This)),
+            (fun(Target_N66888) -> (erlang:get({Target_N66888, '$class'})):add(Target_N66888, SubmitButton) end)((erlang:get({This, '$class'})):getContentPane(This)),
             (erlang:get({This, '$class'})):show(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
@@ -85,9 +85,9 @@ new(Parent, Modal, Dimension, NewName) when is_boolean(Modal), (is_list(NewName)
 % throws Exception
 disposeNewDialog(This) ->
         try
-            CanvasWidth = (fun(Target_N67157) -> (erlang:get({Target_N67157, '$class'})):getText(Target_N67157) end)(erlang:get({This, xSizeJTextField})),
-            CanvasHeight = (fun(Target_N67218) -> (erlang:get({Target_N67218, '$class'})):getText(Target_N67218) end)(erlang:get({This, ySizeJTextField})),
-            NewName = (fun(Target_N67266) -> (erlang:get({Target_N67266, '$class'})):getText(Target_N67266) end)(erlang:get({This, nameJTextField})),
+            CanvasWidth = (fun(Target_N67112) -> (erlang:get({Target_N67112, '$class'})):getText(Target_N67112) end)(erlang:get({This, xSizeJTextField})),
+            CanvasHeight = (fun(Target_N67173) -> (erlang:get({Target_N67173, '$class'})):getText(Target_N67173) end)(erlang:get({This, ySizeJTextField})),
+            NewName = (fun(Target_N67221) -> (erlang:get({Target_N67221, '$class'})):getText(Target_N67221) end)(erlang:get({This, nameJTextField})),
             case (NewName =:= undefined) of
                 true ->
                 erlang:error({'GraphicsException', "No Name", This, "disposeNewDialog"});
@@ -95,16 +95,14 @@ disposeNewDialog(This) ->
             end,
             WorkAreaJPanel = 'WorkAreaJPanel':new(NewName, erlang:get({This, dimension}), (erlang:get({CanvasWidth, '$class'})):intValue(CanvasWidth), (erlang:get({CanvasHeight, '$class'})):intValue(CanvasHeight)),
             (erlang:get({WorkAreaJPanel, '$class'})):setLayout(WorkAreaJPanel, 'GridLayout':new(1, 1)),
-            (fun(Target_N67493) -> (erlang:get({Target_N67493, '$class'})):add(Target_N67493, WorkAreaJPanel) end)(erlang:get({This, parent})),
+            (fun(Target_N67448) -> (erlang:get({Target_N67448, '$class'})):add(Target_N67448, WorkAreaJPanel) end)(erlang:get({This, parent})),
             (erlang:get({This, '$class'})):dispose(This)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             erlang:error(E)
         end.
 
 initComponents(This) ->
-        (erlang:get({This, '$class'})):addWindowListener(This, 'WindowAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % windowClosing
-),
+        (erlang:get({This, '$class'})):addWindowListener(This, 'NewWorkAreaJDialog_Anon_initComponents_1':new(This)),
         (erlang:get({This, '$class'})):pack(This).
 
 closeDialog(This, Evt) ->
@@ -113,7 +111,7 @@ closeDialog(This, Evt) ->
 
 main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
         try
-            (fun(Target_N67873) -> (erlang:get({Target_N67873, '$class'})):show(Target_N67873) end)('NewWorkAreaJDialog':new('MyFrame':new(), true, 'Dimension':new(100, 100), "testing"))
+            (fun(Target_N67760) -> (erlang:get({Target_N67760, '$class'})):show(Target_N67760) end)('NewWorkAreaJDialog':new('MyFrame':new(), true, 'Dimension':new(100, 100), "testing"))
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             ok
         end;

@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.animation.AnimationBehavior
 % import org.allbinary.math.AngleInfo
 
@@ -48,8 +48,8 @@ new(ImageArray, AngleInfo, TotalAngle, AnimationBehavior) when (is_tuple(ImageAr
 
 % throws Exception
 initImageArray(This, ImageArray, AngleInfo, TotalAngle) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(TotalAngle) ->
-        erlang:put({This, expectedTotalFrames}, allbinary_java:divide(TotalAngle, (fun(Target_N66173) -> (erlang:get({Target_N66173, '$class'})):getAngleIncrement(Target_N66173) end)((fun(Target_N66180) -> (erlang:get({Target_N66180, '$class'})):getAngleIncrementInfo(Target_N66180) end)(erlang:get({This, angleInfo}))))),
-        (fun(Target_N66210) -> (erlang:get({Target_N66210, '$class'})):adjustAngle(Target_N66210, 0) end)(erlang:get({This, angleInfo})),
+        erlang:put({This, expectedTotalFrames}, allbinary_java:divide(TotalAngle, (fun(Target_N66175) -> (erlang:get({Target_N66175, '$class'})):getAngleIncrement(Target_N66175) end)((fun(Target_N66182) -> (erlang:get({Target_N66182, '$class'})):getAngleIncrementInfo(Target_N66182) end)(erlang:get({This, angleInfo}))))),
+        (fun(Target_N66212) -> (erlang:get({Target_N66212, '$class'})):adjustAngle(Target_N66212, 0) end)(erlang:get({This, angleInfo})),
         case (erlang:get({This, expectedTotalFrames}) =/= (erlang:get({This, '$class'})):getSize(This)) of
             true ->
             erlang:error({'Exception', "Wrong Number of Frames"});
@@ -60,7 +60,7 @@ initImageArray(This, Argument1, Argument2, Argument3) ->
 
 setImageArray(This, ImageArray) when (is_tuple(ImageArray) orelse ImageArray =:= undefined) ->
         'ImageArrayBaseRotationAnimation':setImageArray(This, ImageArray),
-        (fun(Target_N66443) -> (erlang:get({Target_N66443, '$class'})):adjustAngle(Target_N66443, 0) end)(erlang:get({This, angleInfo}));
+        (fun(Target_N66446) -> (erlang:get({Target_N66446, '$class'})):adjustAngle(Target_N66446, 0) end)(erlang:get({This, angleInfo}));
 setImageArray(This, Argument1) ->
     'ImageArrayBaseRotationAnimation':setImageArray(This, Argument1).
 

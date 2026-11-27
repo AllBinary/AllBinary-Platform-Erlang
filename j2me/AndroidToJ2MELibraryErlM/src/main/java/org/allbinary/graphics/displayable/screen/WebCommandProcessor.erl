@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.graphics.displayable.screen
 % import android.content.Context
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import javax.microedition.lcdui.Command
 % import javax.microedition.lcdui.CommandListener
 % import android.content.Intent
@@ -54,13 +54,13 @@ getInstance() ->
 
 process(This, MidletCommandListener, Command, Canvas) ->
         try
-            Context = (fun(Target_N66170) -> (erlang:get({Target_N66170, '$class'})):getContext(Target_N66170) end)(erlang:get({This, aboutCommandProcessor})),
-            Intent = 'Intent':new(Context, (fun(Target_N66257) -> (erlang:get({Target_N66257, '$class'})):loadClass(Target_N66257, erlang:get({This, 'WEB_VIEW_ACTIVITY'})) end)((fun(Target_N66264) -> (erlang:get({Target_N66264, '$class'})):getClassClassLoader(Target_N66264, This) end)('TsUtil':getInstance()))),
-            (erlang:get({Intent, '$class'})):putExtra(Intent, erlang:get({erlang:get({This, aboutCommandProcessor}), 'URL'}), (fun(Target_N66369) -> (erlang:get({Target_N66369, '$class'})):removeAt(Target_N66369, 0) end)(erlang:get({This, list}))),
+            Context = (fun(Target_N66171) -> (erlang:get({Target_N66171, '$class'})):getContext(Target_N66171) end)(erlang:get({This, aboutCommandProcessor})),
+            Intent = 'Intent':new(Context, (fun(Target_N66258) -> (erlang:get({Target_N66258, '$class'})):loadClass(Target_N66258, erlang:get({This, 'WEB_VIEW_ACTIVITY'})) end)((fun(Target_N66265) -> (erlang:get({Target_N66265, '$class'})):getClassClassLoader(Target_N66265, This) end)('TsUtil':getInstance()))),
+            (erlang:get({Intent, '$class'})):putExtra(Intent, erlang:get({erlang:get({This, aboutCommandProcessor}), 'URL'}), (fun(Target_N66370) -> (erlang:get({Target_N66370, '$class'})):removeAt(Target_N66370, 0) end)(erlang:get({This, list}))),
             (erlang:get({Intent, '$class'})):setFlags(Intent, erlang:get(allbinary_java:static_key('Intent', 'FLAG_ACTIVITY_NEW_TASK'))),
             (erlang:get({Context, '$class'})):startActivity(Context, Intent)
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),
-            (fun(Target_N66542) -> (erlang:get({Target_N66542, '$class'})):put(Target_N66542, erlang:get({CommonStrings, 'EXCEPTION'}), This, "process", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66543) -> (erlang:get({Target_N66543, '$class'})):put(Target_N66543, erlang:get({CommonStrings, 'EXCEPTION'}), This, "process", E) end)(erlang:get({This, logUtil}))
         end.
 

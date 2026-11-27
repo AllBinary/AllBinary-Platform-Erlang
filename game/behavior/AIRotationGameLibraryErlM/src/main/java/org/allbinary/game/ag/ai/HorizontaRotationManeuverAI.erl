@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.ag.ai
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.ai.ArtificialIntelligence
 % import org.allbinary.ai.ArtificialIntelligenceTransitionInterface
 % import org.allbinary.animation.IndexedAnimation
@@ -64,71 +64,71 @@ new(OwnerLayerInterface, GameInput) ->
         erlang:put({This, baseVelocityInterface}, (erlang:get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface)),
         erlang:put({This, velocityInterface}, erlang:get({This, baseVelocityInterface})),
         RotationAnimationInterface = erlang:get({This, rotationAnimationInterface}),
-        AngleIncrementInfo = (fun(Target_N66609) -> (erlang:get({Target_N66609, '$class'})):getAngleIncrementInfo(Target_N66609) end)((erlang:get({RotationAnimationInterface, '$class'})):getAngleInfoP(RotationAnimationInterface)),
-        (erlang:get({RotationAnimationInterfaceCompositeInterface, '$class'})):setFrame(RotationAnimationInterfaceCompositeInterface, (fun(Target_N66669) -> (erlang:get({Target_N66669, '$class'})):intValue(Target_N66669) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'}))).
+        AngleIncrementInfo = (fun(Target_N66610) -> (erlang:get({Target_N66610, '$class'})):getAngleIncrementInfo(Target_N66610) end)((erlang:get({RotationAnimationInterface, '$class'})):getAngleInfoP(RotationAnimationInterface)),
+        (erlang:get({RotationAnimationInterfaceCompositeInterface, '$class'})):setFrame(RotationAnimationInterfaceCompositeInterface, (fun(Target_N66670) -> (erlang:get({Target_N66670, '$class'})):intValue(Target_N66670) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'}))).
 
 transition(This) ->
         RotationAnimationInterface = erlang:get({This, rotationAnimationInterface}),
-        AngleIncrementInfo = (fun(Target_N66834) -> (erlang:get({Target_N66834, '$class'})):getAngleIncrementInfo(Target_N66834) end)((erlang:get({RotationAnimationInterface, '$class'})):getAngleInfoP(RotationAnimationInterface)),
+        AngleIncrementInfo = (fun(Target_N66835) -> (erlang:get({Target_N66835, '$class'})):getAngleIncrementInfo(Target_N66835) end)((erlang:get({RotationAnimationInterface, '$class'})):getAngleInfoP(RotationAnimationInterface)),
         RotationAnimationInterfaceCompositeInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
-        (erlang:get({RotationAnimationInterfaceCompositeInterface, '$class'})):setFrame(RotationAnimationInterfaceCompositeInterface, (fun(Target_N66955) -> (erlang:get({Target_N66955, '$class'})):intValue(Target_N66955) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'}))),
+        (erlang:get({RotationAnimationInterfaceCompositeInterface, '$class'})):setFrame(RotationAnimationInterfaceCompositeInterface, (fun(Target_N66956) -> (erlang:get({Target_N66956, '$class'})):intValue(Target_N66956) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'}))),
         AllbinaryLayer = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
         (erlang:get({AllbinaryLayer, '$class'})):setPosition(AllbinaryLayer, (erlang:get({AllbinaryLayer, '$class'})):getXP(AllbinaryLayer), 1, (erlang:get({AllbinaryLayer, '$class'})):getZP(AllbinaryLayer)).
 
 % throws Exception
 processAI(This, AllBinaryLayerManager) ->
         RotationAnimationInterface = (erlang:get({This, rotationAnimationInterface})),
-        AngleIncrementInfo = (fun(Target_N67206) -> (erlang:get({Target_N67206, '$class'})):getAngleIncrementInfo(Target_N67206) end)((erlang:get({RotationAnimationInterface, '$class'})):getAngleInfoP(RotationAnimationInterface)),
-        Frame = (fun(Target_N67264) -> (erlang:get({Target_N67264, '$class'})):getFrame(Target_N67264) end)(erlang:get({This, rotationAnimationInterface})),
+        AngleIncrementInfo = (fun(Target_N67207) -> (erlang:get({Target_N67207, '$class'})):getAngleIncrementInfo(Target_N67207) end)((erlang:get({RotationAnimationInterface, '$class'})):getAngleInfoP(RotationAnimationInterface)),
+        Frame = (fun(Target_N67265) -> (erlang:get({Target_N67265, '$class'})):getFrame(Target_N67265) end)(erlang:get({This, rotationAnimationInterface})),
         OwnerLayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
-        case ((((erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) - (erlang:get({OwnerLayerInterface, '$class'})):getWidth(OwnerLayerInterface)) =< 0) andalso (Frame =:= (fun(Target_N67405) -> (erlang:get({Target_N67405, '$class'})):intValue(Target_N67405) end)(erlang:get({AngleIncrementInfo, 'LEFT_FRAME'})))) of
+        case ((((erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface) - (erlang:get({OwnerLayerInterface, '$class'})):getWidth(OwnerLayerInterface)) =< 0) andalso (Frame =:= (fun(Target_N67406) -> (erlang:get({Target_N67406, '$class'})):intValue(Target_N67406) end)(erlang:get({AngleIncrementInfo, 'LEFT_FRAME'})))) of
             true ->
             (erlang:get({This, '$class'})):reverse(This),
             (erlang:get({This, '$class'})):drop(This);
             false -> ok
         end,
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        case ((((erlang:get({OwnerLayerInterface, '$class'})):getX2(OwnerLayerInterface) + (erlang:get({OwnerLayerInterface, '$class'})):getWidth(OwnerLayerInterface)) > (erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo)) andalso (Frame =:= (fun(Target_N67596) -> (erlang:get({Target_N67596, '$class'})):intValue(Target_N67596) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'})))) of
+        case ((((erlang:get({OwnerLayerInterface, '$class'})):getX2(OwnerLayerInterface) + (erlang:get({OwnerLayerInterface, '$class'})):getWidth(OwnerLayerInterface)) > (erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo)) andalso (Frame =:= (fun(Target_N67597) -> (erlang:get({Target_N67597, '$class'})):intValue(Target_N67597) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'})))) of
             true ->
             (erlang:get({This, '$class'})):reverse(This),
             (erlang:get({This, '$class'})):accelerate(This),
             (erlang:get({This, '$class'})):drop(This);
             false -> ok
         end,
-        Index = (fun(Target_N67693) -> (erlang:get({Target_N67693, '$class'})):getIndex(Target_N67693) end)(erlang:get({This, circularIndexUtil})),
+        Index = (fun(Target_N67694) -> (erlang:get({Target_N67694, '$class'})):getIndex(Target_N67694) end)(erlang:get({This, circularIndexUtil})),
         case (((Index rem erlang:get({This, currentSpeedDivisor})) =:= 0) andalso ((Index rem 2) =:= 0)) of
             true ->
-            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'UP'))),
-            (fun(Target_N67833) -> (erlang:get({Target_N67833, '$class'})):limitMaxXYVelocity(Target_N67833, allbinary_java:divide((fun(Target_N67857) -> (erlang:get({Target_N67857, '$class'})):getMaxForwardVelocity(Target_N67857) end)(erlang:get({This, velocityInterface})), erlang:get({This, currentSpeedDivisor}))) end)(erlang:get({This, velocityInterface}));
+            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'UP'))),
+            (fun(Target_N67835) -> (erlang:get({Target_N67835, '$class'})):limitMaxXYVelocity(Target_N67835, allbinary_java:divide((fun(Target_N67859) -> (erlang:get({Target_N67859, '$class'})):getMaxForwardVelocity(Target_N67859) end)(erlang:get({This, velocityInterface})), erlang:get({This, currentSpeedDivisor}))) end)(erlang:get({This, velocityInterface}));
             false -> ok
         end,
-        (fun(Target_N67897) -> (erlang:get({Target_N67897, '$class'})):next(Target_N67897) end)(erlang:get({This, circularIndexUtil})),
-        case (Frame =:= (fun(Target_N67932) -> (erlang:get({Target_N67932, '$class'})):intValue(Target_N67932) end)(erlang:get({AngleIncrementInfo, 'LEFT_FRAME'}))) of
+        (fun(Target_N67899) -> (erlang:get({Target_N67899, '$class'})):next(Target_N67899) end)(erlang:get({This, circularIndexUtil})),
+        case (Frame =:= (fun(Target_N67934) -> (erlang:get({Target_N67934, '$class'})):intValue(Target_N67934) end)(erlang:get({AngleIncrementInfo, 'LEFT_FRAME'}))) of
             true ->
-            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_NUM0')));
+            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_NUM0')));
             false ->
-            case (Frame =:= (fun(Target_N67972) -> (erlang:get({Target_N67972, '$class'})):intValue(Target_N67972) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'}))) of
+            case (Frame =:= (fun(Target_N67974) -> (erlang:get({Target_N67974, '$class'})):intValue(Target_N67974) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'}))) of
             true ->
-            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('Canvas', 'KEY_POUND')));
+            'BasicAI':processKeyAI(This, erlang:get(allbinary_java:static_key('MidpCanvas', 'KEY_POUND')));
             false -> ok
         end
         end.
 
 reverse(This) ->
         RotationAnimationInterface = erlang:get({This, rotationAnimationInterface}),
-        AngleIncrementInfo = (fun(Target_N68234) -> (erlang:get({Target_N68234, '$class'})):getAngleIncrementInfo(Target_N68234) end)((erlang:get({RotationAnimationInterface, '$class'})):getAngleInfoP(RotationAnimationInterface)),
-        Frame = (fun(Target_N68292) -> (erlang:get({Target_N68292, '$class'})):getFrame(Target_N68292) end)(erlang:get({This, rotationAnimationInterface})),
-        case (Frame =:= (fun(Target_N68338) -> (erlang:get({Target_N68338, '$class'})):intValue(Target_N68338) end)(erlang:get({AngleIncrementInfo, 'LEFT_FRAME'}))) of
+        AngleIncrementInfo = (fun(Target_N68238) -> (erlang:get({Target_N68238, '$class'})):getAngleIncrementInfo(Target_N68238) end)((erlang:get({RotationAnimationInterface, '$class'})):getAngleInfoP(RotationAnimationInterface)),
+        Frame = (fun(Target_N68296) -> (erlang:get({Target_N68296, '$class'})):getFrame(Target_N68296) end)(erlang:get({This, rotationAnimationInterface})),
+        case (Frame =:= (fun(Target_N68342) -> (erlang:get({Target_N68342, '$class'})):intValue(Target_N68342) end)(erlang:get({AngleIncrementInfo, 'LEFT_FRAME'}))) of
             true ->
-            erlang:put({local, ?MODULE, 'N68147', rotationAnimationInterfaceCompositeInterface}, (erlang:get({This, '$class'})):getOwnerLayerInterface(This)),
-            (fun(Target_N68611) -> (erlang:get({Target_N68611, '$class'})):setFrame(Target_N68611, (fun(Target_N68628) -> (erlang:get({Target_N68628, '$class'})):intValue(Target_N68628) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'}))) end)(erlang:get({local, ?MODULE, 'N68147', rotationAnimationInterfaceCompositeInterface})),
-            (fun(Target_N68658) -> (erlang:get({Target_N68658, '$class'})):zero(Target_N68658) end)(erlang:get({This, baseVelocityInterface}));
+            erlang:put({local, ?MODULE, 'N68151', rotationAnimationInterfaceCompositeInterface}, (erlang:get({This, '$class'})):getOwnerLayerInterface(This)),
+            (fun(Target_N68615) -> (erlang:get({Target_N68615, '$class'})):setFrame(Target_N68615, (fun(Target_N68632) -> (erlang:get({Target_N68632, '$class'})):intValue(Target_N68632) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'}))) end)(erlang:get({local, ?MODULE, 'N68151', rotationAnimationInterfaceCompositeInterface})),
+            (fun(Target_N68662) -> (erlang:get({Target_N68662, '$class'})):zero(Target_N68662) end)(erlang:get({This, baseVelocityInterface}));
             false ->
-            case (Frame =:= (fun(Target_N68378) -> (erlang:get({Target_N68378, '$class'})):intValue(Target_N68378) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'}))) of
+            case (Frame =:= (fun(Target_N68382) -> (erlang:get({Target_N68382, '$class'})):intValue(Target_N68382) end)(erlang:get({AngleIncrementInfo, 'RIGHT_FRAME'}))) of
             true ->
-            erlang:put({local, ?MODULE, 'N68147', rotationAnimationInterfaceCompositeInterface}, (erlang:get({This, '$class'})):getOwnerLayerInterface(This)),
-            (fun(Target_N68472) -> (erlang:get({Target_N68472, '$class'})):setFrame(Target_N68472, (fun(Target_N68489) -> (erlang:get({Target_N68489, '$class'})):intValue(Target_N68489) end)(erlang:get({AngleIncrementInfo, 'LEFT_FRAME'}))) end)(erlang:get({local, ?MODULE, 'N68147', rotationAnimationInterfaceCompositeInterface})),
-            (fun(Target_N68519) -> (erlang:get({Target_N68519, '$class'})):zero(Target_N68519) end)(erlang:get({This, baseVelocityInterface}));
+            erlang:put({local, ?MODULE, 'N68151', rotationAnimationInterfaceCompositeInterface}, (erlang:get({This, '$class'})):getOwnerLayerInterface(This)),
+            (fun(Target_N68476) -> (erlang:get({Target_N68476, '$class'})):setFrame(Target_N68476, (fun(Target_N68493) -> (erlang:get({Target_N68493, '$class'})):intValue(Target_N68493) end)(erlang:get({AngleIncrementInfo, 'LEFT_FRAME'}))) end)(erlang:get({local, ?MODULE, 'N68151', rotationAnimationInterfaceCompositeInterface})),
+            (fun(Target_N68523) -> (erlang:get({Target_N68523, '$class'})):zero(Target_N68523) end)(erlang:get({This, baseVelocityInterface}));
             false -> ok
         end
         end.
@@ -143,14 +143,14 @@ accelerate(This) ->
 drop(This) ->
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
         OwnerLayerInterface = (erlang:get({This, '$class'})):getOwnerLayerInterface(This),
-        erlang:put({local, ?MODULE, 'N68774', y}, (erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface)),
+        erlang:put({local, ?MODULE, 'N68778', y}, (erlang:get({OwnerLayerInterface, '$class'})):getYP(OwnerLayerInterface)),
         case (((erlang:get({OwnerLayerInterface, '$class'})):getY2(OwnerLayerInterface) + (erlang:get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface)) > (erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo)) of
             true ->
-            erlang:put({local, ?MODULE, 'N68774', y}, 0);
+            erlang:put({local, ?MODULE, 'N68778', y}, 0);
             false ->
-            erlang:put({local, ?MODULE, 'N68774', y}, (erlang:get({local, ?MODULE, 'N68774', y}) + ((erlang:get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface) + 1)))
+            erlang:put({local, ?MODULE, 'N68778', y}, (erlang:get({local, ?MODULE, 'N68778', y}) + ((erlang:get({OwnerLayerInterface, '$class'})):getHeight(OwnerLayerInterface) + 1)))
         end,
-        (erlang:get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, (erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface), erlang:get({local, ?MODULE, 'N68774', y}), (erlang:get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface)).
+        (erlang:get({OwnerLayerInterface, '$class'})):setPosition(OwnerLayerInterface, (erlang:get({OwnerLayerInterface, '$class'})):getXP(OwnerLayerInterface), erlang:get({local, ?MODULE, 'N68778', y}), (erlang:get({OwnerLayerInterface, '$class'})):getZP(OwnerLayerInterface)).
 
 getId(This) ->
         erlang:get(allbinary_java:static_key('ArtificialIntelligence', 'AI_ID')).

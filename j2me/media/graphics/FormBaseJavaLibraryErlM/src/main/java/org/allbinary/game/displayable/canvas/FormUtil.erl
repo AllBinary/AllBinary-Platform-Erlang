@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.graphics.displayable.DisplayInfoSingleton
 % import org.allbinary.logic.communication.log.LogUtil
 
@@ -45,6 +45,6 @@ getInstance() ->
 createFormRectangle(This) ->
         DisplayInfo = 'DisplayInfoSingleton':getInstance(),
         PointFactory = 'PointFactory':getInstance(),
-        Rectangle = 'Rectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 30, 10), ((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - 30), ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - 35)),
+        Rectangle = 'GameRectangle':new((erlang:get({PointFactory, '$class'})):createXY(PointFactory, 30, 10), ((erlang:get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - 30), ((erlang:get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - 35)),
         Rectangle.
 

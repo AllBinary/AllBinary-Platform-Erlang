@@ -44,7 +44,10 @@ new() ->
         ok.
 
 visit(This, AnyType) ->
-        (erlang:get({This, '$class'})):visit(This, AnyType)
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(AnyType, 'OSGIServiceInterface')), visit__LOSGIServiceInterface_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65932} -> apply(?MODULE, AllBinaryOverload_N65932, [This, AnyType]);
+        false -> visit__LAny_2(This, AnyType)
+    end
 % unreachable Java overload visit(OSGIServiceInterface osgiServiceInterface) has the same guards as an earlier clause
 .
 

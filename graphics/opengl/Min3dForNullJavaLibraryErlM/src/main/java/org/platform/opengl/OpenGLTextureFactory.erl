@@ -1,7 +1,7 @@
 % Generated Code Do Not Modify
 % package org.platform.opengl
 % import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 -module('OpenGLTextureFactory').

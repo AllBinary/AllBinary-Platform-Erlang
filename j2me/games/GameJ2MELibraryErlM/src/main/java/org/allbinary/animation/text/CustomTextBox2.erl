@@ -13,7 +13,7 @@
 % Generated Code Do Not Modify
 % package org.allbinary.animation.text
 % import javax.microedition.lcdui.CommandListener
-% import javax.microedition.lcdui.Font
+% import javax.microedition.lcdui.MidpFont
 % import org.allbinary.graphics.color.BasicColor
 % import org.allbinary.graphics.form.item.CustomTextBox
 
@@ -39,5 +39,5 @@ new(CmdListener, Label, Text, MaxSize, Constraints, Font, BackgroundBasicColor, 
 '$init'(This, CmdListener, Label, Text, MaxSize, Constraints, Font, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Label) orelse Label =:= undefined), (is_list(Text) orelse Text =:= undefined), is_integer(MaxSize), is_integer(Constraints) ->
         'CustomTextBox':'$init'(This, CmdListener, Label, Text, MaxSize, Constraints, Font, BackgroundBasicColor, ForegroundBasicColor),
         init_fields(This),
-        (fun(Target_N65796) -> (erlang:get({Target_N65796, '$class'})):setFocus(Target_N65796, true) end)((erlang:get({This, '$class'})):getTextFieldItem(This)).
+        (fun(Target_N65797) -> (erlang:get({Target_N65797, '$class'})):setFocus(Target_N65797, true) end)((erlang:get({This, '$class'})):getTextFieldItem(This)).
 

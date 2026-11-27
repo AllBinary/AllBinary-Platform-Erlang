@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.game.displayable.canvas
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.string.CommonPhoneStrings
 
 -module('CanvasUtil').
@@ -37,23 +37,23 @@ new() ->
 getKeyName(Key) when is_integer(Key) ->
         try
         CommonPhoneStrings = 'CommonPhoneStrings':getInstance(),
-        case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'UP'))) of
+        case (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'UP'))) of
             true ->
             throw({'$return', erlang:get({CommonPhoneStrings, 'UP'})});
             false ->
-            case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'DOWN'))) of
+            case (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'DOWN'))) of
             true ->
             throw({'$return', erlang:get({CommonPhoneStrings, 'DOWN'})});
             false ->
-            case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'RIGHT'))) of
+            case (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'RIGHT'))) of
             true ->
             throw({'$return', erlang:get({CommonPhoneStrings, 'RIGHT'})});
             false ->
-            case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'LEFT'))) of
+            case (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'LEFT'))) of
             true ->
             throw({'$return', erlang:get({CommonPhoneStrings, 'LEFT'})});
             false ->
-            case (Key =:= erlang:get(allbinary_java:static_key('Canvas', 'FIRE'))) of
+            case (Key =:= erlang:get(allbinary_java:static_key('MidpCanvas', 'FIRE'))) of
             true ->
             throw({'$return', erlang:get({CommonPhoneStrings, 'FIRE'})});
             false -> ok

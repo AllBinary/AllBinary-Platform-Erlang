@@ -48,6 +48,9 @@ new(Node) ->
     This.
 
 '$init'(This, Node) ->
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'UserEmailConfigurationInterface')), '$ctor_N66670'}, {false, undefined}]) of
+        {true, AllBinaryCtor_N66239} -> apply(?MODULE, AllBinaryCtor_N66239, [This, Node]);
+        false ->
     init_fields(This),
         case (fun(Target_N66250) -> (erlang:get({Target_N66250, '$class'})):contains(Target_N66250, erlang:get({'LogConfigTypeFactory':getInstance(), 'EMAILLOGGING'})) end)(erlang:get(allbinary_java:static_key('LogConfigTypes', 'LOGGING'))) of
             true ->
@@ -59,8 +62,13 @@ new(Node) ->
         UserEmailEventsConfigurationNode = 'DomSearchHelper':getNodeNoThrow(erlang:get(allbinary_java:static_key('UserEmailEventsConfigurationData', 'NAME')), ChildNodeList),
         UserEmailEventsConfigurationView = 'UserEmailEventsConfigurationView':new(UserEmailEventsConfigurationNode),
         (fun(Target_N66586) -> (erlang:get({Target_N66586, '$class'})):setUserEmailEventsConfigurationInterface(Target_N66586, (erlang:get({UserEmailEventsConfigurationView, '$class'})):getUserEmailEventsConfigurationInterface(UserEmailEventsConfigurationView)) end)(erlang:get({This, userEmailConfigurationInterface}))
-% unreachable Java constructor overload with the same guards as an earlier clause
+    end
+% no separate public constructor clause for guards already emitted
 .
+
+'$ctor_N66670'(This, UserEmailConfigurationInterface) ->
+    init_fields(This),
+        erlang:put({This, userEmailConfigurationInterface}, UserEmailConfigurationInterface).
 
 
 getEmailConfigurationInterface(This) ->

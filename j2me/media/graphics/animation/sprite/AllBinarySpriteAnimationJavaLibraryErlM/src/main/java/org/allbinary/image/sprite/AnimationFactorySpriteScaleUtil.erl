@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary.image.sprite
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.game.Sprite
 % import org.allbinary.game.layer.SpriteFactory
 % import org.allbinary.graphics.opengles.OpenGLUtil
@@ -59,45 +59,45 @@ getInstance() ->
 % throws Exception
 createImage(This, Image, Width, Height, ScaleWidth, ScaleHeight) when is_integer(Width), is_integer(Height), is_integer(ScaleWidth), is_integer(ScaleHeight) ->
         SpriteFactory = 'SpriteFactory':getInstance(),
-        erlang:put({local, ?MODULE, 'N66323', sprite}, undefined),
-        erlang:put({local, ?MODULE, 'N66323', scaledImage}, undefined),
+        erlang:put({local, ?MODULE, 'N66324', sprite}, undefined),
+        erlang:put({local, ?MODULE, 'N66324', scaledImage}, undefined),
         case ((ScaleWidth =/= 0) andalso (ScaleHeight =/= 0)) of
             true ->
-            erlang:put({local, ?MODULE, 'N66323', scaleX}, ((float(ScaleWidth)) / (float(Width)))),
-            erlang:put({local, ?MODULE, 'N66323', scaleY}, ((float(ScaleHeight)) / (float(Height)))),
-            case ((((erlang:get({local, ?MODULE, 'N66323', scaleX}) == 1.0) andalso (erlang:get({local, ?MODULE, 'N66323', scaleY}) == 1.0))) orelse (((erlang:get({local, ?MODULE, 'N66323', scaleX}) == 0.0) orelse (erlang:get({local, ?MODULE, 'N66323', scaleY}) == 0.0)))) of
+            erlang:put({local, ?MODULE, 'N66324', scaleX}, ((float(ScaleWidth)) / (float(Width)))),
+            erlang:put({local, ?MODULE, 'N66324', scaleY}, ((float(ScaleHeight)) / (float(Height)))),
+            case ((((erlang:get({local, ?MODULE, 'N66324', scaleX}) == 1.0) andalso (erlang:get({local, ?MODULE, 'N66324', scaleY}) == 1.0))) orelse (((erlang:get({local, ?MODULE, 'N66324', scaleX}) == 0.0) orelse (erlang:get({local, ?MODULE, 'N66324', scaleY}) == 0.0)))) of
                 true ->
-                erlang:put({local, ?MODULE, 'N66323', scaledImage}, (fun(Target_N67688) -> (erlang:get({Target_N67688, '$class'})):addImage(Target_N67688, Image) end)(erlang:get({This, openGLUtil}))),
-                erlang:put({local, ?MODULE, 'N66323', sprite}, (erlang:get({SpriteFactory, '$class'})):createSprite(SpriteFactory, erlang:get({local, ?MODULE, 'N66323', scaledImage}), Width, Height));
+                erlang:put({local, ?MODULE, 'N66324', scaledImage}, (fun(Target_N67690) -> (erlang:get({Target_N67690, '$class'})):addImage(Target_N67690, Image) end)(erlang:get({This, openGLUtil}))),
+                erlang:put({local, ?MODULE, 'N66324', sprite}, (erlang:get({SpriteFactory, '$class'})):createSprite(SpriteFactory, erlang:get({local, ?MODULE, 'N66324', scaledImage}), Width, Height));
                 false ->
-                case (fun(Target_N66842) -> (erlang:get({Target_N66842, '$class'})):isCustomScaling(Target_N66842, Image) end)(erlang:get({This, openGLESImageExclusionUtil})) of
+                case (fun(Target_N66844) -> (erlang:get({Target_N66844, '$class'})):isCustomScaling(Target_N66844, Image) end)(erlang:get({This, openGLESImageExclusionUtil})) of
                     true ->
-                    Width2 = (fun(Target_N66895) -> (erlang:get({Target_N66895, '$class'})):round(Target_N66895, (float((ScaleWidth)) - 0.5)) end)(erlang:get({This, j2seMath})),
-                    Height2 = (fun(Target_N66972) -> (erlang:get({Target_N66972, '$class'})):round(Target_N66972, (float((ScaleHeight)) - 0.5)) end)(erlang:get({This, j2seMath})),
+                    Width2 = (fun(Target_N66897) -> (erlang:get({Target_N66897, '$class'})):round(Target_N66897, (float((ScaleWidth)) - 0.5)) end)(erlang:get({This, j2seMath})),
+                    Height2 = (fun(Target_N66974) -> (erlang:get({Target_N66974, '$class'})):round(Target_N66974, (float((ScaleHeight)) - 0.5)) end)(erlang:get({This, j2seMath})),
                     MultiplesOf16Width = (Width2 div 16),
                     By16Width = (MultiplesOf16Width * 16),
-                    erlang:put({local, ?MODULE, 'N66323', scaleX}, ((float(By16Width)) / float(Width))),
+                    erlang:put({local, ?MODULE, 'N66324', scaleX}, ((float(By16Width)) / float(Width))),
                     MultiplesOf16Height = (Height2 div 16),
                     By16Height = (MultiplesOf16Height * 16),
-                    erlang:put({local, ?MODULE, 'N66323', scaleY}, ((float(By16Height)) / float(Height))),
+                    erlang:put({local, ?MODULE, 'N66324', scaleY}, ((float(By16Height)) / float(Height))),
                     case (ScaleWidth < Width) of
                         true ->
-                        erlang:put({local, ?MODULE, 'N66323', scaleX}, (erlang:get({local, ?MODULE, 'N66323', scaleX}) * 2.35));
+                        erlang:put({local, ?MODULE, 'N66324', scaleX}, (erlang:get({local, ?MODULE, 'N66324', scaleX}) * 2.35));
                         false -> ok
                     end,
                     case (ScaleHeight < Height) of
                         true ->
-                        erlang:put({local, ?MODULE, 'N66323', scaleY}, (erlang:get({local, ?MODULE, 'N66323', scaleY}) * 2.35));
+                        erlang:put({local, ?MODULE, 'N66324', scaleY}, (erlang:get({local, ?MODULE, 'N66324', scaleY}) * 2.35));
                         false -> ok
                     end;
                     false -> ok
                 end,
-                erlang:put({local, ?MODULE, 'N66323', scaledImage}, (fun(Target_N67481) -> (erlang:get({Target_N67481, '$class'})):createImage2(Target_N67481, erlang:get({This, imageCache}), Image, erlang:get({local, ?MODULE, 'N66323', scaleX}), 1.0, erlang:get({local, ?MODULE, 'N66323', scaleY}), 1.0, true) end)(erlang:get({This, imageScaleUtil}))),
-                erlang:put({local, ?MODULE, 'N66323', sprite}, (erlang:get({SpriteFactory, '$class'})):createSprite(SpriteFactory, erlang:get({local, ?MODULE, 'N66323', scaledImage}), trunc(((float(Width) * erlang:get({local, ?MODULE, 'N66323', scaleX})))), trunc(((float(Height) * erlang:get({local, ?MODULE, 'N66323', scaleY}))))))
+                erlang:put({local, ?MODULE, 'N66324', scaledImage}, (fun(Target_N67483) -> (erlang:get({Target_N67483, '$class'})):createImage2(Target_N67483, erlang:get({This, imageCache}), Image, erlang:get({local, ?MODULE, 'N66324', scaleX}), 1.0, erlang:get({local, ?MODULE, 'N66324', scaleY}), 1.0, true) end)(erlang:get({This, imageScaleUtil}))),
+                erlang:put({local, ?MODULE, 'N66324', sprite}, (erlang:get({SpriteFactory, '$class'})):createSprite(SpriteFactory, erlang:get({local, ?MODULE, 'N66324', scaledImage}), trunc(((float(Width) * erlang:get({local, ?MODULE, 'N66324', scaleX})))), trunc(((float(Height) * erlang:get({local, ?MODULE, 'N66324', scaleY}))))))
             end;
             false ->
-            erlang:put({local, ?MODULE, 'N66323', scaledImage}, (fun(Target_N66501) -> (erlang:get({Target_N66501, '$class'})):addImage(Target_N66501, Image) end)(erlang:get({This, openGLUtil}))),
-            erlang:put({local, ?MODULE, 'N66323', sprite}, (erlang:get({SpriteFactory, '$class'})):createSprite(SpriteFactory, erlang:get({local, ?MODULE, 'N66323', scaledImage}), Width, Height))
+            erlang:put({local, ?MODULE, 'N66324', scaledImage}, (fun(Target_N66503) -> (erlang:get({Target_N66503, '$class'})):addImage(Target_N66503, Image) end)(erlang:get({This, openGLUtil}))),
+            erlang:put({local, ?MODULE, 'N66324', sprite}, (erlang:get({SpriteFactory, '$class'})):createSprite(SpriteFactory, erlang:get({local, ?MODULE, 'N66324', scaledImage}), Width, Height))
         end,
-        erlang:get({local, ?MODULE, 'N66323', sprite}).
+        erlang:get({local, ?MODULE, 'N66324', sprite}).
 

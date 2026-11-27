@@ -14,7 +14,7 @@
 % package org.allbinary.image.opengles
 % import javax.microedition.khronos.opengles.GL
 % import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
+% import javax.microedition.lcdui.MidpImage
 % import javax.microedition.lcdui.NullImage
 % import org.allbinary.platform.graphics.PlatformBitmapBase
 % import org.allbinary.platform.graphics.PlatformBitmapBaseFactory

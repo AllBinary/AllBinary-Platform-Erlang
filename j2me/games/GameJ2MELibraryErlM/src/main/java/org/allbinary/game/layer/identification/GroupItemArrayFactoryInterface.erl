@@ -12,7 +12,7 @@
 %  
 % Generated Code Do Not Modify
 % package org.allbinary.game.layer.identification
-% import org.allbinary.game.identification.JGroup
+% import org.allbinary.game.identification.GameGroup
 % import org.allbinary.graphics.form.item.ABCustomItem
 
 -module('GroupItemArrayFactoryInterface').

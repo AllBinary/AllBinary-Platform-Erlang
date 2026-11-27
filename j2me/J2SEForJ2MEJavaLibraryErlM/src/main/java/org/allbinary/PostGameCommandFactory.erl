@@ -12,7 +12,7 @@
 %   
 % Generated Code Do Not Modify
 % package org.allbinary
-% import javax.microedition.lcdui.Canvas
+% import javax.microedition.lcdui.MidpCanvas
 % import org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory
 
 -module('PostGameCommandFactory').
@@ -41,5 +41,5 @@ getInstance() ->
         erlang:get(allbinary_java:static_key('PostGameCommandFactory', instance)).
 
 addCommands(This, Canvas) ->
-        (fun(Target_N65756) -> (erlang:get({Target_N65756, '$class'})):addCommands(Target_N65756, Canvas) end)('MultiPlayerGameFeatureFactory':getInstance()).
+        (fun(Target_N65757) -> (erlang:get({Target_N65757, '$class'})):addCommands(Target_N65757, Canvas) end)('MultiPlayerGameFeatureFactory':getInstance()).
 

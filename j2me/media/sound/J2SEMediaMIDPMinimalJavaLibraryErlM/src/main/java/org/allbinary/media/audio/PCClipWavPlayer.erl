@@ -29,6 +29,11 @@
 % import org.allbinary.logic.communication.log.PreLogUtil
 % import org.allbinary.logic.string.StringUtil
 % import org.allbinary.thread.MusicThreadPool
+% import org.allbinary.media.audio.NullClip
+% import org.allbinary.media.audio.PCClipWavPlayer.PCClipWavPlayer_Anon_close_1
+% import org.allbinary.media.audio.PCClipWavPlayer.PCClipWavPlayer_Anon_start_1
+% import org.allbinary.media.audio.PCClipWavPlayer.PCClipWavPlayer_Anon_stop_1
+% import org.allbinary.media.audio.NullAudioFormat
 
 -module('PCClipWavPlayer').
 -allbinary_package('org.allbinary.media.audio').
@@ -57,48 +62,44 @@ new(InputStream) ->
 '$init'(This, InputStream) ->
     'BasicPlayer':'$init'(This),
     init_fields(This),
-        erlang:put({local, ?MODULE, 'N66163', audioInputStream}, 'AudioInputStream':new('ByteArrayInputStream':new(erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})), erlang:get(allbinary_java:static_key('NullAudioFormat', 'NULL_AUDIO_FORMAT')), 0)),
-        erlang:put({local, ?MODULE, 'N66163', clip}, 'NullClip':new()),
+        erlang:put({local, ?MODULE, 'N66267', audioInputStream}, 'AudioInputStream':new('ByteArrayInputStream':new(erlang:get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})), erlang:get(allbinary_java:static_key('NullAudioFormat', 'NULL_AUDIO_FORMAT')), 0)),
+        erlang:put({local, ?MODULE, 'N66267', clip}, 'NullClip':new()),
         try
-            erlang:put({local, ?MODULE, 'N66163', audioInputStream}, 'AudioSystem':getAudioInputStream(InputStream)),
-            erlang:put({local, ?MODULE, 'N66163', clip}, (erlang:get({This, '$class'})):create(This, erlang:get({local, ?MODULE, 'N66163', audioInputStream}))),
-            case (erlang:get({local, ?MODULE, 'N66163', clip}) =:= undefined) of
+            erlang:put({local, ?MODULE, 'N66267', audioInputStream}, 'AudioSystem':getAudioInputStream(InputStream)),
+            erlang:put({local, ?MODULE, 'N66267', clip}, (erlang:get({This, '$class'})):create(This, erlang:get({local, ?MODULE, 'N66267', audioInputStream}))),
+            case (erlang:get({local, ?MODULE, 'N66267', clip}) =:= undefined) of
                 true ->
-                (fun(Target_N66429) -> (erlang:get({Target_N66429, '$class'})):put(Target_N66429, "Clip was null", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), {'Exception'}) end)(erlang:get({This, logUtil})),
+                (fun(Target_N66533) -> (erlang:get({Target_N66533, '$class'})):put(Target_N66533, "Clip was null", This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), {'Exception'}) end)(erlang:get({This, logUtil})),
                 erlang:error({'RuntimeException'});
                 false -> ok
             end
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N66524) -> (erlang:get({Target_N66524, '$class'})):put(Target_N66524, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N66628) -> (erlang:get({Target_N66628, '$class'})):put(Target_N66628, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
         end,
-        erlang:put({This, audioInputStream}, erlang:get({local, ?MODULE, 'N66163', audioInputStream})),
-        erlang:put({This, clip}, erlang:get({local, ?MODULE, 'N66163', clip})).
+        erlang:put({This, audioInputStream}, erlang:get({local, ?MODULE, 'N66267', audioInputStream})),
+        erlang:put({This, clip}, erlang:get({local, ?MODULE, 'N66267', clip})).
 
 close(This) ->
-        (fun(Target_N66719) -> (erlang:get({Target_N66719, '$class'})):runTask(Target_N66719, 'ARunnable':new() % Java anonymous class body: implement it as a module
-%             ok % run
-) end)('MusicThreadPool':getInstance()).
+        (fun(Target_N66823) -> (erlang:get({Target_N66823, '$class'})):runTask(Target_N66823, 'PCClipWavPlayer_Anon_close_1':new(This)) end)('MusicThreadPool':getInstance()).
 
 % throws Exception
 close2(This) ->
-        (fun(Target_N66957) -> (erlang:get({Target_N66957, '$class'})):drain(Target_N66957) end)(erlang:get({This, clip})),
-        (fun(Target_N66980) -> (erlang:get({Target_N66980, '$class'})):flush(Target_N66980) end)(erlang:get({This, clip})),
-        (fun(Target_N67003) -> (erlang:get({Target_N67003, '$class'})):close(Target_N67003) end)(erlang:get({This, clip})).
+        (fun(Target_N66905) -> (erlang:get({Target_N66905, '$class'})):drain(Target_N66905) end)(erlang:get({This, clip})),
+        (fun(Target_N66928) -> (erlang:get({Target_N66928, '$class'})):flush(Target_N66928) end)(erlang:get({This, clip})),
+        (fun(Target_N66951) -> (erlang:get({Target_N66951, '$class'})):close(Target_N66951) end)(erlang:get({This, clip})).
 
 getContentType(This) ->
         erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
 % throws MediaException
 start(This) ->
-        (fun(Target_N67131) -> (erlang:get({Target_N67131, '$class'})):runTask(Target_N67131, 'ARunnable':new() % Java anonymous class body: implement it as a module
-%             ok % run
-) end)('MusicThreadPool':getInstance()).
+        (fun(Target_N67079) -> (erlang:get({Target_N67079, '$class'})):runTask(Target_N67079, 'PCClipWavPlayer_Anon_start_1':new(This)) end)('MusicThreadPool':getInstance()).
 
 % throws Exception
 start2(This) ->
-        (fun(Target_N67384) -> (erlang:get({Target_N67384, '$class'})):setFramePosition(Target_N67384, 0) end)(erlang:get({This, clip})),
-        (fun(Target_N67414) -> (erlang:get({Target_N67414, '$class'})):loop(Target_N67414, (erlang:get({This, '$class'})):getLoopCount(This)) end)(erlang:get({This, clip})),
-        (fun(Target_N67451) -> (erlang:get({Target_N67451, '$class'})):start(Target_N67451) end)(erlang:get({This, clip})),
+        (fun(Target_N67176) -> (erlang:get({Target_N67176, '$class'})):setFramePosition(Target_N67176, 0) end)(erlang:get({This, clip})),
+        (fun(Target_N67206) -> (erlang:get({Target_N67206, '$class'})):loop(Target_N67206, (erlang:get({This, '$class'})):getLoopCount(This)) end)(erlang:get({This, clip})),
+        (fun(Target_N67243) -> (erlang:get({Target_N67243, '$class'})):start(Target_N67243) end)(erlang:get({This, clip})),
         'BasicPlayer':start(This).
 
 % throws Exception
@@ -110,13 +111,11 @@ create(This, AudioInputStream) ->
 
 % throws MediaException
 stop(This) ->
-        (fun(Target_N67713) -> (erlang:get({Target_N67713, '$class'})):runTask(Target_N67713, 'ARunnable':new() % Java anonymous class body: implement it as a module
-%             ok % run
-) end)('MusicThreadPool':getInstance()).
+        (fun(Target_N67505) -> (erlang:get({Target_N67505, '$class'})):runTask(Target_N67505, 'PCClipWavPlayer_Anon_stop_1':new(This)) end)('MusicThreadPool':getInstance()).
 
 % throws Exception
 stop2(This) ->
-        (fun(Target_N67966) -> (erlang:get({Target_N67966, '$class'})):stop(Target_N67966) end)(erlang:get({This, clip})),
+        (fun(Target_N67602) -> (erlang:get({Target_N67602, '$class'})):stop(Target_N67602) end)(erlang:get({This, clip})),
         'BasicPlayer':stop(This).
 
 getControl(This, ControlType) when (is_list(ControlType) orelse ControlType =:= undefined) ->
@@ -133,7 +132,7 @@ setVolume(This, Argument1, Argument2) ->
     'BasicPlayer':setVolume(This, Argument1, Argument2).
 
 getVolume(This) ->
-        MasterGainFloatControl = (fun(Target_N68342) -> (erlang:get({Target_N68342, '$class'})):getControl(Target_N68342, erlang:get({erlang:get(allbinary_java:static_key('FloatControl', 'Type')), 'MASTER_GAIN'})) end)(erlang:get({This, clip})),
+        MasterGainFloatControl = (fun(Target_N67978) -> (erlang:get({Target_N67978, '$class'})):getControl(Target_N67978, erlang:get({erlang:get(allbinary_java:static_key('FloatControl', 'Type')), 'MASTER_GAIN'})) end)(erlang:get({This, clip})),
         float(math:pow(10.0, ((erlang:get({MasterGainFloatControl, '$class'})):getValue(MasterGainFloatControl) / 20.0))).
 
 setVolumeF(This, Volume) when is_number(Volume) ->
@@ -142,20 +141,20 @@ setVolumeF(This, Volume) when is_number(Volume) ->
             erlang:error({'IllegalArgumentException', allbinary_java:string_concat(["Volume: ", Volume])});
             false -> ok
         end,
-        MasterGainFloatControl = (fun(Target_N68603) -> (erlang:get({Target_N68603, '$class'})):getControl(Target_N68603, erlang:get({erlang:get(allbinary_java:static_key('FloatControl', 'Type')), 'MASTER_GAIN'})) end)(erlang:get({This, clip})),
+        MasterGainFloatControl = (fun(Target_N68239) -> (erlang:get({Target_N68239, '$class'})):getControl(Target_N68239, erlang:get({erlang:get(allbinary_java:static_key('FloatControl', 'Type')), 'MASTER_GAIN'})) end)(erlang:get({This, clip})),
         (erlang:get({MasterGainFloatControl, '$class'})):setValue(MasterGainFloatControl, (20.0 * float(math:log10(Volume))));
 setVolumeF(This, Argument1) ->
     'BasicPlayer':setVolumeF(This, Argument1).
 
 getDuration(This) ->
-        allbinary_java:divide((fun(Target_N68796) -> (erlang:get({Target_N68796, '$class'})):getMicrosecondLength(Target_N68796) end)(erlang:get({This, clip})), 1000).
+        allbinary_java:divide((fun(Target_N68432) -> (erlang:get({Target_N68432, '$class'})):getMicrosecondLength(Target_N68432) end)(erlang:get({This, clip})), 1000).
 
 update(This, Event) ->
-        case (fun(Target_N68861) -> (erlang:get({Target_N68861, '$class'})):equals(Target_N68861, erlang:get({erlang:get(allbinary_java:static_key('LineEvent', 'Type')), 'STOP'})) end)((erlang:get({Event, '$class'})):getType(Event)) of
+        case (fun(Target_N68497) -> (erlang:get({Target_N68497, '$class'})):equals(Target_N68497, erlang:get({erlang:get(allbinary_java:static_key('LineEvent', 'Type')), 'STOP'})) end)((erlang:get({Event, '$class'})):getType(Event)) of
             true ->
-            Size = (fun(Target_N68935) -> (erlang:get({Target_N68935, '$class'})):size(Target_N68935) end)(erlang:get({This, listenersList})),
+            Size = (fun(Target_N68571) -> (erlang:get({Target_N68571, '$class'})):size(Target_N68571) end)(erlang:get({This, listenersList})),
             lists:foreach(fun(Index) ->
-                Listener = (fun(Target_N68992) -> (erlang:get({Target_N68992, '$class'})):get(Target_N68992, Size) end)(erlang:get({This, listenersList})),
+                Listener = (fun(Target_N68628) -> (erlang:get({Target_N68628, '$class'})):get(Target_N68628, Size) end)(erlang:get({This, listenersList})),
                 (erlang:get({Listener, '$class'})):playerUpdate(Listener, This, erlang:get(allbinary_java:static_key('PlayerListener', 'END_OF_MEDIA')), undefined)
             end, lists:seq(0, Size - 1));
             false -> ok

@@ -18,7 +18,7 @@
 % import org.allbinary.game.multiplayer.layer.RemoteInfo
 % import org.allbinary.game.tick.TickableInterface
 % import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+% import org.allbinary.graphics.GameRectangle
 % import org.allbinary.layer.AllBinaryLayerManager
 % import org.allbinary.view.ViewPosition
 
@@ -48,7 +48,7 @@ new(RemoteInfo) ->
     This.
 
 '$init'(This, RemoteInfo) ->
-        'PickupLayer':'$init'(This, erlang:get(allbinary_java:static_key('FallingPickupLayer', 'NAME')), RemoteInfo, 0, erlang:get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), (fun(Target_N65975) -> (erlang:get({Target_N65975, '$class'})):getInstance(Target_N65975, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
+        'PickupLayer':'$init'(This, erlang:get(allbinary_java:static_key('FallingPickupLayer', 'NAME')), RemoteInfo, 0, erlang:get(allbinary_java:static_key('CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), (fun(Target_N65976) -> (erlang:get({Target_N65976, '$class'})):getInstance(Target_N65976, 0) end)('NullAnimationFactory':getFactoryInstance()), 'GameRectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'ViewPosition':getInstanceD()),
         init_fields(This).
 
 processTick(This, AllBinaryLayerManager) ->

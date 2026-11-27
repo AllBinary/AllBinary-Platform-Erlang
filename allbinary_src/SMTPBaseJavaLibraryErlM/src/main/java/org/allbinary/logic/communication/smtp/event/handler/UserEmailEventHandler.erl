@@ -49,11 +49,10 @@ receiveEmailInfo(This, UserEmailEventNameData, EmailInfo) ->
         (erlang:get({This, '$class'})):fireEmailEvent(This).
 
 addListener(This, Vector) ->
-        Size = (erlang:get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            UserEmailEventListenerInterface = (erlang:get({Vector, '$class'})):get(Vector, Index),
-            (erlang:get({This, '$class'})):addListener(This, UserEmailEventListenerInterface)
-        end, lists:seq(0, Size - 1))
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Vector, 'UserEmailEventListenerInterface')), addListener__LUserEmailEventListenerInterface_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N66125} -> apply(?MODULE, AllBinaryOverload_N66125, [This, Vector]);
+        false -> addListener__LBasicArrayList_2(This, Vector)
+    end
 % unreachable Java overload addListener(UserEmailEventListenerInterface emailEventListenerInterface) has the same guards as an earlier clause
 .
 

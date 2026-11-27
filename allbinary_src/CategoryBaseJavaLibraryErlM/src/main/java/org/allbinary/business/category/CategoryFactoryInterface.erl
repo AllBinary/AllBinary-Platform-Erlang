@@ -34,7 +34,10 @@ getRootInstanceFromNode(This, Node) ->
 getInstance(This, RootCategoryInterface, ParentCategoryInterface, Name) when (is_list(Name) orelse Name =:= undefined) ->
     erlang:error({abstract_method, getInstance});
 getInstance(This, RootCategoryInterface, ParentCategoryInterface, Node) ->
-    erlang:error({abstract_method, getInstance})
+    case lists:keyfind(true, 1, [{(allbinary_java:instance_of(Node, 'HashMap')), getInstance__LCategoryInterface_2LCategoryInterface_2LHashMap_2}, {false, undefined}]) of
+        {true, AllBinaryOverload_N65825} -> apply(?MODULE, AllBinaryOverload_N65825, [This, RootCategoryInterface, ParentCategoryInterface, Node]);
+        false -> getInstance__LCategoryInterface_2LCategoryInterface_2LNode_2(This, RootCategoryInterface, ParentCategoryInterface, Node)
+    end
 % unreachable Java overload getInstance(CategoryInterface rootCategoryInterface, CategoryInterface parentCategoryInterface, HashMap categoryPropertiesHashMap) has the same guards as an earlier clause
 .
 
