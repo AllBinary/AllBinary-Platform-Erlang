@@ -27,8 +27,8 @@
     apply('BasicHud', Function, Arguments).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, position, 0),
-    erlang:put({This, positionString}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    allbinary_java:init_field(This, 'position_pPositionWidget', 0),
+    erlang:put({This, 'positionString_pPositionWidget'}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
@@ -46,16 +46,16 @@ new(Position, Location, Direction, BasicColor) when is_integer(Position), is_int
         erlang:put({This, updateMaxWidth}, 40).
 
 get(This) ->
-        erlang:get({This, position}).
+        erlang:get({This, 'position_pPositionWidget'}).
 
 set(This, Position) when is_integer(Position) ->
-        erlang:put({This, position}, Position),
-        erlang:put({This, positionString}, 'PositionWidget':toString((erlang:get({This, '$class'})):get(This)));
+        erlang:put({This, 'position_pPositionWidget'}, Position),
+        erlang:put({This, 'positionString_pPositionWidget'}, 'PositionWidget':toString((erlang:get({This, '$class'})):get(This)));
 set(This, Argument1) ->
     'BasicHud':set(This, Argument1).
 
 paint(This, Graphics) ->
-        'BasicHud':paintString(This, Graphics, erlang:get({This, positionString})).
+        'BasicHud':paintString(This, Graphics, erlang:get({This, 'positionString_pPositionWidget'})).
 
 toString(Position) when is_integer(Position) ->
         StringBuffer = 'StringMaker':new(),

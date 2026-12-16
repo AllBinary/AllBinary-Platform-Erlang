@@ -28,9 +28,9 @@
     apply('BasicHud', Function, Arguments).
 
 init_fields(This) ->
-    erlang:put({This, 'LAP_STR'}, "Lap "),
-    erlang:put({This, 'OF_STR'}, " of "),
-    erlang:put({This, string}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    erlang:put({This, 'LAP_STR_pLapWidget'}, "Lap "),
+    erlang:put({This, 'OF_STR_pLapWidget'}, " of "),
+    erlang:put({This, 'string_pLapWidget'}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     ok.
 
 
@@ -50,12 +50,12 @@ new(Location, Direction, BasicColor) when is_integer(Location), is_integer(Direc
 update(This, LapInfo) ->
         StringBuffer = 'StringMaker':new(),
         (erlang:get({StringBuffer, '$class'})):delete(StringBuffer, 0, (erlang:get({StringBuffer, '$class'})):length(StringBuffer)),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'LAP_STR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'LAP_STR_pLapWidget'})),
         (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((erlang:get({LapInfo, '$class'})):getCurrentLap(LapInfo))),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'OF_STR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'OF_STR_pLapWidget'})),
         (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((erlang:get({LapInfo, '$class'})):getTotalLaps(LapInfo))),
-        erlang:put({This, string}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)).
+        erlang:put({This, 'string_pLapWidget'}, (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)).
 
 paint(This, Graphics) ->
-        'BasicHud':paintString(This, Graphics, erlang:get({This, string})).
+        'BasicHud':paintString(This, Graphics, erlang:get({This, 'string_pLapWidget'})).
 

@@ -17,8 +17,8 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    allbinary_java:init_field(This, maxConcurrentPaths, 0),
-    allbinary_java:init_field(This, maxPaths, 0),
+    allbinary_java:init_field(This, 'maxConcurrentPaths_pBasicGeographicMapExtractedPathCacheFactory', 0),
+    allbinary_java:init_field(This, 'maxPaths_pBasicGeographicMapExtractedPathCacheFactory', 0),
     ok.
 
 
@@ -38,15 +38,15 @@ new() ->
         ok.
 
 init(This, MaxConcurrentPaths, MaxPaths) when is_integer(MaxConcurrentPaths), is_integer(MaxPaths) ->
-        case (MaxConcurrentPaths =/= erlang:get({This, maxConcurrentPaths})) of
+        case (MaxConcurrentPaths =/= erlang:get({This, 'maxConcurrentPaths_pBasicGeographicMapExtractedPathCacheFactory'})) of
             true ->
             lists:foreach(fun(Index) ->
                 (fun(Target_N65918) -> (erlang:get({Target_N65918, '$class'})):add(Target_N65918, 'BasicArrayListS':new(MaxPaths)) end)(erlang:get({This, list}))
-            end, lists:seq(MaxConcurrentPaths, erlang:get({This, maxConcurrentPaths}), -1)),
-            erlang:put({This, maxConcurrentPaths}, MaxConcurrentPaths);
+            end, allbinary_java:seq(MaxConcurrentPaths, erlang:get({This, 'maxConcurrentPaths_pBasicGeographicMapExtractedPathCacheFactory'}), -1)),
+            erlang:put({This, 'maxConcurrentPaths_pBasicGeographicMapExtractedPathCacheFactory'}, MaxConcurrentPaths);
             false -> ok
         end,
-        erlang:put({This, maxPaths}, MaxPaths);
+        erlang:put({This, 'maxPaths_pBasicGeographicMapExtractedPathCacheFactory'}, MaxPaths);
 init(This, Argument1, Argument2) ->
     'BaseBasicArrayListCache':init(This, Argument1, Argument2).
 
@@ -56,7 +56,7 @@ getPath(This) ->
             true ->
             throw({'$return', (fun(Target_N66233) -> (erlang:get({Target_N66233, '$class'})):removeAt(Target_N66233, 0) end)(erlang:get({This, list}))});
             false ->
-            throw({'$return', 'BasicArrayListS':new(erlang:get({This, maxPaths}))})
+            throw({'$return', 'BasicArrayListS':new(erlang:get({This, 'maxPaths_pBasicGeographicMapExtractedPathCacheFactory'}))})
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

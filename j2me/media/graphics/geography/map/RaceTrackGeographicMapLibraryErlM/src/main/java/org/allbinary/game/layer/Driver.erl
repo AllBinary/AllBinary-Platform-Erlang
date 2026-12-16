@@ -23,9 +23,9 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, turnSpeed}, (fun(Target_N65859) -> (erlang:get({Target_N65859, '$class'})):getAt(Target_N65859, 0) end)('SmallIntegerSingletonFactory':getInstance())),
-    erlang:put({This, trackPathSelectionSkill}, (fun(Target_N65920) -> (erlang:get({Target_N65920, '$class'})):getAt(Target_N65920, 0) end)('SmallIntegerSingletonFactory':getInstance())),
-    allbinary_java:init_field(This, aggression, undefined),
+    erlang:put({This, 'turnSpeed_pDriver'}, (fun(Target_N65859) -> (erlang:get({Target_N65859, '$class'})):getAt(Target_N65859, 0) end)('SmallIntegerSingletonFactory':getInstance())),
+    erlang:put({This, 'trackPathSelectionSkill_pDriver'}, (fun(Target_N65920) -> (erlang:get({Target_N65920, '$class'})):getAt(Target_N65920, 0) end)('SmallIntegerSingletonFactory':getInstance())),
+    allbinary_java:init_field(This, 'aggression_pDriver', undefined),
     ok.
 
 
@@ -40,23 +40,23 @@ new(TurnSpeed, TrackPathSelectionSkill, Aggression) ->
     init_fields(This),
         (erlang:get({This, '$class'})):setTurnSpeed(This, TurnSpeed),
         (erlang:get({This, '$class'})):setTrackPathSelectionSkill(This, TrackPathSelectionSkill),
-        erlang:put({This, aggression}, Aggression).
+        erlang:put({This, 'aggression_pDriver'}, Aggression).
 
 getTurnSpeed(This) ->
-        erlang:get({This, turnSpeed}).
+        erlang:get({This, 'turnSpeed_pDriver'}).
 
 setTurnSpeed(This, TurnSpeed) ->
-        erlang:put({This, turnSpeed}, TurnSpeed).
+        erlang:put({This, 'turnSpeed_pDriver'}, TurnSpeed).
 
 getTrackPathSelectionSkill(This) ->
-        erlang:get({This, trackPathSelectionSkill}).
+        erlang:get({This, 'trackPathSelectionSkill_pDriver'}).
 
 setTrackPathSelectionSkill(This, TrackPathSelectionSkill) ->
-        erlang:put({This, trackPathSelectionSkill}, TrackPathSelectionSkill).
+        erlang:put({This, 'trackPathSelectionSkill_pDriver'}, TrackPathSelectionSkill).
 
 getAggression(This) ->
-        erlang:get({This, aggression}).
+        erlang:get({This, 'aggression_pDriver'}).
 
 setAggression(This, Aggression) ->
-        erlang:put({This, aggression}, Aggression).
+        erlang:put({This, 'aggression_pDriver'}, Aggression).
 

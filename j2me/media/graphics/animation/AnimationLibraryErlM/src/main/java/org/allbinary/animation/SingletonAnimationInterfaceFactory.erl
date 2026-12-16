@@ -22,7 +22,7 @@
 -allbinary_implements(['AnimationInterfaceFactoryInterface', 'ProceduralAnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, animationInterface, undefined),
+    allbinary_java:init_field(This, 'animationInterface_pSingletonAnimationInterfaceFactory', undefined),
     ok.
 
 
@@ -35,15 +35,15 @@ new(AnimationInterface) ->
 
 '$init'(This, AnimationInterface) ->
     init_fields(This),
-        erlang:put({This, animationInterface}, AnimationInterface).
+        erlang:put({This, 'animationInterface_pSingletonAnimationInterfaceFactory'}, AnimationInterface).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        erlang:get({This, animationInterface}).
+        erlang:get({This, 'animationInterface_pSingletonAnimationInterfaceFactory'}).
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->
-        erlang:get({This, animationInterface}).
+        erlang:get({This, 'animationInterface_pSingletonAnimationInterfaceFactory'}).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

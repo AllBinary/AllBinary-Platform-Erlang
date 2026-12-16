@@ -40,12 +40,12 @@ printPath(This, List) ->
         lists:foreach(fun(Index) ->
             AnyType = (erlang:get({List, '$class'})):get(List, Index),
             'PreLogUtil':put((fun(Target_N65853) -> (erlang:get({Target_N65853, '$class'})):toString(Target_N65853) end)((fun(Target_N65860) -> (erlang:get({Target_N65860, '$class'})):append(Target_N65860, ");") end)((fun(Target_N65867) -> (erlang:get({Target_N65867, '$class'})):append(Target_N65867, (erlang:get({AnyType, '$class'})):toString(AnyType)) end)((fun(Target_N65874) -> (erlang:get({Target_N65874, '$class'})):append(Target_N65874, "pathList.add(cellPositionFactory.getInstance") end)('StringMaker':new())))), This, "printPath")
-        end, lists:seq(0, Size - 1)).
+        end, allbinary_java:seq(0, Size - 1)).
 
 printPaths(This, List) ->
         Size = (erlang:get({List, '$class'})):size(List),
         lists:foreach(fun(Index) ->
             io:format("~ts~n", [allbinary_java:to_string((fun(Target_N66137) -> (erlang:get({Target_N66137, '$class'})):toString(Target_N66137) end)((fun(Target_N66144) -> (erlang:get({Target_N66144, '$class'})):append(Target_N66144, erlang:get({'CommonLabels':getInstance(), 'COLON_SEP'})) end)((fun(Target_N66151) -> (erlang:get({Target_N66151, '$class'})):appendint(Target_N66151, Index) end)((fun(Target_N66158) -> (erlang:get({Target_N66158, '$class'})):append(Target_N66158, " Path ") end)('StringMaker':new())))))]),
             (erlang:get({This, '$class'})):printPath(This, (erlang:get({List, '$class'})):get(List, Index))
-        end, lists:seq(0, Size - 1)).
+        end, allbinary_java:seq(0, Size - 1)).
 

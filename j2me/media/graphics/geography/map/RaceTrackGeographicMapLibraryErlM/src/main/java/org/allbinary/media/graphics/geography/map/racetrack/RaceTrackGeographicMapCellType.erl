@@ -25,7 +25,7 @@
 
 init_fields(This) ->
     allbinary_java:init_field(This, name, undefined),
-    allbinary_java:init_field(This, travelCost, 0),
+    allbinary_java:init_field(This, 'travelCost_pRaceTrackGeographicMapCellType', 0),
     ok.
 
 
@@ -40,8 +40,8 @@ new(Name, Type, TravelCost, Reset) when (is_list(Name) orelse Name =:= undefined
         'GeographicMapCellType':'$init'(This, Type, Reset),
         init_fields(This),
         erlang:put({This, name}, Name),
-        erlang:put({This, travelCost}, TravelCost).
+        erlang:put({This, 'travelCost_pRaceTrackGeographicMapCellType'}, TravelCost).
 
 getTravelCost(This) ->
-        erlang:get({This, travelCost}).
+        erlang:get({This, 'travelCost_pRaceTrackGeographicMapCellType'}).
 

@@ -24,8 +24,8 @@
     apply('CustomTextAnimation', Function, Arguments).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, dx, 0),
-    allbinary_java:init_field(This, dy, 0),
+    allbinary_java:init_field(This, 'dx_pAdjustCustomTextAnimation', 0),
+    allbinary_java:init_field(This, 'dy_pAdjustCustomTextAnimation', 0),
     ok.
 
 
@@ -39,27 +39,27 @@ new(Text, FontSize, Dx, Dy, AnimationBehavior) when (is_list(Text) orelse Text =
 '$init'(This, Text, FontSize, Dx, Dy, AnimationBehavior) when (is_list(Text) orelse Text =:= undefined), is_integer(FontSize), is_integer(Dx), is_integer(Dy) ->
         'CustomTextAnimation':'$init'(This, Text, FontSize, AnimationBehavior),
         init_fields(This),
-        erlang:put({This, dx}, Dx),
-        erlang:put({This, dy}, Dy).
+        erlang:put({This, 'dx_pAdjustCustomTextAnimation'}, Dx),
+        erlang:put({This, 'dy_pAdjustCustomTextAnimation'}, Dy).
 
 getDx(This) ->
-        erlang:get({This, dx}).
+        erlang:get({This, 'dx_pAdjustCustomTextAnimation'}).
 
 setDx(This, Dx) when is_integer(Dx) ->
-        erlang:put({This, dx}, Dx);
+        erlang:put({This, 'dx_pAdjustCustomTextAnimation'}, Dx);
 setDx(This, Argument1) ->
     'CustomTextAnimation':setDx(This, Argument1).
 
 getDy(This) ->
-        erlang:get({This, dy}).
+        erlang:get({This, 'dy_pAdjustCustomTextAnimation'}).
 
 setDy(This, Dy) when is_integer(Dy) ->
-        erlang:put({This, dy}, Dy);
+        erlang:put({This, 'dy_pAdjustCustomTextAnimation'}, Dy);
 setDy(This, Argument1) ->
     'CustomTextAnimation':setDy(This, Argument1).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'CustomTextAnimation':paintXY(This, Graphics, (X + erlang:get({This, dx})), (Y + erlang:get({This, dy})));
+        'CustomTextAnimation':paintXY(This, Graphics, (X + erlang:get({This, 'dx_pAdjustCustomTextAnimation'})), (Y + erlang:get({This, 'dy_pAdjustCustomTextAnimation'})));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'CustomTextAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

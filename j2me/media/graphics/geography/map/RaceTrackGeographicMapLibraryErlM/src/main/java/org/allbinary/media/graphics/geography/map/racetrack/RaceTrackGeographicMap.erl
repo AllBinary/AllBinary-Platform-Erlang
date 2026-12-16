@@ -27,7 +27,7 @@
     apply('BaseRaceTrackGeographicMap', Function, Arguments).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, customMapGenerator, undefined),
+    allbinary_java:init_field(This, 'customMapGenerator_pRaceTrackGeographicMap', undefined),
     ok.
 
 
@@ -41,15 +41,15 @@ new(RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellP
 '$init'(This, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory, CustomMapGeneratorBaseFactory) ->
         'BaseRaceTrackGeographicMap':'$init'(This, RaceTrackInfo, RaceTrackData, (erlang:get({TiledLayerFactoryInterface, '$class'})):getInstance(TiledLayerFactoryInterface, RaceTrackInfo, RaceTrackData), (fun(Target_N65898) -> (erlang:get({Target_N65898, '$class'})):getInstance(Target_N65898, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellTypeFactory) end)('BasicGeographicMapFactory':new()), GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory),
         init_fields(This),
-        erlang:put({This, customMapGenerator}, (erlang:get({CustomMapGeneratorBaseFactory, '$class'})):create(CustomMapGeneratorBaseFactory, This)).
+        erlang:put({This, 'customMapGenerator_pRaceTrackGeographicMap'}, (erlang:get({CustomMapGeneratorBaseFactory, '$class'})):create(CustomMapGeneratorBaseFactory, This)).
 
 getCustomMapGenerator(This) ->
-        erlang:get({This, customMapGenerator}).
+        erlang:get({This, 'customMapGenerator_pRaceTrackGeographicMap'}).
 
 % throws Exception
 isValid(This, GeographicMapCellPosition) ->
         try
-        CustomMapArray = (fun(Target_N66296) -> (erlang:get({Target_N66296, '$class'})):getCustomMapArray(Target_N66296) end)(erlang:get({This, customMapGenerator})),
+        CustomMapArray = (fun(Target_N66296) -> (erlang:get({Target_N66296, '$class'})):getCustomMapArray(Target_N66296) end)(erlang:get({This, 'customMapGenerator_pRaceTrackGeographicMap'})),
         case ((erlang:get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) >= array:size(array:get(0, CustomMapArray))) of
             true ->
             erlang:put({local, ?MODULE, 'N66270', stringBuffer}, 'StringMaker':new()),

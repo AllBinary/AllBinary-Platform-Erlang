@@ -28,10 +28,10 @@
     apply('Animation', Function, Arguments).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, width, 0),
-    allbinary_java:init_field(This, height, 0),
-    allbinary_java:init_field(This, offsetX, 0),
-    allbinary_java:init_field(This, offsetY, 0),
+    allbinary_java:init_field(This, 'width_pRectangleAdjustedAnimation', 0),
+    allbinary_java:init_field(This, 'height_pRectangleAdjustedAnimation', 0),
+    allbinary_java:init_field(This, 'offsetX_pRectangleAdjustedAnimation', 0),
+    allbinary_java:init_field(This, 'offsetY_pRectangleAdjustedAnimation', 0),
     ok.
 
 
@@ -45,10 +45,10 @@ new(Width, Height, OffsetX, OffsetY, BasicColor) when is_integer(Width), is_inte
 '$init'(This, Width, Height, OffsetX, OffsetY, BasicColor) when is_integer(Width), is_integer(Height), is_integer(OffsetX), is_integer(OffsetY) ->
     'Animation':'$init'(This),
     init_fields(This),
-        erlang:put({This, width}, Width),
-        erlang:put({This, height}, Height),
-        erlang:put({This, offsetX}, OffsetX),
-        erlang:put({This, offsetY}, OffsetY),
+        erlang:put({This, 'width_pRectangleAdjustedAnimation'}, Width),
+        erlang:put({This, 'height_pRectangleAdjustedAnimation'}, Height),
+        erlang:put({This, 'offsetX_pRectangleAdjustedAnimation'}, OffsetX),
+        erlang:put({This, 'offsetY_pRectangleAdjustedAnimation'}, OffsetY),
         (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor).
 
 nextFrame(This) ->
@@ -56,27 +56,27 @@ nextFrame(This) ->
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (fun(Target_N66094) -> (erlang:get({Target_N66094, '$class'})):setBasicColorP3(Target_N66094, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This), (erlang:get({This, '$class'})):getColor(This)) end)(erlang:get({This, basicSetColorUtil})),
-        (erlang:get({Graphics, '$class'})):drawRect(Graphics, (X + erlang:get({This, offsetX})), (Y + erlang:get({This, offsetY})), erlang:get({This, width}), erlang:get({This, height}));
+        (erlang:get({Graphics, '$class'})):drawRect(Graphics, (X + erlang:get({This, 'offsetX_pRectangleAdjustedAnimation'})), (Y + erlang:get({This, 'offsetY_pRectangleAdjustedAnimation'})), erlang:get({This, 'width_pRectangleAdjustedAnimation'}), erlang:get({This, 'height_pRectangleAdjustedAnimation'}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'Animation':paintXY(This, Argument1, Argument2, Argument3).
 
 setWidth(This, Width) when is_integer(Width) ->
-        erlang:put({This, width}, Width);
+        erlang:put({This, 'width_pRectangleAdjustedAnimation'}, Width);
 setWidth(This, Argument1) ->
     'Animation':setWidth(This, Argument1).
 
 setHeight(This, Height) when is_integer(Height) ->
-        erlang:put({This, height}, Height);
+        erlang:put({This, 'height_pRectangleAdjustedAnimation'}, Height);
 setHeight(This, Argument1) ->
     'Animation':setHeight(This, Argument1).
 
 setOffsetX(This, OffsetX) when is_integer(OffsetX) ->
-        erlang:put({This, offsetX}, OffsetX);
+        erlang:put({This, 'offsetX_pRectangleAdjustedAnimation'}, OffsetX);
 setOffsetX(This, Argument1) ->
     'Animation':setOffsetX(This, Argument1).
 
 setOffsetY(This, OffsetY) when is_integer(OffsetY) ->
-        erlang:put({This, offsetY}, OffsetY);
+        erlang:put({This, 'offsetY_pRectangleAdjustedAnimation'}, OffsetY);
 setOffsetY(This, Argument1) ->
     'Animation':setOffsetY(This, Argument1).
 

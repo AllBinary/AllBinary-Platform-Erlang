@@ -47,7 +47,7 @@ new() ->
 init(This, GeographicMapInterface, PathFindingInfo, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
         ok % Java nested type RaceTrackGeographicMapCellPositionFactoryInitVisitor: move it to its own module
 ,
-        (fun(Target_N67991) -> (erlang:get({Target_N67991, '$class'})):visit(Target_N67991, 'RaceTrackGeographicMapCellPositionFactoryInitVisitor':new(This, erlang:get({local, ?MODULE, 'N66037', geographicMapInterface}), erlang:get({local, ?MODULE, 'N66037', pathFindingInfo}), erlang:get({local, ?MODULE, 'N66037', mapArray}))) end)((fun(Target_N67998) -> (erlang:get({Target_N67998, '$class'})):getGeographicMapCellPositionFactory(Target_N67998) end)(erlang:get({local, ?MODULE, 'N66037', geographicMapInterface}))).
+        (fun(Target_N67991) -> (erlang:get({Target_N67991, '$class'})):visit(Target_N67991, 'RaceTrackGeographicMapCellPositionFactoryInitVisitor':new(This, GeographicMapInterface, PathFindingInfo, MapArray)) end)((erlang:get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface)).
 
 % throws Exception
 addStartPathFindingNode(This, PathFindingInfo, StartGeographicMapCellPosition) ->
@@ -60,4 +60,5 @@ addEndPathFindingNode(This, PathFindingInfo, EndGeographicMapCellPosition) ->
 % throws Exception
 getInstancePathFindingInfo(This, GeographicMapInterface, GraphArray) when (is_tuple(GraphArray) orelse GraphArray =:= undefined) ->
         erlang:error({'RuntimeException'}).
+
 

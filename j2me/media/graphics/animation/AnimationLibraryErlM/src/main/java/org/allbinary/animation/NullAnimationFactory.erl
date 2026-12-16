@@ -16,7 +16,7 @@
 % import org.allbinary.media.ScaleProperties
 % import org.allbinary.animation.AnimationInterfaceFactoryInterface
 % import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface
-% import org.allbinary.animation.NullAnimationFactory.NullAnimationFactory_Anon_NULL_ANIMATION_1
+% import org.allbinary.animation.NullAnimationFactory_.NullAnimationFactory_Anon_NULL_ANIMATION_1
 % import org.allbinary.animation.Animation
 
 -module('NullAnimationFactory').
@@ -32,7 +32,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, 'NULL_ANIMATION'}, 'NullAnimationFactory_Anon_NULL_ANIMATION_1':new()),
+    erlang:put({This, 'NULL_ANIMATION_pNullAnimationFactory'}, 'NullAnimationFactory_Anon_NULL_ANIMATION_1':new()),
     erlang:put({This, 'EMPTY_ARRAY'}, array:new(0, {default, undefined})),
     ok.
 
@@ -52,11 +52,11 @@ getFactoryInstance() ->
         erlang:get(allbinary_java:static_key('NullAnimationFactory', 'NULL_ANIMATION_FACTORY')).
 
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        erlang:get({This, 'NULL_ANIMATION'}).
+        erlang:get({This, 'NULL_ANIMATION_pNullAnimationFactory'}).
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->
-        erlang:get({This, 'NULL_ANIMATION'}).
+        erlang:get({This, 'NULL_ANIMATION_pNullAnimationFactory'}).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

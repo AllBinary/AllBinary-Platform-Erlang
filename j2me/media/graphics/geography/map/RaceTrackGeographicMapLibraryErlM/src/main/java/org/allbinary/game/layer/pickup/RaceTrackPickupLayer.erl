@@ -36,7 +36,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, viewPositionEventHandler}, 'ViewPositionEventHandler':getInstance()),
+    erlang:put({This, 'viewPositionEventHandler_pRaceTrackPickupLayer'}, 'ViewPositionEventHandler':getInstance()),
     ok.
 
 
@@ -54,13 +54,13 @@ new() ->
 setTiledLayer(This, TiledLayer) ->
         ViewPosition = (erlang:get({This, '$class'})):getViewPosition(This),
         (erlang:get({ViewPosition, '$class'})):setTiledLayer(ViewPosition, TiledLayer),
-        (fun(Target_N66247) -> (erlang:get({Target_N66247, '$class'})):addListener(Target_N66247, This) end)(erlang:get({This, viewPositionEventHandler})).
+        (fun(Target_N66247) -> (erlang:get({Target_N66247, '$class'})):addListener(Target_N66247, This) end)(erlang:get({This, 'viewPositionEventHandler_pRaceTrackPickupLayer'})).
 
 setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
         'PickupLayer':setDestroyed(This, Destroyed),
         case (erlang:get({This, '$class'})):isDestroyed(This) of
             true ->
-            (fun(Target_N66378) -> (erlang:get({Target_N66378, '$class'})):removeListener(Target_N66378, This) end)(erlang:get({This, viewPositionEventHandler}));
+            (fun(Target_N66378) -> (erlang:get({Target_N66378, '$class'})):removeListener(Target_N66378, This) end)(erlang:get({This, 'viewPositionEventHandler_pRaceTrackPickupLayer'}));
             false -> ok
         end;
 setDestroyed(This, Argument1) ->

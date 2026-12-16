@@ -30,8 +30,8 @@
 
 init_fields(This) ->
     erlang:put({This, totalImpactVelocity}, 0),
-    allbinary_java:init_field(This, halfImpactVelocityX, 0),
-    allbinary_java:init_field(This, halfImpactVelocityY, 0),
+    allbinary_java:init_field(This, 'halfImpactVelocityX_pCollidableVehicleBehavior', 0),
+    allbinary_java:init_field(This, 'halfImpactVelocityY_pCollidableVehicleBehavior', 0),
     ok.
 
 
@@ -74,17 +74,17 @@ collideVehicle(This, OwnerLayer, VehiclePropertiesCompositeInterface) ->
         ImpactVelocityY = ((fun(Target_N66876) -> (erlang:get({Target_N66876, '$class'})):getUnscaled(Target_N66876) end)((fun(Target_N66883) -> (erlang:get({Target_N66883, '$class'})):getVelocityYBasicDecimalP(Target_N66883) end)((erlang:get({OwnerVehicleProperties, '$class'})):getVelocityProperties(OwnerVehicleProperties))) - (fun(Target_N66908) -> (erlang:get({Target_N66908, '$class'})):getUnscaled(Target_N66908) end)((fun(Target_N66915) -> (erlang:get({Target_N66915, '$class'})):getVelocityYBasicDecimalP(Target_N66915) end)((erlang:get({VehicleProperties, '$class'})):getVelocityProperties(VehicleProperties)))),
         case (ImpactVelocityX =/= 0) of
             true ->
-            erlang:put({This, halfImpactVelocityX}, ((ImpactVelocityX bsr 1))),
-            (fun(Target_N67029) -> (erlang:get({Target_N67029, '$class'})):addlong(Target_N67029, erlang:get({This, halfImpactVelocityX})) end)((fun(Target_N67036) -> (erlang:get({Target_N67036, '$class'})):getVelocityXBasicDecimalP(Target_N67036) end)((erlang:get({OwnerVehicleProperties, '$class'})):getVelocityProperties(OwnerVehicleProperties))),
-            (fun(Target_N67079) -> (erlang:get({Target_N67079, '$class'})):addlong(Target_N67079, erlang:get({This, halfImpactVelocityX})) end)((fun(Target_N67086) -> (erlang:get({Target_N67086, '$class'})):getVelocityXBasicDecimalP(Target_N67086) end)((erlang:get({VehicleProperties, '$class'})):getVelocityProperties(VehicleProperties)));
+            erlang:put({This, 'halfImpactVelocityX_pCollidableVehicleBehavior'}, ((ImpactVelocityX bsr 1))),
+            (fun(Target_N67029) -> (erlang:get({Target_N67029, '$class'})):addlong(Target_N67029, erlang:get({This, 'halfImpactVelocityX_pCollidableVehicleBehavior'})) end)((fun(Target_N67036) -> (erlang:get({Target_N67036, '$class'})):getVelocityXBasicDecimalP(Target_N67036) end)((erlang:get({OwnerVehicleProperties, '$class'})):getVelocityProperties(OwnerVehicleProperties))),
+            (fun(Target_N67079) -> (erlang:get({Target_N67079, '$class'})):addlong(Target_N67079, erlang:get({This, 'halfImpactVelocityX_pCollidableVehicleBehavior'})) end)((fun(Target_N67086) -> (erlang:get({Target_N67086, '$class'})):getVelocityXBasicDecimalP(Target_N67086) end)((erlang:get({VehicleProperties, '$class'})):getVelocityProperties(VehicleProperties)));
             false ->
             ok
         end,
         case (ImpactVelocityY =/= 0) of
             true ->
-            erlang:put({This, halfImpactVelocityY}, ((ImpactVelocityY bsr 1))),
-            (fun(Target_N67209) -> (erlang:get({Target_N67209, '$class'})):addlong(Target_N67209, erlang:get({This, halfImpactVelocityY})) end)((fun(Target_N67216) -> (erlang:get({Target_N67216, '$class'})):getVelocityYBasicDecimalP(Target_N67216) end)((erlang:get({OwnerVehicleProperties, '$class'})):getVelocityProperties(OwnerVehicleProperties))),
-            (fun(Target_N67259) -> (erlang:get({Target_N67259, '$class'})):addlong(Target_N67259, erlang:get({This, halfImpactVelocityY})) end)((fun(Target_N67266) -> (erlang:get({Target_N67266, '$class'})):getVelocityXBasicDecimalP(Target_N67266) end)((erlang:get({VehicleProperties, '$class'})):getVelocityProperties(VehicleProperties)));
+            erlang:put({This, 'halfImpactVelocityY_pCollidableVehicleBehavior'}, ((ImpactVelocityY bsr 1))),
+            (fun(Target_N67209) -> (erlang:get({Target_N67209, '$class'})):addlong(Target_N67209, erlang:get({This, 'halfImpactVelocityY_pCollidableVehicleBehavior'})) end)((fun(Target_N67216) -> (erlang:get({Target_N67216, '$class'})):getVelocityYBasicDecimalP(Target_N67216) end)((erlang:get({OwnerVehicleProperties, '$class'})):getVelocityProperties(OwnerVehicleProperties))),
+            (fun(Target_N67259) -> (erlang:get({Target_N67259, '$class'})):addlong(Target_N67259, erlang:get({This, 'halfImpactVelocityY_pCollidableVehicleBehavior'})) end)((fun(Target_N67266) -> (erlang:get({Target_N67266, '$class'})):getVelocityXBasicDecimalP(Target_N67266) end)((erlang:get({VehicleProperties, '$class'})):getVelocityProperties(VehicleProperties)));
             false ->
             ok
         end,

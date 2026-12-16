@@ -20,11 +20,11 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    erlang:put({This, previousGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-    erlang:put({This, previousOnPathGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-    erlang:put({This, nextUnvisitedOnPathGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-    erlang:put({This, nextOnPathGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-    erlang:put({This, nextChosenOnPathGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, 'previousGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, 'previousOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, 'nextUnvisitedOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, 'nextOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, 'nextChosenOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
     ok.
 
 new() ->
@@ -39,32 +39,32 @@ new() ->
 
 
 getPreviousGeographicMapCellPosition(This) ->
-        erlang:get({This, previousGeographicMapCellPosition}).
+        erlang:get({This, 'previousGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}).
 
 setPreviousGeographicMapCellPosition(This, PreviousGeographicMapCellPosition) ->
-        erlang:put({This, previousGeographicMapCellPosition}, PreviousGeographicMapCellPosition).
+        erlang:put({This, 'previousGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}, PreviousGeographicMapCellPosition).
 
 getPreviousOnPathGeographicMapCellPosition(This) ->
-        erlang:get({This, previousOnPathGeographicMapCellPosition}).
+        erlang:get({This, 'previousOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}).
 
 setPreviousOnPathGeographicMapCellPosition(This, PreviousOnPathGeographicMapCellPosition) ->
-        erlang:put({This, previousOnPathGeographicMapCellPosition}, PreviousOnPathGeographicMapCellPosition).
+        erlang:put({This, 'previousOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}, PreviousOnPathGeographicMapCellPosition).
 
 getNextUnvisitedOnPathGeographicMapCellPosition(This) ->
-        erlang:get({This, nextUnvisitedOnPathGeographicMapCellPosition}).
+        erlang:get({This, 'nextUnvisitedOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}).
 
 setNextUnvisitedOnPathGeographicMapCellPosition(This, NextUnvisitedOnPathGeographicMapCellPosition) ->
-        erlang:put({This, nextUnvisitedOnPathGeographicMapCellPosition}, NextUnvisitedOnPathGeographicMapCellPosition).
+        erlang:put({This, 'nextUnvisitedOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}, NextUnvisitedOnPathGeographicMapCellPosition).
 
 getNextOnPathGeographicMapCellPosition(This) ->
-        erlang:get({This, nextOnPathGeographicMapCellPosition}).
+        erlang:get({This, 'nextOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}).
 
 setNextOnPathGeographicMapCellPosition(This, NextOnPathGeographicMapCellPosition) ->
-        erlang:put({This, nextOnPathGeographicMapCellPosition}, NextOnPathGeographicMapCellPosition).
+        erlang:put({This, 'nextOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}, NextOnPathGeographicMapCellPosition).
 
 getNextChosenOnPathGeographicMapCellPosition(This) ->
-        erlang:get({This, nextChosenOnPathGeographicMapCellPosition}).
+        erlang:get({This, 'nextChosenOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}).
 
 setNextChosenOnPathGeographicMapCellPosition(This, NextChosenOnPathGeographicMapCellPosition) ->
-        erlang:put({This, nextChosenOnPathGeographicMapCellPosition}, NextChosenOnPathGeographicMapCellPosition).
+        erlang:put({This, 'nextChosenOnPathGeographicMapCellPosition_pGeographicMapCellPathHistoryInfo'}, NextChosenOnPathGeographicMapCellPosition).
 

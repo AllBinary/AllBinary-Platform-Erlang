@@ -29,10 +29,10 @@
 
 init_fields(This) ->
     erlang:put({This, logUtil}, 'LogUtil':getInstance()),
-    allbinary_java:init_field(This, animationBehaviorFactory, undefined),
+    allbinary_java:init_field(This, 'animationBehaviorFactory_pCustomTextAnimationFactory', undefined),
     erlang:put({This, basicColor}, erlang:get({'BasicColorFactory':getInstance(), 'BLACK'})),
-    allbinary_java:init_field(This, text, undefined),
-    allbinary_java:init_field(This, initScaleHeight, 0),
+    allbinary_java:init_field(This, 'text_pCustomTextAnimationFactory', undefined),
+    allbinary_java:init_field(This, 'initScaleHeight_pCustomTextAnimationFactory', 0),
     erlang:put({This, dx}, 0),
     erlang:put({This, dy}, 0),
     allbinary_java:init_field(This, font, undefined),
@@ -56,20 +56,20 @@ new(Text, FontSize, AnimationBehaviorFactory) when (is_list(Text) orelse Text =:
 '$init'(This, Text, FontSize, AnimationBehaviorFactory) when (is_list(Text) orelse Text =:= undefined), is_integer(FontSize) ->
     init_fields(This),
         erlang:put({This, scaleProperties}, 'ScaleProperties':new()),
-        erlang:put({This, text}, Text),
+        erlang:put({This, 'text_pCustomTextAnimationFactory'}, Text),
         erlang:put({erlang:get({This, scaleProperties}), scaleHeight}, (FontSize - ((FontSize div 4)))),
-        erlang:put({This, initScaleHeight}, erlang:get({erlang:get({This, scaleProperties}), scaleHeight})),
-        erlang:put({This, animationBehaviorFactory}, AnimationBehaviorFactory),
-        erlang:put({This, font}, 'MidpFont':getFont(erlang:get(allbinary_java:static_key('MidpFont', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('MidpFont', 'STYLE_PLAIN')), erlang:get({This, initScaleHeight}))).
+        erlang:put({This, 'initScaleHeight_pCustomTextAnimationFactory'}, erlang:get({erlang:get({This, scaleProperties}), scaleHeight})),
+        erlang:put({This, 'animationBehaviorFactory_pCustomTextAnimationFactory'}, AnimationBehaviorFactory),
+        erlang:put({This, font}, 'MidpFont':getFont(erlang:get(allbinary_java:static_key('MidpFont', 'FACE_SYSTEM')), erlang:get(allbinary_java:static_key('MidpFont', 'STYLE_PLAIN')), erlang:get({This, 'initScaleHeight_pCustomTextAnimationFactory'}))).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         erlang:put({local, ?MODULE, 'N66805', customTextAnimation}, undefined),
         case ((erlang:get({This, dx}) =/= 0) orelse (erlang:get({This, dy}) =/= 0)) of
             true ->
-            erlang:put({local, ?MODULE, 'N66805', customTextAnimation}, 'AdjustCustomTextAnimation':new(erlang:get({This, text}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight}), erlang:get({This, dx}), erlang:get({This, dy}), (fun(Target_N67061) -> (erlang:get({Target_N67061, '$class'})):getOrCreateInstance(Target_N67061) end)(erlang:get({This, animationBehaviorFactory}))));
+            erlang:put({local, ?MODULE, 'N66805', customTextAnimation}, 'AdjustCustomTextAnimation':new(erlang:get({This, 'text_pCustomTextAnimationFactory'}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight}), erlang:get({This, dx}), erlang:get({This, dy}), (fun(Target_N67061) -> (erlang:get({Target_N67061, '$class'})):getOrCreateInstance(Target_N67061) end)(erlang:get({This, 'animationBehaviorFactory_pCustomTextAnimationFactory'}))));
             false ->
-            erlang:put({local, ?MODULE, 'N66805', customTextAnimation}, 'CustomTextAnimation':new(erlang:get({This, text}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight}), (fun(Target_N66951) -> (erlang:get({Target_N66951, '$class'})):getOrCreateInstance(Target_N66951) end)(erlang:get({This, animationBehaviorFactory}))))
+            erlang:put({local, ?MODULE, 'N66805', customTextAnimation}, 'CustomTextAnimation':new(erlang:get({This, 'text_pCustomTextAnimationFactory'}), erlang:get({erlang:get({This, scaleProperties}), scaleHeight}), (fun(Target_N66951) -> (erlang:get({Target_N66951, '$class'})):getOrCreateInstance(Target_N66951) end)(erlang:get({This, 'animationBehaviorFactory_pCustomTextAnimationFactory'}))))
         end,
         (fun(Target_N67090) -> (erlang:get({Target_N67090, '$class'})):setBasicColorP(Target_N67090, erlang:get({This, basicColor})) end)(erlang:get({local, ?MODULE, 'N66805', customTextAnimation})),
         erlang:get({local, ?MODULE, 'N66805', customTextAnimation}).
@@ -78,7 +78,7 @@ setInitialScale(This, ScaleProperties) ->
         ok.
 
 getWidth(This) ->
-        (fun(Target_N67270) -> (erlang:get({Target_N67270, '$class'})):stringWidth(Target_N67270, erlang:get({This, text})) end)(erlang:get({This, font})).
+        (fun(Target_N67270) -> (erlang:get({Target_N67270, '$class'})):stringWidth(Target_N67270, erlang:get({This, 'text_pCustomTextAnimationFactory'})) end)(erlang:get({This, font})).
 
 getHeight(This) ->
         (fun(Target_N67337) -> (erlang:get({Target_N67337, '$class'})):getHeight(Target_N67337) end)(erlang:get({This, font})).

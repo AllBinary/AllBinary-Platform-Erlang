@@ -28,8 +28,8 @@
     apply('Animation', Function, Arguments).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, width, 0),
-    allbinary_java:init_field(This, height, 0),
+    allbinary_java:init_field(This, 'width_pCircleFilledAnimation', 0),
+    allbinary_java:init_field(This, 'height_pCircleFilledAnimation', 0),
     ok.
 
 
@@ -43,8 +43,8 @@ new(Width, Height, BasicColor) when is_integer(Width), is_integer(Height) ->
 '$init'(This, Width, Height, BasicColor) when is_integer(Width), is_integer(Height) ->
         'Animation':'$init'(This),
         init_fields(This),
-        erlang:put({This, width}, Width),
-        erlang:put({This, height}, Height),
+        erlang:put({This, 'width_pCircleFilledAnimation'}, Width),
+        erlang:put({This, 'height_pCircleFilledAnimation'}, Height),
         (erlang:get({This, '$class'})):setBasicColorP(This, BasicColor).
 
 nextFrame(This) ->
@@ -52,7 +52,7 @@ nextFrame(This) ->
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (fun(Target_N65985) -> (erlang:get({Target_N65985, '$class'})):setBasicColorP3(Target_N65985, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This), (erlang:get({This, '$class'})):getColor(This)) end)(erlang:get({This, basicSetColorUtil})),
-        (erlang:get({Graphics, '$class'})):fillRect(Graphics, X, Y, erlang:get({This, width}), erlang:get({This, height}));
+        (erlang:get({Graphics, '$class'})):fillRect(Graphics, X, Y, erlang:get({This, 'width_pCircleFilledAnimation'}), erlang:get({This, 'height_pCircleFilledAnimation'}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'Animation':paintXY(This, Argument1, Argument2, Argument3).
 

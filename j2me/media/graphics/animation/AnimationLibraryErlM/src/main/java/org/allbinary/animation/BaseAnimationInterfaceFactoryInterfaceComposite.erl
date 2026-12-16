@@ -21,7 +21,7 @@
 -allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, basicAnimationInterfaceFactoryInterfaceArray, undefined),
+    allbinary_java:init_field(This, 'basicAnimationInterfaceFactoryInterfaceArray_pBaseAnimationInterfaceFactoryInterfaceComposite', undefined),
     ok.
 
 
@@ -34,17 +34,17 @@ new(BasicAnimationInterfaceFactoryInterfaceArray) when (is_tuple(BasicAnimationI
 
 '$init'(This, BasicAnimationInterfaceFactoryInterfaceArray) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
     init_fields(This),
-        erlang:put({This, basicAnimationInterfaceFactoryInterfaceArray}, BasicAnimationInterfaceFactoryInterfaceArray).
+        erlang:put({This, 'basicAnimationInterfaceFactoryInterfaceArray_pBaseAnimationInterfaceFactoryInterfaceComposite'}, BasicAnimationInterfaceFactoryInterfaceArray).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
         (fun(Target_N65735) -> (erlang:get({Target_N65735, '$class'})):getInstance(Target_N65735, 0) end)('NullAnimationFactory':getFactoryInstance()).
 
 getBasicAnimationInterfaceFactoryInterfaceArray(This) ->
-        erlang:get({This, basicAnimationInterfaceFactoryInterfaceArray}).
+        erlang:get({This, 'basicAnimationInterfaceFactoryInterfaceArray_pBaseAnimationInterfaceFactoryInterfaceComposite'}).
 
 setBasicAnimationInterfaceFactoryInterfaceArray(This, BasicAnimationInterfaceFactoryInterfaceArray) when (is_tuple(BasicAnimationInterfaceFactoryInterfaceArray) orelse BasicAnimationInterfaceFactoryInterfaceArray =:= undefined) ->
-        erlang:put({This, basicAnimationInterfaceFactoryInterfaceArray}, BasicAnimationInterfaceFactoryInterfaceArray).
+        erlang:put({This, 'basicAnimationInterfaceFactoryInterfaceArray_pBaseAnimationInterfaceFactoryInterfaceComposite'}, BasicAnimationInterfaceFactoryInterfaceArray).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

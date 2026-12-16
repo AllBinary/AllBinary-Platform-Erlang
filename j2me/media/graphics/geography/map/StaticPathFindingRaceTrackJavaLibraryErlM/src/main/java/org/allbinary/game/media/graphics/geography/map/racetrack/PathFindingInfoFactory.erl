@@ -54,11 +54,12 @@ new() ->
 
 % throws Exception
 getInstancePathFindingInfo(This, GeographicMapInterface, GraphArray) when (is_tuple(GraphArray) orelse GraphArray =:= undefined) ->
+        erlang:put({local, ?MODULE, 'N66043', graphArray}, GraphArray),
         CommonStrings = 'CommonStrings':getInstance(),
         'PreLogUtil':put(erlang:get({CommonStrings, 'START'}), This, erlang:get({CommonStrings, 'GET_INSTANCE'})),
         PathFindingInfo = 'PathFindingInfo':new('PathFindingNodeCostInfoFactoryBase':new(), 'BasicArrayListS':new(1), 'BasicArrayListS':new(1)),
         (fun(Target_N66261) -> (erlang:get({Target_N66261, '$class'})):init(Target_N66261) end)('RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance()),
-        (erlang:get({This, '$class'})):init(This, GeographicMapInterface, PathFindingInfo, GraphArray),
+        begin erlang:erase({'$out_array', 'init', 3, 3}), erlang:put({'$out_array_taking', 'init', 3, 3}, true), OutArrayCall_N66289 = (erlang:get({This, '$class'})):init(This, GeographicMapInterface, PathFindingInfo, erlang:get({local, ?MODULE, 'N66043', graphArray})), erlang:erase({'$out_array_taking', 'init', 3, 3}), case erlang:erase({'$out_array', 'init', 3, 3}) of undefined -> ok; OutArray_N66317 -> erlang:put({local, ?MODULE, 'N66043', graphArray}, OutArray_N66317), erlang:put({'$out_array', 'getInstancePathFindingInfo', 2, 2}, OutArray_N66317) end, OutArrayCall_N66289 end,
         PathFindingInfo;
 getInstancePathFindingInfo(This, Argument1, Argument2) ->
     'BasePathFindingInfoFactory':getInstancePathFindingInfo(This, Argument1, Argument2).

@@ -45,5 +45,5 @@ initAllBinaryEventCircularPool(This, AllBinaryEventObjectFactoryInterface) ->
         Size = (fun(Target_N65840) -> (erlang:get({Target_N65840, '$class'})):getSize(Target_N65840) end)(erlang:get({This, circularIndexUtil})),
         lists:foreach(fun(Index) ->
             erlang:put({This, 'OBJECT_ARRAY'}, array:set(Index, (erlang:get({AllBinaryEventObjectFactoryInterface, '$class'})):getInstance(AllBinaryEventObjectFactoryInterface), erlang:get({This, 'OBJECT_ARRAY'})))
-        end, lists:seq(0, Size - 1)).
+        end, allbinary_java:seq(0, Size - 1)).
 

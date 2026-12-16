@@ -26,10 +26,10 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, pathFinder}, erlang:get(allbinary_java:static_key('GeographicPathFinderBase', 'NULL_GEOGRAPHIC_PATH_FINDER_BASE'))),
-    allbinary_java:init_field(This, startPathFindingNodeList, undefined),
-    allbinary_java:init_field(This, endPathFindingNodeList, undefined),
-    allbinary_java:init_field(This, pathFindingNodeCostInfoFactoryInterface, undefined),
+    erlang:put({This, 'pathFinder_pPathFindingInfo'}, erlang:get(allbinary_java:static_key('GeographicPathFinderBase', 'NULL_GEOGRAPHIC_PATH_FINDER_BASE'))),
+    allbinary_java:init_field(This, 'startPathFindingNodeList_pPathFindingInfo', undefined),
+    allbinary_java:init_field(This, 'endPathFindingNodeList_pPathFindingInfo', undefined),
+    allbinary_java:init_field(This, 'pathFindingNodeCostInfoFactoryInterface_pPathFindingInfo', undefined),
     ok.
 
 
@@ -42,28 +42,28 @@ new(PathFindingNodeCostInfoFactoryInterface, StartPathFindingNodeList, EndPathFi
 
 '$init'(This, PathFindingNodeCostInfoFactoryInterface, StartPathFindingNodeList, EndPathFindingNodeList) ->
     init_fields(This),
-        erlang:put({This, pathFindingNodeCostInfoFactoryInterface}, PathFindingNodeCostInfoFactoryInterface),
-        erlang:put({This, startPathFindingNodeList}, StartPathFindingNodeList),
-        erlang:put({This, endPathFindingNodeList}, EndPathFindingNodeList).
+        erlang:put({This, 'pathFindingNodeCostInfoFactoryInterface_pPathFindingInfo'}, PathFindingNodeCostInfoFactoryInterface),
+        erlang:put({This, 'startPathFindingNodeList_pPathFindingInfo'}, StartPathFindingNodeList),
+        erlang:put({This, 'endPathFindingNodeList_pPathFindingInfo'}, EndPathFindingNodeList).
 
 getStartPathFindingNodeList(This) ->
-        erlang:get({This, startPathFindingNodeList}).
+        erlang:get({This, 'startPathFindingNodeList_pPathFindingInfo'}).
 
 getEndPathFindingNodeList(This) ->
-        erlang:get({This, endPathFindingNodeList}).
+        erlang:get({This, 'endPathFindingNodeList_pPathFindingInfo'}).
 
 getPathFinder(This) ->
-        erlang:get({This, pathFinder}).
+        erlang:get({This, 'pathFinder_pPathFindingInfo'}).
 
 addStartPathFindingNode(This, StartPathFindingNode) ->
-        (fun(Target_N66279) -> (erlang:get({Target_N66279, '$class'})):add(Target_N66279, StartPathFindingNode) end)(erlang:get({This, startPathFindingNodeList})).
+        (fun(Target_N66279) -> (erlang:get({Target_N66279, '$class'})):add(Target_N66279, StartPathFindingNode) end)(erlang:get({This, 'startPathFindingNodeList_pPathFindingInfo'})).
 
 addEndPathFindingNode(This, EndPathFindingNode) ->
-        (fun(Target_N66358) -> (erlang:get({Target_N66358, '$class'})):add(Target_N66358, EndPathFindingNode) end)(erlang:get({This, endPathFindingNodeList})).
+        (fun(Target_N66358) -> (erlang:get({Target_N66358, '$class'})):add(Target_N66358, EndPathFindingNode) end)(erlang:get({This, 'endPathFindingNodeList_pPathFindingInfo'})).
 
 setPathFinder(This, PathFinder) ->
-        erlang:put({This, pathFinder}, PathFinder).
+        erlang:put({This, 'pathFinder_pPathFindingInfo'}, PathFinder).
 
 getPathFindingNodeCostInfoFactoryInterface(This) ->
-        erlang:get({This, pathFindingNodeCostInfoFactoryInterface}).
+        erlang:get({This, 'pathFindingNodeCostInfoFactoryInterface_pPathFindingInfo'}).
 

@@ -19,8 +19,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, 'ROAD_FRICTION_NOMINATOR', 0),
-    allbinary_java:init_field(This, 'GROUND_FRICTION_NOMINATOR', 0),
+    allbinary_java:init_field(This, 'ROAD_FRICTION_NOMINATOR_pRaceTrackFrictionProperties', 0),
+    allbinary_java:init_field(This, 'GROUND_FRICTION_NOMINATOR_pRaceTrackFrictionProperties', 0),
     ok.
 
 
@@ -33,12 +33,12 @@ new(RoadFriction, GroundFriction) when is_integer(RoadFriction), is_integer(Grou
 
 '$init'(This, RoadFriction, GroundFriction) when is_integer(RoadFriction), is_integer(GroundFriction) ->
     init_fields(This),
-        erlang:put({This, 'ROAD_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - RoadFriction)),
-        erlang:put({This, 'GROUND_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - GroundFriction)).
+        erlang:put({This, 'ROAD_FRICTION_NOMINATOR_pRaceTrackFrictionProperties'}, ('FrictionData':getFrictionDenominator() - RoadFriction)),
+        erlang:put({This, 'GROUND_FRICTION_NOMINATOR_pRaceTrackFrictionProperties'}, ('FrictionData':getFrictionDenominator() - GroundFriction)).
 
 getRoadFrictionNominator(This) ->
-        erlang:get({This, 'ROAD_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'ROAD_FRICTION_NOMINATOR_pRaceTrackFrictionProperties'}).
 
 getGroundFrictionNominator(This) ->
-        erlang:get({This, 'GROUND_FRICTION_NOMINATOR'}).
+        erlang:get({This, 'GROUND_FRICTION_NOMINATOR_pRaceTrackFrictionProperties'}).
 

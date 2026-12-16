@@ -35,8 +35,8 @@ static_init() ->
 
 init_fields(This) ->
     erlang:put({This, logUtil}, 'LogUtil':getInstance()),
-    erlang:put({This, imageCopyUtil}, 'ImageCopyUtil':getInstance()),
-    erlang:put({This, features}, 'Features':getInstance()),
+    erlang:put({This, 'imageCopyUtil_pImageModifierUtil'}, 'ImageCopyUtil':getInstance()),
+    erlang:put({This, 'features_pImageModifierUtil'}, 'Features':getInstance()),
     ok.
 
 new() ->
@@ -91,14 +91,14 @@ setColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integ
                         erlang:put({ImageData, data}, array:set((erlang:get({local, ?MODULE, 'N66263', index3}) + 2), B, erlang:get({ImageData, data})));
                         false -> ok
                     end
-                end, lists:seq(0, Height - 1))
-            end, lists:seq(0, Width - 1));
+                end, allbinary_java:seq(0, Height - 1))
+            end, allbinary_java:seq(0, Width - 1));
             false -> ok
         end.
 
 changeColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integer(ImageIndex) ->
         try
-        case (fun(Target_N67858) -> (erlang:get({Target_N67858, '$class'})):isFeature(Target_N67858, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)(erlang:get({This, features})) of
+        case (fun(Target_N67858) -> (erlang:get({Target_N67858, '$class'})):isFeature(Target_N67858, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)(erlang:get({This, 'features_pImageModifierUtil'})) of
             true ->
             case ((erlang:get({Image, '$class'})):getType(Image) >= erlang:get(allbinary_java:static_key('OpenGLESImage', 'TYPE'))) of
                 true ->
@@ -142,14 +142,14 @@ changeColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_in
                 erlang:put({ImageData, data}, array:set(Index, erlang:get({local, ?MODULE, 'N67847', rx}), erlang:get({ImageData, data}))),
                 erlang:put({ImageData, data}, array:set((Index + 1), erlang:get({local, ?MODULE, 'N67847', gx}), erlang:get({ImageData, data}))),
                 erlang:put({ImageData, data}, array:set((Index + 2), erlang:get({local, ?MODULE, 'N67847', bx}), erlang:get({ImageData, data})))
-            end, lists:seq(0, Size - 1, 4));
+            end, allbinary_java:seq(0, Size - 1, 4));
             false -> ok
         end
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 setAlpha(This, UnusedOriginalImage, Image, ImageIndex, AlphaInt) when is_integer(ImageIndex), is_integer(AlphaInt) ->
         try
-        case (fun(Target_N69712) -> (erlang:get({Target_N69712, '$class'})):isFeature(Target_N69712, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)(erlang:get({This, features})) of
+        case (fun(Target_N69712) -> (erlang:get({Target_N69712, '$class'})):isFeature(Target_N69712, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)(erlang:get({This, 'features_pImageModifierUtil'})) of
             true ->
             case ((erlang:get({Image, '$class'})):getType(Image) >= erlang:get(allbinary_java:static_key('OpenGLESImage', 'TYPE'))) of
                 true ->
@@ -185,9 +185,9 @@ getImageArray(This, OriginalImageArray) when (is_tuple(OriginalImageArray) orels
             erlang:put({local, ?MODULE, 'N70641', originalImage}, undefined),
             lists:foreach(fun(Index) ->
                 erlang:put({local, ?MODULE, 'N70641', originalImage}, array:get(Index, OriginalImageArray)),
-                Image = (fun(Target_N70870) -> (erlang:get({Target_N70870, '$class'})):createImage(Target_N70870, erlang:get({local, ?MODULE, 'N70641', originalImage})) end)(erlang:get({This, imageCopyUtil})),
+                Image = (fun(Target_N70870) -> (erlang:get({Target_N70870, '$class'})):createImage(Target_N70870, erlang:get({local, ?MODULE, 'N70641', originalImage})) end)(erlang:get({This, 'imageCopyUtil_pImageModifierUtil'})),
                 erlang:put({local, ?MODULE, 'N70641', newImageArray}, array:set(Index, Image, erlang:get({local, ?MODULE, 'N70641', newImageArray})))
-            end, lists:seq(0, Size - 1)),
+            end, allbinary_java:seq(0, Size - 1)),
             throw({'$return', erlang:get({local, ?MODULE, 'N70641', newImageArray})})
         catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
             CommonStrings = 'CommonStrings':getInstance(),

@@ -24,7 +24,7 @@
     apply('InitUpdatePaintable', Function, Arguments).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, animationInterface, undefined),
+    allbinary_java:init_field(This, 'animationInterface_pAnimationCompositePaintable', undefined),
     ok.
 
 
@@ -38,11 +38,11 @@ new(AnimationInterface) ->
 '$init'(This, AnimationInterface) ->
     'InitUpdatePaintable':'$init'(This),
     init_fields(This),
-        erlang:put({This, animationInterface}, AnimationInterface).
+        erlang:put({This, 'animationInterface_pAnimationCompositePaintable'}, AnimationInterface).
 
 paint(This, Graphics) ->
-        (fun(Target_N65763) -> (erlang:get({Target_N65763, '$class'})):paintXY(Target_N65763, Graphics, 0, 0) end)(erlang:get({This, animationInterface})).
+        (fun(Target_N65763) -> (erlang:get({Target_N65763, '$class'})):paintXY(Target_N65763, Graphics, 0, 0) end)(erlang:get({This, 'animationInterface_pAnimationCompositePaintable'})).
 
 paintThreed(This, Graphics) ->
-        (fun(Target_N65861) -> (erlang:get({Target_N65861, '$class'})):paintThreedXYZ(Target_N65861, Graphics, 0, 0, 0) end)(erlang:get({This, animationInterface})).
+        (fun(Target_N65861) -> (erlang:get({Target_N65861, '$class'})):paintThreedXYZ(Target_N65861, Graphics, 0, 0, 0) end)(erlang:get({This, 'animationInterface_pAnimationCompositePaintable'})).
 

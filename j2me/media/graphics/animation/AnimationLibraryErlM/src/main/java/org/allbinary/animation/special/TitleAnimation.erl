@@ -42,8 +42,8 @@ init_fields(This) ->
     allbinary_java:init_field(This, animationInterfaceArray, undefined),
     allbinary_java:init_field(This, sizeP, 0),
     allbinary_java:init_field(This, y, 0),
-    allbinary_java:init_field(This, lastFrameStartTime, 0),
-    erlang:put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
+    allbinary_java:init_field(This, 'lastFrameStartTime_pTitleAnimation', 0),
+    erlang:put({This, 'displayInfoSingleton_pTitleAnimation'}, 'DisplayInfoSingleton':getInstance()),
     erlang:put({This, 'CLEAR_COLOR'}, erlang:get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'})),
     ok.
 
@@ -63,7 +63,7 @@ new(AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width, Animat
 '$init'(This, AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width, AnimationBehavior) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined), (is_tuple(BasicColorArray) orelse BasicColorArray =:= undefined), (is_tuple(DxArray) orelse DxArray =:= undefined), (is_tuple(DyArray) orelse DyArray =:= undefined), is_integer(Y), is_integer(Width) ->
         'SpecialAnimation':'$init'(This, AnimationBehavior),
         init_fields(This),
-        erlang:put({This, lastFrameStartTime}, (fun(Target_N66606) -> (erlang:get({Target_N66606, '$class'})):currentTimeMillis(Target_N66606) end)(erlang:get({This, systemWrapper}))),
+        erlang:put({This, 'lastFrameStartTime_pTitleAnimation'}, (fun(Target_N66606) -> (erlang:get({Target_N66606, '$class'})):currentTimeMillis(Target_N66606) end)(erlang:get({This, systemWrapper}))),
         erlang:put({This, animationInterfaceArray}, AnimationInterfaceArray),
         erlang:put({This, sizeP}, array:size(erlang:get({This, animationInterfaceArray}))),
         erlang:put({This, basicColorArray}, BasicColorArray),
@@ -75,12 +75,12 @@ new(AnimationInterfaceArray, BasicColorArray, DxArray, DyArray, Y, Width, Animat
 
 nextFrame(This) ->
         CurrentTime = (fun(Target_N67064) -> (erlang:get({Target_N67064, '$class'})):currentTimeMillis(Target_N67064) end)(erlang:get({This, systemWrapper})),
-        TotalTimeElapsed = (CurrentTime - erlang:get({This, lastFrameStartTime})),
+        TotalTimeElapsed = (CurrentTime - erlang:get({This, 'lastFrameStartTime_pTitleAnimation'})),
         IndexedAnimationBehavior = (erlang:get({This, '$class'})):getAnimationBehavior(This),
         case (TotalTimeElapsed > erlang:get({IndexedAnimationBehavior, frameDelayTime})) of
             true ->
             (erlang:get({This, '$class'})):previousFrame(This),
-            erlang:put({This, lastFrameStartTime}, CurrentTime);
+            erlang:put({This, 'lastFrameStartTime_pTitleAnimation'}, CurrentTime);
             false -> ok
         end,
         case ((fun(Target_N67300) -> (erlang:get({Target_N67300, '$class'})):getFrame(Target_N67300) end)(array:get(0, erlang:get({This, animationInterfaceArray}))) =:= 0) of
@@ -117,7 +117,7 @@ getFrame(This) ->
 setFrame(This, Frame) when is_integer(Frame) ->
         lists:foreach(fun(Index) ->
             (fun(Target_N67895) -> (erlang:get({Target_N67895, '$class'})):setFrame(Target_N67895, Frame) end)(array:get(Index, erlang:get({This, animationInterfaceArray})))
-        end, lists:seq(0, erlang:get({This, sizeP}) - 1));
+        end, allbinary_java:seq(0, erlang:get({This, sizeP}) - 1));
 setFrame(This, Argument1) ->
     'SpecialAnimation':setFrame(This, Argument1).
 
@@ -132,7 +132,7 @@ reset(This) ->
 previousFrame(This) ->
         lists:foreach(fun(Index) ->
             (fun(Target_N68287) -> (erlang:get({Target_N68287, '$class'})):previousFrame(Target_N68287) end)(array:get(Index, erlang:get({This, animationInterfaceArray})))
-        end, lists:seq(0, erlang:get({This, sizeP}) - 1)).
+        end, allbinary_java:seq(0, erlang:get({This, sizeP}) - 1)).
 
 paintFrameXY(This, Graphics, Frame, X, Y) when is_integer(Frame), is_integer(X), is_integer(Y) ->
         (erlang:get({This, '$class'})):setFrame(This, Frame),
@@ -144,7 +144,7 @@ paintXY(This, Graphics, Ax, Ay) when is_integer(Ax), is_integer(Ay) ->
         erlang:put({local, ?MODULE, 'N68662', x}, 0),
         case (erlang:get({This, widthP}) =/= 'Integer':'MIN_VALUE'()) of
             true ->
-            erlang:put({local, ?MODULE, 'N68662', x}, (allbinary_java:divide((((fun(Target_N68766) -> (erlang:get({Target_N68766, '$class'})):getLastWidth(Target_N68766) end)(erlang:get({This, displayInfoSingleton})) - erlang:get({This, widthP}))), 2)));
+            erlang:put({local, ?MODULE, 'N68662', x}, (allbinary_java:divide((((fun(Target_N68766) -> (erlang:get({Target_N68766, '$class'})):getLastWidth(Target_N68766) end)(erlang:get({This, 'displayInfoSingleton_pTitleAnimation'})) - erlang:get({This, widthP}))), 2)));
             false -> ok
         end,
         erlang:put({local, ?MODULE, 'N68662', deltaX}, 0),
@@ -158,7 +158,7 @@ paintXY(This, Graphics, Ax, Ay) when is_integer(Ax), is_integer(Ay) ->
                 false -> ok
             end,
             (fun(Target_N69086) -> (erlang:get({Target_N69086, '$class'})):paintXY(Target_N69086, Graphics, erlang:get({local, ?MODULE, 'N68662', deltaX}), erlang:get({local, ?MODULE, 'N68662', deltaY})) end)(array:get(Index, erlang:get({This, animationInterfaceArray})))
-        end, lists:seq(0, erlang:get({This, sizeP}) - 1));
+        end, allbinary_java:seq(0, erlang:get({This, sizeP}) - 1));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'SpecialAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

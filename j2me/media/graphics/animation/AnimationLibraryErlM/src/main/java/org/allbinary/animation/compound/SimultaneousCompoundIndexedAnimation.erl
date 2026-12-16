@@ -27,7 +27,7 @@
     apply('IndexedAnimation', Function, Arguments).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, animationInterfaceArray, undefined),
+    allbinary_java:init_field(This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation', undefined),
     ok.
 
 
@@ -41,13 +41,13 @@ new(AnimationInterfaceArray, AnimationBehavior) when (is_tuple(AnimationInterfac
 '$init'(This, AnimationInterfaceArray, AnimationBehavior) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
         'IndexedAnimation':'$init'(This, AnimationBehavior),
         init_fields(This),
-        erlang:put({This, animationInterfaceArray}, AnimationInterfaceArray).
+        erlang:put({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'}, AnimationInterfaceArray).
 
 setFrame(This, FrameIndex) when is_integer(FrameIndex) ->
         erlang:put({local, ?MODULE, 'N65889', indexedAnimation}, undefined),
-        erlang:put({local, ?MODULE, 'N65889', index}, array:size(erlang:get({This, animationInterfaceArray}))),
+        erlang:put({local, ?MODULE, 'N65889', index}, array:size(erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'}))),
         (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N65889', index}, erlang:get({local, ?MODULE, 'N65889', index}) - 1), erlang:get({local, ?MODULE, 'N65889', index}) end >= 0) of true ->
-            erlang:put({local, ?MODULE, 'N65889', indexedAnimation}, array:get(erlang:get({local, ?MODULE, 'N65889', index}), erlang:get({This, animationInterfaceArray}))),
+            erlang:put({local, ?MODULE, 'N65889', indexedAnimation}, array:get(erlang:get({local, ?MODULE, 'N65889', index}), erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'}))),
             (fun(Target_N65987) -> (erlang:get({Target_N65987, '$class'})):setFrame(Target_N65987, FrameIndex) end)(erlang:get({local, ?MODULE, 'N65889', indexedAnimation})),
             Loop();
         false -> ok end end)();
@@ -55,18 +55,18 @@ setFrame(This, Argument1) ->
     'IndexedAnimation':setFrame(This, Argument1).
 
 getFrame(This) ->
-        IndexedAnimation = array:get(0, erlang:get({This, animationInterfaceArray})),
+        IndexedAnimation = array:get(0, erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'})),
         (erlang:get({IndexedAnimation, '$class'})):getFrame(IndexedAnimation).
 
 getSize(This) ->
-        IndexedAnimation = array:get(0, erlang:get({This, animationInterfaceArray})),
+        IndexedAnimation = array:get(0, erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'})),
         (erlang:get({IndexedAnimation, '$class'})):getSize(IndexedAnimation).
 
 previousFrame(This) ->
         erlang:put({local, ?MODULE, 'N66376', indexedAnimation}, undefined),
-        erlang:put({local, ?MODULE, 'N66376', index}, array:size(erlang:get({This, animationInterfaceArray}))),
+        erlang:put({local, ?MODULE, 'N66376', index}, array:size(erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'}))),
         (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66376', index}, erlang:get({local, ?MODULE, 'N66376', index}) - 1), erlang:get({local, ?MODULE, 'N66376', index}) end >= 0) of true ->
-            erlang:put({local, ?MODULE, 'N66376', indexedAnimation}, array:get(erlang:get({local, ?MODULE, 'N66376', index}), erlang:get({This, animationInterfaceArray}))),
+            erlang:put({local, ?MODULE, 'N66376', indexedAnimation}, array:get(erlang:get({local, ?MODULE, 'N66376', index}), erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'}))),
             (fun(Target_N66474) -> (erlang:get({Target_N66474, '$class'})):previousFrame(Target_N66474) end)(erlang:get({local, ?MODULE, 'N66376', indexedAnimation})),
             Loop();
         false -> ok end end)().
@@ -81,33 +81,33 @@ getSequence(This) ->
 
 % throws Exception
 nextFrame(This) ->
-        erlang:put({local, ?MODULE, 'N66707', index}, array:size(erlang:get({This, animationInterfaceArray}))),
+        erlang:put({local, ?MODULE, 'N66707', index}, array:size(erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'}))),
         (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66707', index}, erlang:get({local, ?MODULE, 'N66707', index}) - 1), erlang:get({local, ?MODULE, 'N66707', index}) end >= 0) of true ->
-            (fun(Target_N66726) -> (erlang:get({Target_N66726, '$class'})):nextFrame(Target_N66726) end)(array:get(erlang:get({local, ?MODULE, 'N66707', index}), erlang:get({This, animationInterfaceArray}))),
+            (fun(Target_N66726) -> (erlang:get({Target_N66726, '$class'})):nextFrame(Target_N66726) end)(array:get(erlang:get({local, ?MODULE, 'N66707', index}), erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'}))),
             Loop();
         false -> ok end end)().
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        Size = array:size(erlang:get({This, animationInterfaceArray})),
+        Size = array:size(erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'})),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66924) -> (erlang:get({Target_N66924, '$class'})):paintXY(Target_N66924, Graphics, X, Y) end)(array:get(Index, erlang:get({This, animationInterfaceArray})))
-        end, lists:seq(0, Size - 1));
+            (fun(Target_N66924) -> (erlang:get({Target_N66924, '$class'})):paintXY(Target_N66924, Graphics, X, Y) end)(array:get(Index, erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'})))
+        end, allbinary_java:seq(0, Size - 1));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'IndexedAnimation':paintXY(This, Argument1, Argument2, Argument3).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        Size = array:size(erlang:get({This, animationInterfaceArray})),
+        Size = array:size(erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'})),
         lists:foreach(fun(Index) ->
-            (fun(Target_N67205) -> (erlang:get({Target_N67205, '$class'})):paintThreedXYZ(Target_N67205, Graphics, X, Y, Z) end)(array:get(Index, erlang:get({This, animationInterfaceArray})))
-        end, lists:seq(0, Size - 1));
+            (fun(Target_N67205) -> (erlang:get({Target_N67205, '$class'})):paintThreedXYZ(Target_N67205, Graphics, X, Y, Z) end)(array:get(Index, erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'})))
+        end, allbinary_java:seq(0, Size - 1));
 paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
     'IndexedAnimation':paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4).
 
 getAnimationInterfaceArray(This) ->
-        erlang:get({This, animationInterfaceArray}).
+        erlang:get({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'}).
 
 setAnimationInterfaceArray(This, AnimationInterfaceArray) when (is_tuple(AnimationInterfaceArray) orelse AnimationInterfaceArray =:= undefined) ->
-        erlang:put({This, animationInterfaceArray}, AnimationInterfaceArray);
+        erlang:put({This, 'animationInterfaceArray_pSimultaneousCompoundIndexedAnimation'}, AnimationInterfaceArray);
 setAnimationInterfaceArray(This, Argument1) ->
     'IndexedAnimation':setAnimationInterfaceArray(This, Argument1).
 

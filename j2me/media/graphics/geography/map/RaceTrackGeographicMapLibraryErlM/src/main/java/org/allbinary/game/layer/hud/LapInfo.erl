@@ -23,8 +23,8 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    allbinary_java:init_field(This, numberOfLaps, 0),
-    allbinary_java:init_field(This, totalLaps, 0),
+    allbinary_java:init_field(This, 'numberOfLaps_pLapInfo', 0),
+    allbinary_java:init_field(This, 'totalLaps_pLapInfo', 0),
     ok.
 
 
@@ -37,21 +37,21 @@ new(TotalLaps) when is_integer(TotalLaps) ->
 
 '$init'(This, TotalLaps) when is_integer(TotalLaps) ->
     init_fields(This),
-        erlang:put({This, totalLaps}, TotalLaps),
-        erlang:put({This, numberOfLaps}, 1).
+        erlang:put({This, 'totalLaps_pLapInfo'}, TotalLaps),
+        erlang:put({This, 'numberOfLaps_pLapInfo'}, 1).
 
 add(This) ->
-        erlang:put({This, numberOfLaps}, erlang:get({This, numberOfLaps}) + 1).
+        erlang:put({This, 'numberOfLaps_pLapInfo'}, erlang:get({This, 'numberOfLaps_pLapInfo'}) + 1).
 
 getCurrentLap(This) ->
-        erlang:get({This, numberOfLaps}).
+        erlang:get({This, 'numberOfLaps_pLapInfo'}).
 
 getTotalLaps(This) ->
-        erlang:get({This, totalLaps}).
+        erlang:get({This, 'totalLaps_pLapInfo'}).
 
 isDone(This) ->
         try
-        case (erlang:get({This, numberOfLaps}) >= erlang:get({This, totalLaps})) of
+        case (erlang:get({This, 'numberOfLaps_pLapInfo'}) >= erlang:get({This, 'totalLaps_pLapInfo'})) of
             true ->
             throw({'$return', true});
             false -> ok

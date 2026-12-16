@@ -34,7 +34,7 @@
 init_fields(This) ->
     erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
-    erlang:put({This, eventStrings}, 'EventStrings':getInstance()),
+    erlang:put({This, 'eventStrings_pBasicEventHandler'}, 'EventStrings':getInstance()),
     allbinary_java:init_field(This, eventListenerInterfaceList, undefined),
     ok.
 
@@ -54,20 +54,36 @@ removeAllListeners(This) ->
         erlang:put({This, eventListenerInterfaceList}, 'BasicArrayListD':new()).
 
 addListeners(This, Vector) ->
+        LocalsDepth = case erlang:get({'$locals_depth', ?MODULE, 'N66287'}) of undefined -> 0; LocalsDepthValue -> LocalsDepthValue end,
+        erlang:put({'$locals_depth', ?MODULE, 'N66287'}, LocalsDepth + 1),
+        LocalsSaved = case LocalsDepth of 0 -> []; _ -> [{LocalsKey, erlang:get(LocalsKey)} || LocalsKey <- [{local, ?MODULE, 'N66287', eventListenerInterface}]] end,
+        try
         erlang:put({local, ?MODULE, 'N66287', eventListenerInterface}, undefined),
         Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
             erlang:put({local, ?MODULE, 'N66287', eventListenerInterface}, (erlang:get({Vector, '$class'})):get(Vector, Index)),
             (erlang:get({This, '$class'})):addListenerInterface(This, erlang:get({local, ?MODULE, 'N66287', eventListenerInterface}))
-        end, lists:seq(0, Size - 1)).
+        end, allbinary_java:seq(0, Size - 1))
+        after
+            erlang:put({'$locals_depth', ?MODULE, 'N66287'}, LocalsDepth),
+            lists:foreach(fun({LocalsKey, LocalsValue}) -> erlang:put(LocalsKey, LocalsValue) end, LocalsSaved)
+        end.
 
 removeListeners(This, Vector) ->
+        LocalsDepth = case erlang:get({'$locals_depth', ?MODULE, 'N66587'}) of undefined -> 0; LocalsDepthValue -> LocalsDepthValue end,
+        erlang:put({'$locals_depth', ?MODULE, 'N66587'}, LocalsDepth + 1),
+        LocalsSaved = case LocalsDepth of 0 -> []; _ -> [{LocalsKey, erlang:get(LocalsKey)} || LocalsKey <- [{local, ?MODULE, 'N66587', eventListenerInterface}]] end,
+        try
         erlang:put({local, ?MODULE, 'N66587', eventListenerInterface}, undefined),
         Size = (erlang:get({Vector, '$class'})):size(Vector),
         lists:foreach(fun(Index) ->
             erlang:put({local, ?MODULE, 'N66587', eventListenerInterface}, (erlang:get({Vector, '$class'})):get(Vector, Index)),
             (erlang:get({This, '$class'})):removeListener(This, erlang:get({local, ?MODULE, 'N66587', eventListenerInterface}))
-        end, lists:seq(0, Size - 1)).
+        end, allbinary_java:seq(0, Size - 1))
+        after
+            erlang:put({'$locals_depth', ?MODULE, 'N66587'}, LocalsDepth),
+            lists:foreach(fun({LocalsKey, LocalsValue}) -> erlang:put(LocalsKey, LocalsValue) end, LocalsSaved)
+        end.
 
 addListenerSingleThreaded(This, EventListenerInterface) ->
         case (not (fun(Target_N66894) -> (erlang:get({Target_N66894, '$class'})):contains(Target_N66894, EventListenerInterface) end)(erlang:get({This, eventListenerInterfaceList}))) of
@@ -91,6 +107,10 @@ removeListener(This, EventListenerInterface) ->
 
 % throws Exception
 fireEvent(This, EventObject) ->
+        LocalsDepth = case erlang:get({'$locals_depth', ?MODULE, 'N67395'}) of undefined -> 0; LocalsDepthValue -> LocalsDepthValue end,
+        erlang:put({'$locals_depth', ?MODULE, 'N67395'}, LocalsDepth + 1),
+        LocalsSaved = case LocalsDepth of 0 -> []; _ -> [{LocalsKey, erlang:get(LocalsKey)} || LocalsKey <- [{local, ?MODULE, 'N67395', eventListenerInterface}, {local, ?MODULE, 'N67395', index}]] end,
+        try
         erlang:put({local, ?MODULE, 'N67395', eventListenerInterface}, undefined),
         erlang:put({local, ?MODULE, 'N67395', index}, 0),
         (fun Loop() -> case (erlang:get({local, ?MODULE, 'N67395', index}) < (fun(Target_N67710) -> (erlang:get({Target_N67710, '$class'})):size(Target_N67710) end)(erlang:get({This, eventListenerInterfaceList}))) of true ->
@@ -98,11 +118,15 @@ fireEvent(This, EventObject) ->
                 erlang:put({local, ?MODULE, 'N67395', eventListenerInterface}, (fun(Target_N67495) -> (erlang:get({Target_N67495, '$class'})):get(Target_N67495, erlang:get({local, ?MODULE, 'N67395', index})) end)(erlang:get({This, eventListenerInterfaceList}))),
                 (erlang:get({This, '$class'})):process(This, EventObject, erlang:get({local, ?MODULE, 'N67395', eventListenerInterface}))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (fun(Target_N67585) -> (erlang:get({Target_N67585, '$class'})):put(Target_N67585, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, eventStrings}), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
+                (fun(Target_N67585) -> (erlang:get({Target_N67585, '$class'})):put(Target_N67585, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, 'eventStrings_pBasicEventHandler'}), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
             end,
             erlang:put({local, ?MODULE, 'N67395', index}, erlang:get({local, ?MODULE, 'N67395', index}) + 1),
             Loop();
-        false -> ok end end)().
+        false -> ok end end)()
+        after
+            erlang:put({'$locals_depth', ?MODULE, 'N67395'}, LocalsDepth),
+            lists:foreach(fun({LocalsKey, LocalsValue}) -> erlang:put(LocalsKey, LocalsValue) end, LocalsSaved)
+        end.
 
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->
@@ -112,15 +136,19 @@ getEventListenerInterfaceListP(This) ->
         erlang:get({This, eventListenerInterfaceList}).
 
 toString(This) ->
+        LocalsDepth = case erlang:get({'$locals_depth', ?MODULE, 'N67994'}) of undefined -> 0; LocalsDepthValue -> LocalsDepthValue end,
+        erlang:put({'$locals_depth', ?MODULE, 'N67994'}, LocalsDepth + 1),
+        LocalsSaved = case LocalsDepth of 0 -> []; _ -> [{LocalsKey, erlang:get(LocalsKey)} || LocalsKey <- [{local, ?MODULE, 'N67994', eventListenerInterface}, {local, ?MODULE, 'N67994', index}]] end,
+        try
         StringBuffer = 'StringMaker':new(),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, eventStrings}), 'TOTAL_LISTENERS'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, 'eventStrings_pBasicEventHandler'}), 'TOTAL_LISTENERS'})),
         (erlang:get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N68110) -> (erlang:get({Target_N68110, '$class'})):size(Target_N68110) end)(erlang:get({This, eventListenerInterfaceList}))),
         erlang:put({local, ?MODULE, 'N67994', eventListenerInterface}, undefined),
         erlang:put({local, ?MODULE, 'N67994', index}, 0),
         (fun Loop() -> case (erlang:get({local, ?MODULE, 'N67994', index}) < (fun(Target_N68482) -> (erlang:get({Target_N68482, '$class'})):size(Target_N68482) end)(erlang:get({This, eventListenerInterfaceList}))) of true ->
             try
                 erlang:put({local, ?MODULE, 'N67994', eventListenerInterface}, (fun(Target_N68220) -> (erlang:get({Target_N68220, '$class'})):get(Target_N68220, erlang:get({local, ?MODULE, 'N67994', index})) end)(erlang:get({This, eventListenerInterfaceList}))),
-                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, eventStrings}), 'LISTENER_LABEL'})),
+                (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({erlang:get({This, 'eventStrings_pBasicEventHandler'}), 'LISTENER_LABEL'})),
                 (erlang:get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68323) -> (erlang:get({Target_N68323, '$class'})):toString(Target_N68323) end)(erlang:get({local, ?MODULE, 'N67994', eventListenerInterface})))
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 (fun(Target_N68357) -> (erlang:get({Target_N68357, '$class'})):put(Target_N68357, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'TOSTRING'}), E) end)(erlang:get({This, logUtil}))
@@ -128,5 +156,9 @@ toString(This) ->
             erlang:put({local, ?MODULE, 'N67994', index}, erlang:get({local, ?MODULE, 'N67994', index}) + 1),
             Loop();
         false -> ok end end)(),
-        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer).
+        (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)
+        after
+            erlang:put({'$locals_depth', ?MODULE, 'N67994'}, LocalsDepth),
+            lists:foreach(fun({LocalsKey, LocalsValue}) -> erlang:put(LocalsKey, LocalsValue) end, LocalsSaved)
+        end.
 

@@ -25,8 +25,8 @@
     apply('CircleAnimation', Function, Arguments).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, xAdjustment, 0),
-    allbinary_java:init_field(This, yAdjustment, 0),
+    allbinary_java:init_field(This, 'xAdjustment_pAdjustedCircleAnimation', 0),
+    allbinary_java:init_field(This, 'yAdjustment_pAdjustedCircleAnimation', 0),
     ok.
 
 
@@ -56,8 +56,8 @@ new(Width, Height, BasicColor) when is_integer(Width), is_integer(Height) ->
         init_fields(This).
 
 initXY(This, XAdjustment, YAdjustment) when is_integer(XAdjustment), is_integer(YAdjustment) ->
-        erlang:put({This, xAdjustment}, XAdjustment),
-        erlang:put({This, yAdjustment}, YAdjustment);
+        erlang:put({This, 'xAdjustment_pAdjustedCircleAnimation'}, XAdjustment),
+        erlang:put({This, 'yAdjustment_pAdjustedCircleAnimation'}, YAdjustment);
 initXY(This, Argument1, Argument2) ->
     'CircleAnimation':initXY(This, Argument1, Argument2).
 
@@ -65,18 +65,18 @@ init(This, InnerWidth) when is_integer(InnerWidth) ->
         case 'AndroidUtil':isAndroid() of
             true ->
             WidthPortion = ((((((InnerWidth div 3)) * 10)) div 7)),
-            erlang:put({This, xAdjustment}, (-(((erlang:get({This, width}) bsr 1)) - WidthPortion))),
-            erlang:put({This, yAdjustment}, erlang:get({This, xAdjustment}));
+            erlang:put({This, 'xAdjustment_pAdjustedCircleAnimation'}, (-(((erlang:get({This, width}) bsr 1)) - WidthPortion))),
+            erlang:put({This, 'yAdjustment_pAdjustedCircleAnimation'}, erlang:get({This, 'xAdjustment_pAdjustedCircleAnimation'}));
             false ->
-            erlang:put({This, xAdjustment}, (-(((erlang:get({This, width}) bsr 1)) - InnerWidth))),
-            erlang:put({This, yAdjustment}, erlang:get({This, xAdjustment}))
+            erlang:put({This, 'xAdjustment_pAdjustedCircleAnimation'}, (-(((erlang:get({This, width}) bsr 1)) - InnerWidth))),
+            erlang:put({This, 'yAdjustment_pAdjustedCircleAnimation'}, erlang:get({This, 'xAdjustment_pAdjustedCircleAnimation'}))
         end;
 init(This, Argument1) ->
     'CircleAnimation':init(This, Argument1).
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         (fun(Target_N66829) -> (erlang:get({Target_N66829, '$class'})):setBasicColorP3(Target_N66829, Graphics, (erlang:get({This, '$class'})):getBasicColorP(This), (erlang:get({This, '$class'})):getColor(This)) end)(erlang:get({This, basicSetColorUtil})),
-        (erlang:get({Graphics, '$class'})):drawArc(Graphics, (X + erlang:get({This, xAdjustment})), (Y + erlang:get({This, yAdjustment})), erlang:get({This, width}), erlang:get({This, height}), 0, erlang:get({This, 'TOTAL_ANGLE'}));
+        (erlang:get({Graphics, '$class'})):drawArc(Graphics, (X + erlang:get({This, 'xAdjustment_pAdjustedCircleAnimation'})), (Y + erlang:get({This, 'yAdjustment_pAdjustedCircleAnimation'})), erlang:get({This, width}), erlang:get({This, height}), 0, erlang:get({This, 'TOTAL_ANGLE'}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'CircleAnimation':paintXY(This, Argument1, Argument2, Argument3).
 

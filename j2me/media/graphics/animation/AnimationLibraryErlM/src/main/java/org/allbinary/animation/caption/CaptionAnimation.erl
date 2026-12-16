@@ -24,12 +24,12 @@
     apply('Animation', Function, Arguments).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, animationInterface, undefined),
-    allbinary_java:init_field(This, overlayAnimationInterface, undefined),
-    allbinary_java:init_field(This, captionDx, 0),
-    allbinary_java:init_field(This, captionDy, 0),
-    allbinary_java:init_field(This, dx, 0),
-    allbinary_java:init_field(This, dy, 0),
+    allbinary_java:init_field(This, 'animationInterface_pCaptionAnimation', undefined),
+    allbinary_java:init_field(This, 'overlayAnimationInterface_pCaptionAnimation', undefined),
+    allbinary_java:init_field(This, 'captionDx_pCaptionAnimation', 0),
+    allbinary_java:init_field(This, 'captionDy_pCaptionAnimation', 0),
+    allbinary_java:init_field(This, 'dx_pCaptionAnimation', 0),
+    allbinary_java:init_field(This, 'dy_pCaptionAnimation', 0),
     ok.
 
 
@@ -43,26 +43,26 @@ new(AnimationInterface, OverlayAnimationInterface, CaptionDx, CaptionDy, Dx, Dy)
 '$init'(This, AnimationInterface, OverlayAnimationInterface, CaptionDx, CaptionDy, Dx, Dy) when is_integer(CaptionDx), is_integer(CaptionDy), is_integer(Dx), is_integer(Dy) ->
     'Animation':'$init'(This),
     init_fields(This),
-        erlang:put({This, animationInterface}, AnimationInterface),
-        erlang:put({This, overlayAnimationInterface}, OverlayAnimationInterface),
-        erlang:put({This, captionDx}, CaptionDx),
-        erlang:put({This, captionDy}, CaptionDy),
-        erlang:put({This, dx}, Dx),
-        erlang:put({This, dy}, Dy).
+        erlang:put({This, 'animationInterface_pCaptionAnimation'}, AnimationInterface),
+        erlang:put({This, 'overlayAnimationInterface_pCaptionAnimation'}, OverlayAnimationInterface),
+        erlang:put({This, 'captionDx_pCaptionAnimation'}, CaptionDx),
+        erlang:put({This, 'captionDy_pCaptionAnimation'}, CaptionDy),
+        erlang:put({This, 'dx_pCaptionAnimation'}, Dx),
+        erlang:put({This, 'dy_pCaptionAnimation'}, Dy).
 
 % throws Exception
 nextFrame(This) ->
         ok.
 
 paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N66211) -> (erlang:get({Target_N66211, '$class'})):paintXY(Target_N66211, Graphics, (X + erlang:get({This, captionDx})), (Y + erlang:get({This, captionDy}))) end)(erlang:get({This, animationInterface})),
-        (fun(Target_N66293) -> (erlang:get({Target_N66293, '$class'})):paintXY(Target_N66293, Graphics, ((X + erlang:get({This, captionDx})) + erlang:get({This, dx})), ((Y + erlang:get({This, captionDy})) + erlang:get({This, dy}))) end)(erlang:get({This, overlayAnimationInterface}));
+        (fun(Target_N66211) -> (erlang:get({Target_N66211, '$class'})):paintXY(Target_N66211, Graphics, (X + erlang:get({This, 'captionDx_pCaptionAnimation'})), (Y + erlang:get({This, 'captionDy_pCaptionAnimation'}))) end)(erlang:get({This, 'animationInterface_pCaptionAnimation'})),
+        (fun(Target_N66293) -> (erlang:get({Target_N66293, '$class'})):paintXY(Target_N66293, Graphics, ((X + erlang:get({This, 'captionDx_pCaptionAnimation'})) + erlang:get({This, 'dx_pCaptionAnimation'})), ((Y + erlang:get({This, 'captionDy_pCaptionAnimation'})) + erlang:get({This, 'dy_pCaptionAnimation'}))) end)(erlang:get({This, 'overlayAnimationInterface_pCaptionAnimation'}));
 paintXY(This, Argument1, Argument2, Argument3) ->
     'Animation':paintXY(This, Argument1, Argument2, Argument3).
 
 paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        (fun(Target_N66510) -> (erlang:get({Target_N66510, '$class'})):paintThreedXYZ(Target_N66510, Graphics, (X + erlang:get({This, captionDx})), (Y + erlang:get({This, captionDy})), Z) end)(erlang:get({This, animationInterface})),
-        (fun(Target_N66600) -> (erlang:get({Target_N66600, '$class'})):paintThreedXYZ(Target_N66600, Graphics, ((X + erlang:get({This, captionDx})) + erlang:get({This, dx})), ((Y + erlang:get({This, captionDy})) + erlang:get({This, dy})), Z) end)(erlang:get({This, overlayAnimationInterface}));
+        (fun(Target_N66510) -> (erlang:get({Target_N66510, '$class'})):paintThreedXYZ(Target_N66510, Graphics, (X + erlang:get({This, 'captionDx_pCaptionAnimation'})), (Y + erlang:get({This, 'captionDy_pCaptionAnimation'})), Z) end)(erlang:get({This, 'animationInterface_pCaptionAnimation'})),
+        (fun(Target_N66600) -> (erlang:get({Target_N66600, '$class'})):paintThreedXYZ(Target_N66600, Graphics, ((X + erlang:get({This, 'captionDx_pCaptionAnimation'})) + erlang:get({This, 'dx_pCaptionAnimation'})), ((Y + erlang:get({This, 'captionDy_pCaptionAnimation'})) + erlang:get({This, 'dy_pCaptionAnimation'})), Z) end)(erlang:get({This, 'overlayAnimationInterface_pCaptionAnimation'}));
 paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4) ->
     'Animation':paintThreedXYZ(This, Argument1, Argument2, Argument3, Argument4).
 

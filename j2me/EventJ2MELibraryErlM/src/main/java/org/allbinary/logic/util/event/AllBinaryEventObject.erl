@@ -27,7 +27,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    allbinary_java:init_field(This, source, undefined),
+    allbinary_java:init_field(This, 'source_pAllBinaryEventObject', undefined),
     ok.
 
 
@@ -40,11 +40,11 @@ new(AnyType) ->
 
 '$init'(This, AnyType) ->
     init_fields(This),
-        erlang:put({This, source}, AnyType).
+        erlang:put({This, 'source_pAllBinaryEventObject'}, AnyType).
 
 getSource(This) ->
-        erlang:get({This, source}).
+        erlang:get({This, 'source_pAllBinaryEventObject'}).
 
 setSource(This, Source) ->
-        erlang:put({This, source}, Source).
+        erlang:put({This, 'source_pAllBinaryEventObject'}, Source).
 

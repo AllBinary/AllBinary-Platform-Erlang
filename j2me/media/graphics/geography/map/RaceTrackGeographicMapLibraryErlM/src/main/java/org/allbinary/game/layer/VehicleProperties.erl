@@ -19,8 +19,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, velocityProperties, undefined),
-    allbinary_java:init_field(This, vehicleFrictionProperties, undefined),
+    allbinary_java:init_field(This, 'velocityProperties_pVehicleProperties', undefined),
+    allbinary_java:init_field(This, 'vehicleFrictionProperties_pVehicleProperties', undefined),
     ok.
 
 
@@ -33,15 +33,15 @@ new(VelocityProperties, VehicleFrictionProperties) ->
 
 '$init'(This, VelocityProperties, VehicleFrictionProperties) ->
     init_fields(This),
-        erlang:put({This, velocityProperties}, VelocityProperties),
-        erlang:put({This, vehicleFrictionProperties}, VehicleFrictionProperties).
+        erlang:put({This, 'velocityProperties_pVehicleProperties'}, VelocityProperties),
+        erlang:put({This, 'vehicleFrictionProperties_pVehicleProperties'}, VehicleFrictionProperties).
 
 getVehicleFrictionProperties(This) ->
-        erlang:get({This, vehicleFrictionProperties}).
+        erlang:get({This, 'vehicleFrictionProperties_pVehicleProperties'}).
 
 setVehicleFrictionProperties(This, VehicleFrictionProperties) ->
-        erlang:put({This, vehicleFrictionProperties}, VehicleFrictionProperties).
+        erlang:put({This, 'vehicleFrictionProperties_pVehicleProperties'}, VehicleFrictionProperties).
 
 getVelocityProperties(This) ->
-        erlang:get({This, velocityProperties}).
+        erlang:get({This, 'velocityProperties_pVehicleProperties'}).
 

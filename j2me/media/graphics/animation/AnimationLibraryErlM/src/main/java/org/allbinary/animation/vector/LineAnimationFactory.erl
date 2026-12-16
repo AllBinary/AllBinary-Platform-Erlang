@@ -24,7 +24,7 @@
 -allbinary_implements(['AnimationInterfaceFactoryInterface']).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, basicColor, undefined),
+    allbinary_java:init_field(This, 'basicColor_pLineAnimationFactory', undefined),
     ok.
 
 
@@ -37,11 +37,11 @@ new(BasicColor) ->
 
 '$init'(This, BasicColor) ->
     init_fields(This),
-        erlang:put({This, basicColor}, BasicColor).
+        erlang:put({This, 'basicColor_pLineAnimationFactory'}, BasicColor).
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        'LineAnimation':new(erlang:get({This, basicColor})).
+        'LineAnimation':new(erlang:get({This, 'basicColor_pLineAnimationFactory'})).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

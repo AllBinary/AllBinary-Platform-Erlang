@@ -36,9 +36,9 @@
 
 init_fields(This) ->
     erlang:put({This, logUtil}, 'LogUtil':getInstance()),
-    allbinary_java:init_field(This, raceTrackInfo, undefined),
-    allbinary_java:init_field(This, raceTrackData, undefined),
-    allbinary_java:init_field(This, miniGeographicMap, undefined),
+    allbinary_java:init_field(This, 'raceTrackInfo_pBaseRaceTrackGeographicMap', undefined),
+    allbinary_java:init_field(This, 'raceTrackData_pBaseRaceTrackGeographicMap', undefined),
+    allbinary_java:init_field(This, 'miniGeographicMap_pBaseRaceTrackGeographicMap', undefined),
     ok.
 
 
@@ -52,10 +52,10 @@ new(RaceTrackInfo, RaceTrackData, TiledLayer, MiniGeographicMap, GeographicMapCe
 '$init'(This, RaceTrackInfo, RaceTrackData, TiledLayer, MiniGeographicMap, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory) ->
         'BasicGeographicMap':'$init'(This, (erlang:get({RaceTrackInfo, '$class'})):getId(RaceTrackInfo), (erlang:get({RaceTrackInfo, '$class'})):getName(RaceTrackInfo), (erlang:get({RaceTrackData, '$class'})):getCellTypeIdToGeographicMapCellTypeArray(RaceTrackData), TiledLayer, (erlang:get({RaceTrackInfo, '$class'})):getForegroundBasicColor(RaceTrackInfo), (erlang:get({RaceTrackInfo, '$class'})):getBackgroundBasicColor(RaceTrackInfo), GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory),
         init_fields(This),
-        erlang:put({This, raceTrackInfo}, RaceTrackInfo),
-        erlang:put({This, raceTrackData}, RaceTrackData),
-        erlang:put({This, miniGeographicMap}, MiniGeographicMap),
-        MiniTiledLayer = (fun(Target_N66377) -> (erlang:get({Target_N66377, '$class'})):getAllBinaryTiledLayer(Target_N66377) end)(erlang:get({This, miniGeographicMap})),
+        erlang:put({This, 'raceTrackInfo_pBaseRaceTrackGeographicMap'}, RaceTrackInfo),
+        erlang:put({This, 'raceTrackData_pBaseRaceTrackGeographicMap'}, RaceTrackData),
+        erlang:put({This, 'miniGeographicMap_pBaseRaceTrackGeographicMap'}, MiniGeographicMap),
+        MiniTiledLayer = (fun(Target_N66377) -> (erlang:get({Target_N66377, '$class'})):getAllBinaryTiledLayer(Target_N66377) end)(erlang:get({This, 'miniGeographicMap_pBaseRaceTrackGeographicMap'})),
         case ((erlang:get({MiniTiledLayer, '$class'})):getColumns(MiniTiledLayer) =/= (fun(Target_N66435) -> (erlang:get({Target_N66435, '$class'})):getColumns(Target_N66435) end)((erlang:get({This, '$class'})):getGeographicMapCellPositionFactory(This))) of
             true ->
             erlang:put({local, ?MODULE, 'N66154', error}, (fun(Target_N66478) -> (erlang:get({Target_N66478, '$class'})):toString(Target_N66478) end)((fun(Target_N66485) -> (erlang:get({Target_N66485, '$class'})):appendint(Target_N66485, trunc((fun(Target_N66563) -> (erlang:get({Target_N66563, '$class'})):getColumns(Target_N66563) end)((erlang:get({This, '$class'})):getGeographicMapCellPositionFactory(This)))) end)((fun(Target_N66492) -> (erlang:get({Target_N66492, '$class'})):append(Target_N66492, " != ") end)((fun(Target_N66499) -> (erlang:get({Target_N66499, '$class'})):appendint(Target_N66499, trunc((erlang:get({MiniTiledLayer, '$class'})):getColumns(MiniTiledLayer))) end)((fun(Target_N66506) -> (erlang:get({Target_N66506, '$class'})):append(Target_N66506, "RaceTrackMap has incorrect Mini Map columns: ") end)('StringMaker':new())))))),
@@ -74,22 +74,22 @@ new(RaceTrackInfo, RaceTrackData, TiledLayer, MiniGeographicMap, GeographicMapCe
         end.
 
 getRaceTrackInfo(This) ->
-        erlang:get({This, raceTrackInfo}).
+        erlang:get({This, 'raceTrackInfo_pBaseRaceTrackGeographicMap'}).
 
 setRaceTrackInfo(This, ARaceTrackInfo) ->
-        erlang:put({This, raceTrackInfo}, ARaceTrackInfo).
+        erlang:put({This, 'raceTrackInfo_pBaseRaceTrackGeographicMap'}, ARaceTrackInfo).
 
 setMiniBasicGeographicMap(This, MiniBasicGeographicMap) ->
-        erlang:put({This, miniGeographicMap}, MiniBasicGeographicMap).
+        erlang:put({This, 'miniGeographicMap_pBaseRaceTrackGeographicMap'}, MiniBasicGeographicMap).
 
 getMiniBasicGeographicMap(This) ->
-        erlang:get({This, miniGeographicMap}).
+        erlang:get({This, 'miniGeographicMap_pBaseRaceTrackGeographicMap'}).
 
 getRaceTrackData(This) ->
-        erlang:get({This, raceTrackData}).
+        erlang:get({This, 'raceTrackData_pBaseRaceTrackGeographicMap'}).
 
 setRaceTrackData(This, RaceTrackData) ->
-        erlang:put({This, raceTrackData}, RaceTrackData).
+        erlang:put({This, 'raceTrackData_pBaseRaceTrackGeographicMap'}, RaceTrackData).
 
 getId(This) ->
         'BasicGeographicMap':getId(This).

@@ -26,8 +26,8 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, list}, 'BasicArrayListD':new()),
-    erlang:put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
+    erlang:put({This, 'list_pRaceTrackAdjacentDropLayerFactory'}, 'BasicArrayListD':new()),
+    erlang:put({This, 'basicArrayListUtil_pRaceTrackAdjacentDropLayerFactory'}, 'BasicArrayListUtil':getInstance()),
     ok.
 
 
@@ -43,17 +43,17 @@ new() ->
         ok.
 
 clear(This) ->
-        (fun(Target_N65820) -> (erlang:get({Target_N65820, '$class'})):clear(Target_N65820) end)(erlang:get({This, list})).
+        (fun(Target_N65820) -> (erlang:get({Target_N65820, '$class'})):clear(Target_N65820) end)(erlang:get({This, 'list_pRaceTrackAdjacentDropLayerFactory'})).
 
 getInstance() ->
         erlang:get(allbinary_java:static_key('RaceTrackAdjacentDropLayerFactory', 'DROP_LAYER_FACTORY')).
 
 getSize(This) ->
-        (fun(Target_N65922) -> (erlang:get({Target_N65922, '$class'})):size(Target_N65922) end)(erlang:get({This, list})).
+        (fun(Target_N65922) -> (erlang:get({Target_N65922, '$class'})):size(Target_N65922) end)(erlang:get({This, 'list_pRaceTrackAdjacentDropLayerFactory'})).
 
 getRandomInstance(This) ->
-        (fun(Target_N66028) -> (erlang:get({Target_N66028, '$class'})):getRandom(Target_N66028, erlang:get({This, list})) end)(erlang:get({This, basicArrayListUtil})).
+        (fun(Target_N66028) -> (erlang:get({Target_N66028, '$class'})):getRandom(Target_N66028, erlang:get({This, 'list_pRaceTrackAdjacentDropLayerFactory'})) end)(erlang:get({This, 'basicArrayListUtil_pRaceTrackAdjacentDropLayerFactory'})).
 
 add(This, LayerInterfaceFactoryInterface) ->
-        (fun(Target_N66104) -> (erlang:get({Target_N66104, '$class'})):add(Target_N66104, LayerInterfaceFactoryInterface) end)(erlang:get({This, list})).
+        (fun(Target_N66104) -> (erlang:get({Target_N66104, '$class'})):add(Target_N66104, LayerInterfaceFactoryInterface) end)(erlang:get({This, 'list_pRaceTrackAdjacentDropLayerFactory'})).
 

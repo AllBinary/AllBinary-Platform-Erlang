@@ -23,8 +23,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, name, undefined),
-    allbinary_java:init_field(This, angleInfo, undefined),
+    allbinary_java:init_field(This, 'name_pBasicDirectionAIHelper', undefined),
+    allbinary_java:init_field(This, 'angleInfo_pBasicDirectionAIHelper', undefined),
     ok.
 
 
@@ -37,13 +37,13 @@ new(Name, AngleInfo) when (is_list(Name) orelse Name =:= undefined) ->
 
 '$init'(This, Name, AngleInfo) when (is_list(Name) orelse Name =:= undefined) ->
     init_fields(This),
-        erlang:put({This, name}, Name),
-        erlang:put({This, angleInfo}, AngleInfo).
+        erlang:put({This, 'name_pBasicDirectionAIHelper'}, Name),
+        erlang:put({This, 'angleInfo_pBasicDirectionAIHelper'}, AngleInfo).
 
 turnAI(This, Frame) when is_integer(Frame) ->
         erlang:put({local, ?MODULE, 'N65903', keyDirection}, (-1)),
-        DirectionAngle = (fun(Target_N65961) -> (erlang:get({Target_N65961, '$class'})):getFrameAngle(Target_N65961, Frame) end)((fun(Target_N65968) -> (erlang:get({Target_N65968, '$class'})):getAngleIncrementInfo(Target_N65968) end)(erlang:get({This, angleInfo}))),
-        Angle = (fun(Target_N66033) -> (erlang:get({Target_N66033, '$class'})):getAngle(Target_N66033) end)(erlang:get({This, angleInfo})),
+        DirectionAngle = (fun(Target_N65961) -> (erlang:get({Target_N65961, '$class'})):getFrameAngle(Target_N65961, Frame) end)((fun(Target_N65968) -> (erlang:get({Target_N65968, '$class'})):getAngleIncrementInfo(Target_N65968) end)(erlang:get({This, 'angleInfo_pBasicDirectionAIHelper'}))),
+        Angle = (fun(Target_N66033) -> (erlang:get({Target_N66033, '$class'})):getAngle(Target_N66033) end)(erlang:get({This, 'angleInfo_pBasicDirectionAIHelper'})),
         Degrees = erlang:abs((DirectionAngle - Angle)),
         case (Degrees < 180) of
             true ->
@@ -73,8 +73,8 @@ turnAI(This, Frame) when is_integer(Frame) ->
 
 getAIKeyPressed(This, Frame) ->
         try
-        Angle = trunc((fun(Target_N66512) -> (erlang:get({Target_N66512, '$class'})):getFrameAngle(Target_N66512, (erlang:get({Frame, '$class'})):intValue(Frame)) end)((fun(Target_N66519) -> (erlang:get({Target_N66519, '$class'})):getAngleIncrementInfo(Target_N66519) end)(erlang:get({This, angleInfo})))),
-        case ((fun(Target_N66586) -> (erlang:get({Target_N66586, '$class'})):getAngle(Target_N66586) end)(erlang:get({This, angleInfo})) =/= Angle) of
+        Angle = trunc((fun(Target_N66512) -> (erlang:get({Target_N66512, '$class'})):getFrameAngle(Target_N66512, (erlang:get({Frame, '$class'})):intValue(Frame)) end)((fun(Target_N66519) -> (erlang:get({Target_N66519, '$class'})):getAngleIncrementInfo(Target_N66519) end)(erlang:get({This, 'angleInfo_pBasicDirectionAIHelper'})))),
+        case ((fun(Target_N66586) -> (erlang:get({Target_N66586, '$class'})):getAngle(Target_N66586) end)(erlang:get({This, 'angleInfo_pBasicDirectionAIHelper'})) =/= Angle) of
             true ->
             throw({'$return', (erlang:get({This, '$class'})):turnAI(This, (erlang:get({Frame, '$class'})):intValue(Frame))});
             false ->
@@ -84,7 +84,7 @@ getAIKeyPressed(This, Frame) ->
 
 getAIKeyPressedFromDirection(This, GeographicMapDirectionData) ->
         erlang:put({local, ?MODULE, 'N66737', keyDirection}, (-1)),
-        AngleIncrementInfo = (fun(Target_N66795) -> (erlang:get({Target_N66795, '$class'})):getAngleIncrementInfo(Target_N66795) end)(erlang:get({This, angleInfo})),
+        AngleIncrementInfo = (fun(Target_N66795) -> (erlang:get({Target_N66795, '$class'})):getAngleIncrementInfo(Target_N66795) end)(erlang:get({This, 'angleInfo_pBasicDirectionAIHelper'})),
         DirectionFactory = 'DirectionFactory':getInstance(),
         case (GeographicMapDirectionData =:= erlang:get({DirectionFactory, 'DOWN'})) of
             true ->
@@ -109,8 +109,8 @@ getAIKeyPressedFromDirection(This, GeographicMapDirectionData) ->
         erlang:get({local, ?MODULE, 'N66737', keyDirection}).
 
 getAngleInfoP(This) ->
-        erlang:get({This, angleInfo}).
+        erlang:get({This, 'angleInfo_pBasicDirectionAIHelper'}).
 
 getName(This) ->
-        erlang:get({This, name}).
+        erlang:get({This, 'name_pBasicDirectionAIHelper'}).
 

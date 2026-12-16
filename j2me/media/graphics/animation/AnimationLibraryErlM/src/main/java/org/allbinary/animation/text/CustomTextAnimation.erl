@@ -32,9 +32,9 @@ init_fields(This) ->
     erlang:put({This, fontDebugFactory}, 'FontDebugFactory':getInstance()),
     allbinary_java:init_field(This, fontSize, 0),
     allbinary_java:init_field(This, font, undefined),
-    erlang:put({This, lastText}, erlang:get({'StringUtil':getInstance(), 'INIT_STRING'})),
+    erlang:put({This, 'lastText_pCustomTextAnimation'}, erlang:get({'StringUtil':getInstance(), 'INIT_STRING'})),
     erlang:put({This, hasChanged}, true),
-    allbinary_java:init_field(This, textWidth, 0),
+    allbinary_java:init_field(This, 'textWidth_pCustomTextAnimation', 0),
     ok.
 
 
@@ -77,10 +77,10 @@ setTextWithOnMeasure(This, Argument1, Argument2) ->
     'TextAnimation':setTextWithOnMeasure(This, Argument1, Argument2).
 
 setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        case (erlang:get({This, lastText}) =/= Text) of
+        case (erlang:get({This, 'lastText_pCustomTextAnimation'}) =/= Text) of
             true ->
             erlang:put({This, hasChanged}, true),
-            erlang:put({This, lastText}, Text),
+            erlang:put({This, 'lastText_pCustomTextAnimation'}, Text),
             'TextAnimation':setText(This, Text);
             false -> ok
         end;
@@ -88,17 +88,17 @@ setText(This, Argument1) ->
     'TextAnimation':setText(This, Argument1).
 
 getText(This) ->
-        erlang:get({This, lastText}).
+        erlang:get({This, 'lastText_pCustomTextAnimation'}).
 
 getWidth(This) ->
         case erlang:get({This, hasChanged}) of
             true ->
-            erlang:put({This, textWidth}, (fun(Target_N67189) -> (erlang:get({Target_N67189, '$class'})):stringWidth(Target_N67189, array:get(0, erlang:get({This, textArrayP}))) end)(erlang:get({This, font}))),
+            erlang:put({This, 'textWidth_pCustomTextAnimation'}, (fun(Target_N67190) -> (erlang:get({Target_N67190, '$class'})):stringWidth(Target_N67190, array:get(0, erlang:get({This, textArrayP}))) end)(erlang:get({This, font}))),
             erlang:put({This, hasChanged}, false);
             false -> ok
         end,
-        erlang:get({This, textWidth}).
+        erlang:get({This, 'textWidth_pCustomTextAnimation'}).
 
 getFontHeight(This) ->
-        (fun(Target_N67314) -> (erlang:get({Target_N67314, '$class'})):getHeight(Target_N67314) end)(erlang:get({This, font})).
+        (fun(Target_N67315) -> (erlang:get({Target_N67315, '$class'})):getHeight(Target_N67315) end)(erlang:get({This, font})).
 

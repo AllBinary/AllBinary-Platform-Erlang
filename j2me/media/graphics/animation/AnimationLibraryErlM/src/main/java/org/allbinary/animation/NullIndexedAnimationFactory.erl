@@ -27,7 +27,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, 'NULL_ANIMATION'}, 'NullIndexedAnimationInner':new()),
+    erlang:put({This, 'NULL_ANIMATION_pNullIndexedAnimationFactory'}, 'NullIndexedAnimationInner':new()),
     ok.
 
 
@@ -47,11 +47,11 @@ getFactoryInstance() ->
 
 % throws Exception
 getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        erlang:get({This, 'NULL_ANIMATION'}).
+        erlang:get({This, 'NULL_ANIMATION_pNullIndexedAnimationFactory'}).
 
 % throws Exception
 getInstanceAnimation(This, AnimationInterface) ->
-        erlang:get({This, 'NULL_ANIMATION'}).
+        erlang:get({This, 'NULL_ANIMATION_pNullIndexedAnimationFactory'}).
 
 setInitialScale(This, ScaleProperties) ->
         ok.

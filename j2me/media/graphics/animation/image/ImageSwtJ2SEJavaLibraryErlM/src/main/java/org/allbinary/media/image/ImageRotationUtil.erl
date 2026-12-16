@@ -30,8 +30,8 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, imageSwtRotationUtil}, 'ImageSwtRotationUtil':getInstance()),
-    erlang:put({This, features}, 'Features':getInstance()),
+    erlang:put({This, 'imageSwtRotationUtil_pImageRotationUtil'}, 'ImageSwtRotationUtil':getInstance()),
+    erlang:put({This, 'features_pImageRotationUtil'}, 'Features':getInstance()),
     ok.
 
 
@@ -52,7 +52,7 @@ new() ->
 rotateImage(This, OriginalImage, Image, TotalAngle) when is_integer(TotalAngle) ->
         try
         OriginalImage2 = OriginalImage,
-        case (fun(Target_N66102) -> (erlang:get({Target_N66102, '$class'})):isFeature(Target_N66102, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)(erlang:get({This, features})) of
+        case (fun(Target_N66102) -> (erlang:get({Target_N66102, '$class'})):isFeature(Target_N66102, erlang:get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) end)(erlang:get({This, 'features_pImageRotationUtil'})) of
             true ->
             case ((erlang:get({Image, '$class'})):getType(Image) >= erlang:get(allbinary_java:static_key('OpenGLESImage', 'TYPE'))) of
                 true ->
@@ -72,7 +72,7 @@ rotateImage(This, OriginalImage, Image, TotalAngle) when is_integer(TotalAngle) 
             SwtImage = Image,
             erlang:put({local, ?MODULE, 'N66055', copySwtImage}, (erlang:get({SwtImage, '$class'})):getImage(SwtImage)),
             erlang:put({local, ?MODULE, 'N66055', gc}, (erlang:get({SwtImage, '$class'})):getGc(SwtImage)),
-            (fun(Target_N66885) -> (erlang:get({Target_N66885, '$class'})):rotateImage(Target_N66885, OriginalSwtImage, erlang:get({local, ?MODULE, 'N66055', copySwtImage}), erlang:get({local, ?MODULE, 'N66055', gc}), TotalAngle) end)(erlang:get({This, imageSwtRotationUtil}));
+            (fun(Target_N66885) -> (erlang:get({Target_N66885, '$class'})):rotateImage(Target_N66885, OriginalSwtImage, erlang:get({local, ?MODULE, 'N66055', copySwtImage}), erlang:get({local, ?MODULE, 'N66055', gc}), TotalAngle) end)(erlang:get({This, 'imageSwtRotationUtil_pImageRotationUtil'}));
             false ->
             'PreLogUtil':put(allbinary_java:string_concat(["No rotation for: ", (erlang:get({Image, '$class'})):toString(Image)]), This, "rotateImage")
         end
