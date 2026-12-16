@@ -20,10 +20,10 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    erlang:put({This, currentGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-    erlang:put({This, previousGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-    erlang:put({This, newGeographicMapCellPosition}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
-    erlang:put({This, currentCellType}, erlang:get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'))),
+    erlang:put({This, 'currentGeographicMapCellPosition_pGeographicMapCellPositionTracking'}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, 'previousGeographicMapCellPosition_pGeographicMapCellPositionTracking'}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, 'newGeographicMapCellPosition_pGeographicMapCellPositionTracking'}, erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))),
+    erlang:put({This, 'currentCellType_pGeographicMapCellPositionTracking'}, erlang:get(allbinary_java:static_key('GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'))),
     ok.
 
 
@@ -40,13 +40,13 @@ new() ->
 
 % throws Exception
 getCurrentOverCellType(This, GeographicMap) ->
-        GeographicMapCellPosition = erlang:get({This, currentGeographicMapCellPosition}),
-        case (GeographicMapCellPosition =/= erlang:get({This, previousGeographicMapCellPosition})) of
+        GeographicMapCellPosition = erlang:get({This, 'currentGeographicMapCellPosition_pGeographicMapCellPositionTracking'}),
+        case (GeographicMapCellPosition =/= erlang:get({This, 'previousGeographicMapCellPosition_pGeographicMapCellPositionTracking'})) of
             true ->
-            erlang:put({This, currentCellType}, (erlang:get({GeographicMap, '$class'})):getCellTypeAt(GeographicMap, GeographicMapCellPosition));
+            erlang:put({This, 'currentCellType_pGeographicMapCellPositionTracking'}, (erlang:get({GeographicMap, '$class'})):getCellTypeAt(GeographicMap, GeographicMapCellPosition));
             false -> ok
         end,
-        erlang:get({This, currentCellType}).
+        erlang:get({This, 'currentCellType_pGeographicMapCellPositionTracking'}).
 
 % throws Exception
 updateStart(This, GameCanvasInterface, Layer) ->
@@ -55,10 +55,10 @@ updateStart(This, GameCanvasInterface, Layer) ->
             true ->
             GeographicMapCompositeInterface = (erlang:get({GameCanvasInterface, '$class'})):getLayerManager(GameCanvasInterface),
             GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-            erlang:put({This, newGeographicMapCellPosition}, (erlang:get({GeographicMapInterface, '$class'})):getCellPositionAtXY(GeographicMapInterface, ((erlang:get({Layer, '$class'})):getXP(Layer) + (erlang:get({Layer, '$class'})):getHalfWidth(Layer)), ((erlang:get({Layer, '$class'})):getYP(Layer) + (erlang:get({Layer, '$class'})):getHalfHeight(Layer)))),
-            case (erlang:get({This, newGeographicMapCellPosition}) =/= erlang:get({This, currentGeographicMapCellPosition})) of
+            erlang:put({This, 'newGeographicMapCellPosition_pGeographicMapCellPositionTracking'}, (erlang:get({GeographicMapInterface, '$class'})):getCellPositionAtXY(GeographicMapInterface, ((erlang:get({Layer, '$class'})):getXP(Layer) + (erlang:get({Layer, '$class'})):getHalfWidth(Layer)), ((erlang:get({Layer, '$class'})):getYP(Layer) + (erlang:get({Layer, '$class'})):getHalfHeight(Layer)))),
+            case (erlang:get({This, 'newGeographicMapCellPosition_pGeographicMapCellPositionTracking'}) =/= erlang:get({This, 'currentGeographicMapCellPosition_pGeographicMapCellPositionTracking'})) of
                 true ->
-                erlang:put({This, currentGeographicMapCellPosition}, erlang:get({This, newGeographicMapCellPosition})),
+                erlang:put({This, 'currentGeographicMapCellPosition_pGeographicMapCellPositionTracking'}, erlang:get({This, 'newGeographicMapCellPosition_pGeographicMapCellPositionTracking'})),
                 throw({'$return', true});
                 false -> ok
             end;
@@ -69,9 +69,9 @@ updateStart(This, GameCanvasInterface, Layer) ->
 
 updateEnd(This) ->
         try
-        case (erlang:get({This, currentGeographicMapCellPosition}) =/= erlang:get({This, previousGeographicMapCellPosition})) of
+        case (erlang:get({This, 'currentGeographicMapCellPosition_pGeographicMapCellPositionTracking'}) =/= erlang:get({This, 'previousGeographicMapCellPosition_pGeographicMapCellPositionTracking'})) of
             true ->
-            erlang:put({This, previousGeographicMapCellPosition}, erlang:get({This, currentGeographicMapCellPosition})),
+            erlang:put({This, 'previousGeographicMapCellPosition_pGeographicMapCellPositionTracking'}, erlang:get({This, 'currentGeographicMapCellPosition_pGeographicMapCellPositionTracking'})),
             throw({'$return', true});
             false -> ok
         end,
@@ -79,8 +79,8 @@ updateEnd(This) ->
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 getPreviousGeographicMapCellPosition(This) ->
-        erlang:get({This, previousGeographicMapCellPosition}).
+        erlang:get({This, 'previousGeographicMapCellPosition_pGeographicMapCellPositionTracking'}).
 
 getCurrentGeographicMapCellPosition(This) ->
-        erlang:get({This, currentGeographicMapCellPosition}).
+        erlang:get({This, 'currentGeographicMapCellPosition_pGeographicMapCellPositionTracking'}).
 

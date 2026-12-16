@@ -33,7 +33,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, 'list_pGeographicMapCellPositionEventHandler'}, 'BasicArrayListD':new()),
     ok.
 
 
@@ -53,26 +53,26 @@ new() ->
         ok.
 
 addListener(This, MiniMapLayer) ->
-        case (not (fun(Target_N66023) -> (erlang:get({Target_N66023, '$class'})):contains(Target_N66023, MiniMapLayer) end)(erlang:get({This, list}))) of
+        case (not (fun(Target_N66023) -> (erlang:get({Target_N66023, '$class'})):contains(Target_N66023, MiniMapLayer) end)(erlang:get({This, 'list_pGeographicMapCellPositionEventHandler'}))) of
             true ->
-            (fun(Target_N66062) -> (erlang:get({Target_N66062, '$class'})):add(Target_N66062, MiniMapLayer) end)(erlang:get({This, list}));
+            (fun(Target_N66062) -> (erlang:get({Target_N66062, '$class'})):add(Target_N66062, MiniMapLayer) end)(erlang:get({This, 'list_pGeographicMapCellPositionEventHandler'}));
             false -> ok
         end.
 
 removeAllListeners(This) ->
-        (fun(Target_N66144) -> (erlang:get({Target_N66144, '$class'})):clear(Target_N66144) end)(erlang:get({This, list})),
+        (fun(Target_N66144) -> (erlang:get({Target_N66144, '$class'})):clear(Target_N66144) end)(erlang:get({This, 'list_pGeographicMapCellPositionEventHandler'})),
         'BasicEventHandler':removeAllListeners(This).
 
 removeListener(This, EventListenerInterface) ->
-        (fun(Target_N66218) -> (erlang:get({Target_N66218, '$class'})):remove(Target_N66218, EventListenerInterface) end)(erlang:get({This, list})),
+        (fun(Target_N66218) -> (erlang:get({Target_N66218, '$class'})):remove(Target_N66218, EventListenerInterface) end)(erlang:get({This, 'list_pGeographicMapCellPositionEventHandler'})),
         'BasicEventHandler':removeListener(This, EventListenerInterface).
 
 % throws Exception
 fireEvent(This, EventObject) ->
-        erlang:put({local, ?MODULE, 'N66323', index}, (fun(Target_N66607) -> (erlang:get({Target_N66607, '$class'})):size(Target_N66607) end)(erlang:get({This, list}))),
+        erlang:put({local, ?MODULE, 'N66323', index}, (fun(Target_N66607) -> (erlang:get({Target_N66607, '$class'})):size(Target_N66607) end)(erlang:get({This, 'list_pGeographicMapCellPositionEventHandler'}))),
         (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66323', index}, erlang:get({local, ?MODULE, 'N66323', index}) - 1), erlang:get({local, ?MODULE, 'N66323', index}) end >= 0) of true ->
             try
-                MiniMapLayer = (fun(Target_N66361) -> (erlang:get({Target_N66361, '$class'})):get(Target_N66361, erlang:get({local, ?MODULE, 'N66323', index})) end)(erlang:get({This, list})),
+                MiniMapLayer = (fun(Target_N66361) -> (erlang:get({Target_N66361, '$class'})):get(Target_N66361, erlang:get({local, ?MODULE, 'N66323', index})) end)(erlang:get({This, 'list_pGeographicMapCellPositionEventHandler'})),
                 (erlang:get({MiniMapLayer, '$class'})):onGeographicMapCellPositionEvent(MiniMapLayer, EventObject)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 (fun(Target_N66474) -> (erlang:get({Target_N66474, '$class'})):put(Target_N66474, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
@@ -84,10 +84,10 @@ fireEvent(This, EventObject) ->
 % throws Exception
 fireRemoveEvent(This, EventObject) ->
         List = erlang:get({This, eventListenerInterfaceList}),
-        erlang:put({local, ?MODULE, 'N66724', index}, (fun(Target_N67046) -> (erlang:get({Target_N67046, '$class'})):size(Target_N67046) end)(erlang:get({This, list}))),
+        erlang:put({local, ?MODULE, 'N66724', index}, (fun(Target_N67046) -> (erlang:get({Target_N67046, '$class'})):size(Target_N67046) end)(erlang:get({This, 'list_pGeographicMapCellPositionEventHandler'}))),
         (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66724', index}, erlang:get({local, ?MODULE, 'N66724', index}) - 1), erlang:get({local, ?MODULE, 'N66724', index}) end >= 0) of true ->
             try
-                MiniMapLayer = (fun(Target_N66800) -> (erlang:get({Target_N66800, '$class'})):get(Target_N66800, erlang:get({local, ?MODULE, 'N66724', index})) end)(erlang:get({This, list})),
+                MiniMapLayer = (fun(Target_N66800) -> (erlang:get({Target_N66800, '$class'})):get(Target_N66800, erlang:get({local, ?MODULE, 'N66724', index})) end)(erlang:get({This, 'list_pGeographicMapCellPositionEventHandler'})),
                 (erlang:get({MiniMapLayer, '$class'})):onRemoveGeographicMapCellPositionEvent(MiniMapLayer, EventObject)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 (fun(Target_N66913) -> (erlang:get({Target_N66913, '$class'})):put(Target_N66913, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))
@@ -105,7 +105,7 @@ fireRemoveEvent(This, EventObject) ->
             catch _:E_N67338 when E_N67338 =/= '$break', E_N67338 =/= '$continue', (not is_tuple(E_N67338) orelse element(1, E_N67338) =/= '$return') ->
                 (fun(Target_N67349) -> (erlang:get({Target_N67349, '$class'})):put(Target_N67349, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E_N67338) end)(erlang:get({This, logUtil}))
             end
-        end, lists:seq(0, Size - 1)).
+        end, allbinary_java:seq(0, Size - 1)).
 
 % throws Exception
 process(This, EventObject, EventListenerInterface) ->

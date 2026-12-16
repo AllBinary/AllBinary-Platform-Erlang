@@ -26,9 +26,9 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, 'MESSAGE'}, "Cell Position should have been cached!!!"),
-    erlang:put({This, 'ERROR'}, "Error: "),
-    erlang:put({This, 'EQUAL'}, " == "),
+    erlang:put({This, 'MESSAGE_pGeographicMapDirectionUtil'}, "Cell Position should have been cached!!!"),
+    erlang:put({This, 'ERROR_pGeographicMapDirectionUtil'}, "Error: "),
+    erlang:put({This, 'EQUAL_pGeographicMapDirectionUtil'}, " == "),
     ok.
 
 
@@ -76,7 +76,7 @@ getDirectionFromCellPositionToAdjacentCellPosition(This, FromGeographicMapCellPo
             false ->
             case ((FromRow =:= GoRow) andalso (FromColumn =:= GoColumn)) of
             true ->
-            erlang:error({'Exception', erlang:get({This, 'MESSAGE'})});
+            erlang:error({'Exception', erlang:get({This, 'MESSAGE_pGeographicMapDirectionUtil'})});
             false -> ok
         end
         end
@@ -150,7 +150,7 @@ getEightDirectionFromCellPositionToAdjacentCellPosition(This, FromGeographicMapC
             false ->
             case ((FromRow =:= GoRow) andalso (FromColumn =:= GoColumn)) of
             true ->
-            erlang:error({'Exception', erlang:get({This, 'MESSAGE'})});
+            erlang:error({'Exception', erlang:get({This, 'MESSAGE_pGeographicMapDirectionUtil'})});
             false -> ok
         end
         end
@@ -260,9 +260,9 @@ getEightDirectionFromCellPositionToCellPosition(This, FromGeographicMapCellPosit
         end
         end,
         StringBuffer = 'StringMaker':new(),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'ERROR'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'ERROR_pGeographicMapDirectionUtil'})),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'CellPosition':toStringCellPosition(FromGeographicMapCellPosition)),
-        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'EQUAL'})),
+        (erlang:get({StringBuffer, '$class'})):append(StringBuffer, erlang:get({This, 'EQUAL_pGeographicMapDirectionUtil'})),
         (erlang:get({StringBuffer, '$class'})):append(StringBuffer, 'CellPosition':toStringCellPosition(ToGeographicMapCellPosition)),
         erlang:error({'Exception', (erlang:get({StringBuffer, '$class'})):toString(StringBuffer)})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.

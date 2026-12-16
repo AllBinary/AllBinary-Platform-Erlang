@@ -24,7 +24,7 @@ static_init() ->
 
 init_fields(This) ->
     erlang:put({This, logUtil}, 'LogUtil':getInstance()),
-    erlang:put({This, geographicMapCellTypeArray}, array:new(512, {default, undefined})),
+    erlang:put({This, 'geographicMapCellTypeArray_pGeographicMapCellTypeFactory'}, array:new(512, {default, undefined})),
     ok.
 
 new() ->
@@ -42,10 +42,10 @@ getInstance() ->
         erlang:get(allbinary_java:static_key('GeographicMapCellTypeFactory', instance)).
 
 get(This, Type) when is_integer(Type) ->
-        array:get(Type, erlang:get({This, geographicMapCellTypeArray})).
+        array:get(Type, erlang:get({This, 'geographicMapCellTypeArray_pGeographicMapCellTypeFactory'})).
 
 getGeographicMapCellTypeArray(This) ->
-        erlang:get({This, geographicMapCellTypeArray}).
+        erlang:get({This, 'geographicMapCellTypeArray_pGeographicMapCellTypeFactory'}).
 
 getStartType(This) ->
         erlang:error({'RuntimeException'}).

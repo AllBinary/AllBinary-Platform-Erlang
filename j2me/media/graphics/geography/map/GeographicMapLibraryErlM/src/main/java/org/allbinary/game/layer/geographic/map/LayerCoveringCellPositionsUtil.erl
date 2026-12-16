@@ -27,7 +27,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, cellPositionsUtil}, 'CellPositionsUtil':getInstance()),
+    erlang:put({This, 'cellPositionsUtil_pLayerCoveringCellPositionsUtil'}, 'CellPositionsUtil':getInstance()),
     ok.
 
 new() ->
@@ -64,5 +64,5 @@ getAll(This, GeographicMapInterface, TopLeftGeographicMapCellPosition, LayerInte
             erlang:put({local, ?MODULE, 'N66208', rows}, 1);
             false -> ok
         end,
-        (fun(Target_N66463) -> (erlang:get({Target_N66463, '$class'})):getAll(Target_N66463, GeographicMapInterface, TopLeftGeographicMapCellPosition, erlang:get({local, ?MODULE, 'N66208', columns}), erlang:get({local, ?MODULE, 'N66208', rows}), ReusableList) end)(erlang:get({This, cellPositionsUtil})).
+        (fun(Target_N66463) -> (erlang:get({Target_N66463, '$class'})):getAll(Target_N66463, GeographicMapInterface, TopLeftGeographicMapCellPosition, erlang:get({local, ?MODULE, 'N66208', columns}), erlang:get({local, ?MODULE, 'N66208', rows}), ReusableList) end)(erlang:get({This, 'cellPositionsUtil_pLayerCoveringCellPositionsUtil'})).
 

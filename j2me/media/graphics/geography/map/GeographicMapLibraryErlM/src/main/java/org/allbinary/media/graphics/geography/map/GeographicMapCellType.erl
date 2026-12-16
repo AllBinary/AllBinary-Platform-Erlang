@@ -26,7 +26,7 @@ static_init() ->
 
 init_fields(This) ->
     erlang:put({This, logUtil}, 'LogUtil':getInstance()),
-    allbinary_java:init_field(This, type, 0),
+    allbinary_java:init_field(This, 'type_pGeographicMapCellType', 0),
     ok.
 
 
@@ -39,14 +39,15 @@ new(Type, Reset) when is_integer(Type), is_integer(Reset) ->
 
 '$init'(This, Type, Reset) when is_integer(Type), is_integer(Reset) ->
     init_fields(This),
-        erlang:put({This, type}, Type),
+        erlang:put({This, 'type_pGeographicMapCellType'}, Type),
         case (Type =/= 'Integer':'MIN_VALUE'()) of
             true ->
             GeographicMapCellTypeFactory = 'GeographicMapCellTypeFactory':getInstance(),
             erlang:put({local, ?MODULE, 'N65877', geographicMapCellTypeArray}, (erlang:get({GeographicMapCellTypeFactory, '$class'})):getGeographicMapCellTypeArray(GeographicMapCellTypeFactory)),
             case ((array:get(Type, erlang:get({local, ?MODULE, 'N65877', geographicMapCellTypeArray})) =:= undefined) orelse (Reset =:= 1)) of
                 true ->
-                erlang:put({local, ?MODULE, 'N65877', geographicMapCellTypeArray}, array:set(Type, This, erlang:get({local, ?MODULE, 'N65877', geographicMapCellTypeArray})));
+                OutArrayOld_N66180 = erlang:get({local, ?MODULE, 'N65877', geographicMapCellTypeArray}),
+            erlang:put({local, ?MODULE, 'N65877', geographicMapCellTypeArray}, array:set(Type, This, erlang:get({local, ?MODULE, 'N65877', geographicMapCellTypeArray}))), allbinary_java:publish_array_update(OutArrayOld_N66180, erlang:get({local, ?MODULE, 'N65877', geographicMapCellTypeArray}));
                 false ->
                 case (Reset =/= (-1)) of
                     true ->
@@ -58,8 +59,8 @@ new(Type, Reset) when is_integer(Type), is_integer(Reset) ->
         end.
 
 getType(This) ->
-        erlang:get({This, type}).
+        erlang:get({This, 'type_pGeographicMapCellType'}).
 
 toString(This) ->
-        (fun(Target_N66328) -> (erlang:get({Target_N66328, '$class'})):toString(Target_N66328) end)((fun(Target_N66335) -> (erlang:get({Target_N66335, '$class'})):getAt(Target_N66335, erlang:get({This, type})) end)('SmallIntegerSingletonFactory':getInstance())).
+        (fun(Target_N66328) -> (erlang:get({Target_N66328, '$class'})):toString(Target_N66328) end)((fun(Target_N66335) -> (erlang:get({Target_N66335, '$class'})):getAt(Target_N66335, erlang:get({This, 'type_pGeographicMapCellType'})) end)('SmallIntegerSingletonFactory':getInstance())).
 

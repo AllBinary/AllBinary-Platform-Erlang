@@ -25,8 +25,8 @@
     apply('CellPosition', Function, Arguments).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, point, undefined),
-    allbinary_java:init_field(This, midPoint, undefined),
+    allbinary_java:init_field(This, 'point_pGeographicMapCellPosition', undefined),
+    allbinary_java:init_field(This, 'midPoint_pGeographicMapCellPosition', undefined),
     ok.
 
 
@@ -43,15 +43,15 @@ new(Column, Row, Columns, Rows, Width, Height) when is_integer(Column), is_integ
         X = ((erlang:get({This, '$class'})):getColumn(This) * Width),
         Y = ((erlang:get({This, '$class'})):getRow(This) * Height),
         PointFactory = 'PointFactory':getInstance(),
-        erlang:put({This, point}, (erlang:get({PointFactory, '$class'})):createXY(PointFactory, X, Y)),
-        erlang:put({This, midPoint}, (erlang:get({PointFactory, '$class'})):createXY(PointFactory, (X + ((Width bsr 1))), (Y + ((Height bsr 1))))).
+        erlang:put({This, 'point_pGeographicMapCellPosition'}, (erlang:get({PointFactory, '$class'})):createXY(PointFactory, X, Y)),
+        erlang:put({This, 'midPoint_pGeographicMapCellPosition'}, (erlang:get({PointFactory, '$class'})):createXY(PointFactory, (X + ((Width bsr 1))), (Y + ((Height bsr 1))))).
 
 getPoint(This) ->
-        erlang:get({This, point}).
+        erlang:get({This, 'point_pGeographicMapCellPosition'}).
 
 getMidPoint(This) ->
-        erlang:get({This, midPoint}).
+        erlang:get({This, 'midPoint_pGeographicMapCellPosition'}).
 
 setMidPoint(This, MidPoint) ->
-        erlang:put({This, midPoint}, MidPoint).
+        erlang:put({This, 'midPoint_pGeographicMapCellPosition'}, MidPoint).
 

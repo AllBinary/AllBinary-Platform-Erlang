@@ -32,7 +32,7 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, list}, 'BasicArrayListD':new()),
+    erlang:put({This, 'list_pGeographicMapEventHandler'}, 'BasicArrayListD':new()),
     ok.
 
 
@@ -52,25 +52,25 @@ new() ->
         ok.
 
 addListener(This, GameLayer) ->
-        case (not (fun(Target_N65977) -> (erlang:get({Target_N65977, '$class'})):contains(Target_N65977, GameLayer) end)(erlang:get({This, list}))) of
+        case (not (fun(Target_N65977) -> (erlang:get({Target_N65977, '$class'})):contains(Target_N65977, GameLayer) end)(erlang:get({This, 'list_pGeographicMapEventHandler'}))) of
             true ->
-            (fun(Target_N66016) -> (erlang:get({Target_N66016, '$class'})):add(Target_N66016, GameLayer) end)(erlang:get({This, list}));
+            (fun(Target_N66016) -> (erlang:get({Target_N66016, '$class'})):add(Target_N66016, GameLayer) end)(erlang:get({This, 'list_pGeographicMapEventHandler'}));
             false -> ok
         end.
 
 removeAllListeners(This) ->
-        (fun(Target_N66098) -> (erlang:get({Target_N66098, '$class'})):clear(Target_N66098) end)(erlang:get({This, list})),
+        (fun(Target_N66098) -> (erlang:get({Target_N66098, '$class'})):clear(Target_N66098) end)(erlang:get({This, 'list_pGeographicMapEventHandler'})),
         'BasicEventHandler':removeAllListeners(This).
 
 removeListener(This, EventListenerInterface) ->
-        (fun(Target_N66172) -> (erlang:get({Target_N66172, '$class'})):remove(Target_N66172, EventListenerInterface) end)(erlang:get({This, list})),
+        (fun(Target_N66172) -> (erlang:get({Target_N66172, '$class'})):remove(Target_N66172, EventListenerInterface) end)(erlang:get({This, 'list_pGeographicMapEventHandler'})),
         'BasicEventHandler':removeListener(This, EventListenerInterface).
 
 fireEvent(This) ->
-        erlang:put({local, ?MODULE, 'N66277', index}, (fun(Target_N66538) -> (erlang:get({Target_N66538, '$class'})):size(Target_N66538) end)(erlang:get({This, list}))),
+        erlang:put({local, ?MODULE, 'N66277', index}, (fun(Target_N66538) -> (erlang:get({Target_N66538, '$class'})):size(Target_N66538) end)(erlang:get({This, 'list_pGeographicMapEventHandler'}))),
         (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N66277', index}, erlang:get({local, ?MODULE, 'N66277', index}) - 1), erlang:get({local, ?MODULE, 'N66277', index}) end >= 0) of true ->
             try
-                GameLayer = (fun(Target_N66315) -> (erlang:get({Target_N66315, '$class'})):get(Target_N66315, erlang:get({local, ?MODULE, 'N66277', index})) end)(erlang:get({This, list})),
+                GameLayer = (fun(Target_N66315) -> (erlang:get({Target_N66315, '$class'})):get(Target_N66315, erlang:get({local, ?MODULE, 'N66277', index})) end)(erlang:get({This, 'list_pGeographicMapEventHandler'})),
                 (erlang:get({GameLayer, '$class'})):move(GameLayer)
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 (fun(Target_N66405) -> (erlang:get({Target_N66405, '$class'})):put(Target_N66405, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E) end)(erlang:get({This, logUtil}))

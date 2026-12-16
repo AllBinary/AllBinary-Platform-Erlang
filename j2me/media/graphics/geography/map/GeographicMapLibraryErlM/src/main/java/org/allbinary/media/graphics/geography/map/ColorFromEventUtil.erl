@@ -25,8 +25,8 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, 'YELLOW'}, erlang:get({'BasicColorFactory':getInstance(), 'YELLOW'})),
-    erlang:put({This, 'COLOR_INT'}, (fun(Target_N65869) -> (erlang:get({Target_N65869, '$class'})):intValue(Target_N65869) end)(erlang:get({This, 'YELLOW'}))),
+    erlang:put({This, 'YELLOW_pColorFromEventUtil'}, erlang:get({'BasicColorFactory':getInstance(), 'YELLOW'})),
+    erlang:put({This, 'COLOR_INT'}, (fun(Target_N65869) -> (erlang:get({Target_N65869, '$class'})):intValue(Target_N65869) end)(erlang:get({This, 'YELLOW_pColorFromEventUtil'}))),
     ok.
 
 new() ->
@@ -44,7 +44,7 @@ getInstance() ->
         erlang:get(allbinary_java:static_key('ColorFromEventUtil', instance)).
 
 getForegroundColor(This, GameCanvasInterface) ->
-        erlang:put({local, ?MODULE, 'N65899', color}, erlang:get({This, 'YELLOW'})),
+        erlang:put({local, ?MODULE, 'N65899', color}, erlang:get({This, 'YELLOW_pColorFromEventUtil'})),
         GeographicMapCompositeInterface = (erlang:get({GameCanvasInterface, '$class'})):getLayerManager(GameCanvasInterface),
         GeographicMapInterface = array:get(0, (erlang:get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
         case (GeographicMapInterface =/= undefined) of

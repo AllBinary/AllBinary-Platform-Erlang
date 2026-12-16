@@ -20,8 +20,8 @@
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
 
 init_fields(This) ->
-    allbinary_java:init_field(This, geographicMapCellPositionEvent, undefined),
-    erlang:put({This, geographicMapCellPositionEventHandler}, 'GeographicMapCellPositionEventHandler':getInstance()),
+    allbinary_java:init_field(This, 'geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil', undefined),
+    erlang:put({This, 'geographicMapCellPositionEventHandler_pGeographicMapCellPositionEventUtil'}, 'GeographicMapCellPositionEventHandler':getInstance()),
     ok.
 
 
@@ -34,15 +34,15 @@ new(AnyType) ->
 
 '$init'(This, AnyType) ->
     init_fields(This),
-        erlang:put({This, geographicMapCellPositionEvent}, 'GeographicMapCellPositionEvent':new(AnyType, erlang:get({'CellPositionFactory':getInstance(), 'NONE'}))).
+        erlang:put({This, 'geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil'}, 'GeographicMapCellPositionEvent':new(AnyType, erlang:get({'CellPositionFactory':getInstance(), 'NONE'}))).
 
 % throws Exception
 update(This, GeographicMapCellPositionTracking) ->
-        (fun(Target_N65867) -> (erlang:get({Target_N65867, '$class'})):setGeographicMapCellPosition(Target_N65867, (erlang:get({GeographicMapCellPositionTracking, '$class'})):getCurrentGeographicMapCellPosition(GeographicMapCellPositionTracking)) end)(erlang:get({This, geographicMapCellPositionEvent})),
-        (fun(Target_N65909) -> (erlang:get({Target_N65909, '$class'})):fireEvent(Target_N65909, erlang:get({This, geographicMapCellPositionEvent})) end)(erlang:get({This, geographicMapCellPositionEventHandler})).
+        (fun(Target_N65867) -> (erlang:get({Target_N65867, '$class'})):setGeographicMapCellPosition(Target_N65867, (erlang:get({GeographicMapCellPositionTracking, '$class'})):getCurrentGeographicMapCellPosition(GeographicMapCellPositionTracking)) end)(erlang:get({This, 'geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil'})),
+        (fun(Target_N65909) -> (erlang:get({Target_N65909, '$class'})):fireEvent(Target_N65909, erlang:get({This, 'geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil'})) end)(erlang:get({This, 'geographicMapCellPositionEventHandler_pGeographicMapCellPositionEventUtil'})).
 
 % throws Exception
 remove(This, GeographicMapCellPositionTracking) ->
-        (fun(Target_N66002) -> (erlang:get({Target_N66002, '$class'})):setGeographicMapCellPosition(Target_N66002, (erlang:get({GeographicMapCellPositionTracking, '$class'})):getCurrentGeographicMapCellPosition(GeographicMapCellPositionTracking)) end)(erlang:get({This, geographicMapCellPositionEvent})),
-        (fun(Target_N66044) -> (erlang:get({Target_N66044, '$class'})):fireRemoveEvent(Target_N66044, erlang:get({This, geographicMapCellPositionEvent})) end)(erlang:get({This, geographicMapCellPositionEventHandler})).
+        (fun(Target_N66002) -> (erlang:get({Target_N66002, '$class'})):setGeographicMapCellPosition(Target_N66002, (erlang:get({GeographicMapCellPositionTracking, '$class'})):getCurrentGeographicMapCellPosition(GeographicMapCellPositionTracking)) end)(erlang:get({This, 'geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil'})),
+        (fun(Target_N66044) -> (erlang:get({Target_N66044, '$class'})):fireRemoveEvent(Target_N66044, erlang:get({This, 'geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil'})) end)(erlang:get({This, 'geographicMapCellPositionEventHandler_pGeographicMapCellPositionEventUtil'})).
 

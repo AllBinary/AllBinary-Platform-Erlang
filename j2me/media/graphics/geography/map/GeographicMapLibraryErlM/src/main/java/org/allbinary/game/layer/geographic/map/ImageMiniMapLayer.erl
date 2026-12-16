@@ -29,8 +29,8 @@
     apply('MiniMapLayer', Function, Arguments).
 
 init_fields(This) ->
-    erlang:put({This, image}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
-    erlang:put({This, anchor}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
+    erlang:put({This, 'image_pImageMiniMapLayer'}, erlang:get(allbinary_java:static_key('NullImage', 'NULL_IMAGE'))),
+    erlang:put({This, 'anchor_pImageMiniMapLayer'}, erlang:get(allbinary_java:static_key('Anchor', 'TOP_LEFT'))),
     ok.
 
 
@@ -49,9 +49,9 @@ new(GeographicMapInterface, ViewPosition) ->
 init(This) ->
         AWidth = (fun(Target_N65959) -> (erlang:get({Target_N65959, '$class'})):getWidth(Target_N65959) end)(erlang:get({This, allBinaryTiledLayer})),
         AHeight = (fun(Target_N66001) -> (erlang:get({Target_N66001, '$class'})):getHeight(Target_N66001) end)(erlang:get({This, allBinaryTiledLayer})),
-        erlang:put({This, image}, 'PaintableToImageUtil':getImage(erlang:get({This, allBinaryTiledLayer}), AWidth, AHeight)).
+        erlang:put({This, 'image_pImageMiniMapLayer'}, 'PaintableToImageUtil':getImage(erlang:get({This, allBinaryTiledLayer}), AWidth, AHeight)).
 
 paint(This, Graphics) ->
-        (erlang:get({Graphics, '$class'})):drawImage(Graphics, erlang:get({This, image}), erlang:get({This, x}), erlang:get({This, y}), erlang:get({This, anchor})),
+        (erlang:get({Graphics, '$class'})):drawImage(Graphics, erlang:get({This, 'image_pImageMiniMapLayer'}), erlang:get({This, x}), erlang:get({This, y}), erlang:get({This, 'anchor_pImageMiniMapLayer'})),
         (erlang:get({This, '$class'})):paintDots(This, Graphics).
 

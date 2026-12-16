@@ -25,8 +25,8 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, reusableSingleThreadedSurroundingList}, 'BasicArrayListS':new(8)),
-    erlang:put({This, surroundArray}, array:from_list([array:from_list([(-1), (-1)]), array:from_list([0, (-1)]), array:from_list([1, (-1)]), array:from_list([(-1), 1]), array:from_list([0, 1]), array:from_list([1, 1]), array:from_list([1, 0]), array:from_list([(-1), 0])])),
+    erlang:put({This, 'reusableSingleThreadedSurroundingList_pCellPositionsUtil'}, 'BasicArrayListS':new(8)),
+    erlang:put({This, 'surroundArray_pCellPositionsUtil'}, array:from_list([array:from_list([(-1), (-1)]), array:from_list([0, (-1)]), array:from_list([1, (-1)]), array:from_list([(-1), 1]), array:from_list([0, 1]), array:from_list([1, 1]), array:from_list([1, 0]), array:from_list([(-1), 0])])),
     ok.
 
 new() ->
@@ -59,8 +59,8 @@ getAll(This, GeographicMapInterface, TopRightGeographicMapCellPosition, Columns,
             lists:foreach(fun(ColumnIndex) ->
                 GeographicMapCellPosition = (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((erlang:get({TopRightGeographicMapCellPosition, '$class'})):getColumn(TopRightGeographicMapCellPosition) + ColumnIndex), ((erlang:get({TopRightGeographicMapCellPosition, '$class'})):getRow(TopRightGeographicMapCellPosition) + RowIndex)),
                 (erlang:get({ReusableList, '$class'})):add(ReusableList, GeographicMapCellPosition)
-            end, lists:seq(0, Columns - 1))
-        end, lists:seq(0, Rows - 1)),
+            end, allbinary_java:seq(0, Columns - 1))
+        end, allbinary_java:seq(0, Rows - 1)),
         ReusableList
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
@@ -69,7 +69,7 @@ getAllSurrounding(This, GeographicMapInterface, OccupyList, ReusableList) ->
         (erlang:get({ReusableList, '$class'})):clear(ReusableList),
         lists:foreach(fun(Index) ->
             LayerGeographicMapCellPosition = (erlang:get({OccupyList, '$class'})):get(OccupyList, Index),
-            SurroundingGeographicMapCellPositionList = (erlang:get({This, '$class'})):getAllSurroundingAt(This, GeographicMapInterface, LayerGeographicMapCellPosition, erlang:get({This, reusableSingleThreadedSurroundingList})),
+            SurroundingGeographicMapCellPositionList = (erlang:get({This, '$class'})):getAllSurroundingAt(This, GeographicMapInterface, LayerGeographicMapCellPosition, erlang:get({This, 'reusableSingleThreadedSurroundingList_pCellPositionsUtil'})),
             lists:foreach(fun(Index2) ->
                 GeographicMapCellPosition = (erlang:get({SurroundingGeographicMapCellPositionList, '$class'})):get(SurroundingGeographicMapCellPositionList, Index2),
                 case ((not (erlang:get({ReusableList, '$class'})):contains(ReusableList, GeographicMapCellPosition)) andalso (not (erlang:get({OccupyList, '$class'})):contains(OccupyList, GeographicMapCellPosition))) of
@@ -77,8 +77,8 @@ getAllSurrounding(This, GeographicMapInterface, OccupyList, ReusableList) ->
                     (erlang:get({ReusableList, '$class'})):add(ReusableList, GeographicMapCellPosition);
                     false -> ok
                 end
-            end, lists:seq(((erlang:get({SurroundingGeographicMapCellPositionList, '$class'})):size(SurroundingGeographicMapCellPositionList) - 1), 0, -1))
-        end, lists:seq(((erlang:get({OccupyList, '$class'})):size(OccupyList) - 1), 0, -1)),
+            end, allbinary_java:seq(((erlang:get({SurroundingGeographicMapCellPositionList, '$class'})):size(SurroundingGeographicMapCellPositionList) - 1), 0, -1))
+        end, allbinary_java:seq(((erlang:get({OccupyList, '$class'})):size(OccupyList) - 1), 0, -1)),
         ReusableList.
 
 % throws Exception
@@ -89,14 +89,14 @@ getAllSurroundingAt(This, GeographicMapInterface, LayerGeographicMapCellPosition
         erlang:put({local, ?MODULE, 'N67522', row}, 0),
         erlang:put({local, ?MODULE, 'N67522', column}, 0),
         lists:foreach(fun(Index) ->
-            erlang:put({local, ?MODULE, 'N67522', column}, ((erlang:get({LayerGeographicMapCellPosition, '$class'})):getColumn(LayerGeographicMapCellPosition) + array:get(0, array:get(Index, erlang:get({This, surroundArray}))))),
-            erlang:put({local, ?MODULE, 'N67522', row}, ((erlang:get({LayerGeographicMapCellPosition, '$class'})):getRow(LayerGeographicMapCellPosition) + array:get(1, array:get(Index, erlang:get({This, surroundArray}))))),
+            erlang:put({local, ?MODULE, 'N67522', column}, ((erlang:get({LayerGeographicMapCellPosition, '$class'})):getColumn(LayerGeographicMapCellPosition) + array:get(0, array:get(Index, erlang:get({This, 'surroundArray_pCellPositionsUtil'}))))),
+            erlang:put({local, ?MODULE, 'N67522', row}, ((erlang:get({LayerGeographicMapCellPosition, '$class'})):getRow(LayerGeographicMapCellPosition) + array:get(1, array:get(Index, erlang:get({This, 'surroundArray_pCellPositionsUtil'}))))),
             case (erlang:get({TiledLayer, '$class'})):isOnTileLayer(TiledLayer, erlang:get({local, ?MODULE, 'N67522', column}), erlang:get({local, ?MODULE, 'N67522', row})) of
                 true ->
                 GeographicMapCellPosition = (erlang:get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, erlang:get({local, ?MODULE, 'N67522', column}), erlang:get({local, ?MODULE, 'N67522', row})),
                 (erlang:get({ReusableSurroundingList, '$class'})):add(ReusableSurroundingList, GeographicMapCellPosition);
                 false -> ok
             end
-        end, lists:seq(0, 8 - 1)),
+        end, allbinary_java:seq(0, 8 - 1)),
         ReusableSurroundingList.
 

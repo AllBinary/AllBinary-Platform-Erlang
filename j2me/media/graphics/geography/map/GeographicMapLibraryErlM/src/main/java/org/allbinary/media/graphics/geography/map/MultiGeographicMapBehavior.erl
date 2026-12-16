@@ -40,11 +40,11 @@ getCellTypeAt(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, Geo
         erlang:put({local, ?MODULE, 'N65599', index}, Size),
         (fun Loop() -> case (begin erlang:put({local, ?MODULE, 'N65599', index}, erlang:get({local, ?MODULE, 'N65599', index}) - 1), erlang:get({local, ?MODULE, 'N65599', index}) end >= 0) of true ->
             erlang:put({local, ?MODULE, 'N65599', cellType}, (fun(Target_N65719) -> (erlang:get({Target_N65719, '$class'})):getCellTypeAt(Target_N65719, GeographicMapCellPosition) end)(array:get(erlang:get({local, ?MODULE, 'N65599', index}), GeographicMapInterfaceArray))),
-            erlang:put({local, ?MODULE, 'N65599', geographicMapCellTypeArray}, array:set(erlang:get({local, ?MODULE, 'N65599', index}), erlang:get({local, ?MODULE, 'N65599', cellType}), erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray}))),
+            erlang:put({local, ?MODULE, 'N65599', geographicMapCellTypeArray}, array:set(erlang:get({local, ?MODULE, 'N65599', index}), erlang:get({local, ?MODULE, 'N65599', cellType}), erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray}))), erlang:put({'$out_array', 'getCellTypeAt', 3, 2}, erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray})),
             Loop();
         false -> ok end end)(),
         erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray})
         after
-            allbinary_java:publish_array_update(GeographicMapCellTypeArray, erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray})),
+            case erlang:get({'$out_array_taking', 'getCellTypeAt', 3, 2}) of true -> ok; _ -> allbinary_java:publish_array_update(GeographicMapCellTypeArray, erlang:get({local, ?MODULE, 'N65599', geographicMapCellTypeArray})) end,
             ok end.
 

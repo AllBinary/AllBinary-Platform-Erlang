@@ -27,7 +27,7 @@
 init_fields(This) ->
     erlang:put({This, logUtil}, 'LogUtil':getInstance()),
     allbinary_java:init_field(This, velocityInterface, undefined),
-    allbinary_java:init_field(This, layerInterface, undefined),
+    allbinary_java:init_field(This, 'layerInterface_pReverseVelocityBoundsVisitor', undefined),
     ok.
 
 
@@ -40,15 +40,15 @@ new(LayerInterface) ->
 
 '$init'(This, LayerInterface) ->
     init_fields(This),
-        erlang:put({This, layerInterface}, LayerInterface),
+        erlang:put({This, 'layerInterface_pReverseVelocityBoundsVisitor'}, LayerInterface),
         VelocityInterfaceCompositeInterface = LayerInterface,
         erlang:put({This, velocityInterface}, (erlang:get({VelocityInterfaceCompositeInterface, '$class'})):getVelocityProperties(VelocityInterfaceCompositeInterface)).
 
 getX(This) ->
-        (fun(Target_N66056) -> (erlang:get({Target_N66056, '$class'})):getXP(Target_N66056) end)(erlang:get({This, layerInterface})).
+        (fun(Target_N66056) -> (erlang:get({Target_N66056, '$class'})):getXP(Target_N66056) end)(erlang:get({This, 'layerInterface_pReverseVelocityBoundsVisitor'})).
 
 getY(This) ->
-        (fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):getYP(Target_N66116) end)(erlang:get({This, layerInterface})).
+        (fun(Target_N66116) -> (erlang:get({Target_N66116, '$class'})):getYP(Target_N66116) end)(erlang:get({This, 'layerInterface_pReverseVelocityBoundsVisitor'})).
 
 minX(This) ->
         case ((fun(Target_N66180) -> (erlang:get({Target_N66180, '$class'})):getUnscaled(Target_N66180) end)((fun(Target_N66187) -> (erlang:get({Target_N66187, '$class'})):getVelocityXBasicDecimalP(Target_N66187) end)(erlang:get({This, velocityInterface}))) < 0) of

@@ -28,7 +28,7 @@
     apply('AllBinaryEventObject', Function, Arguments).
 
 init_fields(This) ->
-    erlang:put({This, geographicMapCellPosition}, erlang:get({'CellPositionFactory':getInstance(), 'NONE'})),
+    erlang:put({This, 'geographicMapCellPosition_pGeographicMapCellPositionEvent'}, erlang:get({'CellPositionFactory':getInstance(), 'NONE'})),
     ok.
 
 
@@ -42,16 +42,16 @@ new(AnyType, GeographicMapCellPosition) ->
 '$init'(This, AnyType, GeographicMapCellPosition) ->
         'AllBinaryEventObject':'$init'(This, AnyType),
         init_fields(This),
-        erlang:put({This, geographicMapCellPosition}, GeographicMapCellPosition).
+        erlang:put({This, 'geographicMapCellPosition_pGeographicMapCellPositionEvent'}, GeographicMapCellPosition).
 
 init(This, AnyType) ->
         (erlang:get({This, '$class'})):setSource(This, AnyType).
 
 setGeographicMapCellPosition(This, GeographicMapCellPosition) ->
-        erlang:put({This, geographicMapCellPosition}, GeographicMapCellPosition).
+        erlang:put({This, 'geographicMapCellPosition_pGeographicMapCellPositionEvent'}, GeographicMapCellPosition).
 
 getGeographicMapCellPosition(This) ->
-        erlang:get({This, geographicMapCellPosition}).
+        erlang:get({This, 'geographicMapCellPosition_pGeographicMapCellPositionEvent'}).
 
 toString(This) ->
         StringBuffer = 'StringMaker':new(),

@@ -33,10 +33,10 @@ static_init() ->
     ok.
 
 init_fields(This) ->
-    erlang:put({This, mathUtil}, 'MathUtil':getInstance()),
-    allbinary_java:init_field(This, geographicMapCellPositionFactory, undefined),
-    allbinary_java:init_field(This, geographicMapCellPositionFactoryInterface, undefined),
-    allbinary_java:init_field(This, geographicMapCellTypeFactory, undefined),
+    erlang:put({This, 'mathUtil_pBasicGeographicMap'}, 'MathUtil':getInstance()),
+    allbinary_java:init_field(This, 'geographicMapCellPositionFactory_pBasicGeographicMap', undefined),
+    allbinary_java:init_field(This, 'geographicMapCellPositionFactoryInterface_pBasicGeographicMap', undefined),
+    allbinary_java:init_field(This, 'geographicMapCellTypeFactory_pBasicGeographicMap', undefined),
     ok.
 
 
@@ -50,9 +50,9 @@ new(Id, Name, CellTypeIdToGeographicMapCellType, TiledLayer, ForegroundBasicColo
 '$init'(This, Id, Name, CellTypeIdToGeographicMapCellType, TiledLayer, ForegroundBasicColor, BackgroundBasicColor, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory) when (is_list(Name) orelse Name =:= undefined), (is_tuple(CellTypeIdToGeographicMapCellType) orelse CellTypeIdToGeographicMapCellType =:= undefined) ->
         'SimpleGeographicMap':'$init'(This, Id, Name, CellTypeIdToGeographicMapCellType, TiledLayer, ForegroundBasicColor, BackgroundBasicColor),
         init_fields(This),
-        erlang:put({This, geographicMapCellPositionFactoryInterface}, GeographicMapCellPositionFactoryInterface),
-        erlang:put({This, geographicMapCellPositionFactory}, (erlang:get({GeographicMapCellPositionBaseFactory, '$class'})):getInstance(GeographicMapCellPositionBaseFactory, This)),
-        erlang:put({This, geographicMapCellTypeFactory}, GeographicMapCellTypeFactory).
+        erlang:put({This, 'geographicMapCellPositionFactoryInterface_pBasicGeographicMap'}, GeographicMapCellPositionFactoryInterface),
+        erlang:put({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}, (erlang:get({GeographicMapCellPositionBaseFactory, '$class'})):getInstance(GeographicMapCellPositionBaseFactory, This)),
+        erlang:put({This, 'geographicMapCellTypeFactory_pBasicGeographicMap'}, GeographicMapCellTypeFactory).
 
 % throws Exception
 getCellPosition(This, Direction, OldGeographicMapCellPosition) when is_integer(Direction) ->
@@ -60,13 +60,13 @@ getCellPosition(This, Direction, OldGeographicMapCellPosition) when is_integer(D
         begin
             Switch_N66388 = Direction,
             case lists:member(Switch_N66388, [0]) of true ->
-                throw({'$return', (fun(Target_N66418) -> (erlang:get({Target_N66418, '$class'})):getAt(Target_N66418, ((erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) - 1), (erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition)) end)(erlang:get({This, geographicMapCellPositionFactory}))}); false ->
+                throw({'$return', (fun(Target_N66418) -> (erlang:get({Target_N66418, '$class'})):getAt(Target_N66418, ((erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) - 1), (erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition)) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}))}); false ->
             case lists:member(Switch_N66388, [1]) of true ->
-                throw({'$return', (fun(Target_N66501) -> (erlang:get({Target_N66501, '$class'})):getAt(Target_N66501, ((erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) + 1), (erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition)) end)(erlang:get({This, geographicMapCellPositionFactory}))}); false ->
+                throw({'$return', (fun(Target_N66501) -> (erlang:get({Target_N66501, '$class'})):getAt(Target_N66501, ((erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) + 1), (erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition)) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}))}); false ->
             case lists:member(Switch_N66388, [2]) of true ->
-                throw({'$return', (fun(Target_N66584) -> (erlang:get({Target_N66584, '$class'})):getAt(Target_N66584, (erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition), ((erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) - 1)) end)(erlang:get({This, geographicMapCellPositionFactory}))}); false ->
+                throw({'$return', (fun(Target_N66584) -> (erlang:get({Target_N66584, '$class'})):getAt(Target_N66584, (erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition), ((erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) - 1)) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}))}); false ->
             case lists:member(Switch_N66388, [3]) of true ->
-                throw({'$return', (fun(Target_N66667) -> (erlang:get({Target_N66667, '$class'})):getAt(Target_N66667, (erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition), ((erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) + 1)) end)(erlang:get({This, geographicMapCellPositionFactory}))}); false ->
+                throw({'$return', (fun(Target_N66667) -> (erlang:get({Target_N66667, '$class'})):getAt(Target_N66667, (erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition), ((erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) + 1)) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}))}); false ->
             begin
                 erlang:error({'Exception', "Only Four Directions"}) end end end end end
         end
@@ -82,28 +82,28 @@ getCellPositionNoThrow(This, Direction, OldGeographicMapCellPosition) when is_in
             case lists:member(Switch_N66859, [0]) of true ->
                 case (((erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) - 1) >= 0) of
                     true ->
-                    throw({'$return', (fun(Target_N66958) -> (erlang:get({Target_N66958, '$class'})):getAt(Target_N66958, ((erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) - 1), (erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition)) end)(erlang:get({This, geographicMapCellPositionFactory}))});
+                    throw({'$return', (fun(Target_N66958) -> (erlang:get({Target_N66958, '$class'})):getAt(Target_N66958, ((erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) - 1), (erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition)) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}))});
                     false ->
                     throw({'$return', erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
                 end; false ->
             case lists:member(Switch_N66859, [1]) of true ->
                 case (((erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) + 1) < (fun(Target_N67073) -> (erlang:get({Target_N67073, '$class'})):getColumns(Target_N67073) end)((erlang:get({This, '$class'})):getAllBinaryTiledLayer(This))) of
                     true ->
-                    throw({'$return', (fun(Target_N67128) -> (erlang:get({Target_N67128, '$class'})):getAt(Target_N67128, ((erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) + 1), (erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition)) end)(erlang:get({This, geographicMapCellPositionFactory}))});
+                    throw({'$return', (fun(Target_N67128) -> (erlang:get({Target_N67128, '$class'})):getAt(Target_N67128, ((erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) + 1), (erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition)) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}))});
                     false ->
                     throw({'$return', erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
                 end; false ->
             case lists:member(Switch_N66859, [2]) of true ->
                 case (((erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) - 1) >= 0) of
                     true ->
-                    throw({'$return', (fun(Target_N67283) -> (erlang:get({Target_N67283, '$class'})):getAt(Target_N67283, (erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition), ((erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) - 1)) end)(erlang:get({This, geographicMapCellPositionFactory}))});
+                    throw({'$return', (fun(Target_N67283) -> (erlang:get({Target_N67283, '$class'})):getAt(Target_N67283, (erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition), ((erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) - 1)) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}))});
                     false ->
                     throw({'$return', erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
                 end; false ->
             case lists:member(Switch_N66859, [3]) of true ->
                 case (((erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) + 1) < (fun(Target_N67398) -> (erlang:get({Target_N67398, '$class'})):getRows(Target_N67398) end)((erlang:get({This, '$class'})):getAllBinaryTiledLayer(This))) of
                     true ->
-                    throw({'$return', (fun(Target_N67453) -> (erlang:get({Target_N67453, '$class'})):getAt(Target_N67453, (erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition), ((erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) + 1)) end)(erlang:get({This, geographicMapCellPositionFactory}))});
+                    throw({'$return', (fun(Target_N67453) -> (erlang:get({Target_N67453, '$class'})):getAt(Target_N67453, (erlang:get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition), ((erlang:get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) + 1)) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}))});
                     false ->
                     throw({'$return', erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
                 end; false ->
@@ -123,28 +123,28 @@ isOfFourDirections(This, OldGeographicMapCellPosition, NewGeographicMapCellPosit
                 throw({'$return', true});
                 false -> ok
             end
-        end, lists:seq(0, 4 - 1)),
+        end, allbinary_java:seq(0, 4 - 1)),
         false
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 % throws Exception
 getCellPositionAtXY(This, X, Y) when is_integer(X), is_integer(Y) ->
         AllBinaryTiledLayer = (erlang:get({This, '$class'})):getAllBinaryTiledLayer(This),
-        I_column = (fun(Target_N67932) -> (erlang:get({Target_N67932, '$class'})):abs(Target_N67932, allbinary_java:divide(X, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellHeight(AllBinaryTiledLayer))) end)(erlang:get({This, mathUtil})),
-        I_row = (fun(Target_N68013) -> (erlang:get({Target_N68013, '$class'})):abs(Target_N68013, allbinary_java:divide(Y, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellWidth(AllBinaryTiledLayer))) end)(erlang:get({This, mathUtil})),
-        (fun(Target_N68079) -> (erlang:get({Target_N68079, '$class'})):getAt(Target_N68079, I_column, I_row) end)(erlang:get({This, geographicMapCellPositionFactory}));
+        I_column = (fun(Target_N67932) -> (erlang:get({Target_N67932, '$class'})):abs(Target_N67932, allbinary_java:divide(X, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellHeight(AllBinaryTiledLayer))) end)(erlang:get({This, 'mathUtil_pBasicGeographicMap'})),
+        I_row = (fun(Target_N68013) -> (erlang:get({Target_N68013, '$class'})):abs(Target_N68013, allbinary_java:divide(Y, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellWidth(AllBinaryTiledLayer))) end)(erlang:get({This, 'mathUtil_pBasicGeographicMap'})),
+        (fun(Target_N68079) -> (erlang:get({Target_N68079, '$class'})):getAt(Target_N68079, I_column, I_row) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}));
 getCellPositionAtXY(This, Argument1, Argument2) ->
     'SimpleGeographicMap':getCellPositionAtXY(This, Argument1, Argument2).
 
 getCellPositionAtXYNoThrow(This, X, Y) when is_integer(X), is_integer(Y) ->
         try
         AllBinaryTiledLayer = (erlang:get({This, '$class'})):getAllBinaryTiledLayer(This),
-        I_column = (fun(Target_N68276) -> (erlang:get({Target_N68276, '$class'})):abs(Target_N68276, allbinary_java:divide(X, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellHeight(AllBinaryTiledLayer))) end)(erlang:get({This, mathUtil})),
-        I_row = (fun(Target_N68357) -> (erlang:get({Target_N68357, '$class'})):abs(Target_N68357, allbinary_java:divide(Y, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellWidth(AllBinaryTiledLayer))) end)(erlang:get({This, mathUtil})),
+        I_column = (fun(Target_N68276) -> (erlang:get({Target_N68276, '$class'})):abs(Target_N68276, allbinary_java:divide(X, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellHeight(AllBinaryTiledLayer))) end)(erlang:get({This, 'mathUtil_pBasicGeographicMap'})),
+        I_row = (fun(Target_N68357) -> (erlang:get({Target_N68357, '$class'})):abs(Target_N68357, allbinary_java:divide(Y, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellWidth(AllBinaryTiledLayer))) end)(erlang:get({This, 'mathUtil_pBasicGeographicMap'})),
         case (((erlang:get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer) > I_column) andalso ((erlang:get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer) > I_row)) of
             true ->
             try
-                throw({'$return', (fun(Target_N68529) -> (erlang:get({Target_N68529, '$class'})):getAt(Target_N68529, I_column, I_row) end)(erlang:get({This, geographicMapCellPositionFactory}))})
+                throw({'$return', (fun(Target_N68529) -> (erlang:get({Target_N68529, '$class'})):getAt(Target_N68529, I_column, I_row) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}))})
             catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
                 throw({'$return', erlang:get(allbinary_java:static_key('SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'))})
             end;
@@ -173,19 +173,19 @@ isOnMap(This, GeographicMapCellPosition) ->
 getCellPositionAtNoThrow(This, X, Y, X2, Y2, GeographicMapCellPositionList) when is_integer(X), is_integer(Y), is_integer(X2), is_integer(Y2) ->
         (erlang:get({GeographicMapCellPositionList, '$class'})):clear(GeographicMapCellPositionList),
         AllBinaryTiledLayer = (erlang:get({This, '$class'})):getAllBinaryTiledLayer(This),
-        I_columnMin = (fun(Target_N69090) -> (erlang:get({Target_N69090, '$class'})):abs(Target_N69090, allbinary_java:divide(X, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellHeight(AllBinaryTiledLayer))) end)(erlang:get({This, mathUtil})),
-        I_rowMin = (fun(Target_N69171) -> (erlang:get({Target_N69171, '$class'})):abs(Target_N69171, allbinary_java:divide(Y, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellWidth(AllBinaryTiledLayer))) end)(erlang:get({This, mathUtil})),
-        I_columnMax = ((fun(Target_N69256) -> (erlang:get({Target_N69256, '$class'})):abs(Target_N69256, allbinary_java:divide(X2, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellHeight(AllBinaryTiledLayer))) end)(erlang:get({This, mathUtil})) + 1),
-        I_rowMax = ((fun(Target_N69346) -> (erlang:get({Target_N69346, '$class'})):abs(Target_N69346, allbinary_java:divide(Y2, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellWidth(AllBinaryTiledLayer))) end)(erlang:get({This, mathUtil})) + 1),
+        I_columnMin = (fun(Target_N69090) -> (erlang:get({Target_N69090, '$class'})):abs(Target_N69090, allbinary_java:divide(X, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellHeight(AllBinaryTiledLayer))) end)(erlang:get({This, 'mathUtil_pBasicGeographicMap'})),
+        I_rowMin = (fun(Target_N69171) -> (erlang:get({Target_N69171, '$class'})):abs(Target_N69171, allbinary_java:divide(Y, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellWidth(AllBinaryTiledLayer))) end)(erlang:get({This, 'mathUtil_pBasicGeographicMap'})),
+        I_columnMax = ((fun(Target_N69256) -> (erlang:get({Target_N69256, '$class'})):abs(Target_N69256, allbinary_java:divide(X2, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellHeight(AllBinaryTiledLayer))) end)(erlang:get({This, 'mathUtil_pBasicGeographicMap'})) + 1),
+        I_rowMax = ((fun(Target_N69346) -> (erlang:get({Target_N69346, '$class'})):abs(Target_N69346, allbinary_java:divide(Y2, (erlang:get({AllBinaryTiledLayer, '$class'})):getCellWidth(AllBinaryTiledLayer))) end)(erlang:get({This, 'mathUtil_pBasicGeographicMap'})) + 1),
         lists:foreach(fun(ColumnIndex) ->
             lists:foreach(fun(RowIndex) ->
                 case (((erlang:get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer) > ColumnIndex) andalso ((erlang:get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer) > RowIndex)) of
                     true ->
-                    (erlang:get({GeographicMapCellPositionList, '$class'})):add(GeographicMapCellPositionList, (fun(Target_N69521) -> (erlang:get({Target_N69521, '$class'})):getAt(Target_N69521, ColumnIndex, RowIndex) end)(erlang:get({This, geographicMapCellPositionFactory})));
+                    (erlang:get({GeographicMapCellPositionList, '$class'})):add(GeographicMapCellPositionList, (fun(Target_N69521) -> (erlang:get({Target_N69521, '$class'})):getAt(Target_N69521, ColumnIndex, RowIndex) end)(erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'})));
                     false -> ok
                 end
-            end, lists:seq(I_rowMin, I_rowMax - 1))
-        end, lists:seq(I_columnMin, I_columnMax - 1)),
+            end, allbinary_java:seq(I_rowMin, I_rowMax - 1))
+        end, allbinary_java:seq(I_columnMin, I_columnMax - 1)),
         GeographicMapCellPositionList;
 getCellPositionAtNoThrow(This, Argument1, Argument2, Argument3, Argument4, Argument5) ->
     'SimpleGeographicMap':getCellPositionAtNoThrow(This, Argument1, Argument2, Argument3, Argument4, Argument5).
@@ -208,8 +208,8 @@ getCellPositionsAt(This, Layer, CurrentCellPositionArray, CellPositionArray) whe
                     erlang:put({local, ?MODULE, 'N69857', hasChanged}, true);
                     false -> ok
                 end
-            end, lists:seq(0, Size2 - 1))
-        end, lists:seq(0, Size - 1)),
+            end, allbinary_java:seq(0, Size2 - 1))
+        end, allbinary_java:seq(0, Size - 1)),
         erlang:get({local, ?MODULE, 'N69857', hasChanged});
 getCellPositionsAt(This, Argument1, Argument2, Argument3) ->
     'SimpleGeographicMap':getCellPositionsAt(This, Argument1, Argument2, Argument3).
@@ -222,13 +222,13 @@ getCellTypeAtXY(This, Argument1, Argument2) ->
     'SimpleGeographicMap':getCellTypeAtXY(This, Argument1, Argument2).
 
 getGeographicMapCellPositionFactory(This) ->
-        erlang:get({This, geographicMapCellPositionFactory}).
+        erlang:get({This, 'geographicMapCellPositionFactory_pBasicGeographicMap'}).
 
 getGeographicMapCellPositionFactoryInterface(This) ->
-        erlang:get({This, geographicMapCellPositionFactoryInterface}).
+        erlang:get({This, 'geographicMapCellPositionFactoryInterface_pBasicGeographicMap'}).
 
 getGeographicMapCellTypeFactory(This) ->
-        erlang:get({This, geographicMapCellTypeFactory}).
+        erlang:get({This, 'geographicMapCellTypeFactory_pBasicGeographicMap'}).
 
 getId(This) ->
         'SimpleGeographicMap':getId(This).
